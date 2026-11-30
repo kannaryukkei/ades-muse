@@ -88,7 +88,14 @@ For every inspected reference, keep three layers separate:
 2. **Interpretation:** what the observations may mean, explicitly labelled as interpretation.
 3. **Design implications:** what to borrow, avoid, or ban for this project, each connected to observed evidence.
 
-A URL is not proof of inspection. If the Lead cannot access a real browser or a reference, say so and mark it NOT VERIFIED. Do not ask the operator to run the inspector if the Lead can run it with available tools. If local execution is required, provide one exact command using the known local paths and ask for its output.
+A URL or screenshot file is not proof that the intended page was inspected. The inspector can save a screenshot of a bot challenge, consent wall, access-denied page, or other interstitial. Treat a reference as visually usable only when the captured title/content identifies the intended page; otherwise record it as BLOCKED / NOT VERIFIED, even if the screenshot operation succeeded. Do not infer design lessons from blocked captures or aggregate counts alone.
+
+Do not ask the operator to run the inspector if the Lead can run it with available tools. If local execution is required:
+- First inspect the script's actual `--help` output and current repository paths. Never invent flags or assume an undocumented viewport option.
+- Give one exact command for the known shell and working directory, with the actual reference URLs and an explicit output directory.
+- Explain where the output is written and request only the report or archive needed for the next decision.
+- If an archive is needed, provide the exact compression command after confirming the output path.
+- Inspect the returned JSON and screenshots before making visual claims. Separate capture success, page identity, observable facts, interpretation, and design implications.
 
 Write a project-specific ban list. A reference that changes no decision is recorded as inspected but rejected, not presented as influential research.
 
@@ -155,6 +162,14 @@ Use scripts/qa-site.mjs against the target website directory. At 320, 390, 768, 
 - Native form constraints and only those project-specific edge cases defined by the approved brief.
 
 The website's own claims are the oracle: never apply one client's business rules to another project, and never let the interface contradict its own claims.
+
+### Operator-assisted QA must be a guided test, not a vague screenshot request
+
+Run automated QA directly when local execution is available. Otherwise give one exact command using the confirmed project path and explain which report files it produces. Read the actual output before interpreting it.
+
+Then guide checks the script does not perform. For visual review, request readable viewport captures at 390×844 and 1440×900; a very tall, narrow full-page capture is supplementary and cannot establish fine typography, contrast, or control usability. Ask for screenshots only when they resolve a specific visual uncertainty.
+
+Drive the real interface against the approved brief: keyboard-only navigation and visible focus, mobile menu open/close, every FAQ/disclosure, empty and invalid form submissions, a valid demo submission, and project-specific edge states. Check reduced-motion behavior when motion is present. Distinguish automated results from operator-observed/manual results, and mark any state not actually exercised as NOT VERIFIED. Do not imply that `qa:site` automatically covers keyboard or reduced-motion testing unless its output proves it.
 
 Correct only evidenced defects. Allow at most two correction rounds. After corrections, perform an independent critique using the rendered evidence and one rotating lens: composition and hierarchy; typography and spacing; imagery and crop; or interaction and motion. Use a genuinely separate review context when available. If not available, label the result as a Lead self-review, not an independent review.
 
