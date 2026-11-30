@@ -44,6 +44,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
+import { classifyReferencePage } from './reference-page-status.mjs';
 
 const MAX_URLS = 5;
 const MAX_PAGES = 3;
@@ -119,7 +120,8 @@ async function capturePage(page, url, viewport, shotPath, interactionsLeft) {
   page.on('console', (msg) => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
   page.on('pageerror', (err) => consoleErrors.push(`pageerror: ${err.message}`));
   await page.setViewportSize(viewport);
-  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
+  const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
+  const httpStatus = response?.status() ?? null;
   await page.waitForTimeout(800);
 
   // Up to MAX_INTERACTIONS per URL total, shared across pages: here we spend
@@ -132,6 +134,9 @@ async function capturePage(page, url, viewport, shotPath, interactionsLeft) {
     interactionsLeft.value -= 1;
   }
   await page.screenshot({ path: shotPath, fullPage: false });
+
+  const pageIdentity = await page.evaluate(() => ({ title: document.title, bodyText: (document.body?.innerText || '').slice(0, 4000) }));
+  const pageStatus = classifyReferencePage({ ...pageIdentity, httpStatus });
 
   const facts = await page.evaluate(() => {
     const cs = (el) => (el ? getComputedStyle(el) : null);
@@ -164,7 +169,7 @@ async function capturePage(page, url, viewport, shotPath, interactionsLeft) {
     };
   });
   page.removeAllListeners();
-  return { facts, consoleErrors };
+  return { facts, consoleErrors, pageStatus };
 }
 
 // ---------------------------------------------------------------------- main
@@ -210,12 +215,13 @@ async function main() {
         const page = await context.newPage();
         const shotPath = join(refDir, `${label}.png`);
         try {
-          const { facts, consoleErrors } = await capturePage(page, url, viewport, shotPath, interactionsLeft);
+          const { facts, consoleErrors, pageStatus } = await capturePage(page, url, viewport, shotPath, interactionsLeft);
           evidence.push({
             url, viewport: label, width: viewport.width, height: viewport.height,
-            screenshot: shotPath, consoleErrors, ...facts,
+            screenshot: shotPath, consoleErrors, pageStatus, ...facts,
           });
-          console.log(`  OK  ${label} ${viewport.width}x${viewport.height} — "${facts.title.slice(0, 60)}"`);
+          const marker = pageStatus.status === 'usable' ? 'OK' : 'BLOCKED';
+          console.log(`  ${marker}  ${label} ${viewport.width}x${viewport.height} — "${facts.title.slice(0, 60)}"${pageStatus.reason ? ` — ${pageStatus.reason}` : ''}`);
         } catch (err) {
           errors.push(`${label}: ${err.message.split('\n')[0]}`);
           console.error(`  FAIL ${label}: ${err.message.split('\n')[0]}`);
@@ -229,7 +235,7 @@ async function main() {
 
     results.push({
       url,
-      status: evidence.length ? (errors.length ? 'partial' : 'captured') : 'failed',
+      status: evidence.length ? (errors.length ? 'partial' : evidence.some((e) => e.pageStatus.status !== 'usable') ? 'blocked' : 'captured') : 'failed',
       errors,
       // Layer 1 — observable evidence only. Captured facts with url + viewport + screenshot.
       observableEvidence: evidence,
@@ -255,10 +261,11 @@ async function main() {
   await browser.close();
   const outFile = join(outDir, 'references.json');
   writeFileSync(outFile, JSON.stringify({ date: new Date().toISOString(), bounds: { maxUrls: MAX_URLS, maxPagesPerUrl: MAX_PAGES, maxInteractionsPerUrl: MAX_INTERACTIONS, navTimeoutMs: NAV_TIMEOUT_MS }, references: results }, null, 2));
-  const captured = results.filter((r) => r.status === 'captured' || r.status === 'partial').length;
-  console.log(`\n${captured}/${results.length} references captured. Output: ${outFile}`);
+  const captured = results.filter((r) => r.status === 'captured').length;
+  const blocked = results.filter((r) => r.status === 'blocked').length;
+  console.log(`\n${captured}/${results.length} references fully usable; ${blocked} blocked; ${results.filter((r) => r.status === 'partial').length} partial. Output: ${outFile}`);
   console.log('Layers per reference: observableEvidence (captured facts) / interpretation (NOT_PERFORMED by script) / designImplications (empty — author/operator judgment).');
-  process.exit(results.some((r) => r.status === 'failed' || r.status === 'rejected') ? 1 : 0);
+  process.exit(results.some((r) => ['failed', 'rejected', 'blocked', 'partial'].includes(r.status)) ? 1 : 0);
 }
 
 main().catch((err) => fail(err.message));
