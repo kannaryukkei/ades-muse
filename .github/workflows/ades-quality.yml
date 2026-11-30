@@ -1,0 +1,25 @@
+﻿name: ADES quality
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run qa:contract
+      - run: npm run qa:site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa
+          path: examples/kedai-roti-arunika/qa/
+          if-no-files-found: warn
