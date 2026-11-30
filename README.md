@@ -2,7 +2,7 @@
 
 **ADES-Muse is a single-agent website production system led by one AI Lead Agent.** The Lead guides the operator from project discovery to handover, makes the workflow understandable, and uses evidence to verify the rendered website.
 
-Its operating principle: **one Lead, one project brief, one approved direction, one build**.
+Its operating principle: **one Lead, one project brief, one approved direction, and repeated improvement until the website is genuinely ready**.
 
 ## Start here
 
@@ -34,7 +34,7 @@ If you already have a project brief, attach that instead of the blank template.
 
 ### 3. Follow the Lead
 
-The Lead owns the sequence: discovery, brief, reference research, creative direction, build, rendered QA, and handover. It should do work directly whenever its available tools allow. It asks you only for business facts, decisions, approvals, or actions that genuinely require your local environment or authority.
+The Lead owns the sequence: discovery, brief, reference research, creative direction, build, and—most importantly—repeated improvement of the actual rendered website. The first build is a baseline, not the finished product. Each iteration should identify and implement the highest-impact improvements, including purposeful visual assets, design, hierarchy, typography, responsiveness, interaction, and motion where they matter. It should do work directly whenever its available tools allow.
 
 You remain in control of three explicit gates: **brief approval, Visual Contract approval, and release approval**. Spending, credentials, deployment, DNS changes, third-party contact, and public release always need separate, explicit authorization.
 
@@ -76,9 +76,9 @@ npm run qa:contract -- /path/to/client-project/visual-contract.json
 npm run qa:site -- /path/to/client-project
 ~~~
 
-The reference inspector writes to reference-intelligence/ in the current directory. It distinguishes a successful screenshot write from a usable page: challenge screens (for example, Cloudflare “Just a moment…”) are recorded as blocked and make the command exit non-zero. Rendered QA writes qa/ inside the client project directory. Ask the Lead to give you commands with your actual paths; do not guess paths from these examples.
+The reference inspector writes to reference-intelligence/ in the current directory. It distinguishes a successful screenshot write from a usable page: challenge screens (for example, Cloudflare “Just a moment…”) are recorded as blocked and make the command exit non-zero. Rendered QA writes qa/ inside the client project directory. Ask the Lead for exact local commands only when it cannot run the relevant check itself.
 
-When local execution is needed, the Lead must inspect the command's actual `--help` output before composing arguments. After a local build, the Lead should guide a short, evidence-based QA handoff: run automated QA, then inspect readable 390px and 1440px viewport screenshots plus keyboard, reduced-motion, and project-specific interaction states. A narrow full-page image alone is not sufficient evidence for fine-detail review.
+A passing QA report is not a verdict on design quality. Muse must inspect the actual render, improve it in focused iterations, and verify each meaningful change. The improvement loop—not a growing checklist—is how the website reaches its final quality.
 
 GitHub Actions is manual-on-demand (workflow_dispatch), so routine commits and pull requests do not consume hosted runner minutes.
 
