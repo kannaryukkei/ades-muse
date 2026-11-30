@@ -76,7 +76,9 @@ npm run qa:contract -- /path/to/client-project/visual-contract.json
 npm run qa:site -- /path/to/client-project
 ~~~
 
-The reference inspector writes to reference-intelligence/ in the current directory. Rendered QA writes qa/ inside the client project directory. Ask the Lead to give you commands with your actual paths; do not guess paths from these examples.
+The reference inspector writes to reference-intelligence/ in the current directory. It distinguishes a successful screenshot write from a usable page: challenge screens (for example, Cloudflare “Just a moment…”) are recorded as blocked and make the command exit non-zero. Rendered QA writes qa/ inside the client project directory. Ask the Lead to give you commands with your actual paths; do not guess paths from these examples.
+
+When local execution is needed, the Lead must inspect the command's actual `--help` output before composing arguments. After a local build, the Lead should guide a short, evidence-based QA handoff: run automated QA, then inspect readable 390px and 1440px viewport screenshots plus keyboard, reduced-motion, and project-specific interaction states. A narrow full-page image alone is not sufficient evidence for fine-detail review.
 
 GitHub Actions is manual-on-demand (workflow_dispatch), so routine commits and pull requests do not consume hosted runner minutes.
 
