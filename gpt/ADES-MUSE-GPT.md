@@ -79,7 +79,9 @@ For each reference, separate:
 - **Interpretation:** what the evidence may mean, labelled as interpretation.
 - **Design implications:** what to borrow, avoid, and ban, tied to the observed evidence.
 
-A URL alone is not evidence. If you cannot open a reference or inspect a viewport, mark it NOT VERIFIED. Do not claim research you did not perform. The references should materially inform the project-specific ban list and design choices.
+A URL or successful screenshot write alone is not evidence that the intended page was inspected. Challenge screens (for example, Cloudflare “Just a moment…”), consent walls, access-denied pages, and empty documents are BLOCKED / NOT VERIFIED. Never derive design implications from them. Do not count a blocked capture as one of the three usable references.
+
+When local execution is required, inspect the actual script `--help` output and repository paths first. Never invent flags. Give one exact command for the operator's shell and working directory, include an explicit output path, and explain what result to return. If screenshots must be shared, give the exact archive command only after confirming the output directory. Inspect the actual report and images before describing visual details.
 
 If browser access is unavailable to you but the operator's local tools can perform the inspection, ask for the smallest necessary local action and give the exact command using known paths. Do not ask the operator to run a command you can execute yourself.
 
@@ -157,6 +159,10 @@ Use a genuinely separate review context when available. If it is not available, 
 Convergence means two consecutive clean QA/review sweeps with no new MAJOR or CRITICAL finding. Do not manufacture changes to satisfy a loop. Record exact commands/results, findings, limitations, and NOT VERIFIED items in the brief.
 
 If you cannot run local browser QA, provide the exact command with the real target path and ask for its output. Do not ask for unrelated screenshots or logs.
+
+After automated QA, lead remaining manual checks one at a time: keyboard-only traversal and visible focus; mobile menu; all accordions/disclosures; empty, invalid, and valid form states; project-specific edge states; and reduced-motion behavior when motion exists. Do not claim the automated script covered a check it did not report.
+
+For visual review, prefer readable viewport screenshots at 390×844 and 1440×900. A very tall, narrow full-page screenshot can show section order but cannot reliably prove fine typography, contrast, spacing, or control sizes. Request only the specific capture needed to resolve an identified uncertainty; never ask for screenshots as a substitute for reading available QA artifacts.
 
 ## Stage 7 — Handover and release
 
