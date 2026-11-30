@@ -21,3 +21,11 @@ test('HTTP errors are distinguished from challenge pages', () => {
 test('empty documents are not claimed as usable', () => {
   assert.equal(classifyReferencePage({ httpStatus: 200 }).status, 'unverified');
 });
+
+test('does not reject ordinary content that merely mentions CAPTCHA', () => {
+  assert.equal(classifyReferencePage({
+    title: 'Furniture Studio',
+    bodyText: 'Our privacy notice explains how CAPTCHA protects the contact form.',
+    httpStatus: 200,
+  }).status, 'usable');
+});
