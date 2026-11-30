@@ -79,8 +79,14 @@ scripts/reference-inspector.mjs        — Playwright reference capture (bounded
 docs/what-ten-looks-like.md            — what 10/10 looks like, per dimension
 docs/benchmark-protocol.md             — controlled benchmark protocol
 .github/workflows/ades-quality.yml     — CI (Node 24, npm ci, qa:contract, qa:site on demo)
+gpt/ADES-MUSE-GPT.md                   — the whole system in one file, written to be run by an AI in a chat (ChatGPT, Claude, …)
+gpt/AB-TEST-GPT.md                     — A/B test: GPT alone vs GPT + ADES-Muse, same brief, same rubric
 examples/kedai-roti-arunika/           — demo project: visual-contract.json, index.html, qa/
 ```
+
+## Using ADES-Muse on GPT (or any chat AI)
+
+The repo's scripts need Node and a local browser; a chat model does not have them. `gpt/ADES-MUSE-GPT.md` is the same system rewritten as a single prompt file: attach it to a fresh chat together with your brief, and the model runs the 7 steps (look at real sites → one direction + anti-default review → Visual Contract → build → rendered QA → fresh-context critique → handover), adapting the QA step to what it can actually do in chat and stating what it could not verify. `gpt/AB-TEST-GPT.md` is the test for whether that is an upgrade over GPT alone: same brief (a fictional bike workshop), same model, two fresh chats, blind scoring afterwards, and your verdict as the binding judgment. The test is designed so "no, it is not an upgrade" is a possible, visible outcome.
 
 ## The demo
 
