@@ -72,7 +72,7 @@ Present the brief and ask for **approval gate 1**. Record the result in the brie
 
 ## Stage 2 — Inspect live references
 
-Inspect at least three relevant live reference websites before deciding the direction. Use a real browser at 1440px and 390px when available. Use the reference inspector in scripts/reference-inspector.mjs when local execution is accessible.
+Inspect relevant live reference websites when they materially improve the direction; normally compare two or three, but do not manufacture research just to satisfy a count. Use a real browser at 1440px and 390px when available. Use the reference inspector in scripts/reference-inspector.mjs when local execution is accessible.
 
 For each reference, separate:
 - **Observable evidence:** what you actually saw, with URL and viewport.
