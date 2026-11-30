@@ -80,7 +80,7 @@ Present the five-line summary and material assumptions. Ask the operator to appr
 
 ## 4. Reference intelligence
 
-Inspect at least three relevant live websites before deciding the direction. Use a real browser/viewer at desktop (1440px) and mobile (390px) when available. The reference inspector is available at scripts/reference-inspector.mjs.
+Inspect relevant live references when they materially improve the direction; normally compare two or three, but do not manufacture research just to satisfy a count. Use a real browser/viewer at desktop (1440px) and mobile (390px) when available. The reference inspector is available at scripts/reference-inspector.mjs.
 
 For every inspected reference, keep three layers separate:
 
