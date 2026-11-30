@@ -1,36 +1,14 @@
 # ADES-Muse
 
-**ADES-Muse is a lightweight, single-agent system for producing distinctive, truthful, functional websites and verifying what the rendered result actually proves.**
+**ADES-Muse is a single-agent website production system led by one AI Lead Agent.** The Lead guides the operator from project discovery to handover, makes the workflow understandable, and uses evidence to verify the rendered website.
 
-Its operating principle is simple: **one AI, one approved brief, one direction, one build**. A machine-checkable Visual Contract connects the approved direction to implementation; browser-based QA checks the rendered site rather than trusting source code or claims.
+Its operating principle: **one Lead, one project brief, one approved direction, one build**.
 
-## What belongs in this repository
+## Start here
 
-This repository contains the ADES system only:
+You do not need to study the full workflow or fill every field yourself. Start the Lead Agent; it will guide the work one decision at a time.
 
-- The operator workflow and project brief template.
-- The chat-ready ADES-Muse prompt.
-- The Visual Contract schema and executable validator.
-- Browser tooling for live reference inspection and rendered website QA.
-- Small synthetic fixtures used only to test the tooling.
-
-It does **not** contain client websites, portfolio pieces, benchmark deliverables, demo reports, or project-specific business rules. A fixture under tests/fixtures/ is test input, not a design template or client deliverable.
-
-## The system
-
-| Component | Purpose | Location |
-|---|---|---|
-| Operator workflow | Seven steps from brief to handover | ADES.md |
-| Project brief | Single project source of truth | PROJECT_BRIEF.md |
-| Chat prompt | Portable instructions for a chat-based AI | gpt/ADES-MUSE-GPT.md |
-| Visual Contract | Approved design direction and machine-checkable constraints | schemas/visual-contract.schema.json |
-| Contract QA | Validates direction structure, type rules, and computed WCAG contrast | scripts/qa-creative-contract.mjs |
-| Reference inspection | Captures live reference pages, screenshots, and DOM observations | scripts/reference-inspector.mjs |
-| Rendered QA | Checks the actual site in Chromium at six viewport widths | scripts/qa-site.mjs |
-
-The default workflow has one builder and one direction. Divergent concepts, backend stack spikes, or external specialist review are optional tracks only when the brief justifies them.
-
-## Quick start
+### 1. Set up the local tools
 
 Requirements: Node.js 20+ (Node 24 recommended).
 
@@ -41,50 +19,75 @@ npm ci
 npx playwright install chromium
 ~~~
 
-1. Copy PROJECT_BRIEF.md into the website project's repository, fill it with sourced facts, and obtain operator approval.
-2. Inspect at least three relevant live references:
+### 2. Start an ADES-Muse chat
 
-   ~~~sh
-   npm run refs -- https://reference-one.example https://reference-two.example https://reference-three.example
-   ~~~
+Attach these two files to your AI chat:
 
-3. Write the project's visual-contract.json from the approved brief and inspected evidence. Obtain operator approval before building.
-4. Validate that contract and render-QA the actual website repository:
+- **gpt/ADES-MUSE-GPT.md** — the Lead Agent's operating instructions.
+- **PROJECT_BRIEF.md** — copy this template into the target website repository. The Lead will help complete and maintain it.
 
-   ~~~sh
-   npm run qa:contract -- ../website-project/visual-contract.json
-   npm run qa:site -- ../website-project
-   ~~~
+Then send:
 
-5. Correct only evidenced defects, take one fresh-context critique pass, and obtain the operator's release decision.
+> Start ADES-Muse. Act as my Lead Agent and guide this project from discovery to handover. Read the attached instructions and project brief. Do not dump the whole workflow or ask me to complete the template. Start from the current project state, ask only the next necessary question, and keep the project brief updated as our single source of truth.
 
-The reference inspector writes to reference-intelligence/ in the current working directory. Rendered QA writes qa/ inside the site directory passed to it. These are generated project evidence, not ADES source files.
+If you already have a project brief, attach that instead of the blank template.
 
-## Local system smoke test
+### 3. Follow the Lead
+
+The Lead owns the sequence: discovery, brief, reference research, creative direction, build, rendered QA, and handover. It should do work directly whenever its available tools allow. It asks you only for business facts, decisions, approvals, or actions that genuinely require your local environment or authority.
+
+You remain in control of three explicit gates: **brief approval, Visual Contract approval, and release approval**. Spending, credentials, deployment, DNS changes, third-party contact, and public release always need separate, explicit authorization.
+
+## What belongs in this repository
+
+| Component | Purpose |
+|---|---|
+| Lead Agent workflow | End-to-end operating contract in ADES.md |
+| Project brief template | One canonical project-state record in PROJECT_BRIEF.md |
+| Chat instructions | Portable Lead Agent prompt in gpt/ADES-MUSE-GPT.md |
+| Visual Contract schema | Approved direction and machine-checkable constraints |
+| Contract QA | Validates structure, type rules, and computed WCAG contrast |
+| Reference inspection | Captures live reference pages, screenshots, and DOM observations |
+| Rendered QA | Checks the actual site in Chromium at six viewport widths |
+
+This repository contains the ADES system and neutral test fixtures only. Client websites, portfolio pieces, benchmark deliverables, and project-specific business rules belong in their own project repositories.
+
+## Local commands
+
+Run these only when the Lead asks for local evidence or when you want to verify the tools yourself.
 
 ~~~sh
 npm test
 npm run qa
 ~~~
 
-npm test checks the contract validator against valid and deliberately invalid fixtures. npm run qa runs the browser QA tool against a neutral synthetic fixture so maintainers can check the tool itself. It does **not** evaluate a client website; use qa:site with the actual website directory for that.
+These are system smoke tests. They do not evaluate a client website.
 
-GitHub Actions is manual-on-demand (workflow_dispatch) so routine commits and pull requests do not consume hosted runner minutes.
+For a real project, run the reference inspector from the client project directory:
 
-## Evidence rules
+~~~sh
+node /path/to/ades-muse/scripts/reference-inspector.mjs https://reference-one.example https://reference-two.example https://reference-three.example
+~~~
 
-- **VERIFIED** — observed in a live render, browser, or tool run with evidence.
+Validate the project's Visual Contract and rendered site:
+
+~~~sh
+npm run qa:contract -- /path/to/client-project/visual-contract.json
+npm run qa:site -- /path/to/client-project
+~~~
+
+The reference inspector writes to reference-intelligence/ in the current directory. Rendered QA writes qa/ inside the client project directory. Ask the Lead to give you commands with your actual paths; do not guess paths from these examples.
+
+GitHub Actions is manual-on-demand (workflow_dispatch), so routine commits and pull requests do not consume hosted runner minutes.
+
+## Evidence and quality rules
+
+- **VERIFIED** — directly observed in a live render, browser, or tool run with evidence.
 - **USER-PROVIDED** — supplied by the operator or client.
 - **INFERRED** — a reasoned conclusion, explicitly labelled.
 - **NOT VERIFIED** — not checked or inconclusive; the limitation is stated.
 
-A successful build is not proof that a website is good. A passing automated test is not a release approval. Never claim rendered QA passed without a real render, and never treat an unavailable check as a pass.
-
-## Approvals and limits
-
-The operator approves the brief, the Visual Contract, and the release as separate decisions. Spending, credentials, deployment, DNS changes, third-party contact, and public release always require explicit, scoped authorization.
-
-ADES-Muse does not provide an automated taste judge. Automated checks can identify measurable defects; creative distinction and emotional impact still require a human to review the render.
+A successful build is not proof that a website is good. A passing automated test is not release approval. Never claim a check passed unless it actually ran. Automated checks can identify measurable defects; creative distinction and emotional impact still require human review.
 
 ## Repository map
 
@@ -106,5 +109,3 @@ tests/
     qa-site/index.html
 .github/workflows/ades-quality.yml
 ~~~
-
-No client project or finished website is stored here.
