@@ -103,8 +103,10 @@ scripts/
   qa-creative-contract.mjs
   qa-site.mjs
   reference-inspector.mjs
+  reference-page-status.mjs
 tests/
   qa-creative-contract.test.mjs
+  reference-page-status.test.mjs
   fixtures/
     valid-visual-contract.json
     invalid-visual-contract.json
