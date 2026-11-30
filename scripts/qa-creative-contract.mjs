@@ -1,0 +1,293 @@
+#!/usr/bin/env node
+/**
+ * qa-creative-contract.mjs — ADES-Muse v1
+ *
+ * Validates a Visual Contract JSON file against the rules in
+ * schemas/visual-contract.schema.json, WITHOUT importing ajv (hand-rolled,
+ * zero dependencies). The schema file is the human-readable declaration;
+ * this script is the executable enforcement of the same rules.
+ *
+ * Every palette.contrast ratio is RECOMPUTED from the hex values using the
+ * WCAG relative-luminance formula. The recomputed ratio is the authority:
+ * a claimed ratio that disagrees with the recomputed one fails, and a pair
+ * below its size threshold (normal >= 4.5:1, large >= 3:1) fails.
+ *
+ * Usage: node scripts/qa-creative-contract.mjs <contract.json>
+ * Exit 0 only if every check passes; exit 1 otherwise.
+ */
+
+import { readFileSync } from 'node:fs';
+
+const HEX_RE = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/;
+const HERO_FRAMINGS = ['full-bleed-photo', 'immersive-image', 'editorial-asymmetric', 'text-led', 'interaction-led'];
+
+const checks = []; // { name, ok, detail }
+function check(name, ok, detail = '') {
+  checks.push({ name, ok: !!ok, detail });
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`);
+}
+
+// ---------------------------------------------------------------- WCAG colour
+/** Extract the first hex colour from a string ("#123524", "paper #F6F1E7",
+ *  "#123524 solid (darkest stop)"). Returns a normalised #RRGGBB or null.
+ *  The 6-digit alternative is tried first — otherwise "#F6F1E7" would match
+ *  as the 3-digit "#F6F" and expand to the wrong colour. */
+function normaliseHex(raw) {
+  if (typeof raw !== 'string') return null;
+  const m = raw.match(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])/);
+  if (!m) return null;
+  const hex = m[1];
+  if (hex.length === 3) return '#' + [...hex].map((c) => c + c).join('').toLowerCase();
+  return '#' + hex.toLowerCase();
+}
+
+function relativeLuminance(hex) {
+  const r = parseInt(hex.slice(1, 3), 16) / 255;
+  const g = parseInt(hex.slice(3, 5), 16) / 255;
+  const b = parseInt(hex.slice(5, 7), 16) / 255;
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+/** WCAG contrast ratio, rounded to 2 decimals. */
+function contrastRatio(hexA, hexB) {
+  const l1 = relativeLuminance(hexA);
+  const l2 = relativeLuminance(hexB);
+  const [hi, lo] = l1 >= l2 ? [l1, l2] : [l2, l1];
+  return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+}
+
+// ------------------------------------------------------------------- helpers
+function isPlainObject(v) {
+  return v !== null && typeof v === 'object' && !Array.isArray(v);
+}
+function nonEmptyString(v, min = 1) {
+  return typeof v === 'string' && v.trim().length >= min;
+}
+
+// ---------------------------------------------------------------------- main
+const [,, contractPath] = process.argv;
+if (!contractPath) {
+  console.error('Usage: node scripts/qa-creative-contract.mjs <contract.json>');
+  process.exit(2);
+}
+
+let raw;
+try {
+  raw = readFileSync(contractPath, 'utf8');
+} catch (err) {
+  console.error(`FAIL  contract file unreadable — ${err.message}`);
+  process.exit(1);
+}
+
+let c;
+try {
+  c = JSON.parse(raw);
+} catch (err) {
+  console.error(`FAIL  contract JSON does not parse — ${err.message}`);
+  process.exit(1);
+}
+if (!isPlainObject(c)) {
+  console.error('FAIL  contract must be a JSON object at the top level');
+  process.exit(1);
+}
+
+// --- required top-level fields (schema: all required, no extra keys) ---
+const REQUIRED = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
+  'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',
+  'imagery', 'interactions', 'banList', 'antiDefault', 'aestheticRisk',
+  'signatureElement', 'operatorApproval'];
+// Optional metadata fields the schema permits (schemaVersion / project /
+// brief). Anything else at the top level is a typo or a field the validator
+// does not know how to check, and fails.
+const OPTIONAL_META = ['schemaVersion', 'project', 'brief'];
+for (const f of REQUIRED) {
+  check(`field present: ${f}`, f in c);
+}
+for (const k of Object.keys(c)) {
+  check(`no unexpected top-level field: ${k}`, REQUIRED.includes(k) || OPTIONAL_META.includes(k));
+}
+
+// --- one-line fields ---
+check('thesis is one sentence (>= 10 chars)', nonEmptyString(c.thesis, 10));
+check('feeling present', nonEmptyString(c.feeling, 3));
+check('visitorJob present', nonEmptyString(c.visitorJob, 3));
+check('primaryAction present', nonEmptyString(c.primaryAction, 3));
+check('mustNotDo present', nonEmptyString(c.mustNotDo, 3));
+check('hardestConstraint present', nonEmptyString(c.hardestConstraint, 3));
+check('aestheticRisk is one justified risk (>= 10 chars)', nonEmptyString(c.aestheticRisk, 10));
+check('signatureElement present (>= 5 chars)', nonEmptyString(c.signatureElement, 5));
+
+// --- palette: tokens + contrast ---
+if (!isPlainObject(c.palette)) {
+  check('palette is an object', false);
+} else {
+  const tokens = c.palette.tokens;
+  check('palette.tokens is an array of >= 2', Array.isArray(tokens) && tokens.length >= 2);
+  if (Array.isArray(tokens)) {
+    tokens.forEach((t, i) => {
+      check(`palette.tokens[${i}] has name + role + valid hex`,
+        isPlainObject(t) && nonEmptyString(t.name) && nonEmptyString(t.role) && HEX_RE.test(t.hex ?? ''));
+    });
+    const hexes = tokens.map((t) => t?.hex).filter(Boolean);
+    check('palette.tokens hexes are unique', new Set(hexes.map((h) => h.toLowerCase())).size === hexes.length,
+      hexes.length ? '' : 'no tokens to check');
+  }
+
+  const contrast = c.palette.contrast;
+  check('palette.contrast is a non-empty array', Array.isArray(contrast) && contrast.length >= 1);
+  if (Array.isArray(contrast)) {
+    contrast.forEach((pair, i) => {
+      const label = `palette.contrast[${i}]`;
+      const base = `${label} (${pair?.text ?? '?'} on ${pair?.backgroundAsRendered ?? '?'})`;
+      if (!isPlainObject(pair)) { check(`${base} is an object`, false); return; }
+      // Colour fields may carry a name/note alongside the hex ("paper
+      // #F6F1E7", "pine #123524"). The hex is extracted and is what gets
+      // recomputed — a field with no hex at all fails.
+      const textHex = normaliseHex(pair.text);
+      const bgHex = normaliseHex(pair.background);
+      check(`${base}: text contains a hex`, textHex !== null, textHex ?? 'no hex in text field');
+      check(`${base}: background contains a hex`, bgHex !== null, bgHex ?? 'no hex in background field');
+      // backgroundAsRendered is REQUIRED and must carry a real hex. It may
+      // carry a short note in parentheses, e.g. "#2B1D12 (darkest gradient stop)".
+      const rendered = normaliseHex(pair.backgroundAsRendered);
+      check(`${base}: backgroundAsRendered present with a hex`, rendered !== null,
+        rendered ? '' : 'missing or unparseable — a token hex is not a rendered background');
+      if (rendered && bgHex) {
+        const same = rendered === bgHex;
+        check(`${base}: backgroundAsRendered ${same ? 'equals' : 'differs from'} nominal background`,
+          true, same ? 'flat background — equal is correct here' : 'rendered background stated (gradient stop / panel over photo)');
+      }
+      // size may carry a note ("large (display headline)"); the threshold
+      // comes from the leading word.
+      const sizeKind = typeof pair.size === 'string' && pair.size.startsWith('large') ? 'large'
+        : typeof pair.size === 'string' && pair.size.startsWith('normal') ? 'normal' : null;
+      check(`${base}: size starts with normal|large`, sizeKind !== null, `size=${pair.size}`);
+      const threshold = sizeKind === 'large' ? 3 : 4.5;
+      if (rendered && textHex && sizeKind) {
+        const computed = contrastRatio(textHex, rendered);
+        const claimed = typeof pair.ratio === 'number' ? pair.ratio : NaN;
+        check(`${base}: claimed ratio ${claimed} matches recomputed ${computed}`,
+          Math.abs(computed - claimed) <= 0.05,
+          `recomputed ${computed}:1 from ${textHex} on ${rendered}`);
+        check(`${base}: ratio ${computed}:1 >= ${threshold}:1 (${sizeKind})`,
+          computed >= threshold, computed >= threshold ? '' : `below WCAG AA for ${sizeKind} text`);
+        check(`${base}: pass flag matches the threshold`,
+          pair.pass === (computed >= threshold),
+          pair.pass ? 'claims pass' : 'claims fail');
+      } else {
+        check(`${base}: ratio recomputable`, false, 'bad hex in text/backgroundAsRendered or bad size');
+      }
+    });
+  }
+}
+
+// --- type ---
+if (!isPlainObject(c.type)) {
+  check('type is an object', false);
+} else {
+  check('type.families has 1–2 families',
+    Array.isArray(c.type.families) && c.type.families.length >= 1 && c.type.families.length <= 2,
+    Array.isArray(c.type.families) ? `${c.type.families.length} families` : 'not an array');
+  check('type.bodyMinPx >= 15', typeof c.type.bodyMinPx === 'number' && c.type.bodyMinPx >= 15,
+    `bodyMinPx=${c.type.bodyMinPx}`);
+  check('type.labelMinPx >= 11', typeof c.type.labelMinPx === 'number' && c.type.labelMinPx >= 11,
+    `labelMinPx=${c.type.labelMinPx}`);
+  if (isPlainObject(c.type.scale)) {
+    check('type.scale.basePx > 0', typeof c.type.scale.basePx === 'number' && c.type.scale.basePx > 0);
+    check('type.scale.ratio > 1', typeof c.type.scale.ratio === 'number' && c.type.scale.ratio > 1);
+  } else {
+    check('type.scale is an object', false);
+  }
+}
+
+// --- hero ---
+if (!isPlainObject(c.hero)) {
+  check('hero is an object', false);
+} else {
+  check('hero.framing is one of the five framings',
+    HERO_FRAMINGS.includes(c.hero.framing), `framing=${c.hero.framing}`);
+  check('hero.desktopComposition present (>= 10 chars)', nonEmptyString(c.hero.desktopComposition, 10));
+  check('hero.mobileComposition present and independent (>= 10 chars)',
+    nonEmptyString(c.hero.mobileComposition, 10));
+  check('hero.mobileComposition differs from desktopComposition',
+    c.hero.mobileComposition !== c.hero.desktopComposition,
+    c.hero.mobileComposition === c.hero.desktopComposition
+      ? 'identical to desktop — mobile must be a re-composition, not a stack'
+      : 'mobile re-composition stated');
+}
+
+// --- sections: every section needs a visualIdea ---
+if (!Array.isArray(c.sections) || c.sections.length < 1) {
+  check('sections is a non-empty array', false);
+} else {
+  c.sections.forEach((s, i) => {
+    const ok = isPlainObject(s) && nonEmptyString(s.name) && nonEmptyString(s.purpose, 3)
+      && nonEmptyString(s.visualIdea, 5);
+    check(`sections[${i}] (${s?.name ?? '?'}) has a named visualIdea`,
+      ok, ok ? `"${s.visualIdea}"` : 'a section with no idea defaults to the card grid — flagged');
+  });
+}
+
+// --- spacing ---
+if (!isPlainObject(c.spacing)) {
+  check('spacing is an object', false);
+} else {
+  check('spacing.minSideGutterPx >= 16 at <=390px',
+    typeof c.spacing.minSideGutterPx === 'number' && c.spacing.minSideGutterPx >= 16,
+    `minSideGutterPx=${c.spacing.minSideGutterPx}`);
+  check('spacing.maxLineLengthChars is a number <= 90',
+    typeof c.spacing.maxLineLengthChars === 'number' && c.spacing.maxLineLengthChars > 0
+    && c.spacing.maxLineLengthChars <= 90, `maxLineLengthChars=${c.spacing.maxLineLengthChars}`);
+}
+
+// --- imagery ---
+if (!Array.isArray(c.imagery)) {
+  check('imagery is an array', false);
+} else {
+  c.imagery.forEach((img, i) => {
+    check(`imagery[${i}] has source + rights + crop + localFile + loadEvidence`,
+      isPlainObject(img) && ['source', 'rights', 'crop', 'localFile', 'loadEvidence']
+        .every((f) => nonEmptyString(img[f])));
+  });
+}
+
+// --- interactions ---
+if (!Array.isArray(c.interactions)) {
+  check('interactions is an array', false);
+} else {
+  c.interactions.forEach((it, i) => {
+    check(`interactions[${i}] (${it?.name ?? '?'}) has purpose + expectedBehaviour + reducedMotion`,
+      isPlainObject(it) && nonEmptyString(it.name) && nonEmptyString(it.purpose, 3)
+      && nonEmptyString(it.expectedBehaviour, 3) && nonEmptyString(it.reducedMotion));
+  });
+}
+
+// --- ban list + anti-default ---
+check('banList is a non-empty array', Array.isArray(c.banList) && c.banList.length >= 1,
+  Array.isArray(c.banList) ? `${c.banList.length} bans` : 'not an array');
+if (isPlainObject(c.antiDefault)) {
+  check('antiDefault.genericDefault present (>= 10 chars)', nonEmptyString(c.antiDefault.genericDefault, 10));
+  check('antiDefault.whatChanged present (>= 10 chars)', nonEmptyString(c.antiDefault.whatChanged, 10));
+} else {
+  check('antiDefault is an object', false);
+}
+
+// --- operator approval ---
+if (!isPlainObject(c.operatorApproval)) {
+  check('operatorApproval is an object', false);
+} else {
+  check('operatorApproval.by present', nonEmptyString(c.operatorApproval.by));
+  check('operatorApproval.date is YYYY-MM-DD',
+    typeof c.operatorApproval.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.operatorApproval.date));
+  check('operatorApproval.version present', nonEmptyString(c.operatorApproval.version));
+}
+
+// -------------------------------------------------------------------- verdict
+const failed = checks.filter((x) => !x.ok);
+console.log(`\n${checks.length - failed.length}/${checks.length} checks passed.`);
+if (failed.length) {
+  console.error(`\nCONTRACT FAIL — ${failed.length} check(s) failed. Fix the contract and re-run.`);
+  process.exit(1);
+}
+console.log('\nCONTRACT PASS — the direction is machine-checkable. The operator approval on this file is the direction approval.');

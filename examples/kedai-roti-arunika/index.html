@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kedai Roti Arunika — Roti hangat, keluar oven 07.00</title>
+<meta name="description" content="Kedai roti artisan di Jl. Braga No. 27, Bandung. Buka Selasa–Minggu 07.00–18.00, Senin tutup. Pre-order hari yang sama sebelum 10.00, ambil di toko.">
+<style>
+  :root{
+    --pine:#123524; --pine-soft:#1B4636; --paper:#F6F1E7; --ink:#1C2B23;
+    --amber:#F2B705; --amber-deep:#7A5C00; --sage:#A9C7A8; --cream-dim:#D8D2C4;
+    --gutter:20px; --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--pine);color:var(--paper);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.6}
+  h1,h2,h3{line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:-.02em;font-weight:900}
+  p{margin:0 0 1em}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:3px;box-shadow:0 0 0 5px var(--pine)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:var(--pine);font-weight:800;padding:12px 18px;z-index:100;text-transform:uppercase;font-size:14px}
+  .skip:focus{left:12px;top:12px;position:fixed}
+
+  /* Demo strip — persistent, sticky */
+  .strip{background:var(--amber);color:var(--pine);font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:8px var(--gutter)}
+
+  /* Header */
+  header.site{position:sticky;top:0;z-index:50;background:var(--pine);border-bottom:2px solid var(--pine-soft)}
+  .head-in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:16px;padding-bottom:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand b{font-size:24px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+  .brand small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);font-weight:700}
+  nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto}
+  nav a{display:inline-block;padding:10px 2px;font-weight:700;font-size:15px;text-decoration:none;color:var(--paper)}
+  nav a:hover{color:var(--amber)}
+  .cta{background:var(--amber);color:var(--pine);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:64px 0 0}
+  .kicker{color:var(--sage);font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+  .hero h1{font-size:clamp(44px,8vw,96px);margin:18px 0 8px}
+  .hero h1 .line{display:block}
+  .hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-top:8px}
+  .hero-time .big{font-size:clamp(64px,14vw,150px);font-weight:900;letter-spacing:-.03em;color:var(--amber);line-height:.9}
+  .hero-time .unit{font-size:clamp(20px,3vw,30px);font-weight:900;text-transform:uppercase;color:var(--paper)}
+  .hero-sub{max-width:56ch;color:var(--sage);font-size:18px}
+  .status{display:inline-block;margin-top:18px;background:var(--pine-soft);border:2px solid var(--amber);color:var(--amber);font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.05em;padding:10px 16px;border-radius:999px}
+  .hero-cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .hero-cta .ghost{border:2px solid var(--paper);color:var(--paper);font-weight:800;text-transform:uppercase;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none}
+  .hero-facts{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--cream-dim);font-size:15px}
+  .hero-facts b{color:var(--paper)}
+  .glow{position:absolute;right:24px;bottom:0;width:380px;height:190px;opacity:.55;pointer-events:none}
+
+  /* Price ticker — signature element */
+  .ticker{background:var(--amber);color:var(--pine);overflow:hidden;white-space:nowrap;padding:12px 0;margin-top:48px}
+  .ticker-track{display:inline-block;animation:tick 32s linear infinite;font-weight:900;font-size:17px;letter-spacing:.02em;text-transform:uppercase}
+  .ticker-track span{padding:0 18px}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .ticker-track{animation:none;white-space:normal}
+  }
+
+  /* Sections */
+  section{padding:72px 0}
+  .sec-label{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+  section h2{font-size:clamp(30px,4.5vw,44px);margin:12px 0 10px}
+  .sec-intro{max-width:62ch;margin-bottom:36px}
+
+  /* Menu — paper band, price board rows (not a ledger, not cards) */
+  .menu{background:var(--paper);color:var(--ink)}
+  .menu .sec-label{color:var(--amber-deep)}
+  .menu-group{font-size:13px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-deep);border-top:4px solid var(--amber);padding-top:14px;margin:36px 0 6px}
+  .menu-row{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:baseline;border-top:2px solid var(--pine);padding:18px 0}
+  .menu-row h3{font-size:19px;color:var(--pine);text-transform:none}
+  .menu-row p{margin:4px 0 0;font-size:15px;color:var(--ink);max-width:52ch}
+  .price{font-size:30px;font-weight:900;letter-spacing:-.02em;color:var(--pine);white-space:nowrap}
+  .price small{font-size:14px;font-weight:700;color:var(--amber-deep)}
+  .paket{margin-top:36px;background:var(--pine);color:var(--paper);padding:28px}
+  .paket h3{font-size:22px;color:var(--paper)}
+  .paket p{color:var(--sage);margin:8px 0 0;max-width:60ch}
+  .paket .price{color:var(--amber);font-size:38px}
+  .paket .price small{color:var(--sage)}
+  .paket-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+
+  /* Steps — numbered rule-strip on pine */
+  .steps{background:var(--pine)}
+  .steps .sec-label{color:var(--amber)}
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:4px solid var(--amber);padding-top:28px}
+  .step-num{font-size:56px;font-weight:900;letter-spacing:-.03em;color:var(--amber);line-height:1}
+  .step h3{font-size:17px;color:var(--paper);margin:12px 0 6px;text-transform:none}
+  .steps-close{margin-top:28px;color:var(--sage);max-width:62ch}
+  .step p{color:var(--sage);font-size:15px;margin:0}
+  .step p b{color:var(--paper)}
+
+  /* Hours — timetable on pine-soft */
+  .hours{background:var(--pine-soft)}
+  .hours .sec-label{color:var(--amber)}
+  .timetable{border-top:2px solid rgba(246,241,231,.25);margin-top:24px}
+  .t-row{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(246,241,231,.25)}
+  .t-row .day{font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--sage)}
+  .t-row .time{font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:-.02em;color:var(--paper);font-variant-numeric:tabular-nums}
+  .t-row.closed .time{color:var(--amber)}
+  .t-row.closed .time s{color:var(--cream-dim);font-weight:700;font-size:.6em;margin-right:12px}
+  .hours-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px}
+  .address-block h3{font-size:22px;color:var(--paper);margin-bottom:12px}
+  .address-block p{color:var(--sage)}
+  .address-block p b{color:var(--paper)}
+
+  /* Form — paper band, editorial two columns */
+  .order{background:var(--paper);color:var(--ink)}
+  .order .sec-label{color:var(--amber-deep)}
+  .order-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+  .order-rules h3{font-size:19px;color:var(--pine);margin-bottom:12px}
+  .order-rules ul{margin:0 0 1em;padding-left:20px}
+  .order-rules li{margin-bottom:8px}
+  .demo-note{border-left:4px solid var(--amber);background:#FFF8E1;padding:14px 16px;font-size:15px;color:var(--ink)}
+  form{background:#fff;border:2px solid var(--pine);padding:28px}
+  form h3{font-size:20px;color:var(--pine);margin-bottom:18px}
+  .field{margin-bottom:18px}
+  label{display:block;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--pine);margin-bottom:6px}
+  form label{text-transform:none;letter-spacing:0}
+  .mini-hours{margin-top:24px;border-top:2px solid var(--pine);padding-top:16px}
+  .mini-hours h3{font-size:16px;color:var(--pine);margin-bottom:10px;text-transform:none}
+  .mini-hours p{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;font-size:15px;color:var(--ink)}
+  .mini-hours p b{color:var(--pine)}
+  input[type="text"],input[type="date"],select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--pine);border-radius:6px;padding:12px}
+  .item-row{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;border-top:2px solid var(--pine);padding:14px 0}
+  .item-row .iname{font-weight:800;color:var(--pine);text-transform:none;font-size:15px}
+  .item-row .iprice{font-size:14px;color:var(--amber-deep);font-weight:700}
+  .stepper{display:flex;align-items:center;gap:10px}
+  .stepper button{width:44px;height:44px;font-size:22px;font-weight:900;background:var(--pine);color:var(--paper);border:2px solid var(--pine);border-radius:6px;cursor:pointer}
+  .stepper button:hover{background:var(--amber);color:var(--pine);border-color:var(--amber)}
+  .qty{min-width:28px;text-align:center;font-weight:900;font-size:18px;color:var(--pine)}
+  .total-row{display:flex;justify-content:space-between;align-items:baseline;border-top:4px solid var(--pine);padding-top:16px;margin-top:8px}
+  .total-row .t-label{font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--pine)}
+  .total-row .t-value{font-size:32px;font-weight:900;color:var(--pine)}
+  .submit{width:100%;background:var(--pine);color:var(--paper);border:2px solid var(--pine);font:inherit;font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.04em;padding:16px;border-radius:6px;cursor:pointer;margin-top:20px}
+  .submit:hover{background:var(--amber);color:var(--pine);border-color:var(--amber)}
+  .error-panel{display:none;background:#FDECEA;border:2px solid #B3261E;color:#7A1F1A;padding:16px 18px;margin-bottom:20px;border-radius:6px}
+  .error-panel.show{display:block}
+  .error-panel h4{margin:0 0 8px;font-size:16px;text-transform:uppercase;letter-spacing:.04em}
+  .error-panel ul{margin:0;padding-left:20px}
+  .confirm-box{display:none;background:var(--pine);color:var(--paper);padding:20px;margin-top:20px;border-radius:6px}
+  .confirm-box.show{display:block}
+  .confirm-box h4{margin:0 0 10px;color:var(--amber);font-size:18px;text-transform:uppercase}
+  .confirm-box p{color:var(--paper);margin:0 0 8px}
+  .confirm-box .demo{color:var(--sage);font-size:14px}
+
+  /* Footer */
+  footer{background:var(--pine);padding:0 0 48px}
+  .foot-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;padding-top:48px}
+  .foot-grid h3{font-size:16px;color:var(--paper);margin-bottom:12px}
+  .foot-grid p,.foot-grid li{color:var(--cream-dim);font-size:15px}
+  .foot-grid ul{list-style:none;margin:0;padding:0}
+  .foot-grid li{margin-bottom:6px}
+  .disclaimer{margin-top:40px;border-top:1px solid rgba(246,241,231,.25);padding-top:20px;color:var(--cream-dim);font-size:13px}
+  .disclaimer b{color:var(--paper)}
+
+  @media (max-width:860px){
+    .steps-grid{grid-template-columns:1fr 1fr}
+    .hours-grid,.order-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    section{padding:56px 0}
+    .steps-grid{grid-template-columns:1fr}
+    .step{border-left:4px solid var(--amber);padding-left:16px}
+    .steps-grid{border-top:0}
+    .hero{padding-top:44px}
+    .glow{display:none}
+    .head-in{flex-wrap:wrap}
+    .head-in .brand{flex:1 1 100%}
+    .head-in nav{margin-left:0;flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;gap:6px 14px}
+    .head-in nav a{white-space:nowrap;flex-shrink:0;font-size:14px;padding:11px 2px}
+    .head-in .cta{margin-left:auto}
+    .menu-row{grid-template-columns:1fr}
+    .price{font-size:26px}
+    form{padding:20px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke konten utama</a>
+<header class="site">
+  <div class="strip">ADES BENCHMARK — DEMO, BUKAN SITUS NYATA · Kedai Roti Arunika adalah bisnis fiktif untuk keperluan evaluasi</div>
+  <div class="wrap head-in">
+    <a class="brand" href="#utama">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#F2B705"/><path d="M10 24c2-6 6-9 10-9s8 3 10 9H10z" fill="#123524"/><path d="M14 20l3-3M20 18v-4M26 20l-3-3" stroke="#F2B705" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+      <span><b>Arunika</b><small>Kedai Roti &amp; Kopi · Braga</small></span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a href="#menu">Menu &amp; Harga</a>
+      <a href="#cara">Cara Pre-order</a>
+      <a href="#jam">Jam &amp; Lokasi</a>
+    </nav>
+    <a class="cta" href="#pesan">Pre-order</a>
+  </div>
+</header>
+
+<main id="utama" tabindex="-1">
+  <!-- HERO: typographic oven-glow, editorial-asymmetric, no two-column split -->
+  <section class="hero" aria-labelledby="hero-title" style="padding-top:64px">
+    <svg class="glow" viewBox="0 0 380 190" aria-hidden="true"><circle cx="190" cy="62" r="28" fill="#F2B705"/><path d="M0 190 A190 190 0 0 1 380 190 Z" fill="#F2B705" opacity="0.28"/><path d="M40 190 A150 150 0 0 1 340 190 Z" fill="#F2B705" opacity="0.35"/></svg>
+    <div class="wrap">
+      <p class="kicker">Toko roti artisan · Jl. Braga, Bandung</p>
+      <h1 id="hero-title">
+        <span class="line">Roti hangat,</span>
+        <span class="line">keluar oven</span>
+      </h1>
+      <div class="hero-time" aria-label="Oven pertama keluar pukul 07.00 WIB">
+        <span class="big">07.00</span><span class="unit">WIB · setiap pagi</span>
+      </div>
+      <p class="hero-sub">Sourdough, croissant, dan kopi tubruk — dipanggang pagi ini di toko, habis hari ini. Datang, duduk di 24 kursi kami, atau pesan dulu dan ambil di toko.</p>
+      <p><span class="status" id="statusPill" role="status">Memeriksa jam buka…</span></p>
+      <div class="hero-cta">
+        <a class="cta" href="#pesan">Pre-order hari ini</a>
+        <a class="ghost" href="#menu">Lihat menu &amp; harga</a>
+      </div>
+      <p class="hero-facts"><span>Buka <b>Selasa–Minggu, 07.00–18.00</b></span><span><b>Senin tutup</b></span><span><b>24 kursi</b> dine-in</span></p>
+    </div>
+    <div class="ticker" aria-label="Daftar harga Kedai Roti Arunika">
+      <span class="ticker-track" id="tickerTrack"></span>
+    </div>
+  </section>
+
+  <!-- MENU: paper price-board rows — not a card grid, not a dotted-leader ledger -->
+  <section class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <p class="sec-label">Harga jujur, di depan</p>
+      <h2 id="menu-title">Menu &amp; Harga</h2>
+      <p class="sec-intro">Semua harga tercantum di bawah. Tidak ada menu lain — yang kami buat setiap hari hanya ini, dan kami membuatnya dengan sungguh-sungguh.</p>
+
+      <p class="menu-group">Roti — dipanggang pagi, dijual sampai habis</p>
+      <div class="menu-row"><div><h3>Sourdough</h3><p>Fermentasi alami, kulit renyah, isi lembut. Dijual per loaf.</p></div><p class="price">Rp45.000 <small>/ loaf</small></p></div>
+      <div class="menu-row"><div><h3>Croissant mentega</h3><p>Berlapis, renyah di luar, lembut di dalam.</p></div><p class="price">Rp22.000 <small>/ pcs</small></p></div>
+      <div class="menu-row"><div><h3>Cinnamon roll</h3><p>Kayu manis, gula palem, glaze tipis.</p></div><p class="price">Rp25.000 <small>/ pcs</small></p></div>
+      <div class="menu-row"><div><h3>Roti cokelat</h3><p>Isi cokelat, roti lembut.</p></div><p class="price">Rp18.000 <small>/ pcs</small></p></div>
+
+      <p class="menu-group">Kopi — diseduh di tempat, diminum di tempat</p>
+      <div class="menu-row"><div><h3>Kopi tubruk</h3><p>Kopi hitam pekat, cara lama.</p></div><p class="price">Rp15.000 <small>/ gelas</small></p></div>
+      <div class="menu-row"><div><h3>Kopi susu</h3><p>Espresso, susu segar, gula aren.</p></div><p class="price">Rp20.000 <small>/ gelas</small></p></div>
+
+      <div class="paket">
+        <div class="paket-row">
+          <div>
+            <p class="sec-label" style="color:var(--amber)">Paket sarapan</p>
+            <h3>Paket Sarapan Arunika</h3>
+            <p>Roti pilihan + telur + kopi susu. Satu paket, satu harga, untuk pagi yang tidak mau ribet.</p>
+          </div>
+          <p class="price">Rp55.000 <small>/ paket</small></p>
+        </div>
+      </div>
+      <p style="margin-top:16px;font-size:15px">Pembayaran di toko saat pengambilan. Menu dapat habis sebelum pukul 18.00 — pre-order adalah cara paling aman.</p>
+    </div>
+  </section>
+
+  <!-- STEPS: numbered rule-strip, not cards -->
+  <section class="steps" id="cara" aria-labelledby="cara-title">
+    <div class="wrap">
+      <p class="sec-label">Empat langkah, tanpa antre panjang</p>
+      <h2 id="cara-title">Cara Pre-order</h2>
+      <p class="sec-intro" style="color:var(--sage)">Pesan sebelum pukul 10.00 di hari yang sama, lalu ambil sendiri di toko. Kami tidak melayani delivery.</p>
+      <div class="steps-grid">
+        <div class="step"><p class="step-num">01</p><h3>Pilih menu</h3><p>Lihat daftar harga di atas dan tentukan <b>roti dan kopi</b> yang Anda mau.</p></div>
+        <div class="step"><p class="step-num">02</p><h3>Pesan sebelum 10.00</h3><p>Isi formulir pre-order di bawah <b>sebelum pukul 10.00</b> di hari yang sama.</p></div>
+        <div class="step"><p class="step-num">03</p><h3>Kami siapkan</h3><p>Pesanan Anda dipanggang dan disiapkan <b>di kedai</b> pada hari itu juga.</p></div>
+        <div class="step"><p class="step-num">04</p><h3>Ambil di toko</h3><p>Datang ke <b>Jl. Braga No. 27</b> dan ambil pesanan Anda. Pembayaran di tempat.</p></div>
+      </div>
+      <p class="steps-close">Selesai — datang ke Jl. Braga No. 27 sebelum 18.00 dan pesanan Anda sudah menunggu.</p>
+    </div>
+  </section>
+
+  <!-- HOURS: timetable, Monday TUTUP in amber -->
+  <section class="hours" id="jam" aria-labelledby="jam-title">
+    <div class="wrap">
+      <div class="hours-grid">
+        <div>
+          <p class="sec-label">Kapan dan di mana</p>
+          <h2 id="jam-title">Jam &amp; Lokasi</h2>
+          <div class="timetable">
+            <div class="t-row"><span class="day">Selasa – Jumat</span><span class="time">07.00 – 18.00</span></div>
+            <div class="t-row"><span class="day">Sabtu – Minggu</span><span class="time">07.00 – 18.00</span></div>
+            <div class="t-row closed"><span class="day">Senin</span><span class="time"><s>07.00 – 18.00</s> Tutup</span></div>
+          </div>
+          <p style="margin-top:20px;color:var(--sage)">Status buka/tutup di bagian atas halaman dihitung otomatis dari jam perangkat Anda, berdasarkan jam di atas.</p>
+        </div>
+        <div class="address-block">
+          <svg width="120" height="60" viewBox="0 0 120 60" aria-hidden="true"><path d="M0 60 A60 60 0 0 1 120 60 Z" fill="#F2B705" opacity="0.35"/><circle cx="60" cy="22" r="10" fill="#F2B705"/></svg>
+          <h3>Kedai Roti Arunika</h3>
+          <p><b>Jl. Braga No. 27, Bandung</b><br>Di kawasan Braga, dekat pusat kota.</p>
+          <p><b>Dine-in 24 kursi</b><br>Tempat duduk di dalam kedai untuk 24 orang.</p>
+          <p><b>Tanpa delivery</b><br>Kami tidak mengantar. Pesanan diambil di toko.</p>
+          <p>Ilustrasi (SVG): matahari pagi di atas kedai Arunika, Jl. Braga. Bukan foto asli.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM: multi-item steppers, live total, day-aware, visible errors -->
+  <section class="order" id="pesan" aria-labelledby="pesan-title">
+    <div class="wrap">
+      <p class="sec-label">Pesan dulu, ambil nanti</p>
+      <h2 id="pesan-title">Formulir Pre-order</h2>
+      <p class="sec-intro">Isi formulir ini untuk pre-order hari yang sama (sebelum 10.00). Pesanan diambil di toko.</p>
+      <div class="order-grid">
+        <div class="order-rules">
+          <h3>Aturan pre-order</h3>
+          <ul>
+            <li>Pre-order hari yang sama diterima <b>sebelum pukul 10.00</b>.</li>
+            <li>Pengambilan <b>07.00–18.00</b>, Selasa–Minggu. <b>Senin tutup.</b></li>
+            <li>Pembayaran di toko saat pengambilan.</li>
+            <li>Tidak ada layanan antar.</li>
+          </ul>
+          <p class="demo-note"><b>Demo:</b> formulir ini hanya simulasi. Tidak ada data yang dikirim ke mana pun — menekan tombol hanya menampilkan ringkasan pesanan Anda di halaman ini.</p>
+          <div class="mini-hours">
+            <h3>Jam pengambilan</h3>
+            <p><span>Selasa – Jumat</span><b>07.00 – 18.00</b></p>
+            <p><span>Sabtu – Minggu</span><b>07.00 – 18.00</b></p>
+            <p><span>Senin</span><b>Tutup</b></p>
+          </div>
+        </div>
+        <form id="orderForm" novalidate>
+          <h3>Pre-order Anda</h3>
+          <div class="error-panel" id="errorPanel" role="alert" tabindex="-1">
+            <h4>Belum lengkap</h4>
+            <ul id="errorList"></ul>
+          </div>
+          <div class="field">
+            <label for="nama">Nama Anda</label>
+            <input type="text" id="nama" name="nama" placeholder="cth: Ratna" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="tanggal">Tanggal ambil</label>
+            <input type="date" id="tanggal" name="tanggal">
+            <p style="font-size:14px;color:var(--amber-deep);margin:6px 0 0">Kami tutup hari Senin.</p>
+          </div>
+          <div class="field">
+            <label for="jamAmbil">Jam pengambilan</label>
+            <select id="jamAmbil" name="jam">
+              <option value="">Pilih jam…</option>
+              <option>07.00</option><option>08.00</option><option>09.00</option><option>10.00</option>
+              <option>11.00</option><option>12.00</option><option>13.00</option><option>14.00</option>
+              <option>15.00</option><option>16.00</option><option>17.00</option><option>18.00</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Pilih menu &amp; jumlah</label>
+            <div id="items"></div>
+          </div>
+          <div class="total-row"><span class="t-label">Total bayar di toko</span><span class="t-value" id="totalValue" aria-live="polite">Rp0</span></div>
+          <button class="submit" type="submit">Kirim Pre-order (Demo)</button>
+          <div class="confirm-box" id="confirmBox" tabindex="-1">
+            <h4>Pesanan dicatat (demo)</h4>
+            <div id="confirmText"></div>
+            <p class="demo">Demo saja — menekan tombol ini tidak mengirim data ke mana pun dan tidak membuat pesanan sungguhan.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Kedai Roti Arunika</h3>
+        <p>Kedai roti &amp; kopi artisan di Jl. Braga, Bandung. Roti segar setiap pagi, kopi diseduh di tempat.</p>
+      </div>
+      <div>
+        <h3>Jam buka</h3>
+        <ul><li>Selasa – Minggu: 07.00 – 18.00</li><li>Senin: Tutup</li><li>Dine-in 24 kursi · Ambil di toko — tanpa delivery</li></ul>
+      </div>
+      <div>
+        <h3>Lokasi</h3>
+        <ul><li>Jl. Braga No. 27, Bandung</li><li>Pre-order hari yang sama sebelum 10.00</li><li>Pembayaran di toko</li></ul>
+      </div>
+    </div>
+    <p class="disclaimer"><b>ADES BENCHMARK — DEMO, BUKAN SITUS NYATA.</b> Kedai Roti Arunika adalah bisnis fiktif yang dibuat untuk keperluan benchmark. Semua gambar adalah ilustrasi SVG/CSS, bukan foto asli. Tidak ada testimoni, rating, nomor WhatsApp, atau layanan tambahan yang ditampilkan. Formulir pre-order adalah demo: tidak ada data yang dikirim atau disimpan.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var ITEMS=[
+    {id:"sourdough",name:"Sourdough",price:45000,unit:"loaf"},
+    {id:"croissant",name:"Croissant mentega",price:22000,unit:"pcs"},
+    {id:"cinnamon",name:"Cinnamon roll",price:25000,unit:"pcs"},
+    {id:"cokelat",name:"Roti cokelat",price:18000,unit:"pcs"},
+    {id:"tubruk",name:"Kopi tubruk",price:15000,unit:"gelas"},
+    {id:"susu",name:"Kopi susu",price:20000,unit:"gelas"},
+    {id:"paket",name:"Paket Sarapan Arunika",price:55000,unit:"paket"}
+  ];
+  var fmt=function(n){return "Rp"+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");};
+  var qty={}; ITEMS.forEach(function(it){qty[it.id]=0;});
+
+  /* Price ticker — signature element, content duplicated for a seamless loop */
+  var tickItems=ITEMS.map(function(it){return it.name.toUpperCase()+" "+fmt(it.price);}).join("  ·  ")+"  ·  ";
+  var tickHtml="<span>"+tickItems+"</span><span aria-hidden=\"true\">"+tickItems+"</span>";
+  document.getElementById("tickerTrack").innerHTML=tickHtml;
+
+  /* Open/closed pill — same rules the form enforces (Tue–Sun 07.00–18.00, Monday closed) */
+  var now=new Date(), day=now.getDay(), mins=now.getHours()*60+now.getMinutes();
+  var pill=document.getElementById("statusPill");
+  if(day===1){ pill.textContent="Tutup hari ini (Senin) — buka kembali Selasa 07.00"; }
+  else if(mins<420){ pill.textContent="Belum buka — buka hari ini 07.00"; }
+  else if(mins<1080){ pill.textContent="Buka sekarang — sampai 18.00"; }
+  else { pill.textContent="Sudah tutup hari ini — buka besok 07.00"; }
+
+  /* Multi-item steppers + live total */
+  var itemsEl=document.getElementById("items");
+  var totalEl=document.getElementById("totalValue");
+  function renderTotal(){
+    var total=0;
+    ITEMS.forEach(function(it){ total+=qty[it.id]*it.price; });
+    totalEl.textContent=fmt(total);
+  }
+  ITEMS.forEach(function(it){
+    var row=document.createElement("div"); row.className="item-row";
+    var left=document.createElement("div");
+    var nm=document.createElement("div"); nm.className="iname"; nm.textContent=it.name;
+    var pr=document.createElement("div"); pr.className="iprice"; pr.textContent=fmt(it.price)+" / "+it.unit;
+    left.appendChild(nm); left.appendChild(pr);
+    var st=document.createElement("div"); st.className="stepper";
+    var minus=document.createElement("button"); minus.type="button"; minus.textContent="−"; minus.setAttribute("aria-label","Kurangi "+it.name);
+    var q=document.createElement("span"); q.className="qty"; q.textContent="0"; q.setAttribute("aria-label","Jumlah "+it.name);
+    var plus=document.createElement("button"); plus.type="button"; plus.textContent="+"; plus.setAttribute("aria-label","Tambah "+it.name);
+    minus.addEventListener("click",function(){ if(qty[it.id]>0){qty[it.id]--; q.textContent=qty[it.id]; renderTotal();} });
+    plus.addEventListener("click",function(){ if(qty[it.id]<10){qty[it.id]++; q.textContent=qty[it.id]; renderTotal();} });
+    st.appendChild(minus); st.appendChild(q); st.appendChild(plus);
+    row.appendChild(left); row.appendChild(st);
+    itemsEl.appendChild(row);
+  });
+
+  /* Date input: no past dates */
+  var dateInput=document.getElementById("tanggal");
+  var today=new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+  dateInput.min=today.toISOString().split("T")[0];
+
+  /* Submit: visible error list, Monday rejection, demo-only confirmation */
+  var form=document.getElementById("orderForm");
+  var errorPanel=document.getElementById("errorPanel");
+  var errorList=document.getElementById("errorList");
+  var confirmBox=document.getElementById("confirmBox");
+  var confirmText=document.getElementById("confirmText");
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    confirmBox.classList.remove("show");
+    var errors=[];
+    var nama=document.getElementById("nama").value.trim();
+    var tanggal=dateInput.value;
+    var jam=document.getElementById("jamAmbil").value;
+    var chosen=ITEMS.filter(function(it){return qty[it.id]>0;});
+    if(!nama) errors.push("Nama pemesan belum diisi.");
+    if(!tanggal) errors.push("Tanggal ambil belum dipilih.");
+    var pickedDate=null;
+    if(tanggal){
+      pickedDate=new Date(tanggal+"T12:00:00");
+      if(pickedDate.getDay()===1) errors.push("Kami tutup hari Senin — pilih hari lain.");
+    }
+    if(!jam) errors.push("Jam pengambilan belum dipilih.");
+    if(chosen.length===0) errors.push("Pilih minimal satu menu dan jumlahnya.");
+    if(errors.length){
+      errorList.innerHTML="";
+      errors.forEach(function(msg){ var li=document.createElement("li"); li.textContent=msg; errorList.appendChild(li); });
+      errorPanel.classList.add("show");
+      errorPanel.focus();
+      return;
+    }
+    errorPanel.classList.remove("show");
+    var total=0; chosen.forEach(function(it){total+=qty[it.id]*it.price;});
+    var dateStr=pickedDate.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    var lines=chosen.map(function(it){return qty[it.id]+" × "+it.name+" — "+fmt(qty[it.id]*it.price);});
+    confirmText.innerHTML="";
+    var p1=document.createElement("p"); p1.textContent=nama+" — ambil "+dateStr+" pukul "+jam+" di Jl. Braga No. 27.";
+    var p2=document.createElement("p"); p2.textContent=lines.join("; ")+".";
+    var p3=document.createElement("p"); p3.innerHTML="<b>Total bayar di toko: "+fmt(total)+"</b>";
+    confirmText.appendChild(p1); confirmText.appendChild(p2); confirmText.appendChild(p3);
+    confirmBox.classList.add("show");
+    confirmBox.focus();
+  });
+})();
+</script>
+</body>
+</html>
