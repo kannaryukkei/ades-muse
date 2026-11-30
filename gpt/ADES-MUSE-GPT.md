@@ -90,7 +90,7 @@ Open the built file in your browser/viewer and check it live. A code read is not
 - **Widths:** 320, 390, 768, 1024, 1280, 1440. At each: horizontal overflow (inner vs scroll width), console errors, failed requests, external requests.
 - **Contrast:** measure every text colour against its background **as rendered** (see Step 3). List passes and failures with ratios.
 - **Layout:** side gutter at 390px (>= 16px for brand, kicker, H1), overlapping text, touch targets >= 44px, line length.
-- **Form/interactions:** drive them with real inputs. Empty submit (expect a visible error, never silence), invalid input, the edge state the brief implies (closed day, deadline, invalid time), multi-item totals (compute them by hand and compare).
+- **Form/interactions:** drive them with real inputs. Check empty and invalid submission where the form defines those constraints. Test every project-specific critical state stated in the approved brief (for example, a closed day, deadline, availability rule, or calculated total) — only when that rule actually exists. The interface must agree with its own claims.
 - **Keyboard:** tab through every focusable element. Count them, note the order, check the focus outline is visible, check the skip link moves **focus** to main (not just the view).
 - **Facts:** every price, hour, address and claim on the page against the brief. Flag anything invented, including soft copy (scarcity claims, "near the city centre", flavour descriptions presented as fact).
 
@@ -107,8 +107,8 @@ Return, in this order:
 2. The Visual Contract (as written in Step 3, with any changes made during correction rounds marked).
 3. The QA evidence: widths checked, contrast pairs (pass/fail with ratios), form inputs and outputs (exact), keyboard walk (count, order, skip-link result), screenshots at 390 and 1440.
 4. An honest **NOT VERIFIED** list: everything you did not test (screen reader, real device, per-image rights, anything your tools could not do). Never claim a check you did not run.
-5. A self-score against the 10 dimensions in `docs/what-ten-looks-like.md` (if you have that file; otherwise use: visual quality, creative differentiation, direction-to-implementation fidelity, business usefulness, responsive art direction, functional quality, architecture, accessibility/performance/security, workflow efficiency, research). Score from the evidence, not from the build. Expect 7–8 on visual quality for a good build, not 10.
-6. One question for the operator: the single decision only they can make (usually: does this direction feel right for the business, or does it need warmth, or a different voice?).
+5. A concise evidence-led review: what works, the most important remaining defects, and every NOT VERIFIED item. Do not invent a numeric quality score or claim that automated checks can judge taste.
+6. One question for the operator: the single decision only they can make (usually whether the direction feels right for the business or needs a material change).
 
 ## Evidence vocabulary (use these words, nothing else)
 

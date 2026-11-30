@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "project": "ADES-Muse validator fixture",
+  "thesis": "A neutral fixture exists only to exercise the contract validator.",
+  "feeling": "Clear and calm",
+  "visitorJob": "Understand the purpose of this synthetic QA input",
+  "primaryAction": "Read the neutral fixture",
+  "mustNotDo": "Pretend this fixture is a client website",
+  "hardestConstraint": "It must contain no project-specific visual decisions",
+  "palette": {
+    "tokens": [
+      {
+        "name": "Ink",
+        "hex": "#000000",
+        "role": "Text"
+      },
+      {
+        "name": "Paper",
+        "hex": "#FFFFFF",
+        "role": "Background"
+      }
+    ],
+    "contrast": [
+      {
+        "text": "#000000",
+        "background": "#FFFFFF",
+        "backgroundAsRendered": "#FFFFFF",
+        "ratio": 1,
+        "size": "normal",
+        "pass": false
+      }
+    ]
+  },
+  "type": {
+    "families": [
+      "Arial"
+    ],
+    "scale": {
+      "basePx": 16,
+      "ratio": 1.25,
+      "clamp": {}
+    },
+    "bodyMinPx": 16,
+    "labelMinPx": 12
+  },
+  "hero": {
+    "framing": "text-led",
+    "desktopComposition": "A simple heading above a short explanatory line.",
+    "mobileComposition": "The heading and explanatory line are centered in a narrow single-column composition."
+  },
+  "sections": [
+    {
+      "name": "Purpose",
+      "purpose": "Identify the file as a tooling test input.",
+      "visualIdea": "A plain text block with a clear heading."
+    }
+  ],
+  "spacing": {
+    "minSideGutterPx": 24,
+    "maxLineLengthChars": 70
+  },
+  "imagery": [],
+  "interactions": [],
+  "banList": [
+    "No client identity",
+    "No decorative template system"
+  ],
+  "antiDefault": {
+    "genericDefault": "A complete fake business website with invented brand styling.",
+    "whatChanged": "The fixture is intentionally plain and contains no business-specific design."
+  },
+  "aestheticRisk": "The fixture is visually unremarkable by design.",
+  "signatureElement": "No signature element; this is test data only.",
+  "operatorApproval": {
+    "by": "Fixture",
+    "date": "2026-12-01",
+    "version": "fixture-1"
+  }
+}

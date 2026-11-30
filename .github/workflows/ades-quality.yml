@@ -1,8 +1,10 @@
-﻿name: ADES quality
+name: ADES quality
 
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   quality:
@@ -14,12 +16,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npx playwright install --with-deps chromium
-      - run: npm run qa:contract
-      - run: npm run qa:site
+      - run: npm run qa
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qa
-          path: examples/kedai-roti-arunika/qa/
+          name: ades-tooling-qa
+          path: tests/fixtures/qa-site/qa/
           if-no-files-found: warn

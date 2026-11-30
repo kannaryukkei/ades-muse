@@ -1,1 +1,23 @@
-{"description":"ADES-Muse v1 — one AI, one brief, one direction, one build, with a machine-checkable Visual Contract and rendered QA. Free, no API keys, no paid services.","devDependencies":{"axe-core":"4.14.1","playwright":"1.65.1"},"engines":{"node":">=20"},"license":"MIT","name":"ades-muse","private":false,"scripts":{"qa":"node scripts/qa-creative-contract.mjs examples/kedai-roti-arunika/visual-contract.json && node scripts/qa-site.mjs examples/kedai-roti-arunika","qa:contract":"node scripts/qa-creative-contract.mjs examples/kedai-roti-arunika/visual-contract.json","qa:site":"node scripts/qa-site.mjs examples/kedai-roti-arunika","refs":"node scripts/reference-inspector.mjs","test":"node --test"},"type":"module","version":"1.0.0"}
+{
+  "description": "ADES-Muse v1 — one AI, one brief, one direction, one build, with a machine-checkable Visual Contract and rendered QA. Free, no API keys, no paid services.",
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.65.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "ades-muse",
+  "private": false,
+  "scripts": {
+    "qa": "npm run qa:fixture",
+    "qa:fixture": "npm run qa:contract -- tests/fixtures/valid-visual-contract.json && npm run qa:site -- tests/fixtures/qa-site",
+    "qa:contract": "node scripts/qa-creative-contract.mjs",
+    "qa:site": "node scripts/qa-site.mjs",
+    "refs": "node scripts/reference-inspector.mjs",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

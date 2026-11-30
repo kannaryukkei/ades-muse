@@ -45,7 +45,7 @@ Name **one justified aesthetic risk** and **one signature element**. One of each
 
 ## Step 4 — Write the Visual Contract
 
-Write the one-page Visual Contract. The schema is in `schemas/visual-contract.schema.json`; the worked example is `examples/kedai-roti-arunika/visual-contract.json`. It contains:
+Write the one-page Visual Contract. The schema is in `schemas/visual-contract.schema.json`. Create one `visual-contract.json` in the website project's repository; do not use a preloaded design example. It contains:
 
 - The thesis and the feeling, the visitor's job, the primary action, what the site must not do, the hardest constraint.
 - The palette as tokens, with **every text contrast ratio pre-computed against the background as rendered** — the darkest gradient stop, or the panel plus its opacity over the photo. A flat token table is not enough; the background as rendered is the background the visitor sees.
@@ -58,7 +58,7 @@ Write the one-page Visual Contract. The schema is in `schemas/visual-contract.sc
 - The ban list, the anti-default statement (what the generic default would have been, what changed), the aesthetic risk, the signature element.
 - The operator's approval: who, when, which version.
 
-Check it before anyone builds from it: `npm run qa:contract`. It validates the schema, the contrast ratios, the type scale, the minimum sizes, and the two-family limit. It exits non-zero on any failure.
+Check it before anyone builds from it: `npm run qa:contract -- <path-to-visual-contract.json>`. It validates the contract structure, contrast ratios, type scale, minimum sizes, and two-family limit. It exits non-zero on any failure.
 
 **Approval.** The operator approves the contract. This is the direction approval, and it is the single pre-build gate. Record it in the decision log.
 
@@ -75,7 +75,7 @@ Rules for the build:
 
 ## Step 6 — Render and verify
 
-Open the built site in a real browser. Never claim rendered QA passed without a render. Run `npm run qa`. It checks, at 320, 390, 768, 1024, 1280, and 1440 pixels:
+Open the built site in a real browser. Never claim rendered QA passed without a render. Run `npm run qa:site -- <website-project-directory>`. It checks, at 320, 390, 768, 1024, 1280, and 1440 pixels:
 
 - Horizontal overflow (inner width against scroll width), console errors, failed requests, and unexpected external requests.
 - That every image actually loaded.
@@ -83,13 +83,13 @@ Open the built site in a real browser. Never claim rendered QA passed without a 
 - Layout rules from computed geometry: minimum side gutter, no text overlap, touch targets of at least 44px, line-length caps, heading scale ratio.
 - An axe-core run — reported as a floor, never as a verdict.
 - Golden screenshots and aria snapshots at 390 and 1440.
-- The functional edge states, driven live: empty submit, invalid input, closed-day logic, same-day deadline, multi-item totals. **The page's own claims are the oracle** — if the hero says the shop is closed today, the form must refuse a same-day pickup. A form that contradicts its own page is a defect, whatever else passes.
+- Basic native form constraints, where present. Business-specific edge states must be derived from the approved brief and driven explicitly during project QA: for example, a closed day only when the business defines one, a deadline only when one exists, and totals only when the site calculates them. **The page's own claims are the oracle** — the interface and its workflow must never contradict each other. Do not apply one business's rules to another project.
 
-The run writes `qa.json` and screenshots. The contract is re-validated against the render. Then take the **fresh-context critique**: one pass from a non-author agent, one rotating lens (composition and hierarchy; typography and spacing; imagery and crop; interaction and motion), with screenshot evidence for every finding.
+The run writes `qa.json` and screenshots into the website project's `qa/` directory. The contract should be re-validated against the rendered implementation. Then take the **fresh-context critique**: one pass from a non-author agent, one rotating lens (composition and hierarchy; typography and spacing; imagery and crop; interaction and motion), with screenshot evidence for every finding.
 
 **Convergence** means two consecutive clean sweeps — a QA run and a critique pass with no new MAJOR or CRITICAL finding. **At most two correction rounds.** Fix only evidenced defects, from observed evidence. Then the operator decides: accept, redirect, or stop. Do not manufacture a change to satisfy a loop.
 
-If something could not be checked — no browser, no reference, no real photo, screen reader, real device — record it as NOT VERIFIED and say what the limitation is. The limitation is part of the deliverable.
+If something could not be checked — no browser, no reference, no real photo, screen reader, real device, or project-specific edge state — record it as NOT VERIFIED and say what the limitation is. The limitation is part of the deliverable.
 
 ## Step 7 — Hand over
 

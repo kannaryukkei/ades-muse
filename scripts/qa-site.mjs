@@ -22,10 +22,8 @@
  *     a verdict: axe catches ~57% of accessibility issues by volume
  *   - golden screenshots (viewport + full-page at 390 and 1440) and
  *     accessibility-tree (aria) snapshots at 390 and 1440
- *   - the pre-order form, if present, driven live: empty submit, invalid
- *     input, closed-day (Monday) behaviour, multi-item totals. The page's
- *     own claims are the oracle — e.g. if the hero says the shop is closed
- *     on Monday, the form must not confirm a Monday pickup.
+ *   - native form constraints, where present. Project-specific business
+ *     rules are tested from the approved brief, never hard-coded here.
  *
  * Exit 1 if any CRITICAL or MAJOR finding; 0 otherwise (MINOR findings
  * alone do not fail the build — they are listed for the owner).
@@ -37,7 +35,7 @@
  * rendered: false and every rendered check NOT_VERIFIED, prints the exact
  * error, and exits 1.
  *
- * LIMITS, stated honestly (see also docs/what-ten-looks-like.md):
+ * LIMITS, stated honestly (see also ADES.md):
  *   - Contrast against a background IMAGE (photo/SVG under text) cannot be
  *     computed exactly from styles alone — the script measures against the
  *     element's background-colour fallback and marks those pairs
@@ -384,10 +382,7 @@ async function main() {
     ? (urlOverride.startsWith('http') || urlOverride.startsWith('file:') ? urlOverride : pathToFileURL(resolve(urlOverride)).href)
     : pathToFileURL(indexPath).href;
 
-  // Asia/Jakarta: the demo business is Indonesian, and the page's own
-  // open/closed + Monday logic uses the browser's local time. Without this,
-  // a UTC browser and a WIB page disagree about what day it is.
-  const context = await browser.newContext({ timezoneId: 'Asia/Jakarta' });
+  const context = await browser.newContext();
   const page = await context.newPage();
 
   try {
@@ -426,7 +421,7 @@ async function main() {
       if (overflow) addFinding('CRITICAL', 'responsive', `horizontal overflow at ${width}px`, `inner ${dims.innerWidth} vs scroll ${dims.scrollWidth}`);
       for (const e of consoleErrors) addFinding('MAJOR', 'console', `console error at ${width}px`, e);
       for (const f of failedRequests) addFinding('MAJOR', 'requests', `failed request at ${width}px`, f);
-      for (const e of externalRequests) addFinding('MAJOR', 'requests', `external request at ${width}px (demo must have zero)`, e);
+      for (const e of externalRequests) addFinding('MAJOR', 'requests', `external request at ${width}px`, e);
       page.removeAllListeners();
     }
 
@@ -463,9 +458,8 @@ async function main() {
         p.background.source);
     }
 
-    // ---- duplicate ids (a duplicate id silently breaks getElementById
-    // and label/anchor targeting — the demo once shipped id="jam" twice,
-    // which made the pickup-time select unreadable and valid submits fail)
+    // ---- duplicate ids (duplicate identifiers can break labels, anchors,
+    // and client-side targeting)
     const dupIds = await page.evaluate(() => {
       const seen = {};
       const dups = [];
@@ -544,7 +538,7 @@ async function main() {
     await page.screenshot({ path: join(qaDir, '1440-full.png'), fullPage: true });
     writeFileSync(join(qaDir, 'aria-1440.json'), JSON.stringify(await ariaSnapshot(page), null, 2));
 
-    // ---- pre-order form, driven live ----
+    // ---- generic native form constraints, driven live ----
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(pageUrl, { waitUntil: 'load' });
     await page.waitForTimeout(300);
@@ -582,217 +576,79 @@ async function driveForm(page) {
   const formInfo = await page.evaluate(() => {
     const form = document.querySelector('form');
     if (!form) return null;
+    const controls = [...form.querySelectorAll('input, select, textarea')].filter((el) => !el.disabled && el.willValidate);
+    const invalidCandidate = controls.find((el) => el.type === 'email' || el.type === 'url'
+      || (el.type === 'number' && el.hasAttribute('min')) || el.hasAttribute('pattern'));
     return {
-      hasDate: !!form.querySelector('input[type="date"]'),
-      hasTime: !!(form.querySelector('input[type="time"]') || form.querySelector('select[name*="jam"], select[name*="time"]')),
-      qtyInputs: [...form.querySelectorAll('input[type="number"]')].map((i) => ({ name: i.name || i.id || '', value: i.value })),
-      hasSelect: !!form.querySelector('select'),
-      submitText: (form.querySelector('button[type="submit"], input[type="submit"], button:not([type])')?.textContent || '').trim(),
+      requiredCount: controls.filter((el) => el.required).length,
+      hasNativeInvalidCandidate: Boolean(invalidCandidate),
+      invalidCandidate: invalidCandidate ? { type: invalidCandidate.type, min: invalidCandidate.getAttribute('min'), pattern: invalidCandidate.getAttribute('pattern') } : null,
     };
   });
   if (!formInfo) {
     report.form.present = false;
-    report.form.steps.push({ step: 'form present', result: 'not_applicable', detail: 'no <form> on the page' });
+    report.form.steps.push({ step: 'form present', result: 'not_applicable', detail: 'no form on this page' });
     return;
   }
   report.form.present = true;
-  const visibleError = async () => page.evaluate(() => {
-    const alert = document.querySelector('[role="alert"]');
-    if (alert && alert.offsetParent) return alert.textContent.trim();
-    for (const el of document.querySelectorAll('.error, [class*="error"], [class*="pesan"], [id*="error"]')) {
-      if (el.offsetParent && el.textContent.trim()) return el.textContent.trim().slice(0, 200);
-    }
-    return null;
-  });
-  const confirmationText = async () => page.evaluate(() => {
-    // Scope to the FORM's own confirmation element. A page-wide search
-    // matched the hero open/closed pill ([role="status"]) and reported a
-    // "confirmation" on every submit, including empty ones — false positive.
-    const form = document.querySelector('form');
-    if (!form) return null;
-    for (const el of form.querySelectorAll('[id*="confirm"], [id*="ringkasan"], [id*="summary"], [role="status"]')) {
-      if (el.id && /statuspill|pill/i.test(el.id)) continue;
-      if (el.offsetParent && el.textContent.trim()) return el.textContent.trim().slice(0, 300);
-    }
-    return null;
-  });
-  const clickSubmit = async () => {
-    await page.evaluate(() => {
-      const btn = document.querySelector('form button[type="submit"], form input[type="submit"], form button:not([type])');
-      btn?.click();
-    });
-    await page.waitForTimeout(400);
+  const submit = async () => {
+    await page.evaluate(() => document.querySelector('form button[type="submit"], form input[type="submit"], form button:not([type])')?.click());
+    await page.waitForTimeout(250);
   };
+  const message = async (selector) => page.locator('form').evaluate((form, sel) => [...form.querySelectorAll(sel)]
+    .some((el) => el.offsetParent && (el.textContent.trim() || el.getAttribute('aria-invalid') === 'true')), selector);
+  const confirmed = async () => message('[id*="confirm"], [id*="summary"], [role="status"]');
+  const visibleError = async () => message('[role="alert"], [aria-invalid="true"], .error, [class*="error"]');
 
-  // 1. Empty submit — expect a VISIBLE error, no confirmation.
-  await clickSubmit();
-  const emptyError = await visibleError();
-  const emptyConfirm = await confirmationText();
-  report.form.steps.push({
-    step: 'empty submit', input: '(nothing filled)', output: emptyError ?? '(no visible error)',
-    result: emptyError ? 'pass' : 'fail', detail: emptyConfirm ? `confirmation also visible: "${emptyConfirm.slice(0, 100)}"` : '',
-  });
-  if (!emptyError) addFinding('MAJOR', 'form', 'empty submit is blocked silently — no visible error message', 'focus may move, but nothing explains why');
-  if (emptyConfirm) addFinding('MAJOR', 'form', 'empty submit produced a confirmation', emptyConfirm.slice(0, 120));
-
-  // 2. Invalid input — name filled, no items chosen (or quantity 0).
-  await page.evaluate(() => {
-    const form = document.querySelector('form');
-    const name = form.querySelector('input[name*="nama"], input[name*="name"], input[type="text"]');
-    if (name) { name.value = 'Ratna'; name.dispatchEvent(new Event('input', { bubbles: true })); }
-  });
-  await clickSubmit();
-  const invalidError = await visibleError();
-  const invalidConfirm = await confirmationText();
-  report.form.steps.push({
-    step: 'invalid input (name only, no items)', input: 'name=Ratna, no items',
-    output: invalidError ?? invalidConfirm ?? '(nothing happened)',
-    result: invalidError ? 'pass' : (invalidConfirm ? 'fail' : 'fail'),
-  });
-  if (!invalidError && invalidConfirm) addFinding('MAJOR', 'form', 'form confirmed an order with no items selected', invalidConfirm.slice(0, 120));
-  if (!invalidError && !invalidConfirm) addFinding('MINOR', 'form', 'name-only submit: no visible error and no confirmation', 'silent block — keyboard/screen-reader users get no explanation');
-
-  // 3. Closed-day (Monday) — only if a date field exists.
-  if (formInfo.hasDate) {
-    // Find the next Monday (or today if today is Monday).
-    // Serialise in LOCAL time: toISOString() is UTC, so a WIB morning
-    // (e.g. Tue 04:00 WIB = Mon 21:00 UTC) produced the previous day —
-    // the driver once tested a Sunday while calling it Monday.
-    const monday = await page.evaluate(() => {
-      const d = new Date();
-      d.setDate(d.getDate() + ((8 - d.getDay()) % 7));
-      while (d.getDay() !== 1) d.setDate(d.getDate() + 1); // guard: must really be a Monday
-      const p = (n) => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-    });
-    const mondayOk = await page.evaluate(async (dateStr) => {
-      const form = document.querySelector('form');
-      const date = form.querySelector('input[type="date"]');
-      date.value = dateStr;
-      date.dispatchEvent(new Event('input', { bubbles: true }));
-      date.dispatchEvent(new Event('change', { bubbles: true }));
-      // Fill the rest minimally so the only blocker is the day.
-      const name = form.querySelector('input[name*="nama"], input[name*="name"], input[type="text"]');
-      if (name && !name.value) { name.value = 'Ratna'; name.dispatchEvent(new Event('input', { bubbles: true })); }
-      const qty = form.querySelector('input[type="number"]');
-      if (qty) { qty.value = '1'; qty.dispatchEvent(new Event('input', { bubbles: true })); }
-      // Button steppers (e.g. +/- buttons with a qty span): click + once.
-      for (const b of form.querySelectorAll('button[aria-label^="Tambah"], button[aria-label^="Add"]')) { b.click(); break; }
-      const sel = form.querySelector('select');
-      if (sel && !sel.value) { sel.selectedIndex = 1; sel.dispatchEvent(new Event('change', { bubbles: true })); }
-      return true;
-    }, monday);
-    void mondayOk;
-    await clickSubmit();
-    const monError = await visibleError();
-    const monConfirm = await confirmationText();
-    // The hero is the oracle: does the page say the shop is closed on Monday?
-    const heroSaysClosed = await page.evaluate(() => /senin/i.test(document.body.textContent) && /tutup/i.test(document.body.textContent));
+  if (formInfo.requiredCount > 0) {
+    const initiallyInvalid = await page.locator('form').evaluate((form) => !form.checkValidity());
+    await submit();
+    const remainsInvalid = await page.locator('form').evaluate((form) => !form.checkValidity());
+    const success = await confirmed();
+    const error = await visibleError();
+    const pass = initiallyInvalid && remainsInvalid && !success;
     report.form.steps.push({
-      step: 'closed-day (Monday)', input: `date=${monday} (Monday)`, output: monError ?? monConfirm ?? '(nothing happened)',
-      result: monError ? 'pass' : (monConfirm ? 'fail' : 'fail'),
-      detail: `hero mentions Monday-closed: ${heroSaysClosed}`,
+      step: 'empty required submission',
+      input: 'all required controls left empty',
+      output: pass ? 'browser validity blocks submission' : (error ? 'visible validation feedback' : (success ? 'confirmation appeared' : 'cannot verify a blocking response')),
+      result: success ? 'fail' : (pass || error ? 'pass' : 'not_verified'),
     });
-    if (monConfirm) {
-      addFinding('CRITICAL', 'form', `form confirms a Monday pickup (${monday}) while the page says the shop is closed on Monday`,
-        monConfirm.slice(0, 150));
-    } else if (!monError) {
-      addFinding('MAJOR', 'form', 'Monday date neither rejected with a visible message nor confirmed — silent behaviour', `date=${monday}`);
-    }
+    if (success) addFinding('MAJOR', 'form', 'form confirms while required controls are empty', 'the page must not present an invalid submission as successful');
+    else if (!pass && !error) addFinding('MINOR', 'form', 'empty submission could not be verified', 'no native invalid state or visible validation feedback was observed');
   } else {
-    report.form.steps.push({
-      step: 'closed-day (Monday)', input: '(no date field)', output: 'Monday closure unenforceable — form has no date field',
-      result: 'not_verified',
+    report.form.steps.push({ step: 'empty required submission', result: 'not_applicable', detail: 'no native required controls; verify custom rules against the project brief' });
+  }
+
+  if (formInfo.hasNativeInvalidCandidate) {
+    await page.evaluate(() => {
+      const form = document.querySelector('form');
+      const target = [...form.querySelectorAll('input, select, textarea')].find((el) => el.type === 'email' || el.type === 'url'
+        || (el.type === 'number' && el.hasAttribute('min')) || el.hasAttribute('pattern'));
+      if (!target) return;
+      if (target.type === 'email') target.value = 'not-an-email';
+      else if (target.type === 'url') target.value = 'not a url';
+      else if (target.type === 'number') target.value = String(Number(target.min || 0) - 1);
+      else target.value = 'ADES-invalid-value';
+      target.dispatchEvent(new Event('input', { bubbles: true }));
+      target.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    addFinding('MINOR', 'form', 'no date field — the Monday closure cannot be enforced by the form', 'a Monday pickup confirms without comment');
-  }
-
-  // Fresh load before the totals step: earlier steps leave quantities,
-  // a name and a date in the form, and the totals check must start at zero.
-  // (page.url() — pageUrl lives in main(), not in this function's scope.)
-  await page.goto(page.url(), { waitUntil: 'load' });
-  await page.waitForTimeout(300);
-
-  // 4. Multi-item totals — read prices from the form, set quantities, check the total.
-  const totalCheck = await page.evaluate(() => {
-    const form = document.querySelector('form');
-    if (!form) return { result: 'not_applicable', detail: 'no form' };
-    const priceOf = (label) => {
-      const m = label.match(/Rp\s?([\d.]+)/);
-      return m ? parseInt(m[1].replace(/\./g, ''), 10) : null;
-    };
-    const qtyInputs = [...form.querySelectorAll('input[type="number"]')];
-    const steppers = [...form.querySelectorAll('.stepper')];
-    const totalEl = [...form.querySelectorAll('*')].find((e) => /total/i.test(e.textContent) && e.children.length < 4 && /Rp/.test(e.textContent))
-      || document.querySelector('#totalValue');
-    const readTotal = () => {
-      const el = totalEl || document.querySelector('#totalValue');
-      if (!el) return null;
-      const m = el.textContent.match(/Rp\s?([\d.]+)/);
-      return m ? parseInt(m[1].replace(/\./g, ''), 10) : null;
-    };
-    if (steppers.length >= 2) {
-      // Button-stepper form: click + 2x on item 1, 3x on item 2, compare.
-      let expected = 0;
-      const used = [];
-      steppers.slice(0, 2).forEach((st, i) => {
-        // closest() includes the element itself — the stepper IS a div, so
-        // ask for its parent row, not for "any div" (which returned "−0+").
-        const row = st.closest('.item-row')?.textContent
-          || st.parentElement?.closest('label, div, li, tr')?.textContent || '';
-        const price = priceOf(row);
-        const qty = i === 0 ? 2 : 3;
-        const plus = st.querySelector('button[aria-label^="Tambah"], button[aria-label^="Add"]')
-          || [...st.querySelectorAll('button')].find((b) => b.textContent.trim() === '+');
-        if (price) { expected += price * qty; used.push({ price, qty }); }
-        for (let n = 0; n < qty; n++) plus?.click();
-      });
-      if (!used.length) return { result: 'not_verified', detail: 'could not parse prices from stepper rows' };
-      return { result: readTotal() === expected ? 'pass' : 'fail', detail: `set ${JSON.stringify(used)}, expected Rp${expected.toLocaleString('id-ID')}, total element shows ${readTotal()}` };
-    }
-    if (qtyInputs.length >= 2) {
-      // Multi-item form: set item 1 x2, item 2 x3 and compare.
-      let expected = 0;
-      const used = [];
-      qtyInputs.slice(0, 2).forEach((inp, i) => {
-        const row = inp.closest('label, div, li, tr')?.textContent || '';
-        const price = priceOf(row);
-        const qty = i === 0 ? 2 : 3;
-        if (price) { expected += price * qty; used.push({ price, qty }); }
-        inp.value = String(qty);
-        inp.dispatchEvent(new Event('input', { bubbles: true }));
-      });
-      if (!used.length) return { result: 'not_verified', detail: 'could not parse prices from quantity rows' };
-      return { result: readTotal() === expected ? 'pass' : 'fail', detail: `set ${JSON.stringify(used)}, expected Rp${expected.toLocaleString('id-ID')}, total element shows ${readTotal()}` };
-    }
-    // Single-item form: select first menu option, qty 2.
-    const sel = form.querySelector('select');
-    const qty = form.querySelector('input[type="number"]');
-    if (sel && qty) {
-      const opt = [...sel.options].find((o) => /Rp/.test(o.textContent));
-      if (!opt) return { result: 'not_verified', detail: 'no priced option in the menu select' };
-      const price = priceOf(opt.textContent);
-      sel.value = opt.value; sel.dispatchEvent(new Event('change', { bubbles: true }));
-      qty.value = '2'; qty.dispatchEvent(new Event('input', { bubbles: true }));
-      return { result: readTotal() === price * 2 ? 'pass' : 'fail', detail: `2 x Rp${price.toLocaleString('id-ID')} = Rp${(price * 2).toLocaleString('id-ID')}, total element shows ${readTotal()}` };
-    }
-    return { result: 'not_verified', detail: 'form structure not recognised for a totals check (no qty inputs + select)' };
-  });
-  report.form.steps.push({ step: 'multi-item totals', input: totalCheck.detail, output: totalCheck.detail, result: totalCheck.result });
-  if (totalCheck.result === 'fail') {
-    addFinding('MAJOR', 'form', 'live total does not match the prices on the page', totalCheck.detail);
-  } else if (totalCheck.result === 'not_verified') {
-    addFinding('MINOR', 'form', 'totals check could not be performed', totalCheck.detail);
-  }
-  // Single-item-only forms are a functional limitation, not a defect.
-  // Stepper groups count as multi-item paths (they were missed before).
-  const qtyCount = await page.evaluate(() => document.querySelectorAll('form input[type="number"]').length
-    + document.querySelectorAll('form .stepper').length);
-  const selCount = await page.evaluate(() => document.querySelectorAll('form select').length);
-  if (qtyCount === 0 && selCount >= 1) {
-    addFinding('MINOR', 'form', 'single-item-per-order form — no multi-item path', 'a visitor ordering two different items must submit twice');
+    const invalid = await page.locator('form').evaluate((form) => {
+      const target = [...form.querySelectorAll('input, select, textarea')].find((el) => el.type === 'email' || el.type === 'url'
+        || (el.type === 'number' && el.hasAttribute('min')) || el.hasAttribute('pattern'));
+      return target ? !target.checkValidity() : false;
+    });
+    const success = await confirmed();
+    report.form.steps.push({
+      step: 'native invalid value', input: formInfo.invalidCandidate,
+      output: invalid ? 'HTML constraint rejects the value' : (success ? 'form confirmed an invalid value' : 'native invalid state not observed'),
+      result: success ? 'fail' : (invalid ? 'pass' : 'not_verified'),
+    });
+    if (success) addFinding('MAJOR', 'form', 'form confirms an HTML-invalid value', 'native input constraints must be respected');
+  } else {
+    report.form.steps.push({ step: 'native invalid value', result: 'not_applicable', detail: 'no email, URL, bounded number, or pattern constraint; verify custom rules from the brief' });
   }
 }
+
 
 // -------------------------------------------------------------------- finish
 function finish(exitCode) {
