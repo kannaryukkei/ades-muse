@@ -1,100 +1,110 @@
 # ADES-Muse
 
-**ADES-Muse is a small, free, single-agent system for making distinctive, honest, working websites — and for knowing, from a render, whether the website is actually good.**
+**ADES-Muse is a lightweight, single-agent system for producing distinctive, truthful, functional websites and verifying what the rendered result actually proves.**
 
-It is the implementation of the Ideal ADES designed in the three-repository audit of 2026-12-01 (Simplified, Core, and Advanced — `ai-design-exploration-synthesis` Guide 2.8, `ades-simplified`, `ades-advanced`). The audit's verdict was that none of the three repositories was the ideal system. ADES-Muse is the attempt to build the ideal, from first principles, in the smallest possible form.
+Its operating principle is simple: **one AI, one approved brief, one direction, one build**. A machine-checkable Visual Contract connects the approved direction to implementation; browser-based QA checks the rendered site rather than trusting source code or claims.
 
-## Philosophy
+## What belongs in this repository
 
-**One AI, one brief, one direction, one build** — with a machine-checkable contract between direction and build, and a rendered eye on the result.
+This repository contains the ADES system only:
 
-- One brief, approved by the operator, is the governing artefact. Nothing is built before it.
-- One direction, written as a Visual Contract the operator approves and a script can validate. The contract is the bridge between the idea and the build.
-- One builder, one context, one ambitious build. No agent roster, no multi-agent orchestration, no jury.
-- A rendered eye on the result: every claim about the finished site must come from a render, not from reading code.
-- Free, no API keys, no paid services, no orchestrator. Everything in this repo runs locally with free tools.
-- Honest about its limits (see below). A 10/10 system makes 10/10 possible and checkable; it does not guarantee it.
+- The operator workflow and project brief template.
+- The chat-ready ADES-Muse prompt.
+- The Visual Contract schema and executable validator.
+- Browser tooling for live reference inspection and rendered website QA.
+- Small synthetic fixtures used only to test the tooling.
 
-## The 7 mandatory components
+It does **not** contain client websites, portfolio pieces, benchmark deliverables, demo reports, or project-specific business rules. A fixture under tests/fixtures/ is test input, not a design template or client deliverable.
 
-Nothing else is mandatory. Everything else is optional, or removed.
+## The system
 
-| # | Component | What it is | Where it lives |
-|---|---|---|---|
-| 1 | Brief + intake | One form: business, audience, goals, primary visitor task, scope, factual sources, brand inputs, constraints, asset rights, unverified facts, five-line summary, decision/approval log | `PROJECT_BRIEF.md` |
-| 2 | Visual Contract | One page of direction: thesis, palette with contrast measured against the background *as rendered*, type scale as numbers, hero framing with independent desktop + mobile composition, one visual idea per section, spacing rules, imagery, interactions, ban list, anti-default statement, one aesthetic risk, one signature element | `schemas/visual-contract.schema.json`, written per project as `visual-contract.json` |
-| 3 | One builder | A single agent, one context, building from the contract | The operator's AI of choice — not a file in this repo |
-| 4 | Reference inspector | Playwright tooling that opens real reference sites in a real browser and captures screenshots + DOM facts, with observation, interpretation, and design implications kept in separate layers | `scripts/reference-inspector.mjs` |
-| 5 | Rendered QA | Playwright + axe-core checks of the built site at six widths, contrast from computed styles, layout rules from computed geometry, golden + aria snapshots, and a functional edge-state driver | `scripts/qa-site.mjs`, `scripts/qa-creative-contract.mjs` |
-| 6 | One fresh-context critique | One critique pass from a non-author agent, one rotating lens, with screenshot evidence | A process step in `ADES.md`, not a script |
-| 7 | Handover packet | Runbook, ownership, access, costs, risks, and an explicit NOT VERIFIED list | A process step in `ADES.md` |
+| Component | Purpose | Location |
+|---|---|---|
+| Operator workflow | Seven steps from brief to handover | ADES.md |
+| Project brief | Single project source of truth | PROJECT_BRIEF.md |
+| Chat prompt | Portable instructions for a chat-based AI | gpt/ADES-MUSE-GPT.md |
+| Visual Contract | Approved design direction and machine-checkable constraints | schemas/visual-contract.schema.json |
+| Contract QA | Validates direction structure, type rules, and computed WCAG contrast | scripts/qa-creative-contract.mjs |
+| Reference inspection | Captures live reference pages, screenshots, and DOM observations | scripts/reference-inspector.mjs |
+| Rendered QA | Checks the actual site in Chromium at six viewport widths | scripts/qa-site.mjs |
 
-Optional, never mandatory: a divergent-exploration track (three rendered concepts, judged side by side), a complex/backend track (same-task stack spikes, dynamic-service harnesses), a panel/jury for high-stakes work, a curated component vocabulary. The default path never pays for the optional tracks.
+The default workflow has one builder and one direction. Divergent concepts, backend stack spikes, or external specialist review are optional tracks only when the brief justifies them.
 
-## Quickstart — run a project in 5 steps
+## Quick start
 
-1. **Clone and install.**
-   ```sh
-   git clone https://github.com/kannaryukkei/ades-muse.git
-   cd ades-muse
-   npm ci
-   ```
-   Requirements: Node 24. No other accounts, keys, or services.
-2. **Write the brief.** Copy `PROJECT_BRIEF.md`, fill it in, and get the operator's approval. Do not start without it.
-3. **Research and write the contract.** Inspect at least three live reference sites with `npm run refs` (see `docs/benchmark-protocol.md` for the method), then write the one-page Visual Contract (`examples/kedai-roti-arunika/visual-contract.json` is the worked example) and get the operator's approval.
-4. **Build.** Build the site from the contract — one agent, one context, one build. Check the contract first: `npm run qa:contract`.
-5. **Render, verify, verdict.** Run the full QA suite — `npm run qa` — fix evidenced defects (at most two correction rounds), take the fresh-context critique, and let the operator look at the render at 1440 and 390 and give the verdict.
+Requirements: Node.js 20+ (Node 24 recommended).
 
-The operator reads three artefacts and nothing else: the brief, the contract, and the render.
+~~~sh
+git clone https://github.com/kannaryukkei/ades-muse.git
+cd ades-muse
+npm ci
+npx playwright install chromium
+~~~
 
-## Evidence vocabulary
+1. Copy PROJECT_BRIEF.md into the website project's repository, fill it with sourced facts, and obtain operator approval.
+2. Inspect at least three relevant live references:
 
-Used everywhere in this repo — in the brief, the contract, QA output, and handover:
+   ~~~sh
+   npm run refs -- https://reference-one.example https://reference-two.example https://reference-three.example
+   ~~~
 
-| Label | Meaning |
-|---|---|
-| **VERIFIED** | Checked in a render, a live browser, or a tool run, with evidence cited |
-| **USER-PROVIDED** | Supplied by the operator or the client, taken as given |
-| **INFERRED** | The builder's reasoned judgment, labelled as such |
-| **NOT VERIFIED** | Not checked, or checked and inconclusive — stated, never hidden |
+3. Write the project's visual-contract.json from the approved brief and inspected evidence. Obtain operator approval before building.
+4. Validate that contract and render-QA the actual website repository:
 
-**Never claim rendered QA passed without a render.** A URL is not render evidence. A passing test suite is not a releasable site. A build that succeeds is not proof the site is good.
+   ~~~sh
+   npm run qa:contract -- ../website-project/visual-contract.json
+   npm run qa:site -- ../website-project
+   ~~~
 
-## Operator approvals
+5. Correct only evidenced defects, take one fresh-context critique pass, and obtain the operator's release decision.
 
-Three approvals are required on every project: **brief**, **contract**, **release**. These are the only gates that have ever changed an outcome. In addition, spending, credentials, deployment, and public release always require explicit authorization — they are never implied by an earlier approval.
+The reference inspector writes to reference-intelligence/ in the current working directory. Rendered QA writes qa/ inside the site directory passed to it. These are generated project evidence, not ADES source files.
 
-## Repo map
+## Local system smoke test
 
-```
-README.md                              — this file
-ADES.md                                — the operator-facing workflow (start here)
-PROJECT_BRIEF.md                       — brief + intake template
-LICENSE                                — MIT
-package.json                           — scripts: qa, qa:contract, qa:site, refs, test
-schemas/visual-contract.schema.json    — Visual Contract schema v1
-scripts/qa-creative-contract.mjs       — validates a contract JSON (no extra deps)
-scripts/qa-site.mjs                    — Playwright QA for a built site
-scripts/reference-inspector.mjs        — Playwright reference capture (bounded)
-docs/what-ten-looks-like.md            — what 10/10 looks like, per dimension
-docs/benchmark-protocol.md             — controlled benchmark protocol
-.github/workflows/ades-quality.yml     — CI (Node 24, npm ci, qa:contract, qa:site on demo)
-gpt/ADES-MUSE-GPT.md                   — the whole system in one file, written to be run by an AI in a chat (ChatGPT, Claude, …)
-gpt/AB-TEST-GPT.md                     — A/B test: GPT alone vs GPT + ADES-Muse, same brief, same rubric
-examples/kedai-roti-arunika/           — demo project: visual-contract.json, index.html, qa/
-```
+~~~sh
+npm test
+npm run qa
+~~~
 
-## Using ADES-Muse on GPT (or any chat AI)
+npm test checks the contract validator against valid and deliberately invalid fixtures. npm run qa runs the browser QA tool against a neutral synthetic fixture so maintainers can check the tool itself. It does **not** evaluate a client website; use qa:site with the actual website directory for that.
 
-The repo's scripts need Node and a local browser; a chat model does not have them. `gpt/ADES-MUSE-GPT.md` is the same system rewritten as a single prompt file: attach it to a fresh chat together with your brief, and the model runs the 7 steps (look at real sites → one direction + anti-default review → Visual Contract → build → rendered QA → fresh-context critique → handover), adapting the QA step to what it can actually do in chat and stating what it could not verify. `gpt/AB-TEST-GPT.md` is the test for whether that is an upgrade over GPT alone: same brief (a fictional bike workshop), same model, two fresh chats, blind scoring afterwards, and your verdict as the binding judgment. The test is designed so "no, it is not an upgrade" is a possible, visible outcome.
+GitHub Actions is manual-on-demand (workflow_dispatch) so routine commits and pull requests do not consume hosted runner minutes.
 
-## The demo
+## Evidence rules
 
-`examples/kedai-roti-arunika/` is a fictional artisan bakery in Bandung, built from the same brief the 2026-12-01 audit used for its controlled benchmark — so it is comparable with the three benchmark builds. The demo exists to prove the system works, not to be a template. Its contract was written before the site, and its QA output is generated by running the scripts, not hand-written. The demo is scored honestly against the rubric in `docs/what-ten-looks-like.md`.
+- **VERIFIED** — observed in a live render, browser, or tool run with evidence.
+- **USER-PROVIDED** — supplied by the operator or client.
+- **INFERRED** — a reasoned conclusion, explicitly labelled.
+- **NOT VERIFIED** — not checked or inconclusive; the limitation is stated.
 
-## Honest limits
+A successful build is not proof that a website is good. A passing automated test is not a release approval. Never claim rendered QA passed without a real render, and never treat an unavailable check as a pass.
 
-- **No validated taste judge exists.** Nothing in this repo — and nothing found in the external research for the audit — can look at a render and reliably judge whether it looks good. The contract, the rendered gates, and the fresh-context critique catch defects and generic choices; distinction and emotional impact are still judged by a human looking at the render. The operator's verdict is the only binding judgment.
-- **A 10/10 system makes 10/10 possible and checkable; it does not guarantee it.** The system can enforce contrast, gutters, overflow, functional edge states, and a ban list. It cannot force a builder to have a good idea. Its failures are designed to be caught before the owner sees them — that is the guarantee, and it is the only one.
-- **One build, one brief.** The evidence for this system is a handful of verified projects and one controlled benchmark. It has not been tested across models, across brief types, or at scale. `docs/benchmark-protocol.md` exists so the next comparison is fair.
-- **Screen-reader behaviour, real-device rendering, and field performance data are checked where the QA scripts reach them, and otherwise recorded as NOT VERIFIED.** Lab results are lab results.
+## Approvals and limits
+
+The operator approves the brief, the Visual Contract, and the release as separate decisions. Spending, credentials, deployment, DNS changes, third-party contact, and public release always require explicit, scoped authorization.
+
+ADES-Muse does not provide an automated taste judge. Automated checks can identify measurable defects; creative distinction and emotional impact still require a human to review the render.
+
+## Repository map
+
+~~~text
+README.md
+ADES.md
+PROJECT_BRIEF.md
+gpt/ADES-MUSE-GPT.md
+schemas/visual-contract.schema.json
+scripts/
+  qa-creative-contract.mjs
+  qa-site.mjs
+  reference-inspector.mjs
+tests/
+  qa-creative-contract.test.mjs
+  fixtures/
+    valid-visual-contract.json
+    invalid-visual-contract.json
+    qa-site/index.html
+.github/workflows/ades-quality.yml
+~~~
+
+No client project or finished website is stored here.
