@@ -35,9 +35,9 @@
  * provenance only as far as the page shows it (alt text, obvious stock
  * marks); it does not assert a licence.
  *
- * Exit 0 if every URL produced evidence; exit 1 if any URL failed (its
- * entry records the failure — a failed capture is evidence of nothing
- * except that the capture failed).
+ * Exit 0 only if every URL produced a usable intended page at both viewports.
+ * Challenge/interstitial pages are retained as evidence of a blocked capture,
+ * but they do not count as inspected references and cause exit 1.
  */
 
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
