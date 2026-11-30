@@ -2,7 +2,7 @@
 
 **The Lead Agent is the default operator experience.** The operator should not have to learn this workflow, coordinate agents, or manually manage every production step. The Lead owns the sequence and moves the project forward one useful step at a time.
 
-Operating principle: **one Lead, one canonical project brief, one approved direction, one build**.
+Operating principle: **one Lead, one canonical project brief, one approved direction, and repeated improvement until the website is genuinely ready**.
 
 ## 1. The Lead Agent operating contract
 
@@ -117,7 +117,7 @@ Write the one-page Visual Contract in the target website repository before imple
 - Independent desktop and mobile hero compositions; mobile is not merely a stacked desktop layout.
 - One named visual idea and purpose for each major section.
 - Spacing rules, minimum 16px side gutter at 390px and below, and maximum line length.
-- Image sources, rights, crops, local files, and load evidence.
+- A purposeful visual asset plan: what each important image communicates, where it comes from (client-provided, properly sourced, or generated), usage rights, crop, responsive treatment, and loading behavior.
 - Interactions, expected behaviour, and reduced-motion treatment.
 - Ban list, anti-default statement, one aesthetic risk, and one signature element.
 
@@ -138,8 +138,9 @@ Use the simplest suitable stack:
 
 Implementation rules:
 - Every published fact must trace to the brief or a verified source.
-- Use local assets where practical; record provenance and rights.
-- Do not present generated imagery as documentary photography.
+- Treat imagery as part of the design, not late decoration. Use client-owned assets first; when they are missing, source suitable assets with usable rights or generate project-specific visuals when image-generation tools are available. Do not leave generic placeholders in a finished site.
+- Choose each image for a clear role; control composition, crop, focal point, responsive variants, file size, loading, and useful alt text. Do not copy reference-site imagery or present generated imagery as documentary photography.
+- Keep a concise record of asset source/provenance and rights.
 - Every visible interaction must work as represented, or clearly identify itself as a demo.
 - Never fabricate backend persistence, form delivery, checkout, booking, authentication, or other capabilities.
 - Follow the approved contract. Record material deviations and their reasons; otherwise treat them as defects.
@@ -147,35 +148,24 @@ Implementation rules:
 
 If the Lead cannot access the target repository or local runtime, be explicit about that limitation. Provide the smallest exact action the operator must perform, using known paths and commands. Do not claim that a change, command, or test ran when it did not.
 
-## 7. Rendered QA and correction
+## 7. Render and improve until the website is ready
 
-Inspect the actual rendered website in a real browser. A source-code review or successful build is not a rendered QA pass.
+The first implementation is a baseline, not automatically the finished product. The Lead owns the improvement loop: inspect the real render, identify the changes with the greatest effect on business and visitor outcomes, implement them, and inspect the new render. Repeat as long as another material improvement is justified.
 
-Use scripts/qa-site.mjs against the target website directory. At 320, 390, 768, 1024, 1280, and 1440px, verify:
+Use `scripts/qa-site.mjs` as a technical signal when it helps identify real defects. It is not a creative-quality score and a passing report does not mean the website is commercially or visually ready.
 
-- Horizontal overflow, console errors, failed requests, and unexpected external requests.
-- Image loading.
-- Contrast from computed styles as rendered.
-- Layout geometry: side gutters, text overlap, touch targets of at least 44px, line length, and heading scale.
-- axe-core findings as an accessibility floor, not a verdict.
-- Screenshots and ARIA snapshots at 390px and 1440px.
-- Native form constraints and only those project-specific edge cases defined by the approved brief.
+### The improvement loop
 
-The website's own claims are the oracle: never apply one client's business rules to another project, and never let the interface contradict its own claims.
+1. **Inspect the current result.** Open the actual rendered website, not just its source. Review desktop and mobile compositions and follow the primary visitor journey. Re-read the approved brief and Visual Contract so the critique stays tied to this business.
+2. **Choose the highest-impact changes.** State no more than three concrete findings for the next pass, ranked by their effect on clarity, trust, conversion, visual distinction, or usability. Prefer fixing the weakest part of the actual page over adding more sections or features. Do not manufacture changes when the result is already strong.
+3. **Make imagery a first-class decision.** Check whether the current images help visitors understand, desire, or trust the offer. Prefer authentic client assets. When they are unavailable, find assets with appropriate usage rights or generate visuals suited to the approved direction when tools permit. Do not settle for unrelated stock, generic placeholders, or empty image boxes. Never copy images from reference websites or imply generated imagery documents a real product, place, or customer.
+4. **Implement, do not just recommend.** Make the selected improvements directly in the target website repository. The pass may address design and composition, visual hierarchy, typography, spacing, color, imagery, responsive behavior, interaction, animation, accessibility, performance, content clarity, or conversion—but only where the rendered evidence or brief shows a meaningful need.
+5. **Inspect the new render.** Confirm that the intended visual change is present at relevant desktop and mobile sizes. Check that images load and crop as intended, the main journey and visible controls work, and the pass has not introduced obvious regressions. Use browser evidence and targeted automated checks where available.
+6. **Repeat with the latest result.** Reassess the new render rather than replaying a fixed checklist. Carry forward only unresolved or newly exposed material issues. Ask the operator for input only when a real client asset, business fact, preference, or authorization is necessary.
 
-### Operator-assisted QA must be a guided test, not a vague screenshot request
+There is no fixed number of iterations and no requirement for two consecutive clean sweeps or an independent agent. Stop when the agreed visitor task works, no critical or major defect remains, the visual direction is distinctive and coherent, imagery supports the offer, desktop/mobile layouts are intentional, and further changes would be marginal or speculative. Record the meaningful improvements and any remaining limitation in the canonical project brief.
 
-Run automated QA directly when local execution is available. Otherwise give one exact command using the confirmed project path and explain which report files it produces. Read the actual output before interpreting it.
-
-Then guide checks the script does not perform. For visual review, request readable viewport captures at 390×844 and 1440×900; a very tall, narrow full-page capture is supplementary and cannot establish fine typography, contrast, or control usability. Ask for screenshots only when they resolve a specific visual uncertainty.
-
-Drive the real interface against the approved brief: keyboard-only navigation and visible focus, mobile menu open/close, every FAQ/disclosure, empty and invalid form submissions, a valid demo submission, and project-specific edge states. Check reduced-motion behavior when motion is present. Distinguish automated results from operator-observed/manual results, and mark any state not actually exercised as NOT VERIFIED. Do not imply that `qa:site` automatically covers keyboard or reduced-motion testing unless its output proves it.
-
-Correct only evidenced defects. Allow at most two correction rounds. After corrections, perform an independent critique using the rendered evidence and one rotating lens: composition and hierarchy; typography and spacing; imagery and crop; or interaction and motion. Use a genuinely separate review context when available. If not available, label the result as a Lead self-review, not an independent review.
-
-Convergence requires two consecutive clean QA/review sweeps with no new MAJOR or CRITICAL finding. Do not manufacture changes to satisfy a loop. Record what ran, what passed, defects, and anything NOT VERIFIED in the project brief.
-
-If the Lead cannot execute the browser QA locally, ask the operator to run the exact command with their actual path and return the output. Do not ask for screenshots or logs that are not needed to resolve the next issue.
+If the Lead cannot access a live render or local runtime, say exactly what is unavailable and request only the evidence needed to continue (for example, a 390px or desktop viewport capture). A tall full-page screenshot can help assess section order, but should not be treated as proof of detailed typography, spacing, or interaction quality.
 
 ## 8. Handover and release
 
