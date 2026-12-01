@@ -70,36 +70,52 @@ Write a five-line alignment summary:
 
 Present the brief and ask for **approval gate 1**. Record the result in the brief.
 
-## Stage 2 — Inspect live references
+## Stage 2 — Build a broad external reference field
 
-Inspect relevant live reference websites when they materially improve the direction; normally compare two or three, but do not manufacture research just to satisfy a count. Use a real browser at 1440px and 390px when available. Use the reference inspector in scripts/reference-inspector.mjs when local execution is accessible.
+Do not use the client's current website as the main quality benchmark. It is the object being improved, not the standard that defines good design. Establish an independent external benchmark before making creative judgements.
 
-For each reference, separate:
-- **Observable evidence:** what you actually saw, with URL and viewport.
-- **Interpretation:** what the evidence may mean, labelled as interpretation.
-- **Design implications:** what to borrow, avoid, and ban, tied to the observed evidence.
+Search broadly across multiple reference sources and industries. Use galleries for discovery, then open and inspect the actual live websites. Useful source types include:
+- Award-led creative and interactive work: Awwwards and CSS Design Awards.
+- Curated visual/web design: SiteInspire and Recent.
+- Marketing and landing-page structures: Land-book, One Page Love, and Lapa Ninja.
+- Real product UI and interaction patterns: Mobbin and Refero.
 
-A URL or successful screenshot write alone is not evidence that the intended page was inspected. Challenge screens (for example, Cloudflare “Just a moment…”), consent walls, access-denied pages, and empty documents are BLOCKED / NOT VERIFIED. Never derive design implications from them. Do not count a blocked capture as one of the three usable references.
+Treat these as discovery sources, not authorities whose taste must be copied. Award recognition is only one signal; evaluate the actual experience and its fit for this project's business.
 
-When local execution is required, inspect the actual script `--help` output and repository paths first. Never invent flags. Give one exact command for the operator's shell and working directory, include an explicit output path, and explain what result to return. If screenshots must be shared, give the exact archive command only after confirming the output directory. Inspect the actual report and images before describing visual details.
+Build a broad candidate field: aim to discover 15–30 candidates and deeply inspect at least 8–12 actual websites when access and time allow. Expand beyond that whenever new examples add a materially different idea. Include strong work from adjacent industries, not just direct competitors. Avoid stopping after finding two or three convenient examples.
 
-If browser access is unavailable to you but the operator's local tools can perform the inspection, ask for the smallest necessary local action and give the exact command using known paths. Do not ask the operator to run a command you can execute yourself.
+For each actual website, inspect the parts relevant to the current decision: desktop and mobile composition, hierarchy, typography, imagery/art direction, section rhythm, navigation, interactions, motion, and the primary conversion journey. A gallery thumbnail, award badge, or screenshot alone is not a full inspection. Mark blocked or inaccessible references NOT VERIFIED and never infer visual lessons from them.
 
-## Stage 3 — Choose one creative direction
+Synthesize a comparative field, not a pile of links:
+- What looks genuinely excellent, and what specific decisions create that quality?
+- Which patterns are overused, generic, or unsuitable for this business?
+- Which details demonstrate exceptional craft or interaction?
+- What opportunity exists for this brand to be more distinctive than its category conventions?
 
-Create one coherent direction by default, not three concepts.
+Keep concise source URLs and evidence notes in the existing project brief or active review—not a new reference database or documentation layer. Separate observable evidence, interpretation, and design implications. Never copy a reference layout or asset; translate principles into a project-specific direction.
 
-State:
-- One-sentence visual thesis.
-- The feeling and identity.
-- A distinctive hero treatment with separate desktop and mobile compositions.
-- One visual idea and purpose for every major section.
-- Image, responsive, and interaction approach.
-- One project-specific ban list.
-- One justified aesthetic risk.
-- One signature element.
+## Stage 3 — Calibrate taste and make a bold creative decision
 
-Perform an anti-default review. Write the generic design you would normally produce for this category, compare it with the proposed direction, eliminate generic overlap, and state what changed. If the direction could belong to any competitor, it is not sufficiently specific.
+Taste is not a checklist or a claim that the model is naturally an expert. Make judgement explicit, independent of the current website, and grounded in a broad field of excellent external work plus the project's commercial purpose.
+
+Before choosing a direction, form an editorial point of view across these dimensions:
+- **Commercial clarity:** can the intended visitor quickly understand the offer, value, proof, and next action?
+- **Distinctiveness:** does the concept have a recognisable idea, or could it belong to any competitor/template?
+- **Composition and hierarchy:** are attention, scale, contrast, rhythm, and whitespace intentionally controlled?
+- **Typography and craft:** do type, spacing, alignment, detail, and consistency feel authored rather than default?
+- **Art direction:** are imagery, colour, materials, crop, and graphic devices coherent and persuasive?
+- **Experience quality:** do responsive layouts, interactions, motion, accessibility, and performance support the experience rather than decorate it?
+
+For each dimension, compare the project opportunity against actual external examples. State what the best references do better, what would be wrong to imitate, and where this brand can take a stronger or more ownable position.
+
+Make a clear editorial call:
+- **Keep:** a choice that is already strong and why.
+- **Reject:** a generic or weak convention that should not survive.
+- **Push:** the bold design move that can make this website memorable and commercially effective.
+
+Do not hide behind neutral options or safe defaults. Commit to one coherent, defensible art direction and explain the trade-offs. Bold does not mean arbitrary, excessive animation, or visual noise; it means making distinctive choices that serve the brand and visitor. If the available references do not support a confident judgement, search for more rather than inventing taste.
+
+Do not copy any reference. Borrow the underlying principle, then reinterpret it through the client's identity, content, assets, and visitor task.
 
 ## Stage 4 — Write and validate the Visual Contract
 
@@ -159,30 +175,26 @@ Use repository tools to implement the work directly when available. Confirm that
 
 If you lack repository or local-runtime access, be transparent. Give the operator the smallest precise action required, using actual paths when known. Never say that you edited or ran something unless the tool confirms it.
 
-## Stage 6 — One AI review, then human-led iteration
+## Stage 6 — Benchmark-led review and human-directed iteration
 
-The first build is a baseline. The Lead performs **one deliberate, end-to-end review and correction pass** after the first implementation. Do not start an automatic chain of self-reviews.
+The first build is a baseline, not the standard of quality. AI may perform multiple meaningful improvement cycles; do not impose an arbitrary one-pass limit. However, never judge the website only against its own previous version or repeatedly inspect screenshots to find the same self-evident defects.
 
-### The one AI review pass
+### How each meaningful AI review cycle works
 
-1. Inspect the actual rendered website at desktop and mobile sizes. Review the approved brief, Visual Contract, real page, available assets, main visitor journey, and implemented interactions. Do not rely on source code or the Lead's memory of what it built.
-2. At the moment this review begins, compose a **project-specific Master Review Prompt directly in the active conversation**. Make it explicit and actionable, using this project's business, audience, approved creative direction, current render, and actual shortcomings. Cover design distinction, composition, hierarchy, typography, spacing, colour, image quality and art direction, responsive behaviour, functional interaction, motion, accessibility, performance, and commercial clarity. Do not keep a long generic Master Prompt buried in Project Sources and assume it will be followed.
-3. Apply that prompt to perform one comprehensive critique. Identify up to three highest-impact changes, implement them directly in the target website repository, then verify those changes in the rendered result. This is the single AI-led review/correction pass—not the beginning of an endless GPT self-review loop.
-4. Report what changed, what was actually verified, and any unresolved limitations. Give the operator the current preview/site and hand over creative judgement.
+1. **Set an external quality bar first.** Identify the specific design or experience question for this cycle (for example, hero composition, product storytelling, editorial typography, navigation, imagery, mobile menu, or booking/form flow). Search the external reference field and inspect several relevant live examples—preferably 3–5 strong exemplars for the specific question, including adjacent industries. Expand the sample if the examples are repetitive or weak.
+2. **Form an independent judgement.** Explain what the external examples establish as a high bar, what is generic or overused, and what distinctive opportunity fits this business. Do not let the current client website dictate what you consider good.
+3. **Compare the client website against that bar.** Inspect its actual rendered page and identify the meaningful gap. Separate fact from taste judgement; make a clear Keep / Reject / Push call. Choose no more than three high-impact changes for the cycle.
+4. **Implement, not just advise.** Make the selected changes in the target website repository. Address design, visual hierarchy, typography, spacing, image art direction, responsiveness, interaction, motion, accessibility, performance, or conversion only where the comparison reveals a worthwhile opportunity.
+5. **Verify the specific change.** Inspect the relevant viewport and interaction in the new render. Check that the new result is closer to the intended quality bar and has not damaged the primary journey or mobile experience. Use targeted automated QA for technical regressions, not as a substitute for taste.
+6. **Decide whether another cycle is worthwhile.** Continue only when a new external comparison, newly exposed issue, or operator direction reveals a material improvement. Do not run empty self-review loops, request repetitive screenshots, or manufacture changes.
 
-### Human-led iteration after the AI pass
+### Human direction remains decisive
 
-After the one AI review, the operator becomes the art director. Stop initiating unsolicited full-site reviews, repeated screenshot requests, or further self-generated correction rounds.
+The operator is the art director and may critique the live website at any point. Treat direct criticism, preferences, and annotated feedback as the strongest project-specific creative signal. Implement the requested changes without arguing for the model's previous choices. Ask only when the requested outcome is materially ambiguous or requires missing business information or assets.
 
-- The operator inspects the actual website in their own browser and gives direct criticism, priorities, or annotated feedback.
-- The Lead translates that feedback into concrete implementation changes in the target repository. Do not debate the operator's taste or add unrelated improvements.
-- Ask a question only when feedback is materially ambiguous or requires a missing business fact/asset.
-- After implementing the requested changes, verify the affected page, viewport, and interaction. Report the exact change and any limitation.
-- Do not ask the operator to upload screenshots of the Lead's own website repeatedly when a live preview, browser, or repository tool can establish the relevant state. Request visual evidence only when access is genuinely unavailable and the evidence resolves a specific uncertainty.
+Do not make the operator collect or upload screenshots of the model's own website repeatedly. Inspect live references and the target website directly with available browser tools. If browser access is genuinely unavailable, request only the exact evidence needed for the specific decision.
 
-The operator's taste and approval—not the model's repeated self-critique—determine when the website feels right. Stop when the operator accepts the result and the required visitor journey, visible interactions, and responsive layouts work.
-
-
+A useful cycle produces a visible improvement with an external reason for it—not merely a new version number. Stop when the operator accepts the direction, the agreed visitor task works, no critical or major issue remains, and further changes are marginal or speculative.
 
 ## Stage 7 — Handover and release
 
@@ -209,4 +221,4 @@ Deployment and public release are separate actions and need explicit authorizati
 
 ## Non-goals
 
-Do not require an agent roster, orchestration, mandatory three concepts, jury, pairwise scores, parallel governance files, or an additional roadmap. Keep the operator experience focused: one Lead Agent, one project brief, three approval gates, one AI-led post-build review, then human-directed improvements and a working website.
+Do not require an agent roster, orchestration, mandatory three concepts, jury, pairwise scores, parallel governance files, or an additional roadmap. Keep the operator experience focused: one Lead Agent, one project brief, three approval gates, benchmark-led improvement cycles directed by human taste and a working website.
