@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * qa-commercial.mjs — ADES-Muse v1.2 rendered commercial QA
+ * qa-commercial.mjs — ADES-Muse rendered commercial QA (v1.2 and v2.1)
  *
  * Checks the verdict-driven commercial gates from the owner's 10 pairwise
  * verdicts (2026-12-01) against the RENDER, not the contract text. The
@@ -28,7 +28,8 @@
  *      mindlessly past crowded content (owner verdict 9). Repeated
  *      decorative content (ticker track, aria-hidden duplicates) is
  *      excluded from the count.
- *   4. Primary CTA in the hero — the contract's cta.primary text appears
+ *   4. Primary CTA in the hero — the contract's primary CTA text
+ *      (`hero.primaryCTA.label` in v2.1, `cta.primary` in v1.2) appears
  *      in the rendered hero. The hero is the first impression and
  *      determines 50% of it (owner verdict 9); a primary action that only
  *      appears below the fold fails.
@@ -41,6 +42,10 @@
  *      equals motion.revealCount in the contract. The Roda Pagi motion pass
  *      proved motion is what the owner judges (7/10 verdict); the contract
  *      must describe the build, not a wish.
+ * v2.1 moves the primary CTA to `hero.primaryCTA.label` (check 4 reads it,
+ * falling back to `cta.primary` for v1.2 contracts) and adds check 7
+ * (hero visual matches the declared hero asset, when the contract
+ * declares one — v1.2 contracts do not).
  *
  * Exit 1 if any check fails; 0 otherwise.
  *
@@ -86,6 +91,7 @@ function normalise(s) {
 
 let rendered = false;
 let renderError = null;
+let ctaSource = 'none';
 try {
   const { chromium } = await import('playwright');
   const browser = await chromium.launch();
@@ -119,10 +125,14 @@ try {
       return { name: sec.className || sec.id || 'section', words };
     });
     const hasVisual = hero ? !!hero.querySelector('img, svg, picture, figure, video') : false;
+    // First image inside the hero, resolved against the page URL (check 7).
+    const heroImg = hero ? hero.querySelector('img') : null;
+    const heroImgSrc = heroImg && heroImg.getAttribute('src')
+      ? new URL(heroImg.getAttribute('src'), location.href).pathname : '';
     // Scroll-reveal elements exist in the DOM whether or not they have been
     // scrolled into view, so the count is stable on a fresh load.
     const revealCount = document.querySelectorAll('.reveal').length;
-    return { heroText, heroElements, sections, hasVisual, revealCount };
+    return { heroText, heroElements, sections, hasVisual, revealCount, heroImgSrc };
   });
 
   // 1. Hero evidence
@@ -165,11 +175,15 @@ try {
       `${s.words} words`);
   }
 
-  // 4. Primary CTA in the hero
-  const cta = contract.cta?.primary ?? '';
+  // 4. Primary CTA in the hero (v2.1: canonical location is
+  // hero.primaryCTA.label; fall back to cta.primary for v1.2 contracts,
+  // which keep the top-level cta object)
+  const cta = contract.hero?.primaryCTA?.label ?? contract.cta?.primary ?? '';
+  ctaSource = contract.hero?.primaryCTA?.label ? 'hero.primaryCTA.label'
+    : contract.cta?.primary ? 'cta.primary (v1.2 contract)' : 'none';
   check('primary CTA text appears in the rendered hero',
     normalise(data.heroText).includes(normalise(cta)),
-    cta ? `"${cta}"` : 'contract has no cta.primary');
+    cta ? `"${cta}" (from ${ctaSource})` : 'contract has no primary CTA');
 
   // 5. Hero has a visual
   check('hero contains a visual (img / svg / picture / figure / video)',
@@ -182,6 +196,21 @@ try {
     typeof declaredReveals === 'number' && data.revealCount === declaredReveals,
     `${data.revealCount} .reveal elements in the render`);
 
+  // 7. Hero visual is the declared hero asset (v2.1). Only applies when
+  // the contract declares hero.visualAssetPath — v1.2 contracts never had
+  // the field, so failing them for not declaring it would punish the
+  // schema, not the render (the v1.2 run must keep its 12/12). Basename
+  // match only: a build could serve a different image under the same
+  // filename, which is a content-trust question, not a QA question — the
+  // basename match plus the validator's existence check is the right depth.
+  const declaredAsset = contract.hero?.visualAssetPath ?? '';
+  if (declaredAsset) {
+    const declaredBase = declaredAsset.split('/').pop();
+    check(`hero renders the declared hero asset (${declaredBase})`,
+      data.heroImgSrc.endsWith(declaredBase),
+      `hero img src ends with "${declaredBase}"`);
+  }
+
   await browser.close();
 } catch (err) {
   renderError = err.message;
@@ -193,7 +222,8 @@ mkdirSync(qaDir, { recursive: true });
 const failed = checks.filter((x) => !x.ok);
 const result = {
   tool: 'qa-commercial.mjs',
-  schemaVersion: '1.2',
+  schemaVersion: contract.schemaVersion ?? 'unknown',
+  ctaSource,
   rendered,
   renderError,
   checks,
@@ -208,4 +238,4 @@ if (!rendered || failed.length) {
     : '\nCOMMERCIAL FAIL — no render was produced; every check is NOT_VERIFIED.');
   process.exit(1);
 }
-console.log('\nCOMMERCIAL PASS — the render does what the verdicts require: evidence under the hero, an uncrowded hero, disciplined text, the CTA in the hero, a visual in the hero, and the declared motion (reveal count).');
+console.log('\nCOMMERCIAL PASS — the render does what the verdicts require: evidence under the hero, an uncrowded hero, disciplined text, the CTA in the hero, a visual in the hero, the declared motion (reveal count), and the hero shows the asset the contract declares (check 7).');
