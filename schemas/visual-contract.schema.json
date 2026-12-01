@@ -372,6 +372,7 @@
             "type": "string",
             "enum": [
               "hero",
+              "offer",
               "product",
               "proof",
               "context",
@@ -401,7 +402,8 @@
           }
         }
       },
-      "minItems": 1
+      "minItems": 2,
+      "description": "A complete image set: at minimum one hero visual and one distinct offer/product/service visual."
     },
     "interactions": {
       "type": "array",
