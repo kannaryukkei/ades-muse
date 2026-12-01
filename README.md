@@ -22,7 +22,7 @@ Nothing else is mandatory. Everything else is optional, or removed.
 | # | Component | What it is | Where it lives |
 |---|---|---|---|
 | 1 | Brief + intake | One form: business, audience, goals, primary visitor task, scope, factual sources, brand inputs, constraints, asset rights, unverified facts, five-line summary, decision/approval log | `PROJECT_BRIEF.md` |
-| 2 | Visual Contract | Versioned contract: v1.2 remains supported; v2 adds source truth, stance, load-bearing idea, major decisions with costs/mitigations, and falsifiable pre-render predictions; v2.1 merges the two (27 required fields, 238 validator checks) | `schemas/visual-contract.schema.json` (v1.2), `schemas/visual-contract-v2.schema.json` (v2), `schemas/visual-contract-v2.1.schema.json` (v2.1), written per project as `visual-contract.json` |
+| 2 | Visual Contract | Versioned contract: v1.2 remains supported; v2 adds source truth, stance, load-bearing idea, major decisions with costs/mitigations, and falsifiable pre-render predictions; v2.1 merges the two (27 required fields, 238 validator checks); v2.2 is canonical for new projects (28 required fields, 245 validator checks — adds the required `external` object: any CDN allowed, every external dependency declared with a fallback) | `schemas/visual-contract.schema.json` (v1.2), `schemas/visual-contract-v2.schema.json` (v2), `schemas/visual-contract-v2.1.schema.json` (v2.1), `schemas/visual-contract-v2.2.schema.json` (v2.2), written per project as `visual-contract.json` |
 | 3 | One builder | A single agent, one context, building from the contract | The operator's AI of choice — not a file in this repo |
 | 4 | Reference inspector | Playwright tooling that opens real reference sites in a real browser and captures screenshots + DOM facts, with observation, interpretation, and design implications kept in separate layers | `scripts/reference-inspector.mjs` |
 | 5 | Rendered QA | Playwright + axe-core checks of the built site at seven widths (320–1920), contrast from computed styles, layout rules from computed geometry, golden + aria snapshots, and a functional edge-state driver | `scripts/qa-site.mjs`, `scripts/qa-creative-contract.mjs` |
@@ -43,7 +43,7 @@ Optional, never mandatory: a divergent-exploration track (three rendered concept
 2. **Write the brief.** Copy `PROJECT_BRIEF.md`, fill it in, and get the operator's approval. Do not start without it.
 3. **Research and write the contract.** Use `docs/ades-playbook.md` for the reference, design-token, and anti-default method. Inspect at least three live reference sites with `npm run refs`, then write the one-page Visual Contract and get the operator's approval.
 4. **Build.** Consult `data/repo-library.json` for a suitable base only when it solves a real need; verify licences before reuse. Build from the contract — one agent, one context, one build. Check the contract first: `npm run qa:contract`.
-5. **Render, verify, verdict.** Run `npm run qa:roda-pagi` for the proof build (`npm run qa` still targets the deleted Kedai demo — see CHANGELOG v2.1.0, "Still open") — fix evidenced defects (at most two correction rounds), take the fresh-context critique, and let the operator inspect the render at 1440 and 390 and give the verdict. `ADES.md` remains the canonical gate; the Playbook is its portable companion.
+5. **Render, verify, verdict.** Run `npm run qa:roda-pagi` for the proof build (`npm run qa` runs the same chain) — fix evidenced defects (at most two correction rounds), take the fresh-context critique, and let the operator inspect the render at 1440 and 390 and give the verdict. `ADES.md` remains the canonical gate; the Playbook is its portable companion.
 
 The operator reads three artefacts and nothing else: the brief, the contract, and the render.
 
@@ -74,10 +74,10 @@ data/repo-library.json                 — curated machine-readable repo/tool li
 PROJECT_BRIEF.md                       — brief + intake template
 LICENSE                                — MIT
 package.json                           — scripts: qa, qa:contract, qa:site, qa:commercial, refs, test
-CHANGELOG.md                           — version history (v2.1.0: v2 concepts + restored v1.2 gates)
+CHANGELOG.md                           — version history (v2.2.0: any CDN allowed with a declared fallback)
 schemas/visual-contract.schema.json    — Visual Contract schema v1.2
 scripts/qa-creative-contract.mjs       — validates a contract JSON (no extra deps)
-scripts/qa-site.mjs                    — Playwright QA for a built site
+scripts/qa-site.mjs                    — Playwright QA for a built site (incl. the v2.2 blocked-external run: the page re-loaded with every http(s) request aborted)
 scripts/qa-commercial.mjs              — rendered commercial QA: hero evidence, hero budget, text cap, CTA, hero visual
 scripts/reference-inspector.mjs        — Playwright reference capture (bounded)
 docs/what-ten-looks-like.md            — what 10/10 looks like, per dimension
@@ -91,7 +91,7 @@ docs/sellable-bar.md                   — the sellable bar: 5 checks + the cap 
 docs/baseline-score.md                 — the demo re-scored against the sellable bar (rubric 6.23, reportable 4/10)
 data/verdicts.md                       — owner pairwise verdicts: 10 pairs, 10 recorded + synthesis
 examples/kedai-roti-arunika/           — demo project: visual-contract.json, index.html, qa/
-examples/roda-pagi/                    — v2.1 proof build (Fase 4.1 + motion pass): fictional bike workshop, closed Sunday, 4 licensed real photos, visual-contract.json, index.html, assets/, vendor/ (local GSAP), qa/ — run with `npm run qa:roda-pagi`
+examples/roda-pagi/                    — v2.2 proof build (Fase 4.1 + motion pass): fictional bike workshop, closed Sunday, 4 licensed real photos, visual-contract.json, index.html, assets/, vendor/ (local GSAP), qa/ — run with `npm run qa:roda-pagi`
 ```
 
 ## Continuous integration (currently dormant)
@@ -100,7 +100,7 @@ examples/roda-pagi/                    — v2.1 proof build (Fase 4.1 + motion p
 
 **It is currently dormant: the account's GitHub Actions billing is unpaid and the free minutes are exhausted, so runs fail on billing, not on code.** The workflow file stays as the record of what CI would run. Nothing in this repo promises a green Actions run.
 
-The canonical gate is local — run `npm test` (49/49) and `npm run qa:roda-pagi` on your own machine. A passing test suite is not a releasable site (see "Evidence vocabulary" above); a green local QA run is.
+The canonical gate is local — run `npm test` (61/61) and `npm run qa:roda-pagi` on your own machine. A passing test suite is not a releasable site (see "Evidence vocabulary" above); a green local QA run is.
 
 ## Using ADES-Muse on GPT (or any chat AI)
 
