@@ -80,10 +80,10 @@
       "loadEvidence": "Fixture-only declaration; actual asset existence and browser loading must be verified in project QA."
     },
     {
-      "role": "product",
+      "role": "offer",
       "assetType": "product-render",
-      "subject": "Close product render showing form and material detail",
-      "purpose": "Help visitors inspect the product's most decision-relevant feature.",
+      "subject": "A separate detailed product visual showing the actual offer itself",
+      "purpose": "Let visitors examine the offered product separately from the atmospheric hero scene.",
       "source": "Original project-specific product render",
       "rights": "Created for this project; conceptual where product facts are not verified.",
       "crop": "Preserve the full product silhouette and show a tighter detail crop on mobile.",
