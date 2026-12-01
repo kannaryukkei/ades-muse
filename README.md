@@ -34,7 +34,7 @@ If you already have a project brief, attach that instead of the blank template.
 
 ### 3. Follow the Lead
 
-The Lead builds working interactions and intentional desktop/mobile layouts. Before implementation, it must name the real project truth, state and ban the likely generic default, commit to one load-bearing idea, defend consequential choices against rejected alternatives and their costs, and write falsifiable predictions. The rendered website is then checked against those predictions and an independent external quality bar—not merely against its previous output. The operator remains the art director and can direct further iterations with direct criticism.
+The Lead must prove the commercial hero first: a purposeful local visual asset, clear offer and primary CTA, plus a real conversion path and a useful decision interaction. It renders and refines that hero at desktop/mobile before extending the page. The Visual Contract validator rejects missing hero assets and interaction roles.
 
 You remain in control of three explicit gates: **brief approval, Visual Contract approval, and release approval**. Spending, credentials, deployment, DNS changes, third-party contact, and public release always need separate, explicit authorization.
 
@@ -45,7 +45,7 @@ You remain in control of three explicit gates: **brief approval, Visual Contract
 | Lead Agent workflow | End-to-end operating contract in ADES.md |
 | Project brief template | One canonical project-state record in PROJECT_BRIEF.md |
 | Chat instructions | Portable Lead Agent prompt in gpt/ADES-MUSE-GPT.md |
-| Visual Contract v2 schema | Enforces source truth, stance, default-ban, load-bearing idea, trade-offs, predictions, and visual constraints |
+| Visual Contract v2 schema | Also requires a declared hero asset, explicit primary CTA, and conversion + decision interactions; diagram-only hero and navigation/FAQ-only plans fail |
 | Contract QA | Validates creative judgement structure, responsive/comprehension predictions, type rules, and computed WCAG contrast |
 | Reference inspection | Captures live reference pages, screenshots, and DOM observations |
 | Rendered QA | Checks the actual site in Chromium at six viewport widths |
