@@ -167,6 +167,13 @@ Use the simplest suitable stack:
 - A framework only when the approved brief genuinely requires it.
 - Record the stack decision and reason in the project brief.
 
+### Commercial effectiveness requirements
+
+- Make the offer explicit: what is being sold, who it is for, the specific value/difference, substantiated proof or trust evidence, relevant price/pricing mechanism when available, and the next step.
+- Make the primary CTA lead to a real destination or an honestly labelled prototype state. Never claim commercial readiness when the main enquiry/purchase/booking path is dead or merely decorative.
+- Include at least one meaningful decision interaction that helps the visitor evaluate or choose—not just navigation, FAQ disclosure, hover, or animation.
+- Never invent testimonials, customer results, certifications, availability, discounts, prices, or other proof. If material proof is absent, surface the gap rather than masking it with visual polish.
+
 ### Functional requirements
 
 - Extract a concise interaction inventory from the approved visitor journey and Visual Contract before implementation. Include navigation, mobile menu, links, CTAs, clickable cards, tabs/accordions, selectors, forms, and visible feedback states.
