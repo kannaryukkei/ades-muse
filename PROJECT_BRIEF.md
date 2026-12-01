@@ -118,7 +118,7 @@ The one-page Visual Contract v2 is recorded here in full, or by reference to the
 - Anti-default statement (generic default — what changed):
 - Aesthetic risk (one, justified):
 - Signature element (one):
-- References inspected (URL, viewport, what was stolen / avoided / banned):
+- References inspected (URL, viewport, principle extracted / avoided / banned):
 
 ## 11. Stack decision
 
