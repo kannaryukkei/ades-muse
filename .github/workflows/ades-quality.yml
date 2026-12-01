@@ -1,6 +1,26 @@
 name: ADES quality
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'schemas/**'
+      - 'examples/roda-pagi/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tests/**'
+      - '.github/workflows/ades-quality.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'schemas/**'
+      - 'examples/roda-pagi/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tests/**'
+      - '.github/workflows/ades-quality.yml'
   workflow_dispatch:
 
 permissions:
@@ -10,18 +30,25 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run qa
-      - uses: actions/upload-artifact@v4
+      - name: Install dependencies
+        run: npm ci
+      - name: Run unit tests
+        run: npm test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: QA Roda Pagi (contract + rendered site + commercial)
+        run: npm run qa:roda-pagi
+      - name: Upload Roda Pagi QA evidence
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: ades-tooling-qa
-          path: tests/fixtures/qa-site/qa/
+          name: roda-pagi-qa
+          path: examples/roda-pagi/qa/
           if-no-files-found: warn
