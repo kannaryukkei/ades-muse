@@ -269,8 +269,8 @@ if (!Array.isArray(c.interactions)) {
 check('banList is a non-empty array', Array.isArray(c.banList) && c.banList.length >= 1,
   Array.isArray(c.banList) ? `${c.banList.length} bans` : 'not an array');
 if (isPlainObject(c.antiDefault)) {
-  check('antiDefault.genericDefault present (>= 10 chars)', nonEmptyString(c.antiDefault.genericDefault, 10));
-  check('antiDefault.whatChanged present (>= 10 chars)', nonEmptyString(c.antiDefault.whatChanged, 10));
+  check('antiDefault.genericDefault states the concrete autopilot site (>= 50 chars)', nonEmptyString(c.antiDefault.genericDefault, 50));
+  check('antiDefault.whatChanged identifies a material departure (>= 20 chars)', nonEmptyString(c.antiDefault.whatChanged, 20));
 } else {
   check('antiDefault is an object', false);
 }
