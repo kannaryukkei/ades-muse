@@ -108,7 +108,9 @@ test('accepts a valid Visual Contract v2 fixture', () => {
 test('rejects a Visual Contract whose claimed contrast ratio disagrees with WCAG computation', () => {
   const result = runFixture('invalid-visual-contract.json');
   expectFail(result);
+  assert.match(result.stdout, /PASS {2}contract conforms to visual-contract\.schema\.json/);
   assert.match(result.stdout, /FAIL {2}palette\.contrast\[0\] claimed ratio matches recomputed ratio/);
+  assert.doesNotMatch(result.stdout, /FAIL {2}contract conforms/);
 });
 
 test('rejects missing loadBearingIdea', () => {
