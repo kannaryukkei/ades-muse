@@ -1,6 +1,6 @@
 {
-  "site": "/home/hatch/workspace/goals/ades-muse-10-10-system-build/files/ades-ops/v21-ship/repo/examples/roda-pagi",
-  "date": "2026-12-01T22:26:40.391Z",
+  "site": "/home/hatch/workspace/goals/ades-muse-10-10-system-build/files/ades-ops/cdn-fallback/ship/examples/roda-pagi",
+  "date": "2026-12-01T23:20:13.617Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -2563,6 +2563,55 @@
       }
     ]
   },
+  "blockedExternal": {
+    "widths": {
+      "390": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "overflow": false,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "heroVisible": true,
+        "formPresent": true,
+        "fallbackLocalRequests": [
+          "index.html",
+          "workshop.jpg",
+          "tools.jpg",
+          "atelier.jpg",
+          "oils.jpg",
+          "gsap.min.js",
+          "ScrollTrigger.min.js"
+        ]
+      },
+      "1440": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "overflow": false,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "heroVisible": true,
+        "formPresent": true,
+        "fallbackLocalRequests": [
+          "index.html",
+          "workshop.jpg",
+          "tools.jpg",
+          "atelier.jpg",
+          "oils.jpg",
+          "gsap.min.js",
+          "ScrollTrigger.min.js"
+        ]
+      }
+    },
+    "fallbackRequests": [
+      "index.html",
+      "workshop.jpg",
+      "tools.jpg",
+      "atelier.jpg",
+      "oils.jpg",
+      "gsap.min.js",
+      "ScrollTrigger.min.js"
+    ]
+  },
   "findings": [],
   "summary": {
     "rendered": true,
@@ -2574,5 +2623,13 @@
     "overflowWidths": [],
     "axeViolations": 0,
     "verdict": "PASS"
+  },
+  "static": {
+    "indexExists": true,
+    "externalReferences": [
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "formPresent": true
   }
 }
