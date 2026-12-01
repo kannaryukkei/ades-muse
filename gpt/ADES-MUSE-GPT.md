@@ -32,7 +32,7 @@ No direction, no build. If the direction is the default with a different adjecti
 
 Write the contract **before** any code. One page. Every line below is required. The operator (the human) approves this contract before you build — **stop and wait for approval**. Silence is not approval.
 
-Schema versions (2026-12-02): v1.2 stays canonical for existing projects; v2 is draft/experimental — do not write a v2 contract; v2.1 is the merge target (27 required fields; the machine validator runs 238 checks; rendered commercial QA runs 13 checks, including check 7 — the hero must render the asset the contract declares). The CTA's canonical location in v2.1 is `hero.primaryCTA` — see CTA below. There is no top-level `cta` object: a contract carrying one fails validation.
+Schema versions (2026-12-02): v2.2 is canonical for new projects (28 required fields; the machine validator runs 245 checks; rendered commercial QA runs 13 checks, including check 7 — the hero must render the asset the contract declares). v2.1 and v1.2 stay supported/frozen — do not write a new v2.1 or v1.2 contract. v2 is draft/experimental — do not write a v2 contract. The CTA's canonical location in v2.2 is `hero.primaryCTA` — see CTA below. There is no top-level `cta` object: a contract carrying one fails validation. **External dependencies (v2.2, owner decision 2026-12-02): any CDN is allowed, but EVERY external dependency must be declared in the contract's `external.dependencies` with a fallback — see EXTERNAL below. A build that dies when its CDN dies fails.**
 
 ```
 THESIS:          (one sentence — Step 2)
@@ -69,15 +69,17 @@ CTA — `hero.primaryCTA`: label (the text as rendered) + destination (anchor or
 TEXT CAP — maximum visible words in any one section (20–300). Too
 much text makes visitors scroll mindlessly past crowded content.
 
-MOTION (v1.2) — a motion budget, written before any code. If the site
+MOTION (v2.2) — a motion budget, written before any code. If the site
 has no motion at all, say so (library: none) and declare zeros
 everywhere — a "none" that hides motion is a lie by omission.
-- LIBRARY — one of: gsap (local files only, never a CDN link),
+- LIBRARY — one of: gsap (local files, or a CDN URL declared in
+  `external.dependencies` with a local-file fallback — see EXTERNAL),
   css-only (CSS animations/transitions), vanilla-js (hand-written JS),
   none.
 - FILES — the library files, as paths relative to the site folder
-  (e.g. vendor/gsap.min.js). Every file must exist in the folder and
-  must be local. A URL anywhere in this list fails the build.
+  (e.g. vendor/gsap.min.js), or CDN URLs. Every file must exist in the
+  folder or be declared in `external.dependencies` (kind js) with a
+  fallback. An undeclared URL anywhere in this list fails the build.
 - HERO LOAD-IN — how long the hero entrance takes, in milliseconds
   (0 = none). At most 1200ms — longer, and the QA measures the hero
   mid-fade and fails it on contrast.
@@ -98,9 +100,28 @@ everywhere — a "none" that hides motion is a lie by omission.
   here, and put the guard in the code (a media query and, for JS
   motion, an early return). A contract that declares reduced motion
   without the guard in the code fails.
-Check your own motion by reading your code: files local, load-in
-duration from the code, guard string present, parallax centred with
-oversize covering it, reveal count by counting class="reveal".
+Check your own motion by reading your code: files local or declared
+CDN with a fallback, load-in duration from the code, guard string
+present, parallax centred with oversize covering it, reveal count by
+counting class="reveal".
+
+EXTERNAL (v2.2, required) — every external dependency the build loads,
+with its fallback. Any CDN/host is allowed; an undeclared external
+fails, a declaration without a working fallback fails.
+- For each dependency: the full URL exactly as referenced in the page,
+  its kind (js / font / css / image / other), what it is for, and its
+  fallback.
+- Fallback kinds: js/css/image → a local file that exists in the site
+  folder AND is actually loaded when the CDN fails (a fallback loader
+  in the page — a `typeof`/`window.` guard or an `onerror` handler — a
+  declared file nobody loads is not a fallback); font → a system-font
+  stack (the page CSS must fall back to a generic family, e.g.
+  `font-family:'Archivo',system-ui,sans-serif`); other → a written
+  explanation (>= 10 chars) of what the visitor still gets, proved by
+  the blocked-external render.
+- A fully local build declares `"external": { "dependencies": [] }`.
+- The hero visual asset may be a CDN URL only if declared here (kind
+  image, local-file fallback). Every other imagery path stays local.
 
 SECTIONS — for each section: name, purpose, and a visual idea.
 A section with no visual idea defaults to a card grid and is flagged.
@@ -133,13 +154,14 @@ AESTHETIC RISK — (one, from Step 2, with justification)
 
 ## Step 4 — Build
 
-Build **one** site from the contract, in a single self-contained HTML file unless the brief says otherwise. System fonts only, zero external requests, unless the brief explicitly allows them. Implement every contract line: palette tokens, type scale, hero framing, each section's visual idea, spacing, signature element. Every commercial fact comes from the brief. Interactions must work as represented — a form that looks submittable must submit (or clearly state it is a demo and show a confirmation), a date that is closed must be rejected, a total must add up. Do not invent a fact to make the design work.
+Build **one** site from the contract, in a single self-contained HTML file unless the brief says otherwise. Any CDN is allowed, but every external dependency (JS, font, CSS, image) must be declared in the contract's `external.dependencies` with a fallback — and the build must still work with every external blocked (Step 5 proves it with a blocked-external render). Implement every contract line: palette tokens, type scale, hero framing, each section's visual idea, spacing, signature element. Every commercial fact comes from the brief. Interactions must work as represented — a form that looks submittable must submit (or clearly state it is a demo and show a confirmation), a date that is closed must be rejected, a total must add up. Do not invent a fact to make the design work.
 
 ## Step 5 — Rendered QA (look at it, do not just read the code)
 
 Open the built file in your browser/viewer and check it live. A code read is not a render. Report only what the render showed.
 
-- **Widths:** 320, 390, 768, 1024, 1280, 1440, 1920. At each: horizontal overflow (inner vs scroll width), console errors, failed requests, external requests.
+- **Widths:** 320, 390, 768, 1024, 1280, 1440, 1920. At each: horizontal overflow (inner vs scroll width), console errors, failed requests, external requests (recorded, not a failure — a FAILED external request still fails).
+- **Blocked-external render:** reload the page at 1440 and 390 with every http(s) request aborted (the CDN dies). The hero must stay visible, the form (if any) usable, with no page errors and no overflow. A site that dies when its CDN dies FAILS — this is the proof the declared fallbacks work.
 - **Contrast:** measure every text colour against its background **as rendered** (see Step 3). List passes and failures with ratios.
 - **Layout:** side gutter at 390px (>= 16px for brand, kicker, H1), overlapping text, touch targets >= 44px, line length.
 - **Form/interactions:** drive them with real inputs. Empty submit (expect a visible error, never silence), invalid input, the edge state the brief implies (closed day, deadline, invalid time), multi-item totals (compute them by hand and compare).
