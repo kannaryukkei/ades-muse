@@ -123,7 +123,7 @@ Do not copy references. Translate the principles through the client's identity, 
 
 Write the one-page Visual Contract in the target website repository before implementation. Use `schemas/visual-contract.schema.json`. It must cover:
 - Thesis, feeling, visitor job, primary action, must-not-do, and hardest constraint.
-- Source truth and brand stance (what it is for / against).
+- Source truth, its evidence label, and brand stance (what it is for / against).
 - The concrete autopilot default and the specific patterns banned for this project.
 - One load-bearing idea.
 - Major decisions with rejected alternative, reason classification, cost, and mitigation.
