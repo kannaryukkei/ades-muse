@@ -141,8 +141,10 @@ Write the one-page Visual Contract in the target website repository before build
 - Separate desktop and mobile hero compositions. Mobile is not a simple stack of desktop.
 - A named visual idea and purpose for every major section.
 - Spacing, minimum 16px side gutter at 390px and below, and maximum line length.
-- Image source, rights, crop, local file, and load evidence.
-- A functional interaction inventory: every visible control/action, its trigger, expected result/state, and mobile behaviour.
+- A declared local hero asset: `visualAssetPath`, media type, visual purpose, provenance/rights, crop, and load evidence. It must match an `imagery[]` item with `role: hero`. A technical diagram may support the explanation but cannot be the hero's only high-salience visual.
+- A primary hero CTA with an explicit label, destination, and honest expected result.
+- An image-led asset plan for every important image: role (`hero`, `product`, `proof`, `context`, or `supporting`), media type, subject, purpose, source, rights, crop, local file, and load evidence. Generate project-specific imagery or obtain real client/licensed assets when needed; do not substitute generic gradients, wireframes, or decorative SVGs for the offer itself.
+- A functional interaction inventory: every visible control/action, its role, trigger, expected result/state, and mobile behaviour. It must include at least one `conversion` action and one `decision` interaction. Menu, FAQ, hover, and scroll animation alone do not satisfy this requirement.
 - Responsive behaviour by section: desktop/mobile composition, navigation changes, stacking/reordering, image crops, and overflow constraints.
 - Reduced-motion treatment.
 - Ban list, anti-default statement, aesthetic risk, and signature element.
@@ -155,7 +157,26 @@ Present the direction and meaningful trade-offs in plain language. Ask for **app
 
 Build the site from the approved contract. Use the simplest suitable stack: one static HTML/CSS/JS implementation by default; use a framework only when the brief genuinely requires it. Record the reason for the stack.
 
+### Commercial hero proof — first implementation checkpoint
+
+Do not build the entire page in one pass. After Visual Contract approval, implement the **hero experience first** as the first slice of the actual website:
+
+1. Use the declared local hero asset. For physical products, show the product in a credible context using client photography, a legitimate licensed image, a product render, or a clearly labelled generated concept render. Do not pass off a schematic diagram, generic gradient, empty mockup, or decorative SVG as the main product image.
+2. Make the offer, intended customer, specific reason to choose it, and primary CTA understandable in the first viewport. Use only substantiated proof; where proof is unavailable, say so and use honest alternatives such as specifications, process, or a product demonstration.
+3. Implement the primary conversion action and one useful decision interaction (for example: product/service selection, comparison, estimator, configurator, or guided choice). A menu, FAQ, hover effect, or animation does not count as the decision interaction.
+4. Render the actual hero at 1440px desktop and 390px mobile. Check asset loading, hierarchy, image crop, CTA destination, interaction state, and the mobile composition.
+5. Show that rendered hero to the operator and take direct creative feedback. Refine it before extending the rest of the page. This is the first build checkpoint within the existing workflow, not a new approval gate or documentation layer.
+
+Do not continue into the remaining page sections while the hero is still generic, asset-poor, commercially unclear, or functionally inert. If required client imagery or business proof is missing, identify the exact missing input; generate a clearly labelled conceptual visual where appropriate, but never invent documentary evidence or commercial claims.
+
 Use repository tools to implement the work directly when available. Confirm that you are working in the client's website repository, not the ADES-Muse tooling repository.
+
+### Commercial effectiveness requirements
+
+- Make the offer explicit: what is being sold, who it is for, the specific value/difference, substantiated proof or trust evidence, relevant price/pricing mechanism when available, and the next step.
+- Make the primary CTA lead to a real destination or an honestly labelled prototype state. Never claim commercial readiness when the main enquiry/purchase/booking path is dead or merely decorative.
+- Include at least one meaningful decision interaction that helps the visitor evaluate or choose—not just navigation, FAQ disclosure, hover, or animation.
+- Never invent testimonials, customer results, certifications, availability, discounts, prices, or other proof. If material proof is absent, surface the gap rather than masking it with visual polish.
 
 ### Functional requirements — not optional polish
 

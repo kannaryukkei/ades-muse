@@ -108,7 +108,9 @@ test('accepts a valid Visual Contract v2 fixture', () => {
 test('rejects a Visual Contract whose claimed contrast ratio disagrees with WCAG computation', () => {
   const result = runFixture('invalid-visual-contract.json');
   expectFail(result);
+  assert.match(result.stdout, /PASS {2}contract conforms to visual-contract\.schema\.json/);
   assert.match(result.stdout, /FAIL {2}palette\.contrast\[0\] claimed ratio matches recomputed ratio/);
+  assert.doesNotMatch(result.stdout, /FAIL {2}contract conforms/);
 });
 
 test('rejects missing loadBearingIdea', () => {
@@ -436,4 +438,62 @@ test('valid exact size tokens and bare hex colours remain accepted', () => {
   contract.palette.contrast[0].backgroundAsRendered = '#ffffff';
   const result = runContract(contract);
   assert.equal(result.status, 0, result.stdout + '\n' + result.stderr);
+});
+
+/* ---------- commercial hero proof regressions ---------- */
+
+test('rejects a contract without a declared hero visual asset', () => {
+  const contract = validContract();
+  contract.imagery = [];
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /FAIL {2}imagery has at least 1 item/);
+  assert.match(result.stdout, /FAIL {2}hero\.visualAssetPath matches a declared local hero asset/);
+});
+
+test('rejects a hero path that does not match the local hero asset inventory', () => {
+  const contract = validContract();
+  contract.hero.visualAssetPath = 'assets/missing-hero.webp';
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /FAIL {2}hero\.visualAssetPath matches a declared local hero asset/);
+});
+
+test('rejects a technical diagram as the only hero visual', () => {
+  const contract = validContract();
+  contract.hero.visualAssetType = 'diagram';
+  contract.imagery[0].assetType = 'diagram';
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /hero\.visualAssetType is in allowed enum/);
+});
+
+test('rejects contracts without a conversion action', () => {
+  const contract = validContract();
+  contract.interactions = contract.interactions.map((item) => ({
+    ...item,
+    role: item.role === 'decision' ? 'supporting' : 'navigation'
+  }));
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /FAIL {2}interactions include a conversion action/);
+});
+
+test('rejects contracts without a decision-making interaction', () => {
+  const contract = validContract();
+  contract.interactions = contract.interactions.map((item) => ({
+    ...item,
+    role: item.role === 'decision' ? 'supporting' : item.role
+  }));
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /FAIL {2}interactions include a decision-making action/);
+});
+
+test('accepts a hero asset tied to the inventory and both commercial interaction roles', () => {
+  const result = runFixture('valid-visual-contract.json');
+  assert.equal(result.status, 0, result.stdout + '\\n' + result.stderr);
+  assert.match(result.stdout, /PASS {2}hero\.visualAssetPath matches a declared local hero asset/);
+  assert.match(result.stdout, /PASS {2}interactions include a conversion action/);
+  assert.match(result.stdout, /PASS {2}interactions include a decision-making action/);
 });

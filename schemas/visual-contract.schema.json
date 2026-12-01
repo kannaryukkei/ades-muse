@@ -79,7 +79,10 @@
     "palette": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["tokens", "contrast"],
+      "required": [
+        "tokens",
+        "contrast"
+      ],
       "properties": {
         "tokens": {
           "type": "array",
@@ -87,14 +90,24 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["name", "hex", "role"],
+            "required": [
+              "name",
+              "hex",
+              "role"
+            ],
             "properties": {
-              "name": { "type": "string", "minLength": 1 },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
               "hex": {
                 "type": "string",
                 "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$"
               },
-              "role": { "type": "string", "minLength": 1 }
+              "role": {
+                "type": "string",
+                "minLength": 1
+              }
             }
           }
         },
@@ -104,7 +117,14 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["text", "background", "backgroundAsRendered", "ratio", "size", "pass"],
+            "required": [
+              "text",
+              "background",
+              "backgroundAsRendered",
+              "ratio",
+              "size",
+              "pass"
+            ],
             "properties": {
               "text": {
                 "type": "string",
@@ -138,35 +158,69 @@
     "type": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["families", "scale", "bodyMinPx", "labelMinPx"],
+      "required": [
+        "families",
+        "scale",
+        "bodyMinPx",
+        "labelMinPx"
+      ],
       "properties": {
         "families": {
           "type": "array",
           "minItems": 1,
           "maxItems": 2,
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "scale": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["basePx", "ratio"],
+          "required": [
+            "basePx",
+            "ratio"
+          ],
           "properties": {
-            "basePx": { "type": "number", "exclusiveMinimum": 0 },
-            "ratio": { "type": "number", "exclusiveMinimum": 1 },
+            "basePx": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "ratio": {
+              "type": "number",
+              "exclusiveMinimum": 1
+            },
             "clamp": {
               "type": "object",
-              "additionalProperties": { "type": "string", "minLength": 1 }
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
             }
           }
         },
-        "bodyMinPx": { "type": "number", "minimum": 15 },
-        "labelMinPx": { "type": "number", "minimum": 11 }
+        "bodyMinPx": {
+          "type": "number",
+          "minimum": 15
+        },
+        "labelMinPx": {
+          "type": "number",
+          "minimum": 11
+        }
       }
     },
     "hero": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["framing", "desktopComposition", "mobileComposition"],
+      "required": [
+        "framing",
+        "desktopComposition",
+        "mobileComposition",
+        "visualAssetPath",
+        "visualAssetType",
+        "visualAssetPurpose",
+        "primaryCTA"
+      ],
       "properties": {
         "framing": {
           "type": "string",
@@ -178,8 +232,57 @@
             "interaction-led"
           ]
         },
-        "desktopComposition": { "type": "string", "minLength": 10 },
-        "mobileComposition": { "type": "string", "minLength": 10 }
+        "desktopComposition": {
+          "type": "string",
+          "minLength": 10
+        },
+        "mobileComposition": {
+          "type": "string",
+          "minLength": 10
+        },
+        "visualAssetPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "visualAssetType": {
+          "type": "string",
+          "enum": [
+            "client-photo",
+            "licensed-photo",
+            "generated-photoreal",
+            "product-render",
+            "editorial-illustration",
+            "interface-capture",
+            "video"
+          ]
+        },
+        "visualAssetPurpose": {
+          "type": "string",
+          "minLength": 20
+        },
+        "primaryCTA": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "label",
+            "destination",
+            "expectedResult"
+          ],
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 2
+            },
+            "destination": {
+              "type": "string",
+              "minLength": 2
+            },
+            "expectedResult": {
+              "type": "string",
+              "minLength": 15
+            }
+          }
+        }
       }
     },
     "sections": {
@@ -188,20 +291,39 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "purpose", "visualIdea"],
+        "required": [
+          "name",
+          "purpose",
+          "visualIdea"
+        ],
         "properties": {
-          "name": { "type": "string", "minLength": 1 },
-          "purpose": { "type": "string", "minLength": 3 },
-          "visualIdea": { "type": "string", "minLength": 5 }
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 3
+          },
+          "visualIdea": {
+            "type": "string",
+            "minLength": 5
+          }
         }
       }
     },
     "spacing": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["minSideGutterPx", "maxLineLengthChars"],
+      "required": [
+        "minSideGutterPx",
+        "maxLineLengthChars"
+      ],
       "properties": {
-        "minSideGutterPx": { "type": "number", "minimum": 16 },
+        "minSideGutterPx": {
+          "type": "number",
+          "minimum": 16
+        },
         "maxLineLengthChars": {
           "type": "number",
           "exclusiveMinimum": 0,
@@ -214,42 +336,140 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["source", "rights", "crop", "localFile", "loadEvidence"],
+        "required": [
+          "source",
+          "rights",
+          "crop",
+          "localFile",
+          "loadEvidence",
+          "role",
+          "assetType",
+          "subject",
+          "purpose"
+        ],
         "properties": {
-          "source": { "type": "string", "minLength": 1 },
-          "rights": { "type": "string", "minLength": 1 },
-          "crop": { "type": "string", "minLength": 1 },
-          "localFile": { "type": "string", "minLength": 1 },
-          "loadEvidence": { "type": "string", "minLength": 1 }
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rights": {
+            "type": "string",
+            "minLength": 1
+          },
+          "crop": {
+            "type": "string",
+            "minLength": 1
+          },
+          "localFile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "loadEvidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "hero",
+              "product",
+              "proof",
+              "context",
+              "supporting"
+            ]
+          },
+          "assetType": {
+            "type": "string",
+            "enum": [
+              "client-photo",
+              "licensed-photo",
+              "generated-photoreal",
+              "product-render",
+              "editorial-illustration",
+              "interface-capture",
+              "video",
+              "diagram"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 5
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 15
+          }
         }
-      }
+      },
+      "minItems": 1
     },
     "interactions": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "purpose", "expectedBehaviour", "reducedMotion"],
+        "required": [
+          "name",
+          "purpose",
+          "expectedBehaviour",
+          "reducedMotion",
+          "role"
+        ],
         "properties": {
-          "name": { "type": "string", "minLength": 1 },
-          "purpose": { "type": "string", "minLength": 3 },
-          "expectedBehaviour": { "type": "string", "minLength": 3 },
-          "reducedMotion": { "type": "string", "minLength": 1 }
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 3
+          },
+          "expectedBehaviour": {
+            "type": "string",
+            "minLength": 3
+          },
+          "reducedMotion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "navigation",
+              "conversion",
+              "decision",
+              "feedback",
+              "supporting"
+            ]
+          }
         }
-      }
+      },
+      "minItems": 2
     },
     "banList": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string", "minLength": 1 }
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "antiDefault": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["genericDefault", "whatChanged"],
+      "required": [
+        "genericDefault",
+        "whatChanged"
+      ],
       "properties": {
-        "genericDefault": { "type": "string", "minLength": 50 },
-        "whatChanged": { "type": "string", "minLength": 20 }
+        "genericDefault": {
+          "type": "string",
+          "minLength": 50
+        },
+        "whatChanged": {
+          "type": "string",
+          "minLength": 20
+        }
       }
     },
     "aestheticRisk": {
@@ -263,28 +483,56 @@
     "operatorApproval": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["by", "date", "version"],
+      "required": [
+        "by",
+        "date",
+        "version"
+      ],
       "properties": {
-        "by": { "type": "string", "minLength": 1 },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
         "date": {
           "type": "string",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
         },
-        "version": { "type": "string", "minLength": 1 }
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "stance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sourceTruth", "sourceTruthEvidence", "for", "against"],
+      "required": [
+        "sourceTruth",
+        "sourceTruthEvidence",
+        "for",
+        "against"
+      ],
       "properties": {
-        "sourceTruth": { "type": "string", "minLength": 20 },
+        "sourceTruth": {
+          "type": "string",
+          "minLength": 20
+        },
         "sourceTruthEvidence": {
           "type": "string",
-          "enum": ["VERIFIED", "USER-PROVIDED", "INFERRED"]
+          "enum": [
+            "VERIFIED",
+            "USER-PROVIDED",
+            "INFERRED"
+          ]
         },
-        "for": { "type": "string", "minLength": 10 },
-        "against": { "type": "string", "minLength": 10 }
+        "for": {
+          "type": "string",
+          "minLength": 10
+        },
+        "against": {
+          "type": "string",
+          "minLength": 10
+        }
       }
     },
     "loadBearingIdea": {
@@ -298,17 +546,44 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["decision", "rejectedAlternative", "reasonClass", "reason", "cost", "mitigation"],
+        "required": [
+          "decision",
+          "rejectedAlternative",
+          "reasonClass",
+          "reason",
+          "cost",
+          "mitigation"
+        ],
         "properties": {
-          "decision": { "type": "string", "minLength": 10 },
-          "rejectedAlternative": { "type": "string", "minLength": 10 },
+          "decision": {
+            "type": "string",
+            "minLength": 10
+          },
+          "rejectedAlternative": {
+            "type": "string",
+            "minLength": 10
+          },
           "reasonClass": {
             "type": "string",
-            "enum": ["timeless", "trend", "original", "novel"]
+            "enum": [
+              "timeless",
+              "trend",
+              "original",
+              "novel"
+            ]
           },
-          "reason": { "type": "string", "minLength": 20 },
-          "cost": { "type": "string", "minLength": 10 },
-          "mitigation": { "type": "string", "minLength": 10 }
+          "reason": {
+            "type": "string",
+            "minLength": 20
+          },
+          "cost": {
+            "type": "string",
+            "minLength": 10
+          },
+          "mitigation": {
+            "type": "string",
+            "minLength": 10
+          }
         }
       }
     },
@@ -319,15 +594,33 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["dimension", "claim", "viewport", "passSignal"],
+        "required": [
+          "dimension",
+          "claim",
+          "viewport",
+          "passSignal"
+        ],
         "properties": {
           "dimension": {
             "type": "string",
-            "enum": ["perception", "comprehension", "responsive"]
+            "enum": [
+              "perception",
+              "comprehension",
+              "responsive"
+            ]
           },
-          "claim": { "type": "string", "minLength": 15 },
-          "viewport": { "type": "string", "minLength": 3 },
-          "passSignal": { "type": "string", "minLength": 15 }
+          "claim": {
+            "type": "string",
+            "minLength": 15
+          },
+          "viewport": {
+            "type": "string",
+            "minLength": 3
+          },
+          "passSignal": {
+            "type": "string",
+            "minLength": 15
+          }
         }
       }
     }
