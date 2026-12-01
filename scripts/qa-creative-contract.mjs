@@ -155,8 +155,8 @@ function validateV2(c) {
   if(Array.isArray(c.imagery)) c.imagery.forEach((img,i)=>{
     for(const k of ['source','rights','crop','localFile','loadEvidence','role','assetType','subject','purpose']) check('v2 imagery['+i+'].'+k+' present',nonEmptyString(img?.[k]));
     const local=img?.localFile;
-    check('v2 imagery['+i+'] local path is not a URL',typeof local==='string'&&!/^https?:\\/\\//i.test(local)&&!local.startsWith('//'));
-    if(nonEmptyString(local)&&!/^https?:\\/\\//i.test(local)) check('v2 imagery['+i+'] file exists',existsSync(join(dirname(resolve(contractPath)),local)),local);
+    check('v2 imagery['+i+'] local path is not a URL',typeof local==='string'&&!local.startsWith('http://')&&!local.startsWith('https://')&&!local.startsWith('//'));
+    if(nonEmptyString(local)&&!local.startsWith('http://')&&!local.startsWith('https://')) check('v2 imagery['+i+'] file exists',existsSync(join(dirname(resolve(contractPath)),local)),local);
   });
 
   check('v2 interactions is non-empty',Array.isArray(c.interactions)&&c.interactions.length>0);
@@ -164,7 +164,7 @@ function validateV2(c) {
   check('v2 banList is non-empty',Array.isArray(c.banList)&&c.banList.length>0&&c.banList.every(nonEmptyString));
   check('v2 antiDefault is complete',isPlainObject(c.antiDefault)&&nonEmptyString(c.antiDefault.genericDefault,10)&&nonEmptyString(c.antiDefault.whatChanged,10));
   check('v2 stance is complete',isPlainObject(c.stance)&&nonEmptyString(c.stance.sourceTruth,10)&&['USER-PROVIDED','VERIFIED','INFERRED'].includes(c.stance.sourceTruthEvidence)&&nonEmptyString(c.stance.for,5)&&nonEmptyString(c.stance.against,5));
-  check('v2 operator approval is complete',isPlainObject(c.operatorApproval)&&nonEmptyString(c.operatorApproval.by)&&/^\\d{4}-\\d{2}-\\d{2}$/.test(c.operatorApproval.date??'')&&nonEmptyString(c.operatorApproval.version));
+  check('v2 operator approval is complete',isPlainObject(c.operatorApproval)&&nonEmptyString(c.operatorApproval.by)&&/^\d{4}-\d{2}-\d{2}$/.test(c.operatorApproval.date??'')&&nonEmptyString(c.operatorApproval.version));
 
   check('v2 has 3–5 major decisions',Array.isArray(c.majorDecisions)&&c.majorDecisions.length>=3&&c.majorDecisions.length<=5);
   if(Array.isArray(c.majorDecisions)) c.majorDecisions.forEach((d,i)=>{
