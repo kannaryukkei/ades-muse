@@ -1,6 +1,6 @@
 {
   "site": "/home/hatch/workspace/ades-muse/examples/kedai-roti-arunika",
-  "date": "2026-12-01T13:25:30.777Z",
+  "date": "2026-12-01T14:51:53.874Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -46,6 +46,14 @@
     "1440": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
+      "overflow": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "externalRequests": []
+    },
+    "1920": {
+      "innerWidth": 1920,
+      "scrollWidth": 1920,
       "overflow": false,
       "consoleErrors": [],
       "failedRequests": [],
@@ -3747,11 +3755,18 @@
         "result": "pass"
       },
       {
-        "step": "closed-day (Monday)",
-        "input": "date=2026-12-07 (Monday)",
+        "step": "closed-day (Senin)",
+        "input": "date=2026-12-07 (Senin)",
         "output": "Belum lengkap\n            Kami tutup hari Senin — pilih hari lain.",
         "result": "pass",
-        "detail": "hero mentions Monday-closed: true"
+        "detail": "hero mentions Senin-closed: true"
+      },
+      {
+        "step": "open-day control",
+        "input": "date=2026-12-02 (working day)",
+        "output": "Pesanan dicatat (demo)\n            Ratna — ambil Rabu, 2 Desember 2026 pukul 07.00 di Jl. Braga No. 27.1 × Sourdough — Rp45.000.Total bayar di toko: Rp45.000\n            Demo saja — menekan tombol ini tidak mengirim data ke mana pun dan tidak membuat pesanan sungguhan.",
+        "result": "pass",
+        "detail": "selected: 07.00"
       },
       {
         "step": "multi-item totals",

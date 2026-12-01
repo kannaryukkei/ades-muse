@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1.1,
-  "project": "Roda Pagi — ADES-Muse v1.1 proof build (Fase 4.1)",
+  "schemaVersion": 1.2,
+  "project": "Roda Pagi — ADES-Muse v1.2 proof build (Fase 4.1 + motion pass)",
   "brief": "Fictional bicycle workshop & shop, Bandung. Jl. Cihampelas No. 88. Mon–Sat 08.00–17.00, closed Sunday. Services: Tune-up dasar Rp150.000; Servis lengkap Rp350.000; Ganti ban dalam Rp75.000 (+ban); Ganti rantai Rp120.000 (+rantai); Setting rem & gigi Rp60.000; Cuci & poles Rp90.000. Same-day if booked before 10.00, else next working day. Drop-off only. 6 waiting seats, coffee Rp15.000. Same brief as the (skipped) Roda Pagi A/B test — with ONE deliberate override: Fase 4 replaces the test brief’s SVG-only imagery rule with licensed real photos (see imagery).",
   "thesis": "Bengkel yang kelihatan — the workshop is the proof: a real photo of a real workshop, real prices, real hours. No promises, just the work. The photo does the talking; the text stays short and gets out of the way.",
   "feeling": "Tegas, rapi, bisa dipegang — a workshop that does not talk much.",
@@ -241,6 +241,19 @@
   "operatorApproval": {
     "by": "PENDING — contract written from the approved brief + v1.1 system; operator approval to be recorded at verdict",
     "date": "2026-12-01",
-    "version": "1.1 (Roda Pagi v1)"
+    "version": "1.2 (Roda Pagi v1 + motion pass)"
+  },
+  "motion": {
+    "library": "gsap",
+    "files": [
+      "vendor/gsap.min.js",
+      "vendor/ScrollTrigger.min.js"
+    ],
+    "heroLoadInMs": 900,
+    "revealCount": 21,
+    "parallaxPct": 6,
+    "parallaxCentred": true,
+    "parallaxOversizePct": 18,
+    "reducedMotion": true
   }
 }

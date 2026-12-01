@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /**
- * qa-commercial.mjs — ADES-Muse v1.1 rendered commercial QA
+ * qa-commercial.mjs — ADES-Muse v1.2 rendered commercial QA
  *
  * Checks the verdict-driven commercial gates from the owner's 10 pairwise
  * verdicts (2026-12-01) against the RENDER, not the contract text. The
  * contract validator (qa-creative-contract.mjs) checks that the direction
  * was written down; this script checks that the build actually did it.
+ * v1.2 adds check 6: the rendered scroll-reveal count must match the
+ * contract's motion.revealCount — motion the contract does not declare is
+ * motion the operator never approved.
  *
  * Usage: node scripts/qa-commercial.mjs <site-dir>
  *   <site-dir> must contain index.html and visual-contract.json.
@@ -34,6 +37,10 @@
  *      verdicts 4–5). This checks presence, not whether the visual is the
  *      product — that judgment is the operator's, at contract approval,
  *      from hero.visualSubject.
+ *   6. Reveal count (v1.2) — the number of .reveal elements in the render
+ *      equals motion.revealCount in the contract. The Roda Pagi motion pass
+ *      proved motion is what the owner judges (7/10 verdict); the contract
+ *      must describe the build, not a wish.
  *
  * Exit 1 if any check fails; 0 otherwise.
  *
@@ -112,7 +119,10 @@ try {
       return { name: sec.className || sec.id || 'section', words };
     });
     const hasVisual = hero ? !!hero.querySelector('img, svg, picture, figure, video') : false;
-    return { heroText, heroElements, sections, hasVisual };
+    // Scroll-reveal elements exist in the DOM whether or not they have been
+    // scrolled into view, so the count is stable on a fresh load.
+    const revealCount = document.querySelectorAll('.reveal').length;
+    return { heroText, heroElements, sections, hasVisual, revealCount };
   });
 
   // 1. Hero evidence
@@ -166,6 +176,12 @@ try {
     data.hasVisual,
     data.hasVisual ? 'visual present in hero' : 'no visual in the hero — imagery is mandatory');
 
+  // 6. Reveal count matches the contract (v1.2)
+  const declaredReveals = contract.motion?.revealCount;
+  check(`rendered .reveal count ${data.revealCount} == motion.revealCount ${declaredReveals}`,
+    typeof declaredReveals === 'number' && data.revealCount === declaredReveals,
+    `${data.revealCount} .reveal elements in the render`);
+
   await browser.close();
 } catch (err) {
   renderError = err.message;
@@ -177,7 +193,7 @@ mkdirSync(qaDir, { recursive: true });
 const failed = checks.filter((x) => !x.ok);
 const result = {
   tool: 'qa-commercial.mjs',
-  schemaVersion: '1.1',
+  schemaVersion: '1.2',
   rendered,
   renderError,
   checks,
@@ -192,4 +208,4 @@ if (!rendered || failed.length) {
     : '\nCOMMERCIAL FAIL — no render was produced; every check is NOT_VERIFIED.');
   process.exit(1);
 }
-console.log('\nCOMMERCIAL PASS — the render does what the verdicts require: evidence under the hero, an uncrowded hero, disciplined text, the CTA in the hero, and a visual in the hero.');
+console.log('\nCOMMERCIAL PASS — the render does what the verdicts require: evidence under the hero, an uncrowded hero, disciplined text, the CTA in the hero, a visual in the hero, and the declared motion (reveal count).');

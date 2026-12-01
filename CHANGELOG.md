@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.2.0 — 2026-12-01
+
+**Why:** the owner's 7/10 verdict on Roda Pagi named motion as the deciding gap — a static site does not feel alive — and the motion pass then shipped a real defect the QA numbers never saw: the hero photo, scaled 1.18 for parallax, overflowed its figure past the gradient scrim and showed a bright strip behind the hero text (found by the owner at 1920px, confirmed in the 1440px screenshot the motion pass never looked at). v1.1 measured everything except motion. v1.2 makes motion a declared, enforced budget.
+
+**Contract schema v1.2** (`schemas/visual-contract.schema.json`, `scripts/qa-creative-contract.mjs`): new required top-level `motion` object —
+- `library` (gsap | css-only | vanilla-js | none): the motion library. `none` must declare no motion at all (no files, no load-in, no reveals, no parallax) — otherwise the declaration is a lie by omission.
+- `files`: motion library files as paths relative to the example directory. Each must exist on disk and must be local — a URL is a CDN dependency and fails (zero external requests).
+- `heroLoadInMs` (integer 0–1200): the hero load-in duration. Capped at 1200 because `qa-site.mjs` settles 1200ms before measuring; a longer load-in is measured mid-fade and fails contrast (this is what the first motion QA run caught — axe flagged the CTA at ~0.5 opacity).
+- `revealCount`: number of scroll-reveal elements (class `reveal`). Checked against the render by `qa-commercial.mjs` (new check 6).
+- `parallaxPct` (integer 0–10), `parallaxCentred` (must be true when `parallaxPct > 0` — a one-way drift leaves a bare band at one edge at full scroll), `parallaxOversizePct` (must be >= `parallaxPct` — the oversize margin on each side must cover the drift). The strip defect, encoded as three rules.
+- `reducedMotion` (must be true): the validator also checks the built `index.html` contains a `prefers-reduced-motion` guard — a declaration without the guard fails.
+
+**Rendered commercial QA** (`scripts/qa-commercial.mjs`): new check 6 — the rendered `.reveal` count must equal `motion.revealCount`. Roda Pagi passes 12/12, the demo 11/11.
+
+**Rendered QA** (`scripts/qa-site.mjs`): the width sweep now covers 1920px (seven widths, 320–1920) — the owner's monitor is 1920 wide, and the strip defect was widest there. The 1200ms settle wait before contrast/layout/axe measurements (added during the motion pass) is unchanged.
+
+**Migrations:** both in-repo contracts are now v1.2 — Roda Pagi (173/173; motion: GSAP local, load-in 900ms, 21 reveals, parallax 6% centred with 18% oversize, reduced-motion guard) and the Kedai Roti demo (205/205; motion: CSS-only — the price ticker, which already respected `prefers-reduced-motion` — no site change). Negative tests prove the gates actually gate: a CDN file URL, a 1500ms load-in, a one-way parallax drift, an undersized oversize margin, `reducedMotion: false`, `library: "none"` with reveals declared, a missing file, and a missing reduced-motion guard each fail the contract on exactly the right check; a reveal-count mismatch fails the commercial QA.
+
 ## v1.1.0 — 2026-12-01
 
 **Why:** the owner's 10 pairwise verdicts (2026-12-01, `data/verdicts.md`) proved the system measured the wrong thing hardest — form correctness hardest, the hero softest — while the owner measures the opposite. The hero is the first impression and determines 50% of it; a contradictory form is tolerable, a weak hero is not. Every change below traces to a verdict.

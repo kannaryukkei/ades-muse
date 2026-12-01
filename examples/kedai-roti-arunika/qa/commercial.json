@@ -1,6 +1,6 @@
 {
   "tool": "qa-commercial.mjs",
-  "schemaVersion": "1.1",
+  "schemaVersion": "1.2",
   "rendered": true,
   "renderError": null,
   "checks": [
@@ -53,8 +53,13 @@
       "name": "hero contains a visual (img / svg / picture / figure / video)",
       "ok": true,
       "detail": "visual present in hero"
+    },
+    {
+      "name": "rendered .reveal count 0 == motion.revealCount 0",
+      "ok": true,
+      "detail": "0 .reveal elements in the render"
     }
   ],
-  "passed": 10,
-  "total": 10
+  "passed": 11,
+  "total": 11
 }

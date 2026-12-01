@@ -68,6 +68,39 @@ directly under it). The hero is the first impression and determines
 TEXT CAP — maximum visible words in any one section (20–300). Too
 much text makes visitors scroll mindlessly past crowded content.
 
+MOTION (v1.2) — a motion budget, written before any code. If the site
+has no motion at all, say so (library: none) and declare zeros
+everywhere — a "none" that hides motion is a lie by omission.
+- LIBRARY — one of: gsap (local files only, never a CDN link),
+  css-only (CSS animations/transitions), vanilla-js (hand-written JS),
+  none.
+- FILES — the library files, as paths relative to the site folder
+  (e.g. vendor/gsap.min.js). Every file must exist in the folder and
+  must be local. A URL anywhere in this list fails the build.
+- HERO LOAD-IN — how long the hero entrance takes, in milliseconds
+  (0 = none). At most 1200ms — longer, and the QA measures the hero
+  mid-fade and fails it on contrast.
+- REVEALS — how many scroll-reveal elements the page has (elements
+  with class "reveal"). Count them in your own HTML when you finish;
+  the number in the contract must match the number in the file.
+- PARALLAX — total drift in percent of the image height (0 = none,
+  at most 10). If you use parallax: the drift MUST be centred on the
+  resting position (e.g. -3% to +3%, never 0% to 6% — a one-way drift
+  leaves a bare band at one edge at full scroll), and the image must
+  be oversized enough to cover the drift: oversize percent >= drift
+  percent (scale 1.18 = 18% oversize covers a 6% drift). The
+  parallaxed image's container must clip it (overflow: hidden) — a
+  scaled image that escapes its frame shows a strip of raw photo
+  past the gradient, which is a defect.
+- REDUCED MOTION — the page MUST honour prefers-reduced-motion: every
+  animation and reveal is off, and all content is visible. State it
+  here, and put the guard in the code (a media query and, for JS
+  motion, an early return). A contract that declares reduced motion
+  without the guard in the code fails.
+Check your own motion by reading your code: files local, load-in
+duration from the code, guard string present, parallax centred with
+oversize covering it, reveal count by counting class="reveal".
+
 SECTIONS — for each section: name, purpose, and a visual idea.
 A section with no visual idea defaults to a card grid and is flagged.
 Card grids are banned unless the contract justifies one. Every

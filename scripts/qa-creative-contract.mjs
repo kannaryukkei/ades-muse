@@ -16,7 +16,8 @@
  * Exit 0 only if every check passes; exit 1 otherwise.
  */
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 
 const HEX_RE = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/;
 const HERO_FRAMINGS = ['full-bleed-photo', 'immersive-image', 'editorial-asymmetric', 'text-led', 'interaction-led'];
@@ -96,7 +97,7 @@ if (!isPlainObject(c)) {
 const REQUIRED = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
   'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',
   'imagery', 'interactions', 'banList', 'antiDefault', 'aestheticRisk',
-  'signatureElement', 'operatorApproval', 'cta', 'text'];
+  'signatureElement', 'operatorApproval', 'cta', 'text', 'motion'];
 // Optional metadata fields the schema permits (schemaVersion / project /
 // brief). Anything else at the top level is a typo or a field the validator
 // does not know how to check, and fails.
@@ -108,9 +109,9 @@ for (const k of Object.keys(c)) {
   check(`no unexpected top-level field: ${k}`, REQUIRED.includes(k) || OPTIONAL_META.includes(k));
 }
 
-// --- schema version (v1.1) ---
-check('schemaVersion is 1.1 (migrate older contracts)',
-  c.schemaVersion === 1.1 || c.schemaVersion === '1.1',
+// --- schema version (v1.2) ---
+check('schemaVersion is 1.2 (migrate older contracts)',
+  c.schemaVersion === 1.2 || c.schemaVersion === '1.2',
   `schemaVersion=${c.schemaVersion}`);
 
 // --- one-line fields ---
@@ -253,6 +254,73 @@ if (!isPlainObject(c.text)) {
     typeof c.text.maxWordsPerSection === 'number' && c.text.maxWordsPerSection >= 20
     && c.text.maxWordsPerSection <= 300,
     `maxWordsPerSection=${c.text.maxWordsPerSection}`);
+}
+
+// --- motion budget (v1.2) ---
+// The owner's 7/10 verdict on Roda Pagi named motion as the deciding gap,
+// and the motion pass then shipped a real defect: the hero photo, scaled
+// 1.18 for parallax, overflowed its figure past the gradient scrim and
+// showed a bright strip behind the hero text (found by the owner at
+// 1920px). These checks make the motion decision machine-checkable.
+const MOTION_LIBS = ['gsap', 'css-only', 'vanilla-js', 'none'];
+if (!isPlainObject(c.motion)) {
+  check('motion is an object', false);
+} else {
+  const m = c.motion;
+  check('motion.library is gsap | css-only | vanilla-js | none',
+    MOTION_LIBS.includes(m.library), `library=${m.library}`);
+  check('motion.files is an array',
+    Array.isArray(m.files), Array.isArray(m.files) ? `${m.files.length} file(s)` : 'not an array');
+  if (Array.isArray(m.files)) {
+    // Files are relative to the example directory (the contract's own
+    // directory), and must be local: a URL is a CDN dependency, and this
+    // system ships zero external requests.
+    const exampleDir = dirname(resolve(contractPath));
+    m.files.forEach((f, i) => {
+      const isUrl = typeof f === 'string' && (/^https?:\/\//i.test(f) || f.startsWith('//'));
+      check(`motion.files[${i}] is a local path (no CDN URL)`, nonEmptyString(f) && !isUrl, `"${f}"`);
+      if (nonEmptyString(f) && !isUrl) {
+        check(`motion.files[${i}] exists on disk`, existsSync(join(exampleDir, f)), join(exampleDir, f));
+      }
+    });
+  }
+  check('motion.heroLoadInMs is an integer 0–1200 (QA settles 1200ms before measuring)',
+    Number.isInteger(m.heroLoadInMs) && m.heroLoadInMs >= 0 && m.heroLoadInMs <= 1200,
+    `heroLoadInMs=${m.heroLoadInMs}`);
+  check('motion.revealCount is an integer >= 0',
+    Number.isInteger(m.revealCount) && m.revealCount >= 0, `revealCount=${m.revealCount}`);
+  check('motion.parallaxPct is an integer 0–10',
+    Number.isInteger(m.parallaxPct) && m.parallaxPct >= 0 && m.parallaxPct <= 10,
+    `parallaxPct=${m.parallaxPct}`);
+  check('motion.parallaxCentred is true when parallaxPct > 0 (one-way drift leaves a bare band)',
+    m.parallaxPct === 0 || m.parallaxCentred === true,
+    `parallaxPct=${m.parallaxPct}, parallaxCentred=${m.parallaxCentred}`);
+  check('motion.parallaxOversizePct covers the drift (oversizePct >= parallaxPct)',
+    Number.isInteger(m.parallaxOversizePct) && m.parallaxOversizePct >= 0
+    && m.parallaxOversizePct >= (m.parallaxPct ?? 0),
+    `parallaxOversizePct=${m.parallaxOversizePct}, parallaxPct=${m.parallaxPct}`);
+  check('motion.reducedMotion is true',
+    m.reducedMotion === true, `reducedMotion=${m.reducedMotion}`);
+  // A build with library "none" must declare no motion at all — otherwise
+  // the declaration is a lie by omission.
+  if (m.library === 'none') {
+    check('motion.library "none" means no motion declared (no files, no load-in, no reveals, no parallax)',
+      (Array.isArray(m.files) && m.files.length === 0) && m.heroLoadInMs === 0
+      && m.revealCount === 0 && m.parallaxPct === 0,
+      `files=${m.files?.length ?? '?'}, heroLoadInMs=${m.heroLoadInMs}, revealCount=${m.revealCount}, parallaxPct=${m.parallaxPct}`);
+  }
+  // The reduced-motion guard must exist in the built page, not just in the
+  // declaration. The page sits next to the contract (index.html in the
+  // example directory). A build with no motion at all still carries the
+  // guard — one media query — because hover transitions count as motion.
+  const pagePath = join(dirname(resolve(contractPath)), 'index.html');
+  let pageSrc = '';
+  try { pageSrc = readFileSync(pagePath, 'utf8'); } catch { /* handled below */ }
+  check('built index.html contains a prefers-reduced-motion guard',
+    pageSrc.includes('prefers-reduced-motion'),
+    pageSrc
+      ? (pageSrc.includes('prefers-reduced-motion') ? 'guard present in index.html' : 'index.html read — the guard string is not in it')
+      : `index.html not found next to the contract (${pagePath})`);
 }
 
 // --- sections: every section needs a visualIdea ---

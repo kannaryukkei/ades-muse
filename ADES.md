@@ -55,6 +55,7 @@ Write the one-page Visual Contract. The schema is in `schemas/visual-contract.sc
 - Spacing rules: a minimum side gutter (at least 16px at 390px and below) and a maximum line length.
 - Imagery: source, rights, crop, local file, and load evidence for every image. Local first.
 - Interactions: each with a purpose, an expected behaviour, and a reduced-motion treatment. An interaction with no purpose is deleted before building.
+- Motion (v1.2): a declared budget — the library (GSAP local, CSS-only, vanilla JS, or none), the local files it loads, the hero load-in in milliseconds (at most 1200, the QA settle), the number of scroll reveals, the parallax drift in percent (at most 10, centred, with an oversize margin that covers it), and a reduced-motion guard that must exist in the built page. Motion that is not in the contract is motion the operator never approved.
 - The ban list, the anti-default statement (what the generic default would have been, what changed), the aesthetic risk, the signature element.
 - The operator's approval: who, when, which version.
 
@@ -105,6 +106,6 @@ The handover packet is: the source, an asset inventory with rights, run and buil
 
 No agent roster. No multi-agent orchestration. No jury, no sealed verdicts. No north-star pack. No conformance suite, no disposition ledger, no governance matrix. No mandatory three concepts — divergent exploration is an optional track, used only when the brief genuinely admits two or more plausible directions and the operator wants to choose, and it is judged from renders side by side, not from cards.
 
-The owner's pairwise verdicts (`data/verdicts.md`) are taste data, not a jury: ten recorded comparisons, each with a winner and one sentence of reason, that teach the system what the owner prefers. They are the closest thing this system has to a taste judge, and they are the reason the contract is at v1.1 — every v1.1 gate traces to a verdict.
+The owner's pairwise verdicts (`data/verdicts.md`) are taste data, not a jury: ten recorded comparisons, each with a winner and one sentence of reason, that teach the system what the owner prefers. They are the closest thing this system has to a taste judge, and they are the reason the contract is at v1.1 — every v1.1 gate traces to a verdict. v1.2 adds the motion budget: the owner's 7/10 verdict on Roda Pagi named motion as the deciding gap, and the motion pass then shipped a real defect (the hero photo overflowing its figure, found by the owner at 1920px) — so motion is now declared in the contract and enforced by the validator, with the reveal count checked against the render.
 
 The operator reads three artefacts and nothing else: the brief, the contract, and the render. Everything else is working material.

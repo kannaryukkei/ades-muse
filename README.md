@@ -25,7 +25,7 @@ Nothing else is mandatory. Everything else is optional, or removed.
 | 2 | Visual Contract | One page of direction: thesis, palette with contrast measured against the background *as rendered*, type scale as numbers, hero framing with independent desktop + mobile composition, one visual idea per section, spacing rules, imagery, interactions, ban list, anti-default statement, one aesthetic risk, one signature element | `schemas/visual-contract.schema.json`, written per project as `visual-contract.json` |
 | 3 | One builder | A single agent, one context, building from the contract | The operator's AI of choice — not a file in this repo |
 | 4 | Reference inspector | Playwright tooling that opens real reference sites in a real browser and captures screenshots + DOM facts, with observation, interpretation, and design implications kept in separate layers | `scripts/reference-inspector.mjs` |
-| 5 | Rendered QA | Playwright + axe-core checks of the built site at six widths, contrast from computed styles, layout rules from computed geometry, golden + aria snapshots, and a functional edge-state driver | `scripts/qa-site.mjs`, `scripts/qa-creative-contract.mjs` |
+| 5 | Rendered QA | Playwright + axe-core checks of the built site at seven widths (320–1920), contrast from computed styles, layout rules from computed geometry, golden + aria snapshots, and a functional edge-state driver | `scripts/qa-site.mjs`, `scripts/qa-creative-contract.mjs` |
 | 6 | One fresh-context critique | One critique pass from a non-author agent, one rotating lens, with screenshot evidence | A process step in `ADES.md`, not a script |
 | 7 | Handover packet | Runbook, ownership, access, costs, risks, and an explicit NOT VERIFIED list | A process step in `ADES.md` |
 
@@ -72,8 +72,8 @@ ADES.md                                — the operator-facing workflow (start h
 PROJECT_BRIEF.md                       — brief + intake template
 LICENSE                                — MIT
 package.json                           — scripts: qa, qa:contract, qa:site, qa:commercial, refs, test
-CHANGELOG.md                           — version history (v1.1.0: verdict-driven commercial gates)
-schemas/visual-contract.schema.json    — Visual Contract schema v1.1
+CHANGELOG.md                           — version history (v1.2.0: motion budget)
+schemas/visual-contract.schema.json    — Visual Contract schema v1.2
 scripts/qa-creative-contract.mjs       — validates a contract JSON (no extra deps)
 scripts/qa-site.mjs                    — Playwright QA for a built site
 scripts/qa-commercial.mjs              — rendered commercial QA: hero evidence, hero budget, text cap, CTA, hero visual
@@ -90,7 +90,7 @@ docs/sellable-bar.md                   — the sellable bar: 5 checks + the cap 
 docs/baseline-score.md                 — the demo re-scored against the sellable bar (rubric 6.23, reportable 4/10)
 data/verdicts.md                       — owner pairwise verdicts: 10 pairs, 10 recorded + synthesis
 examples/kedai-roti-arunika/           — demo project: visual-contract.json, index.html, qa/
-examples/roda-pagi/                    — v1.1 proof build (Fase 4.1): fictional bike workshop, closed Sunday, 3 licensed real photos, visual-contract.json, index.html, assets/, qa/ — run with `npm run qa:roda-pagi`
+examples/roda-pagi/                    — v1.2 proof build (Fase 4.1 + motion pass): fictional bike workshop, closed Sunday, 3 licensed real photos, visual-contract.json, index.html, assets/, vendor/ (local GSAP), qa/ — run with `npm run qa:roda-pagi`
 ```
 
 ## Using ADES-Muse on GPT (or any chat AI)

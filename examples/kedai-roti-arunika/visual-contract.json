@@ -65,7 +65,7 @@
   "operatorApproval": {
     "by": "PENDING — no operator approval obtained in this build run; the controlled brief from the 2026-12-01 audit stands in as the brief",
     "date": "2026-12-01",
-    "version": "1.1-draft (critique round 1: quiet register, sunrise motif, single ticker)"
+    "version": "1.2-draft (motion declared: CSS-only ticker, reduced-motion guard)"
   },
   "palette": {
     "contrast": [
@@ -212,7 +212,7 @@
   },
   "primaryAction": "Pre-order for pickup (demo form).",
   "project": "Kedai Roti Arunika — ADES-Muse v1 demo build",
-  "schemaVersion": 1.1,
+  "schemaVersion": 1.2,
   "sections": [
     {
       "name": "Hero",
@@ -273,5 +273,15 @@
       "smallPx": 14
     }
   },
-  "visitorJob": "See the menu and prices, check hours and location, and pre-order for same-day pickup before 10.00."
+  "visitorJob": "See the menu and prices, check hours and location, and pre-order for same-day pickup before 10.00.",
+  "motion": {
+    "library": "css-only",
+    "files": [],
+    "heroLoadInMs": 0,
+    "revealCount": 0,
+    "parallaxPct": 0,
+    "parallaxCentred": true,
+    "parallaxOversizePct": 0,
+    "reducedMotion": true
+  }
 }

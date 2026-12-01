@@ -2,7 +2,7 @@
   "$id": "https://github.com/kannaryukkei/ades-muse/schemas/visual-contract.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "The single pre-build gate in ADES-Muse v1.1. One page of direction, approved by the operator, that a script (scripts/qa-creative-contract.mjs) can validate. Contrast is checked against the background AS RENDERED (darkest gradient stop / panel + opacity over a photo), never a flat token hex. Colour fields may carry a short name or note alongside the hex. v1.1 adds the verdict-driven commercial gates from the owner’s 10 pairwise verdicts (2026-12-01): hero evidence text, hero visual subject, hero element budget, CTA hierarchy, text discipline, and distinct visual ideas per section (monotony check).",
+  "description": "The single pre-build gate in ADES-Muse v1.2. One page of direction, approved by the operator, that a script (scripts/qa-creative-contract.mjs) can validate. Contrast is checked against the background AS RENDERED (darkest gradient stop / panel + opacity over a photo), never a flat token hex. Colour fields may carry a short name or note alongside the hex. v1.1 adds the verdict-driven commercial gates from the owner’s 10 pairwise verdicts (2026-12-01): hero evidence text, hero visual subject, hero element budget, CTA hierarchy, text discipline, and distinct visual ideas per section (monotony check). v1.2 adds the motion budget: the owner’s 7/10 verdict on Roda Pagi named motion as the deciding gap, and the motion pass then shipped a real defect (the hero photo overflowing its figure past the gradient scrim, found by the owner at 1920px). Motion is declared in the contract and enforced by the validator; the reveal count is checked against the render by qa-commercial.mjs.",
   "properties": {
     "aestheticRisk": {
       "description": "One justified aesthetic risk.",
@@ -473,6 +473,71 @@
         "maxWordsPerSection"
       ],
       "type": "object"
+    },
+    "motion": {
+      "additionalProperties": false,
+      "description": "REQUIRED (v1.2): the motion budget. The owner's 7/10 verdict on Roda Pagi (2026-12-01) named motion as the deciding gap — a static site does not feel alive — and the motion pass then shipped a real defect (the hero photo, scaled 1.18 for parallax, overflowing its figure past the gradient scrim and showing a bright strip behind the hero text, found by the owner at 1920px). Motion is declared here and enforced by the validator; the reveal count is checked against the render by qa-commercial.mjs.",
+      "properties": {
+        "files": {
+          "description": "Motion library files, as paths relative to the example directory (e.g. \"vendor/gsap.min.js\"). Each must exist on disk and must be local — a URL is a CDN dependency and fails (zero external requests). Empty when library is \"none\" or \"css-only\".",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "heroLoadInMs": {
+          "description": "Hero load-in duration in milliseconds (0 = no load-in). Capped at 1200: qa-site.mjs settles 1200ms before measuring, so a longer load-in would be measured mid-fade and fail contrast.",
+          "maximum": 1200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "library": {
+          "description": "Motion library: gsap (local GSAP + ScrollTrigger), css-only (CSS animations/transitions, no JS library), vanilla-js (hand-written JS, no library), or none (no motion at all).",
+          "enum": [
+            "gsap",
+            "css-only",
+            "vanilla-js",
+            "none"
+          ],
+          "type": "string"
+        },
+        "parallaxCentred": {
+          "description": "Whether a parallax drift is centred on the resting position (e.g. -3% to +3%). A one-way drift (0% to 6%) leaves a bare band at one edge at full scroll — the Roda Pagi strip defect. Must be true whenever parallaxPct > 0.",
+          "type": "boolean"
+        },
+        "parallaxOversizePct": {
+          "description": "How much larger than its container the parallaxed image is, in percent (scale 1.18 = 18). The oversize margin on each side (oversizePct / 2) must cover the drift (parallaxPct / 2), so oversizePct must be >= parallaxPct.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "parallaxPct": {
+          "description": "Total parallax drift in percent of the image height (0 = no parallax). Capped at 10 — a larger drift is a gimmick, not a product.",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reducedMotion": {
+          "description": "REQUIRED: whether the build honours prefers-reduced-motion. Must be true. The validator also checks the built index.html contains a \"prefers-reduced-motion\" guard — a declaration without the guard fails.",
+          "type": "boolean"
+        },
+        "revealCount": {
+          "description": "Number of scroll-reveal elements (class \"reveal\") in the build. qa-commercial.mjs counts the render against this number — the contract must describe the build, not a wish.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "library",
+        "files",
+        "heroLoadInMs",
+        "revealCount",
+        "parallaxPct",
+        "parallaxCentred",
+        "parallaxOversizePct",
+        "reducedMotion"
+      ],
+      "type": "object"
     }
   },
   "required": [
@@ -495,8 +560,9 @@
     "signatureElement",
     "operatorApproval",
     "cta",
-    "text"
+    "text",
+    "motion"
   ],
-  "title": "ADES-Muse Visual Contract v1.1",
+  "title": "ADES-Muse Visual Contract v1.2",
   "type": "object"
 }
