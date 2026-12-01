@@ -47,7 +47,7 @@ Name **one justified aesthetic risk** and **one signature element**. One of each
 
 ## Step 4 — Write the Visual Contract
 
-Use Playbook §2 for the token/component discipline and §5.1 for motion planning. Translate only project-relevant choices into the contract; do not inherit a generic palette or add motion by default. Write the one-page Visual Contract. Schema v1.2 is in `schemas/visual-contract.schema.json`; Visual Contract v2 is in `schemas/visual-contract-v2.schema.json`; the v2.1 schema (the merge target) is in `schemas/visual-contract-v2.1.schema.json`. The validator auto-selects by `schemaVersion` and preserves v1.2 compatibility. The v2 brief structure is defined in `PROJECT_BRIEF.md` §10. The worked example is `examples/roda-pagi/visual-contract.json` (v2.1, the only runnable example — `npm run qa` runs its full chain). The Kedai Roti contract (`examples/kedai-roti-arunika/visual-contract.json`) remains as a v1.2 reference only; its site was deleted, so it cannot be run end to end. It contains:
+Use Playbook §2 for the token/component discipline and §5.1 for motion planning. Translate only project-relevant choices into the contract; do not inherit a generic palette or add motion by default. Write the one-page Visual Contract. Schema v1.2 is in `schemas/visual-contract.schema.json`; Visual Contract v2 is in `schemas/visual-contract-v2.schema.json`; the v2.1 schema is in `schemas/visual-contract-v2.1.schema.json`; the v2.2 schema (canonical for new projects) is in `schemas/visual-contract-v2.2.schema.json`. The validator auto-selects by `schemaVersion` and preserves v1.2 compatibility. The v2 brief structure is defined in `PROJECT_BRIEF.md` §10. The worked example is `examples/roda-pagi/visual-contract.json` (v2.2, the only runnable example — `npm run qa` runs its full chain). The Kedai Roti contract (`examples/kedai-roti-arunika/visual-contract.json`) remains as a v1.2 reference only; its site was deleted, so it cannot be run end to end. It contains:
 
 - The thesis and the feeling, the visitor's job, the primary action, what the site must not do, the hardest constraint.
 - The palette as tokens, with **every text contrast ratio pre-computed against the background as rendered** — the darkest gradient stop, or the panel plus its opacity over the photo. A flat token table is not enough; the background as rendered is the background the visitor sees.
@@ -55,9 +55,10 @@ Use Playbook §2 for the token/component discipline and §5.1 for motion plannin
 - The hero framing — one of full-bleed photo, immersive image, editorial-asymmetric, text-led, or interaction-led — with an **independent desktop composition and an independent mobile composition**. Mobile is a composition, not a stack.
 - Every major section, each with **one named visual idea and a purpose**. A section with no idea defaults to the card grid, and the contract validator flags it.
 - Spacing rules: a minimum side gutter (at least 16px at 390px and below) and a maximum line length.
-- Imagery: source, rights, crop, local file, and load evidence for every image. Local first.
+- Imagery: source, rights, crop, local file, and load evidence for every image. Local first; a CDN URL is allowed only for the hero visual asset, declared in `external.dependencies` (kind `image`) with a local-file fallback — every other imagery path stays local.
 - Interactions: each with a purpose, an expected behaviour, and a reduced-motion treatment. An interaction with no purpose is deleted before building.
-- Motion (v1.2): a declared budget — the library (GSAP local, CSS-only, vanilla JS, or none), the local files it loads, the hero load-in in milliseconds (at most 1200, the QA settle), the number of scroll reveals, the parallax drift in percent (at most 10, centred, with an oversize margin that covers it), and a reduced-motion guard that must exist in the built page. Motion that is not in the contract is motion the operator never approved.
+- Motion (v1.2): a declared budget — the library (GSAP local or CDN-with-fallback, CSS-only, vanilla JS, or none), the files it loads (local paths, or CDN URLs declared in `external.dependencies` with kind `js`), the hero load-in in milliseconds (at most 1200, the QA settle), the number of scroll reveals, the parallax drift in percent (at most 10, centred, with an oversize margin that covers it), and a reduced-motion guard that must exist in the built page. Motion that is not in the contract is motion the operator never approved.
+- External dependencies (v2.2): every external dependency — JS, font, CSS, image, other — declared in the contract's required `external` object with its URL, kind, purpose, and fallback (a local file, a system-font stack, or a written degrades-gracefully explanation). Any CDN/host is allowed; an undeclared external, a phantom declaration, or a declaration without a working fallback fails the contract. The blocked-external render (Step 6) proves the fallback works.
 - The ban list, the anti-default statement (what the generic default would have been, what changed), the aesthetic risk, the signature element.
 - The operator's approval: who, when, which version.
 
@@ -72,7 +73,7 @@ Before building, consult `data/repo-library.json` and Playbook §3 for candidate
 Rules for the build:
 
 - **Real content only.** Every fact on the page comes from the brief or a verified source. Nothing is invented. If a fact is missing, leave it out and record it as NOT VERIFIED.
-- **Local assets.** Images, fonts, and scripts are local files, with their rights recorded in the contract. Never present generated imagery as a documentary photograph. Never hotlink an expiring URL.
+- **Local assets by default.** Images, fonts, and scripts are local files, with their rights recorded in the contract. A CDN is allowed for any of them when declared in the contract's `external` object with a fallback (v2.2, owner decision 2026-12-02). Never present generated imagery as a documentary photograph. Never hotlink an expiring URL.
 - **Interactions must work as represented.** If a button, a form, a calculator, or a filter is shown, it works — including its error states. Do not create fake functionality. A demo form states clearly, on the page, that no data is sent anywhere.
 - **Follow the contract.** If the build deviates from the contract, note the deviation in one line each, with a reason. A deviation nobody wrote down is a defect, not a decision.
 
@@ -84,7 +85,8 @@ Open the built site in a real browser. Never claim rendered QA passed without a 
 
 **Technical gates second (`npm run qa:site`, `scripts/qa-site.mjs`).** It checks, at 320, 390, 768, 1024, 1280, 1440, and 1920 pixels:
 
-- Horizontal overflow (inner width against scroll width), console errors, failed requests, and unexpected external requests.
+- Horizontal overflow (inner width against scroll width), console errors, failed requests, and external requests (recorded, not a failure — a FAILED external request still fails).
+- A blocked-external run (v2.2): the same page re-loaded at 1440px and 390px with every http(s) request aborted. The hero must stay visible, the form (if any) usable, with no page errors and no overflow. A site that dies when its CDN dies fails — this is the proof the declared fallbacks work.
 - That every image actually loaded.
 - Contrast from **computed styles as rendered**, for every visible text node — not from a token table.
 - Layout rules from computed geometry: minimum side gutter, no text overlap, touch targets of at least 44px, line-length caps, heading scale ratio.
