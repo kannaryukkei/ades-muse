@@ -90,6 +90,24 @@ Facts that are needed, plausible, or asserted, but not yet verified. Each one: t
 
 The one-page Visual Contract is recorded here in full, or by reference to the approved `visual-contract.json` (file path + version + SHA). Record:
 
+- Source truth (specific customer moment, product/asset/process, category convention, or visitor friction that gives the idea legitimacy):
+- Brand stance — what it is for:
+- Brand stance — what it is against:
+- Concrete autopilot default (hero, palette, type, imagery, section order, copy tone, motion):
+- Project-specific default bans:
+- Load-bearing idea (the idea whose removal would collapse the site's identity):
+- Major decisions (normally 3–5; do not list routine CSS choices):
+
+| Decision | Strongest rejected alternative | Reason class (timeless / trend / original / novel) + why | Cost of chosen direction | Mitigation |
+|---|---|---|---|---|
+| | | | | |
+
+- Pre-render predictions (2–3; preserve the original wording):
+
+| Dimension (perception / comprehension / responsive) | Falsifiable prediction | Viewport | Observable pass condition |
+|---|---|---|---|
+| | | | |
+
 - Thesis (one sentence):
 - Feeling (one line):
 - Palette tokens and every text contrast ratio (against the background as rendered):
@@ -117,6 +135,10 @@ Rule: the simplest suitable technology. A single static HTML file by default; a 
 - Rendered QA results (qa.json path, date, widths, outcome):
 - Contrast results (pairs checked, failures):
 - Functional edge states driven (empty submit, invalid input, closed-day, deadline, multi-item totals):
+- Pre-render prediction outcomes (PASS / PARTIAL / FAIL against the original wording and render evidence):
+- Refusal checks (logo/copy swap, transplant, mobile survival, remove-one-unnecessary-element):
+- Blind comparison (only if run: anonymised pair, reviewer type, rank, guardrail findings; never treat AI consensus as ground truth):
+- Human rejection signal (only when it happens: polished choice rejected by the operator and the reason; no separate registry):
 - Fresh-context critique (lens used, findings, date):
 - Known limitations and NOT VERIFIED items (one line each):
 - Handover: source, asset inventory, run/build instructions, env var names only, working vs simulated features, ownership / access / costs / risks:
