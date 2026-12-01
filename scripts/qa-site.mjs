@@ -447,6 +447,7 @@ async function main() {
           currentSrc: current.slice(0, 160),
           alt: (img.getAttribute('alt') || '').trim(),
           role: img.getAttribute('data-asset-role'),
+          decorative: img.getAttribute('aria-hidden') === 'true' || img.getAttribute('data-asset-decorative') === 'true',
           naturalWidth: img.naturalWidth,
           naturalHeight: img.naturalHeight,
           displayWidth: rect.width,
@@ -456,7 +457,7 @@ async function main() {
         };
       }));
       const measured = raw.map((img) => {
-        const meaningful = Boolean(img.alt || img.role);
+        const meaningful = !img.decorative || Boolean(img.role);
         const quality = img.role ? assessImageQuality({
           role: img.role,
           naturalWidth: img.naturalWidth,
@@ -467,7 +468,7 @@ async function main() {
           isVector: img.vector,
         }) : null;
         const issues = [];
-        if (meaningful && !img.role) issues.push('meaningful image is missing data-asset-role');
+        if (meaningful && !img.role) issues.push('non-decorative image is missing data-asset-role');
         if (quality && !quality.pass) issues.push(...quality.issues);
         const record = {
           ...img,
@@ -480,7 +481,7 @@ async function main() {
           addFinding('MAJOR', 'images', `image not loaded at ${viewportWidth}px: ${img.src}`, `natural=${img.naturalWidth}×${img.naturalHeight}`);
         }
         if (meaningful && !img.role) {
-          addFinding('MAJOR', 'images', `meaningful image missing data-asset-role at ${viewportWidth}px: ${img.src}`, 'add data-asset-role matching the approved imagery[] role so source quality can be checked');
+          addFinding('MAJOR', 'images', `non-decorative image missing data-asset-role at ${viewportWidth}px: ${img.src}`, 'add data-asset-role matching the approved imagery[] role; only true decorative images may be marked aria-hidden or data-asset-decorative=true with empty alt');
         }
         if (quality && !quality.pass) {
           addFinding('MAJOR', 'image quality', `image quality below floor at ${viewportWidth}px: ${img.src}`, issues.join('; '));
