@@ -11,15 +11,15 @@ import { tmpdir } from 'node:os';
  *
  * What this file tests: the validator AS IT IS. The validator is a hand-rolled,
  * zero-dependency CLI: it reads one contract JSON file, validates it with
- * hard-coded checks (a v1.2 branch, a `validateV2` branch, and a
- * `validateV2_1` branch), prints one
+ * hard-coded checks (a v1.2 branch, a `validateV2` branch, a
+ * `validateV2_1` branch, and a `validateV2_2` branch), prints one
  * `PASS  <check>` / `FAIL  <check>` line per check, and exits 0 (pass),
  * 1 (fail) or 2 (usage). It does NOT load schemas/*.json, it takes NO second
  * (schema) argument, and it exports NOTHING — so this file tests it only
  * through the CLI, by spawning it. Check names below are the validator's own
  * vocabulary (`v2 field present: ...`, `v2 contrast 0 ...`, `field present:
- * ...` for v1.2, `CONTRACT PASS` / `CONTRACT v2 PASS` / `CONTRACT v2.1 PASS` /
- * `CONTRACT FAIL` / `CONTRACT v2 FAIL` / `CONTRACT v2.1 FAIL`).
+ * ...` for v1.2, `CONTRACT PASS` / `CONTRACT v2 PASS` / `CONTRACT v2.1 PASS` / `CONTRACT v2.2 PASS` /
+ * `CONTRACT FAIL` / `CONTRACT v2 FAIL` / `CONTRACT v2.1 FAIL` / `CONTRACT v2.2 FAIL`).
  *
  * History: an earlier version of this file (PR #8) was written against a
  * schema-driven validator API (`auditSchema`, `validateContract`,
@@ -38,6 +38,13 @@ import { tmpdir } from 'node:os';
  * v1.2 branch is now pinned against a frozen copy of the pre-migration
  * Roda Pagi contract (tests/fixtures/roda-pagi-v12.json) and the v2.1
  * section below pins the merged branch against the live v2.1 contract.
+ *
+ * The v2.2 migration (2026-12-02) repoints the v2.1 section at a frozen
+ * copy of the pre-migration v2.1 contract (tests/fixtures/roda-pagi-v21.json),
+ * exactly as the v2.1 migration did for v1.2 — the live Roda Pagi contract
+ * is now v2.2, so the v2.1 tests can no longer read it. The v2.2 section
+ * below pins the new branch against the live v2.2 contract (245 checks)
+ * and the synthetic tests/fixtures/v22-cdn/ fixture (187 checks).
  *
  * KNOWN GAPS — behaviour the validator does NOT enforce (deliberately not
  * asserted here, so a future fix can add the test alongside the check):
@@ -71,6 +78,8 @@ const validPath = resolve(root, 'tests/fixtures/valid-visual-contract.json');
 const rodaPath = resolve(root, 'examples/roda-pagi/visual-contract.json');
 const kedaiPath = resolve(root, 'examples/kedai-roti-arunika/visual-contract.json');
 const v12FixturePath = resolve(root, 'tests/fixtures/roda-pagi-v12.json');
+const v21FixturePath = resolve(root, 'tests/fixtures/roda-pagi-v21.json');
+const v22FixtureDir = resolve(root, 'tests/fixtures/v22-cdn');
 
 function run(args) {
   return spawnSync(process.execPath, [validator, ...args], { encoding: 'utf8' });
@@ -153,6 +162,39 @@ function rodaV12Contract() {
   return JSON.parse(readFileSync(v12FixturePath, 'utf8'));
 }
 
+function rodaV21Contract() {
+  return JSON.parse(readFileSync(v21FixturePath, 'utf8'));
+}
+
+function v22Contract() {
+  return JSON.parse(readFileSync(resolve(v22FixtureDir, 'visual-contract.json'), 'utf8'));
+}
+
+/**
+ * Runs the CLI on a contract object beside a copy of the synthetic v22-cdn
+ * fixture (its own index.html + vendor fallback + hero placeholder). The
+ * optional mutators edit the copied contract and/or index.html in place,
+ * so each negative control changes exactly what it targets and nothing else.
+ */
+function runV22Fixture({ contract: contractMutator, index: indexMutator } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'ades-v22-'));
+  try {
+    cpSync(v22FixtureDir, dir, { recursive: true });
+    if (contractMutator) {
+      const contract = JSON.parse(readFileSync(join(dir, 'visual-contract.json'), 'utf8'));
+      contractMutator(contract);
+      writeFileSync(join(dir, 'visual-contract.json'), JSON.stringify(contract, null, 2));
+    }
+    if (indexMutator) {
+      const indexPath = join(dir, 'index.html');
+      writeFileSync(indexPath, indexMutator(readFileSync(indexPath, 'utf8')));
+    }
+    return run([join(dir, 'visual-contract.json')]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 function neutralisedRoda() {
   const contract = rodaV12Contract();
   contract.motion = {
@@ -175,6 +217,11 @@ function expectFailV12(result) {
 function expectFailV21(result) {
   assert.equal(result.status, 1, result.stdout + '\n' + result.stderr);
   assert.match(result.stderr, /CONTRACT v2\.1 FAIL/);
+}
+
+function expectFailV22(result) {
+  assert.equal(result.status, 1, result.stdout + '\n' + result.stderr);
+  assert.match(result.stderr, /CONTRACT v2\.2 FAIL/);
 }
 
 function failLines(result) {
@@ -246,7 +293,7 @@ test('rejects an unsupported schemaVersion with the supported list', () => {
   contract.schemaVersion = 1;
   const result = runV2Contract(contract);
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /unsupported Visual Contract schemaVersion=1; supported: 1\.2, 2, 2\.1/);
+  assert.match(result.stderr, /unsupported Visual Contract schemaVersion=1; supported: 1\.2, 2, 2\.1, 2\.2/);
 });
 
 /* ---------- v2 required fields ---------- */
@@ -542,10 +589,13 @@ test('rejects an empty primary CTA', () => {
 /* ---------- v2.1 branch (merged 2026-12-02; Roda Pagi is the v2.1 example) ---------- */
 
 test('accepts the Roda Pagi v2.1 contract', () => {
-  // The live file beside its real site (index.html + vendor JS + photos,
-  // all committed): the validator's disk-path binary checks run without
-  // an assets manifest, exactly as in CI.
-  const result = run([rodaPath]);
+  // The live Roda Pagi contract migrated to v2.2 (2026-12-02), so the v2.1
+  // branch is pinned against the frozen pre-migration contract
+  // (tests/fixtures/roda-pagi-v21.json) run beside a copy of the real site
+  // (index.html + vendor JS + photos), exactly as the v2.1 migration did
+  // for the v1.2 branch. The validator's disk-path binary checks run
+  // without an assets manifest, exactly as in CI.
+  const result = runSiteContract(rodaV21Contract());
   assert.equal(result.status, 0, result.stdout + '\n' + result.stderr);
   assert.match(result.stdout, /238\/238 checks passed/);
   assert.match(result.stdout, /CONTRACT v2\.1 PASS/);
@@ -554,7 +604,7 @@ test('accepts the Roda Pagi v2.1 contract', () => {
 test('rejects a v2.1 contract with a re-added top-level cta and maxElements 12', () => {
   // The two planted defects from the merge's negative control: the gates
   // must gate on exactly these checks and nothing else.
-  const contract = rodaContract();
+  const contract = rodaV21Contract();
   contract.cta = { primary: 'Booking servis' };
   contract.hero.maxElements = 12;
   const result = runSiteContract(contract);
@@ -585,7 +635,7 @@ test('REGRESSION (2026-12-02): a 4.497:1 pair fails WCAG AA in the v2.1 branch t
   // Same rounding fix, exercised through validateV2_1: #647a86 on white
   // is 4.49686:1. The pair fails both its own checks (threshold + pass
   // flag) and nothing else.
-  const contract = rodaContract();
+  const contract = rodaV21Contract();
   contract.palette.contrast[0] = {
     text: '#647a86', background: '#ffffff', backgroundAsRendered: '#ffffff', ratio: 4.5, size: 'normal', pass: true,
   };
@@ -595,4 +645,109 @@ test('REGRESSION (2026-12-02): a 4.497:1 pair fails WCAG AA in the v2.1 branch t
   assert.equal(fails.length, 2, result.stdout);
   assert.match(result.stdout, /FAIL {2}palette\.contrast\[0\]: ratio 4\.5:1 >= 4\.5:1 \(normal\) — unrounded 4\.49686:1 is below WCAG AA for normal text/);
   assert.match(result.stdout, /FAIL {2}palette\.contrast\[0\]: pass flag matches the threshold/);
+});
+
+/* ---------- v2.2 branch (2026-12-02; CDN bebas + fallback wajib) ---------- */
+
+test('accepts the migrated Roda Pagi v2.2 contract (245 checks)', () => {
+  // The live file beside its real site, with empty external.dependencies
+  // (the build is fully local): the v2.2 branch adds 7 checks over v2.1
+  // (238) — the required `external` field, the extra top-level key, and
+  // the 5-check external section (object + array + no duplicates + no
+  // external URLs in the page + no dependencies declared).
+  const result = run([rodaPath]);
+  assert.equal(result.status, 0, result.stdout + '\n' + result.stderr);
+  assert.match(result.stdout, /245\/245 checks passed/);
+  assert.match(result.stdout, /CONTRACT v2\.2 PASS/);
+});
+
+test('accepts the synthetic v22-cdn fixture (187 checks)', () => {
+  // The fixture's own dir: index.html referencing the CDN GSAP + the
+  // Google Fonts URL, the local vendor/gsap.min.js fallback with its
+  // loader, and a minimal valid v2.2 contract.
+  const result = run([resolve(v22FixtureDir, 'visual-contract.json')]);
+  assert.equal(result.status, 0, result.stdout + '\n' + result.stderr);
+  assert.match(result.stdout, /187\/187 checks passed/);
+  assert.match(result.stdout, /CONTRACT v2\.2 PASS/);
+});
+
+test('rejects a v2.1 contract flipped to schemaVersion 2.2 (missing external)', () => {
+  // A v2.1 contract is not a v2.2 contract: the missing `external` object
+  // fails exactly 4 checks. (The schemaVersion check itself passes — the
+  // flip sets it to 2.2 — so the count is 4, not 5.)
+  const contract = rodaV21Contract();
+  contract.schemaVersion = 2.2;
+  const result = runSiteContract(contract);
+  expectFailV22(result);
+  const fails = failLines(result);
+  assert.equal(fails.length, 4, result.stdout);
+  assert.match(result.stdout, /FAIL {2}field present: external/);
+  assert.match(result.stdout, /FAIL {2}external is an object/);
+  assert.match(result.stdout, /FAIL {2}external\.dependencies is an array/);
+  assert.match(result.stdout, /FAIL {2}external\.dependencies has no duplicate URLs/);
+});
+
+test('rejects a v2.2 contract whose motion.files has an undeclared CDN URL', () => {
+  const contract = rodaContract();
+  contract.motion.files = [...contract.motion.files, 'https://cdn.example.com/gsap.min.js'];
+  const result = runSiteContract(contract);
+  expectFailV22(result);
+  const fails = failLines(result);
+  assert.equal(fails.length, 1, result.stdout);
+  assert.match(result.stdout, /FAIL {2}motion\.files\[2\] is a CDN URL declared in external\.dependencies \(kind js\)/);
+});
+
+test('rejects a v2.2 contract with a declared CDN js dependency whose fallback file does not exist', () => {
+  const result = runV22Fixture({
+    contract: (c) => { c.external.dependencies[0].fallback.localPath = 'vendor/missing.js'; },
+  });
+  expectFailV22(result);
+  const fails = failLines(result);
+  assert.equal(fails.length, 1, result.stdout);
+  assert.match(result.stdout, /FAIL {2}external\.dependencies\[0\]\.fallback file exists on disk — vendor\/missing\.js/);
+});
+
+test('rejects a v2.2 contract with a declared font dependency and no generic fallback in the page CSS', () => {
+  // The font URL still appears in the page and the detail still names a
+  // generic family — only the page CSS loses its generic fallback, so
+  // exactly the CSS check fails.
+  const result = runV22Fixture({
+    index: (html) => html.replace("font-family:'TestFont',system-ui,sans-serif", "font-family:'TestFont'"),
+  });
+  expectFailV22(result);
+  const fails = failLines(result);
+  assert.equal(fails.length, 1, result.stdout);
+  assert.match(result.stdout, /FAIL {2}external\.dependencies\[1\]\.page CSS has a generic fallback for that family — family=TestFont/);
+});
+
+test('rejects a v2.2 contract with an undeclared external URL in its index.html', () => {
+  const result = runV22Fixture({
+    index: (html) => html.replace(
+      '<script src="https://cdn.example.com/gsap.min.js"></script>',
+      '<script src="https://cdn.example.com/gsap.min.js"></script>\n<script src="https://cdn.example.com/evil.js"></script>',
+    ),
+  });
+  expectFailV22(result);
+  const fails = failLines(result);
+  assert.equal(fails.length, 1, result.stdout);
+  assert.match(result.stdout, /FAIL {2}external URL in the built page is declared: https:\/\/cdn\.example\.com\/evil\.js/);
+});
+
+test('rejects a phantom declaration (declared URL not in the page)', () => {
+  // An `other` / degrades-gracefully dependency passes every per-dep
+  // check on its own merits, so only the "appears in the page" check fails.
+  const result = runV22Fixture({
+    contract: (c) => {
+      c.external.dependencies.push({
+        url: 'https://cdn.example.com/extra.css',
+        kind: 'other',
+        purpose: 'Phantom stylesheet never loaded by the page',
+        fallback: { kind: 'degrades-gracefully', detail: 'the page still renders fully without this stylesheet' },
+      });
+    },
+  });
+  expectFailV22(result);
+  const fails = failLines(result);
+  assert.equal(fails.length, 1, result.stdout);
+  assert.match(result.stdout, /FAIL {2}external\.dependencies\[2\] URL appears in the built page/);
 });
