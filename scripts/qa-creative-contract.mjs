@@ -391,6 +391,23 @@ function runSemanticChecks(c, check) {
     );
   }
 
+  if (Array.isArray(c.imagery)) {
+    const hero = c.imagery.find((asset) => isPlainObject(asset) && asset.role === 'hero');
+    const offerAssets = c.imagery.filter((asset) =>
+      isPlainObject(asset) && (asset.role === 'offer' || asset.role === 'product')
+    );
+    check(
+      'imagery includes a distinct offer or product visual',
+      offerAssets.some((asset) => asset.localFile && asset.localFile !== hero?.localFile),
+      'include a separate visual for the actual product, service, or deliverable—not only the hero scene'
+    );
+    check(
+      'offer/product visuals are not diagrams only',
+      offerAssets.some((asset) => asset.assetType !== 'diagram'),
+      'use product, service, outcome, interface, or contextual imagery for the offer'
+    );
+  }
+
   if (Array.isArray(c.interactions)) {
     const roles = new Set(
       c.interactions.filter((item) => isPlainObject(item) && typeof item.role === 'string').map((item) => item.role)
