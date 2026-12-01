@@ -27,6 +27,7 @@ jobs:
         with:
           repository: kannaryukkei/ades-experiment-website
           ref: ades-v2/arus-mobile-and-asset-contract
+          token: ${{ secrets.ARUS_REPO_TOKEN }}
           path: arus
       - name: Set up Node
         uses: actions/setup-node@v4
