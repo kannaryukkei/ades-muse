@@ -81,7 +81,7 @@ scripts/qa-site.mjs                    — Playwright QA for a built site (incl.
 scripts/qa-commercial.mjs              — rendered commercial QA: hero evidence, hero budget, text cap, CTA, hero visual
 scripts/reference-inspector.mjs        — Playwright reference capture (bounded)
 docs/what-ten-looks-like.md            — what 10/10 looks like, per dimension
-docs/reference-library.md              — 20 real sites, opened live: steal / avoid / ban per site
+docs/reference-library.md              — 20 real sites, opened live: steal / avoid / ban per site; + Appendix 2026-12-02: 80-resource designer index (TikTok @ux_dose, names only, NOT VERIFIED live)
 .github/workflows/ades-quality.yml     — CI workflow (Node 24, npm ci, npm test, npm run qa:roda-pagi) — currently dormant, see "Continuous integration" below
 gpt/ADES-MUSE-GPT.md                   — the whole system in one file, written to be run by an AI in a chat (ChatGPT, Claude, …)
 gpt/AB-TEST-GPT.md                     — A/B test: GPT alone vs GPT + ADES-Muse — SKIPPED by owner decision, preserved
