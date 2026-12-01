@@ -408,6 +408,36 @@ function runSemanticChecks(c, check) {
     );
   }
 
+  if (Array.isArray(c.imagery)) {
+    const minimums = {
+      hero: { long: 1920, short: 1080 },
+      offer: { long: 1600, short: 1200 },
+      product: { long: 1600, short: 1200 },
+      proof: { long: 1400, short: 900 },
+      context: { long: 1400, short: 900 },
+      supporting: { long: 1200, short: 800 }
+    };
+    c.imagery.forEach((asset, i) => {
+      if (!isPlainObject(asset) || asset.assetType === 'diagram') return;
+      const floor = minimums[asset.role];
+      if (!floor) return;
+      check(
+        `imagery[${i}] declared long-edge resolution meets ${asset.role} floor (${floor.long}px)`,
+        typeof asset.minLongEdgePx === 'number' && asset.minLongEdgePx >= floor.long,
+        `declared=${asset.minLongEdgePx}px, required=${floor.long}px`
+      );
+      check(
+        `imagery[${i}] declared short-edge resolution meets ${asset.role} floor (${floor.short}px)`,
+        typeof asset.minShortEdgePx === 'number' && asset.minShortEdgePx >= floor.short,
+        `declared=${asset.minShortEdgePx}px, required=${floor.short}px`
+      );
+      check(
+        `imagery[${i}] minimum display density is at least 2x`,
+        typeof asset.minDisplayDpr === 'number' && asset.minDisplayDpr >= 2
+      );
+    });
+  }
+
   if (Array.isArray(c.interactions)) {
     const roles = new Set(
       c.interactions.filter((item) => isPlainObject(item) && typeof item.role === 'string').map((item) => item.role)
