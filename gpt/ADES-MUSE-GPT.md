@@ -118,10 +118,6 @@ for a sellable build.
 SPACING — minimum side gutter in px (at least 16px at 390px wide),
 maximum line length in characters.
 
-IMAGERY — for each image: source, rights (who owns it, or "original
-work"), and how you know it loads. Real photos need rights; without
-rights, use original illustration and label it as illustration.
-
 INTERACTIONS — for each: purpose, expected behaviour, and what happens
 under reduced motion.
 
