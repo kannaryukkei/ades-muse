@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { dirname, resolve, join } from 'node:path';
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync } from 'node:fs';
+import { dirname, resolve, join, sep } from 'node:path';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
 /**
@@ -11,14 +11,15 @@ import { tmpdir } from 'node:os';
  *
  * What this file tests: the validator AS IT IS. The validator is a hand-rolled,
  * zero-dependency CLI: it reads one contract JSON file, validates it with
- * hard-coded checks (a v1.2 branch and a `validateV2` branch), prints one
+ * hard-coded checks (a v1.2 branch, a `validateV2` branch, and a
+ * `validateV2_1` branch), prints one
  * `PASS  <check>` / `FAIL  <check>` line per check, and exits 0 (pass),
  * 1 (fail) or 2 (usage). It does NOT load schemas/*.json, it takes NO second
  * (schema) argument, and it exports NOTHING — so this file tests it only
  * through the CLI, by spawning it. Check names below are the validator's own
  * vocabulary (`v2 field present: ...`, `v2 contrast 0 ...`, `field present:
- * ...` for v1.2, `CONTRACT PASS` / `CONTRACT v2 PASS` / `CONTRACT FAIL` /
- * `CONTRACT v2 FAIL`).
+ * ...` for v1.2, `CONTRACT PASS` / `CONTRACT v2 PASS` / `CONTRACT v2.1 PASS` /
+ * `CONTRACT FAIL` / `CONTRACT v2 FAIL` / `CONTRACT v2.1 FAIL`).
  *
  * History: an earlier version of this file (PR #8) was written against a
  * schema-driven validator API (`auditSchema`, `validateContract`,
@@ -31,9 +32,12 @@ import { tmpdir } from 'node:os';
  * That version failed at import and `npm test` was red on main. This version
  * was rewritten 2026-12-02 to assert the validator's actual behaviour, and
  * the fixtures were fixed so the "valid" fixture is genuinely valid. The
- * validator itself was NOT changed: v1.2 stays the canonical schema and the
- * v2.1 validator merge (hand-rolled `validateV2_1()`, same file) follows
- * this fix, so this file must keep passing while that merge lands.
+ * validator itself was NOT changed by that fix. The v2.1 validator merge
+ * (hand-rolled `validateV2_1()`, same file, 238 checks) landed the same day
+ * (HEAD 714d34c) and the live Roda Pagi contract migrated to v2.1, so the
+ * v1.2 branch is now pinned against a frozen copy of the pre-migration
+ * Roda Pagi contract (tests/fixtures/roda-pagi-v12.json) and the v2.1
+ * section below pins the merged branch against the live v2.1 contract.
  *
  * KNOWN GAPS — behaviour the validator does NOT enforce (deliberately not
  * asserted here, so a future fix can add the test alongside the check):
@@ -53,7 +57,7 @@ import { tmpdir } from 'node:os';
  *   matching, offer-visual distinctness, diagram-only offer imagery,
  *   raster resolution floors, or display density. Those requirements live
  *   in the v2.1 schema and the v2.1 validator design (docs/v2.1/), where
- *   they belong — v2 is draft, v2.1 is the merge target.
+ *   they belong — v2 is draft; v2.1 is merged (validateV2_1, 238 checks).
  */
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -61,6 +65,7 @@ const validator = resolve(root, 'scripts/qa-creative-contract.mjs');
 const validPath = resolve(root, 'tests/fixtures/valid-visual-contract.json');
 const rodaPath = resolve(root, 'examples/roda-pagi/visual-contract.json');
 const kedaiPath = resolve(root, 'examples/kedai-roti-arunika/visual-contract.json');
+const v12FixturePath = resolve(root, 'tests/fixtures/roda-pagi-v12.json');
 
 function run(args) {
   return spawnSync(process.execPath, [validator, ...args], { encoding: 'utf8' });
@@ -118,8 +123,33 @@ function runV12Contract(contract) {
   }
 }
 
+/**
+ * Runs the CLI on a contract object copied beside the real Roda Pagi site
+ * (index.html + vendor JS + photos, excluding qa/ outputs). The v2.1
+ * branch checks the files the contract declares, so the contract must sit
+ * in a real site dir — a bare tmp dir would fail the page-dependent checks
+ * for reasons that have nothing to do with the mutation under test.
+ */
+function runSiteContract(contract) {
+  const dir = mkdtempSync(join(tmpdir(), 'ades-site-'));
+  try {
+    cpSync(resolve(root, 'examples/roda-pagi'), dir, {
+      recursive: true,
+      filter: (src) => !src.endsWith(`${sep}qa`),
+    });
+    writeFileSync(join(dir, 'visual-contract.json'), JSON.stringify(contract, null, 2));
+    return run([join(dir, 'visual-contract.json')]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function rodaV12Contract() {
+  return JSON.parse(readFileSync(v12FixturePath, 'utf8'));
+}
+
 function neutralisedRoda() {
-  const contract = rodaContract();
+  const contract = rodaV12Contract();
   contract.motion = {
     library: 'css-only', files: [], heroLoadInMs: 0, revealCount: 0,
     parallaxPct: 0, parallaxCentred: true, parallaxOversizePct: 0, reducedMotion: true,
@@ -135,6 +165,11 @@ function expectFailV2(result) {
 function expectFailV12(result) {
   assert.equal(result.status, 1, result.stdout + '\n' + result.stderr);
   assert.match(result.stderr, /CONTRACT FAIL/);
+}
+
+function expectFailV21(result) {
+  assert.equal(result.status, 1, result.stdout + '\n' + result.stderr);
+  assert.match(result.stderr, /CONTRACT v2\.1 FAIL/);
 }
 
 function failLines(result) {
@@ -206,7 +241,7 @@ test('rejects an unsupported schemaVersion with the supported list', () => {
   contract.schemaVersion = 1;
   const result = runV2Contract(contract);
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /unsupported Visual Contract schemaVersion=1; supported: 1\.2, 2/);
+  assert.match(result.stderr, /unsupported Visual Contract schemaVersion=1; supported: 1\.2, 2, 2\.1/);
 });
 
 /* ---------- v2 required fields ---------- */
@@ -370,9 +405,15 @@ test('rejects an empty imagery list', () => {
 
 /* ---------- v1.2 branch (canonical schema — previously untested) ---------- */
 
-test('accepts the Roda Pagi v1.2 contract', () => {
-  const result = run([rodaPath]);
+test('accepts the frozen Roda Pagi v1.2 contract with its real motion files', () => {
+  // The live Roda Pagi contract migrated to v2.1 (2026-12-02). The v1.2
+  // branch is pinned against the frozen pre-migration contract
+  // (tests/fixtures/roda-pagi-v12.json) run beside the real site files,
+  // so the motion-file and reduced-motion-guard checks exercise the real
+  // vendor JS and index.html.
+  const result = runSiteContract(rodaV12Contract());
   assert.equal(result.status, 0, result.stdout + '\n' + result.stderr);
+  assert.match(result.stdout, /173\/173 checks passed/);
   assert.match(result.stdout, /CONTRACT PASS/);
   assert.doesNotMatch(result.stdout, /CONTRACT v2 PASS/);
 });
@@ -447,4 +488,46 @@ test('rejects an empty primary CTA', () => {
   const result = runV12Contract(contract);
   expectFailV12(result);
   assert.match(result.stdout, /FAIL {2}cta\.primary is the primary CTA text as rendered/);
+});
+
+/* ---------- v2.1 branch (merged 2026-12-02; Roda Pagi is the v2.1 example) ---------- */
+
+test('accepts the Roda Pagi v2.1 contract', () => {
+  // The live file beside its real site (index.html + vendor JS + photos,
+  // all committed): the validator's disk-path binary checks run without
+  // an assets manifest, exactly as in CI.
+  const result = run([rodaPath]);
+  assert.equal(result.status, 0, result.stdout + '\n' + result.stderr);
+  assert.match(result.stdout, /238\/238 checks passed/);
+  assert.match(result.stdout, /CONTRACT v2\.1 PASS/);
+});
+
+test('rejects a v2.1 contract with a re-added top-level cta and maxElements 12', () => {
+  // The two planted defects from the merge's negative control: the gates
+  // must gate on exactly these checks and nothing else.
+  const contract = rodaContract();
+  contract.cta = { primary: 'Booking servis' };
+  contract.hero.maxElements = 12;
+  const result = runSiteContract(contract);
+  expectFailV21(result);
+  const fails = failLines(result);
+  assert.equal(fails.length, 3, result.stdout);
+  assert.match(result.stdout, /FAIL {2}no unexpected top-level field: cta/);
+  assert.match(result.stdout, /FAIL {2}no top-level cta object \(CTA lives at hero\.primaryCTA in v2\.1\)/);
+  assert.match(result.stdout, /FAIL {2}hero\.maxElements is a crowding budget \(integer 1–10\) — maxElements=12/);
+});
+
+test('rejects a v1.2 contract flipped to schemaVersion 2.1', () => {
+  // A v1.2 contract is not a v2.1 contract: the missing v2.1 fields
+  // (stance, decisions, predictions, hero CTA/asset fields, imagery
+  // union fields) plus the top-level cta must fail — 31 checks.
+  const contract = rodaV12Contract();
+  contract.schemaVersion = 2.1;
+  const result = runSiteContract(contract);
+  expectFailV21(result);
+  const fails = failLines(result);
+  assert.equal(fails.length, 31, result.stdout);
+  assert.match(result.stdout, /FAIL {2}field present: stance/);
+  assert.match(result.stdout, /FAIL {2}no top-level cta object/);
+  assert.match(result.stdout, /FAIL {2}v2\.1 stance is complete/);
 });
