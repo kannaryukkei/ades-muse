@@ -372,6 +372,33 @@ function runSemanticChecks(c, check) {
     );
   }
 
+  if (isPlainObject(c.hero) && Array.isArray(c.imagery)) {
+    const declaredHeroAsset = c.imagery.find((asset) =>
+      isPlainObject(asset) && asset.role === 'hero' && asset.localFile === c.hero.visualAssetPath
+    );
+    check(
+      'hero.visualAssetPath matches a declared local hero asset',
+      Boolean(declaredHeroAsset),
+      'hero asset path must match an imagery[] item with role=hero'
+    );
+    check(
+      'hero.visualAssetType matches its declared imagery asset type',
+      Boolean(declaredHeroAsset) && declaredHeroAsset.assetType === c.hero.visualAssetType
+    );
+    check(
+      'hero visual is not only a technical diagram',
+      Boolean(declaredHeroAsset) && declaredHeroAsset.assetType !== 'diagram'
+    );
+  }
+
+  if (Array.isArray(c.interactions)) {
+    const roles = new Set(
+      c.interactions.filter((item) => isPlainObject(item) && typeof item.role === 'string').map((item) => item.role)
+    );
+    check('interactions include a conversion action', roles.has('conversion'), 'navigation, FAQ, and decorative interactions do not count');
+    check('interactions include a decision-making action', roles.has('decision'), 'include a useful selector, estimator, comparison, configurator, or equivalent');
+  }
+
   if (isPlainObject(c.stance) && nonEmptyString(c.stance.for) && nonEmptyString(c.stance.against)) {
     check(
       'stance.for and stance.against are distinct',
