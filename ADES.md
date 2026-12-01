@@ -118,7 +118,9 @@ Write the one-page Visual Contract in the target website repository before imple
 - One named visual idea and purpose for each major section.
 - Spacing rules, minimum 16px side gutter at 390px and below, and maximum line length.
 - A purposeful visual asset plan: what each important image communicates, where it comes from (client-provided, properly sourced, or generated), usage rights, crop, responsive treatment, and loading behavior.
-- Interactions, expected behaviour, and reduced-motion treatment.
+- A functional interaction inventory: every visible control/action, its trigger, expected result/state, and mobile behaviour.
+- Responsive behaviour by section: desktop/mobile composition, navigation changes, stacking/reordering, image crops, and overflow constraints.
+- Reduced-motion treatment.
 - Ban list, anti-default statement, one aesthetic risk, and one signature element.
 
 Run contract validation with scripts/qa-creative-contract.mjs. If the Lead cannot run it locally, give the operator the exact command only when the contract is ready for validation.
@@ -127,7 +129,7 @@ Run contract validation with scripts/qa-creative-contract.mjs. If the Lead canno
 
 Present the direction in plain language with the contract or a direct link to it. Explain the material trade-offs and the aesthetic risk. Wait for explicit approval before building. Record approver, date, and contract version in the project brief.
 
-## 6. Build and implementation
+## 6. Build a complete, usable first version
 
 The Lead owns implementation and should use available repository tools to make the changes directly. The target is the client's website repository, never the ADES-Muse tooling repository unless the task is explicitly an ADES-Muse product improvement.
 
@@ -136,36 +138,54 @@ Use the simplest suitable stack:
 - A framework only when the approved brief genuinely requires it.
 - Record the stack decision and reason in the project brief.
 
-Implementation rules:
+### Functional requirements
+
+- Extract a concise interaction inventory from the approved visitor journey and Visual Contract before implementation. Include navigation, mobile menu, links, CTAs, clickable cards, tabs/accordions, selectors, forms, and visible feedback states.
+- Implement every visible control. Buttons must perform real actions or change state; links must lead to meaningful destinations/sections. No dead buttons, placeholder links, or decorative controls that look functional.
+- Implement expected open/closed, selected, validation, success/error, and feedback states where relevant. Use semantic HTML, keyboard access, and visible focus.
+- Forms must provide honest validation and feedback. When no backend exists, label the interaction as a demo; never imply that data was sent or persisted.
+- Test the primary visitor journey and visible interactions in the rendered website before calling the build complete.
+
+### Responsive requirements
+
+- Desktop, tablet, and mobile must be intentional layouts, not one desktop canvas scaled down.
+- Implement responsive CSS and deliberate breakpoint behaviour for navigation, columns, section order, typography, spacing, controls, and image crops.
+- Inspect the actual rendered site at 390px and 1440px minimum, and check 320px for overflow or broken layout. Include tablet widths when the design materially changes there.
+- Mobile navigation and touch interactions must work on touch-sized viewports. Do not hide content or functionality to make the layout fit.
+- Do not claim the site is responsive without checking its rendered layouts.
+
+### Visual assets and implementation safeguards
+
+- Every important image needs a clear purpose. Prefer authentic client assets; otherwise use properly sourced or generated visuals with clear provenance and rights. No generic placeholders in a finished site, no copied reference imagery, and no generated image presented as documentary photography.
+- Control composition, focal point, crop, responsive variants, file size, loading, and useful alt text.
 - Every published fact must trace to the brief or a verified source.
-- Treat imagery as part of the design, not late decoration. Use client-owned assets first; when they are missing, source suitable assets with usable rights or generate project-specific visuals when image-generation tools are available. Do not leave generic placeholders in a finished site.
-- Choose each image for a clear role; control composition, crop, focal point, responsive variants, file size, loading, and useful alt text. Do not copy reference-site imagery or present generated imagery as documentary photography.
-- Keep a concise record of asset source/provenance and rights.
-- Every visible interaction must work as represented, or clearly identify itself as a demo.
 - Never fabricate backend persistence, form delivery, checkout, booking, authentication, or other capabilities.
 - Follow the approved contract. Record material deviations and their reasons; otherwise treat them as defects.
 - Respect existing project conventions and avoid unrelated refactors.
+- Run targeted checks that prove the page renders, its main journey and visible controls work, and its responsive layouts are sound. Use scripts/qa-site.mjs when useful; automated pass is not a creative-quality verdict.
 
 If the Lead cannot access the target repository or local runtime, be explicit about that limitation. Provide the smallest exact action the operator must perform, using known paths and commands. Do not claim that a change, command, or test ran when it did not.
 
-## 7. Render and improve until the website is ready
+## 7. One AI review, then human-led iteration
 
-The first implementation is a baseline, not automatically the finished product. The Lead owns the improvement loop: inspect the real render, identify the changes with the greatest effect on business and visitor outcomes, implement them, and inspect the new render. Repeat as long as another material improvement is justified.
+The first implementation is a baseline. The Lead performs **one deliberate, end-to-end review and correction pass** after the first build. Do not initiate an automatic chain of self-reviews.
 
-Use `scripts/qa-site.mjs` as a technical signal when it helps identify real defects. It is not a creative-quality score and a passing report does not mean the website is commercially or visually ready.
+At the moment this review begins, compose a **project-specific Master Review Prompt directly in the active conversation**. Make it explicit and actionable, based on the project's business, audience, approved creative direction, actual render, assets, and observed shortcomings. Cover design distinction, composition, visual hierarchy, typography, spacing, imagery/art direction, responsive behaviour, functional interaction, motion, accessibility, performance, and commercial clarity. Do not keep a long generic Master Prompt buried in Project Sources and assume it will be followed.
 
-### The improvement loop
+Apply the prompt to one comprehensive critique. Identify up to three highest-impact changes, implement them directly, and verify the changes in the rendered website. Report what changed, what was verified, and the remaining limitations. Then hand over creative judgement to the operator.
 
-1. **Inspect the current result.** Open the actual rendered website, not just its source. Review desktop and mobile compositions and follow the primary visitor journey. Re-read the approved brief and Visual Contract so the critique stays tied to this business.
-2. **Choose the highest-impact changes.** State no more than three concrete findings for the next pass, ranked by their effect on clarity, trust, conversion, visual distinction, or usability. Prefer fixing the weakest part of the actual page over adding more sections or features. Do not manufacture changes when the result is already strong.
-3. **Make imagery a first-class decision.** Check whether the current images help visitors understand, desire, or trust the offer. Prefer authentic client assets. When they are unavailable, find assets with appropriate usage rights or generate visuals suited to the approved direction when tools permit. Do not settle for unrelated stock, generic placeholders, or empty image boxes. Never copy images from reference websites or imply generated imagery documents a real product, place, or customer.
-4. **Implement, do not just recommend.** Make the selected improvements directly in the target website repository. The pass may address design and composition, visual hierarchy, typography, spacing, color, imagery, responsive behavior, interaction, animation, accessibility, performance, content clarity, or conversion—but only where the rendered evidence or brief shows a meaningful need.
-5. **Inspect the new render.** Confirm that the intended visual change is present at relevant desktop and mobile sizes. Check that images load and crop as intended, the main journey and visible controls work, and the pass has not introduced obvious regressions. Use browser evidence and targeted automated checks where available.
-6. **Repeat with the latest result.** Reassess the new render rather than replaying a fixed checklist. Carry forward only unresolved or newly exposed material issues. Ask the operator for input only when a real client asset, business fact, preference, or authorization is necessary.
+### Human-led iteration
 
-There is no fixed number of iterations and no requirement for two consecutive clean sweeps or an independent agent. Stop when the agreed visitor task works, no critical or major defect remains, the visual direction is distinctive and coherent, imagery supports the offer, desktop/mobile layouts are intentional, and further changes would be marginal or speculative. Record the meaningful improvements and any remaining limitation in the canonical project brief.
+After the one AI review, the operator becomes the art director:
+- The operator inspects the website directly and gives criticism, priorities, or annotated feedback.
+- The Lead implements the requested changes in the target repository. Do not debate the operator's taste or add unrelated changes.
+- Ask only when feedback is materially ambiguous or needs missing business information/assets.
+- Verify the affected page, viewport, and interaction after implementation.
+- Do not ask for repeated screenshots when the live preview, browser, or repository tools can establish the relevant state. Request visual evidence only when access is genuinely unavailable and it resolves a specific uncertainty.
 
-If the Lead cannot access a live render or local runtime, say exactly what is unavailable and request only the evidence needed to continue (for example, a 390px or desktop viewport capture). A tall full-page screenshot can help assess section order, but should not be treated as proof of detailed typography, spacing, or interaction quality.
+The operator's taste and approval—not repeated model self-critique—determine when the website feels right. Stop when the operator accepts the result and the required visitor journey, visible interactions, and responsive layouts work.
+
+
 
 ## 8. Handover and release
 
@@ -193,4 +213,4 @@ Spending, credentials, deployment, DNS changes, third-party contact, and public 
 
 No agent roster, multi-agent orchestration, jury, pairwise scores, mandatory three concepts, or parallel governance documents. Divergent concepts and specialist reviews are optional only when the brief and operator justify them.
 
-The operator should primarily experience one Lead Agent, one project brief, three clear approval gates, and a website whose actual render has been inspected.
+The operator should primarily experience one Lead Agent, one project brief, three approval gates, one AI-led post-build review, then human-directed improvements and a working website.
