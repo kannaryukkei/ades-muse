@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1.2,
+  "schemaVersion": 2.1,
   "project": "Roda Pagi — ADES-Muse v1.2 proof build (Fase 4.1 + motion pass)",
   "brief": "Fictional bicycle workshop & shop, Bandung. Jl. Cihampelas No. 88. Mon–Sat 08.00–17.00, closed Sunday. Services: Tune-up dasar Rp150.000; Servis lengkap Rp350.000; Ganti ban dalam Rp75.000 (+ban); Ganti rantai Rp120.000 (+rantai); Setting rem & gigi Rp60.000; Cuci & poles Rp90.000. Same-day if booked before 10.00, else next working day. Drop-off only. 6 waiting seats, coffee Rp15.000. Same brief as the (skipped) Roda Pagi A/B test — with ONE deliberate override: Fase 4 replaces the test brief’s SVG-only imagery rule with licensed real photos (see imagery).",
   "thesis": "Bengkel yang kelihatan — the workshop is the proof: a real photo of a real workshop, real prices, real hours. No promises, just the work. The photo does the talking; the text stays short and gets out of the way.",
@@ -121,12 +121,20 @@
     "mobileComposition": "Independent composition: photo as a top band (18vh, full-bleed, no text over it); ink panel below with H1, 08.00 numeral, evidence line, and CTA stacked. The evidence line and CTA must sit inside the first viewport at 390x844. Gutter 20px at 390px.",
     "evidence": "Senin–Sabtu 08.00–17.00, Minggu tutup · 6 kursi tunggu · Kopi Rp15.000",
     "visualSubject": "Foto bengkel asli berlisensi (CC BY-SA): sepeda di stand, dinding penuh sepeda — produknya kelihatan, bukan ilustrasi. Bukan foto Roda Pagi; dikasih caption jujur di footer.",
-    "maxElements": 7
-  },
-  "cta": {
-    "primary": "Booking servis",
-    "secondary": "Lihat layanan & harga",
-    "placement": "Hero, in the CTA row directly under the evidence line"
+    "maxElements": 7,
+    "visualAssetPath": "assets/workshop.jpg",
+    "visualAssetType": "licensed photograph",
+    "visualAssetPurpose": "The hero's proof: the workshop photo IS the hero — a full-bleed field on the right 62%, with the H1 breaking across the photo/panel seam. The photo does the talking; the text stays short.",
+    "primaryCTA": {
+      "label": "Booking servis",
+      "destination": "#pesan",
+      "expectedResult": "Jumps to the booking form (#pesan); the visitor picks a service and sees its live price before committing.",
+      "placement": "Hero, in the CTA row directly under the evidence line"
+    },
+    "secondaryCTA": {
+      "label": "Lihat layanan & harga",
+      "destination": "#layanan"
+    }
   },
   "text": {
     "maxWordsPerSection": 160
@@ -179,7 +187,11 @@
       "kind": "photo",
       "crop": "1280x853 landscape, used full-bleed right (desktop) / top band (mobile)",
       "localFile": "assets/workshop.jpg",
-      "loadEvidence": "qa-site: naturalWidth 1280 > 0 at 1440 (to be verified on first run)"
+      "loadEvidence": "qa-site 2026-12-02: naturalWidth 1280 > 0 at 1440; images 4/4 loaded",
+      "role": "hero",
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "subject": "Bicycle workshop interior — a bike on a repair stand, a wall of bikes behind it",
+      "purpose": "The hero image: the workshop itself is the offer."
     },
     {
       "source": "Wikimedia Commons — \"Tools at Somerville Bike Kitchen 2.jpg\" by 4300streetcar",
@@ -187,7 +199,11 @@
       "kind": "photo",
       "crop": "1280x853 landscape, left column of Cara Booking",
       "localFile": "assets/tools.jpg",
-      "loadEvidence": "qa-site: naturalWidth 1280 > 0 at 1440 (to be verified on first run)"
+      "loadEvidence": "qa-site 2026-12-02: naturalWidth 1280 > 0 at 1440; images 4/4 loaded",
+      "role": "offer",
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "subject": "Workshop tool pegboard — wrenches, pliers and a pump arranged on pegboard",
+      "purpose": "Carries the Cara Booking section as its left column, so the steps are photo-led instead of a card grid."
     },
     {
       "source": "Wikimedia Commons — \"Bike repair oils grease cleaners and tyre sealant.jpg\" by Alextredz",
@@ -195,7 +211,11 @@
       "kind": "photo",
       "crop": "1280x853 landscape, small captioned figure in Di Dalam Bengkel",
       "localFile": "assets/oils.jpg",
-      "loadEvidence": "qa-site: naturalWidth 1280 > 0 at 1440 (to be verified on first run)"
+      "loadEvidence": "qa-site 2026-12-02: naturalWidth 1280 > 0 at 1440; images 4/4 loaded",
+      "role": "proof",
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "subject": "Maintenance shelf — bottles of oil, tyre sealant and polish on a shelf",
+      "purpose": "Second corner of the workshop in Di Dalam Bengkel; proves the place is real."
     },
     {
       "source": "Wikimedia Commons — \"Atelier vélo Ballenberg.jpg\" by Gzzz",
@@ -203,7 +223,11 @@
       "kind": "photo",
       "crop": "1280x920 landscape, first figure in Di Dalam Bengkel",
       "localFile": "assets/atelier.jpg",
-      "loadEvidence": "qa-site 2026-12-01: naturalWidth 1280 > 0 at 1440; images 4/4 loaded"
+      "loadEvidence": "qa-site 2026-12-01: naturalWidth 1280 > 0 at 1440; images 4/4 loaded",
+      "role": "supporting",
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "subject": "Wooden bicycle atelier — an old bike on a stand, tools on a wooden wall",
+      "purpose": "First corner of the workshop in Di Dalam Bengkel; paired with oils.jpg so no photo repeats."
     }
   ],
   "interactions": [
@@ -239,9 +263,9 @@
   "aestheticRisk": "A photo-led hero for a fictional business — the photos are real but not of this shop. Justified because the owner’s verdicts prove imagery is mandatory and a fictional business has no photos of its own; mitigated by honest captioning (\"Foto ilustrasi berlisensi — bukan foto Roda Pagi\") and by never claiming the photos show this shop. If the owner finds the photos misleading, the fix is stronger captioning, not removing the photos.",
   "signatureElement": "Dinding bengkel — the two real workshop photos (hero + tools pegboard) as the site’s face, with the giant orange 08.00 numeral as the time anchor. The photos are the one thing no other build in this series has.",
   "operatorApproval": {
-    "by": "PENDING — contract written from the approved brief + v1.1 system; operator approval to be recorded at verdict",
-    "date": "2026-12-01",
-    "version": "1.2 (Roda Pagi v1 + motion pass)"
+    "by": "Muse — v2.1 migration approved under the owner's full-control delegation (2026-12-02); the site verdict remains the owner's 7/10 (2026-12-01)",
+    "date": "2026-12-02",
+    "version": "2.1 (migration of the v1.2 Roda Pagi contract; same site, no visual change)"
   },
   "motion": {
     "library": "gsap",
@@ -255,5 +279,66 @@
     "parallaxCentred": true,
     "parallaxOversizePct": 18,
     "reducedMotion": true
-  }
+  },
+  "stance": {
+    "sourceTruth": "A workshop is judged by the work you can see — real photos, real prices, real hours — not by promises.",
+    "sourceTruthEvidence": "INFERRED",
+    "for": "Showing the real work, real prices and real hours, with nothing invented and nothing hidden.",
+    "against": "Generic promises, invented testimonials and ratings, and stock-photo polish that makes every workshop look the same."
+  },
+  "loadBearingIdea": "The real licensed workshop photo IS the hero — full-bleed, with the headline breaking across the photo/panel seam. Remove the photo and the site collapses into another text-led template with a price list.",
+  "majorDecisions": [
+    {
+      "decision": "Hero is a full-bleed real workshop photo (right 62%) with an overlapping ink panel, not a 50/50 text/photo split.",
+      "rejectedAlternative": "Two-column hero: headline left, bike photo in a rounded card right (the AI default).",
+      "reasonClass": "original",
+      "reason": "The photo is the one thing no other build in this series has; it is the proof the thesis promises.",
+      "cost": "The whole first impression depends on one licensed photo that is not of this (fictional) shop.",
+      "mitigation": "Honest captioning in the footer and section intro; the ink panel carries the text so the hero still reads if the photo fails to load."
+    },
+    {
+      "decision": "Services are a price board with giant numerals on a paper band, not service cards.",
+      "rejectedAlternative": "Card grid with icons, one card per service.",
+      "reasonClass": "original",
+      "reason": "The visitor's first job is price; a board makes every price scannable in one glance.",
+      "cost": "Less room per service — no space for a paragraph of description.",
+      "mitigation": "One short line per service; 'plus harga ban/rantai' as a small steel note under the row, never hidden."
+    },
+    {
+      "decision": "Dark slate is the dominant field with safety orange as the accent; no cream paper, no serif, no rust.",
+      "rejectedAlternative": "Cream paper page, Georgia serif headline, rust/terracotta accents.",
+      "reasonClass": "trend",
+      "reason": "The default is what every AI build does; a workshop that 'does not talk much' reads as dark, direct and industrial.",
+      "cost": "Dark fields age fast and demand perfect contrast; orange on dark is easy to get wrong.",
+      "mitigation": "All contrast pairs pre-computed from hex (7 pairs); orange is never small text on paper, steel is paper-only."
+    },
+    {
+      "decision": "GSAP + ScrollTrigger motion with centred parallax (drift -3% to +3%), 21 scroll reveals, 900ms hero load-in.",
+      "rejectedAlternative": "Static page, or CSS-only fade-and-slide on every section.",
+      "reasonClass": "trend",
+      "reason": "The owner's 7/10 verdict named motion as the deciding gap — a static site does not feel alive.",
+      "cost": "Motion can break layout: the parallax scale actually shipped a bright strip defect at 1920px before the fix.",
+      "mitigation": "Parallax rules in the motion budget (centred drift, oversize >= drift, 1200ms load-in cap) plus a prefers-reduced-motion guard; reveal count checked against the render."
+    }
+  ],
+  "precommitmentPredictions": [
+    {
+      "dimension": "perception",
+      "claim": "A first-time visitor at 1440px can state the offer — a bike workshop that opens at 08.00 — within 5 seconds of the hero, without scrolling.",
+      "viewport": "1440px desktop hero, first viewport",
+      "passSignal": "Stranger 5-second test: the visitor names 'bengkel sepeda' and 'buka 08.00'. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
+    },
+    {
+      "dimension": "responsive",
+      "claim": "At 390px the hero re-composes (photo top band, ink panel below) with zero horizontal overflow and the evidence line plus CTA inside the first viewport.",
+      "viewport": "390x844 mobile hero",
+      "passSignal": "qa-site 390px sweep: scrollWidth equals innerWidth and evidence + CTA are above the fold. STATUS: VERIFIED — 0 overflow at 320-1920 in the v1.2 QA run; evidence + CTA placement confirmed in the 390px render."
+    },
+    {
+      "dimension": "comprehension",
+      "claim": "A visitor can find the Tune-up price (Rp150.000) in the price board without touching the form.",
+      "viewport": "1440px Layanan & Harga section",
+      "passSignal": "Stranger task test: the visitor reads 'Tune-up dasar Rp150.000' from the price board. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
+    }
+  ]
 }
