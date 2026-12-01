@@ -34,7 +34,7 @@ If you already have a project brief, attach that instead of the blank template.
 
 ### 3. Follow the Lead
 
-The Lead builds working interactions and intentional desktop/mobile layouts, then improves the site against a broad field of strong external references—not merely against its previous output. Each review forms an independent design judgement, then implements a few high-impact changes. The operator remains the art director and can direct further iterations with direct criticism.
+The Lead builds working interactions and intentional desktop/mobile layouts. Before implementation, it must name the real project truth, state and ban the likely generic default, commit to one load-bearing idea, defend consequential choices against rejected alternatives and their costs, and write falsifiable predictions. The rendered website is then checked against those predictions and an independent external quality bar—not merely against its previous output. The operator remains the art director and can direct further iterations with direct criticism.
 
 You remain in control of three explicit gates: **brief approval, Visual Contract approval, and release approval**. Spending, credentials, deployment, DNS changes, third-party contact, and public release always need separate, explicit authorization.
 
