@@ -1,14 +1,24 @@
-# Roda Pagi — ADES-Muse v1.1 proof build (Fase 4.1): QA report
+# Roda Pagi — ADES-Muse v2.1 proof build (Fase 4.1): QA report
 
-**Build:** `examples/roda-pagi/index.html` (single self-contained HTML, system fonts only, three local licensed photos, zero external requests), built from `visual-contract.json` v1.1 (contract first, site second).
+**Build:** `examples/roda-pagi/index.html` (single self-contained HTML, system fonts only, four local licensed photos, zero external requests), built from `visual-contract.json` v2.1 (contract first, site second). Migrated from v1.2 on 2026-12-02: same site, no visual change — `index.html` byte-identical; only the contract changed (top-level `cta` removed; `stance`, `loadBearingIdea`, `majorDecisions`, `precommitmentPredictions` added; hero gains `primaryCTA` / `secondaryCTA` / `visualAssetPath` / `visualAssetType` / `visualAssetPurpose`).
 **Brief:** fictional bicycle workshop & shop, Jl. Cihampelas No. 88, Bandung. Mon–Sat 08.00–17.00, closed Sunday. Six services as briefed (Tune-up dasar Rp150.000; Servis lengkap Rp350.000; Ganti ban dalam Rp75.000 +ban; Ganti rantai Rp120.000 +rantai; Setting rem & gigi Rp60.000; Cuci & poles Rp90.000). Same-day if booked before 10.00, else next working day. Drop-off only. 6 waiting seats, coffee Rp15.000. Same brief as the (skipped) Roda Pagi A/B test — with ONE deliberate override: Fase 4 replaces the test brief's SVG-only imagery rule with licensed real photos.
 **Tools:** `npm run qa:roda-pagi` = `qa-creative-contract.mjs` + `qa-site.mjs --closed-day minggu` + `qa-commercial.mjs` (Playwright Chromium, Asia/Jakarta timezone). Raw data: `qa.json` + `commercial.json`. Screenshots: `390.png`, `1440.png`, `390-full.png`, `1440-full.png`. Aria snapshots beside them.
+**Run:** 2026-12-02 (this report).
 
 ## Final result — PASS
 
-- **Contract QA: 156/156 checks PASS** (schema v1.1: hero evidence, visual subject, element budget 7, CTA hierarchy, text cap 160, distinct visual ideas, imagery kind photo).
-- **Rendered QA: PASS 0/0/0** — widths 320–1440 zero overflow, 0 console errors, 0 failed/external requests; images 4/4 loaded; contrast 123/123; axe 0; form live: empty submit → error listing 3 missing fields; Sunday 2026-12-06 → rejected "Kami tutup hari Minggu — pilih hari lain"; open-day control (Wed 2026-12-02) → confirmed "Tune-up dasar — Rp150.000, Rabu, 2 Desember 2026"; live price matches the selected service.
-- **Commercial QA: 11/11 checks PASS** — hero evidence present in the render; hero element count 7 ≤ 7 at 1440px and 390px; per-section word counts within the 160 cap (hero 56, services 105, steps 75, workshop 48, hours 36, order 157); primary CTA "Booking servis" in the hero; hero contains a visual (real photo).
+- **Contract QA: 238/238 checks PASS** (schema v2.1: 27 required fields — every v2 concept plus every v1.2 gate restored; CTA canonical at `hero.primaryCTA`, top-level `cta` removed).
+- **Rendered QA: PASS 0/0/0** — widths 320–1920 (seven widths, incl. 1920) zero overflow, 0 console errors, 0 failed/external requests; images 4/4 loaded (naturalWidth 1280 each); contrast 118/118 (0 over image backgrounds — NOT verified); axe 0; form live: empty submit → "Belum lengkap"; Sunday (closed day) → rejected "Kami tutup hari Minggu — pilih hari lain"; open-day control (Thu 2026-12-03) → confirmed "Tune-up dasar — Rp150.000, Kamis, 3 Desember 2026"; live price matches the selected service (Rp150.000).
+- **Commercial QA: 13/13 checks PASS** (stamp `2.1`, `ctaSource: hero.primaryCTA.label`) — hero evidence present in the render; hero element count 7 ≤ 7 at 1440px and 390px; per-section word counts within the 160 cap (hero 48, services 105, steps 75, workshop 34, hours 36, order 157); primary CTA "Booking servis" in the hero (from `hero.primaryCTA.label`); hero renders the declared hero asset `workshop.jpg` (new check 7); rendered `.reveal` count 21 == `motion.revealCount` 21.
+
+## What v2.1 changed (2026-12-02)
+
+- The contract migrated v1.2 → v2.1 (see Build line above). The validator gained a third dispatch branch, `validateV2_1()` (238 checks); the v1.2 and v2 branches are byte-identical, and the v1.2 contract still passes 173/173 beside the same site.
+- The commercial QA gained check 7 (hero renders the declared `hero.visualAssetPath`, basename match) and reads the CTA from `hero.primaryCTA.label`, falling back to `cta.primary` for v1.2 contracts (source recorded as `ctaSource`). Check 7 only runs when the contract declares the asset — v1.2 contracts still score 12/12.
+- Negative controls prove the gates gate: a wrong CTA label fails exactly check 4; a wrong hero asset fails exactly check 7; a re-added top-level `cta` + `maxElements` 12 fails exactly 3 contract checks; a v1.2 contract flipped to 2.1 fails exactly 31.
+- The render is unchanged by the migration: `index.html` byte-identical to the v1.2 run. `npm test` is 49/49 (3 new v2.1 tests; the v1.2 branch is pinned against a frozen copy of the pre-migration contract, `tests/fixtures/roda-pagi-v12.json`).
+
+**History note:** the sections below describe the v1.1/v1.2-era runs. Their numbers are as-run at the time; the current run is "Final result" above.
 
 ## What QA caught (correction round 1 — all fixed and disclosed)
 
@@ -57,7 +67,7 @@ Aman approved the motion pass the same evening (~21:19 WIB, "Gas, tambahin motio
 
 **Verified live (Playwright, 2026-12-01):** GSAP 3.12.5 + ScrollTrigger loaded; hero load-in completes (6/6 elements opaque); all 21 reveals complete after a full scroll (0 still hidden); 0 console errors, 0 failed requests, 0 external requests; first viewport unchanged on fresh load — 1440×900 evidence 604 / CTA 674, 390×844 evidence 711 / CTA 834.
 
-**Honest limits of this pass (superseded by v1.2):** at the time of the motion pass, schema v1.1 had `additionalProperties: false` at every level, so motion had NO contract field — the decisions above were recorded here, not in `visual-contract.json`, and the validator did not check them. v1.2 (2026-12-01, same day) landed the motion budget in the contract: this build's contract now declares `motion` (GSAP local, load-in 900ms, 21 reveals, parallax 6% centred with 18% oversize, reduced-motion guard) and passes 173/173 contract checks; the commercial QA now checks the reveal count (12/12). The QA screenshots are taken ~seconds after load, so the hero load-in is complete in them; the full-page screenshots may catch late reveals mid-fade (Playwright resizes the viewport to full height, which fires all triggers at once) — the viewport screenshots are the reliable evidence.
+**Honest limits of this pass (superseded by v1.2):** at the time of the motion pass, schema v1.1 had `additionalProperties: false` at every level, so motion had NO contract field — the decisions above were recorded here, not in `visual-contract.json`, and the validator did not check them. v1.2 (2026-12-01, same day) landed the motion budget in the contract: this build's contract now declares `motion` (GSAP local, load-in 900ms, 21 reveals, parallax 6% centred with 18% oversize, reduced-motion guard) and passes 173/173 contract checks; the commercial QA now checks the reveal count (12/12). v2.1 (2026-12-02) supersedes those numbers: contract 238/238, commercial 13/13 — see "Final result" above. The QA screenshots are taken ~seconds after load, so the hero load-in is complete in them; the full-page screenshots may catch late reveals mid-fade (Playwright resizes the viewport to full height, which fires all triggers at once) — the viewport screenshots are the reliable evidence.
 
 ## Hero-strip defect (2026-12-01, found by the owner at 1920px, ~21:35 WIB)
 
@@ -71,10 +81,13 @@ Aman approved the motion pass the same evening (~21:19 WIB, "Gas, tambahin motio
 
 **What the motion caught in the QA tool (fixed and disclosed, same practice as v1.0):** the first motion QA run FAILED with 1 MAJOR — axe color-contrast on the hero CTA (`<a class="cta">Booking servis</a>`). The resting state passes (ink on orange, 5.66:1); axe had measured the CTA mid-fade (~0.5 opacity, ~600ms after load) and blends partial opacity into its contrast computation. That is a measurement-timing defect in `qa-site.mjs`, not a design defect: the tool measured 300ms after load while the hero load-in runs ~0.9s. Fixed in the tool: a `SETTLE_MS = 1200` wait before the contrast and layout/axe measurements, so the steady state is what gets judged. Re-run after the fix: contract 158/158, site QA PASS 0/0/0 (axe 0, contrast 118/118 — was 123/123 before critique round 2; the difference is the removed facts strip), commercial 11/11, and the bakery regression run stayed green (194/194, 0/0/0, 10/10). All five form steps still pass live.
 
-## Honest limits
+## Honest limits (this run, 2026-12-02)
 
-- The photos are licensed real photos of other workshops, captioned as illustrative — NOT photos of Roda Pagi (a fictional business has no photos). Attribution in the footer.
+- **Stance INFERRED.** The contract's `stance` is the operator's reasoned judgment about a fictional business, not a statement from the business — the operator confirms or replaces it at the next verdict.
+- **Predictions NOT VERIFIED (except responsive).** Of the contract's `precommitmentPredictions`, only the responsive one is VERIFIED (0 overflow 320–1920, evidence + CTA above the fold at 390px). Perception and comprehension predictions are NOT VERIFIED — the stranger user tests have not run.
+- Screen reader, real-device rendering, and reduced motion are NOT VERIFIED in this run. (Reduced motion was probe-verified in the v1.2 motion pass — the guard returns before any tween is created, zero inline motion styles, everything visible — but the v2.1 run itself did not re-test it.)
+- The photos are licensed real photos of other workshops, captioned as illustrative — NOT photos of Roda Pagi (a fictional business has no photos). Attribution in the footer. Per-photo rights beyond the stated CC licenses are NOT VERIFIED; the CC licenses were checked via the Wikimedia Commons API (license + author recorded in the contract).
 - The `order` section is at 157/160 words — 3 words from the cap. The cap is doing its job; any copy added there must cut words elsewhere.
 - The mobile first-viewport margin is 10px (CTA bottom 834px of 844px) — a real pass, but thin; a different font-metric environment could push it over. Desktop has 226px of headroom.
-- Screen reader, real-device rendering, and per-photo rights beyond the stated CC licenses are NOT VERIFIED. The CC licenses were checked via the Wikimedia Commons API (license + author recorded in the contract).
-- No owner verdict yet — release requires the operator's scored verdict ≥ 7/10 (ADES.md Step 7).
+- Contrast pairs over image backgrounds (0 in this run) are NOT verified — the sampler cannot measure text over a photo.
+- Owner verdict stands at 7/10 (2026-12-01, above); the post-motion re-score is still pending — the owner estimated 7.5 if the strip is fixed.
