@@ -447,7 +447,7 @@ test('rejects a contract without a declared hero visual asset', () => {
   contract.imagery = [];
   const result = runContract(contract);
   expectFail(result);
-  assert.match(result.stdout, /FAIL {2}imagery has at least 1 item/);
+  assert.match(result.stdout, /FAIL {2}imagery has at least 2 item\(s\)/);
   assert.match(result.stdout, /FAIL {2}hero\.visualAssetPath matches a declared local hero asset/);
 });
 
@@ -496,4 +496,75 @@ test('accepts a hero asset tied to the inventory and both commercial interaction
   assert.match(result.stdout, /PASS {2}hero\.visualAssetPath matches a declared local hero asset/);
   assert.match(result.stdout, /PASS {2}interactions include a conversion action/);
   assert.match(result.stdout, /PASS {2}interactions include a decision-making action/);
+});
+
+/* ---------- full-page asset coverage regressions ---------- */
+
+test('rejects contracts that provide only a hero image and no separate offer visual', () => {
+  const contract = validContract();
+  contract.imagery = contract.imagery.filter((asset) => asset.role === 'hero');
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /FAIL {2}imagery has at least 2 item/);
+  assert.match(result.stdout, /FAIL {2}imagery includes a distinct offer or product visual/);
+});
+
+test('rejects reusing the hero file as the only offer/product visual', () => {
+  const contract = validContract();
+  const hero = contract.imagery.find((asset) => asset.role === 'hero');
+  const offer = contract.imagery.find((asset) => asset.role === 'offer' || asset.role === 'product');
+  offer.localFile = hero.localFile;
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /FAIL {2}imagery includes a distinct offer or product visual/);
+});
+
+test('rejects diagram-only offer imagery', () => {
+  const contract = validContract();
+  const offer = contract.imagery.find((asset) => asset.role === 'offer' || asset.role === 'product');
+  offer.assetType = 'diagram';
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /FAIL {2}offer\/product visuals are not diagrams only/);
+});
+
+test('accepts a distinct hero scene and separate offer visual', () => {
+  const result = runFixture('valid-visual-contract.json');
+  assert.equal(result.status, 0, result.stdout + '\\n' + result.stderr);
+  assert.match(result.stdout, /PASS {2}imagery includes a distinct offer or product visual/);
+  assert.match(result.stdout, /PASS {2}offer\/product visuals are not diagrams only/);
+});
+
+/* ---------- raster image quality floor regressions ---------- */
+
+test('rejects a hero asset contract declaring less than 1920x1080 source pixels', () => {
+  const contract = validContract();
+  contract.imagery.find((asset) => asset.role === 'hero').minLongEdgePx = 1536;
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /imagery\[0\] declared long-edge resolution meets hero floor \(1920px\)/);
+});
+
+test('rejects a product asset contract declaring less than 1600x1200 source pixels', () => {
+  const contract = validContract();
+  const asset = contract.imagery.find((item) => item.role === 'offer' || item.role === 'product');
+  asset.minShortEdgePx = 1024;
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /declared short-edge resolution meets offer floor \(1200px\)/);
+});
+
+test('rejects image display density below 2x in the Visual Contract', () => {
+  const contract = validContract();
+  contract.imagery[0].minDisplayDpr = 1;
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /minimum display density is at least 2x/);
+});
+
+test('accepts role-specific source resolution and 2x display density declarations', () => {
+  const result = runFixture('valid-visual-contract.json');
+  assert.equal(result.status, 0, result.stdout + '\\n' + result.stderr);
+  assert.match(result.stdout, /declared long-edge resolution meets hero floor/);
+  assert.match(result.stdout, /minimum display density is at least 2x/);
 });

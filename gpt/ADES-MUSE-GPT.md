@@ -143,7 +143,11 @@ Write the one-page Visual Contract in the target website repository before build
 - Spacing, minimum 16px side gutter at 390px and below, and maximum line length.
 - A declared local hero asset: `visualAssetPath`, media type, visual purpose, provenance/rights, crop, and load evidence. It must match an `imagery[]` item with `role: hero`. A technical diagram may support the explanation but cannot be the hero's only high-salience visual.
 - A primary hero CTA with an explicit label, destination, and honest expected result.
-- An image-led asset plan for every important image: role (`hero`, `product`, `proof`, `context`, or `supporting`), media type, subject, purpose, source, rights, crop, local file, and load evidence. Generate project-specific imagery or obtain real client/licensed assets when needed; do not substitute generic gradients, wireframes, or decorative SVGs for the offer itself.
+- A complete visual asset family, not a lone hero image: at minimum one hero visual plus a separate offer/product/service visual. For every featured product, flavour, service tier, or other distinct sellable item, plan a dedicated visual when the item is presented as a choice. Use one coherent art direction across the family while varying the subject, crop, and detail so each offer is recognisable. Record role (`hero`, `offer`, `product`, `proof`, `context`, or `supporting`), media type, subject, purpose, source, rights, crop, local file, and load evidence. Generate project-specific imagery or use client/licensed assets as appropriate. Do not use a hero composite as a substitute for individual offer imagery, and do not substitute generic gradients, wireframes, monograms, or decorative SVGs for product/service visuals.
+- Declare a raster source-resolution floor for every asset in `imagery[]`: hero **1920×1080px** minimum; offer/product **1600×1200px**; proof/context **1400×900px**; supporting **1200×800px**. These are long-edge × short-edge minimums, so portrait and landscape assets are both supported. Also declare `minDisplayDpr: 2`.
+- These dimensions are source pixels, not CSS display dimensions. Never enlarge a small source and call it high resolution. If a generated image misses the floor, regenerate at a higher native resolution or obtain a better source; inspect fine edges, type, labels, textures, and product details at 100%.
+- Every non-decorative raster image in the actual page must use `<img>` (or `<picture>` with an inner `<img>`) and carry `data-asset-role` matching its Visual Contract role. Use meaningful alt text. Only truly decorative images may omit a role, and they must use empty alt text plus `aria-hidden="true"` or `data-asset-decorative="true"`. Do not hide product, lifestyle, or offer imagery as decorative.
+- Rendered QA checks the actual source dimensions and requires at least **2 source pixels per rendered CSS pixel** in both axes at 1440px desktop and 390px mobile. Low-resolution, over-stretched, unloaded, or unclassified meaningful images are MAJOR findings and fail `qa-site`. SVG assets are vector-exempt from raster pixel floors, but still must load and be used appropriately.
 - A functional interaction inventory: every visible control/action, its role, trigger, expected result/state, and mobile behaviour. It must include at least one `conversion` action and one `decision` interaction. Menu, FAQ, hover, and scroll animation alone do not satisfy this requirement.
 - Responsive behaviour by section: desktop/mobile composition, navigation changes, stacking/reordering, image crops, and overflow constraints.
 - Reduced-motion treatment.
@@ -156,6 +160,18 @@ Present the direction and meaningful trade-offs in plain language. Ask for **app
 ## Stage 5 — Build a complete, usable first version
 
 Build the site from the approved contract. Use the simplest suitable stack: one static HTML/CSS/JS implementation by default; use a framework only when the brief genuinely requires it. Record the reason for the stack.
+
+### Full-page visual asset system — not hero-only
+
+Before implementing the full page, create the complete set of visual assets required by the approved page structure:
+
+- Produce a coherent asset family for the hero, every featured product/variant or service offer, and the major sections whose message depends on imagery.
+- For a multi-product catalogue or flavour builder, each selectable item must have its own recognisable product visual. A single hero composite, initials, colour swatches, or repeated generic card graphic do not count as item imagery.
+- Keep lighting, camera language, material treatment, colour grade, and image composition coherent across the family while making each product/variant visually distinguishable.
+- Generate the images as project-specific assets when the brief is fictional or the operator authorises generation. Store them locally, use them in the actual sections/cards/builder, and verify that they render. Do not merely list unused assets in the Visual Contract.
+- Use authentic proof only when it exists. Conceptual generated imagery must never be described as a real customer, installation, testimonial, or documentary result.
+
+The asset set is part of the website's art direction and merchandising—not decoration to add after layout. The whole page must carry the same visual quality as its hero.
 
 ### Commercial hero proof — first implementation checkpoint
 

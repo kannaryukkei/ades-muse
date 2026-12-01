@@ -34,7 +34,7 @@ If you already have a project brief, attach that instead of the blank template.
 
 ### 3. Follow the Lead
 
-The Lead must prove the commercial hero first: a purposeful local visual asset, clear offer and primary CTA, plus a real conversion path and a useful decision interaction. It renders and refines that hero at desktop/mobile before extending the page. The Visual Contract validator rejects missing hero assets and interaction roles.
+The Lead must prove the commercial hero first, then carry the same art direction through a complete local visual asset family. Hero raster images must be at least 1920×1080px, product/offer images 1600×1200px, and every raster must retain 2× source density at its rendered desktop/mobile size. Rendered QA checks this; one strong hero cannot excuse blurry product cards.
 
 You remain in control of three explicit gates: **brief approval, Visual Contract approval, and release approval**. Spending, credentials, deployment, DNS changes, third-party contact, and public release always need separate, explicit authorization.
 
