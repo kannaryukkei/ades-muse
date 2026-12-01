@@ -93,6 +93,107 @@ if (!isPlainObject(c)) {
   process.exit(1);
 }
 
+
+// Visual Contract v2 has a distinct schema. Preserve the v1.2 validator below.
+function validateV2(c) {
+  const required = ['schemaVersion','project','brief','thesis','feeling','visitorJob','primaryAction','mustNotDo','hardestConstraint','palette','type','hero','sections','spacing','imagery','interactions','banList','antiDefault','aestheticRisk','signatureElement','operatorApproval','stance','loadBearingIdea','majorDecisions','precommitmentPredictions'];
+  for (const k of required) check('v2 field present: ' + k, k in c);
+  for (const k of Object.keys(c)) check('v2 known top-level field: ' + k, required.includes(k));
+  check('schemaVersion is exactly 2', c.schemaVersion === 2);
+  for (const k of ['project','brief','thesis','feeling','visitorJob','primaryAction','mustNotDo','hardestConstraint','aestheticRisk','signatureElement','loadBearingIdea']) check('v2 ' + k + ' is non-empty', nonEmptyString(c[k], k === 'thesis' ? 10 : 3));
+
+  check('v2 palette is an object', isPlainObject(c.palette));
+  if (isPlainObject(c.palette)) {
+    const tokens = Array.isArray(c.palette.tokens) ? c.palette.tokens : [];
+    check('v2 palette has at least two tokens', tokens.length >= 2);
+    tokens.forEach((t,i) => check('v2 palette token ' + i + ' has name, role and valid hex', isPlainObject(t) && nonEmptyString(t.name) && nonEmptyString(t.role) && HEX_RE.test(t.hex ?? '')));
+    check('v2 palette token hexes are unique', new Set(tokens.map(t => String(t?.hex ?? '').toLowerCase())).size === tokens.length);
+    const pairs = Array.isArray(c.palette.contrast) ? c.palette.contrast : [];
+    check('v2 palette contrast is non-empty', pairs.length > 0);
+    pairs.forEach((p,i) => {
+      const fg=normaliseHex(p?.text), bg=normaliseHex(p?.background), rendered=normaliseHex(p?.backgroundAsRendered);
+      const kind=typeof p?.size==='string' && p.size.startsWith('large') ? 'large' : typeof p?.size==='string' && p.size.startsWith('normal') ? 'normal' : null;
+      const valid=isPlainObject(p) && fg && bg && rendered && kind && typeof p.ratio==='number' && typeof p.pass==='boolean';
+      check('v2 contrast ' + i + ' has complete colour evidence', !!valid);
+      if(valid){const actual=contrastRatio(fg,rendered), threshold=kind==='large'?3:4.5;
+        check('v2 contrast ' + i + ' claimed ratio matches ' + actual, Math.abs(actual-p.ratio)<=0.05);
+        check('v2 contrast ' + i + ' meets WCAG AA', actual>=threshold && p.pass===(actual>=threshold));
+      }
+    });
+  }
+
+  check('v2 type is an object', isPlainObject(c.type));
+  if(isPlainObject(c.type)){
+    check('v2 type has one or two families',Array.isArray(c.type.families)&&c.type.families.length>=1&&c.type.families.length<=2);
+    check('v2 bodyMinPx >= 15',typeof c.type.bodyMinPx==='number'&&c.type.bodyMinPx>=15);
+    check('v2 labelMinPx >= 11',typeof c.type.labelMinPx==='number'&&c.type.labelMinPx>=11);
+    check('v2 type scale is valid',isPlainObject(c.type.scale)&&c.type.scale.basePx>0&&c.type.scale.ratio>1);
+  }
+
+  check('v2 hero is an object',isPlainObject(c.hero));
+  if(isPlainObject(c.hero)){
+    check('v2 hero framing is recognised',HERO_FRAMINGS.includes(c.hero.framing));
+    for(const k of ['desktopComposition','mobileComposition','visualAssetPath','visualAssetType','visualAssetPurpose']) check('v2 hero '+k+' is non-empty',nonEmptyString(c.hero[k],3));
+    check('v2 desktop/mobile compositions differ',c.hero.desktopComposition!==c.hero.mobileComposition);
+    check('v2 primary CTA is complete',isPlainObject(c.hero.primaryCTA)&&['label','destination','expectedResult'].every(k=>nonEmptyString(c.hero.primaryCTA[k],3)));
+  }
+
+  check('v2 sections is non-empty',Array.isArray(c.sections)&&c.sections.length>0);
+  if(Array.isArray(c.sections)){
+    c.sections.forEach((s,i)=>check('v2 section '+i+' has name, purpose and visual idea',isPlainObject(s)&&nonEmptyString(s.name)&&nonEmptyString(s.purpose,3)&&nonEmptyString(s.visualIdea,5)));
+    const ideas=c.sections.map(s=>String(s?.visualIdea??'').trim().toLowerCase()).filter(Boolean);
+    check('v2 section visual ideas are distinct',new Set(ideas).size===ideas.length);
+  }
+
+  check('v2 spacing is an object',isPlainObject(c.spacing));
+  if(isPlainObject(c.spacing)){
+    check('v2 minSideGutterPx >= 16',typeof c.spacing.minSideGutterPx==='number'&&c.spacing.minSideGutterPx>=16);
+    check('v2 maxLineLengthChars is 1–90',typeof c.spacing.maxLineLengthChars==='number'&&c.spacing.maxLineLengthChars>0&&c.spacing.maxLineLengthChars<=90);
+  }
+
+  check('v2 imagery is non-empty',Array.isArray(c.imagery)&&c.imagery.length>0);
+  if(Array.isArray(c.imagery)) c.imagery.forEach((img,i)=>{
+    for(const k of ['source','rights','crop','localFile','loadEvidence','role','assetType','subject','purpose']) check('v2 imagery['+i+'].'+k+' present',nonEmptyString(img?.[k]));
+    const local=img?.localFile;
+    check('v2 imagery['+i+'] local path is not a URL',typeof local==='string'&&!local.startsWith('http://')&&!local.startsWith('https://')&&!local.startsWith('//'));
+    if(nonEmptyString(local)&&!local.startsWith('http://')&&!local.startsWith('https://')) check('v2 imagery['+i+'] file exists',existsSync(join(dirname(resolve(contractPath)),local)),local);
+  });
+
+  check('v2 interactions is non-empty',Array.isArray(c.interactions)&&c.interactions.length>0);
+  if(Array.isArray(c.interactions)) c.interactions.forEach((it,i)=>{for(const k of ['name','purpose','expectedBehaviour','reducedMotion'])check('v2 interaction['+i+'].'+k+' present',nonEmptyString(it?.[k],3));});
+  check('v2 banList is non-empty',Array.isArray(c.banList)&&c.banList.length>0&&c.banList.every(x=>nonEmptyString(x)));
+  check('v2 antiDefault is complete',isPlainObject(c.antiDefault)&&nonEmptyString(c.antiDefault.genericDefault,10)&&nonEmptyString(c.antiDefault.whatChanged,10));
+  check('v2 stance is complete',isPlainObject(c.stance)&&nonEmptyString(c.stance.sourceTruth,10)&&['USER-PROVIDED','VERIFIED','INFERRED'].includes(c.stance.sourceTruthEvidence)&&nonEmptyString(c.stance.for,5)&&nonEmptyString(c.stance.against,5));
+  check('v2 operator approval is complete',isPlainObject(c.operatorApproval)&&nonEmptyString(c.operatorApproval.by)&&/^\d{4}-\d{2}-\d{2}$/.test(c.operatorApproval.date??'')&&nonEmptyString(c.operatorApproval.version));
+
+  check('v2 has 3–5 major decisions',Array.isArray(c.majorDecisions)&&c.majorDecisions.length>=3&&c.majorDecisions.length<=5);
+  if(Array.isArray(c.majorDecisions)) c.majorDecisions.forEach((d,i)=>{
+    for(const k of ['decision','rejectedAlternative','reasonClass','reason','cost','mitigation'])check('v2 decision['+i+'].'+k+' present',nonEmptyString(d?.[k],5));
+    check('v2 decision['+i+'] reason class recognised',['timeless','trend','original','novel'].includes(d?.reasonClass));
+  });
+  check('v2 has 2–3 pre-render predictions',Array.isArray(c.precommitmentPredictions)&&c.precommitmentPredictions.length>=2&&c.precommitmentPredictions.length<=3);
+  if(Array.isArray(c.precommitmentPredictions)) c.precommitmentPredictions.forEach((p,i)=>{
+    check('v2 prediction['+i+'] has dimension, claim, viewport and passSignal',isPlainObject(p)&&['dimension','claim','viewport','passSignal'].every(k=>nonEmptyString(p[k],5)));
+    check('v2 prediction['+i+'] dimension recognised',['perception','comprehension','responsive'].includes(p?.dimension));
+  });
+  const pagePath=join(dirname(resolve(contractPath)),'index.html');
+  let pageSrc=''; try{pageSrc=readFileSync(pagePath,'utf8');}catch{}
+  check('v2 page contains prefers-reduced-motion guard',pageSrc.includes('prefers-reduced-motion'),pageSrc?'guard present':'index.html not found: '+pagePath);
+}
+
+if(c.schemaVersion===2){
+  validateV2(c);
+  const failedV2=checks.filter(x=>!x.ok);
+  console.log('\\n'+(checks.length-failedV2.length)+'/'+checks.length+' checks passed.');
+  if(failedV2.length){console.error('\\nCONTRACT v2 FAIL — '+failedV2.length+' check(s) failed.');process.exit(1);}
+  console.log('\\nCONTRACT v2 PASS — Visual Contract v2 is machine-checkable.');
+  process.exit(0);
+}
+if(c.schemaVersion!==undefined&&c.schemaVersion!==1.2&&c.schemaVersion!=='1.2'){
+  console.error('FAIL  unsupported Visual Contract schemaVersion='+c.schemaVersion+'; supported: 1.2, 2');
+  process.exit(1);
+}
+
 // --- required top-level fields (schema: all required, no extra keys) ---
 const REQUIRED = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
   'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',

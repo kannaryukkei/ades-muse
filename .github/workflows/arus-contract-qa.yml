@@ -1,0 +1,56 @@
+name: ARUS v2 contract and rendered QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/qa-creative-contract.mjs'
+      - 'scripts/qa-site.mjs'
+      - 'schemas/visual-contract-v2.schema.json'
+      - '.github/workflows/arus-contract-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  arus-v2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out ADES-Muse validator
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: ades-muse
+      - name: Check out ARUS source branch
+        uses: actions/checkout@v4
+        with:
+          repository: kannaryukkei/ades-experiment-website
+          ref: ades-v2/arus-mobile-and-asset-contract
+          token: ${{ secrets.ARUS_REPO_TOKEN }}
+          path: arus
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ades-muse/package-lock.json
+      - name: Install ADES-Muse QA dependencies
+        working-directory: ades-muse
+        run: npm ci
+      - name: Install Chromium
+        working-directory: ades-muse
+        run: npx playwright install --with-deps chromium
+      - name: Validate approved ARUS Visual Contract v2
+        working-directory: ades-muse
+        run: node scripts/qa-creative-contract.mjs ../arus/visual-contract.json
+      - name: Run rendered QA at all seven viewports
+        working-directory: ades-muse
+        run: node scripts/qa-site.mjs ../arus
+      - name: Upload rendered QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arus-rendered-qa
+          path: arus/qa/
+          if-no-files-found: warn
