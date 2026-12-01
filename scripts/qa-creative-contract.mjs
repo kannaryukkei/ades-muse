@@ -55,12 +55,21 @@ function relativeLuminance(hex) {
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 }
 
-/** WCAG contrast ratio, rounded to 2 decimals. */
-function contrastRatio(hexA, hexB) {
+// WCAG contrast ratio, UNROUNDED. The threshold comparison must use the
+// real value: a 4.497:1 pair is below AA and must fail, even though it
+// displays as 4.50. Fixed 2026-12-02 — the old code rounded to 2 decimals
+// here, so 4.497 read as 4.50 and passed.
+function contrastRatioRaw(hexA, hexB) {
   const l1 = relativeLuminance(hexA);
   const l2 = relativeLuminance(hexB);
   const [hi, lo] = l1 >= l2 ? [l1, l2] : [l2, l1];
-  return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+// WCAG contrast ratio, rounded to 2 decimals — DISPLAY ONLY. Never use
+// this value for a threshold comparison; compare contrastRatioRaw.
+function contrastRatio(hexA, hexB) {
+  return Math.round(contrastRatioRaw(hexA, hexB) * 100) / 100;
 }
 
 // ------------------------------------------------------------------- helpers
@@ -139,9 +148,10 @@ function validateV2(c) {
       const kind=typeof p?.size==='string' && p.size.startsWith('large') ? 'large' : typeof p?.size==='string' && p.size.startsWith('normal') ? 'normal' : null;
       const valid=isPlainObject(p) && fg && bg && rendered && kind && typeof p.ratio==='number' && typeof p.pass==='boolean';
       check('v2 contrast ' + i + ' has complete colour evidence', !!valid);
-      if(valid){const actual=contrastRatio(fg,rendered), threshold=kind==='large'?3:4.5;
+      if(valid){const actual=contrastRatio(fg,rendered), raw=contrastRatioRaw(fg,rendered), threshold=kind==='large'?3:4.5;
         check('v2 contrast ' + i + ' claimed ratio matches ' + actual, Math.abs(actual-p.ratio)<=0.05);
-        check('v2 contrast ' + i + ' meets WCAG AA', actual>=threshold && p.pass===(actual>=threshold));
+        check('v2 contrast ' + i + ' meets WCAG AA', raw>=threshold && p.pass===(raw>=threshold),
+          raw>=threshold ? '' : `unrounded ${raw.toFixed(5)}:1 is below WCAG AA for ${kind} text`);
       }
     });
   }
@@ -310,11 +320,13 @@ function validateV2_1(c) {
           : typeof pair?.size === 'string' && pair.size.startsWith('normal') ? 'normal' : null;
         if (!(rendered && textHex && sizeKind)) { check(`${label}: ratio recomputable`, false); return; }
         const computed = contrastRatio(textHex, rendered);
+        const raw = contrastRatioRaw(textHex, rendered);
         const threshold = sizeKind === 'large' ? 3 : 4.5;
         check(`${label}: claimed ratio ${pair.ratio} matches recomputed ${computed}`,
           Math.abs(computed - (pair.ratio ?? NaN)) <= 0.05, `recomputed ${computed}:1`);
-        check(`${label}: ratio ${computed}:1 >= ${threshold}:1 (${sizeKind})`, computed >= threshold);
-        check(`${label}: pass flag matches the threshold`, pair.pass === (computed >= threshold));
+        check(`${label}: ratio ${computed}:1 >= ${threshold}:1 (${sizeKind})`, raw >= threshold,
+          raw >= threshold ? '' : `unrounded ${raw.toFixed(5)}:1 is below WCAG AA for ${sizeKind} text`);
+        check(`${label}: pass flag matches the threshold`, pair.pass === (raw >= threshold));
       });
     }
     // Design P4 (not in the draft): palette.contrastNote is optional, but
@@ -599,14 +611,15 @@ if (!isPlainObject(c.palette)) {
       const threshold = sizeKind === 'large' ? 3 : 4.5;
       if (rendered && textHex && sizeKind) {
         const computed = contrastRatio(textHex, rendered);
+        const raw = contrastRatioRaw(textHex, rendered);
         const claimed = typeof pair.ratio === 'number' ? pair.ratio : NaN;
         check(`${base}: claimed ratio ${claimed} matches recomputed ${computed}`,
           Math.abs(computed - claimed) <= 0.05,
           `recomputed ${computed}:1 from ${textHex} on ${rendered}`);
         check(`${base}: ratio ${computed}:1 >= ${threshold}:1 (${sizeKind})`,
-          computed >= threshold, computed >= threshold ? '' : `below WCAG AA for ${sizeKind} text`);
+          raw >= threshold, raw >= threshold ? '' : `below WCAG AA for ${sizeKind} text — unrounded ${raw.toFixed(5)}:1`);
         check(`${base}: pass flag matches the threshold`,
-          pair.pass === (computed >= threshold),
+          pair.pass === (raw >= threshold),
           pair.pass ? 'claims pass' : 'claims fail');
       } else {
         check(`${base}: ratio recomputable`, false, 'bad hex in text/backgroundAsRendered or bad size');
