@@ -34,7 +34,7 @@ If you already have a project brief, attach that instead of the blank template.
 
 ### 3. Follow the Lead
 
-The Lead must prove the commercial hero first: a purposeful local visual asset, clear offer and primary CTA, plus a real conversion path and a useful decision interaction. It renders and refines that hero at desktop/mobile before extending the page. The Visual Contract validator rejects missing hero assets and interaction roles.
+The Lead must prove the commercial hero first, then carry the same art direction through a complete local visual asset family for every featured offer/product and major image-led section. A lone hero image, monogram cards, and generic placeholders are not enough. The Visual Contract validator rejects missing hero/offer visuals and missing conversion/decision interactions.
 
 You remain in control of three explicit gates: **brief approval, Visual Contract approval, and release approval**. Spending, credentials, deployment, DNS changes, third-party contact, and public release always need separate, explicit authorization.
 
