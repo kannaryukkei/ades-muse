@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "project": "ADES-Muse validator fixture",
   "thesis": "A neutral fixture exists only to exercise the contract validator.",
   "feeling": "Clear and calm",
@@ -79,7 +79,8 @@
   "stance": {
     "sourceTruth": "This is deliberately synthetic validator data with no real client or customer claims.",
     "for": "Clarity about purpose and evidence.",
-    "against": "Invented identity, claims, and decorative complexity."
+    "against": "Invented identity, claims, and decorative complexity.",
+    "sourceTruthEvidence": "USER-PROVIDED"
   },
   "loadBearingIdea": "Make the contract's role as a neutral, honest test input unmistakable.",
   "majorDecisions": [
