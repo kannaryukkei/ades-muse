@@ -534,3 +534,37 @@ test('accepts a distinct hero scene and separate offer visual', () => {
   assert.match(result.stdout, /PASS {2}imagery includes a distinct offer or product visual/);
   assert.match(result.stdout, /PASS {2}offer\/product visuals are not diagrams only/);
 });
+
+/* ---------- raster image quality floor regressions ---------- */
+
+test('rejects a hero asset contract declaring less than 1920x1080 source pixels', () => {
+  const contract = validContract();
+  contract.imagery.find((asset) => asset.role === 'hero').minLongEdgePx = 1536;
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /imagery\[0\] declared long-edge resolution meets hero floor \(1920px\)/);
+});
+
+test('rejects a product asset contract declaring less than 1600x1200 source pixels', () => {
+  const contract = validContract();
+  const asset = contract.imagery.find((item) => item.role === 'offer' || item.role === 'product');
+  asset.minShortEdgePx = 1024;
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /declared short-edge resolution meets offer floor \(1200px\)/);
+});
+
+test('rejects image display density below 2x in the Visual Contract', () => {
+  const contract = validContract();
+  contract.imagery[0].minDisplayDpr = 1;
+  const result = runContract(contract);
+  expectFail(result);
+  assert.match(result.stdout, /minimum display density is at least 2x/);
+});
+
+test('accepts role-specific source resolution and 2x display density declarations', () => {
+  const result = runFixture('valid-visual-contract.json');
+  assert.equal(result.status, 0, result.stdout + '\\n' + result.stderr);
+  assert.match(result.stdout, /declared long-edge resolution meets hero floor/);
+  assert.match(result.stdout, /minimum display density is at least 2x/);
+});
