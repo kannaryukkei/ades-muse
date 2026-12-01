@@ -133,8 +133,10 @@ Write the one-page Visual Contract in the target website repository before imple
 - Independent desktop and mobile hero compositions; mobile is not merely a stacked desktop layout.
 - One named visual idea and purpose for every major section.
 - Spacing rules, minimum 16px side gutter at 390px and below, and maximum line length.
-- A purposeful visual asset plan: what each important image communicates, source and rights, crop, responsive treatment, and loading behaviour.
-- A functional interaction inventory: each visible control/action, trigger, expected result/state, and mobile behaviour.
+- A declared local hero asset: `visualAssetPath`, media type, visual purpose, provenance/rights, crop, and load evidence. It must match an `imagery[]` item with `role: hero`. A technical diagram may support the explanation but cannot be the hero's only high-salience visual.
+- A primary hero CTA with an explicit label, destination, and honest expected result.
+- An image-led asset plan for every important image: role (`hero`, `product`, `proof`, `context`, or `supporting`), media type, subject, purpose, source, rights, crop, local file, and load evidence. Generate project-specific imagery or obtain real client/licensed assets when needed; do not substitute generic gradients, wireframes, or decorative SVGs for the offer itself.
+- A functional interaction inventory: every visible control/action, its role, trigger, expected result/state, and mobile behaviour. It must include at least one `conversion` action and one `decision` interaction. Menu, FAQ, hover, and scroll animation alone do not satisfy this requirement.
 - Responsive behaviour by section: desktop/mobile composition, navigation changes, stacking/reordering, image crops, and overflow constraints.
 - Reduced-motion treatment.
 - Ban list, anti-default statement, one aesthetic risk, and one signature element.
