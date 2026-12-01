@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * qa-commercial.mjs — ADES-Muse rendered commercial QA (v1.2 and v2.1)
+ * qa-commercial.mjs — ADES-Muse rendered commercial QA (v1.2, v2.1 and v2.2)
  *
  * Checks the verdict-driven commercial gates from the owner's 10 pairwise
  * verdicts (2026-12-01) against the RENDER, not the contract text. The
@@ -46,6 +46,10 @@
  * falling back to `cta.primary` for v1.2 contracts) and adds check 7
  * (hero visual matches the declared hero asset, when the contract
  * declares one — v1.2 contracts do not).
+ * v2.2 adds NO new check. The blocked-external proof belongs to qa-site.
+ * The version stamp in commercial.json reads from
+ * `contract.schemaVersion`, so v2.2 contracts stamp 2.2 with no code
+ * change beyond this comment.
  *
  * Exit 1 if any check fails; 0 otherwise.
  *
