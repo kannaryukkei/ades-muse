@@ -77,7 +77,10 @@
       "rights": "Generated for this project; conceptual and not documentary evidence.",
       "crop": "Wide desktop composition with deliberate mobile portrait crop; keep the product and focal detail visible.",
       "localFile": "assets/hero-concept.webp",
-      "loadEvidence": "Fixture declaration only; actual asset existence and browser loading must be verified in project QA."
+      "loadEvidence": "Fixture declaration only; actual asset existence and browser loading must be verified in project QA.",
+      "minLongEdgePx": 1920,
+      "minShortEdgePx": 1080,
+      "minDisplayDpr": 2
     },
     {
       "role": "product",
@@ -88,7 +91,10 @@
       "rights": "Created for this project; conceptual where product facts are not verified.",
       "crop": "Preserve the full product silhouette and show a tighter detail crop on mobile.",
       "localFile": "assets/product-detail.webp",
-      "loadEvidence": "Fixture declaration only; actual asset existence and browser loading must be verified in project QA."
+      "loadEvidence": "Fixture declaration only; actual asset existence and browser loading must be verified in project QA.",
+      "minLongEdgePx": 1600,
+      "minShortEdgePx": 1200,
+      "minDisplayDpr": 2
     }
   ],
   "interactions": [
