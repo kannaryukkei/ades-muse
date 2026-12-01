@@ -1,6 +1,7 @@
 {
   "schemaVersion": 2,
   "project": "ADES-Muse validator fixture",
+  "brief": "Validator fixture brief: a neutral, synthetic Visual Contract used only to exercise the contract validator. No real client, audience, offer, or visual assets exist for this fixture.",
   "thesis": "A neutral fixture exists only to exercise the contract validator.",
   "feeling": "Clear and calm",
   "visitorJob": "Understand the purpose of this synthetic QA input",
@@ -150,6 +151,22 @@
       "reason": "The fixture has no verified client, audience, offer, or visual assets to justify a branded direction.",
       "cost": "The example cannot demonstrate a distinctive commercial website.",
       "mitigation": "Use a real approved client brief for production design."
+    },
+    {
+      "decision": "Keep the fixture free of any invented business identity.",
+      "rejectedAlternative": "Invent a polished fictional business with prices and an address.",
+      "reasonClass": "timeless",
+      "reason": "A validator fixture must not look like evidence for a real business.",
+      "cost": "The fixture cannot demonstrate a commercial website end to end.",
+      "mitigation": "Use a real approved client brief for production design work."
+    },
+    {
+      "decision": "Declare exactly two imagery assets, hero and offer, with local files.",
+      "rejectedAlternative": "Declare a single hero image and reuse it for the offer.",
+      "reasonClass": "original",
+      "reason": "A hero-only inventory cannot exercise the distinct-offer checks.",
+      "cost": "The fixture needs a second asset entry and file to stay valid.",
+      "mitigation": "Keep the offer asset a clearly labelled fixture placeholder."
     }
   ],
   "precommitmentPredictions": [
