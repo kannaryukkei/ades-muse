@@ -237,4 +237,4 @@ Deployment and public release are separate actions and need explicit authorizati
 
 ## Non-goals
 
-Do not require an agent roster, orchestration, mandatory three concepts, jury, pairwise scores, parallel governance files, or an additional roadmap. Keep the operator experience focused: one Lead Agent, one project brief, three approval gates, benchmark-led improvement cycles directed by human taste and a working website.
+Do not require an agent roster, permanent jury, orchestration, mandatory three concepts, pairwise scorecards, parallel governance files, or an additional roadmap. A single disposable blind comparison may be used when practical, but never as a standing reviewer layer. Keep the operator experience focused: one Lead Agent, one project brief, three approval gates, benchmark-led improvement cycles directed by human taste, and a working website.
