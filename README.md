@@ -34,7 +34,7 @@ If you already have a project brief, attach that instead of the blank template.
 
 ### 3. Follow the Lead
 
-The Lead owns discovery, creative direction, and implementation. The first build must already include working visible interactions and deliberate desktop/mobile layouts. Afterward, the Lead performs one comprehensive AI review and correction pass. The operator then leads creative iteration: give direct criticism and the Lead implements it. This keeps visual judgement human-led instead of creating endless GPT self-review loops.
+The Lead builds working interactions and intentional desktop/mobile layouts, then improves the site against a broad field of strong external references—not merely against its previous output. Each review forms an independent design judgement, then implements a few high-impact changes. The operator remains the art director and can direct further iterations with direct criticism.
 
 You remain in control of three explicit gates: **brief approval, Visual Contract approval, and release approval**. Spending, credentials, deployment, DNS changes, third-party contact, and public release always need separate, explicit authorization.
 
@@ -78,7 +78,7 @@ npm run qa:site -- /path/to/client-project
 
 The reference inspector writes to reference-intelligence/ in the current directory. It distinguishes a successful screenshot write from a usable page: challenge screens (for example, Cloudflare “Just a moment…”) are recorded as blocked and make the command exit non-zero. Rendered QA writes qa/ inside the client project directory. Ask the Lead for exact local commands only when it cannot run the relevant check itself.
 
-A passing QA report is not a verdict on design quality. The first build must work and respond across screen sizes; one AI review then improves the result. After that, the operator directs changes through their own visual judgement. The Master Review Prompt is generated in the active conversation when the review begins, not left dormant in Project Sources.
+A passing QA report is not a verdict on design quality. Muse must compare the live site against strong external work, form an explicit editorial judgement, and improve only where the comparison reveals a meaningful opportunity. Repeated AI iterations are welcome when benchmark-led; endless self-critique is not. Human taste remains the final creative authority.
 
 GitHub Actions is manual-on-demand (workflow_dispatch), so routine commits and pull requests do not consume hosted runner minutes.
 
