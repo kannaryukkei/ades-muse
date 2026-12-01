@@ -96,7 +96,8 @@ if (!isPlainObject(c)) {
 const REQUIRED = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
   'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',
   'imagery', 'interactions', 'banList', 'antiDefault', 'aestheticRisk',
-  'signatureElement', 'operatorApproval'];
+  'signatureElement', 'operatorApproval', 'stance', 'loadBearingIdea',
+  'majorDecisions', 'precommitmentPredictions'];
 // Optional metadata fields the schema permits (schemaVersion / project /
 // brief). Anything else at the top level is a typo or a field the validator
 // does not know how to check, and fails.
@@ -117,6 +118,7 @@ check('mustNotDo present', nonEmptyString(c.mustNotDo, 3));
 check('hardestConstraint present', nonEmptyString(c.hardestConstraint, 3));
 check('aestheticRisk is one justified risk (>= 10 chars)', nonEmptyString(c.aestheticRisk, 10));
 check('signatureElement present (>= 5 chars)', nonEmptyString(c.signatureElement, 5));
+check('loadBearingIdea present and project-specific (>= 20 chars)', nonEmptyString(c.loadBearingIdea, 20));
 
 // --- palette: tokens + contrast ---
 if (!isPlainObject(c.palette)) {
@@ -271,6 +273,56 @@ if (isPlainObject(c.antiDefault)) {
   check('antiDefault.whatChanged present (>= 10 chars)', nonEmptyString(c.antiDefault.whatChanged, 10));
 } else {
   check('antiDefault is an object', false);
+}
+
+// --- explicit stance and source of originality ---
+if (!isPlainObject(c.stance)) {
+  check('stance is an object', false);
+} else {
+  check('stance.sourceTruth names a real project/customer basis (>= 20 chars)', nonEmptyString(c.stance.sourceTruth, 20));
+  check('stance.for states a position (>= 10 chars)', nonEmptyString(c.stance.for, 10));
+  check('stance.against states a refusal (>= 10 chars)', nonEmptyString(c.stance.against, 10));
+  check('stance.for and stance.against are not identical',
+    nonEmptyString(c.stance.for) && nonEmptyString(c.stance.against)
+      && c.stance.for.trim().toLowerCase() !== c.stance.against.trim().toLowerCase());
+}
+
+// --- consequential decisions: alternative, reason, cost, mitigation ---
+if (!Array.isArray(c.majorDecisions) || c.majorDecisions.length < 1 || c.majorDecisions.length > 5) {
+  check('majorDecisions is an array of 1–5 consequential decisions', false);
+} else {
+  c.majorDecisions.forEach((d, i) => {
+    const valid = isPlainObject(d)
+      && nonEmptyString(d.decision, 10)
+      && nonEmptyString(d.rejectedAlternative, 10)
+      && ['timeless', 'trend', 'original', 'novel'].includes(d.reasonClass)
+      && nonEmptyString(d.reason, 20)
+      && nonEmptyString(d.cost, 10)
+      && nonEmptyString(d.mitigation, 10);
+    check(`majorDecisions[${i}] includes decision, rejected alternative, reason class, reason, cost, and mitigation`,
+      valid, valid ? `reasonClass=${d.reasonClass}` : 'missing a consequential trade-off; do not add routine CSS decisions');
+  });
+}
+
+// --- falsifiable pre-render predictions ---
+if (!Array.isArray(c.precommitmentPredictions)
+  || c.precommitmentPredictions.length < 2
+  || c.precommitmentPredictions.length > 3) {
+  check('precommitmentPredictions contains 2–3 falsifiable claims', false);
+} else {
+  const dimensions = new Set();
+  c.precommitmentPredictions.forEach((p, i) => {
+    const valid = isPlainObject(p)
+      && ['perception', 'comprehension', 'responsive'].includes(p.dimension)
+      && nonEmptyString(p.claim, 15)
+      && nonEmptyString(p.viewport, 3)
+      && nonEmptyString(p.passSignal, 15);
+    if (valid) dimensions.add(p.dimension);
+    check(`precommitmentPredictions[${i}] has dimension, claim, viewport, and pass signal`,
+      valid, valid ? `${p.dimension} at ${p.viewport}` : 'prediction must be falsifiable before rendering');
+  });
+  check('precommitmentPredictions include responsive behaviour', dimensions.has('responsive'));
+  check('precommitmentPredictions include visitor comprehension', dimensions.has('comprehension'));
 }
 
 // --- operator approval ---
