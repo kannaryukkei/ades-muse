@@ -447,7 +447,7 @@ test('rejects a contract without a declared hero visual asset', () => {
   contract.imagery = [];
   const result = runContract(contract);
   expectFail(result);
-  assert.match(result.stdout, /FAIL {2}imagery has at least 1 item/);
+  assert.match(result.stdout, /FAIL {2}imagery has at least 2 item\\(s\\)/);
   assert.match(result.stdout, /FAIL {2}hero\.visualAssetPath matches a declared local hero asset/);
 });
 
