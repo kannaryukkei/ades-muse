@@ -14,12 +14,12 @@
       "properties": {
         "genericDefault": {
           "description": "What the model would have produced for a similar generic prompt.",
-          "minLength": 10,
+          "minLength": 50,
           "type": "string"
         },
         "whatChanged": {
           "description": "What was revised, stated concretely. If nothing changed, the plan is the default and must say so.",
-          "minLength": 10,
+          "minLength": 20,
           "type": "string"
         }
       },
@@ -548,4 +548,4 @@
   ],
   "title": "ADES-Muse Visual Contract v1",
   "type": "object"
-}\n
+}
