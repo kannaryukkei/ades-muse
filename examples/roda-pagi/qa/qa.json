@@ -1,6 +1,6 @@
 {
-  "site": "/home/hatch/workspace/ades-muse/examples/roda-pagi",
-  "date": "2026-12-01T14:51:39.372Z",
+  "site": "/home/hatch/workspace/goals/ades-muse-10-10-system-build/files/ades-ops/v21-ship/repo/examples/roda-pagi",
+  "date": "2026-12-01T22:26:40.391Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -529,7 +529,7 @@
         "verified": true
       },
       {
-        "text": "Tutup — buka besok 08.00",
+        "text": "Buka 08.00 hari ini",
         "color": "rgb(30, 42, 46)",
         "fontSizePx": 13,
         "fontWeight": 800,
@@ -2550,8 +2550,8 @@
       },
       {
         "step": "open-day control",
-        "input": "date=2026-12-02 (working day)",
-        "output": "Tune-up dasar — Rp150.000, Rabu, 2 Desember 2026. Dikerjakan pada tanggal tersebut. Drop-off di Jl. Cihampelas No. 88. Bayar di toko setelah selesai.",
+        "input": "date=2026-12-03 (working day)",
+        "output": "Booking tercatat (demo)\n            Tune-up dasar — Rp150.000, Kamis, 3 Desember 2026. Dikerjakan pada tanggal tersebut. Drop-off di Jl. Cihampelas No. 88. Bayar di toko setelah selesai.\n            Ini demo — tidak ada data yang dikirim atau disimpan di mana pun.",
         "result": "pass",
         "detail": "selected: Tune-up dasar — Rp150.000"
       },
