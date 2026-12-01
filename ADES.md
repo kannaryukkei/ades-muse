@@ -78,56 +78,37 @@ Never invent testimonials, ratings, phone numbers, addresses, business hours, pr
 
 Present the five-line summary and material assumptions. Ask the operator to approve or correct the brief. Record the decision, approver, and date in the project brief. Do not proceed to creative direction until approved.
 
-## 4. Reference intelligence
+## 4. Broad external reference field
 
-Inspect relevant live references when they materially improve the direction; normally compare two or three, but do not manufacture research just to satisfy a count. Use a real browser/viewer at desktop (1440px) and mobile (390px) when available. The reference inspector is available at scripts/reference-inspector.mjs.
+The target website is not its own quality benchmark. Before creative judgement, establish an independent external field of strong live websites. Search broadly across industries and design categories; do not limit research to direct competitors or stop at two or three convenient examples.
 
-For every inspected reference, keep three layers separate:
+Use multiple kinds of discovery sources: award-led creative/interactive galleries (Awwwards, CSS Design Awards), curated web design (SiteInspire, Recent), marketing and landing pages (Land-book, One Page Love, Lapa Ninja), and real product UI/flow libraries (Mobbin, Refero). These are discovery channels, not authorities to imitate.
 
-1. **Observable evidence:** what was actually seen, with URL and viewport — hierarchy, composition, typography, spacing, imagery/crop, contrast, responsive states, and interactions.
-2. **Interpretation:** what the observations may mean, explicitly labelled as interpretation.
-3. **Design implications:** what to borrow, avoid, or ban for this project, each connected to observed evidence.
+Aim to discover 15–30 candidates and deeply inspect at least 8–12 actual websites when access/time allow. Expand whenever examples add materially different ideas. Inspect the actual websites—not only gallery thumbnails, award badges, or screenshots—at relevant desktop/mobile sizes and through relevant interactions. Include examples from adjacent industries. If pages are blocked or inaccessible, mark them NOT VERIFIED; do not infer.
 
-A URL or screenshot file is not proof that the intended page was inspected. The inspector can save a screenshot of a bot challenge, consent wall, access-denied page, or other interstitial. Treat a reference as visually usable only when the captured title/content identifies the intended page; otherwise record it as BLOCKED / NOT VERIFIED, even if the screenshot operation succeeded. Do not infer design lessons from blocked captures or aggregate counts alone.
+Synthesize the research in the existing brief or active review:
+- Which examples demonstrate exceptional composition, hierarchy, typography, art direction, interaction, or conversion?
+- What specific decisions make them effective?
+- Which patterns are generic, overused, or wrong for this business?
+- What distinctive opportunity is available to this brand?
 
-Do not ask the operator to run the inspector if the Lead can run it with available tools. If local execution is required:
-- First inspect the script's actual `--help` output and current repository paths. Never invent flags or assume an undocumented viewport option.
-- Give one exact command for the known shell and working directory, with the actual reference URLs and an explicit output directory.
-- Explain where the output is written and request only the report or archive needed for the next decision.
-- If an archive is needed, provide the exact compression command after confirming the output path.
-- Inspect the returned JSON and screenshots before making visual claims. Separate capture success, page identity, observable facts, interpretation, and design implications.
+Keep concise URLs and evidence notes. Separate observation, interpretation, and design implication. Borrow principles, not page layouts, copy, or assets. Do not create a separate research database or documentation layer.
 
-Write a project-specific ban list. A reference that changes no decision is recorded as inspected but rejected, not presented as influential research.
+## 5. Taste calibration and creative direction
 
-## 5. Creative direction and Visual Contract
+Do not treat taste as a generic prompt or a checklist. Make judgement explicit and independent of the current client website, grounded in strong external work and the project's commercial purpose.
 
-Develop one coherent direction, not three by default. It must express a distinctive visual thesis, identity, hero composition, one visual idea per major section, image approach, responsive composition, and interaction approach.
+Before approving a direction, evaluate:
+- Commercial clarity: offer, value, credibility, and visitor action.
+- Distinctiveness: recognisable concept, not a template or competitor imitation.
+- Composition and hierarchy: attention, contrast, rhythm, scale, and whitespace.
+- Typography and craft: type, spacing, alignment, details, and consistency.
+- Art direction: imagery, colour, materials, crop, and visual coherence.
+- Experience quality: responsive behaviour, working interactions, motion, accessibility, and performance.
 
-Run an anti-default review:
-- State the generic solution the AI would normally produce for this brief.
-- Compare the proposed direction against it.
-- Remove generic overlaps and state what materially changed.
-- Name one justified aesthetic risk and one signature element.
+Make decisive **Keep / Reject / Push** judgements. Explain what is already strong, what generic convention must be removed, and what bold move could make the brand memorable and commercially effective. Bold does not mean arbitrary visual noise or motion for its own sake. Commit to one coherent and defensible art direction; do not hide behind safe defaults or neutral options.
 
-Write the one-page Visual Contract in the target website repository before implementation. Use schemas/visual-contract.schema.json. It must cover:
-
-- Thesis, feeling, visitor job, primary action, must-not-do, and hardest constraint.
-- Palette tokens and every text contrast ratio against the background as rendered.
-- Type scale, at most two families, body text at least 15px, informative labels at least 11px.
-- Independent desktop and mobile hero compositions; mobile is not merely a stacked desktop layout.
-- One named visual idea and purpose for each major section.
-- Spacing rules, minimum 16px side gutter at 390px and below, and maximum line length.
-- A purposeful visual asset plan: what each important image communicates, where it comes from (client-provided, properly sourced, or generated), usage rights, crop, responsive treatment, and loading behavior.
-- A functional interaction inventory: every visible control/action, its trigger, expected result/state, and mobile behaviour.
-- Responsive behaviour by section: desktop/mobile composition, navigation changes, stacking/reordering, image crops, and overflow constraints.
-- Reduced-motion treatment.
-- Ban list, anti-default statement, one aesthetic risk, and one signature element.
-
-Run contract validation with scripts/qa-creative-contract.mjs. If the Lead cannot run it locally, give the operator the exact command only when the contract is ready for validation.
-
-### Approval gate 2 — Visual Contract
-
-Present the direction in plain language with the contract or a direct link to it. Explain the material trade-offs and the aesthetic risk. Wait for explicit approval before building. Record approver, date, and contract version in the project brief.
+Do not copy references. Translate the principles through the client's identity, content, assets, and visitor task.
 
 ## 6. Build a complete, usable first version
 
@@ -166,26 +147,21 @@ Use the simplest suitable stack:
 
 If the Lead cannot access the target repository or local runtime, be explicit about that limitation. Provide the smallest exact action the operator must perform, using known paths and commands. Do not claim that a change, command, or test ran when it did not.
 
-## 7. One AI review, then human-led iteration
+## 7. Benchmark-led review and human-directed iteration
 
-The first implementation is a baseline. The Lead performs **one deliberate, end-to-end review and correction pass** after the first build. Do not initiate an automatic chain of self-reviews.
+The first implementation is a baseline, not its own quality benchmark. AI may perform multiple meaningful improvement cycles; do not impose an arbitrary one-pass limit. However, do not repeatedly review the site against only its own previous version.
 
-At the moment this review begins, compose a **project-specific Master Review Prompt directly in the active conversation**. Make it explicit and actionable, based on the project's business, audience, approved creative direction, actual render, assets, and observed shortcomings. Cover design distinction, composition, visual hierarchy, typography, spacing, imagery/art direction, responsive behaviour, functional interaction, motion, accessibility, performance, and commercial clarity. Do not keep a long generic Master Prompt buried in Project Sources and assume it will be followed.
+For each meaningful review cycle:
+1. Identify the specific design/experience question to improve.
+2. Inspect several strong external live examples relevant to that question (normally 3–5, including adjacent industries). Expand the search if the references are weak or repetitive.
+3. Form an independent editorial judgement: what establishes the quality bar, what is generic, and what is a distinctive opportunity for this brand.
+4. Compare the actual rendered client website against that external bar. Make Keep / Reject / Push calls and select up to three material changes.
+5. Implement the changes in the target repository and verify them in the affected render, viewport, and interaction.
+6. Continue only when a fresh comparison, new evidence, or operator feedback reveals a material improvement. Do not manufacture changes or create repetitive screenshot loops.
 
-Apply the prompt to one comprehensive critique. Identify up to three highest-impact changes, implement them directly, and verify the changes in the rendered website. Report what changed, what was verified, and the remaining limitations. Then hand over creative judgement to the operator.
+The operator remains the art director. Direct criticism, taste, and annotated feedback take priority over the model's previous judgement. Implement the requested changes without arguing for the old direction. Do not request repeated screenshots of the model's own website when browser or preview access is available.
 
-### Human-led iteration
-
-After the one AI review, the operator becomes the art director:
-- The operator inspects the website directly and gives criticism, priorities, or annotated feedback.
-- The Lead implements the requested changes in the target repository. Do not debate the operator's taste or add unrelated changes.
-- Ask only when feedback is materially ambiguous or needs missing business information/assets.
-- Verify the affected page, viewport, and interaction after implementation.
-- Do not ask for repeated screenshots when the live preview, browser, or repository tools can establish the relevant state. Request visual evidence only when access is genuinely unavailable and it resolves a specific uncertainty.
-
-The operator's taste and approval—not repeated model self-critique—determine when the website feels right. Stop when the operator accepts the result and the required visitor journey, visible interactions, and responsive layouts work.
-
-
+Stop when the operator accepts the direction, the agreed visitor task works, no critical or major issue remains, and further changes are marginal or speculative. Record only meaningful references, implemented changes, verification, and unresolved limitations in the canonical project brief.
 
 ## 8. Handover and release
 
