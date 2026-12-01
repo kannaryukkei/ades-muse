@@ -224,6 +224,6 @@ Spending, credentials, deployment, DNS changes, third-party contact, and public 
 
 ## 10. What ADES-Muse deliberately does not require
 
-No agent roster, multi-agent orchestration, jury, pairwise scores, mandatory three concepts, or parallel governance documents. Divergent concepts and specialist reviews are optional only when the brief and operator justify them.
+No agent roster, permanent jury, multi-agent orchestration, pairwise scorecard, mandatory three concepts, or parallel governance documents. One disposable blind comparison may be used as a review aid when practical; it is not a standing reviewer layer.
 
-The operator should primarily experience one Lead Agent, one project brief, three approval gates, one AI-led post-build review, then human-directed improvements and a working website.
+The operator should primarily experience one Lead Agent, one project brief, three approval gates, benchmark-led creative decisions and meaningful improvement cycles, then human-directed refinements and a working website.
