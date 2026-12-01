@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — schema-version decision (2026-12-01/02)
+
+**Decided 2026-12-02 by Muse under full control of ADES delegated by the owner** (see `docs/decisions/2026-12-02-schema-version.md`):
+
+- **v1.2 stays canonical.** New projects record `schemaVersion: 1.2`. Both in-repo examples, the GPT pack, the commercial QA and the rendered QA run on v1.2.
+- **v2 is draft/experimental, not for new projects.** It drops the v1.1/v1.2 gates the owner's 10 verdicts forced in (hero evidence, crowding budget, text cap, CTA, motion budget), has no example contract, no executed validator run (the 206/206 ARUS audit was manual), and `qa-commercial.mjs` cannot score a v2 build. `PROJECT_BRIEF.md` §10 previously mandated v2 — corrected to 1.2.
+- **v2.1 is the merge target:** v2's concepts (`stance`, `loadBearingIdea`, `majorDecisions`, `precommitmentPredictions`) plus the v1.2 gates restored. No v2.1 ships until one example migrates to it and passes contract + commercial + rendered QA green.
+- **ARUS is unaffected:** its v2 contract keeps validating (validator v2 branch and `arus-contract-qa.yml` untouched); ARUS is the first v2.1 migration candidate.
+
 ## v1.2.0 — 2026-12-01
 
 **Why:** the owner's 7/10 verdict on Roda Pagi named motion as the deciding gap — a static site does not feel alive — and the motion pass then shipped a real defect the QA numbers never saw: the hero photo, scaled 1.18 for parallax, overflowed its figure past the gradient scrim and showed a bright strip behind the hero text (found by the owner at 1920px, confirmed in the 1440px screenshot the motion pass never looked at). v1.1 measured everything except motion. v1.2 makes motion a declared, enforced budget.
