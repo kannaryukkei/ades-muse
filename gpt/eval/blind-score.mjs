@@ -6,8 +6,11 @@
  *   - Shuffles the two files into build-1 / build-2 (the mapping is sealed
  *     in <run-dir>/.sealed/key.json and is NEVER printed — do not open it
  *     until both score sheets are filled).
- *   - Runs the Sunday-patched rendered QA (qa-site-roda-pagi.mjs) + the
- *     keyboard/fact checks (roda-pagi-checks.mjs) on each build.
+ *   - Runs the rendered QA (scripts/qa-site.mjs --closed-day minggu) +
+ *     the keyboard/fact checks (roda-pagi-checks.mjs) on each build.
+ *     The frozen Sunday-patched copy (qa-site-roda-pagi.mjs) was purged
+ *     2026-12-02 after its two fixes (--closed-day + Indonesian
+ *     confirmation ids) were ported into scripts/qa-site.mjs.
  *   - Writes <run-dir>/SCORE-SHEET.md: the measured evidence per build plus
  *     the blank 10-dimension rubric (docs/what-ten-looks-like.md weights).
  *     Fill the rubric BLIND, then unblind (open .sealed/key.json), then
@@ -51,15 +54,15 @@ writeFileSync(join(sealedDir, 'key.json'), JSON.stringify({
 }, null, 2));
 writeFileSync(join(sealedDir, 'README'), 'SEALED — do not open key.json until scoring is done.\n');
 
-function run(script, dir, label) {
-  const r = spawnSync('node', [join(__dirname, script), dir], { encoding: 'utf8', timeout: 300000 });
+function run(script, dir, label, extraArgs = []) {
+  const r = spawnSync('node', [join(__dirname, script), dir, ...extraArgs], { encoding: 'utf8', timeout: 300000 });
   console.log(`--- ${label} (exit ${r.status}) ---`);
   if (r.stdout) process.stdout.write(r.stdout);
   if (r.stderr) process.stderr.write(r.stderr);
   return r.status;
 }
 for (const [dir, label] of [[build1Dir, 'build-1'], [build2Dir, 'build-2']]) {
-  run('qa-site-roda-pagi.mjs', dir, `${label} rendered QA`);
+  run('../../scripts/qa-site.mjs', dir, `${label} rendered QA`, ['--closed-day', 'minggu']);
   run('roda-pagi-checks.mjs', dir, `${label} keyboard + fact checks`);
 }
 
