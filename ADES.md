@@ -2,11 +2,13 @@
 
 This is the front door. Read it top to bottom, one step at a time. Each step ends before the next one begins. Nothing in this document is optional except the parts it marks optional.
 
+The portable operating companion is [`docs/ades-playbook.md`](docs/ades-playbook.md): use it for reusable design discipline, the curated tool/repository library, motion patterns, and critique lenses. The machine-readable source is [`data/repo-library.json`](data/repo-library.json). This file remains the canonical workflow and approval authority; the Playbook adds execution detail but never overrides a gate here. Library entries are options selected by need, not a mandate to install every tool.
+
 One AI, one brief, one direction, one build — with a machine-checkable contract between direction and build, and a rendered eye on the result.
 
 ## Step 1 — Write the brief
 
-Copy `PROJECT_BRIEF.md` and fill it in. It asks for the business, the audience, the goals, the primary visitor task, the scope and the exclusions, the factual sources, the brand inputs, the constraints, and the asset rights. Two rules:
+Copy `PROJECT_BRIEF.md` and fill it in, using Playbook §1 as the concise intake aid. The canonical project-state record remains `PROJECT_BRIEF.md`. It asks for the business, the audience, the goals, the primary visitor task, the scope and the exclusions, the factual sources, the brand inputs, the constraints, and the asset rights. Two rules:
 
 - **Every fact has a source.** A fact without a source goes in the unverified-facts field, not in the site.
 - **Nothing is invented.** No testimonials, no ratings, no phone numbers, no extra services, no prices, no claims the brief does not contain. Plausible-sounding copy is still invention.
@@ -25,7 +27,7 @@ If those five lines cannot be written, the brief is not ready. Say so, and ask t
 
 ## Step 2 — Look at real websites
 
-Before deciding anything, look at at least three live reference sites in a real browser, at 1440px and at 390px. Use `npm run refs` (the reference inspector in `scripts/reference-inspector.mjs`). It captures screenshots and DOM facts, and it keeps three layers separate for each reference:
+Use Playbook §4 to turn research into actionable steal / avoid / ban decisions. The repo library in `data/repo-library.json` lists optional reference-inspection tools; use only those actually available. Before deciding anything, look at at least three live reference sites in a real browser, at 1440px and at 390px. Use `npm run refs` (the reference inspector in `scripts/reference-inspector.mjs`). It captures screenshots and DOM facts, and it keeps three layers separate for each reference:
 
 - **Observable evidence** — what was actually captured: positioning, hierarchy, composition, typography, contrast, imagery and crops, rhythm, responsive states. Each fact carries its URL and viewport.
 - **Interpretation** — what the observation might mean. Labelled as interpretation.
@@ -37,7 +39,7 @@ From the references, write the **ban list**: the patterns this site will *not* u
 
 ## Step 3 — Write one direction
 
-Write **one** coherent direction, not three. It has a thesis (one sentence), a visual identity, a composition (a named hero treatment, and one visual idea for each major section), an image approach, a responsive approach, and an interaction approach.
+Use the Playbook's design-token frame and anti-slop vocabulary as prompts, not as a preset aesthetic. Tools such as UI UX Pro Max, TasteSkill, Impeccable, and hallmark are optional inputs; do not claim they ran unless they did. Write **one** coherent direction, not three. It has a thesis (one sentence), a visual identity, a composition (a named hero treatment, and one visual idea for each major section), an image approach, a responsive approach, and an interaction approach.
 
 Then run the **anti-default review** on your own draft. Ask: what would I produce for a similar generic prompt? If the draft overlaps with that generic answer — the familiar cream background, the high-contrast serif headline, the two-column hero, the card grid, the all-caps eyebrow — revise it, and write down what changed. A direction that cannot pass this review is a direction that has not been decided yet.
 
@@ -45,7 +47,7 @@ Name **one justified aesthetic risk** and **one signature element**. One of each
 
 ## Step 4 — Write the Visual Contract
 
-Write the one-page Visual Contract. The schema is in `schemas/visual-contract.schema.json`; the worked example is `examples/kedai-roti-arunika/visual-contract.json`. It contains:
+Use Playbook §2 for the token/component discipline and §5.1 for motion planning. Translate only project-relevant choices into the contract; do not inherit a generic palette or add motion by default. Write the one-page Visual Contract. The schema is in `schemas/visual-contract.schema.json`; the worked example is `examples/kedai-roti-arunika/visual-contract.json`. It contains:
 
 - The thesis and the feeling, the visitor's job, the primary action, what the site must not do, the hardest constraint.
 - The palette as tokens, with **every text contrast ratio pre-computed against the background as rendered** — the darkest gradient stop, or the panel plus its opacity over the photo. A flat token table is not enough; the background as rendered is the background the visitor sees.
@@ -65,7 +67,7 @@ Check it before anyone builds from it: `npm run qa:contract`. It validates the s
 
 ## Step 5 — Build
 
-Build the site from the contract. One agent, one context, one build. The stack is the simplest suitable technology for the brief — a single static HTML file by default, a framework only when the brief genuinely needs one. Record the stack decision and the reason in the brief.
+Before building, consult `data/repo-library.json` and Playbook §3 for candidate bases and components. Select by a concrete project need, verify the chosen repository's current licence and maintenance, and record exactly what is reused; do not install the library wholesale. Choose at most one component system (or none for a lean static site). Build the site from the contract. One agent, one context, one build. The stack is the simplest suitable technology for the brief — a single static HTML file by default, a framework only when the brief genuinely needs one. Record the stack decision and the reason in the brief.
 
 Rules for the build:
 
@@ -90,7 +92,7 @@ Open the built site in a real browser. Never claim rendered QA passed without a 
 - Golden screenshots and aria snapshots at 390 and 1440.
 - The functional edge states, driven live: empty submit, invalid input, closed-day logic, same-day deadline, multi-item totals. **The page's own claims are the oracle** — if the hero says the shop is closed today, the form must refuse a same-day pickup. A form that contradicts its own page is a defect, whatever else passes.
 
-The run writes `qa.json` and screenshots. The contract is re-validated against the render. Then take the **fresh-context critique**: one pass from a non-author agent, one rotating lens (composition and hierarchy; typography and spacing; imagery and crop; interaction and motion), with screenshot evidence for every finding.
+The run writes `qa.json` and screenshots. The contract is re-validated against the render. Then take the **fresh-context critique**: one pass from a non-author agent, one rotating lens (composition and hierarchy; typography and spacing; imagery and crop; interaction and motion), with screenshot evidence for every finding. Use Playbook §5.2 for the optional two-lens anti-slop sequence (Impeccable, then hallmark) when those tools are available; these are critique aids, not substitutes for the independent critique or the operator's verdict.
 
 **Convergence** means two consecutive clean sweeps — a QA run and a critique pass with no new MAJOR or CRITICAL finding. **At most two correction rounds.** Fix only evidenced defects, from observed evidence. Then the operator decides: accept, redirect, or stop. Do not manufacture a change to satisfy a loop.
 
