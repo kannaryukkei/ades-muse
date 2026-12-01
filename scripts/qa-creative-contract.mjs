@@ -12,11 +12,16 @@
  * a claimed ratio that disagrees with the recomputed one fails, and a pair
  * below its size threshold (normal >= 4.5:1, large >= 3:1) fails.
  *
- * Usage: node scripts/qa-creative-contract.mjs <contract.json>
+ * Usage: node scripts/qa-creative-contract.mjs <contract.json> [--assets-manifest <manifest.json>]
  * Exit 0 only if every check passes; exit 1 otherwise.
+ *
+ * The validator dispatches on schemaVersion: 1.2 -> the v1.2 branch below,
+ * 2 -> validateV2(), 2.1 -> validateV2_1() (v2 concepts + restored v1.2
+ * gates). --assets-manifest supplies {filename: bytes} evidence for binary
+ * images when the run cannot see them on disk (see validateV2_1).
  */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 const HEX_RE = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/;
@@ -71,6 +76,25 @@ const [,, contractPath] = process.argv;
 if (!contractPath) {
   console.error('Usage: node scripts/qa-creative-contract.mjs <contract.json>');
   process.exit(2);
+}
+
+// v2.1 binary-asset evidence (see validateV2_1): --assets-manifest <json>
+// maps {filename: bytes} from a repo tree listing. Parsed up front, like
+// the draft; only v2.1 binary-image checks consult it.
+const manifestFlag = process.argv.indexOf('--assets-manifest');
+let assetsManifest = null;
+if (manifestFlag !== -1) {
+  const manifestPath = process.argv[manifestFlag + 1];
+  if (!manifestPath) {
+    console.error('Usage: node scripts/qa-creative-contract.mjs <contract.json> [--assets-manifest <manifest.json>]');
+    process.exit(2);
+  }
+  try {
+    assetsManifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  } catch (err) {
+    console.error(`FAIL  assets manifest unreadable — ${err.message}`);
+    process.exit(1);
+  }
 }
 
 let raw;
@@ -181,6 +205,308 @@ function validateV2(c) {
   check('v2 page contains prefers-reduced-motion guard',pageSrc.includes('prefers-reduced-motion'),pageSrc?'guard present':'index.html not found: '+pagePath);
 }
 
+// Visual Contract v2.1: v2's taste-judgment concepts (stance, loadBearingIdea,
+// majorDecisions, precommitmentPredictions) PLUS the v1.2 gates v2 dropped
+// (hero evidence / visualSubject / crowding budget, text cap, full motion
+// budget, distinct section ideas, kind). The CTA lives at hero.primaryCTA
+// only — a top-level `cta` is a half-migrated v1.2 leftover and fails loudly.
+// Spec: docs/v2.1/validator-design.md. Draft: check-v21.mjs (237 checks);
+// this merge adds the design's P4 (palette.contrastNote), which the draft
+// omitted, so the merged function runs 238 checks on the migrated Roda Pagi
+// contract. Check names are the draft's verbatim, so the negative controls
+// stay comparable (v1.2 contract: 32 fails; broken copy: exactly 3).
+function validateV2_1(c) {
+  const REQUIRED_V21 = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
+    'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',
+    'imagery', 'interactions', 'banList', 'antiDefault', 'aestheticRisk',
+    'signatureElement', 'operatorApproval', 'text', 'motion',
+    'schemaVersion', 'project', 'brief',
+    'stance', 'loadBearingIdea', 'majorDecisions', 'precommitmentPredictions'];
+
+  // The site sits beside the contract (index.html + motion files + images).
+  // pageSrc is read once: the anchor checks (H8/H9) and the reduced-motion
+  // guard (M10) both need the built page.
+  const siteDir = dirname(resolve(contractPath));
+  const pagePath = join(siteDir, 'index.html');
+  let pageSrc = '';
+  let pageFound = false;
+  try { pageSrc = readFileSync(pagePath, 'utf8'); pageFound = true; } catch { /* reported by the checks that need the page */ }
+
+  // Binary-asset existence, honest by construction (design §4). Returns true
+  // (verified present), false (verified missing) or null (NOT VERIFIED).
+  // - With --assets-manifest: the manifest ({filename: bytes} from a repo
+  //   tree listing) is the evidence — this is how a contract is validated
+  //   when its images cannot be fetched (the GitHub connector is UTF-8-only).
+  // - Without a manifest, in a real checkout (index.html present): the file
+  //   is checked on disk, and must be real (size > 0) — a zero-byte or
+  //   placeholder image never satisfies the check.
+  // - Without a manifest and without a site dir (a bare contract fetched
+  //   without its images): NOT VERIFIED, never a silent pass and never a
+  //   false "missing" — the run simply cannot tell.
+  // Text assets are always checked on disk with existsSync, exactly as the
+  // v1.2 branch does (motion files, index.html).
+  const BINARY_RE = /\.(jpg|jpeg|png|gif|webp|avif)$/i;
+  function assetExistsV21(localFile) {
+    const base = localFile.split('/').pop();
+    if (BINARY_RE.test(base)) {
+      if (assetsManifest) return typeof assetsManifest[base] === 'number' && assetsManifest[base] > 0;
+      if (pageFound) {
+        try { return statSync(join(siteDir, localFile)).size > 0; } catch { return false; }
+      }
+      return null;
+    }
+    return existsSync(join(siteDir, localFile));
+  }
+
+  // --- shape / version ---
+  for (const f of REQUIRED_V21) check(`field present: ${f}`, f in c);
+  for (const k of Object.keys(c)) check(`no unexpected top-level field: ${k}`, REQUIRED_V21.includes(k));
+  check('schemaVersion is exactly 2.1', c.schemaVersion === 2.1, `schemaVersion=${c.schemaVersion}`);
+  // The one relocation: a top-level cta is a v1.2 leftover and fails loudly,
+  // so a half-migrated contract can never pass as v2.1.
+  check('no top-level cta object (CTA lives at hero.primaryCTA in v2.1)',
+    !('cta' in c), 'cta' in c ? 'migrate cta.primary -> hero.primaryCTA.label, cta.placement -> hero.primaryCTA.placement' : 'CTA is at hero.primaryCTA');
+
+  // --- one-line fields (v1.2 branch) ---
+  check('thesis is one sentence (>= 10 chars)', nonEmptyString(c.thesis, 10));
+  check('feeling present', nonEmptyString(c.feeling, 3));
+  check('visitorJob present', nonEmptyString(c.visitorJob, 3));
+  check('primaryAction present', nonEmptyString(c.primaryAction, 3));
+  check('mustNotDo present', nonEmptyString(c.mustNotDo, 3));
+  check('hardestConstraint present', nonEmptyString(c.hardestConstraint, 3));
+  check('aestheticRisk is one justified risk (>= 10 chars)', nonEmptyString(c.aestheticRisk, 10));
+  check('signatureElement present (>= 5 chars)', nonEmptyString(c.signatureElement, 5));
+  check('project present', nonEmptyString(c.project));
+  check('brief present', nonEmptyString(c.brief));
+  check('loadBearingIdea present (>= 10 chars)', nonEmptyString(c.loadBearingIdea, 10));
+
+  // --- palette: tokens + contrast RECOMPUTED (v2-style, 3 checks per pair) ---
+  // NOTE: this follows the draft, not the v1.2 branch's 8-checks-per-pair
+  // shape. The authority is identical — claimed vs recomputed (±0.05),
+  // recomputed vs threshold, pass flag vs threshold — and the check count
+  // stays comparable to the verified draft (237 + P4 = 238). The v1.2
+  // branch's per-hex / per-size presence checks are folded into the single
+  // "ratio recomputable" gate below: a pair with no hex or no size fails
+  // there instead of passing silently.
+  if (!isPlainObject(c.palette)) {
+    check('palette is an object', false);
+  } else {
+    const tokens = c.palette.tokens;
+    check('palette.tokens is an array of >= 2', Array.isArray(tokens) && tokens.length >= 2);
+    if (Array.isArray(tokens)) {
+      tokens.forEach((t, i) => check(`palette.tokens[${i}] has name + role + valid hex`,
+        isPlainObject(t) && nonEmptyString(t.name) && nonEmptyString(t.role) && HEX_RE.test(t.hex ?? '')));
+      const hexes = tokens.map((t) => t?.hex).filter(Boolean);
+      check('palette.tokens hexes are unique', new Set(hexes.map((h) => h.toLowerCase())).size === hexes.length);
+    }
+    const contrast = c.palette.contrast;
+    check('palette.contrast is a non-empty array', Array.isArray(contrast) && contrast.length >= 1);
+    if (Array.isArray(contrast)) {
+      contrast.forEach((pair, i) => {
+        const label = `palette.contrast[${i}]`;
+        const textHex = normaliseHex(pair?.text);
+        const rendered = normaliseHex(pair?.backgroundAsRendered);
+        const sizeKind = typeof pair?.size === 'string' && pair.size.startsWith('large') ? 'large'
+          : typeof pair?.size === 'string' && pair.size.startsWith('normal') ? 'normal' : null;
+        if (!(rendered && textHex && sizeKind)) { check(`${label}: ratio recomputable`, false); return; }
+        const computed = contrastRatio(textHex, rendered);
+        const threshold = sizeKind === 'large' ? 3 : 4.5;
+        check(`${label}: claimed ratio ${pair.ratio} matches recomputed ${computed}`,
+          Math.abs(computed - (pair.ratio ?? NaN)) <= 0.05, `recomputed ${computed}:1`);
+        check(`${label}: ratio ${computed}:1 >= ${threshold}:1 (${sizeKind})`, computed >= threshold);
+        check(`${label}: pass flag matches the threshold`, pair.pass === (computed >= threshold));
+      });
+    }
+    // Design P4 (not in the draft): palette.contrastNote is optional, but
+    // if present it must be a non-empty string — it legitimises the note
+    // the Roda Pagi contract already carries.
+    check('palette.contrastNote, if present, is a non-empty string',
+      !('contrastNote' in c.palette) || nonEmptyString(c.palette.contrastNote),
+      'contrastNote' in c.palette ? 'contrastNote present' : 'no contrastNote — optional');
+  }
+
+  // --- type (v1.2 branch) ---
+  if (!isPlainObject(c.type)) check('type is an object', false);
+  else {
+    check('type.families has 1–2 families', Array.isArray(c.type.families) && c.type.families.length >= 1 && c.type.families.length <= 2);
+    check('type.bodyMinPx >= 15', typeof c.type.bodyMinPx === 'number' && c.type.bodyMinPx >= 15);
+    check('type.labelMinPx >= 11', typeof c.type.labelMinPx === 'number' && c.type.labelMinPx >= 11);
+    check('type.scale is valid', isPlainObject(c.type.scale) && c.type.scale.basePx > 0 && c.type.scale.ratio > 1);
+  }
+
+  // --- hero: v1.2 gates (restored) + v2 asset fields + canonical CTA (v2.1) ---
+  if (!isPlainObject(c.hero)) check('hero is an object', false);
+  else {
+    const h = c.hero;
+    check('hero.framing is one of the five framings', HERO_FRAMINGS.includes(h.framing));
+    check('hero.desktopComposition present (>= 10 chars)', nonEmptyString(h.desktopComposition, 10));
+    check('hero.mobileComposition present and independent (>= 10 chars)', nonEmptyString(h.mobileComposition, 10));
+    check('hero.mobileComposition differs from desktopComposition', h.mobileComposition !== h.desktopComposition);
+    check('hero.evidence is short evidence text below the hero (10–140 chars)',
+      typeof h.evidence === 'string' && h.evidence.trim().length >= 10 && h.evidence.trim().length <= 140,
+      typeof h.evidence === 'string' ? `"${h.evidence}"` : 'missing');
+    check('hero.visualSubject states what the hero visual depicts (>= 3 chars)', nonEmptyString(h.visualSubject, 3));
+    check('hero.maxElements is a crowding budget (integer 1–10)',
+      Number.isInteger(h.maxElements) && h.maxElements >= 1 && h.maxElements <= 10, `maxElements=${h.maxElements}`);
+    for (const k of ['visualAssetPath', 'visualAssetType', 'visualAssetPurpose'])
+      check(`hero.${k} is non-empty`, nonEmptyString(h[k], k === 'visualAssetPath' ? 1 : 3));
+    const ap = h.visualAssetPath;
+    check('hero.visualAssetPath is a local path (no URL)',
+      typeof ap === 'string' && !/^https?:\/\//i.test(ap) && !ap.startsWith('//'));
+    if (nonEmptyString(ap)) {
+      const ex = assetExistsV21(ap);
+      check('hero.visualAssetPath file exists', ex === true,
+        ex === true ? '' : ex === null ? 'NOT VERIFIED — no assets manifest and binary assets cannot be checked without a site dir' : `missing: ${ap}`);
+    }
+    // Canonical CTA (v2.1): label + destination + expectedResult + placement.
+    const pcta = h.primaryCTA;
+    check('hero.primaryCTA is complete (label + destination + expectedResult + placement)',
+      isPlainObject(pcta) && ['label', 'destination', 'expectedResult', 'placement'].every((k) => nonEmptyString(pcta[k], 3)),
+      isPlainObject(pcta) ? `"${pcta.label ?? '?'}" -> ${pcta.destination ?? '?'}` : 'missing');
+    if (isPlainObject(pcta) && nonEmptyString(pcta.destination)) {
+      if (pcta.destination.startsWith('#')) {
+        const id = pcta.destination.slice(1);
+        check(`hero.primaryCTA.destination #${id} exists in the built page`,
+          pageSrc.includes(`id="${id}"`), pageSrc ? `id="${id}" ${pageSrc.includes(`id="${id}"`) ? 'found' : 'NOT FOUND in index.html'}` : 'index.html not found');
+      } else {
+        check('hero.primaryCTA.destination is an anchor or URL', /^https?:\/\//i.test(pcta.destination) || pcta.destination.startsWith('/'));
+      }
+    }
+    if (h.secondaryCTA !== undefined) {
+      check('hero.secondaryCTA has label + destination',
+        isPlainObject(h.secondaryCTA) && nonEmptyString(h.secondaryCTA.label, 3) && nonEmptyString(h.secondaryCTA.destination));
+      if (isPlainObject(h.secondaryCTA) && h.secondaryCTA.destination?.startsWith('#')) {
+        const id = h.secondaryCTA.destination.slice(1);
+        check(`hero.secondaryCTA.destination #${id} exists in the built page`, pageSrc.includes(`id="${id}"`));
+      }
+    }
+  }
+
+  // --- text discipline (v1.2 branch, restored) ---
+  if (!isPlainObject(c.text)) check('text is an object', false);
+  else check('text.maxWordsPerSection is a cap (20–300 words)',
+    typeof c.text.maxWordsPerSection === 'number' && c.text.maxWordsPerSection >= 20 && c.text.maxWordsPerSection <= 300,
+    `maxWordsPerSection=${c.text.maxWordsPerSection}`);
+
+  // --- motion budget (v1.2 branch, restored — incl. the parallax rules) ---
+  const MOTION_LIBS_V21 = ['gsap', 'css-only', 'vanilla-js', 'none'];
+  if (!isPlainObject(c.motion)) check('motion is an object', false);
+  else {
+    const m = c.motion;
+    check('motion.library is gsap | css-only | vanilla-js | none', MOTION_LIBS_V21.includes(m.library));
+    check('motion.files is an array', Array.isArray(m.files));
+    if (Array.isArray(m.files)) m.files.forEach((f, i) => {
+      const isUrl = typeof f === 'string' && (/^https?:\/\//i.test(f) || f.startsWith('//'));
+      check(`motion.files[${i}] is a local path (no CDN URL)`, nonEmptyString(f) && !isUrl);
+      if (nonEmptyString(f) && !isUrl) check(`motion.files[${i}] exists on disk`, existsSync(join(siteDir, f)));
+    });
+    check('motion.heroLoadInMs is an integer 0–1200', Number.isInteger(m.heroLoadInMs) && m.heroLoadInMs >= 0 && m.heroLoadInMs <= 1200);
+    check('motion.revealCount is an integer >= 0', Number.isInteger(m.revealCount) && m.revealCount >= 0);
+    check('motion.parallaxPct is an integer 0–10', Number.isInteger(m.parallaxPct) && m.parallaxPct >= 0 && m.parallaxPct <= 10);
+    check('motion.parallaxCentred is true when parallaxPct > 0', m.parallaxPct === 0 || m.parallaxCentred === true);
+    check('motion.parallaxOversizePct covers the drift (oversizePct >= parallaxPct)',
+      Number.isInteger(m.parallaxOversizePct) && m.parallaxOversizePct >= 0 && m.parallaxOversizePct >= (m.parallaxPct ?? 0));
+    check('motion.reducedMotion is true', m.reducedMotion === true);
+    if (m.library === 'none') check('motion.library "none" means no motion declared',
+      (Array.isArray(m.files) && m.files.length === 0) && m.heroLoadInMs === 0 && m.revealCount === 0 && m.parallaxPct === 0);
+    check('built index.html contains a prefers-reduced-motion guard', pageSrc.includes('prefers-reduced-motion'),
+      pageSrc ? 'guard present' : `index.html not found (${pagePath})`);
+  }
+
+  // --- sections (v1.2 branch: distinct visual ideas) ---
+  if (!Array.isArray(c.sections) || c.sections.length < 1) check('sections is a non-empty array', false);
+  else {
+    c.sections.forEach((s, i) => check(`sections[${i}] (${s?.name ?? '?'}) has a named visualIdea`,
+      isPlainObject(s) && nonEmptyString(s.name) && nonEmptyString(s.purpose, 3) && nonEmptyString(s.visualIdea, 5)));
+    const ideas = c.sections.map((s) => (s?.visualIdea ?? '').trim().toLowerCase()).filter(Boolean);
+    check('sections visualIdea values are all distinct (no monotony)', new Set(ideas).size === ideas.length);
+  }
+
+  // --- spacing (v1.2 branch) ---
+  if (!isPlainObject(c.spacing)) check('spacing is an object', false);
+  else {
+    check('spacing.minSideGutterPx >= 16', typeof c.spacing.minSideGutterPx === 'number' && c.spacing.minSideGutterPx >= 16);
+    check('spacing.maxLineLengthChars is 1–90', typeof c.spacing.maxLineLengthChars === 'number' && c.spacing.maxLineLengthChars > 0 && c.spacing.maxLineLengthChars <= 90);
+  }
+
+  // --- imagery: v1.2 kind + v2 role/assetType/subject/purpose (v2.1 union) ---
+  if (!Array.isArray(c.imagery) || c.imagery.length < 1) check('imagery is a non-empty array', false);
+  else c.imagery.forEach((img, i) => {
+    for (const k of ['source', 'rights', 'crop', 'localFile', 'loadEvidence', 'role', 'assetType', 'subject', 'purpose'])
+      check(`imagery[${i}].${k} present`, nonEmptyString(img?.[k]));
+    check(`imagery[${i}] declares kind (photo | illustration | svg)`,
+      ['photo', 'illustration', 'svg'].includes(img?.kind), `kind=${img?.kind ?? 'missing'}`);
+    const local = img?.localFile;
+    check(`imagery[${i}] local path is not a URL`,
+      typeof local === 'string' && !local.startsWith('http://') && !local.startsWith('https://') && !local.startsWith('//'));
+    if (nonEmptyString(local)) {
+      const ex = assetExistsV21(local);
+      check(`imagery[${i}] file exists`, ex === true,
+        ex === true ? '' : ex === null ? 'NOT VERIFIED — no assets manifest and binary assets cannot be checked without a site dir' : `missing: ${local}`);
+    }
+  });
+
+  // --- interactions (v1.2 branch + optional v2 role) ---
+  if (!Array.isArray(c.interactions) || c.interactions.length < 1) check('interactions is a non-empty array', false);
+  else c.interactions.forEach((it, i) => check(`interactions[${i}] (${it?.name ?? '?'}) has purpose + expectedBehaviour + reducedMotion`,
+    isPlainObject(it) && nonEmptyString(it.name) && nonEmptyString(it.purpose, 3) && nonEmptyString(it.expectedBehaviour, 3) && nonEmptyString(it.reducedMotion)));
+
+  // --- ban list + anti-default (v1.2 branch) ---
+  check('banList is a non-empty array', Array.isArray(c.banList) && c.banList.length >= 1);
+  if (isPlainObject(c.antiDefault)) {
+    check('antiDefault.genericDefault present (>= 10 chars)', nonEmptyString(c.antiDefault.genericDefault, 10));
+    check('antiDefault.whatChanged present (>= 10 chars)', nonEmptyString(c.antiDefault.whatChanged, 10));
+  } else check('antiDefault is an object', false);
+
+  // --- stance (v2 branch, kept) ---
+  check('v2.1 stance is complete',
+    isPlainObject(c.stance) && nonEmptyString(c.stance.sourceTruth, 10)
+    && ['USER-PROVIDED', 'VERIFIED', 'INFERRED'].includes(c.stance.sourceTruthEvidence)
+    && nonEmptyString(c.stance.for, 5) && nonEmptyString(c.stance.against, 5));
+  if (isPlainObject(c.stance) && c.stance.sourceTruthEvidence === 'INFERRED')
+    console.log('NOTE  stance.sourceTruthEvidence is INFERRED — the stance is a reconstruction; the operator confirms or replaces it at the next verdict.');
+
+  // --- operator approval (v1.2 branch) ---
+  if (!isPlainObject(c.operatorApproval)) check('operatorApproval is an object', false);
+  else {
+    check('operatorApproval.by present', nonEmptyString(c.operatorApproval.by));
+    check('operatorApproval.date is YYYY-MM-DD', /^\d{4}-\d{2}-\d{2}$/.test(c.operatorApproval.date ?? ''));
+    check('operatorApproval.version present', nonEmptyString(c.operatorApproval.version));
+  }
+
+  // --- major decisions (v2 branch, kept) ---
+  check('has 3–5 major decisions', Array.isArray(c.majorDecisions) && c.majorDecisions.length >= 3 && c.majorDecisions.length <= 5);
+  if (Array.isArray(c.majorDecisions)) c.majorDecisions.forEach((d, i) => {
+    for (const k of ['decision', 'rejectedAlternative', 'reasonClass', 'reason', 'cost', 'mitigation'])
+      check(`decision[${i}].${k} present`, nonEmptyString(d?.[k], 5));
+    check(`decision[${i}] reason class recognised`, ['timeless', 'trend', 'original', 'novel'].includes(d?.reasonClass));
+  });
+
+  // --- precommitment predictions (v2 branch, kept) — shape only; the CLAIM
+  // is verified after the build (rendered QA / stranger tests), never by
+  // this script. ---
+  check('has 2–3 pre-render predictions', Array.isArray(c.precommitmentPredictions) && c.precommitmentPredictions.length >= 2 && c.precommitmentPredictions.length <= 3);
+  if (Array.isArray(c.precommitmentPredictions)) c.precommitmentPredictions.forEach((p, i) => {
+    check(`prediction[${i}] has dimension, claim, viewport and passSignal`,
+      isPlainObject(p) && ['dimension', 'claim', 'viewport', 'passSignal'].every((k) => nonEmptyString(p[k], 5)));
+    check(`prediction[${i}] dimension recognised`, ['perception', 'comprehension', 'responsive'].includes(p?.dimension));
+    // v2.1 NEW: the passSignal must STATE a verification status. The script
+    // cannot check whether the claim is true — only that the status is not
+    // left silent. A false VERIFIED claim is caught by the QA report, not here.
+    check(`prediction[${i}] passSignal states a verification status (VERIFIED / NOT VERIFIED)`,
+      typeof p?.passSignal === 'string' && /VERIFIED/i.test(p.passSignal),
+      typeof p?.passSignal === 'string' && !/VERIFIED/i.test(p.passSignal) ? 'no status stated — a prediction must say VERIFIED or NOT VERIFIED' : '');
+  });
+}
+
+if (c.schemaVersion===2.1){
+  validateV2_1(c);
+  const failedV21=checks.filter(x=>!x.ok);
+  console.log('\n'+(checks.length-failedV21.length)+'/'+checks.length+' checks passed.');
+  if(failedV21.length){console.error('\nCONTRACT v2.1 FAIL — '+failedV21.length+' check(s) failed.');process.exit(1);}
+  console.log('\nCONTRACT v2.1 PASS — Visual Contract v2.1 is machine-checkable.');
+  process.exit(0);
+}
 if(c.schemaVersion===2){
   validateV2(c);
   const failedV2=checks.filter(x=>!x.ok);
@@ -190,7 +516,7 @@ if(c.schemaVersion===2){
   process.exit(0);
 }
 if(c.schemaVersion!==undefined&&c.schemaVersion!==1.2&&c.schemaVersion!=='1.2'){
-  console.error('FAIL  unsupported Visual Contract schemaVersion='+c.schemaVersion+'; supported: 1.2, 2');
+  console.error('FAIL  unsupported Visual Contract schemaVersion='+c.schemaVersion+'; supported: 1.2, 2, 2.1');
   process.exit(1);
 }
 
