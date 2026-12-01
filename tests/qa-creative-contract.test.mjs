@@ -47,8 +47,13 @@ import { tmpdir } from 'node:os';
  * - `normaliseHex` extracts the first hex substring ("paper #F6F1E7" works,
  *   "largest" counts as large): embedded hexes and size notes are accepted
  *   by design (v1.2 schema documents them), NOT rejected.
- * - Contrast ratios are rounded to 2 decimals before the WCAG AA check, so
- *   4.497:1 reads as 4.50 and passes (pinned in the test below).
+ * - Contrast ratios are compared UNROUNDED against the WCAG AA threshold
+ *   (fixed 2026-12-02; before that they were rounded to 2 decimals first,
+ *   so 4.497:1 read as 4.50 and passed — pinned as a KNOWN LIMITATION
+ *   until this fix). The ratio is still displayed rounded to 2 decimals;
+ *   a failing check names the unrounded value in its detail, so the
+ *   failure is explainable. Regression tests below pin the boundary:
+ *   4.49686 fails, 4.49998 fails, 4.50009 passes.
  * - No additionalProperties enforcement on nested objects (extra fields
  *   inside e.g. palette.tokens are ignored).
  * - v2 branch does NOT check: duplicate palette hexes written as 3- vs
@@ -338,14 +343,41 @@ test('3-digit hex contrast values are recomputed correctly', () => {
   assert.equal(result.status, 0, result.stdout + '\n' + result.stderr);
 });
 
-test('KNOWN LIMITATION: 4.497:1 rounds up into a WCAG AA pass for normal text', () => {
-  // #647a86 on white is 4.4969:1. The validator rounds the recomputed ratio
-  // to 2 decimals, so it reads 4.50 and passes. This test pins the current
-  // behaviour; fixing the rounding must update this test deliberately.
+test('REGRESSION (2026-12-02): 4.497:1 fails WCAG AA for normal text — the unrounded ratio is compared', () => {
+  // #647a86 on white is 4.49686:1. Before 2026-12-02 the validator rounded
+  // the recomputed ratio to 2 decimals, so it read 4.50 and passed — and
+  // this test pinned that as a KNOWN LIMITATION. The threshold comparison
+  // now uses the unrounded ratio, so the pair fails, on exactly the AA
+  // check and nothing else.
   const result = runV2Contract(contrastContract({
     text: '#647a86', background: '#ffffff', backgroundAsRendered: '#ffffff', ratio: 4.5, size: 'normal', pass: true,
   }));
+  expectFailV2(result);
+  assert.match(result.stdout, /FAIL {2}v2 contrast 0 meets WCAG AA — unrounded 4\.49686:1 is below WCAG AA for normal text/);
+  assert.equal(failLines(result).length, 1, result.stdout);
+});
+
+test('a pair at 4.50:1 passes when its unrounded ratio is at or above the threshold (#088a20 is 4.50009:1)', () => {
+  // No 8-bit hex pair computes to exactly 4.500000; #088a20 on white is
+  // 4.50009:1 — the closest hex above the boundary. It displays as 4.50
+  // and passes, because the comparison uses the true 4.50009, not the
+  // rounded display value.
+  const result = runV2Contract(contrastContract({
+    text: '#088a20', background: '#ffffff', backgroundAsRendered: '#ffffff', ratio: 4.5, size: 'normal', pass: true,
+  }));
   assert.equal(result.status, 0, result.stdout + '\n' + result.stderr);
+});
+
+test('a pair at 4.499:1 fails even though it displays as 4.50 (#046efe is 4.49998:1)', () => {
+  // #046efe on white is 4.49998:1 — the closest hex below the boundary.
+  // It displays as 4.50 but the unrounded value is below 4.5, so it
+  // fails on exactly the AA check.
+  const result = runV2Contract(contrastContract({
+    text: '#046efe', background: '#ffffff', backgroundAsRendered: '#ffffff', ratio: 4.5, size: 'normal', pass: true,
+  }));
+  expectFailV2(result);
+  assert.match(result.stdout, /FAIL {2}v2 contrast 0 meets WCAG AA — unrounded 4\.49998:1 is below WCAG AA for normal text/);
+  assert.equal(failLines(result).length, 1, result.stdout);
 });
 
 test('an honest pass:false at 4.497:1 fails the combined AA check', () => {
@@ -434,6 +466,23 @@ test('accepts a v1.2 contract with neutralised motion in a tmp dir', () => {
   const result = runV12Contract(neutralisedRoda());
   assert.equal(result.status, 0, result.stdout + '\n' + result.stderr);
   assert.match(result.stdout, /CONTRACT PASS/);
+});
+
+test('REGRESSION (2026-12-02): a 4.497:1 pair fails WCAG AA in the v1.2 branch too', () => {
+  // Same rounding fix as the v2 branch, exercised through the v1.2
+  // branch: #647a86 on white is 4.49686:1. The pair fails both its own
+  // checks (the threshold check and the pass-flag check — the flag claims
+  // a pass the pair does not have) and nothing else.
+  const contract = neutralisedRoda();
+  contract.palette.contrast[0] = {
+    text: '#647a86', background: '#ffffff', backgroundAsRendered: '#ffffff', ratio: 4.5, size: 'normal', pass: true,
+  };
+  const result = runSiteContract(contract);
+  expectFailV12(result);
+  const fails = failLines(result);
+  assert.equal(fails.length, 2, result.stdout);
+  assert.match(result.stdout, /FAIL {2}palette\.contrast\[0\] \(#647a86 on #ffffff\): ratio 4\.5:1 >= 4\.5:1 \(normal\) — below WCAG AA for normal text — unrounded 4\.49686:1/);
+  assert.match(result.stdout, /FAIL {2}palette\.contrast\[0\] \(#647a86 on #ffffff\): pass flag matches the threshold/);
 });
 
 test('rejects a v1.2 contract with a missing required field', () => {
@@ -530,4 +579,20 @@ test('rejects a v1.2 contract flipped to schemaVersion 2.1', () => {
   assert.match(result.stdout, /FAIL {2}field present: stance/);
   assert.match(result.stdout, /FAIL {2}no top-level cta object/);
   assert.match(result.stdout, /FAIL {2}v2\.1 stance is complete/);
+});
+
+test('REGRESSION (2026-12-02): a 4.497:1 pair fails WCAG AA in the v2.1 branch too', () => {
+  // Same rounding fix, exercised through validateV2_1: #647a86 on white
+  // is 4.49686:1. The pair fails both its own checks (threshold + pass
+  // flag) and nothing else.
+  const contract = rodaContract();
+  contract.palette.contrast[0] = {
+    text: '#647a86', background: '#ffffff', backgroundAsRendered: '#ffffff', ratio: 4.5, size: 'normal', pass: true,
+  };
+  const result = runSiteContract(contract);
+  expectFailV21(result);
+  const fails = failLines(result);
+  assert.equal(fails.length, 2, result.stdout);
+  assert.match(result.stdout, /FAIL {2}palette\.contrast\[0\]: ratio 4\.5:1 >= 4\.5:1 \(normal\) — unrounded 4\.49686:1 is below WCAG AA for normal text/);
+  assert.match(result.stdout, /FAIL {2}palette\.contrast\[0\]: pass flag matches the threshold/);
 });
