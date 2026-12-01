@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "project": "ADES-Muse validator fixture",
   "thesis": "A neutral fixture exists only to exercise the contract validator.",
   "feeling": "Clear and calm",
@@ -75,5 +75,42 @@
     "by": "Fixture",
     "date": "2026-12-01",
     "version": "fixture-1"
-  }
+  },
+  "stance": {
+    "sourceTruth": "This is deliberately synthetic validator data with no real client or customer claims.",
+    "for": "Clarity about purpose and evidence.",
+    "against": "Invented identity, claims, and decorative complexity.",
+    "sourceTruthEvidence": "USER-PROVIDED"
+  },
+  "loadBearingIdea": "Make the contract's role as a neutral, honest test input unmistakable.",
+  "majorDecisions": [
+    {
+      "decision": "Keep the fixture neutral and text-led.",
+      "rejectedAlternative": "Invent a polished fictional business identity.",
+      "reasonClass": "timeless",
+      "reason": "The fixture has no verified client, audience, offer, or visual assets to justify a branded direction.",
+      "cost": "The example cannot demonstrate a distinctive commercial website.",
+      "mitigation": "Use a real approved client brief for production design."
+    }
+  ],
+  "precommitmentPredictions": [
+    {
+      "dimension": "perception",
+      "claim": "A reviewer will recognise this file as synthetic QA data, not a client deliverable.",
+      "viewport": "1440px desktop",
+      "passSignal": "The title and plain content identify the fixture as validator-only material."
+    },
+    {
+      "dimension": "comprehension",
+      "claim": "A reviewer will understand that the contract is a technical test and not a design recommendation.",
+      "viewport": "390px mobile",
+      "passSignal": "The content explicitly states its synthetic purpose without relying on visual styling."
+    },
+    {
+      "dimension": "responsive",
+      "claim": "The neutral fixture content will remain readable without horizontal overflow on a narrow viewport.",
+      "viewport": "390px mobile, 320px overflow check",
+      "passSignal": "Text wraps within the available viewport and no content requires horizontal scrolling."
+    }
+  ]
 }

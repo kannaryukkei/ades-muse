@@ -88,11 +88,29 @@ Facts that are needed, plausible, or asserted, but not yet verified. Each one: t
 
 ## 10. Visual Contract (approved direction)
 
-The one-page Visual Contract is recorded here in full, or by reference to the approved `visual-contract.json` (file path + version + SHA). Record:
+The one-page Visual Contract v2 is recorded here in full, or by reference to the approved `visual-contract.json` (file path + version + SHA). Record schemaVersion: 2.
+
+- Source truth (specific customer moment, product/asset/process, category convention, or visitor friction that gives the idea legitimacy):
+- Brand stance — what it is for:
+- Brand stance — what it is against:
+- Concrete autopilot default (hero, palette, type, imagery, section order, copy tone, motion):
+- Project-specific default bans:
+- Load-bearing idea (the idea whose removal would collapse the site's identity):
+- Major decisions (normally 3–5; do not list routine CSS choices):
+
+| Decision | Strongest rejected alternative | Reason class (timeless / trend / original / novel) + why | Cost of chosen direction | Mitigation |
+|---|---|---|---|---|
+| | | | | |
+
+- Pre-render predictions (2–3; preserve the original wording):
+
+| Dimension (perception / comprehension / responsive) | Falsifiable prediction | Viewport | Observable pass condition |
+|---|---|---|---|
+| | | | |
 
 - Thesis (one sentence):
 - Feeling (one line):
-- Palette tokens and every text contrast ratio (against the background as rendered):
+- Palette tokens and every text contrast ratio (against the background as rendered). Store each colour field as bare `#RGB` or `#RRGGBB` only—no names, notes, or suffixes:
 - Type families (at most two), scale, body and label sizes:
 - Hero framing and independent desktop + mobile composition:
 - One visual idea per section:
@@ -100,7 +118,7 @@ The one-page Visual Contract is recorded here in full, or by reference to the ap
 - Anti-default statement (generic default — what changed):
 - Aesthetic risk (one, justified):
 - Signature element (one):
-- References inspected (URL, viewport, what was stolen / avoided / banned):
+- References inspected (URL, viewport, principle extracted / avoided / banned):
 
 ## 11. Stack decision
 
@@ -117,6 +135,10 @@ Rule: the simplest suitable technology. A single static HTML file by default; a 
 - Rendered QA results (qa.json path, date, widths, outcome):
 - Contrast results (pairs checked, failures):
 - Functional edge states driven (empty submit, invalid input, closed-day, deadline, multi-item totals):
+- Pre-render prediction outcomes (PASS / PARTIAL / FAIL against the original wording and render evidence):
+- Refusal checks (logo/copy swap, transplant, mobile survival, remove-one-unnecessary-element):
+- Blind comparison (only if run: anonymised pair, reviewer type, rank, guardrail findings; never treat AI consensus as ground truth):
+- Human rejection signal (only when it happens: polished choice rejected by the operator and the reason; no separate registry):
 - Fresh-context critique (lens used, findings, date):
 - Known limitations and NOT VERIFIED items (one line each):
 - Handover: source, asset inventory, run/build instructions, env var names only, working vs simulated features, ownership / access / costs / risks:

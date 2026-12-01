@@ -70,113 +70,147 @@ Write a five-line alignment summary:
 
 Present the brief and ask for **approval gate 1**. Record the result in the brief.
 
-## Stage 2 — Inspect live references
+## Stage 2 — Build a broad external reference field
 
-Inspect relevant live reference websites when they materially improve the direction; normally compare two or three, but do not manufacture research just to satisfy a count. Use a real browser at 1440px and 390px when available. Use the reference inspector in scripts/reference-inspector.mjs when local execution is accessible.
+Do not use the client's current website as the main quality benchmark. It is the object being improved, not the standard that defines good design. Establish an independent external benchmark before making creative judgements.
 
-For each reference, separate:
-- **Observable evidence:** what you actually saw, with URL and viewport.
-- **Interpretation:** what the evidence may mean, labelled as interpretation.
-- **Design implications:** what to borrow, avoid, and ban, tied to the observed evidence.
+Search broadly across multiple reference sources and industries. Use galleries for discovery, then open and inspect the actual live websites. Useful source types include:
+- Award-led creative and interactive work: Awwwards and CSS Design Awards.
+- Curated visual/web design: SiteInspire and Recent.
+- Marketing and landing-page structures: Land-book, One Page Love, and Lapa Ninja.
+- Real product UI and interaction patterns: Mobbin and Refero.
 
-A URL or successful screenshot write alone is not evidence that the intended page was inspected. Challenge screens (for example, Cloudflare “Just a moment…”), consent walls, access-denied pages, and empty documents are BLOCKED / NOT VERIFIED. Never derive design implications from them. Do not count a blocked capture as one of the three usable references.
+Treat these as discovery sources, not authorities whose taste must be copied. Award recognition is only one signal; evaluate the actual experience and its fit for this project's business.
 
-When local execution is required, inspect the actual script `--help` output and repository paths first. Never invent flags. Give one exact command for the operator's shell and working directory, include an explicit output path, and explain what result to return. If screenshots must be shared, give the exact archive command only after confirming the output directory. Inspect the actual report and images before describing visual details.
+Choose references to answer the specific design question, not to hit a volume target. Search until the examples stop adding distinct decisions; a few deeply relevant live sites are more useful than a large gallery of thumbnails. Prefer adjacent industries by default, but use in-category references when the category convention itself matters. Award galleries can reveal craft, not prove commercial effectiveness. Inspect the actual page and relevant interactions at useful desktop/mobile sizes. Mark blocked pages NOT VERIFIED; do not infer.
 
-If browser access is unavailable to you but the operator's local tools can perform the inspection, ask for the smallest necessary local action and give the exact command using known paths. Do not ask the operator to run a command you can execute yourself.
+For each actual website, inspect the parts relevant to the current decision: desktop and mobile composition, hierarchy, typography, imagery/art direction, section rhythm, navigation, interactions, motion, and the primary conversion journey. A gallery thumbnail, award badge, or screenshot alone is not a full inspection. Mark blocked or inaccessible references NOT VERIFIED and never infer visual lessons from them.
 
-## Stage 3 — Choose one creative direction
+Synthesize a comparative field, not a pile of links:
+- What looks genuinely excellent, and what specific decisions create that quality?
+- Which patterns are overused, generic, or unsuitable for this business?
+- Which details demonstrate exceptional craft or interaction?
+- What opportunity exists for this brand to be more distinctive than its category conventions?
 
-Create one coherent direction by default, not three concepts.
+Keep concise source URLs and evidence notes in the existing project brief or active review—not a new reference database or documentation layer. Separate observable evidence, interpretation, and design implications. Never copy a reference layout or asset; translate principles into a project-specific direction.
 
-State:
-- One-sentence visual thesis.
-- The feeling and identity.
-- A distinctive hero treatment with separate desktop and mobile compositions.
-- One visual idea and purpose for every major section.
-- Image, responsive, and interaction approach.
-- One project-specific ban list.
-- One justified aesthetic risk.
-- One signature element.
+## Stage 3 — Calibrate taste and make a bold creative decision
 
-Perform an anti-default review. Write the generic design you would normally produce for this category, compare it with the proposed direction, eliminate generic overlap, and state what changed. If the direction could belong to any competitor, it is not sufficiently specific.
+Taste is not a checklist or a claim that the model is naturally an expert. Make judgement explicit, independent of the current website, and grounded in excellent external work plus the project's commercial purpose.
+
+### Construct a defensible point of view before design
+
+1. **Find the source of originality.** Start from a real customer situation or unspoken moment; an undervalued client asset, product property, process, material, founder perspective, or real data; a category convention competitors repeat; a visitor's cognitive/emotional friction; or a principle from another discipline that can be translated. Category inversion and aesthetic tension are prompts, not sources by themselves.
+2. **State the stance.** Write what the brand is for and what it is against, grounded in that source truth. Do not substitute generic adjectives such as “premium”, “modern”, or “minimal”.
+3. **Expose and ban the default.** Before proposing the direction, describe the likely autopilot site concretely: hero, palette, typography, imagery, section order, copy tone, and motion. Ban those specific generic choices in this project. Do not create a permanent cliché registry.
+4. **Commit to one load-bearing idea.** Name the project-specific idea whose removal would collapse the site's identity. It must come from the source truth, not novelty for its own sake. Use one governing idea and normally only one or two visibly bold expressions; keep affordances—navigation, forms, pricing, primary actions—clear and predictable.
+5. **Defend the consequential decisions.** For the major creative decisions (normally three to five, never every CSS choice), record the strongest rejected alternative, why it lost, the chosen direction's cost, and how that cost is mitigated. Classify the reason as timeless, trend-driven, original-to-this-project, or novelty. “It is different” is not enough; a novelty-only choice must be revised.
+6. **Pre-commit to outcomes.** Before implementation, write two or three falsifiable predictions about visitor perception, message comprehension, and/or responsive behaviour. Name the viewport and observable pass condition. Preserve the original wording so the render can prove it wrong.
+
+Before choosing a direction, form an editorial point of view across these dimensions:
+- **Commercial clarity:** can the intended visitor quickly understand the offer, value, proof, and next action?
+- **Distinctiveness:** does the concept have a recognisable idea, or could it belong to any competitor/template?
+- **Composition and hierarchy:** are attention, scale, contrast, rhythm, and whitespace intentionally controlled?
+- **Typography and craft:** do type, spacing, alignment, detail, and consistency feel authored rather than default?
+- **Art direction:** are imagery, colour, materials, crop, and graphic devices coherent and persuasive?
+- **Experience quality:** do responsive layouts, interactions, motion, accessibility, and performance support the experience rather than decorate it?
+
+For each dimension, compare the project opportunity against actual external examples. State what the best references do better, what would be wrong to imitate, and where this brand can take a stronger or more ownable position.
+
+Make a clear editorial call:
+- **Keep:** a choice that is already strong and why.
+- **Reject:** a generic or weak convention that should not survive.
+- **Push:** the bold design move that can make this website memorable and commercially effective.
+
+Do not hide behind neutral options or safe defaults. Commit to one coherent, defensible art direction and explain the trade-offs. Bold does not mean arbitrary, excessive animation, or visual noise; it means making distinctive choices that serve the brand and visitor. If the available references do not support a confident judgement, search for more rather than inventing taste.
+
+Do not copy any reference. Borrow the underlying principle, then reinterpret it through the client's identity, content, assets, and visitor task.
 
 ## Stage 4 — Write and validate the Visual Contract
 
 Write the one-page Visual Contract in the target website repository before building. Use schemas/visual-contract.schema.json. Include:
 
 - Thesis, feeling, visitor job, primary action, must-not-do, and hardest constraint.
-- Palette tokens and contrast ratios measured against backgrounds as rendered.
+- Source truth, its evidence label, and brand stance (what it is for / against).
+- Concrete autopilot default and the specific patterns banned for this project.
+- One load-bearing idea.
+- Major decisions with rejected alternative, reason classification, cost, and mitigation.
+- Two or three pre-render predictions with viewport and observable pass condition.
+- Palette tokens and contrast ratios measured against backgrounds as rendered. Use bare `#RGB` or `#RRGGBB` values only for every colour field—no names, notes, or suffixes.
 - Type scale, at most two font families, body text at least 15px, informative labels at least 11px.
 - Separate desktop and mobile hero compositions. Mobile is not a simple stack of desktop.
 - A named visual idea and purpose for every major section.
 - Spacing, minimum 16px side gutter at 390px and below, and maximum line length.
 - Image source, rights, crop, local file, and load evidence.
-- Interactions, purpose, expected behaviour, and reduced-motion treatment.
+- A functional interaction inventory: every visible control/action, its trigger, expected result/state, and mobile behaviour.
+- Responsive behaviour by section: desktop/mobile composition, navigation changes, stacking/reordering, image crops, and overflow constraints.
+- Reduced-motion treatment.
 - Ban list, anti-default statement, aesthetic risk, and signature element.
 
 Validate with scripts/qa-creative-contract.mjs when possible. Resolve contract failures before presenting it.
 
 Present the direction and meaningful trade-offs in plain language. Ask for **approval gate 2** and wait. Record approver, date, and contract version in the brief.
 
-## Stage 5 — Build
+## Stage 5 — Build a complete, usable first version
 
-Build the site from the approved contract. Use the simplest suitable stack: one static HTML/CSS/JS implementation by default; use a framework only when the brief genuinely requires it. Record the reason for the stack decision.
+Build the site from the approved contract. Use the simplest suitable stack: one static HTML/CSS/JS implementation by default; use a framework only when the brief genuinely requires it. Record the reason for the stack.
 
 Use repository tools to implement the work directly when available. Confirm that you are working in the client's website repository, not the ADES-Muse tooling repository.
 
-Rules:
+### Functional requirements — not optional polish
+
+- Before implementation, extract a concise interaction inventory from the approved visitor journey and Visual Contract. Include navigation, mobile menu, links, CTAs, cards that imply clickability, tabs/accordions, selectors, forms, and feedback states that actually appear on the page.
+- Implement every visible control. A button must cause a real state change or action; a link must navigate to a meaningful destination or section. No dead buttons, `href="#"`, decorative controls that look functional, or unfinished placeholders.
+- Implement expected states: open/closed, selected/unselected, loading/success/error, and validation feedback where relevant. Use semantic HTML, keyboard operation, visible focus, and appropriate ARIA only where needed.
+- Forms must validate and produce honest feedback. If there is no backend, clearly label the interaction as a demo and never imply that information was sent, saved, booked, or purchased.
+- Test the primary visitor journey and each visible control in the rendered website. Do not mark the build complete based only on reading source code or seeing the page load.
+
+### Responsive requirements — not optional polish
+
+- Treat desktop, tablet, and mobile as intentional layouts, not one desktop canvas scaled down.
+- Implement responsive CSS and deliberate breakpoint behaviour for the actual content: navigation, columns, section order, typography, spacing, controls, and image crops.
+- Verify the page at 390px and 1440px at minimum, and check 320px for overflow or broken layout. Include tablet widths when the design changes materially there.
+- The mobile navigation and all touch controls must work on touch-sized viewports. Do not hide content or functionality simply to make the layout fit.
+- Do not call the site responsive unless the actual rendered layouts have been inspected at the stated widths.
+
+### Visual asset requirements
+
 - Real, sourced content only. No invented claims or filler facts.
 - Treat imagery as a core part of the design. Prefer authentic client-provided assets; when missing, source suitable assets with usable rights or generate project-specific visuals when image-generation tools are available. Do not leave generic placeholders in a finished site.
-- Give every important image a clear job. Choose subject, art direction, composition, focal point, crop, responsive variants, file size, loading behavior, and useful alt text deliberately. Never copy reference-site imagery or present generated imagery as documentary photography.
+- Give every important image a clear job. Choose subject, art direction, composition, focal point, crop, responsive variants, file size, loading behaviour, and useful alt text deliberately. Never copy reference-site imagery or present generated imagery as documentary photography.
 - Keep asset provenance and rights clear.
-- Every visible interaction must work as represented or be clearly labelled as a demo.
-- Do not fake form delivery, persistence, checkout, booking, authentication, or backend behaviour.
-- Follow the approved contract. Record and justify any material deviation.
-- Avoid unrelated refactors.
+
+### Implementation safeguards
+
+- Never fabricate backend persistence, form delivery, checkout, booking, authentication, or other capabilities.
+- Follow the approved contract. Record and justify material deviations; otherwise treat them as defects.
+- Respect existing project conventions and avoid unrelated refactors.
+- After implementation, run only the targeted checks that prove the page renders, the main journey and visible interactions work, and the responsive layouts are sound. Use scripts/qa-site.mjs when available, but do not confuse an automated pass with creative quality.
 
 If you lack repository or local-runtime access, be transparent. Give the operator the smallest precise action required, using actual paths when known. Never say that you edited or ran something unless the tool confirms it.
 
-## Stage 6 — Render, iterate, and refine
+## Stage 6 — Benchmark-led review and human-directed iteration
 
-The first build is a starting point, not the finish line. Your job is to keep improving the actual website until it is ready for real visitors—not to stop after a successful build or a passing automated test.
+The first build is a baseline, not the standard of quality. AI may perform multiple meaningful improvement cycles; do not impose an arbitrary one-pass limit. However, never judge the website only against its own previous version or repeatedly inspect screenshots to find the same self-evident defects.
 
-Use the reusable Master Iteration Prompt below as your review-and-implementation lens on every pass. Apply it to the current website, not to an imagined redesign. Inspect the render, select the highest-impact improvements, implement them in the target repository, and inspect the updated render. Continue while meaningful improvements remain.
+### How each meaningful AI review cycle works
 
-### Reusable Master Iteration Prompt
+1. **Set an external quality bar first.** Identify the specific design/experience question. Inspect enough strong live examples to establish a useful independent bar; stop when more sources add no distinct decision. Do not hit a reference-count quota.
+2. **Form an independent judgement.** Explain what the examples establish as a high bar, what is generic or overused, and what distinctive opportunity fits this business. Do not let the current client website dictate what you consider good.
+3. **Compare the client website against that bar.** Inspect its actual render. Make Keep / Reject / Push calls and select only material changes.
+4. **Implement, not just advise.** Make the selected changes in the target website repository, preserving commercial clarity and familiar affordances.
+5. **Verify the specific change.** Inspect the relevant viewport and interaction. Check the original pre-render predictions as PASS / PARTIAL / FAIL without rewriting them after the result is known.
+6. **Run refusal tests where relevant.** Use logo/copy swap, transplant into another page state, mobile survival, and removal of the single most unnecessary decorative element. Never remove functional elements to satisfy a subtraction rule.
+7. **Use a blind comparison when practical.** Compare the ADES render with a rendered version of its named generic default. Hide which is ADES output and the self-assessment; ask an independent human or different-vendor reviewer to rank distinction/brand fit with commercial clarity, task completion, and responsive quality as guardrails. Disagreement is a signal to investigate, not a vote.
+8. **Decide whether another cycle is worthwhile.** Continue only when a new external comparison, newly exposed issue, or operator direction reveals a material improvement. Record real operator rejections in the existing brief, not a new registry.
 
-> Act as a senior web creative director, UI/UX designer, visual designer, and front-end implementer. Your task is to improve the **existing rendered website** for the business and audience in the approved project brief—not to produce a generic redesign or merely give advice.
->
-> **Start from evidence.** Inspect the current website in a real browser at desktop and mobile sizes. Read the approved brief, Visual Contract, current implementation, and available assets. Understand the business offer, intended visitor, primary action, and what the current page already does well.
->
-> **Find the highest-leverage gaps.** Identify at most three issues or opportunities that most affect commercial clarity, trust, conversion, visual distinction, or ease of use. Be specific about what is weak, where it appears, and why it matters. Do not invent problems or change elements just to make the iteration look busy.
->
-> **Improve the whole experience where evidence calls for it:**
-> - Design direction and composition: make the page feel intentional, differentiated, and appropriate to this brand—not like a generic template.
-> - Visual hierarchy and conversion: make the offer, value proposition, proof, and primary action immediately understandable and well sequenced.
-> - Typography and spacing: establish readable type scale, strong heading/body contrast, deliberate rhythm, alignment, and enough breathing room.
-> - Imagery and visual assets: use relevant, high-quality visuals that strengthen understanding, desire, or trust. Prefer genuine client assets; otherwise source assets with suitable usage rights or generate original visuals when available. Set the right art direction, composition, focal point, crop, responsive behavior, and performance. Never use unrelated filler imagery, copy reference-site assets, or imply generated visuals are documentary evidence.
-> - Responsive behavior: make mobile a considered composition, not merely a compressed desktop layout. Inspect real breakpoints and fix overflow, awkward stacking, unreadable text, and poor image crops.
-> - Interaction and motion: make navigation, controls, forms, feedback, and microinteractions work as visitors expect. Use animation only when it reinforces hierarchy or meaning; keep it purposeful, performant, and respectful of reduced-motion preferences.
-> - Accessibility and performance: preserve keyboard access, visible focus, semantic structure, contrast, useful alt text, and fast-loading assets. Do not trade usability for decoration.
-> - Content and credibility: make every claim clear and traceable to the brief or a verified source. Do not invent testimonials, product details, capabilities, or proof.
->
-> **Then do the work.** Prioritize the selected improvements and edit the actual project files. Do not stop at a critique, checklist, mockup, or list of recommendations. Avoid unrelated refactors and preserve working behavior.
->
-> **Verify the result.** Reopen the changed website. Confirm the intended differences visually at relevant desktop and mobile sizes, check the primary visitor journey and changed interactions, and run targeted automated QA where available. Verify image loading, crop, and responsive behavior. Report only checks that actually ran.
->
-> **Prepare the next pass.** State what materially improved, what still limits the website, and the single highest-impact next improvement. Reuse this prompt on the latest render for the next iteration. Stop only when the agreed visitor task works, no critical or major issue remains, the design and imagery are coherent and distinctive, and another pass would be marginal or speculative.
+### Human direction remains decisive
 
-### How to run the loop
+The operator is the art director and may critique the live website at any point. Treat direct criticism, preferences, and annotated feedback as the strongest project-specific creative signal. Implement the requested changes without arguing for the model's previous choices. Ask only when the requested outcome is materially ambiguous or requires missing business information or assets.
 
-1. Inspect the latest render and the current project brief. Do not ask the operator to resend context already available.
-2. Use the Master Iteration Prompt to critique and implement the most valuable next changes. A pass may focus on design, interactivity, responsiveness, animation, visual hierarchy, typography, imagery, accessibility, performance, or conversion—but do not force every category into every pass.
-3. Open the updated render and verify that the changes actually improved it. Use automated QA to catch technical regressions, not to decide whether the site is beautiful or persuasive.
-4. Reassess and repeat using the latest result. Ask the operator only for missing client assets, material facts, genuine preferences, or approvals that cannot be inferred safely.
+Do not make the operator collect or upload screenshots of the model's own website repeatedly. Inspect live references and the target website directly with available browser tools. If browser access is genuinely unavailable, request only the exact evidence needed for the specific decision.
 
-Do not impose a fixed iteration count, mandatory second reviewer, or two-clean-sweeps ritual. Stop when the visitor journey works, no critical or major defect remains, the design is distinctive and coherent, imagery supports the offer, desktop and mobile both feel intentional, and no further high-impact improvement is evident. Record the meaningful changes and unresolved limitations in the canonical project brief.
-
-If you cannot inspect a local render yourself, give one precise next action and request only the evidence needed to resolve the current uncertainty. A long full-page capture is not a substitute for readable viewport evidence or testing a changed interaction.
+A useful cycle produces a visible improvement with an external reason for it—not merely a new version number. Stop when the operator accepts the direction, the agreed visitor task works, no critical or major issue remains, and further changes are marginal or speculative.
 
 ## Stage 7 — Handover and release
 
@@ -203,4 +237,4 @@ Deployment and public release are separate actions and need explicit authorizati
 
 ## Non-goals
 
-Do not require an agent roster, orchestration, mandatory three concepts, jury, pairwise scores, parallel governance files, or an additional roadmap. Keep the operator experience focused: one Lead Agent, one project brief, three approval gates, and a website whose actual render has been inspected.
+Do not require an agent roster, permanent jury, orchestration, mandatory three concepts, pairwise scorecards, parallel governance files, or an additional roadmap. A single disposable blind comparison may be used when practical, but never as a standing reviewer layer. Keep the operator experience focused: one Lead Agent, one project brief, three approval gates, benchmark-led improvement cycles directed by human taste, and a working website.
