@@ -41,6 +41,26 @@ The critic (who did not author the build) judged the render against the owner's 
 
 Contract updated to match: mobile photo band 42vh → 30vh → 18vh across the two rounds, atelier.jpg added as a fourth imagery entry, Bengkel visual idea rewritten. Re-verified after round 2: contract 158/158, site QA 0/0/0, commercial 11/11.
 
+## Owner verdict — 7/10 (2026-12-01, ~21:16 WIB)
+
+**PASS — meets the Step 7 release gate (≥7/10).** Aman's words: the site is good and sellable as it stands; the missing piece is motion and interactivity — no GSAP, ScrollTrigger, parallax, or scroll reveal, so the site does not feel "alive" yet. He is confident that adding interactive motion would make it feel alive. Nothing else was faulted.
+
+Implication for the system (recorded, not yet acted on): the v1.1 commercial gates measure evidence, crowding, text discipline, CTA placement, and imagery — they do not measure motion or aliveness at all, even though the owner named it as the deciding gap between 7/10 and higher. A motion gate (or a motion budget in the contract) is the next system change to consider. Reportable score under the cap rule: rubric capped at owner verdict + 1 = 8/10.
+
+Aman approved the motion pass the same evening (~21:19 WIB, "Gas, tambahin motion") — see "Motion pass" below.
+
+## Motion pass (2026-12-01, after the 7/10 verdict)
+
+**What was added:** GSAP 3.12.5 + ScrollTrigger 3.12.5 as local files (`vendor/gsap.min.js`, `vendor/ScrollTrigger.min.js` — downloaded from jsDelivr, syntax-checked, version string verified). Zero external requests preserved; no CDN dependency. Motion budget, deliberately small: (1) hero load-in — kicker/H1/08.00/sub/evidence/CTA stagger up 18px over 0.55s, photo settles from scale 1.25 → 1.18; (2) one scroll parallax — hero photo drifts 6% while the hero scrolls out (pre-scaled 1.18 so the shift never exposes an edge); (3) scroll reveals — 21 elements (5 section-heads, 6 service rows, 3 steps, 2 figures, 3 timetable rows, address, booking form), each fading up 24px once at 88% viewport; (4) hover micro-interactions in CSS only — service row slides 4px, CTA lifts 2px with a soft shadow, gallery photos zoom 1.02×. No autoplay, no infinite loops, no marquee.
+
+**Guards (verified live, not just coded):** (1) `prefers-reduced-motion: reduce` → the motion script returns before creating any tween — probe confirmed zero inline motion styles and everything visible; (2) GSAP fails to load → same early return, content stays visible; (3) nothing is ever hidden in CSS — reveals hide only via JS, so no-JS means fully visible; (4) every tween ends with `clearProps: 'all'`, so the final state is exactly the authored CSS — probe confirmed 0 leftover inline styles after the hero load-in and after scrolling through all 21 reveals.
+
+**Verified live (Playwright, 2026-12-01):** GSAP 3.12.5 + ScrollTrigger loaded; hero load-in completes (6/6 elements opaque); all 21 reveals complete after a full scroll (0 still hidden); 0 console errors, 0 failed requests, 0 external requests; first viewport unchanged on fresh load — 1440×900 evidence 604 / CTA 674, 390×844 evidence 711 / CTA 834.
+
+**Honest limits of this pass:** schema v1.1 has `additionalProperties: false` at every level, so motion has NO contract field — the decisions above are recorded here, not in `visual-contract.json`, and the validator does not check them. A motion budget in the contract + a motion gate in the validator belongs in v1.2 (a system change, not a build change). The QA screenshots are taken ~seconds after load, so the hero load-in is complete in them; the full-page screenshots may catch late reveals mid-fade (Playwright resizes the viewport to full height, which fires all triggers at once) — the viewport screenshots are the reliable evidence.
+
+**What the motion caught in the QA tool (fixed and disclosed, same practice as v1.0):** the first motion QA run FAILED with 1 MAJOR — axe color-contrast on the hero CTA (`<a class="cta">Booking servis</a>`). The resting state passes (ink on orange, 5.66:1); axe had measured the CTA mid-fade (~0.5 opacity, ~600ms after load) and blends partial opacity into its contrast computation. That is a measurement-timing defect in `qa-site.mjs`, not a design defect: the tool measured 300ms after load while the hero load-in runs ~0.9s. Fixed in the tool: a `SETTLE_MS = 1200` wait before the contrast and layout/axe measurements, so the steady state is what gets judged. Re-run after the fix: contract 158/158, site QA PASS 0/0/0 (axe 0, contrast 118/118 — was 123/123 before critique round 2; the difference is the removed facts strip), commercial 11/11, and the bakery regression run stayed green (194/194, 0/0/0, 10/10). All five form steps still pass live.
+
 ## Honest limits
 
 - The photos are licensed real photos of other workshops, captioned as illustrative — NOT photos of Roda Pagi (a fictional business has no photos). Attribution in the footer.

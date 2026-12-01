@@ -30,7 +30,8 @@ nav.main{margin-left:auto;display:flex;gap:4px}
 nav.main a{color:var(--paper);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
 nav.main a:hover{color:var(--orange)}
 header.site .cta{flex-shrink:0}
-.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--orange);color:var(--ink);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--orange);color:var(--ink);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,42,46,.25)}
 .cta:hover{background:#ff8c4d}
 .ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--paper);color:var(--paper);font-weight:800;text-transform:uppercase;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
 .ghost:hover{border-color:var(--orange);color:var(--orange)}
@@ -67,7 +68,8 @@ section{padding:72px 0}
 .svc-group{border-top:3px solid var(--orange);padding-top:8px;margin-top:36px}
 .svc-group:first-of-type{margin-top:0}
 .svc-group h3{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);margin:0 0 4px}
-.svc{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--ink)}
+.svc{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--ink);transition:transform .3s ease}
+.svc:hover{transform:translateX(4px)}
 .svc-name{font-weight:800;font-size:19px}
 .svc-desc{color:var(--steel);font-size:15px;margin-top:2px}
 .svc-price{margin-left:auto;font-size:clamp(24px,3.4vw,34px);font-weight:900;white-space:nowrap}
@@ -91,7 +93,10 @@ section{padding:72px 0}
 .workshop{background:var(--paper)}
 .figures{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
 .figures figure{margin:0}
-.figures img{width:100%;height:280px;object-fit:cover;border-radius:4px}
+.figures img{width:100%;height:280px;object-fit:cover;border-radius:4px;transition:transform .5s ease}
+.figures figure:hover img{transform:scale(1.02)}
+.hero-photo img{will-change:transform}
+@media (prefers-reduced-motion: reduce){.svc,.cta,.figures img{transition:none}}
 .figures figcaption{font-size:13px;color:var(--steel);padding:10px 2px 0}
 .facts-row{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:32px;padding-top:24px;border-top:2px solid var(--ink)}
 .facts-row div{font-size:16px}
@@ -218,37 +223,37 @@ footer .credits a{color:var(--orange)}
   <!-- LAYANAN: price board -->
   <section class="services" id="layanan" aria-labelledby="layanan-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker kicker-dark">Layanan &amp; harga</p>
         <h2 id="layanan-title">Harga jelas sebelum sepeda disentuh.</h2>
         <p>Enam layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
       </div>
       <div class="svc-group">
         <h3>Servis</h3>
-        <div class="svc">
+        <div class="svc reveal">
           <div><div class="svc-name">Tune-up dasar</div><div class="svc-desc">Cek menyeluruh, setel rem &amp; gigi, pelumas rantai.</div></div>
           <div class="svc-price">Rp150.000</div>
         </div>
-        <div class="svc">
+        <div class="svc reveal">
           <div><div class="svc-name">Servis lengkap</div><div class="svc-desc">Bongkar, bersihkan, ganti pelumas, setel ulang semua.</div></div>
           <div class="svc-price">Rp350.000</div>
         </div>
-        <div class="svc">
+        <div class="svc reveal">
           <div><div class="svc-name">Cuci &amp; poles</div><div class="svc-desc">Cuci rangka, poles, dan lap detail sampai kinclong.</div></div>
           <div class="svc-price">Rp90.000</div>
         </div>
       </div>
       <div class="svc-group">
         <h3>Ganti &amp; setting</h3>
-        <div class="svc">
+        <div class="svc reveal">
           <div><div class="svc-name">Ganti ban dalam</div><div class="svc-desc">Ban dalam baru dipasang dan dipompa sampai siap jalan.</div><p class="svc-note">Harga di atas jasa saja — <b>plus harga ban</b>.</p></div>
           <div class="svc-price">Rp75.000</div>
         </div>
-        <div class="svc">
+        <div class="svc reveal">
           <div><div class="svc-name">Ganti rantai</div><div class="svc-desc">Rantai baru dipasang, panjang disesuaikan, dites jalan.</div><p class="svc-note">Harga di atas jasa saja — <b>plus harga rantai</b>.</p></div>
           <div class="svc-price">Rp120.000</div>
         </div>
-        <div class="svc">
+        <div class="svc reveal">
           <div><div class="svc-name">Setting rem &amp; gigi</div><div class="svc-desc">Rem pakem, gigi pindah halus — tanpa ganti suku cadang.</div></div>
           <div class="svc-price">Rp60.000</div>
         </div>
@@ -259,7 +264,7 @@ footer .credits a{color:var(--orange)}
   <!-- CARA BOOKING: photo-led steps -->
   <section class="steps on-dark" id="cara" aria-labelledby="cara-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker kicker-dark">Cara booking</p>
         <h2 id="cara-title">Tiga langkah, sepeda beres.</h2>
       </div>
@@ -270,17 +275,17 @@ footer .credits a{color:var(--orange)}
         </figure>
         <div>
           <hr class="steps-rule" aria-hidden="true">
-          <div class="step">
+          <div class="step reveal">
             <div class="step-num">01</div>
             <h3>Pilih layanan &amp; tanggal</h3>
             <p>Isi form di bawah: layanan, nama, dan tanggal. Harga langsung terlihat.</p>
           </div>
-          <div class="step">
+          <div class="step reveal">
             <div class="step-num">02</div>
             <h3>Pesan sebelum 10.00 untuk hari yang sama</h3>
             <p>Booking sebelum jam 10 pagi, sepeda dikerjakan hari itu juga. Lewat dari itu, hari kerja berikutnya.</p>
           </div>
-          <div class="step">
+          <div class="step reveal">
             <div class="step-num">03</div>
             <h3>Drop-off di toko, ambil saat selesai</h3>
             <p>Antar sepeda ke Jl. Cihampelas No. 88. Sambil menunggu ada 6 kursi dan kopi Rp15.000.</p>
@@ -293,17 +298,17 @@ footer .credits a{color:var(--orange)}
   <!-- DI DALAM BENGKEL: two captioned figures + facts -->
   <section class="workshop" id="bengkel" aria-labelledby="bengkel-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker kicker-dark">Di dalam bengkel</p>
         <h2 id="bengkel-title">Tempat kerja yang kelihatan.</h2>
         <p>Perkakas di tempatnya, rak perawatan lengkap. Foto-foto di sini berlisensi dan dipakai sebagai ilustrasi — bukan foto Roda Pagi.</p>
       </div>
       <div class="figures">
-        <figure>
+        <figure class="reveal">
           <img src="assets/atelier.jpg" alt="Atelier sepeda kayu: sepeda tua di stand, perkakas tergantung di dinding kayu" width="1280" height="920">
           <figcaption>Foto: atelier sepeda kayu.</figcaption>
         </figure>
-        <figure>
+        <figure class="reveal">
           <img src="assets/oils.jpg" alt="Rak perawatan: botol oli, sealant ban, dan poles berjejer di rak" width="1280" height="853">
           <figcaption>Foto: rak perawatan bengkel.</figcaption>
         </figure>
@@ -314,17 +319,17 @@ footer .credits a{color:var(--orange)}
   <!-- JAM & LOKASI -->
   <section class="hours on-dark" id="jam" aria-labelledby="jam-title">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head center reveal">
         <p class="kicker kicker-dark">Jam &amp; lokasi</p>
         <h2 id="jam-title">Datang jam berapa saja — kecuali Minggu.</h2>
       </div>
       <div class="hours-grid">
         <div class="timetable" role="table" aria-label="Jam buka Roda Pagi">
-          <div class="row" role="row"><span class="day" role="cell">Senin – Jumat</span><span class="time" role="cell">08.00 – 17.00</span></div>
-          <div class="row" role="row"><span class="day" role="cell">Sabtu</span><span class="time" role="cell">08.00 – 17.00</span></div>
-          <div class="row closed" role="row"><span class="day" role="cell">Minggu</span><span class="time" role="cell">Tutup</span></div>
+          <div class="row" role="row"><span class="day" role="cell">Senin – Jumat</span><span class="time reveal" role="cell">08.00 – 17.00</span></div>
+          <div class="row" role="row"><span class="day" role="cell">Sabtu</span><span class="time reveal" role="cell">08.00 – 17.00</span></div>
+          <div class="row closed" role="row"><span class="day" role="cell">Minggu</span><span class="time reveal" role="cell">Tutup</span></div>
         </div>
-        <div class="address">
+        <div class="address reveal">
           <p>Alamat bengkel</p>
           <p class="big">Jl. Cihampelas No. 88, Bandung</p>
           <p>Drop-off di toko saja. Sepeda dijual di toko, bukan online.</p>
@@ -335,7 +340,7 @@ footer .credits a{color:var(--orange)}
   <!-- BOOKING -->
   <section class="order" id="pesan" aria-labelledby="pesan-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker kicker-dark">Booking servis</p>
         <h2 id="pesan-title">Pesan dulu, sepeda langsung dikerjakan.</h2>
       </div>
@@ -352,7 +357,7 @@ footer .credits a{color:var(--orange)}
             <div class="row"><span>Minggu</span><span class="closed">Tutup</span></div>
           </div>
         </div>
-        <form class="booking" id="bookingForm" novalidate>
+        <form class="booking reveal" id="bookingForm" novalidate>
           <div class="error-panel" id="errorPanel" tabindex="-1" hidden>
             <h3>Belum lengkap</h3>
             <ul id="errorList"></ul>
@@ -524,6 +529,36 @@ footer .credits a{color:var(--orange)}
     errorPanel.hidden = true;
     confirmPanel.hidden = false;
     confirmPanel.focus();
+  });
+})();
+</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+/* Motion layer (GSAP 3.12.5 + ScrollTrigger, local files — zero external requests).
+   Guards, in order: (1) prefers-reduced-motion → no motion at all, content stays as
+   authored; (2) GSAP failed to load → no motion, content stays visible. Nothing is
+   ever hidden in CSS — reveals only hide via JS, so no-JS means fully visible. */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Hero load-in: text staggers up, photo settles from a slight zoom. */
+  gsap.from('.hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta',
+    { y: 18, opacity: 0, duration: 0.55, stagger: 0.07, ease: 'power3.out', clearProps: 'all' });
+
+  /* Hero photo: pre-scaled so the scroll parallax never exposes an edge, then a slow settle. */
+  gsap.set('.hero-photo img', { scale: 1.18 });
+  gsap.from('.hero-photo img', { scale: 1.25, duration: 1.4, ease: 'power2.out' });
+  gsap.to('.hero-photo img', { yPercent: 6, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* Scroll reveals: one per section element, once, then the inline styles are cleared
+     so the final state is exactly the authored CSS. */
+  gsap.utils.toArray('.reveal').forEach(function (el) {
+    gsap.from(el, { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'all',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
 })();
 </script>

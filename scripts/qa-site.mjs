@@ -68,6 +68,13 @@ const WIDTHS = [320, 390, 768, 1024, 1280, 1440];
 const GUTTER_MIN_PX = 16;
 const TOUCH_MIN_PX = 44;
 const LINE_LENGTH_MAX_CH = 75;
+// Settle time before contrast/layout/axe measurements. Load-in animations must
+// finish first: axe blends mid-fade opacity into its contrast computation (a
+// fading CTA fails even though its resting state passes), and translated
+// elements shift the rects the layout checks measure. 1200ms covers a ~0.9s
+// hero load-in with margin; the width sweep and screenshots measure later
+// states and keep their own waits.
+const SETTLE_MS = 1200;
 
 const findings = []; // { severity, area, message, evidence }
 function addFinding(severity, area, message, evidence = '') {
@@ -473,6 +480,7 @@ async function main() {
     }
 
     // ---- contrast (computed styles, background as rendered) ----
+    await page.waitForTimeout(SETTLE_MS);
     const pairs = await page.evaluate(MEASURE_CONTRAST);
     report.contrast.pairs = pairs;
     report.contrast.fails = pairs.filter((p) => !p.pass).length;
@@ -503,7 +511,7 @@ async function main() {
     // ---- layout: gutter, overlap, touch targets, line length ----
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(pageUrl, { waitUntil: 'load' });
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(SETTLE_MS);
     report.layout.gutter = await page.evaluate(MEASURE_GUTTER);
     for (const [key, g] of Object.entries(report.layout.gutter)) {
       if (g.leftPx === null) {
