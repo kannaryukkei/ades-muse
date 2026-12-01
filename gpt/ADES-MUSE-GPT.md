@@ -131,7 +131,7 @@ Do not copy any reference. Borrow the underlying principle, then reinterpret it 
 Write the one-page Visual Contract in the target website repository before building. Use schemas/visual-contract.schema.json. Include:
 
 - Thesis, feeling, visitor job, primary action, must-not-do, and hardest constraint.
-- Source truth and brand stance (what it is for / against).
+- Source truth, its evidence label, and brand stance (what it is for / against).
 - Concrete autopilot default and the specific patterns banned for this project.
 - One load-bearing idea.
 - Major decisions with rejected alternative, reason classification, cost, and mitigation.
