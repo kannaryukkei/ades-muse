@@ -41,9 +41,9 @@ Optional, never mandatory: a divergent-exploration track (three rendered concept
    ```
    Requirements: Node 24. No other accounts, keys, or services.
 2. **Write the brief.** Copy `PROJECT_BRIEF.md`, fill it in, and get the operator's approval. Do not start without it.
-3. **Research and write the contract.** Inspect at least three live reference sites with `npm run refs` (see `docs/benchmark-protocol.md` for the method), then write the one-page Visual Contract (`examples/kedai-roti-arunika/visual-contract.json` is the worked example) and get the operator's approval.
-4. **Build.** Build the site from the contract — one agent, one context, one build. Check the contract first: `npm run qa:contract`.
-5. **Render, verify, verdict.** Run the full QA suite — `npm run qa` — fix evidenced defects (at most two correction rounds), take the fresh-context critique, and let the operator look at the render at 1440 and 390 and give the verdict.
+3. **Research and write the contract.** Use `docs/ades-playbook.md` for the reference, design-token, and anti-default method. Inspect at least three live reference sites with `npm run refs` (see `docs/benchmark-protocol.md`), then write the one-page Visual Contract and get the operator's approval.
+4. **Build.** Consult `data/repo-library.json` for a suitable base only when it solves a real need; verify licences before reuse. Build from the contract — one agent, one context, one build. Check the contract first: `npm run qa:contract`.
+5. **Render, verify, verdict.** Run `npm run qa` — fix evidenced defects (at most two correction rounds), take the fresh-context critique, and let the operator inspect the render at 1440 and 390 and give the verdict. `ADES.md` remains the canonical gate; the Playbook is its portable companion.
 
 The operator reads three artefacts and nothing else: the brief, the contract, and the render.
 
@@ -68,7 +68,9 @@ Three approvals are required on every project: **brief**, **contract**, **releas
 
 ```
 README.md                              — this file
-ADES.md                                — the operator-facing workflow (start here)
+ADES.md                                — canonical operator workflow and approval authority (start here)
+docs/ades-playbook.md                  — portable execution playbook: design discipline, library, motion, QA, critique, handover
+data/repo-library.json                 — curated machine-readable repo/tool library; select by need, verify before reuse
 PROJECT_BRIEF.md                       — brief + intake template
 LICENSE                                — MIT
 package.json                           — scripts: qa, qa:contract, qa:site, qa:commercial, refs, test
