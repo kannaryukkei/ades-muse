@@ -32,6 +32,8 @@ No direction, no build. If the direction is the default with a different adjecti
 
 Write the contract **before** any code. One page. Every line below is required. The operator (the human) approves this contract before you build — **stop and wait for approval**. Silence is not approval.
 
+Schema versions (2026-12-02): v1.2 stays canonical for existing projects; v2 is draft/experimental — do not write a v2 contract; v2.1 is the merge target (27 required fields; the machine validator runs 238 checks; rendered commercial QA runs 13 checks, including check 7 — the hero must render the asset the contract declares). The CTA's canonical location in v2.1 is `hero.primaryCTA` — see CTA below. There is no top-level `cta` object: a contract carrying one fails validation.
+
 ```
 THESIS:          (one sentence — Step 2)
 FEELING:         (one line — what it should feel like)
@@ -62,8 +64,7 @@ VISUAL SUBJECT — what the hero visual depicts, in plain words. If it
 is not the product, say so — the operator judges that at approval.
 MAX ELEMENTS — a crowding budget for the hero (1–10 visible
 block-level elements). The hero must not be crowded.
-CTA — primary CTA text as rendered + where it sits (in the hero or
-directly under it). The hero is the first impression and determines
+CTA — `hero.primaryCTA`: label (the text as rendered) + destination (anchor or URL — it must exist in the built page) + expectedResult (what happens when the visitor clicks it) + placement (in the hero or directly under it). There is no top-level `cta` object — a contract that still carries one fails validation, with a migration hint. The hero is the first impression and determines
 50% of it; a primary action that only appears below the fold fails.
 TEXT CAP — maximum visible words in any one section (20–300). Too
 much text makes visitors scroll mindlessly past crowded content.
@@ -138,7 +139,7 @@ Build **one** site from the contract, in a single self-contained HTML file unles
 
 Open the built file in your browser/viewer and check it live. A code read is not a render. Report only what the render showed.
 
-- **Widths:** 320, 390, 768, 1024, 1280, 1440. At each: horizontal overflow (inner vs scroll width), console errors, failed requests, external requests.
+- **Widths:** 320, 390, 768, 1024, 1280, 1440, 1920. At each: horizontal overflow (inner vs scroll width), console errors, failed requests, external requests.
 - **Contrast:** measure every text colour against its background **as rendered** (see Step 3). List passes and failures with ratios.
 - **Layout:** side gutter at 390px (>= 16px for brand, kicker, H1), overlapping text, touch targets >= 44px, line length.
 - **Form/interactions:** drive them with real inputs. Empty submit (expect a visible error, never silence), invalid input, the edge state the brief implies (closed day, deadline, invalid time), multi-item totals (compute them by hand and compare).
