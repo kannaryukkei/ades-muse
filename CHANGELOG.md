@@ -4,10 +4,22 @@
 
 **Decided 2026-12-02 by Muse under full control of ADES delegated by the owner** (see `docs/decisions/2026-12-02-schema-version.md`):
 
-- **v1.2 stays canonical.** New projects record `schemaVersion: 1.2`. Both in-repo examples, the GPT pack, the commercial QA and the rendered QA run on v1.2.
+- **v1.2 stays canonical — SUPERSEDED 2026-12-02 by v2.2** (see the v2.2.0 entry below and `docs/decisions/2026-12-02-cdn-fallback.md`): v2.2 is now canonical for new projects. v1.2 and v2.1 stay supported/frozen. The rest of this section is the decision record as written at the time.
 - **v2 is draft/experimental, not for new projects.** It drops the v1.1/v1.2 gates the owner's 10 verdicts forced in (hero evidence, crowding budget, text cap, CTA, motion budget), has no example contract, no executed validator run (the 206/206 ARUS audit was manual), and `qa-commercial.mjs` cannot score a v2 build. `PROJECT_BRIEF.md` §10 previously mandated v2 — corrected to 1.2.
 - **v2.1 is the merge target:** v2's concepts (`stance`, `loadBearingIdea`, `majorDecisions`, `precommitmentPredictions`) plus the v1.2 gates restored. No v2.1 ships until one example migrates to it and passes contract + commercial + rendered QA green.
 - **ARUS is unaffected:** its v2 contract keeps validating (validator v2 branch and `arus-contract-qa.yml` untouched); ARUS is the first v2.1 migration candidate.
+
+## v2.2.0 — 2026-12-02
+
+**Why:** the owner decided 2026-12-02 that any CDN may be used as long as it has a fallback ("bebas pakai CDN apa aja asal ada fallback"). This supersedes the local-only / zero-external-requests rule: the gate moves from "where it comes from" to "what happens when it fails". A build whose CDN dies must still render.
+
+**Contract schema v2.2** (`schemas/visual-contract-v2.2.schema.json`, `scripts/qa-creative-contract.mjs`): new required top-level `external` object — every external dependency (js, font, css, image, other) declared with its URL, kind, purpose, and fallback. Fallback kinds: `local-file` (js/css/image — the file must exist on disk and the page must load it), `system-font` (font — the detail names a generic family and the page CSS falls back to it), `degrades-gracefully` (other — the detail explains what the visitor still gets; the blocked-external render is the proof). `motion.files` entries and `hero.visualAssetPath` may now be CDN URLs when declared in `external.dependencies` (kind `js` / `image`); any other imagery path stays local. `validateV2_2()` runs 245 checks on the migrated Roda Pagi contract (v2.1: 238); the v1.2, v2 and v2.1 branches are byte-identical. Undeclared externals, phantom declarations, and declarations without a working fallback all fail.
+
+**Rendered QA** (`scripts/qa-site.mjs`, same release): external references are recorded, no longer a finding; a NEW blocked-external run (all http(s) requests aborted) must still render hero + form usable at 1440px and 390px, with no page errors and no overflow. Two amendments found during verification (both recorded in `docs/decisions/2026-12-02-cdn-fallback.md`): the harness's own `route.abort()` calls surface as `Failed to load resource` console errors, so the blocked run ignores that message — otherwise no CDN page could ever pass, however good its fallback; and `staticChecks()` now runs on every run so `report.static.externalReferences` lands in `qa.json` (it previously only ran on the no-browser paths).
+
+**Migration:** Roda Pagi is now v2.2 — contract 245/245, rendered QA PASS 0/0/0 (blocked-external run clean at 1440px and 390px: hero visible, form visible, no errors, no overflow), commercial 13/13 (stamp `2.2`, verified live). Same site, no visual change; `index.html` byte-identical. The commercial QA stamp reads `contract.schemaVersion`, so a v2.2 contract stamps 2.2 with no code change. **v2.2 is now canonical for new projects** (v2.1 and v1.2 stay supported/frozen). Negative controls prove the gates gate: an undeclared CDN motion file, a declared CDN js dependency whose fallback file does not exist, a font dependency with no generic fallback in the page CSS, an undeclared external URL in the page, and a phantom declaration each fail on exactly 1 check; a v2.1 contract flipped to 2.2 fails on exactly 4 (the missing `external` object).
+
+**Tests:** `npm test` 61/61 (was 53). The v2.1 branch is now pinned against a frozen copy of the pre-migration v2.1 contract (`tests/fixtures/roda-pagi-v21.json`, 238/238), exactly as the v2.1 migration did for v1.2; the v2.2 branch is pinned against the live v2.2 contract (245/245) plus the synthetic `tests/fixtures/v22-cdn/` fixture (187/187, CDN GSAP + webfont with declared fallbacks) and the six negative controls above.
 
 ## v2.1.0 — 2026-12-02
 
