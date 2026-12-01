@@ -1,0 +1,6 @@
+Placeholder hero image for the ADES v2.2 CDN fixture (tests/fixtures/v22-cdn/).
+NOT a real photo: a text stand-in so the fixture stays pushable through the
+UTF-8-only GitHub connector (real JPEGs cannot go through it). The validator
+only checks existence + size > 0 for binary assets, so this satisfies the
+hero.visualAssetPath file-exists check. Replace with a real image if the
+fixture ever needs a rendered check.
