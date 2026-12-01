@@ -128,7 +128,7 @@ Write the one-page Visual Contract in the target website repository before imple
 - One load-bearing idea.
 - Major decisions with rejected alternative, reason classification, cost, and mitigation.
 - Two or three pre-render predictions with viewport and observable pass condition.
-- Palette tokens and every text contrast ratio against the background as rendered.
+- Palette tokens and every text contrast ratio against the background as rendered. Store `text`, `background`, `backgroundAsRendered`, and token `hex` as bare `#RGB` or `#RRGGBB` values only—no colour names, notes, or suffixes.
 - Type scale, at most two font families, body text at least 15px, informative labels at least 11px.
 - Independent desktop and mobile hero compositions; mobile is not merely a stacked desktop layout.
 - One named visual idea and purpose for every major section.
