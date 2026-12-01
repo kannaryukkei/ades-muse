@@ -41,7 +41,7 @@ Optional, never mandatory: a divergent-exploration track (three rendered concept
    ```
    Requirements: Node 24. No other accounts, keys, or services.
 2. **Write the brief.** Copy `PROJECT_BRIEF.md`, fill it in, and get the operator's approval. Do not start without it.
-3. **Research and write the contract.** Use `docs/ades-playbook.md` for the reference, design-token, and anti-default method. Inspect at least three live reference sites with `npm run refs` (see `docs/benchmark-protocol.md`), then write the one-page Visual Contract and get the operator's approval.
+3. **Research and write the contract.** Use `docs/ades-playbook.md` for the reference, design-token, and anti-default method. Inspect at least three live reference sites with `npm run refs`, then write the one-page Visual Contract and get the operator's approval.
 4. **Build.** Consult `data/repo-library.json` for a suitable base only when it solves a real need; verify licences before reuse. Build from the contract — one agent, one context, one build. Check the contract first: `npm run qa:contract`.
 5. **Render, verify, verdict.** Run `npm run qa` — fix evidenced defects (at most two correction rounds), take the fresh-context critique, and let the operator inspect the render at 1440 and 390 and give the verdict. `ADES.md` remains the canonical gate; the Playbook is its portable companion.
 
@@ -81,7 +81,6 @@ scripts/qa-site.mjs                    — Playwright QA for a built site
 scripts/qa-commercial.mjs              — rendered commercial QA: hero evidence, hero budget, text cap, CTA, hero visual
 scripts/reference-inspector.mjs        — Playwright reference capture (bounded)
 docs/what-ten-looks-like.md            — what 10/10 looks like, per dimension
-docs/benchmark-protocol.md             — controlled benchmark protocol
 docs/reference-library.md              — 20 real sites, opened live: steal / avoid / ban per site
 .github/workflows/ades-quality.yml     — CI (Node 24, npm ci, qa:contract, qa:site, qa:commercial on demo)
 gpt/ADES-MUSE-GPT.md                   — the whole system in one file, written to be run by an AI in a chat (ChatGPT, Claude, …)
@@ -107,5 +106,5 @@ The repo's scripts need Node and a local browser; a chat model does not have the
 
 - **No validated taste judge exists.** Nothing in this repo — and nothing found in the external research for the audit — can look at a render and reliably judge whether it looks good. The contract, the rendered gates, and the fresh-context critique catch defects and generic choices; distinction and emotional impact are still judged by a human looking at the render. The operator's verdict is the only binding judgment.
 - **A 10/10 system makes 10/10 possible and checkable; it does not guarantee it.** The system can enforce contrast, gutters, overflow, functional edge states, and a ban list. It cannot force a builder to have a good idea. Its failures are designed to be caught before the owner sees them — that is the guarantee, and it is the only one.
-- **One build, one brief.** The evidence for this system is a handful of verified projects and one controlled benchmark. It has not been tested across models, across brief types, or at scale. `docs/benchmark-protocol.md` exists so the next comparison is fair.
+- **One build, one brief.** The evidence for this system is a handful of verified projects and one controlled benchmark. It has not been tested across models, across brief types, or at scale. no reusable benchmark protocol exists yet — write one before the next comparison, so it is fair.
 - **Screen-reader behaviour, real-device rendering, and field performance data are checked where the QA scripts reach them, and otherwise recorded as NOT VERIFIED.** Lab results are lab results.
