@@ -71,20 +71,20 @@ Every project writes its own ban list (from rendered references and the anti-def
 
 ### 2.2 One component system per project
 
-**Hard rule:** pick ONE component system per project — shadcn/ui **or** daisyUI, never mixed in one site. Mixing produces inconsistent states, radii, and feel. Record the choice and the reason in the project notes.
+**When a component system is justified, pick at most ONE** — shadcn/ui **or** daisyUI, never mix them in one site. A lean static HTML/CSS/JS site may use neither. Mixing systems produces inconsistent states, radii, and feel. Record the choice (including “none”) and the reason in the project notes.
 
 ## 3. Repo library — start from a proven base
 
 Do not start from a blank page when a maintained base fits. The machine-readable library is `data/repo-library.json` (21 Core entries, stars verified 2026-12-02). It contains only repos whose pattern, component, or check directly changes the built website or its QA verdict. Repos that only support the process, only promote the finished site, or could not be verified are excluded — they are not listed here. Read the library before choosing a stack. Star counts are a snapshot on the verification date, not permanent facts.
 
-### 3.1 Core — almost always used
+### 3.1 Core library — select by need, not as a bundle
 
-Tailwind CSS (utility-first styling), shadcn/ui (ownable component patterns), Radix Primitives (accessible primitives behind the components), Lucide (icons), GSAP (motion feel reference; see §3.3), Lighthouse (audit standard, not a runtime library).
+The Core label means an entry is eligible for use when its stated need exists; it does **not** mean every project installs or invokes it. Tailwind CSS is a styling option; shadcn/ui and Radix are for projects that need a component system; Lucide is the preferred icon set when icons are needed; GSAP is a real library only when deliberately loaded and licensed, otherwise a motion reference; Lighthouse is an audit standard, not a runtime library. The project brief and simplest-suitable-stack rule decide what is actually used.
 
 ### 3.2 How to choose a stack (ADES-Muse Step 5)
 
-- **Simple content-led site, one page, one action:** static HTML/CSS/JS + Tailwind. This is the proven fastest path to done.
-- **Many pages, repeated components, or room to grow:** Next.js + Tailwind + shadcn/ui + Radix + Lucide.
+- **Simple content-led site, one page, one action:** static HTML/CSS/JS, with no framework or styling dependency unless one solves a demonstrated need. Tailwind is optional, not mandatory.
+- **Many pages, repeated components, or room to grow:** consider a framework such as Next.js; add Tailwind and at most one component system only if the project benefits from them.
 - **Accounts, database, payments, or real data:** add a backend only for that need. Never build a backend for a feature that does not exist yet.
 - State the choice and its trade-off briefly in the project notes.
 
@@ -131,7 +131,7 @@ Motion sources: Magic UI (animated components), scroll-craft (scroll-driven patt
 
 ### 5.2 QA checklist — run on the render, not the code
 
-Run `npm run qa` (commercial gates first in `scripts/qa-commercial.mjs`, then technical gates in `scripts/qa-site.mjs`). The commercial gates check: hero evidence text is present in the render; hero element count is within the contract's crowding budget at 1440px and 390px; every section's visible word count is within the contract's cap; the primary CTA appears in the hero; the hero contains a visual. The technical gates check at 320, 390, 768, 1024, 1280, and 1440px: horizontal overflow, console errors, failed requests, unexpected external requests; every image actually loaded; contrast from **computed styles as rendered**; layout rules from computed geometry (minimum side gutter, no text overlap, touch targets ≥ 44px, line-length caps, heading scale ratio); an axe-core run (a floor, never a verdict); golden screenshots and aria snapshots at 390 and 1440; functional edge states driven live (empty submit, invalid input, same-day deadline, multi-item totals). **The page's own claims are the oracle** — if the hero says the shop is closed today, the form must refuse a same-day pickup.
+Run `npm run qa` (commercial gates first in `scripts/qa-commercial.mjs`, then technical gates in `scripts/qa-site.mjs`). The commercial gates check: hero evidence text is present in the render; hero element count is within the contract's crowding budget at 1440px and 390px; every section's visible word count is within the contract's cap; the primary CTA appears in the hero; the hero contains a visual. The technical gates check at 320, 390, 768, 1024, 1280, 1440, and 1920px: horizontal overflow, console errors, failed requests, unexpected external requests; every image actually loaded; contrast from **computed styles as rendered**; layout rules from computed geometry (minimum side gutter, no text overlap, touch targets ≥ 44px, line-length caps, heading scale ratio); an axe-core run (a floor, never a verdict); golden screenshots and aria snapshots at 390 and 1440; functional edge states driven live (empty submit, invalid input, same-day deadline, multi-item totals). **The page's own claims are the oracle** — if the hero says the shop is closed today, the form must refuse a same-day pickup.
 
 Then take the **fresh-context critique**: one pass from a non-author agent, one rotating lens (composition and hierarchy; typography and spacing; imagery and crop; interaction and motion), with screenshot evidence for every finding. Add the anti-slop double pass: Impeccable audit against the ban list on the render, then hallmark as the second pass.
 
@@ -153,11 +153,11 @@ Component documentation follows the Storybook pattern: every core component (§2
 ## 7. Workflow per new website
 
 1. Duplicate the brief template (§1) and fill it in with the owner. Get brief approval.
-2. Research 3 live references (Step 2) — Firecrawl, Browser-Use, screenshot-to-code — write the ban list.
+2. Research 3 live references (Step 2) — use the reference inspector; Firecrawl, Browser-Use, and screenshot-to-code are optional aids only when available and actually run. Write the ban list.
 3. Propose 1 creative direction, get approval. Direction inputs: UI UX Pro Max, Impeccable, TasteSkill.
 4. Write the Visual Contract, check with `npm run qa:contract`, get approval.
 5. Choose stack and base from §3 / `data/repo-library.json`, check and record licences (§3.3).
-6. Set design tokens (§2) and pick motion layers from the catalogue (§5.1) — Magic UI and scroll-craft are the default pattern sources.
+6. Set brand-specific design tokens (§2) and pick only the motion layers that serve the contract (§5.1). Magic UI and scroll-craft are optional pattern sources, not defaults to install.
 7. Build the complete first version, inspect with §5.2, fix at most two rounds.
 8. Fresh-context critique, then handover with the packet in §6. Release needs the operator's scored verdict ≥ 7.
 
