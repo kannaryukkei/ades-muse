@@ -135,7 +135,7 @@ Write the one-page Visual Contract in the target website repository before imple
 - Spacing rules, minimum 16px side gutter at 390px and below, and maximum line length.
 - A declared local hero asset: `visualAssetPath`, media type, visual purpose, provenance/rights, crop, and load evidence. It must match an `imagery[]` item with `role: hero`. A technical diagram may support the explanation but cannot be the hero's only high-salience visual.
 - A primary hero CTA with an explicit label, destination, and honest expected result.
-- An image-led asset plan for every important image: role (`hero`, `product`, `proof`, `context`, or `supporting`), media type, subject, purpose, source, rights, crop, local file, and load evidence. Generate project-specific imagery or obtain real client/licensed assets when needed; do not substitute generic gradients, wireframes, or decorative SVGs for the offer itself.
+- A complete visual asset family, not a lone hero image: at minimum one hero visual plus a separate offer/product/service visual. For every featured product, flavour, service tier, or other distinct sellable item, plan a dedicated visual when the item is presented as a choice. Use one coherent art direction across the family while varying the subject, crop, and detail so each offer is recognisable. Record role (`hero`, `offer`, `product`, `proof`, `context`, or `supporting`), media type, subject, purpose, source, rights, crop, local file, and load evidence. Generate project-specific imagery or use client/licensed assets as appropriate. Do not use a hero composite as a substitute for individual offer imagery, and do not substitute generic gradients, wireframes, monograms, or decorative SVGs for product/service visuals.
 - A functional interaction inventory: every visible control/action, its role, trigger, expected result/state, and mobile behaviour. It must include at least one `conversion` action and one `decision` interaction. Menu, FAQ, hover, and scroll animation alone do not satisfy this requirement.
 - Responsive behaviour by section: desktop/mobile composition, navigation changes, stacking/reordering, image crops, and overflow constraints.
 - Reduced-motion treatment.
@@ -149,6 +149,18 @@ Present the direction and contract in plain language. Explain the material trade
 ## 6. Build a complete, usable first version
 
 The Lead owns implementation and should use available repository tools to make the changes directly. The target is the client's website repository, never the ADES-Muse tooling repository unless the task is explicitly an ADES-Muse product improvement.
+
+### Full-page visual asset system — not hero-only
+
+Before implementing the full page, create the complete set of visual assets required by the approved page structure:
+
+- Produce a coherent asset family for the hero, every featured product/variant or service offer, and the major sections whose message depends on imagery.
+- For a multi-product catalogue or flavour builder, each selectable item must have its own recognisable product visual. A single hero composite, initials, colour swatches, or repeated generic card graphic do not count as item imagery.
+- Keep lighting, camera language, material treatment, colour grade, and image composition coherent across the family while making each product/variant visually distinguishable.
+- Generate the images as project-specific assets when the brief is fictional or the operator authorises generation. Store them locally, use them in the actual sections/cards/builder, and verify that they render. Do not merely list unused assets in the Visual Contract.
+- Use authentic proof only when it exists. Conceptual generated imagery must never be described as a real customer, installation, testimonial, or documentary result.
+
+The asset set is part of the website's art direction and merchandising—not decoration to add after layout. The whole page must carry the same visual quality as its hero.
 
 ### Commercial hero proof — first implementation checkpoint
 
