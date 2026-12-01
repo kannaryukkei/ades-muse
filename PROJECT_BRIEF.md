@@ -88,7 +88,7 @@ Facts that are needed, plausible, or asserted, but not yet verified. Each one: t
 
 ## 10. Visual Contract (approved direction)
 
-The one-page Visual Contract is recorded here in full, or by reference to the approved `visual-contract.json` (file path + version + SHA). Record:
+The one-page Visual Contract v2 is recorded here in full, or by reference to the approved `visual-contract.json` (file path + version + SHA). Record schemaVersion: 2.
 
 - Source truth (specific customer moment, product/asset/process, category convention, or visitor friction that gives the idea legitimacy):
 - Brand stance — what it is for:
