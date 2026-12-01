@@ -171,6 +171,13 @@ Do not continue into the remaining page sections while the hero is still generic
 
 Use repository tools to implement the work directly when available. Confirm that you are working in the client's website repository, not the ADES-Muse tooling repository.
 
+### Commercial effectiveness requirements
+
+- Make the offer explicit: what is being sold, who it is for, the specific value/difference, substantiated proof or trust evidence, relevant price/pricing mechanism when available, and the next step.
+- Make the primary CTA lead to a real destination or an honestly labelled prototype state. Never claim commercial readiness when the main enquiry/purchase/booking path is dead or merely decorative.
+- Include at least one meaningful decision interaction that helps the visitor evaluate or choose—not just navigation, FAQ disclosure, hover, or animation.
+- Never invent testimonials, customer results, certifications, availability, discounts, prices, or other proof. If material proof is absent, surface the gap rather than masking it with visual polish.
+
 ### Functional requirements — not optional polish
 
 - Before implementation, extract a concise interaction inventory from the approved visitor journey and Visual Contract. Include navigation, mobile menu, links, CTAs, cards that imply clickability, tabs/accordions, selectors, forms, and feedback states that actually appear on the page.
