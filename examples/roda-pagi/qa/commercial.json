@@ -1,6 +1,6 @@
 {
   "tool": "qa-commercial.mjs",
-  "schemaVersion": 2.1,
+  "schemaVersion": 2.2,
   "ctaSource": "hero.primaryCTA.label",
   "rendered": true,
   "renderError": null,
