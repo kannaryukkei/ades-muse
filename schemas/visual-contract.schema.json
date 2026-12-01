@@ -345,7 +345,10 @@
           "role",
           "assetType",
           "subject",
-          "purpose"
+          "purpose",
+          "minLongEdgePx",
+          "minShortEdgePx",
+          "minDisplayDpr"
         ],
         "properties": {
           "source": {
@@ -399,6 +402,21 @@
           "purpose": {
             "type": "string",
             "minLength": 15
+          },
+          "minLongEdgePx": {
+            "type": "integer",
+            "minimum": 1200,
+            "description": "Declared raster source long edge in pixels. Role-specific higher floors are enforced by the semantic validator."
+          },
+          "minShortEdgePx": {
+            "type": "integer",
+            "minimum": 800,
+            "description": "Declared raster source short edge in pixels. Role-specific higher floors are enforced by the semantic validator."
+          },
+          "minDisplayDpr": {
+            "type": "number",
+            "minimum": 2,
+            "description": "Minimum native source pixels per rendered CSS pixel; at least 2x."
           }
         }
       },
