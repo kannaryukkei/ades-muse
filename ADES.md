@@ -82,7 +82,7 @@ Open the built site in a real browser. Never claim rendered QA passed without a 
 
 **Commercial gates first (`npm run qa:commercial`, `scripts/qa-commercial.mjs`):** the hero evidence text is present in the render; the hero element count is within the contract's crowding budget at 1440px and at 390px; every section's visible word count is within the contract's cap; the primary CTA appears in the hero; the hero contains a visual. A build that fails these does not proceed to form QA — a weak hero cannot be saved by a perfect form.
 
-**Technical gates second (`npm run qa:site`, `scripts/qa-site.mjs`).** It checks, at 320, 390, 768, 1024, 1280, and 1440 pixels:
+**Technical gates second (`npm run qa:site`, `scripts/qa-site.mjs`).** It checks, at 320, 390, 768, 1024, 1280, 1440, and 1920 pixels:
 
 - Horizontal overflow (inner width against scroll width), console errors, failed requests, and unexpected external requests.
 - That every image actually loaded.
