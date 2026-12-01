@@ -48,3 +48,22 @@ Nothing breaks. The ARUS project (`kannaryukkei/ades-experiment-website`) keeps 
 3. Commercial QA: teach `qa-commercial.mjs` to read v2.1 (CTA lives in `hero.primaryCTA` in v2 — resolve the field mapping explicitly, do not guess).
 4. Migrate one example (Roda Pagi) to v2.1 as proof: contract + commercial + rendered QA all green, same site, no visual change.
 5. CHANGELOG v2.1.0 entry, GPT pack update, `package.json` version bump — only after step 4 is green.
+
+## Addendum — v2.2 is now canonical (2026-12-02)
+
+Owner decision 2026-12-02 ~06:02 WIB: "bebas pakai CDN apa aja asal ada
+fallback" — any CDN allowed, as long as there is a fallback. Implemented
+as ADES-Muse v2.2.0 the same day (see
+`docs/decisions/2026-12-02-cdn-fallback.md` and
+`docs/v2.2/validator-design.md`):
+
+- **v2.2 is canonical for new projects.** New contracts record
+  `schemaVersion: 2.2` (28 required fields — the v2.1 list + the
+  required `external` object; validator runs 245 checks).
+- **v2.1 and v1.2 stay supported/frozen** — their validator branches
+  are byte-identical and still pass their frozen contracts (v2.1 Roda
+  238/238, v1.2 Roda 173/173). Do not write new v2.1 or v1.2 contracts.
+- **v2 stays draft/experimental, not for new projects.**
+- The v2.1 scope above is complete and closed: v2.1.0 shipped
+  2026-12-02, Roda Pagi migrated to it and passed green, and then to
+  v2.2 the same day (same site, no visual change).
