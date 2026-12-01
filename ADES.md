@@ -94,7 +94,7 @@ Synthesize the research in the existing brief or active review:
 
 Keep concise URLs and evidence notes. Separate observation, interpretation, and design implication. Borrow principles, not page layouts, copy, or assets. Do not create a separate research database or documentation layer.
 
-## 5. Taste calibration and creative direction
+## 5. Taste calibration, creative direction, and Visual Contract
 
 Do not treat taste as a generic prompt or a checklist. Make judgement explicit and independent of the current client website, grounded in strong external work and the project's commercial purpose.
 
@@ -110,6 +110,26 @@ Make decisive **Keep / Reject / Push** judgements. Explain what is already stron
 
 Do not copy references. Translate the principles through the client's identity, content, assets, and visitor task.
 
+### Create the Visual Contract
+
+Write the one-page Visual Contract in the target website repository before implementation. Use `schemas/visual-contract.schema.json`. It must cover:
+- Thesis, feeling, visitor job, primary action, must-not-do, and hardest constraint.
+- Palette tokens and every text contrast ratio against the background as rendered.
+- Type scale, at most two font families, body text at least 15px, informative labels at least 11px.
+- Independent desktop and mobile hero compositions; mobile is not merely a stacked desktop layout.
+- One named visual idea and purpose for every major section.
+- Spacing rules, minimum 16px side gutter at 390px and below, and maximum line length.
+- A purposeful visual asset plan: what each important image communicates, source and rights, crop, responsive treatment, and loading behaviour.
+- A functional interaction inventory: each visible control/action, trigger, expected result/state, and mobile behaviour.
+- Responsive behaviour by section: desktop/mobile composition, navigation changes, stacking/reordering, image crops, and overflow constraints.
+- Reduced-motion treatment.
+- Ban list, anti-default statement, one aesthetic risk, and one signature element.
+
+Run contract validation with `scripts/qa-creative-contract.mjs`. If the Lead cannot run it locally, give the operator the exact command only when the contract is ready for validation.
+
+### Approval gate 2 — Visual Contract
+
+Present the direction and contract in plain language. Explain the material trade-offs, the bold design decision, and the main aesthetic risk. Wait for explicit approval before building. Record approver, date, and contract version in the project brief.
 ## 6. Build a complete, usable first version
 
 The Lead owns implementation and should use available repository tools to make the changes directly. The target is the client's website repository, never the ADES-Muse tooling repository unless the task is explicitly an ADES-Muse product improvement.
