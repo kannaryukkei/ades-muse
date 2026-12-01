@@ -1,5 +1,5 @@
 {
-  "description": "ADES-Muse v1 — one AI Lead, one brief, one approved direction, one AI review, and human-led website refinement with a machine-checkable Visual Contract and rendered QA. Free, no API keys, no paid services.",
+  "description": "ADES-Muse v1 — one AI Lead, one brief, one approved direction, broad external taste calibration, and human-directed benchmark-led website refinement with a machine-checkable Visual Contract and rendered QA. Free, no API keys, no paid services.",
   "devDependencies": {
     "axe-core": "4.14.1",
     "playwright": "1.65.1"
