@@ -1,6 +1,7 @@
 {
   "tool": "qa-commercial.mjs",
-  "schemaVersion": "1.2",
+  "schemaVersion": 2.1,
+  "ctaSource": "hero.primaryCTA.label",
   "rendered": true,
   "renderError": null,
   "checks": [
@@ -20,9 +21,9 @@
       "detail": "7 visible hero elements at 390px"
     },
     {
-      "name": "section \"hero\" word count 49 <= maxWordsPerSection 160",
+      "name": "section \"hero\" word count 48 <= maxWordsPerSection 160",
       "ok": true,
-      "detail": "49 words"
+      "detail": "48 words"
     },
     {
       "name": "section \"services\" word count 105 <= maxWordsPerSection 160",
@@ -52,7 +53,7 @@
     {
       "name": "primary CTA text appears in the rendered hero",
       "ok": true,
-      "detail": "\"Booking servis\""
+      "detail": "\"Booking servis\" (from hero.primaryCTA.label)"
     },
     {
       "name": "hero contains a visual (img / svg / picture / figure / video)",
@@ -63,8 +64,13 @@
       "name": "rendered .reveal count 21 == motion.revealCount 21",
       "ok": true,
       "detail": "21 .reveal elements in the render"
+    },
+    {
+      "name": "hero renders the declared hero asset (workshop.jpg)",
+      "ok": true,
+      "detail": "hero img src ends with \"workshop.jpg\""
     }
   ],
-  "passed": 12,
-  "total": 12
+  "passed": 13,
+  "total": 13
 }
