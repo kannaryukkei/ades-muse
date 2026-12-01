@@ -1,0 +1,277 @@
+{
+  "aestheticRisk": "A dark-dominant bakery site — bakery convention is warm and light, and a dark page risks feeling cold, closed, or premium in the wrong way. Justified because the dark pine field makes the amber 'oven glow' and the prices legible at a glance, which is exactly the commercial job (price transparency + opening time), and the paper menu and form bands restore warmth where sustained reading matters. Mitigation: if the owner finds it cold, the fix is a paper band, not a new direction. Critique 2026-12-01 confirmed the trade-off: the poster reads colder than a warm bakery and the first viewport has no product visual — the sunrise dome is the morning cue. If the owner wants warmth, the fix is one warm visual, not a new direction.",
+  "antiDefault": {
+    "genericDefault": "Cream paper page, Georgia serif headline with an italic accent word ('pagi di Braga'), two-column hero with text on the left and a small SVG illustration on the right, prices in a dotted-leader ledger or a card grid, rust/terracotta accents, numbered 01–04 sections.",
+    "whatChanged": "Dark pine is the dominant field (cream is now only a secondary band); display type is system-ui 800/900 uppercase with tight tracking and no serif anywhere; the hero is a full-bleed typographic field built around a giant amber 07.00 numeral and a running price ticker, with no two-column split; the menu is a paper price-board with giant price numerals and heavy rules; steps are a numbered rule-strip; the accent is oven-glow amber on dark green, not rust on cream."
+  },
+  "banList": [
+    "Cream-paper dominant page field",
+    "Georgia or any serif display type",
+    "Two-column hero split (text left / illustration right)",
+    "Card grids for menu, steps, or hours",
+    "Dotted-leader price ledger",
+    "Terracotta / rust as the dominant accent",
+    "Generic AI-default fingerprints: all-caps eyebrow + middle-dot meta line, numbered 01/02/03 markers on non-sequences, fade-and-slide on every section, italic accent word in the headline",
+    "Any invented commercial fact (tax-included, invented pickup windows, scarcity claims without a source)",
+    "Testimonials, ratings, WhatsApp number, photos of a real business, extra services"
+  ],
+  "brief": "Fictional artisan bakery & café, Bandung. Jl. Braga No. 27. Tue–Sun 07.00–18.00, closed Monday. Dine-in 24 seats, no delivery, pickup only. Pre-order same-day before 10.00. Same brief as the 2026-12-01 audit benchmark, so the demo is comparable.",
+  "feeling": "Early morning, warm oven glow in the dark — urgent, honest, awake.",
+  "hardestConstraint": "Break the AI-default cluster (cream + brown + rust + Georgia serif + two-column hero + price ledger) on at least three axes while keeping every text pair at WCAG AA against its background as rendered.",
+  "cta": {
+    "placement": "Hero, in the .hero-cta row directly under the supporting copy — the primary action is visible without scrolling.",
+    "primary": "Pre-order hari ini",
+    "secondary": "Lihat menu & harga"
+  },
+  "hero": {
+    "desktopComposition": "Full-bleed dark pine field, NOT a two-column split. Giant stacked uppercase headline top-left ('ROTI HANGAT / KELUAR OVEN / 07.00'), the 07.00 numeral oversized in amber, and a fully visible amber sunrise dome (semicircle + sun circle) anchored to the hero's bottom-right corner, inside the frame — a deliberate sunrise, never clipped by the viewport edge. One line of supporting copy, a single amber CTA, and the amber price ticker strip running along the hero's bottom edge. No illustration panel on the right; the type IS the hero.",
+    "evidence": "Buka Selasa–Minggu, 07.00–18.00, Senin tutup, 24 kursi dine-in",
+    "framing": "editorial-asymmetric",
+    "maxElements": 9,
+    "mobileComposition": "Independent composition, not a stack: headline stacked full-width at the top; the 07.00 numeral as its own full-width amber band directly below; the price ticker wraps into two rows; supporting copy and CTA below; the open/closed status pill sits under the headline. The sunrise dome is hidden below 560px, so the mobile hero is type-led — a known trade-off (see aestheticRisk). Gutter 20px at 390px.",
+    "visualSubject": "Sunrise dome + sun (morning cue) — not the product. No bread or coffee visual in the first viewport (disclosed gap, see docs/baseline-score.md); the type and the 07.00 numeral are the hero."
+  },
+  "imagery": [
+    {
+      "crop": "n/a — vector, scales to container",
+      "kind": "svg",
+      "loadEvidence": "NOT VERIFIED — no live render has been run on this build; inline SVG cannot fail to load from the network, but rendered QA must still confirm it.",
+      "localFile": "Inline in index.html — zero external requests by construction",
+      "rights": "Original work, no third-party rights involved. Labelled on the page as illustrations, not photos of the business.",
+      "source": "Original inline SVG drawn for this build: (1) a fully visible amber sunrise dome + sun in the hero's bottom-right corner; (2) a small loaf mark in the header; (3) a sunrise arc in the hours section."
+    }
+  ],
+  "interactions": [
+    {
+      "expectedBehaviour": "Seven quantity steppers (0–10 per item) update the live total immediately. Name, pickup date and pickup time (07.00–18.00 select) are required. A Monday date is rejected with a visible message ('Kami tutup hari Senin — pilih hari lain') and the hero's open/closed pill must agree with the form's decision. Empty submit shows a visible error panel listing every missing field. Valid submit shows a demo-only confirmation with the order summary and total, stating plainly that no data is sent or stored. No invented facts: pickup window is exactly the opening hours 07.00–18.00.",
+      "name": "Pre-order form",
+      "purpose": "Primary conversion: build a same-day pickup order and show its total before the visitor commits.",
+      "reducedMotion": "No motion in the form. Focus moves to the error panel on failed submit; focus moves to the confirmation on success."
+    },
+    {
+      "expectedBehaviour": "A continuous amber band with pine text scrolling slowly left (CSS animation, duplicated content for a seamless loop). Pauses on hover/focus. Under prefers-reduced-motion the animation is disabled and the ticker is a static wrapped band.",
+      "name": "Price ticker",
+      "purpose": "Signature element — all seven prices visible in the hero without scrolling.",
+      "reducedMotion": "Animation disabled; static two-row band."
+    },
+    {
+      "expectedBehaviour": "Skip link 'Lewati ke konten utama' moves keyboard focus to <main id='utama' tabindex='-1'>. Visible 3px amber focus outline on all focusable elements. No trap; tab order follows the visual order.",
+      "name": "Skip link + anchor navigation",
+      "purpose": "Keyboard access to the main content and sections.",
+      "reducedMotion": "Anchor jumps are instant (scroll-behavior: auto under reduced motion)."
+    }
+  ],
+  "mustNotDo": "Never invent testimonials, ratings, a WhatsApp number, photos of a real business, extra services, or commercial facts (no tax-included claim, no invented pickup window, no scarcity claim without a source).",
+  "operatorApproval": {
+    "by": "PENDING — no operator approval obtained in this build run; the controlled brief from the 2026-12-01 audit stands in as the brief",
+    "date": "2026-12-01",
+    "version": "1.1-draft (critique round 1: quiet register, sunrise motif, single ticker)"
+  },
+  "palette": {
+    "contrast": [
+      {
+        "background": "pine #123524",
+        "backgroundAsRendered": "#123524 solid (darkest stop — no gradient)",
+        "pass": true,
+        "ratio": 11.95,
+        "size": "normal",
+        "text": "paper #F6F1E7"
+      },
+      {
+        "background": "pine #123524",
+        "backgroundAsRendered": "#123524 solid",
+        "pass": true,
+        "ratio": 11.95,
+        "size": "large (display headline)",
+        "text": "paper #F6F1E7"
+      },
+      {
+        "background": "pine #123524",
+        "backgroundAsRendered": "#123524 solid",
+        "pass": true,
+        "ratio": 7.4,
+        "size": "normal",
+        "text": "amber #F2B705"
+      },
+      {
+        "background": "pine #123524",
+        "backgroundAsRendered": "#123524 solid",
+        "pass": true,
+        "ratio": 7.4,
+        "size": "large (07.00 numeral, prices)",
+        "text": "amber #F2B705"
+      },
+      {
+        "background": "pine #123524",
+        "backgroundAsRendered": "#123524 solid",
+        "pass": true,
+        "ratio": 7.32,
+        "size": "normal",
+        "text": "sage #A9C7A8"
+      },
+      {
+        "background": "pine-soft #1B4636",
+        "backgroundAsRendered": "#1B4636 solid",
+        "pass": true,
+        "ratio": 9.44,
+        "size": "normal",
+        "text": "paper #F6F1E7"
+      },
+      {
+        "background": "pine-soft #1B4636",
+        "backgroundAsRendered": "#1B4636 solid",
+        "pass": true,
+        "ratio": 5.85,
+        "size": "normal",
+        "text": "amber #F2B705"
+      },
+      {
+        "background": "paper #F6F1E7",
+        "backgroundAsRendered": "#F6F1E7 solid",
+        "pass": true,
+        "ratio": 11.95,
+        "size": "normal",
+        "text": "pine #123524"
+      },
+      {
+        "background": "paper #F6F1E7",
+        "backgroundAsRendered": "#F6F1E7 solid",
+        "pass": true,
+        "ratio": 13.14,
+        "size": "normal",
+        "text": "ink #1C2B23"
+      },
+      {
+        "background": "paper #F6F1E7",
+        "backgroundAsRendered": "#F6F1E7 solid",
+        "pass": true,
+        "ratio": 5.55,
+        "size": "normal",
+        "text": "amber-deep #7A5C00"
+      },
+      {
+        "background": "amber #F2B705",
+        "backgroundAsRendered": "#F2B705 solid (ticker band)",
+        "pass": true,
+        "ratio": 7.4,
+        "size": "normal",
+        "text": "pine #123524"
+      },
+      {
+        "background": "pine #123524",
+        "backgroundAsRendered": "#123524 solid",
+        "pass": true,
+        "ratio": 8.93,
+        "size": "normal",
+        "text": "cream-dim #D8D2C4"
+      }
+    ],
+    "contrastNote": "All ratios computed from the hex values with the WCAG relative-luminance formula (script, not estimated). Every pair passes >=4.5:1 for normal text; the lowest is amber on pine-soft at 5.85:1. Amber #F2B705 is never used as text on paper (1.61:1 — fail); on paper, amber-deep #7A5C00 is used instead.",
+    "tokens": [
+      {
+        "hex": "#123524",
+        "name": "pine",
+        "role": "Dominant field — page background, hero, dark bands. Deep pine green, not brown, not cream."
+      },
+      {
+        "hex": "#1B4636",
+        "name": "pine-soft",
+        "role": "Secondary dark field — hours band, footer, hover states."
+      },
+      {
+        "hex": "#F6F1E7",
+        "name": "paper",
+        "role": "Text on dark fields; background of the menu and form bands (secondary field only — never the dominant page field)."
+      },
+      {
+        "hex": "#1C2B23",
+        "name": "ink",
+        "role": "Body text on paper bands."
+      },
+      {
+        "hex": "#F2B705",
+        "name": "amber",
+        "role": "Oven-glow accent — prices on dark, the price ticker band, the 07.00 numeral, Monday TUTUP. Never used as small text on paper."
+      },
+      {
+        "hex": "#7A5C00",
+        "name": "amber-deep",
+        "role": "Accent text on paper bands (small labels, rules) where amber would fail."
+      },
+      {
+        "hex": "#A9C7A8",
+        "name": "sage",
+        "role": "Secondary text on dark fields (supporting copy, captions)."
+      },
+      {
+        "hex": "#D8D2C4",
+        "name": "cream-dim",
+        "role": "Muted small text on dark fields (footer, disclaimers)."
+      }
+    ]
+  },
+  "primaryAction": "Pre-order for pickup (demo form).",
+  "project": "Kedai Roti Arunika — ADES-Muse v1 demo build",
+  "schemaVersion": 1.1,
+  "sections": [
+    {
+      "name": "Hero",
+      "purpose": "State the offer and the opening time in one glance; put all seven prices on screen before the visitor scrolls.",
+      "visualIdea": "Typographic oven-glow: giant stacked uppercase headline + oversized amber 07.00 numeral + running amber price ticker along the bottom edge. The hero sells time and price, not a picture of bread."
+    },
+    {
+      "name": "Menu & Harga",
+      "purpose": "Make every price scannable at a glance; the price numerals are the largest numbers on the page after 07.00.",
+      "visualIdea": "Price board on a paper band — NOT a card grid, NOT a dotted-leader ledger. Each item is a full-width row under a 2px pine rule: name in sentence-case bold left, one short description line, price as a large bold display numeral right (pine on paper, amber-deep for the per-unit suffix). Roti and Kopi are two groups separated by a wide amber rule. Paket Sarapan is a full-width inverted pine strip inside the paper band, amber price, paper text."
+    },
+    {
+      "name": "Cara Pre-order",
+      "purpose": "Explain the same-day pre-order journey (pilih → pesan sebelum 10.00 → kami siapkan → ambil di toko) without a card grid.",
+      "visualIdea": "Numbered rule-strip, not cards: four steps in a row joined by one continuous thick amber rule, each step headed by an oversized pine numeral (01–04) with a short sentence-case title and two lines of copy beneath. On mobile the rule turns vertical and the steps stack in sequence. A one-line closing note under the grid ('Selesai — datang ke Jl. Braga No. 27 sebelum 18.00 dan pesanan Anda sudah menunggu.') fills the section's lower field."
+    },
+    {
+      "name": "Jam & Lokasi",
+      "purpose": "Answer 'are you open now, where are you' with the same directness as the hero; the closed Monday is visible, not footnoted.",
+      "visualIdea": "Timetable on pine-soft: hours set as large tabular numerals (07.00–18.00) in paper, days in uppercase sage; the Monday row reads 'SENIN — TUTUP' in amber with the hours struck through. Address and 24 seats set as a large address block, not a card."
+    },
+    {
+      "name": "Pre-order (form)",
+      "purpose": "The primary conversion action, built as a working multi-item order with day-aware validation.",
+      "visualIdea": "Editorial two-column form on a paper band: left column is the rules in plain language (demo-only, no data sent, before 10.00, pickup only, pay at the shop) plus a compact pickup-hours timetable (Tue–Fri and Sat–Sun 07.00–18.00, Monday Tutup) so the column runs the full height of the form card; right column is the order itself — seven quantity steppers (one per menu item) with a live total in a thick pine rule box, name, date, pickup-time select (07.00–18.00 only), and a pine submit button. Errors appear as a visible list above the form, never silently."
+    },
+    {
+      "name": "Footer",
+      "purpose": "Close the page with the same price band it opened with; state the demo-only status plainly.",
+      "visualIdea": "Dark pine footer; three short columns (identity, hours, short menu) in cream-dim; the demo disclaimer in full. The price ticker appears ONCE (hero only) — no repetition above the footer, so the signature stays a signature."
+    }
+  ],
+  "signatureElement": "Pita harga berjalan — the running amber price ticker: all seven prices in one continuous band at the hero's base, pine text on amber, scrolling slowly, paused under prefers-reduced-motion. It appears once. It is the one element no other bakery site in the audit has.",
+  "spacing": {
+    "maxLineLengthChars": 68,
+    "minSideGutterNote": "20px at 320/390px (contract minimum is 16px); 24px at 768px; max-width 1120px container centred at desktop.",
+    "minSideGutterPx": 20
+  },
+  "text": {
+    "maxWordsPerSection": 160
+  },
+  "thesis": "Oven menyala sebelum matahari — the bakery is the first light on Braga: a dark pine page lit by amber oven-glow, where the time the oven opens (07.00) and the prices are the biggest things on the page.",
+  "type": {
+    "bodyMinPx": 17,
+    "families": [
+      "system-ui"
+    ],
+    "familiesNote": "One family only (max 2 allowed). NO Georgia, NO serif display anywhere. Display is system-ui at 800–900 weight, uppercase, tight tracking (-0.02em). Body is system-ui 400/500. Quiet register (added after the 2026-12-01 fresh-context critique): menu item names, step titles, form labels and stepper item names use sentence case (text-transform: none), so the display caps have something to contrast against; headings, ticker and CTAs stay uppercase.",
+    "labelMinPx": 12,
+    "scale": {
+      "basePx": 17,
+      "bodyPx": 17,
+      "display": "clamp(52px, 9vw, 110px)",
+      "h1": "clamp(44px, 8vw, 96px)",
+      "h2": "clamp(30px, 4.5vw, 44px)",
+      "labelPx": 12,
+      "ratio": 1.25,
+      "smallPx": 14
+    }
+  },
+  "visitorJob": "See the menu and prices, check hours and location, and pre-order for same-day pickup before 10.00."
+}

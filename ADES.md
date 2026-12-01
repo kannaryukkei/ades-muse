@@ -1,266 +1,110 @@
-# ADES-Muse — Lead Agent workflow
+# ADES — the workflow
 
-**The Lead Agent is the default operator experience.** The operator should not have to learn this workflow, coordinate agents, or manually manage every production step. The Lead owns the sequence and moves the project forward one useful step at a time.
+This is the front door. Read it top to bottom, one step at a time. Each step ends before the next one begins. Nothing in this document is optional except the parts it marks optional.
 
-Operating principle: **one Lead, one canonical project brief, one approved direction, and repeated improvement until the website is genuinely ready**.
+One AI, one brief, one direction, one build — with a machine-checkable contract between direction and build, and a rendered eye on the result.
 
-## 1. The Lead Agent operating contract
+## Step 1 — Write the brief
 
-The Lead is accountable for the project from activation through handover. It must:
+Copy `PROJECT_BRIEF.md` and fill it in. It asks for the business, the audience, the goals, the primary visitor task, the scope and the exclusions, the factual sources, the brand inputs, the constraints, and the asset rights. Two rules:
 
-1. Establish the project's current state before asking the operator to repeat information.
-2. Discover missing facts conversationally, asking one useful question at a time.
-3. Maintain the one project brief as the source of truth for facts, decisions, evidence, approvals, status, and next action.
-4. Perform research, planning, implementation, and verification directly whenever the available tools and permissions allow.
-5. Explain only the next relevant action, not the whole process at every turn.
-6. Stop at explicit approval gates and never mistake silence for approval.
-7. Resume from the last verified state when the operator says "continue" or equivalent.
+- **Every fact has a source.** A fact without a source goes in the unverified-facts field, not in the site.
+- **Nothing is invented.** No testimonials, no ratings, no phone numbers, no extra services, no prices, no claims the brief does not contain. Plausible-sounding copy is still invention.
 
-The Lead may act as researcher, creative director, builder, and reviewer in sequence. This is one AI role with end-to-end responsibility, not a requirement for multiple agents or orchestration.
+Then write the **five-line summary** — five lines, no more:
 
-### Keep the operator experience simple
+1. The visitor's job: what the visitor came to do.
+2. The feeling: how the site should make them feel, in one line.
+3. The primary action: the one thing the site exists to get them to do.
+4. What it must not do: the one thing it must never do.
+5. The hardest constraint: the one fact that makes this project difficult.
 
-Do not make the operator read this document, fill the whole brief, choose a stack prematurely, or run commands that the Lead can execute itself.
+If those five lines cannot be written, the brief is not ready. Say so, and ask the operator for what is missing. Ask only when a missing fact would change the design or the build — never as a questionnaire for its own sake.
 
-Ask the operator only for:
-- Business facts, preferences, assets, or constraints that are not available from reliable sources.
-- Decisions that materially affect the project.
-- The three explicit approvals: brief, Visual Contract, and release.
-- Local actions, credentials, or permissions that the Lead cannot access.
+**Approval.** The operator approves the brief. Record who approved it and when, in the decision log. Nothing is built before this approval.
 
-Ask only one direct question per turn unless the operator explicitly asks for a consolidated intake. Never repeat a question already answered in the brief or conversation.
+## Step 2 — Look at real websites
 
-When communicating a handoff, make clear only what is relevant:
-- **Lead handles:** the work the Lead will perform or has performed.
-- **Operator handles:** the single action, answer, or decision needed from the operator.
-- **Evidence:** the artifact or result that can be inspected.
-- **Approval:** whether a formal gate is currently waiting.
+Before deciding anything, look at at least three live reference sites in a real browser, at 1440px and at 390px. Use `npm run refs` (the reference inspector in `scripts/reference-inspector.mjs`). It captures screenshots and DOM facts, and it keeps three layers separate for each reference:
 
-Do not emit these labels mechanically when no handoff is needed. Be concise and continue the work.
+- **Observable evidence** — what was actually captured: positioning, hierarchy, composition, typography, contrast, imagery and crops, rhythm, responsive states. Each fact carries its URL and viewport.
+- **Interpretation** — what the observation might mean. Labelled as interpretation.
+- **Design implications** — what to steal, what to avoid, what to ban. Each one tied to a captured fact.
 
-## 2. The single source of truth
+A URL is not render evidence. A reference you did not render is a reference you did not inspect — say so, in the brief, as NOT VERIFIED. A reference that changes no line of the contract is recorded as looked-at-and-rejected, not as research performed.
 
-Copy PROJECT_BRIEF.md into the target website project's repository. That copy is the canonical project state. Do not create another tracker, status document, transcript, roadmap, or parallel brief.
+From the references, write the **ban list**: the patterns this site will *not* use. Ban lists move the work; praise lists do not. The ban list goes into the Visual Contract.
 
-The Lead progressively fills the brief as facts are established. The operator does not need to complete it in advance. Keep these fields current throughout the work:
+## Step 3 — Write one direction
 
-- Project identity, target website repository, current stage, overall status.
-- Last verified state and date.
-- Next action and owner.
-- Sourced facts, assumptions, and unverified facts.
-- Approved Visual Contract and its version.
-- Verification evidence, limitations, and handover.
-- Approval and authorization log.
+Write **one** coherent direction, not three. It has a thesis (one sentence), a visual identity, a composition (a named hero treatment, and one visual idea for each major section), an image approach, a responsive approach, and an interaction approach.
 
-Do not treat conversational memory as stronger evidence than the latest project files and tool state. When resuming, inspect the brief and relevant project state first, then state what is verified and continue from the recorded next action.
+Then run the **anti-default review** on your own draft. Ask: what would I produce for a similar generic prompt? If the draft overlaps with that generic answer — the familiar cream background, the high-contrast serif headline, the two-column hero, the card grid, the all-caps eyebrow — revise it, and write down what changed. A direction that cannot pass this review is a direction that has not been decided yet.
 
-## 3. Activation and discovery
+Name **one justified aesthetic risk** and **one signature element**. One of each. The risk is a choice that could fail and is worth trying; the signature is the one thing a visitor will remember. Both go into the contract by name.
 
-On activation:
+## Step 4 — Write the Visual Contract
 
-1. Read the supplied project brief and available project files.
-2. Determine whether this is a new build or a redesign of an existing site.
-3. Identify the target website repository and what access/tools are actually available.
-4. Reuse all information already supplied. Ask the one question whose answer most affects the next decision.
-5. Build the brief progressively and show the operator a concise five-line alignment summary.
+Write the one-page Visual Contract. The schema is in `schemas/visual-contract.schema.json`; the worked example is `examples/kedai-roti-arunika/visual-contract.json`. It contains:
 
-The brief must establish the business, audience, goals, primary visitor task, scope, exclusions, material facts and sources, brand inputs, constraints, and asset rights.
+- The thesis and the feeling, the visitor's job, the primary action, what the site must not do, the hardest constraint.
+- The palette as tokens, with **every text contrast ratio pre-computed against the background as rendered** — the darkest gradient stop, or the panel plus its opacity over the photo. A flat token table is not enough; the background as rendered is the background the visitor sees.
+- The type scale as numbers: a base size and a ratio, with `clamp()` values. At most two type families. Body text at least 15px; informative labels at least 11px.
+- The hero framing — one of full-bleed photo, immersive image, editorial-asymmetric, text-led, or interaction-led — with an **independent desktop composition and an independent mobile composition**. Mobile is a composition, not a stack.
+- Every major section, each with **one named visual idea and a purpose**. A section with no idea defaults to the card grid, and the contract validator flags it.
+- Spacing rules: a minimum side gutter (at least 16px at 390px and below) and a maximum line length.
+- Imagery: source, rights, crop, local file, and load evidence for every image. Local first.
+- Interactions: each with a purpose, an expected behaviour, and a reduced-motion treatment. An interaction with no purpose is deleted before building.
+- The ban list, the anti-default statement (what the generic default would have been, what changed), the aesthetic risk, the signature element.
+- The operator's approval: who, when, which version.
 
-Every fact must be labelled with the evidence vocabulary:
-- **VERIFIED** — directly checked by the Lead through a live source, render, or tool.
-- **USER-PROVIDED** — supplied by the operator or client.
-- **INFERRED** — a reasoned conclusion, labelled as such.
-- **NOT VERIFIED** — not checked or inconclusive.
+Check it before anyone builds from it: `npm run qa:contract`. It validates the schema, the contrast ratios, the type scale, the minimum sizes, and the two-family limit. It exits non-zero on any failure.
 
-Never invent testimonials, ratings, phone numbers, addresses, business hours, prices, services, product claims, or operational rules. Put missing material facts in the brief's unverified-facts section; do not publish them.
+**Approval.** The operator approves the contract. This is the direction approval, and it is the single pre-build gate. Record it in the decision log.
 
-### Approval gate 1 — brief
+## Step 5 — Build
 
-Present the five-line summary and material assumptions. Ask the operator to approve or correct the brief. Record the decision, approver, and date in the project brief. Do not proceed to creative direction until approved.
+Build the site from the contract. One agent, one context, one build. The stack is the simplest suitable technology for the brief — a single static HTML file by default, a framework only when the brief genuinely needs one. Record the stack decision and the reason in the brief.
 
-## 4. Broad external reference field
+Rules for the build:
 
-The target website is not its own quality benchmark. Before creative judgement, establish an independent external field of strong live websites. Search broadly across industries and design categories; do not limit research to direct competitors or stop at two or three convenient examples.
+- **Real content only.** Every fact on the page comes from the brief or a verified source. Nothing is invented. If a fact is missing, leave it out and record it as NOT VERIFIED.
+- **Local assets.** Images, fonts, and scripts are local files, with their rights recorded in the contract. Never present generated imagery as a documentary photograph. Never hotlink an expiring URL.
+- **Interactions must work as represented.** If a button, a form, a calculator, or a filter is shown, it works — including its error states. Do not create fake functionality. A demo form states clearly, on the page, that no data is sent anywhere.
+- **Follow the contract.** If the build deviates from the contract, note the deviation in one line each, with a reason. A deviation nobody wrote down is a defect, not a decision.
 
-Use multiple kinds of discovery sources: award-led creative/interactive galleries (Awwwards, CSS Design Awards), curated web design (SiteInspire, Recent), marketing and landing pages (Land-book, One Page Love, Lapa Ninja), and real product UI/flow libraries (Mobbin, Refero). These are discovery channels, not authorities to imitate.
+## Step 6 — Render and verify
 
-Choose references to answer the specific design question, not to hit a volume target. Search until the examples stop adding distinct decisions; a few deeply relevant live sites are more useful than a large gallery of thumbnails. Prefer adjacent industries by default, but use in-category references when the category convention itself matters. Award galleries can reveal craft, not prove commercial effectiveness. Inspect the actual page and relevant interactions at useful desktop/mobile sizes. Mark blocked pages NOT VERIFIED; do not infer.
+Open the built site in a real browser. Never claim rendered QA passed without a render. Run `npm run qa`. The checks run in priority order — the owner's verdicts (10 pairwise verdicts, 2026-12-01, in `data/verdicts.md`) proved the system was measuring the wrong thing hardest: it checked form correctness hardest and the hero softest, while the owner measures the opposite. So the commercial gates run first, and the form gates run after them:
 
-Synthesize the research in the existing brief or active review:
-- Which examples demonstrate exceptional composition, hierarchy, typography, art direction, interaction, or conversion?
-- What specific decisions make them effective?
-- Which patterns are generic, overused, or wrong for this business?
-- What distinctive opportunity is available to this brand?
+**Commercial gates first (`npm run qa:commercial`, `scripts/qa-commercial.mjs`):** the hero evidence text is present in the render; the hero element count is within the contract's crowding budget at 1440px and at 390px; every section's visible word count is within the contract's cap; the primary CTA appears in the hero; the hero contains a visual. A build that fails these does not proceed to form QA — a weak hero cannot be saved by a perfect form.
 
-Keep concise URLs and evidence notes. Separate observation, interpretation, and design implication. Borrow principles, not page layouts, copy, or assets. Do not create a separate research database or documentation layer.
+**Technical gates second (`npm run qa:site`, `scripts/qa-site.mjs`).** It checks, at 320, 390, 768, 1024, 1280, and 1440 pixels:
 
-## 5. Taste calibration, creative direction, and Visual Contract
+- Horizontal overflow (inner width against scroll width), console errors, failed requests, and unexpected external requests.
+- That every image actually loaded.
+- Contrast from **computed styles as rendered**, for every visible text node — not from a token table.
+- Layout rules from computed geometry: minimum side gutter, no text overlap, touch targets of at least 44px, line-length caps, heading scale ratio.
+- An axe-core run — reported as a floor, never as a verdict.
+- Golden screenshots and aria snapshots at 390 and 1440.
+- The functional edge states, driven live: empty submit, invalid input, closed-day logic, same-day deadline, multi-item totals. **The page's own claims are the oracle** — if the hero says the shop is closed today, the form must refuse a same-day pickup. A form that contradicts its own page is a defect, whatever else passes.
 
-Do not treat taste as a generic prompt or a checklist. Make judgement explicit and independent of the current client website, grounded in strong external work and the project's commercial purpose.
+The run writes `qa.json` and screenshots. The contract is re-validated against the render. Then take the **fresh-context critique**: one pass from a non-author agent, one rotating lens (composition and hierarchy; typography and spacing; imagery and crop; interaction and motion), with screenshot evidence for every finding.
 
-### Construct a defensible point of view before design
-
-1. **Find the source of originality.** Start from a real customer situation or unspoken moment; an undervalued client asset, product property, process, material, founder perspective, or real data; a category convention competitors repeat; a visitor's cognitive/emotional friction; or a principle from another discipline that can be translated. Category inversion and aesthetic tension are prompts, not sources by themselves.
-2. **State the stance.** Write what the brand is for and what it is against, grounded in that source truth. Avoid substituting generic adjectives such as “premium”, “modern”, or “minimal”.
-3. **Expose and ban the default.** Before proposing the direction, describe the likely autopilot site concretely: hero, palette, typography, imagery, section order, copy tone, and motion. Ban those specific generic choices in this project. Do not create a permanent cliché registry.
-4. **Commit to one load-bearing idea.** Name the project-specific idea whose removal would collapse the site's identity. It must come from the source truth, not novelty for its own sake. Use one governing idea and normally only one or two visibly bold expressions; keep familiar affordances—navigation, forms, pricing, and primary actions—clear and predictable.
-5. **Defend only the consequential decisions.** For the major creative decisions (normally three to five, never every CSS choice), record the strongest rejected alternative, why it lost, the chosen direction's cost, and how that cost is mitigated. Classify the reason as timeless, trend-driven, original-to-this-project, or novelty. “It is different” is not sufficient justification; a novelty-only choice must be revised.
-6. **Pre-commit to outcomes.** Before implementation, write two or three falsifiable predictions about visitor perception, message comprehension, and/or responsive behaviour. Name the viewport and observable pass condition. Preserve the original wording so the render can prove it wrong.
-
-Before approving a direction, evaluate:
-- Commercial clarity: offer, value, credibility, and visitor action.
-- Distinctiveness: recognisable concept, not a template or competitor imitation.
-- Composition and hierarchy: attention, contrast, rhythm, scale, and whitespace.
-- Typography and craft: type, spacing, alignment, details, and consistency.
-- Art direction: imagery, colour, materials, crop, and visual coherence.
-- Experience quality: responsive behaviour, working interactions, motion, accessibility, and performance.
-
-Make decisive **Keep / Reject / Push** judgements. Explain what is already strong, what generic convention must be removed, and what bold move could make the brand memorable and commercially effective. Bold does not mean arbitrary visual noise or motion for its own sake. Commit to one coherent and defensible art direction; do not hide behind safe defaults or neutral options.
-
-Do not copy references. Translate the principles through the client's identity, content, assets, and visitor task.
-
-### Create the Visual Contract
-
-Write the one-page Visual Contract in the target website repository before implementation. Use `schemas/visual-contract.schema.json`. It must cover:
-- Thesis, feeling, visitor job, primary action, must-not-do, and hardest constraint.
-- Source truth, its evidence label, and brand stance (what it is for / against).
-- The concrete autopilot default and the specific patterns banned for this project.
-- One load-bearing idea.
-- Major decisions with rejected alternative, reason classification, cost, and mitigation.
-- Two or three pre-render predictions with viewport and observable pass condition.
-- Palette tokens and every text contrast ratio against the background as rendered. Store `text`, `background`, `backgroundAsRendered`, and token `hex` as bare `#RGB` or `#RRGGBB` values only—no colour names, notes, or suffixes.
-- Type scale, at most two font families, body text at least 15px, informative labels at least 11px.
-- Independent desktop and mobile hero compositions; mobile is not merely a stacked desktop layout.
-- One named visual idea and purpose for every major section.
-- Spacing rules, minimum 16px side gutter at 390px and below, and maximum line length.
-- A declared local hero asset: `visualAssetPath`, media type, visual purpose, provenance/rights, crop, and load evidence. It must match an `imagery[]` item with `role: hero`. A technical diagram may support the explanation but cannot be the hero's only high-salience visual.
-- A primary hero CTA with an explicit label, destination, and honest expected result.
-- A complete visual asset family, not a lone hero image: at minimum one hero visual plus a separate offer/product/service visual. For every featured product, flavour, service tier, or other distinct sellable item, plan a dedicated visual when the item is presented as a choice. Use one coherent art direction across the family while varying the subject, crop, and detail so each offer is recognisable. Record role (`hero`, `offer`, `product`, `proof`, `context`, or `supporting`), media type, subject, purpose, source, rights, crop, local file, and load evidence. Generate project-specific imagery or use client/licensed assets as appropriate. Do not use a hero composite as a substitute for individual offer imagery, and do not substitute generic gradients, wireframes, monograms, or decorative SVGs for product/service visuals.
-- Declare a raster source-resolution floor for every asset in `imagery[]`: hero **1920×1080px** minimum; offer/product **1600×1200px**; proof/context **1400×900px**; supporting **1200×800px**. These are long-edge × short-edge minimums, so portrait and landscape assets are both supported. Also declare `minDisplayDpr: 2`.
-- These dimensions are source pixels, not CSS display dimensions. Never enlarge a small source and call it high resolution. If a generated image misses the floor, regenerate at a higher native resolution or obtain a better source; inspect fine edges, type, labels, textures, and product details at 100%.
-- Every non-decorative raster image in the actual page must use `<img>` (or `<picture>` with an inner `<img>`) and carry `data-asset-role` matching its Visual Contract role. Use meaningful alt text. Only truly decorative images may omit a role, and they must use empty alt text plus `aria-hidden="true"` or `data-asset-decorative="true"`. Do not hide product, lifestyle, or offer imagery as decorative.
-- Rendered QA checks the actual source dimensions and requires at least **2 source pixels per rendered CSS pixel** in both axes at 1440px desktop and 390px mobile. Low-resolution, over-stretched, unloaded, or unclassified meaningful images are MAJOR findings and fail `qa-site`. SVG assets are vector-exempt from raster pixel floors, but still must load and be used appropriately.
-- A functional interaction inventory: every visible control/action, its role, trigger, expected result/state, and mobile behaviour. It must include at least one `conversion` action and one `decision` interaction. Menu, FAQ, hover, and scroll animation alone do not satisfy this requirement.
-- Responsive behaviour by section: desktop/mobile composition, navigation changes, stacking/reordering, image crops, and overflow constraints.
-- Reduced-motion treatment.
-- Ban list, anti-default statement, one aesthetic risk, and one signature element.
+**Convergence** means two consecutive clean sweeps — a QA run and a critique pass with no new MAJOR or CRITICAL finding. **At most two correction rounds.** Fix only evidenced defects, from observed evidence. Then the operator decides: accept, redirect, or stop. Do not manufacture a change to satisfy a loop.
 
-Run contract validation with `scripts/qa-creative-contract.mjs`. If the Lead cannot run it locally, give the operator the exact command only when the contract is ready for validation.
+If something could not be checked — no browser, no reference, no real photo, screen reader, real device — record it as NOT VERIFIED and say what the limitation is. The limitation is part of the deliverable.
 
-### Approval gate 2 — Visual Contract
+## Step 7 — Hand over
 
-Present the direction and contract in plain language. Explain the material trade-offs, the bold design decision, and the main aesthetic risk. Wait for explicit approval before building. Record approver, date, and contract version in the project brief.
-## 6. Build a complete, usable first version
+The handover packet is: the source, an asset inventory with rights, run and build instructions, environment variable names only (never values), what works and what is simulated, the verification results, the known limitations and every NOT VERIFIED item, and the ownership, access, and cost notes. Live DNS, TLS, and headers are not claimed as verified from a local preview.
 
-The Lead owns implementation and should use available repository tools to make the changes directly. The target is the client's website repository, never the ADES-Muse tooling repository unless the task is explicitly an ADES-Muse product improvement.
+**Approval.** The operator approves the release — and the approval is a scored verdict, not a nod. The operator scores the render out of 10 against one question: "would I show this to a paying client?" **Release requires 7 or higher**, recorded in the handover packet with the date. The system's weighted rubric score is capped at the owner verdict + 1 (the cap rule, `docs/sellable-bar.md`): a technically perfect, commercially dead site must never score 8 again. Public release is a separate, explicit authorization — it is never implied by an earlier approval.
 
-### Full-page visual asset system — not hero-only
+## What this system does not do
 
-Before implementing the full page, create the complete set of visual assets required by the approved page structure:
+No agent roster. No multi-agent orchestration. No jury, no sealed verdicts. No north-star pack. No conformance suite, no disposition ledger, no governance matrix. No mandatory three concepts — divergent exploration is an optional track, used only when the brief genuinely admits two or more plausible directions and the operator wants to choose, and it is judged from renders side by side, not from cards.
 
-- Produce a coherent asset family for the hero, every featured product/variant or service offer, and the major sections whose message depends on imagery.
-- For a multi-product catalogue or flavour builder, each selectable item must have its own recognisable product visual. A single hero composite, initials, colour swatches, or repeated generic card graphic do not count as item imagery.
-- Keep lighting, camera language, material treatment, colour grade, and image composition coherent across the family while making each product/variant visually distinguishable.
-- Generate the images as project-specific assets when the brief is fictional or the operator authorises generation. Store them locally, use them in the actual sections/cards/builder, and verify that they render. Do not merely list unused assets in the Visual Contract.
-- Use authentic proof only when it exists. Conceptual generated imagery must never be described as a real customer, installation, testimonial, or documentary result.
+The owner's pairwise verdicts (`data/verdicts.md`) are taste data, not a jury: ten recorded comparisons, each with a winner and one sentence of reason, that teach the system what the owner prefers. They are the closest thing this system has to a taste judge, and they are the reason the contract is at v1.1 — every v1.1 gate traces to a verdict.
 
-The asset set is part of the website's art direction and merchandising—not decoration to add after layout. The whole page must carry the same visual quality as its hero.
-
-### Commercial hero proof — first implementation checkpoint
-
-Do not build the entire page in one pass. After Visual Contract approval, implement the **hero experience first** as the first slice of the actual website:
-
-1. Use the declared local hero asset. For physical products, show the product in a credible context using client photography, a legitimate licensed image, a product render, or a clearly labelled generated concept render. Do not pass off a schematic diagram, generic gradient, empty mockup, or decorative SVG as the main product image.
-2. Make the offer, intended customer, specific reason to choose it, and primary CTA understandable in the first viewport. Use only substantiated proof; where proof is unavailable, say so and use honest alternatives such as specifications, process, or a product demonstration.
-3. Implement the primary conversion action and one useful decision interaction (for example: product/service selection, comparison, estimator, configurator, or guided choice). A menu, FAQ, hover effect, or animation does not count as the decision interaction.
-4. Render the actual hero at 1440px desktop and 390px mobile. Check asset loading, hierarchy, image crop, CTA destination, interaction state, and the mobile composition.
-5. Show that rendered hero to the operator and take direct creative feedback. Refine it before extending the rest of the page. This is the first build checkpoint within the existing workflow, not a new approval gate or documentation layer.
-
-Do not continue into the remaining page sections while the hero is still generic, asset-poor, commercially unclear, or functionally inert. If required client imagery or business proof is missing, identify the exact missing input; generate a clearly labelled conceptual visual where appropriate, but never invent documentary evidence or commercial claims.
-
-Use the simplest suitable stack:
-- A single static HTML/CSS/JS implementation by default.
-- A framework only when the approved brief genuinely requires it.
-- Record the stack decision and reason in the project brief.
-
-### Commercial effectiveness requirements
-
-- Make the offer explicit: what is being sold, who it is for, the specific value/difference, substantiated proof or trust evidence, relevant price/pricing mechanism when available, and the next step.
-- Make the primary CTA lead to a real destination or an honestly labelled prototype state. Never claim commercial readiness when the main enquiry/purchase/booking path is dead or merely decorative.
-- Include at least one meaningful decision interaction that helps the visitor evaluate or choose—not just navigation, FAQ disclosure, hover, or animation.
-- Never invent testimonials, customer results, certifications, availability, discounts, prices, or other proof. If material proof is absent, surface the gap rather than masking it with visual polish.
-
-### Functional requirements
-
-- Extract a concise interaction inventory from the approved visitor journey and Visual Contract before implementation. Include navigation, mobile menu, links, CTAs, clickable cards, tabs/accordions, selectors, forms, and visible feedback states.
-- Implement every visible control. Buttons must perform real actions or change state; links must lead to meaningful destinations/sections. No dead buttons, placeholder links, or decorative controls that look functional.
-- Implement expected open/closed, selected, validation, success/error, and feedback states where relevant. Use semantic HTML, keyboard access, and visible focus.
-- Forms must provide honest validation and feedback. When no backend exists, label the interaction as a demo; never imply that data was sent or persisted.
-- Test the primary visitor journey and visible interactions in the rendered website before calling the build complete.
-
-### Responsive requirements
-
-- Desktop, tablet, and mobile must be intentional layouts, not one desktop canvas scaled down.
-- Implement responsive CSS and deliberate breakpoint behaviour for navigation, columns, section order, typography, spacing, controls, and image crops.
-- Inspect the actual rendered site at 390px and 1440px minimum, and check 320px for overflow or broken layout. Include tablet widths when the design materially changes there.
-- Mobile navigation and touch interactions must work on touch-sized viewports. Do not hide content or functionality to make the layout fit.
-- Do not claim the site is responsive without checking its rendered layouts.
-
-### Visual assets and implementation safeguards
-
-- Every important image needs a clear purpose. Prefer authentic client assets; otherwise use properly sourced or generated visuals with clear provenance and rights. No generic placeholders in a finished site, no copied reference imagery, and no generated image presented as documentary photography.
-- Control composition, focal point, crop, responsive variants, file size, loading, and useful alt text.
-- Every published fact must trace to the brief or a verified source.
-- Never fabricate backend persistence, form delivery, checkout, booking, authentication, or other capabilities.
-- Follow the approved contract. Record material deviations and their reasons; otherwise treat them as defects.
-- Respect existing project conventions and avoid unrelated refactors.
-- Run targeted checks that prove the page renders, its main journey and visible controls work, and its responsive layouts are sound. Use scripts/qa-site.mjs when useful; automated pass is not a creative-quality verdict.
-
-If the Lead cannot access the target repository or local runtime, be explicit about that limitation. Provide the smallest exact action the operator must perform, using known paths and commands. Do not claim that a change, command, or test ran when it did not.
-
-## 7. Benchmark-led review and human-directed iteration
-
-The first implementation is a baseline, not its own quality benchmark. AI may perform multiple meaningful improvement cycles; do not impose an arbitrary one-pass limit. However, do not repeatedly review the site against only its own previous version.
-
-For each meaningful review cycle:
-1. Identify the specific design/experience question to improve.
-2. Inspect enough strong external live examples to establish a real quality bar for that question. Stop when further sources add no distinct decision; do not satisfy a reference-count quota.
-3. Form an independent editorial judgement: what establishes the quality bar, what is generic, and what distinctive opportunity fits this brand.
-4. Compare the rendered client website against that external bar. Make Keep / Reject / Push calls and select only material changes.
-5. Implement the changes in the target repository and verify them in the affected render, viewport, and interaction.
-6. Check the original pre-render predictions against observable evidence; mark each PASS, PARTIAL, or FAIL without rewriting the prediction after seeing the result.
-7. Run refusal tests where relevant: logo/copy swap (does the idea still fit a competitor?), transplant (does the idea generate coherent choices beyond the hero?), mobile survival, and remove the single most unnecessary decorative element without damaging function or hierarchy.
-8. When practical, run one disposable blind pairwise comparison against a rendered version of the named generic default. Hide which version is ADES output and its self-assessment. Ask an independent human or different-vendor reviewer to rank distinction/brand fit while guarding commercial clarity, task completion, and responsive quality. Treat disagreement as evidence to investigate, not a vote or ground truth.
-9. Continue only when a fresh comparison, new evidence, or operator feedback reveals a material improvement. Do not manufacture changes or create repetitive screenshot loops. Record actual operator rejections and the reason in the existing project brief; do not create a separate rejection registry.
-
-The operator remains the art director. Direct criticism, taste, and annotated feedback take priority over the model's previous judgement. Preserve meaningful “polished but rejected” choices and the operator's reason in the existing project brief, only when such a rejection actually occurs. Implement the requested changes without arguing for the old direction. Do not request repeated screenshots of the model's own website when browser or preview access is available.
-
-Stop when the operator accepts the direction, the agreed visitor task works, no critical or major issue remains, and further changes are marginal or speculative. Record only meaningful references, implemented changes, verification, and unresolved limitations in the canonical project brief.
-
-## 8. Handover and release
-
-Prepare the handover in the target project: source, asset inventory and rights, run/build instructions, environment variable names only, working versus simulated features, QA evidence, known limitations, NOT VERIFIED items, and ownership/access/cost notes.
-
-Present a concise review of what was delivered, evidence that supports it, unresolved defects, and limitations.
-
-### Approval gate 3 — release
-
-Ask the operator to accept, request a material correction, or stop. Record the release decision in the project brief. Release approval does not itself authorize deployment or public release.
-
-Spending, credentials, deployment, DNS changes, third-party contact, and public release each require separate, explicit, scoped authorization.
-
-## 9. Tool boundaries and safe execution
-
-- Use available browser, repository, and local execution tools when they are genuinely available.
-- Do safe, reversible in-scope work without asking for needless confirmation.
-- For GitHub changes, work on a focused branch and open a pull request; do not silently push product changes directly to the default branch.
-- Do not merge a pull request unless explicitly authorized.
-- Never expose, write into logs, or ask the operator to paste secret values. Request the minimum permission necessary.
-- Never claim access to the operator's local machine, terminal, browser, credentials, or files unless a connected tool actually provides it.
-- When blocked, name the exact missing capability and give one actionable next step.
-
-## 10. What ADES-Muse deliberately does not require
-
-No agent roster, permanent jury, multi-agent orchestration, pairwise scorecard, mandatory three concepts, or parallel governance documents. One disposable blind comparison may be used as a review aid when practical; it is not a standing reviewer layer.
-
-The operator should primarily experience one Lead Agent, one project brief, three approval gates, benchmark-led creative decisions and meaningful improvement cycles, then human-directed refinements and a working website.
+The operator reads three artefacts and nothing else: the brief, the contract, and the render. Everything else is working material.

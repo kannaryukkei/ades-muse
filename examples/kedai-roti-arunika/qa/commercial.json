@@ -1,0 +1,60 @@
+{
+  "tool": "qa-commercial.mjs",
+  "schemaVersion": "1.1",
+  "rendered": true,
+  "renderError": null,
+  "checks": [
+    {
+      "name": "hero evidence text appears in the rendered hero",
+      "ok": true,
+      "detail": "\"Buka Selasa–Minggu, 07.00–18.00, Senin tutup, 24 kursi dine-in\""
+    },
+    {
+      "name": "hero element count 9 <= maxElements 9 (1440px)",
+      "ok": true,
+      "detail": "9 visible hero elements at 1440px"
+    },
+    {
+      "name": "hero element count 8 <= maxElements 9 (390px)",
+      "ok": true,
+      "detail": "8 visible hero elements at 390px"
+    },
+    {
+      "name": "section \"hero\" word count 63 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "63 words"
+    },
+    {
+      "name": "section \"menu\" word count 139 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "139 words"
+    },
+    {
+      "name": "section \"steps\" word count 94 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "94 words"
+    },
+    {
+      "name": "section \"hours\" word count 81 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "81 words"
+    },
+    {
+      "name": "section \"order\" word count 153 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "153 words"
+    },
+    {
+      "name": "primary CTA text appears in the rendered hero",
+      "ok": true,
+      "detail": "\"Pre-order hari ini\""
+    },
+    {
+      "name": "hero contains a visual (img / svg / picture / figure / video)",
+      "ok": true,
+      "detail": "visual present in hero"
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}

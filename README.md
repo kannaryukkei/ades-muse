@@ -71,21 +71,24 @@ README.md                              — this file
 ADES.md                                — the operator-facing workflow (start here)
 PROJECT_BRIEF.md                       — brief + intake template
 LICENSE                                — MIT
-package.json                           — scripts: qa, qa:contract, qa:site, refs, test
-schemas/visual-contract.schema.json    — Visual Contract schema v1
+package.json                           — scripts: qa, qa:contract, qa:site, qa:commercial, refs, test
+CHANGELOG.md                           — version history (v1.1.0: verdict-driven commercial gates)
+schemas/visual-contract.schema.json    — Visual Contract schema v1.1
 scripts/qa-creative-contract.mjs       — validates a contract JSON (no extra deps)
 scripts/qa-site.mjs                    — Playwright QA for a built site
+scripts/qa-commercial.mjs              — rendered commercial QA: hero evidence, hero budget, text cap, CTA, hero visual
 scripts/reference-inspector.mjs        — Playwright reference capture (bounded)
 docs/what-ten-looks-like.md            — what 10/10 looks like, per dimension
 docs/benchmark-protocol.md             — controlled benchmark protocol
-.github/workflows/ades-quality.yml     — CI (Node 24, npm ci, qa:contract, qa:site on demo)
+docs/reference-library.md              — 20 real sites, opened live: steal / avoid / ban per site
+.github/workflows/ades-quality.yml     — CI (Node 24, npm ci, qa:contract, qa:site, qa:commercial on demo)
 gpt/ADES-MUSE-GPT.md                   — the whole system in one file, written to be run by an AI in a chat (ChatGPT, Claude, …)
-gpt/AB-TEST-GPT.md                     — A/B test: GPT alone vs GPT + ADES-Muse, same brief, same rubric
+gpt/AB-TEST-GPT.md                     — A/B test: GPT alone vs GPT + ADES-Muse — SKIPPED by owner decision, preserved
 gpt/CRITIQUE-GPT.md                    — independent-critic prompt: judge the demo blind, without the pack or the self-score
 gpt/eval/                              — blind-scoring kit for the Roda Pagi test (Sunday-patched QA + keyboard/fact checks + sealed-key runner)
 docs/sellable-bar.md                   — the sellable bar: 5 checks + the cap rule (owner verdict + 1)
 docs/baseline-score.md                 — the demo re-scored against the sellable bar (rubric 6.23, reportable 4/10)
-data/verdicts.md                       — owner pairwise verdicts: 10 pairs, 0 recorded so far
+data/verdicts.md                       — owner pairwise verdicts: 10 pairs, 10 recorded + synthesis
 examples/kedai-roti-arunika/           — demo project: visual-contract.json, index.html, qa/
 ```
 
