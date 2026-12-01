@@ -16,7 +16,28 @@
  *
  * What it checks (all at widths 320 / 390 / 768 / 1024 / 1280 / 1440):
  *   - horizontal overflow (innerWidth vs scrollWidth), console errors,
- *     failed requests, external requests (anything not the local file)
+ *     failed requests, external requests (anything not the local file).
+ *     External requests are RECORDED, not findings: since v2.2 (owner
+ *     decision 2026-12-02, "bebas pakai CDN apa aja asal ada fallback")
+ *     any CDN is allowed, declared in the contract with a fallback.
+ *     Declaration + fallback are the validator's job; this script only
+ *     records what the render actually requested. A FAILED external
+ *     request is still MAJOR — a CDN that 404s still fails.
+ *   - blocked-external run (v2.2): the same page re-loaded at 1440px and
+ *     390px with every http(s) request aborted (file:/data:/blob: still
+ *     allowed). The hero must stay visible, the form (if the normal run
+ *     had one) must stay present and visible, with no page/console errors
+ *     and no overflow. A site that dies when the CDN dies FAILS. Results
+ *     in report.blockedExternal; local fallback requests are recorded by
+ *     basename only (qa-site does NOT read the contract — the validator
+ *     owns matching basenames to declared fallbacks). Amendment
+ *     (2026-12-02, verified live): the harness's own route.abort() calls
+ *     surface in the console as "Failed to load resource: net::ERR_FAILED"
+ *     for every aborted request, so the blocked run IGNORES console errors
+ *     starting with "Failed to load resource" — without this filter no CDN
+ *     page could ever pass, however good its fallback is. Genuine page
+ *     failures still surface via pageerror events, page-authored
+ *     console.error() calls, and the normal sweep's failed-request check.
  *   - every <img> / inline-SVG image actually loaded (naturalWidth > 0)
  *   - contrast of every visible text node from COMPUTED styles against its
  *     effective background AS RENDERED (see effectiveBackground() below)
@@ -40,8 +61,8 @@
  *
  * Graceful degradation: if Chromium cannot launch (missing browser binary,
  * no display in a headless environment, sandbox failure), the script does
- * NOT fake a render. It runs static checks only (index.html exists, zero
- * external references by text scan, form presence), writes qa.json with
+ * NOT fake a render. It runs static checks only (index.html exists,
+ * external references recorded by text scan, form presence), writes qa.json with
  * rendered: false and every rendered check NOT_VERIFIED, prints the exact
  * error, and exits 1.
  *
@@ -366,13 +387,17 @@ const report = {
   layout: { gutter: {}, overlaps: [], touchTargets: [], lineLength: [] },
   axe: { violations: [], error: null },
   form: { present: false, steps: [] },
+  blockedExternal: null,
   findings: [],
   summary: {},
 };
 
 function staticChecks() {
-  // What can be checked without a browser: file exists, zero external
-  // references by text scan, form presence. Nothing rendered is claimed.
+  // What can be checked without a browser: file exists, external
+  // references RECORDED by text scan, form presence. Nothing rendered is
+  // claimed. External references are recorded, not findings: declaration +
+  // fallback are the validator's job (v2.2 — any CDN allowed with a
+  // declared fallback; a bare list of URLs proves nothing by itself).
   const html = existsSync(indexPath) ? readFileSync(indexPath, 'utf8') : '';
   const external = [...html.matchAll(/(?:src|href)\s*=\s*["'](https?:[^"']+)["']/g)].map((m) => m[1]);
   const hasForm = /<form/i.test(html);
@@ -382,13 +407,15 @@ function staticChecks() {
     formPresent: hasForm,
   };
   if (!existsSync(indexPath)) addFinding('CRITICAL', 'build', 'index.html missing', indexPath);
-  if (external.length) {
-    addFinding('MAJOR', 'requests', `${external.length} external reference(s) in HTML (unrendered check)`, external.join(', '));
-  }
   return html;
 }
 
 async function main() {
+  // v2.2: always run the static checks (file exists, external references
+  // recorded by text scan, form presence) so report.static.externalReferences
+  // is in qa.json on every run, rendered or not. Idempotent — the
+  // no-browser paths below call it again with the same result.
+  staticChecks();
   let chromium;
   try {
     ({ chromium } = await import('playwright'));
@@ -459,8 +486,98 @@ async function main() {
       if (overflow) addFinding('CRITICAL', 'responsive', `horizontal overflow at ${width}px`, `inner ${dims.innerWidth} vs scroll ${dims.scrollWidth}`);
       for (const e of consoleErrors) addFinding('MAJOR', 'console', `console error at ${width}px`, e);
       for (const f of failedRequests) addFinding('MAJOR', 'requests', `failed request at ${width}px`, f);
-      for (const e of externalRequests) addFinding('MAJOR', 'requests', `external request at ${width}px (demo must have zero)`, e);
+      // External requests are RECORDED in report.widths[w].externalRequests
+      // above, not findings (v2.2: any CDN allowed with a declared
+      // fallback). A failed external request still fails — see the
+      // failed-request check just above.
       page.removeAllListeners();
+    }
+
+    // ---- blocked-external run (v2.2): the CDN dies, the site must not ----
+    // New page on the same browser/context, after the normal sweep. Every
+    // http(s) request is aborted; file:/data:/blob: requests are allowed
+    // through, so a fully-local site (e.g. Roda Pagi) must come out clean
+    // and its local fallback files can still load. Local file: requests
+    // are recorded by BASENAME only — qa-site does NOT read the contract,
+    // so it cannot know which basenames are declared fallbacks; matching
+    // basenames to declared fallbacks is the validator's job.
+    const normalHadForm = await page.evaluate(() => !!document.querySelector('form'));
+    const blockedPage = await context.newPage();
+    try {
+      await blockedPage.route('**/*', (route) => {
+        const u = route.request().url();
+        if (u.startsWith('file:') || u.startsWith('data:') || u.startsWith('blob:')) {
+          return route.continue();
+        }
+        return route.abort();
+      });
+      const blockedWidths = {};
+      const fallbackBasenames = new Set();
+      for (const width of [1440, 390]) {
+        const consoleErrors = [];
+        const pageErrors = [];
+        const localBasenames = [];
+        blockedPage.on('console', (msg) => {
+          if (msg.type() !== 'error') return;
+          // v2.2 amendment (2026-12-02): route.abort() itself surfaces in
+          // the console as "Failed to load resource: net::ERR_FAILED" for
+          // every aborted http(s) request. Ignore those — they are the
+          // harness's own aborts, not page failures. Page-authored
+          // console.error() calls and pageerror events still fail.
+          if (msg.text().startsWith('Failed to load resource')) return;
+          consoleErrors.push(msg.text());
+        });
+        blockedPage.on('pageerror', (err) => pageErrors.push(err.message));
+        blockedPage.on('request', (req) => {
+          const u = req.url();
+          if (u.startsWith('file:')) {
+            const base = decodeURIComponent(u.split('/').pop().split('?')[0].split('#')[0]);
+            if (base && !localBasenames.includes(base)) localBasenames.push(base);
+          }
+        });
+        await blockedPage.setViewportSize({ width, height: 900 });
+        try {
+          await blockedPage.goto(pageUrl, { waitUntil: 'load', timeout: 15000 });
+        } catch (err) {
+          pageErrors.push(`navigation failed: ${err.message.split('\n')[0]}`);
+        }
+        await blockedPage.waitForTimeout(SETTLE_MS);
+        const state = await blockedPage.evaluate(() => {
+          const isVisible = (el) => {
+            if (!el) return false;
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse') return false;
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && r.height > 0;
+          };
+          const hero = document.querySelector('h1') || document.querySelector('.hero, section.hero');
+          const form = document.querySelector('form');
+          return {
+            innerWidth: window.innerWidth,
+            scrollWidth: document.documentElement.scrollWidth,
+            heroVisible: isVisible(hero),
+            formPresent: isVisible(form),
+          };
+        }).catch((err) => ({ innerWidth: width, scrollWidth: width, heroVisible: false, formPresent: false, evalError: err.message }));
+        if (state.evalError) pageErrors.push(`blocked-run probe failed: ${state.evalError.split('\n')[0]}`);
+        const overflow = state.scrollWidth > state.innerWidth;
+        for (const b of localBasenames) fallbackBasenames.add(b);
+        blockedWidths[width] = {
+          innerWidth: state.innerWidth, scrollWidth: state.scrollWidth, overflow,
+          consoleErrors, pageErrors,
+          heroVisible: state.heroVisible, formPresent: state.formPresent,
+          fallbackLocalRequests: [...localBasenames],
+        };
+        for (const e of pageErrors) addFinding('MAJOR', 'blocked-external', `page error with externals blocked at ${width}px`, e);
+        for (const e of consoleErrors) addFinding('MAJOR', 'blocked-external', `console error with externals blocked at ${width}px`, e);
+        if (overflow) addFinding('MAJOR', 'blocked-external', `horizontal overflow with externals blocked at ${width}px`, `inner ${state.innerWidth} vs scroll ${state.scrollWidth}`);
+        if (!state.heroVisible) addFinding('MAJOR', 'blocked-external', `hero not visible with externals blocked at ${width}px`, 'h1 / .hero missing or hidden — the site dies when the CDN dies');
+        if (normalHadForm && !state.formPresent) addFinding('MAJOR', 'blocked-external', `form missing/not visible with externals blocked at ${width}px`, 'the normal run had a form; the blocked run does not show one');
+        blockedPage.removeAllListeners();
+      }
+      report.blockedExternal = { widths: blockedWidths, fallbackRequests: [...fallbackBasenames] };
+    } finally {
+      await blockedPage.close();
     }
 
     // ---- images loaded ----
@@ -908,6 +1025,12 @@ function finish(exitCode) {
   console.log(`Rendered: ${report.rendered ? 'YES (live Chromium)' : 'NO — static checks only, NOT VERIFIED'}`);
   for (const [w, d] of Object.entries(report.widths)) {
     console.log(`  ${w}px: inner ${d.innerWidth} / scroll ${d.scrollWidth} ${d.overflow ? 'OVERFLOW' : 'ok'} · console errors ${d.consoleErrors.length} · failed ${d.failedRequests.length} · external ${d.externalRequests.length}`);
+  }
+  if (report.blockedExternal) {
+    for (const [w, d] of Object.entries(report.blockedExternal.widths)) {
+      console.log(`  blocked-external ${w}px: ${d.overflow ? 'OVERFLOW' : 'no overflow'} · hero ${d.heroVisible ? 'visible' : 'NOT VISIBLE'} · form ${d.formPresent ? 'visible' : 'missing/not visible'} · console errors ${d.consoleErrors.length} · page errors ${d.pageErrors.length} · local requests ${d.fallbackLocalRequests.length}`);
+    }
+    console.log(`  blocked-external fallback requests (basenames): ${report.blockedExternal.fallbackRequests.join(', ') || '(none)'}`);
   }
   console.log(`  images: ${report.images.filter((i) => i.loaded).length}/${report.images.length} loaded`);
   console.log(`  contrast: ${report.contrast.pairs.length - report.contrast.fails}/${report.contrast.pairs.length} pass (${report.contrast.unverifiedImageBackground} over image backgrounds — NOT verified)`);
