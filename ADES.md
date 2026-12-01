@@ -84,7 +84,7 @@ The target website is not its own quality benchmark. Before creative judgement, 
 
 Use multiple kinds of discovery sources: award-led creative/interactive galleries (Awwwards, CSS Design Awards), curated web design (SiteInspire, Recent), marketing and landing pages (Land-book, One Page Love, Lapa Ninja), and real product UI/flow libraries (Mobbin, Refero). These are discovery channels, not authorities to imitate.
 
-Aim to discover 15–30 candidates and deeply inspect at least 8–12 actual websites when access/time allow. Expand whenever examples add materially different ideas. Inspect the actual websites—not only gallery thumbnails, award badges, or screenshots—at relevant desktop/mobile sizes and through relevant interactions. Include examples from adjacent industries. If pages are blocked or inaccessible, mark them NOT VERIFIED; do not infer.
+Choose references to answer the specific design question, not to hit a volume target. Search until the examples stop adding distinct decisions; a few deeply relevant live sites are more useful than a large gallery of thumbnails. Prefer adjacent industries by default, but use in-category references when the category convention itself matters. Award galleries can reveal craft, not prove commercial effectiveness. Inspect the actual page and relevant interactions at useful desktop/mobile sizes. Mark blocked pages NOT VERIFIED; do not infer.
 
 Synthesize the research in the existing brief or active review:
 - Which examples demonstrate exceptional composition, hierarchy, typography, art direction, interaction, or conversion?
@@ -97,6 +97,15 @@ Keep concise URLs and evidence notes. Separate observation, interpretation, and 
 ## 5. Taste calibration, creative direction, and Visual Contract
 
 Do not treat taste as a generic prompt or a checklist. Make judgement explicit and independent of the current client website, grounded in strong external work and the project's commercial purpose.
+
+### Construct a defensible point of view before design
+
+1. **Find the source of originality.** Start from a real customer situation or unspoken moment; an undervalued client asset, product property, process, material, founder perspective, or real data; a category convention competitors repeat; a visitor's cognitive/emotional friction; or a principle from another discipline that can be translated. Category inversion and aesthetic tension are prompts, not sources by themselves.
+2. **State the stance.** Write what the brand is for and what it is against, grounded in that source truth. Avoid substituting generic adjectives such as “premium”, “modern”, or “minimal”.
+3. **Expose and ban the default.** Before proposing the direction, describe the likely autopilot site concretely: hero, palette, typography, imagery, section order, copy tone, and motion. Ban those specific generic choices in this project. Do not create a permanent cliché registry.
+4. **Commit to one load-bearing idea.** Name the project-specific idea whose removal would collapse the site's identity. It must come from the source truth, not novelty for its own sake. Use one governing idea and normally only one or two visibly bold expressions; keep familiar affordances—navigation, forms, pricing, and primary actions—clear and predictable.
+5. **Defend only the consequential decisions.** For the major creative decisions (normally three to five, never every CSS choice), record the strongest rejected alternative, why it lost, the chosen direction's cost, and how that cost is mitigated. Classify the reason as timeless, trend-driven, original-to-this-project, or novelty. “It is different” is not sufficient justification; a novelty-only choice must be revised.
+6. **Pre-commit to outcomes.** Before implementation, write two or three falsifiable predictions about visitor perception, message comprehension, and/or responsive behaviour. Name the viewport and observable pass condition. Preserve the original wording so the render can prove it wrong.
 
 Before approving a direction, evaluate:
 - Commercial clarity: offer, value, credibility, and visitor action.
@@ -114,6 +123,11 @@ Do not copy references. Translate the principles through the client's identity, 
 
 Write the one-page Visual Contract in the target website repository before implementation. Use `schemas/visual-contract.schema.json`. It must cover:
 - Thesis, feeling, visitor job, primary action, must-not-do, and hardest constraint.
+- Source truth and brand stance (what it is for / against).
+- The concrete autopilot default and the specific patterns banned for this project.
+- One load-bearing idea.
+- Major decisions with rejected alternative, reason classification, cost, and mitigation.
+- Two or three pre-render predictions with viewport and observable pass condition.
 - Palette tokens and every text contrast ratio against the background as rendered.
 - Type scale, at most two font families, body text at least 15px, informative labels at least 11px.
 - Independent desktop and mobile hero compositions; mobile is not merely a stacked desktop layout.
@@ -173,13 +187,16 @@ The first implementation is a baseline, not its own quality benchmark. AI may pe
 
 For each meaningful review cycle:
 1. Identify the specific design/experience question to improve.
-2. Inspect several strong external live examples relevant to that question (normally 3–5, including adjacent industries). Expand the search if the references are weak or repetitive.
-3. Form an independent editorial judgement: what establishes the quality bar, what is generic, and what is a distinctive opportunity for this brand.
-4. Compare the actual rendered client website against that external bar. Make Keep / Reject / Push calls and select up to three material changes.
+2. Inspect enough strong external live examples to establish a real quality bar for that question. Stop when further sources add no distinct decision; do not satisfy a reference-count quota.
+3. Form an independent editorial judgement: what establishes the quality bar, what is generic, and what distinctive opportunity fits this brand.
+4. Compare the rendered client website against that external bar. Make Keep / Reject / Push calls and select only material changes.
 5. Implement the changes in the target repository and verify them in the affected render, viewport, and interaction.
-6. Continue only when a fresh comparison, new evidence, or operator feedback reveals a material improvement. Do not manufacture changes or create repetitive screenshot loops.
+6. Check the original pre-render predictions against observable evidence; mark each PASS, PARTIAL, or FAIL without rewriting the prediction after seeing the result.
+7. Run refusal tests where relevant: logo/copy swap (does the idea still fit a competitor?), transplant (does the idea generate coherent choices beyond the hero?), mobile survival, and remove the single most unnecessary decorative element without damaging function or hierarchy.
+8. When practical, run one disposable blind pairwise comparison against a rendered version of the named generic default. Hide which version is ADES output and its self-assessment. Ask an independent human or different-vendor reviewer to rank distinction/brand fit while guarding commercial clarity, task completion, and responsive quality. Treat disagreement as evidence to investigate, not a vote or ground truth.
+9. Continue only when a fresh comparison, new evidence, or operator feedback reveals a material improvement. Do not manufacture changes or create repetitive screenshot loops. Record actual operator rejections and the reason in the existing project brief; do not create a separate rejection registry.
 
-The operator remains the art director. Direct criticism, taste, and annotated feedback take priority over the model's previous judgement. Implement the requested changes without arguing for the old direction. Do not request repeated screenshots of the model's own website when browser or preview access is available.
+The operator remains the art director. Direct criticism, taste, and annotated feedback take priority over the model's previous judgement. Preserve meaningful “polished but rejected” choices and the operator's reason in the existing project brief, only when such a rejection actually occurs. Implement the requested changes without arguing for the old direction. Do not request repeated screenshots of the model's own website when browser or preview access is available.
 
 Stop when the operator accepts the direction, the agreed visitor task works, no critical or major issue remains, and further changes are marginal or speculative. Record only meaningful references, implemented changes, verification, and unresolved limitations in the canonical project brief.
 
