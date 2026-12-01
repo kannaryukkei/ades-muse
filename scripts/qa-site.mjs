@@ -52,6 +52,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { assessImageQuality } from './image-quality.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const WIDTHS = [320, 390, 768, 1024, 1280, 1440];
@@ -327,6 +328,7 @@ const report = {
   rendered: false,
   widths: {},
   images: [],
+  imageQuality: { checked: 0, failures: 0 },
   contrast: { pairs: [], fails: 0, unverifiedImageBackground: 0 },
   layout: { gutter: {}, overlaps: [], touchTargets: [], lineLength: [] },
   axe: { violations: [], error: null },
@@ -429,20 +431,73 @@ async function main() {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(pageUrl, { waitUntil: 'load' });
     await page.waitForTimeout(300);
-    report.images = await page.evaluate(() => {
-      const out = [];
-      for (const img of document.querySelectorAll('img')) {
-        out.push({ tag: 'img', src: (img.getAttribute('src') || '').slice(0, 80), naturalWidth: img.naturalWidth, loaded: img.complete && img.naturalWidth > 0 });
-      }
-      for (const svg of document.querySelectorAll('svg')) {
-        const r = svg.getBoundingClientRect();
-        out.push({ tag: 'svg', src: '(inline svg)', naturalWidth: Math.round(r.width), loaded: r.width > 0 && r.height > 0 });
-      }
-      return out;
-    });
-    for (const img of report.images) {
-      if (!img.loaded) addFinding('MAJOR', 'images', `image not loaded: ${img.src}`, `naturalWidth=${img.naturalWidth}`);
-    }
+    const inspectImagesAtViewport = async (viewportWidth) => {
+      await page.evaluate(async () => {
+        const images = [...document.querySelectorAll('img')];
+        images.forEach((img) => { img.loading = 'eager'; });
+        await Promise.all(images.map((img) => img.decode().catch(() => null)));
+      });
+      const raw = await page.evaluate(() => [...document.querySelectorAll('img')].map((img) => {
+        const rect = img.getBoundingClientRect();
+        const current = img.currentSrc || img.getAttribute('src') || '';
+        const clean = current.split(/[?#]/)[0].toLowerCase();
+        return {
+          tag: 'img',
+          src: (img.getAttribute('src') || '').slice(0, 100),
+          currentSrc: current.slice(0, 160),
+          alt: (img.getAttribute('alt') || '').trim(),
+          role: img.getAttribute('data-asset-role'),
+          naturalWidth: img.naturalWidth,
+          naturalHeight: img.naturalHeight,
+          displayWidth: rect.width,
+          displayHeight: rect.height,
+          loaded: img.complete && img.naturalWidth > 0 && img.naturalHeight > 0,
+          vector: clean.endsWith('.svg') || current.startsWith('data:image/svg+xml'),
+        };
+      }));
+      const measured = raw.map((img) => {
+        const meaningful = Boolean(img.alt || img.role);
+        const quality = img.role ? assessImageQuality({
+          role: img.role,
+          naturalWidth: img.naturalWidth,
+          naturalHeight: img.naturalHeight,
+          displayWidth: img.displayWidth,
+          displayHeight: img.displayHeight,
+          loaded: img.loaded,
+          isVector: img.vector,
+        }) : null;
+        const issues = [];
+        if (meaningful && !img.role) issues.push('meaningful image is missing data-asset-role');
+        if (quality && !quality.pass) issues.push(...quality.issues);
+        const record = {
+          ...img,
+          viewportWidth,
+          quality,
+          qualityIssues: issues,
+          qualityPass: issues.length === 0 && img.loaded,
+        };
+        if (!img.loaded) {
+          addFinding('MAJOR', 'images', `image not loaded at ${viewportWidth}px: ${img.src}`, `natural=${img.naturalWidth}×${img.naturalHeight}`);
+        }
+        if (meaningful && !img.role) {
+          addFinding('MAJOR', 'images', `meaningful image missing data-asset-role at ${viewportWidth}px: ${img.src}`, 'add data-asset-role matching the approved imagery[] role so source quality can be checked');
+        }
+        if (quality && !quality.pass) {
+          addFinding('MAJOR', 'image quality', `image quality below floor at ${viewportWidth}px: ${img.src}`, issues.join('; '));
+        }
+        return record;
+      });
+      report.images.push(...measured);
+      return measured;
+    };
+
+    await inspectImagesAtViewport(1440);
+    for (const svg of await page.evaluate(() => [...document.querySelectorAll('svg')].map((el) => {
+      const rect = el.getBoundingClientRect();
+      return { tag: 'svg', src: '(inline svg)', naturalWidth: Math.round(rect.width), naturalHeight: Math.round(rect.height), loaded: rect.width > 0 && rect.height > 0 };
+    }))) report.images.push(svg);
+    report.imageQuality.checked = report.images.filter((img) => img.tag === 'img' && img.role).length;
+    report.imageQuality.failures = report.images.filter((img) => img.tag === 'img' && img.qualityPass === false).length;
 
     // ---- contrast (computed styles, background as rendered) ----
     const pairs = await page.evaluate(MEASURE_CONTRAST);
@@ -528,6 +583,9 @@ async function main() {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(pageUrl, { waitUntil: 'load' });
     await page.waitForTimeout(300);
+    await inspectImagesAtViewport(390);
+    report.imageQuality.checked = report.images.filter((img) => img.tag === 'img' && img.role).length;
+    report.imageQuality.failures = report.images.filter((img) => img.tag === 'img' && img.qualityPass === false).length;
     await page.screenshot({ path: join(qaDir, '390.png') });
     await page.screenshot({ path: join(qaDir, '390-full.png'), fullPage: true });
     writeFileSync(join(qaDir, 'aria-390.json'), JSON.stringify(await ariaSnapshot(page), null, 2));
@@ -661,6 +719,7 @@ function finish(exitCode) {
     contrastUnverifiedImageBackground: report.contrast.unverifiedImageBackground,
     overflowWidths: Object.entries(report.widths).filter(([, w]) => w.overflow).map(([w]) => Number(w)),
     axeViolations: report.axe.violations.length,
+    imageQualityFailures: report.imageQuality.failures,
     verdict: exitCode === 0 ? 'PASS' : 'FAIL',
   };
   writeFileSync(join(qaDir, 'qa.json'), JSON.stringify(report, null, 2));
@@ -671,6 +730,7 @@ function finish(exitCode) {
     console.log(`  ${w}px: inner ${d.innerWidth} / scroll ${d.scrollWidth} ${d.overflow ? 'OVERFLOW' : 'ok'} · console errors ${d.consoleErrors.length} · failed ${d.failedRequests.length} · external ${d.externalRequests.length}`);
   }
   console.log(`  images: ${report.images.filter((i) => i.loaded).length}/${report.images.length} loaded`);
+  console.log(`  raster image quality: ${report.imageQuality.checked} role-tagged checks · ${report.imageQuality.failures} failures (resolution floors + 2x render density)`);
   console.log(`  contrast: ${report.contrast.pairs.length - report.contrast.fails}/${report.contrast.pairs.length} pass (${report.contrast.unverifiedImageBackground} over image backgrounds — NOT verified)`);
   console.log(`  layout: overlaps ${report.layout.overlaps.length} · touch targets failing ${report.layout.touchTargets.filter((t) => !t.pass).length} · long lines ${report.layout.lineLength.length}`);
   console.log(`  axe violations: ${report.axe.violations.length} (${report.axe.violations.map((v) => `${v.id}:${v.impact}`).join(', ') || 'none'})`);
