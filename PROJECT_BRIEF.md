@@ -110,7 +110,7 @@ The one-page Visual Contract v2 is recorded here in full, or by reference to the
 
 - Thesis (one sentence):
 - Feeling (one line):
-- Palette tokens and every text contrast ratio (against the background as rendered):
+- Palette tokens and every text contrast ratio (against the background as rendered). Store each colour field as bare `#RGB` or `#RRGGBB` only—no names, notes, or suffixes:
 - Type families (at most two), scale, body and label sizes:
 - Hero framing and independent desktop + mobile composition:
 - One visual idea per section:
