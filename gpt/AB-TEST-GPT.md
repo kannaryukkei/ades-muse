@@ -46,7 +46,7 @@ For each arm, keep: the exact prompts sent (in order), the files received, how m
 ## Evaluation (done by Muse, after both builds exist)
 
 Send both files to Muse. He will:
-1. **Score blind first:** the files are renamed to `build-1.html` / `build-2.html` (you keep the key). Muse live-render QA's both with the same scripts (`qa-site.mjs` — overflow, console, contrast from computed styles, layout, form edge states including the Sunday rule, keyboard walk) and scores both on the same 10-dimension rubric (`docs/what-ten-looks-like.md`), without knowing which is which.
+1. **Score blind first:** the files are renamed to `build-1.html` / `build-2.html` (you keep the key). Muse live-render QA's both with the same scripts (`scripts/qa-site.mjs --closed-day minggu` — overflow, console, contrast from computed styles, layout, form edge states including the Sunday rule — plus `gpt/eval/roda-pagi-checks.mjs` for the keyboard walk; run together by `gpt/eval/blind-score.mjs`) and scores both on the same 10-dimension rubric (`docs/what-ten-looks-like.md`), without knowing which is which.
 2. **Unblind and compare:** first-render defect count for each, contrast failures, whether the hero and the form agree about Sunday, whether any commercial fact was invented, and the weighted scores.
 3. **Your verdict (binding):** you look at both renders and say which one you would show to a paying client — or neither. Your verdict outweighs the scores. A system that wins on points and loses on your eye has not won.
 
