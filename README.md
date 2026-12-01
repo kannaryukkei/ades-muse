@@ -45,8 +45,8 @@ You remain in control of three explicit gates: **brief approval, Visual Contract
 | Lead Agent workflow | End-to-end operating contract in ADES.md |
 | Project brief template | One canonical project-state record in PROJECT_BRIEF.md |
 | Chat instructions | Portable Lead Agent prompt in gpt/ADES-MUSE-GPT.md |
-| Visual Contract schema | Approved direction and machine-checkable constraints |
-| Contract QA | Validates structure, type rules, and computed WCAG contrast |
+| Visual Contract v2 schema | Enforces source truth, stance, default-ban, load-bearing idea, trade-offs, predictions, and visual constraints |
+| Contract QA | Validates creative judgement structure, responsive/comprehension predictions, type rules, and computed WCAG contrast |
 | Reference inspection | Captures live reference pages, screenshots, and DOM observations |
 | Rendered QA | Checks the actual site in Chromium at six viewport widths |
 
