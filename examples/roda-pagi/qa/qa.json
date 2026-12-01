@@ -1,0 +1,2570 @@
+{
+  "site": "/home/hatch/workspace/ades-muse/examples/roda-pagi",
+  "date": "2026-12-01T13:43:30.963Z",
+  "rendered": true,
+  "widths": {
+    "320": {
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "externalRequests": []
+    },
+    "390": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "externalRequests": []
+    },
+    "768": {
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "externalRequests": []
+    },
+    "1024": {
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "externalRequests": []
+    },
+    "1280": {
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "overflow": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "externalRequests": []
+    },
+    "1440": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "externalRequests": []
+    }
+  },
+  "images": [
+    {
+      "tag": "img",
+      "src": "assets/workshop.jpg",
+      "naturalWidth": 1280,
+      "loaded": true
+    },
+    {
+      "tag": "img",
+      "src": "assets/tools.jpg",
+      "naturalWidth": 1280,
+      "loaded": true
+    },
+    {
+      "tag": "img",
+      "src": "assets/atelier.jpg",
+      "naturalWidth": 1280,
+      "loaded": true
+    },
+    {
+      "tag": "img",
+      "src": "assets/oils.jpg",
+      "naturalWidth": 1280,
+      "loaded": true
+    }
+  ],
+  "contrast": {
+    "pairs": [
+      {
+        "text": "Lewati ke konten utama",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            122,
+            47
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ADES v1.1 — Demo, bukan situs nyata",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            122,
+            47
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Roda Pagi",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 20,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pagi",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 20,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Layanan",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cara Booking",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bengkel",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jam & Lokasi",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking servis",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 14,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            122,
+            47
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bengkel sepeda — Cihampelas, Bandung",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sepeda kembali",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 72,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "jalan hari ini.",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 72,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "08.00",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 96,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "WIB · buka Senin–Sabtu",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 26,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Servis, ganti ban, setting rem & gigi — dikerjakan di bengke",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Buka Senin–Sabtu, 08.00–17.00",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Senin–Sabtu, 08.00–17.00",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Minggu tutup",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "6 kursi tunggu",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "6 kursi",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kopi Rp15.000",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp15.000",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tutup — buka besok 08.00",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            122,
+            47
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking servis",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 14,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            122,
+            47
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lihat layanan & harga",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Layanan & harga",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga jelas sebelum sepeda disentuh.",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Enam layanan, harga tetap. Kalau ada tambahan, kami bilang d",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Servis",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tune-up dasar",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cek menyeluruh, setel rem & gigi, pelumas rantai.",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp150.000",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Servis lengkap",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bongkar, bersihkan, ganti pelumas, setel ulang semua.",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp350.000",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cuci & poles",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cuci rangka, poles, dan lap detail sampai kinclong.",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp90.000",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ganti & setting",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ganti ban dalam",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ban dalam baru dipasang dan dipompa sampai siap jalan.",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga di atas jasa saja — plus harga ban.",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "plus harga ban",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 13,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp75.000",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ganti rantai",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rantai baru dipasang, panjang disesuaikan, dites jalan.",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga di atas jasa saja — plus harga rantai.",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "plus harga rantai",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 13,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp120.000",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Setting rem & gigi",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rem pakem, gigi pindah halus — tanpa ganti suku cadang.",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp60.000",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cara booking",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tiga langkah, sepeda beres.",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto ilustrasi berlisensi — dinding perkakas bengkel.",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 10.69,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "01",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih layanan & tanggal",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Isi form di bawah: layanan, nama, dan tanggal. Harga langsun",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "02",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pesan sebelum 10.00 untuk hari yang sama",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking sebelum jam 10 pagi, sepeda dikerjakan hari itu juga",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "03",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Drop-off di toko, ambil saat selesai",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Antar sepeda ke Jl. Cihampelas No. 88. Sambil menunggu ada 6",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Di dalam bengkel",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tempat kerja yang kelihatan.",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Perkakas di tempatnya, rak perawatan lengkap. Foto-foto di s",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto: atelier sepeda kayu.",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto: rak perawatan bengkel.",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jam & lokasi",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 10.69,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Datang jam berapa saja — kecuali Minggu.",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 10.69,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Senin – Jumat",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 10.69,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "08.00 – 17.00",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 28,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 10.69,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sabtu",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 10.69,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "08.00 – 17.00",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 28,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 10.69,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Minggu",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.55,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tutup",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 28,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.55,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Alamat bengkel",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 18,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 10.69,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jl. Cihampelas No. 88, Bandung",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 10.69,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Drop-off di toko saja. Sepeda dijual di toko, bukan online.",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 18,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            42,
+            58,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 10.69,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking servis",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.01,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pesan dulu, sepeda langsung dikerjakan.",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sebelum 10.00 — booking hari yang sama dikerjakan hari itu j",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sebelum 10.00",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lewat 10.00 — dikerjakan hari kerja berikutnya (Minggu libur",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lewat 10.00",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Drop-off di toko — antar ke Jl. Cihampelas No. 88, ambil saa",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Drop-off di toko",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bayar di toko — setelah servis selesai dan dicek bersama.",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bayar di toko",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Senin – Sabtu",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "08.00 – 17.00",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Minggu",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tutup",
+        "color": "rgb(178, 58, 0)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            243,
+            236
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.43,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Layanan",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga jasa",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp0",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 36,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Nama pemesan",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tanggal drop-off",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Minggu tutup — pilih hari Senin–Sabtu. Pesan sebelum 10.00 u",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.54,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking servis",
+        "color": "rgb(30, 42, 46)",
+        "fontSizePx": 15,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            122,
+            47
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Form demo — tidak ada data yang dikirim atau disimpan. Harga",
+        "color": "rgb(92, 107, 112)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.54,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Roda Pagi",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bengkel sepeda di Jl. Cihampelas No. 88, Bandung. Servis, ga",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jam buka",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Senin – Sabtu: 08.00 – 17.00",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Minggu: Tutup",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Layanan",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tune-up dasar — Rp150.000",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Servis lengkap — Rp350.000",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Setting rem & gigi — Rp60.000",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto di situs ini adalah foto berlisensi yang dipakai sebaga",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "bukan foto Roda Pagi",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "CC BY 4.0",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "color": "rgb(255, 122, 47)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.66,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ADES v1.1 — Demo, bukan situs nyata. Tidak ada data yang dik",
+        "color": "rgb(247, 243, 236)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            30,
+            42,
+            46
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 13.32,
+        "pass": true,
+        "verified": true
+      }
+    ],
+    "fails": 0,
+    "unverifiedImageBackground": 0
+  },
+  "layout": {
+    "gutter": {
+      "brand": {
+        "text": "Roda Pagi",
+        "leftPx": 20
+      },
+      "kicker": {
+        "text": "Bengkel sepeda — Cihampelas, Bandung",
+        "leftPx": 20
+      },
+      "h1": {
+        "text": "Sepeda kembali\n        jalan hari ini.",
+        "leftPx": 20
+      }
+    },
+    "overlaps": [],
+    "touchTargets": [
+      {
+        "tag": "a",
+        "label": "Roda Pagi",
+        "widthPx": 100,
+        "heightPx": 44,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Booking servis",
+        "widthPx": 147,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Booking servis",
+        "widthPx": 164,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "select",
+        "label": "— Pilih layanan —\n              Tune-up ",
+        "widthPx": 306,
+        "heightPx": 49,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Nama Anda",
+        "widthPx": 306,
+        "heightPx": 50,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "",
+        "widthPx": 306,
+        "heightPx": 52,
+        "pass": true
+      },
+      {
+        "tag": "button",
+        "label": "Booking servis",
+        "widthPx": 306,
+        "heightPx": 52,
+        "pass": true
+      }
+    ],
+    "lineLength": []
+  },
+  "axe": {
+    "violations": [],
+    "error": null
+  },
+  "form": {
+    "present": true,
+    "steps": [
+      {
+        "step": "empty submit",
+        "input": "(nothing filled)",
+        "output": "Belum lengkap\n            Layanan belum dipilih.Nama pemesan belum diisi.Tanggal drop-off belum dipilih.",
+        "result": "pass",
+        "detail": ""
+      },
+      {
+        "step": "invalid input (name only, no items)",
+        "input": "name=Ratna, no items",
+        "output": "Belum lengkap\n            Layanan belum dipilih.Tanggal drop-off belum dipilih.",
+        "result": "pass"
+      },
+      {
+        "step": "closed-day (Minggu)",
+        "input": "date=2026-12-06 (Minggu)",
+        "output": "Belum lengkap\n            Kami tutup hari Minggu — pilih hari lain.",
+        "result": "pass",
+        "detail": "hero mentions Minggu-closed: true"
+      },
+      {
+        "step": "open-day control",
+        "input": "date=2026-12-02 (working day)",
+        "output": "Tune-up dasar — Rp150.000, Rabu, 2 Desember 2026. Dikerjakan pada tanggal tersebut. Drop-off di Jl. Cihampelas No. 88. Bayar di toko setelah selesai.",
+        "result": "pass",
+        "detail": "selected: Tune-up dasar — Rp150.000"
+      },
+      {
+        "step": "multi-item totals",
+        "input": "selected Tune-up dasar — Rp150.000, live price shows Rp150.000, expected Rp150.000",
+        "output": "selected Tune-up dasar — Rp150.000, live price shows Rp150.000, expected Rp150.000",
+        "result": "pass"
+      }
+    ]
+  },
+  "findings": [],
+  "summary": {
+    "rendered": true,
+    "critical": 0,
+    "major": 0,
+    "minor": 0,
+    "contrastFails": 0,
+    "contrastUnverifiedImageBackground": 0,
+    "overflowWidths": [],
+    "axeViolations": 0,
+    "verdict": "PASS"
+  }
+}

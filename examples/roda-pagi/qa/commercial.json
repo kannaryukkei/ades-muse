@@ -1,0 +1,65 @@
+{
+  "tool": "qa-commercial.mjs",
+  "schemaVersion": "1.1",
+  "rendered": true,
+  "renderError": null,
+  "checks": [
+    {
+      "name": "hero evidence text appears in the rendered hero",
+      "ok": true,
+      "detail": "\"Senin–Sabtu 08.00–17.00, Minggu tutup · 6 kursi tunggu · Kopi Rp15.000\""
+    },
+    {
+      "name": "hero element count 7 <= maxElements 7 (1440px)",
+      "ok": true,
+      "detail": "7 visible hero elements at 1440px"
+    },
+    {
+      "name": "hero element count 7 <= maxElements 7 (390px)",
+      "ok": true,
+      "detail": "7 visible hero elements at 390px"
+    },
+    {
+      "name": "section \"hero\" word count 49 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "49 words"
+    },
+    {
+      "name": "section \"services\" word count 105 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "105 words"
+    },
+    {
+      "name": "section \"steps on-dark\" word count 75 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "75 words"
+    },
+    {
+      "name": "section \"workshop\" word count 34 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "34 words"
+    },
+    {
+      "name": "section \"hours on-dark\" word count 36 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "36 words"
+    },
+    {
+      "name": "section \"order\" word count 157 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "157 words"
+    },
+    {
+      "name": "primary CTA text appears in the rendered hero",
+      "ok": true,
+      "detail": "\"Booking servis\""
+    },
+    {
+      "name": "hero contains a visual (img / svg / picture / figure / video)",
+      "ok": true,
+      "detail": "visual present in hero"
+    }
+  ],
+  "passed": 11,
+  "total": 11
+}

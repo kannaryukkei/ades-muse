@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roda Pagi — Bengkel Sepeda, Bandung</title>
+<meta name="description" content="Roda Pagi — bengkel sepeda di Jl. Cihampelas No. 88, Bandung. Servis, ganti ban, setting rem & gigi. Buka Senin–Sabtu 08.00–17.00, Minggu tutup.">
+<style>
+:root{
+  --ink:#1E2A2E; --slate:#2A3A3F; --paper:#F7F3EC; --orange:#FF7A2F;
+  --steel:#5C6B70; --white:#FFFFFF; --line:#1E2A2E;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.08;margin:0}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* demo strip + header */
+.strip{background:var(--orange);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:8px 12px}
+header.site{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+.brand{font-weight:900;font-size:20px;letter-spacing:.02em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
+.brand b{color:var(--orange)}
+nav.main{margin-left:auto;display:flex;gap:4px}
+nav.main a{color:var(--paper);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--orange)}
+header.site .cta{flex-shrink:0}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--orange);color:var(--ink);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.cta:hover{background:#ff8c4d}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--paper);color:var(--paper);font-weight:800;text-transform:uppercase;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.ghost:hover{border-color:var(--orange);color:var(--orange)}
+
+/* hero — full-bleed photo field with overlapping ink panel */
+.hero{position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:62%;margin:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(30,42,46,.55) 22%,rgba(30,42,46,0) 55%)}
+.hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}
+.kicker{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.hero h1{font-size:clamp(36px,6.5vw,72px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
+.hero h1 .line{display:block}
+.hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:12px}
+.hero-time .big{font-size:clamp(52px,9vw,96px);font-weight:900;letter-spacing:-.03em;color:var(--orange);line-height:.9}
+.hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;color:var(--paper)}
+.hero-sub{max-width:56ch;color:var(--paper);font-size:17px;margin-top:12px}
+.hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--paper);font-size:15px;align-items:center}
+.hero-facts b{color:var(--paper)}
+.status{display:inline-flex;align-items:center;min-height:32px;background:var(--orange);color:var(--ink);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.03em;padding:6px 12px;border-radius:999px}
+.hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+/* sections */
+section{padding:72px 0}
+.section-head{margin-bottom:36px;max-width:60ch}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-size:clamp(28px,4vw,40px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.section-head p{margin-top:10px;color:var(--steel)}
+.on-dark .section-head p{color:var(--paper)}
+.kicker-dark{color:var(--orange)}
+
+/* services — price board */
+.services{background:var(--paper)}
+.svc-group{border-top:3px solid var(--orange);padding-top:8px;margin-top:36px}
+.svc-group:first-of-type{margin-top:0}
+.svc-group h3{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);margin:0 0 4px}
+.svc{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--ink)}
+.svc-name{font-weight:800;font-size:19px}
+.svc-desc{color:var(--steel);font-size:15px;margin-top:2px}
+.svc-price{margin-left:auto;font-size:clamp(24px,3.4vw,34px);font-weight:900;white-space:nowrap}
+.svc-note{font-size:13px;color:var(--steel);margin-top:4px}
+.svc-note b{color:var(--ink)}
+
+/* steps — photo-led */
+.steps{background:var(--ink);color:var(--paper)}
+.steps-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:stretch}
+.steps-photo{margin:0;border-radius:4px;overflow:hidden}
+.steps-photo img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.steps-photo figcaption{background:var(--slate);color:var(--paper);font-size:13px;padding:10px 14px}
+.step{padding:22px 0;border-bottom:2px solid var(--slate)}
+.step:first-child{padding-top:0}
+.step-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--orange);line-height:1}
+.step h3{font-size:20px;font-weight:800;margin:8px 0 4px;text-transform:none}
+.step p{color:var(--paper);font-size:16px;max-width:52ch}
+.steps-rule{height:4px;background:var(--orange);border:0;margin:0}
+
+/* inside the workshop */
+.workshop{background:var(--paper)}
+.figures{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.figures figure{margin:0}
+.figures img{width:100%;height:280px;object-fit:cover;border-radius:4px}
+.figures figcaption{font-size:13px;color:var(--steel);padding:10px 2px 0}
+.facts-row{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:32px;padding-top:24px;border-top:2px solid var(--ink)}
+.facts-row div{font-size:16px}
+.facts-row b{font-size:20px}
+
+/* hours */
+.hours{background:var(--slate);color:var(--paper);padding:56px 0}
+.hours-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
+.timetable{width:100%}
+.timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid rgba(247,243,236,.25)}
+.timetable .day{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.timetable .time{margin-left:auto;font-size:clamp(20px,3vw,28px);font-weight:900;font-variant-numeric:tabular-nums}
+.timetable .closed .day,.timetable .closed .time{color:var(--orange)}
+.timetable .closed .time{text-decoration:line-through}
+.address{font-size:18px}
+.address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:8px 0 12px}
+
+/* form */
+.order{background:var(--paper)}
+.order-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+.rules{font-size:16px}
+.rules li{margin-bottom:10px}
+.rules ul{margin:0;padding-left:20px}
+.mini-hours{margin-top:24px;border-top:2px solid var(--ink);padding-top:16px;font-size:15px}
+.mini-hours .row{display:flex;justify-content:space-between;padding:6px 0}
+.mini-hours .closed{color:#B23A00;font-weight:800}
+form.booking{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:28px}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+.field select,.field input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}
+.field .hint{font-size:13px;color:var(--steel);margin-top:4px}
+.price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:20px}
+.price-live .label{font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+.price-live .value{font-size:clamp(26px,3.6vw,36px);font-weight:900}
+button.submit{width:100%;min-height:52px;background:var(--orange);color:var(--ink);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:.03em;cursor:pointer}
+button.submit:hover{background:#ff8c4d}
+.error-panel,.confirm-panel{border:2px solid var(--ink);border-radius:4px;padding:18px 20px;margin-bottom:20px}
+.error-panel{background:#FDECE4}
+.error-panel h3,.confirm-panel h3{font-size:17px;margin-bottom:8px}
+.error-panel ul{margin:0;padding-left:20px}
+.confirm-panel{background:#EAF3E8}
+.confirm-panel p{margin-bottom:6px}
+.demo-note{font-size:13px;color:var(--steel);margin-top:14px}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);padding:56px 0 32px}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer h3{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+footer p,footer li{font-size:15px;color:var(--paper)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:6px}
+footer .credits{margin-top:40px;padding-top:20px;border-top:1px solid var(--slate);font-size:13px;color:var(--paper)}
+footer .credits a{color:var(--orange)}
+
+/* responsive */
+@media (max-width:860px){
+  nav.main{display:none}
+  .steps-grid,.hours-grid,.order-grid,.figures{grid-template-columns:1fr}
+  .figures img{height:220px}
+}
+@media (max-width:640px){
+  header.site .wrap{gap:12px}
+  header.site .cta{padding:12px 14px;font-size:13px}
+  .brand{font-size:18px}
+  section{padding:56px 0}
+  .hero-photo{position:relative;width:100%;height:18vh}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(30,42,46,0) 60%,var(--ink) 100%)}
+  .hero .wrap{padding-top:20px;padding-bottom:20px}
+  .hero h1{margin-top:8px}
+  .hero-time{margin-top:8px}
+  .hero-sub{margin-top:6px}
+  .hero-facts{margin-top:8px;font-size:14px;gap:8px 16px}
+  .hero-cta{margin-top:16px;gap:10px}
+  .hero-cta .cta{padding:8px 18px}
+  .strip{padding:4px 16px;font-size:12px}
+  .hero h1{font-size:clamp(34px,9vw,52px)}
+  footer .cols{grid-template-columns:1fr}
+  form.booking{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--orange);color:var(--ink);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
+<header class="site">
+  <div class="strip">ADES v1.1 — Demo, bukan situs nyata</div>
+  <div class="wrap">
+    <a class="brand" href="#utama">Roda <b>Pagi</b></a>
+    <nav class="main" aria-label="Navigasi utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#cara">Cara Booking</a>
+      <a href="#bengkel">Bengkel</a>
+      <a href="#jam">Jam &amp; Lokasi</a>
+    </nav>
+    <a class="cta" href="#pesan">Booking servis</a>
+  </div>
+</header>
+<main id="utama" tabindex="-1">
+  <!-- HERO: full-bleed photo field, ink panel overlapping the photo edge -->
+  <section class="hero" aria-labelledby="hero-title">
+    <figure class="hero-photo">
+      <img src="assets/workshop.jpg" alt="Bengkel sepeda: sepeda di stand perbaikan, dinding penuh sepeda di belakangnya" width="1280" height="853" fetchpriority="high">
+    </figure>
+    <div class="wrap">
+      <p class="kicker">Bengkel sepeda — Cihampelas, Bandung</p>
+      <h1 id="hero-title">
+        <span class="line">Sepeda kembali</span>
+        <span class="line">jalan hari ini.</span>
+      </h1>
+      <div class="hero-time" aria-label="Bengkel buka pukul 08.00 WIB">
+        <span class="big">08.00</span><span class="unit">WIB · buka Senin–Sabtu</span>
+      </div>
+      <p class="hero-sub">Servis, ganti ban, setting rem &amp; gigi — dikerjakan di bengkel. Pesan sebelum 10.00, bisa hari ini juga.</p>
+      <p class="hero-facts"><span>Buka <b>Senin–Sabtu, 08.00–17.00</b></span><span><b>Minggu tutup</b></span><span><b>6 kursi</b> tunggu</span><span>Kopi <b>Rp15.000</b></span><span class="status" id="statusPill" role="status">Memeriksa jam buka…</span></p>
+      <div class="hero-cta">
+        <a class="cta" href="#pesan">Booking servis</a>
+        <a class="ghost" href="#layanan">Lihat layanan &amp; harga</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN: price board -->
+  <section class="services" id="layanan" aria-labelledby="layanan-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker kicker-dark">Layanan &amp; harga</p>
+        <h2 id="layanan-title">Harga jelas sebelum sepeda disentuh.</h2>
+        <p>Enam layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
+      </div>
+      <div class="svc-group">
+        <h3>Servis</h3>
+        <div class="svc">
+          <div><div class="svc-name">Tune-up dasar</div><div class="svc-desc">Cek menyeluruh, setel rem &amp; gigi, pelumas rantai.</div></div>
+          <div class="svc-price">Rp150.000</div>
+        </div>
+        <div class="svc">
+          <div><div class="svc-name">Servis lengkap</div><div class="svc-desc">Bongkar, bersihkan, ganti pelumas, setel ulang semua.</div></div>
+          <div class="svc-price">Rp350.000</div>
+        </div>
+        <div class="svc">
+          <div><div class="svc-name">Cuci &amp; poles</div><div class="svc-desc">Cuci rangka, poles, dan lap detail sampai kinclong.</div></div>
+          <div class="svc-price">Rp90.000</div>
+        </div>
+      </div>
+      <div class="svc-group">
+        <h3>Ganti &amp; setting</h3>
+        <div class="svc">
+          <div><div class="svc-name">Ganti ban dalam</div><div class="svc-desc">Ban dalam baru dipasang dan dipompa sampai siap jalan.</div><p class="svc-note">Harga di atas jasa saja — <b>plus harga ban</b>.</p></div>
+          <div class="svc-price">Rp75.000</div>
+        </div>
+        <div class="svc">
+          <div><div class="svc-name">Ganti rantai</div><div class="svc-desc">Rantai baru dipasang, panjang disesuaikan, dites jalan.</div><p class="svc-note">Harga di atas jasa saja — <b>plus harga rantai</b>.</p></div>
+          <div class="svc-price">Rp120.000</div>
+        </div>
+        <div class="svc">
+          <div><div class="svc-name">Setting rem &amp; gigi</div><div class="svc-desc">Rem pakem, gigi pindah halus — tanpa ganti suku cadang.</div></div>
+          <div class="svc-price">Rp60.000</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA BOOKING: photo-led steps -->
+  <section class="steps on-dark" id="cara" aria-labelledby="cara-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker kicker-dark">Cara booking</p>
+        <h2 id="cara-title">Tiga langkah, sepeda beres.</h2>
+      </div>
+      <div class="steps-grid">
+        <figure class="steps-photo">
+          <img src="assets/tools.jpg" alt="Dinding perkakas bengkel: kunci, tang, dan pompa tersusun rapi di pegboard" width="1280" height="853">
+          <figcaption>Foto ilustrasi berlisensi — dinding perkakas bengkel.</figcaption>
+        </figure>
+        <div>
+          <hr class="steps-rule" aria-hidden="true">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h3>Pilih layanan &amp; tanggal</h3>
+            <p>Isi form di bawah: layanan, nama, dan tanggal. Harga langsung terlihat.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h3>Pesan sebelum 10.00 untuk hari yang sama</h3>
+            <p>Booking sebelum jam 10 pagi, sepeda dikerjakan hari itu juga. Lewat dari itu, hari kerja berikutnya.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h3>Drop-off di toko, ambil saat selesai</h3>
+            <p>Antar sepeda ke Jl. Cihampelas No. 88. Sambil menunggu ada 6 kursi dan kopi Rp15.000.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DI DALAM BENGKEL: two captioned figures + facts -->
+  <section class="workshop" id="bengkel" aria-labelledby="bengkel-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker kicker-dark">Di dalam bengkel</p>
+        <h2 id="bengkel-title">Tempat kerja yang kelihatan.</h2>
+        <p>Perkakas di tempatnya, rak perawatan lengkap. Foto-foto di sini berlisensi dan dipakai sebagai ilustrasi — bukan foto Roda Pagi.</p>
+      </div>
+      <div class="figures">
+        <figure>
+          <img src="assets/atelier.jpg" alt="Atelier sepeda kayu: sepeda tua di stand, perkakas tergantung di dinding kayu" width="1280" height="920">
+          <figcaption>Foto: atelier sepeda kayu.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/oils.jpg" alt="Rak perawatan: botol oli, sealant ban, dan poles berjejer di rak" width="1280" height="853">
+          <figcaption>Foto: rak perawatan bengkel.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAM & LOKASI -->
+  <section class="hours on-dark" id="jam" aria-labelledby="jam-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker kicker-dark">Jam &amp; lokasi</p>
+        <h2 id="jam-title">Datang jam berapa saja — kecuali Minggu.</h2>
+      </div>
+      <div class="hours-grid">
+        <div class="timetable" role="table" aria-label="Jam buka Roda Pagi">
+          <div class="row" role="row"><span class="day" role="cell">Senin – Jumat</span><span class="time" role="cell">08.00 – 17.00</span></div>
+          <div class="row" role="row"><span class="day" role="cell">Sabtu</span><span class="time" role="cell">08.00 – 17.00</span></div>
+          <div class="row closed" role="row"><span class="day" role="cell">Minggu</span><span class="time" role="cell">Tutup</span></div>
+        </div>
+        <div class="address">
+          <p>Alamat bengkel</p>
+          <p class="big">Jl. Cihampelas No. 88, Bandung</p>
+          <p>Drop-off di toko saja. Sepeda dijual di toko, bukan online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- BOOKING -->
+  <section class="order" id="pesan" aria-labelledby="pesan-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker kicker-dark">Booking servis</p>
+        <h2 id="pesan-title">Pesan dulu, sepeda langsung dikerjakan.</h2>
+      </div>
+      <div class="order-grid">
+        <div class="rules">
+          <ul>
+            <li><b>Sebelum 10.00</b> — booking hari yang sama dikerjakan hari itu juga.</li>
+            <li><b>Lewat 10.00</b> — dikerjakan hari kerja berikutnya (Minggu libur).</li>
+            <li><b>Drop-off di toko</b> — antar ke Jl. Cihampelas No. 88, ambil saat selesai.</li>
+            <li><b>Bayar di toko</b> — setelah servis selesai dan dicek bersama.</li>
+          </ul>
+          <div class="mini-hours" aria-label="Jam buka singkat">
+            <div class="row"><span>Senin – Sabtu</span><span><b>08.00 – 17.00</b></span></div>
+            <div class="row"><span>Minggu</span><span class="closed">Tutup</span></div>
+          </div>
+        </div>
+        <form class="booking" id="bookingForm" novalidate>
+          <div class="error-panel" id="errorPanel" tabindex="-1" hidden>
+            <h3>Belum lengkap</h3>
+            <ul id="errorList"></ul>
+          </div>
+          <div class="confirm-panel" id="konfirmasi" tabindex="-1" hidden>
+            <h3>Booking tercatat (demo)</h3>
+            <p id="confirmText"></p>
+            <p class="demo-note">Ini demo — tidak ada data yang dikirim atau disimpan di mana pun.</p>
+          </div>
+          <div class="field">
+            <label for="layananSelect">Layanan</label>
+            <select id="layananSelect" name="layanan">
+              <option value="" data-price="0">— Pilih layanan —</option>
+              <option value="Tune-up dasar" data-price="150000">Tune-up dasar — Rp150.000</option>
+              <option value="Servis lengkap" data-price="350000">Servis lengkap — Rp350.000</option>
+              <option value="Ganti ban dalam" data-price="75000">Ganti ban dalam — Rp75.000 (+ harga ban)</option>
+              <option value="Ganti rantai" data-price="120000">Ganti rantai — Rp120.000 (+ harga rantai)</option>
+              <option value="Setting rem &amp; gigi" data-price="60000">Setting rem &amp; gigi — Rp60.000</option>
+              <option value="Cuci &amp; poles" data-price="90000">Cuci &amp; poles — Rp90.000</option>
+            </select>
+          </div>
+          <div class="price-live" aria-live="polite">
+            <span class="label">Harga jasa</span>
+            <span class="value" id="hargaLive">Rp0</span>
+          </div>
+          <div class="field">
+            <label for="nama">Nama pemesan</label>
+            <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Nama Anda">
+          </div>
+          <div class="field">
+            <label for="tanggal">Tanggal drop-off</label>
+            <input id="tanggal" name="tanggal" type="date">
+            <p class="hint">Minggu tutup — pilih hari Senin–Sabtu. Pesan sebelum 10.00 untuk hari yang sama.</p>
+          </div>
+          <button class="submit" type="submit">Booking servis</button>
+          <p class="demo-note">Form demo — tidak ada data yang dikirim atau disimpan. Harga di atas jasa saja; ban dan rantai dihitung terpisah di toko.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Roda Pagi</h3>
+        <p>Bengkel sepeda di Jl. Cihampelas No. 88, Bandung. Servis, ganti ban, setting rem &amp; gigi.</p>
+      </div>
+      <div>
+        <h3>Jam buka</h3>
+        <ul>
+          <li>Senin – Sabtu: 08.00 – 17.00</li>
+          <li>Minggu: Tutup</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Layanan</h3>
+        <ul>
+          <li>Tune-up dasar — Rp150.000</li>
+          <li>Servis lengkap — Rp350.000</li>
+          <li>Setting rem &amp; gigi — Rp60.000</li>
+        </ul>
+      </div>
+    </div>
+    <div class="credits">
+      <p>Foto di situs ini adalah foto berlisensi yang dipakai sebagai ilustrasi — <b>bukan foto Roda Pagi</b> (Roda Pagi adalah bisnis fiktif). Hero: “Bike workshop - bicycle repair shop” oleh Alextredz, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Dinding perkakas: “Tools at Somerville Bike Kitchen 2” oleh 4300streetcar, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Atelier kayu: “Atelier vélo Ballenberg” oleh Gzzz, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Rak perawatan: “Bike repair oils grease cleaners and tyre sealant” oleh Alextredz, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Semua via Wikimedia Commons.</p>
+      <p>ADES v1.1 — Demo, bukan situs nyata. Tidak ada data yang dikirim atau disimpan.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var fmtIDR = new Intl.NumberFormat("id-ID");
+  function rp(n){ return "Rp" + fmtIDR.format(n); }
+  function fmtDate(d){
+    return new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+  }
+  // ---- open/closed pill (Asia/Jakarta) ----
+  var pill = document.getElementById("statusPill");
+  function nowJakarta(){
+    var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function(p){ o[p.type] = p.value; });
+    return { day: o.weekday, hour: parseInt(o.hour, 10) };
+  }
+  function setPill(){
+    var n = nowJakarta();
+    var text;
+    if (n.day === "Sun") text = "Tutup hari ini — buka Senin 08.00";
+    else if (n.hour < 8) text = "Buka 08.00 hari ini";
+    else if (n.hour < 17) text = "Buka sekarang — tutup 17.00";
+    else if (n.day === "Sat") text = "Tutup — buka Senin 08.00";
+    else text = "Tutup — buka besok 08.00";
+    pill.textContent = text;
+  }
+  setPill();
+
+  // ---- live price ----
+  var layanan = document.getElementById("layananSelect");
+  var hargaLive = document.getElementById("hargaLive");
+  function updatePrice(){
+    var opt = layanan.options[layanan.selectedIndex];
+    var price = opt ? parseInt(opt.getAttribute("data-price") || "0", 10) : 0;
+    hargaLive.textContent = rp(price);
+  }
+  layanan.addEventListener("change", updatePrice);
+  updatePrice();
+
+  // ---- booking ----
+  var form = document.getElementById("bookingForm");
+  var nama = document.getElementById("nama");
+  var tanggal = document.getElementById("tanggal");
+  var errorPanel = document.getElementById("errorPanel");
+  var errorList = document.getElementById("errorList");
+  var confirmPanel = document.getElementById("konfirmasi");
+  var confirmText = document.getElementById("confirmText");
+
+  function nextWorkingDay(from){
+    var d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0);
+    return d;
+  }
+  function showErrors(msgs){
+    errorList.innerHTML = "";
+    msgs.forEach(function(m){
+      var li = document.createElement("li");
+      li.textContent = m;
+      errorList.appendChild(li);
+    });
+    confirmPanel.hidden = true;
+    errorPanel.hidden = false;
+    errorPanel.focus();
+  }
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var msgs = [];
+    var opt = layanan.options[layanan.selectedIndex];
+    var service = opt ? opt.value : "";
+    var price = opt ? parseInt(opt.getAttribute("data-price") || "0", 10) : 0;
+    if (!service) msgs.push("Layanan belum dipilih.");
+    if (!nama.value.trim()) msgs.push("Nama pemesan belum diisi.");
+    var dateVal = tanggal.value;
+    var dateObj = null;
+    if (!dateVal) {
+      msgs.push("Tanggal drop-off belum dipilih.");
+    } else {
+      dateObj = new Date(dateVal + "T12:00:00");
+      if (isNaN(dateObj.getTime())) {
+        msgs.push("Tanggal drop-off tidak valid.");
+      } else if (dateObj.getDay() === 0) {
+        msgs.push("Kami tutup hari Minggu — pilih hari lain.");
+      }
+    }
+    if (msgs.length) { showErrors(msgs); return; }
+    // day note: same-day before 10.00, else next working day
+    var today = new Date();
+    var todayStr = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+    var jakartaHour = nowJakarta().hour;
+    var note;
+    if (dateVal === todayStr) {
+      note = jakartaHour < 10
+        ? "Dikerjakan hari ini."
+        : "Dikerjakan " + fmtDate(nextWorkingDay(today)) + " (hari kerja berikutnya).";
+    } else {
+      note = "Dikerjakan pada tanggal tersebut.";
+    }
+    confirmText.textContent = service + " — " + rp(price) + ", " + fmtDate(dateObj) + ". " + note + " Drop-off di Jl. Cihampelas No. 88. Bayar di toko setelah selesai.";
+    errorPanel.hidden = true;
+    confirmPanel.hidden = false;
+    confirmPanel.focus();
+  });
+})();
+</script>
+</body>
+</html>

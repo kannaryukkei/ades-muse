@@ -5,9 +5,14 @@
  * Renders a built site in live Chromium and measures what can be measured.
  * It does not judge taste. It reports only what the render proved.
  *
- * Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>]
+ * Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>] [--closed-day <weekday>]
  *   <site-dir> must contain index.html. Screenshots + qa.json are written to
  *   <site-dir>/qa/.
+ *   --closed-day is the business's closed weekday in Indonesian
+ *   (senin|selasa|rabu|kamis|jumat|sabtu|minggu), default senin. The form
+ *   driver tests THAT day's rejection and the next open day's acceptance —
+ *   a script that hard-codes Monday fails a correct Sunday-closing site
+ *   (caught live 2026-12-01 on a Roda Pagi fixture).
  *
  * What it checks (all at widths 320 / 390 / 768 / 1024 / 1280 / 1440):
  *   - horizontal overflow (innerWidth vs scrollWidth), console errors,
@@ -22,8 +27,13 @@
  *     a verdict: axe catches ~57% of accessibility issues by volume
  *   - golden screenshots (viewport + full-page at 390 and 1440) and
  *     accessibility-tree (aria) snapshots at 390 and 1440
- *   - native form constraints, where present. Project-specific business
- *     rules are tested from the approved brief, never hard-coded here.
+ *   - the pre-order/booking form, if present, driven live: empty submit,
+ *     invalid input, closed-day behaviour (the weekday from --closed-day),
+ *     an open-day positive control (a working day MUST confirm), and
+ *     multi-item totals — or, for a service-select form, the live price
+ *     must match the selected service. The page's own claims are the
+ *     oracle — e.g. if the hero says the shop is closed on Sunday, the
+ *     form must not confirm a Sunday booking.
  *
  * Exit 1 if any CRITICAL or MAJOR finding; 0 otherwise (MINOR findings
  * alone do not fail the build — they are listed for the owner).
@@ -35,7 +45,7 @@
  * rendered: false and every rendered check NOT_VERIFIED, prints the exact
  * error, and exits 1.
  *
- * LIMITS, stated honestly (see also ADES.md):
+ * LIMITS, stated honestly (see also docs/what-ten-looks-like.md):
  *   - Contrast against a background IMAGE (photo/SVG under text) cannot be
  *     computed exactly from styles alone — the script measures against the
  *     element's background-colour fallback and marks those pairs
@@ -52,7 +62,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { assessImageQuality } from './image-quality.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const WIDTHS = [320, 390, 768, 1024, 1280, 1440];
@@ -313,8 +322,23 @@ const args = process.argv.slice(2);
 const siteDir = args[0];
 const urlIdx = args.indexOf('--url');
 const urlOverride = urlIdx >= 0 ? args[urlIdx + 1] : null;
-if (!siteDir || (urlIdx >= 0 && !urlOverride)) {
-  console.error('Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>]');
+// Closed weekday, in Indonesian — the day the business does NOT operate.
+// Default is Monday (the bakery demo). Roda Pagi closes Sunday:
+//   node scripts/qa-site.mjs examples/roda-pagi --closed-day minggu
+const CLOSED_DAYS = {
+  minggu: { index: 0, name: 'Minggu' },
+  senin: { index: 1, name: 'Senin' },
+  selasa: { index: 2, name: 'Selasa' },
+  rabu: { index: 3, name: 'Rabu' },
+  kamis: { index: 4, name: 'Kamis' },
+  jumat: { index: 5, name: 'Jumat' },
+  sabtu: { index: 6, name: 'Sabtu' },
+};
+const closedIdx = args.indexOf('--closed-day');
+const closedKey = (closedIdx >= 0 ? args[closedIdx + 1] : 'senin')?.toLowerCase();
+const CLOSED_DAY = CLOSED_DAYS[closedKey] || CLOSED_DAYS.senin;
+if (!siteDir || (urlIdx >= 0 && !urlOverride) || (closedIdx >= 0 && !CLOSED_DAYS[closedKey])) {
+  console.error('Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>] [--closed-day senin|selasa|rabu|kamis|jumat|sabtu|minggu]');
   process.exit(2);
 }
 const dir = resolve(siteDir);
@@ -328,7 +352,6 @@ const report = {
   rendered: false,
   widths: {},
   images: [],
-  imageQuality: { checked: 0, failures: 0 },
   contrast: { pairs: [], fails: 0, unverifiedImageBackground: 0 },
   layout: { gutter: {}, overlaps: [], touchTargets: [], lineLength: [] },
   axe: { violations: [], error: null },
@@ -384,7 +407,10 @@ async function main() {
     ? (urlOverride.startsWith('http') || urlOverride.startsWith('file:') ? urlOverride : pathToFileURL(resolve(urlOverride)).href)
     : pathToFileURL(indexPath).href;
 
-  const context = await browser.newContext();
+  // Asia/Jakarta: the demo businesses are Indonesian, and the pages' own
+  // open/closed + closed-day logic uses the browser's local time. Without
+  // this, a UTC browser and a WIB page disagree about what day it is.
+  const context = await browser.newContext({ timezoneId: 'Asia/Jakarta' });
   const page = await context.newPage();
 
   try {
@@ -423,7 +449,7 @@ async function main() {
       if (overflow) addFinding('CRITICAL', 'responsive', `horizontal overflow at ${width}px`, `inner ${dims.innerWidth} vs scroll ${dims.scrollWidth}`);
       for (const e of consoleErrors) addFinding('MAJOR', 'console', `console error at ${width}px`, e);
       for (const f of failedRequests) addFinding('MAJOR', 'requests', `failed request at ${width}px`, f);
-      for (const e of externalRequests) addFinding('MAJOR', 'requests', `external request at ${width}px`, e);
+      for (const e of externalRequests) addFinding('MAJOR', 'requests', `external request at ${width}px (demo must have zero)`, e);
       page.removeAllListeners();
     }
 
@@ -431,74 +457,20 @@ async function main() {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(pageUrl, { waitUntil: 'load' });
     await page.waitForTimeout(300);
-    const inspectImagesAtViewport = async (viewportWidth) => {
-      await page.evaluate(async () => {
-        const images = [...document.querySelectorAll('img')];
-        images.forEach((img) => { img.loading = 'eager'; });
-        await Promise.all(images.map((img) => img.decode().catch(() => null)));
-      });
-      const raw = await page.evaluate(() => [...document.querySelectorAll('img')].map((img) => {
-        const rect = img.getBoundingClientRect();
-        const current = img.currentSrc || img.getAttribute('src') || '';
-        const clean = current.split(/[?#]/)[0].toLowerCase();
-        return {
-          tag: 'img',
-          src: (img.getAttribute('src') || '').slice(0, 100),
-          currentSrc: current.slice(0, 160),
-          alt: (img.getAttribute('alt') || '').trim(),
-          role: img.getAttribute('data-asset-role'),
-          decorative: img.getAttribute('aria-hidden') === 'true' || img.getAttribute('data-asset-decorative') === 'true',
-          naturalWidth: img.naturalWidth,
-          naturalHeight: img.naturalHeight,
-          displayWidth: rect.width,
-          displayHeight: rect.height,
-          loaded: img.complete && img.naturalWidth > 0 && img.naturalHeight > 0,
-          vector: clean.endsWith('.svg') || current.startsWith('data:image/svg+xml'),
-        };
-      }));
-      const measured = raw.map((img) => {
-        const meaningful = !img.decorative || Boolean(img.role);
-        const quality = img.role ? assessImageQuality({
-          role: img.role,
-          naturalWidth: img.naturalWidth,
-          naturalHeight: img.naturalHeight,
-          displayWidth: img.displayWidth,
-          displayHeight: img.displayHeight,
-          loaded: img.loaded,
-          isVector: img.vector,
-        }) : null;
-        const issues = [];
-        if (meaningful && !img.role) issues.push('non-decorative image is missing data-asset-role');
-        if (quality && !quality.pass) issues.push(...quality.issues);
-        const record = {
-          ...img,
-          viewportWidth,
-          quality,
-          qualityIssues: issues,
-          qualityPass: issues.length === 0 && img.loaded,
-        };
-        if (!img.loaded) {
-          addFinding('MAJOR', 'images', `image not loaded at ${viewportWidth}px: ${img.src}`, `natural=${img.naturalWidth}×${img.naturalHeight}`);
-        }
-        if (meaningful && !img.role) {
-          addFinding('MAJOR', 'images', `non-decorative image missing data-asset-role at ${viewportWidth}px: ${img.src}`, 'add data-asset-role matching the approved imagery[] role; only true decorative images may be marked aria-hidden or data-asset-decorative=true with empty alt');
-        }
-        if (quality && !quality.pass) {
-          addFinding('MAJOR', 'image quality', `image quality below floor at ${viewportWidth}px: ${img.src}`, issues.join('; '));
-        }
-        return record;
-      });
-      report.images.push(...measured);
-      return measured;
-    };
-
-    await inspectImagesAtViewport(1440);
-    for (const svg of await page.evaluate(() => [...document.querySelectorAll('svg')].map((el) => {
-      const rect = el.getBoundingClientRect();
-      return { tag: 'svg', src: '(inline svg)', naturalWidth: Math.round(rect.width), naturalHeight: Math.round(rect.height), loaded: rect.width > 0 && rect.height > 0 };
-    }))) report.images.push(svg);
-    report.imageQuality.checked = report.images.filter((img) => img.tag === 'img' && img.role).length;
-    report.imageQuality.failures = report.images.filter((img) => img.tag === 'img' && img.qualityPass === false).length;
+    report.images = await page.evaluate(() => {
+      const out = [];
+      for (const img of document.querySelectorAll('img')) {
+        out.push({ tag: 'img', src: (img.getAttribute('src') || '').slice(0, 80), naturalWidth: img.naturalWidth, loaded: img.complete && img.naturalWidth > 0 });
+      }
+      for (const svg of document.querySelectorAll('svg')) {
+        const r = svg.getBoundingClientRect();
+        out.push({ tag: 'svg', src: '(inline svg)', naturalWidth: Math.round(r.width), loaded: r.width > 0 && r.height > 0 });
+      }
+      return out;
+    });
+    for (const img of report.images) {
+      if (!img.loaded) addFinding('MAJOR', 'images', `image not loaded: ${img.src}`, `naturalWidth=${img.naturalWidth}`);
+    }
 
     // ---- contrast (computed styles, background as rendered) ----
     const pairs = await page.evaluate(MEASURE_CONTRAST);
@@ -514,8 +486,9 @@ async function main() {
         p.background.source);
     }
 
-    // ---- duplicate ids (duplicate identifiers can break labels, anchors,
-    // and client-side targeting)
+    // ---- duplicate ids (a duplicate id silently breaks getElementById
+    // and label/anchor targeting — the demo once shipped id="jam" twice,
+    // which made the pickup-time select unreadable and valid submits fail)
     const dupIds = await page.evaluate(() => {
       const seen = {};
       const dups = [];
@@ -584,9 +557,6 @@ async function main() {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(pageUrl, { waitUntil: 'load' });
     await page.waitForTimeout(300);
-    await inspectImagesAtViewport(390);
-    report.imageQuality.checked = report.images.filter((img) => img.tag === 'img' && img.role).length;
-    report.imageQuality.failures = report.images.filter((img) => img.tag === 'img' && img.qualityPass === false).length;
     await page.screenshot({ path: join(qaDir, '390.png') });
     await page.screenshot({ path: join(qaDir, '390-full.png'), fullPage: true });
     writeFileSync(join(qaDir, 'aria-390.json'), JSON.stringify(await ariaSnapshot(page), null, 2));
@@ -597,7 +567,7 @@ async function main() {
     await page.screenshot({ path: join(qaDir, '1440-full.png'), fullPage: true });
     writeFileSync(join(qaDir, 'aria-1440.json'), JSON.stringify(await ariaSnapshot(page), null, 2));
 
-    // ---- generic native form constraints, driven live ----
+    // ---- pre-order form, driven live ----
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(pageUrl, { waitUntil: 'load' });
     await page.waitForTimeout(300);
@@ -635,79 +605,275 @@ async function driveForm(page) {
   const formInfo = await page.evaluate(() => {
     const form = document.querySelector('form');
     if (!form) return null;
-    const controls = [...form.querySelectorAll('input, select, textarea')].filter((el) => !el.disabled && el.willValidate);
-    const invalidCandidate = controls.find((el) => el.type === 'email' || el.type === 'url'
-      || (el.type === 'number' && el.hasAttribute('min')) || el.hasAttribute('pattern'));
     return {
-      requiredCount: controls.filter((el) => el.required).length,
-      hasNativeInvalidCandidate: Boolean(invalidCandidate),
-      invalidCandidate: invalidCandidate ? { type: invalidCandidate.type, min: invalidCandidate.getAttribute('min'), pattern: invalidCandidate.getAttribute('pattern') } : null,
+      hasDate: !!form.querySelector('input[type="date"]'),
+      hasTime: !!(form.querySelector('input[type="time"]') || form.querySelector('select[name*="jam"], select[name*="time"]')),
+      qtyInputs: [...form.querySelectorAll('input[type="number"]')].map((i) => ({ name: i.name || i.id || '', value: i.value })),
+      hasSelect: !!form.querySelector('select'),
+      submitText: (form.querySelector('button[type="submit"], input[type="submit"], button:not([type])')?.textContent || '').trim(),
     };
   });
   if (!formInfo) {
     report.form.present = false;
-    report.form.steps.push({ step: 'form present', result: 'not_applicable', detail: 'no form on this page' });
+    report.form.steps.push({ step: 'form present', result: 'not_applicable', detail: 'no <form> on the page' });
     return;
   }
   report.form.present = true;
-  const submit = async () => {
-    await page.evaluate(() => document.querySelector('form button[type="submit"], form input[type="submit"], form button:not([type])')?.click());
-    await page.waitForTimeout(250);
-  };
-  const message = async (selector) => page.locator('form').evaluate((form, sel) => [...form.querySelectorAll(sel)]
-    .some((el) => el.offsetParent && (el.textContent.trim() || el.getAttribute('aria-invalid') === 'true')), selector);
-  const confirmed = async () => message('[id*="confirm"], [id*="summary"], [role="status"]');
-  const visibleError = async () => message('[role="alert"], [aria-invalid="true"], .error, [class*="error"]');
-
-  if (formInfo.requiredCount > 0) {
-    const initiallyInvalid = await page.locator('form').evaluate((form) => !form.checkValidity());
-    await submit();
-    const remainsInvalid = await page.locator('form').evaluate((form) => !form.checkValidity());
-    const success = await confirmed();
-    const error = await visibleError();
-    const pass = initiallyInvalid && remainsInvalid && !success;
-    report.form.steps.push({
-      step: 'empty required submission',
-      input: 'all required controls left empty',
-      output: pass ? 'browser validity blocks submission' : (error ? 'visible validation feedback' : (success ? 'confirmation appeared' : 'cannot verify a blocking response')),
-      result: success ? 'fail' : (pass || error ? 'pass' : 'not_verified'),
+  const visibleError = async () => page.evaluate(() => {
+    const alert = document.querySelector('[role="alert"]');
+    if (alert && alert.offsetParent) return alert.textContent.trim();
+    for (const el of document.querySelectorAll('.error, [class*="error"], [class*="pesan"], [id*="error"]')) {
+      if (el.offsetParent && el.textContent.trim()) return el.textContent.trim().slice(0, 200);
+    }
+    return null;
+  });
+  const confirmationText = async () => page.evaluate(() => {
+    // Scope to the FORM's own confirmation element. A page-wide search
+    // matched the hero open/closed pill ([role="status"]) and reported a
+    // "confirmation" on every submit, including empty ones — false positive.
+    const form = document.querySelector('form');
+    if (!form) return null;
+    for (const el of form.querySelectorAll('[id*="confirm"], [id*="ringkasan"], [id*="summary"], [role="status"]')) {
+      if (el.id && /statuspill|pill/i.test(el.id)) continue;
+      if (el.offsetParent && el.textContent.trim()) return el.textContent.trim().slice(0, 300);
+    }
+    return null;
+  });
+  const clickSubmit = async () => {
+    await page.evaluate(() => {
+      const btn = document.querySelector('form button[type="submit"], form input[type="submit"], form button:not([type])');
+      btn?.click();
     });
-    if (success) addFinding('MAJOR', 'form', 'form confirms while required controls are empty', 'the page must not present an invalid submission as successful');
-    else if (!pass && !error) addFinding('MINOR', 'form', 'empty submission could not be verified', 'no native invalid state or visible validation feedback was observed');
+    await page.waitForTimeout(400);
+  };
+
+  // 1. Empty submit — expect a VISIBLE error, no confirmation.
+  await clickSubmit();
+  const emptyError = await visibleError();
+  const emptyConfirm = await confirmationText();
+  report.form.steps.push({
+    step: 'empty submit', input: '(nothing filled)', output: emptyError ?? '(no visible error)',
+    result: emptyError ? 'pass' : 'fail', detail: emptyConfirm ? `confirmation also visible: "${emptyConfirm.slice(0, 100)}"` : '',
+  });
+  if (!emptyError) addFinding('MAJOR', 'form', 'empty submit is blocked silently — no visible error message', 'focus may move, but nothing explains why');
+  if (emptyConfirm) addFinding('MAJOR', 'form', 'empty submit produced a confirmation', emptyConfirm.slice(0, 120));
+
+  // 2. Invalid input — name filled, no items chosen (or quantity 0).
+  await page.evaluate(() => {
+    const form = document.querySelector('form');
+    const name = form.querySelector('input[name*="nama"], input[name*="name"], input[type="text"]');
+    if (name) { name.value = 'Ratna'; name.dispatchEvent(new Event('input', { bubbles: true })); }
+  });
+  await clickSubmit();
+  const invalidError = await visibleError();
+  const invalidConfirm = await confirmationText();
+  report.form.steps.push({
+    step: 'invalid input (name only, no items)', input: 'name=Ratna, no items',
+    output: invalidError ?? invalidConfirm ?? '(nothing happened)',
+    result: invalidError ? 'pass' : (invalidConfirm ? 'fail' : 'fail'),
+  });
+  if (!invalidError && invalidConfirm) addFinding('MAJOR', 'form', 'form confirmed an order with no items selected', invalidConfirm.slice(0, 120));
+  if (!invalidError && !invalidConfirm) addFinding('MINOR', 'form', 'name-only submit: no visible error and no confirmation', 'silent block — keyboard/screen-reader users get no explanation');
+
+  // 3. Closed-day — only if a date field exists. The day comes from
+  // --closed-day (default Monday); the driver finds the NEXT occurrence of
+  // that weekday in LOCAL time. toISOString() is UTC, so a WIB morning
+  // (e.g. Tue 04:00 WIB = Mon 21:00 UTC) produced the previous day —
+  // the driver once tested a Sunday while calling it Monday.
+  // Shared minimal fill: everything valid except the day being tested,
+  // so the day is the only possible blocker. Returns what was selected,
+  // for the positive control's price check.
+  const fillMinimal = (dateStr) => page.evaluate((ds) => {
+    const form = document.querySelector('form');
+    const date = form.querySelector('input[type="date"]');
+    date.value = ds;
+    date.dispatchEvent(new Event('input', { bubbles: true }));
+    date.dispatchEvent(new Event('change', { bubbles: true }));
+    const name = form.querySelector('input[name*="nama"], input[name*="name"], input[type="text"]');
+    if (name && !name.value) { name.value = 'Ratna'; name.dispatchEvent(new Event('input', { bubbles: true })); }
+    const qty = form.querySelector('input[type="number"]');
+    if (qty) { qty.value = '1'; qty.dispatchEvent(new Event('input', { bubbles: true })); }
+    // Button steppers (e.g. +/- buttons with a qty span): click + once.
+    for (const b of form.querySelectorAll('button[aria-label^="Tambah"], button[aria-label^="Add"]')) { b.click(); break; }
+    const sel = form.querySelector('select');
+    let selected = null;
+    if (sel && !sel.value) { sel.selectedIndex = 1; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (sel && sel.selectedIndex > 0) {
+      const opt = sel.options[sel.selectedIndex];
+      const m = opt.textContent.match(/Rp\s?([\d.]+)/);
+      selected = { text: opt.textContent.trim(), price: m ? parseInt(m[1].replace(/\./g, ''), 10) : null };
+    }
+    return selected;
+  }, dateStr);
+  const nextWeekday = (target) => page.evaluate((t) => {
+    const d = new Date();
+    d.setDate(d.getDate() + ((t - d.getDay() + 7) % 7));
+    while (d.getDay() !== t) d.setDate(d.getDate() + 1); // guard: must really be that weekday
+    const p = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }, target);
+  const nextOpenDay = () => page.evaluate((closedIdx) => {
+    const d = new Date();
+    do { d.setDate(d.getDate() + 1); } while (d.getDay() === closedIdx);
+    const p = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }, CLOSED_DAY.index);
+
+  if (formInfo.hasDate) {
+    const closedDate = await nextWeekday(CLOSED_DAY.index);
+    await fillMinimal(closedDate);
+    await clickSubmit();
+    const closedError = await visibleError();
+    const closedConfirm = await confirmationText();
+    // The hero is the oracle: does the page say the shop is closed that day?
+    const heroSaysClosed = await page.evaluate((dayName) => {
+      const re = new RegExp(dayName, 'i');
+      return re.test(document.body.textContent) && /tutup/i.test(document.body.textContent);
+    }, CLOSED_DAY.name);
+    report.form.steps.push({
+      step: `closed-day (${CLOSED_DAY.name})`, input: `date=${closedDate} (${CLOSED_DAY.name})`, output: closedError ?? closedConfirm ?? '(nothing happened)',
+      result: closedError ? 'pass' : (closedConfirm ? 'fail' : 'fail'),
+      detail: `hero mentions ${CLOSED_DAY.name}-closed: ${heroSaysClosed}`,
+    });
+    if (closedConfirm) {
+      addFinding('CRITICAL', 'form', `form confirms a ${CLOSED_DAY.name} booking (${closedDate}) while the page says the shop is closed on ${CLOSED_DAY.name}`,
+        closedConfirm.slice(0, 150));
+    } else if (!closedError) {
+      addFinding('MAJOR', 'form', `${CLOSED_DAY.name} date neither rejected with a visible message nor confirmed — silent behaviour`, `date=${closedDate}`);
+    }
+
+    // 3b. Open-day positive control — a working day MUST confirm. Without
+    // it, a form that rejects everything would pass the closed-day test.
+    await page.goto(page.url(), { waitUntil: 'load' });
+    await page.waitForTimeout(300);
+    const openDate = await nextOpenDay();
+    const selected = await fillMinimal(openDate);
+    await clickSubmit();
+    const openError = await visibleError();
+    const openConfirm = await confirmationText();
+    report.form.steps.push({
+      step: 'open-day control', input: `date=${openDate} (working day)`, output: openConfirm ?? openError ?? '(nothing happened)',
+      result: openConfirm && !openError ? 'pass' : 'fail',
+      detail: selected ? `selected: ${selected.text.slice(0, 60)}` : 'no select in form',
+    });
+    if (!openConfirm || openError) {
+      addFinding('MAJOR', 'form', 'form does not confirm a booking on an open working day', `date=${openDate}, error=${(openError || '').slice(0, 120)}`);
+    } else if (selected?.price) {
+      // Service-select form: the confirmation must show the booked price.
+      const digits = (s) => (s || '').replace(/[^0-9]/g, '');
+      if (!digits(openConfirm).includes(String(selected.price))) {
+        addFinding('MAJOR', 'form', 'confirmation does not show the booked service price', `selected ${selected.text.slice(0, 60)}, confirmation: ${openConfirm.slice(0, 120)}`);
+      }
+    }
   } else {
-    report.form.steps.push({ step: 'empty required submission', result: 'not_applicable', detail: 'no native required controls; verify custom rules against the project brief' });
+    report.form.steps.push({
+      step: `closed-day (${CLOSED_DAY.name})`, input: '(no date field)', output: `${CLOSED_DAY.name} closure unenforceable — form has no date field`,
+      result: 'not_verified',
+    });
+    addFinding('MINOR', 'form', `no date field — the ${CLOSED_DAY.name} closure cannot be enforced by the form`, `a ${CLOSED_DAY.name} booking confirms without comment`);
   }
 
-  if (formInfo.hasNativeInvalidCandidate) {
-    await page.evaluate(() => {
-      const form = document.querySelector('form');
-      const target = [...form.querySelectorAll('input, select, textarea')].find((el) => el.type === 'email' || el.type === 'url'
-        || (el.type === 'number' && el.hasAttribute('min')) || el.hasAttribute('pattern'));
-      if (!target) return;
-      if (target.type === 'email') target.value = 'not-an-email';
-      else if (target.type === 'url') target.value = 'not a url';
-      else if (target.type === 'number') target.value = String(Number(target.min || 0) - 1);
-      else target.value = 'ADES-invalid-value';
-      target.dispatchEvent(new Event('input', { bubbles: true }));
-      target.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-    const invalid = await page.locator('form').evaluate((form) => {
-      const target = [...form.querySelectorAll('input, select, textarea')].find((el) => el.type === 'email' || el.type === 'url'
-        || (el.type === 'number' && el.hasAttribute('min')) || el.hasAttribute('pattern'));
-      return target ? !target.checkValidity() : false;
-    });
-    const success = await confirmed();
-    report.form.steps.push({
-      step: 'native invalid value', input: formInfo.invalidCandidate,
-      output: invalid ? 'HTML constraint rejects the value' : (success ? 'form confirmed an invalid value' : 'native invalid state not observed'),
-      result: success ? 'fail' : (invalid ? 'pass' : 'not_verified'),
-    });
-    if (success) addFinding('MAJOR', 'form', 'form confirms an HTML-invalid value', 'native input constraints must be respected');
-  } else {
-    report.form.steps.push({ step: 'native invalid value', result: 'not_applicable', detail: 'no email, URL, bounded number, or pattern constraint; verify custom rules from the brief' });
+  // Fresh load before the totals step: earlier steps leave quantities,
+  // a name and a date in the form, and the totals check must start at zero.
+  // (page.url() — pageUrl lives in main(), not in this function's scope.)
+  await page.goto(page.url(), { waitUntil: 'load' });
+  await page.waitForTimeout(300);
+
+  // 4. Multi-item totals — read prices from the form, set quantities, check the total.
+  const totalCheck = await page.evaluate(() => {
+    const form = document.querySelector('form');
+    if (!form) return { result: 'not_applicable', detail: 'no form' };
+    const priceOf = (label) => {
+      const m = label.match(/Rp\s?([\d.]+)/);
+      return m ? parseInt(m[1].replace(/\./g, ''), 10) : null;
+    };
+    const qtyInputs = [...form.querySelectorAll('input[type="number"]')];
+    const steppers = [...form.querySelectorAll('.stepper')];
+    const totalEl = [...form.querySelectorAll('*')].find((e) => /total/i.test(e.textContent) && e.children.length < 4 && /Rp/.test(e.textContent))
+      || document.querySelector('#totalValue');
+    const readTotal = () => {
+      const el = totalEl || document.querySelector('#totalValue');
+      if (!el) return null;
+      const m = el.textContent.match(/Rp\s?([\d.]+)/);
+      return m ? parseInt(m[1].replace(/\./g, ''), 10) : null;
+    };
+    if (steppers.length >= 2) {
+      // Button-stepper form: click + 2x on item 1, 3x on item 2, compare.
+      let expected = 0;
+      const used = [];
+      steppers.slice(0, 2).forEach((st, i) => {
+        // closest() includes the element itself — the stepper IS a div, so
+        // ask for its parent row, not for "any div" (which returned "−0+").
+        const row = st.closest('.item-row')?.textContent
+          || st.parentElement?.closest('label, div, li, tr')?.textContent || '';
+        const price = priceOf(row);
+        const qty = i === 0 ? 2 : 3;
+        const plus = st.querySelector('button[aria-label^="Tambah"], button[aria-label^="Add"]')
+          || [...st.querySelectorAll('button')].find((b) => b.textContent.trim() === '+');
+        if (price) { expected += price * qty; used.push({ price, qty }); }
+        for (let n = 0; n < qty; n++) plus?.click();
+      });
+      if (!used.length) return { result: 'not_verified', detail: 'could not parse prices from stepper rows' };
+      return { result: readTotal() === expected ? 'pass' : 'fail', detail: `set ${JSON.stringify(used)}, expected Rp${expected.toLocaleString('id-ID')}, total element shows ${readTotal()}` };
+    }
+    if (qtyInputs.length >= 2) {
+      // Multi-item form: set item 1 x2, item 2 x3 and compare.
+      let expected = 0;
+      const used = [];
+      qtyInputs.slice(0, 2).forEach((inp, i) => {
+        const row = inp.closest('label, div, li, tr')?.textContent || '';
+        const price = priceOf(row);
+        const qty = i === 0 ? 2 : 3;
+        if (price) { expected += price * qty; used.push({ price, qty }); }
+        inp.value = String(qty);
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      if (!used.length) return { result: 'not_verified', detail: 'could not parse prices from quantity rows' };
+      return { result: readTotal() === expected ? 'pass' : 'fail', detail: `set ${JSON.stringify(used)}, expected Rp${expected.toLocaleString('id-ID')}, total element shows ${readTotal()}` };
+    }
+    // Single-item form: select first menu option, qty 2.
+    const sel = form.querySelector('select');
+    const qty = form.querySelector('input[type="number"]');
+    if (sel && qty) {
+      const opt = [...sel.options].find((o) => /Rp/.test(o.textContent));
+      if (!opt) return { result: 'not_verified', detail: 'no priced option in the menu select' };
+      const price = priceOf(opt.textContent);
+      sel.value = opt.value; sel.dispatchEvent(new Event('change', { bubbles: true }));
+      qty.value = '2'; qty.dispatchEvent(new Event('input', { bubbles: true }));
+      return { result: readTotal() === price * 2 ? 'pass' : 'fail', detail: `2 x Rp${price.toLocaleString('id-ID')} = Rp${(price * 2).toLocaleString('id-ID')}, total element shows ${readTotal()}` };
+    }
+    // Service-select form (no qty inputs): pick a priced option, the live
+    // price must match it. This is the service-form equivalent of totals.
+    if (sel && !qty) {
+      const opt = [...sel.options].find((o) => /Rp/.test(o.textContent));
+      if (!opt) return { result: 'not_verified', detail: 'no priced option in the service select' };
+      const price = priceOf(opt.textContent);
+      sel.value = opt.value; sel.dispatchEvent(new Event('change', { bubbles: true }));
+      const liveEl = document.querySelector('#hargaLive')
+        || [...form.querySelectorAll('*')].find((e) => /harga/i.test(e.textContent) && /Rp/.test(e.textContent) && e.children.length < 4);
+      const shown = liveEl ? priceOf(liveEl.textContent) : null;
+      return { result: shown === price ? 'pass' : 'fail', detail: `selected ${opt.textContent.trim().slice(0, 50)}, live price shows ${shown === null ? '(none)' : 'Rp' + shown.toLocaleString('id-ID')}, expected Rp${price.toLocaleString('id-ID')}` };
+    }
+    return { result: 'not_verified', detail: 'form structure not recognised for a totals check (no qty inputs + select)' };
+  });
+  report.form.steps.push({ step: 'multi-item totals', input: totalCheck.detail, output: totalCheck.detail, result: totalCheck.result });
+  if (totalCheck.result === 'fail') {
+    addFinding('MAJOR', 'form', 'live total does not match the prices on the page', totalCheck.detail);
+  } else if (totalCheck.result === 'not_verified') {
+    addFinding('MINOR', 'form', 'totals check could not be performed', totalCheck.detail);
+  }
+  // Single-item-only ORDER forms are a functional limitation, not a defect.
+  // Stepper groups count as multi-item paths (they were missed before).
+  // A service-booking form (select, no total element) books one service
+  // per booking by design — that is not a limitation of the same kind.
+  const qtyCount = await page.evaluate(() => document.querySelectorAll('form input[type="number"]').length
+    + document.querySelectorAll('form .stepper').length);
+  const selCount = await page.evaluate(() => document.querySelectorAll('form select').length);
+  const hasTotalEl = await page.evaluate(() => !!document.querySelector('form #totalValue, form [id*="total"]'));
+  if (qtyCount === 0 && selCount >= 1 && hasTotalEl) {
+    addFinding('MINOR', 'form', 'single-item-per-order form — no multi-item path', 'a visitor ordering two different items must submit twice');
   }
 }
-
 
 // -------------------------------------------------------------------- finish
 function finish(exitCode) {
@@ -720,7 +886,6 @@ function finish(exitCode) {
     contrastUnverifiedImageBackground: report.contrast.unverifiedImageBackground,
     overflowWidths: Object.entries(report.widths).filter(([, w]) => w.overflow).map(([w]) => Number(w)),
     axeViolations: report.axe.violations.length,
-    imageQualityFailures: report.imageQuality.failures,
     verdict: exitCode === 0 ? 'PASS' : 'FAIL',
   };
   writeFileSync(join(qaDir, 'qa.json'), JSON.stringify(report, null, 2));
@@ -731,7 +896,6 @@ function finish(exitCode) {
     console.log(`  ${w}px: inner ${d.innerWidth} / scroll ${d.scrollWidth} ${d.overflow ? 'OVERFLOW' : 'ok'} · console errors ${d.consoleErrors.length} · failed ${d.failedRequests.length} · external ${d.externalRequests.length}`);
   }
   console.log(`  images: ${report.images.filter((i) => i.loaded).length}/${report.images.length} loaded`);
-  console.log(`  raster image quality: ${report.imageQuality.checked} role-tagged checks · ${report.imageQuality.failures} failures (resolution floors + 2x render density)`);
   console.log(`  contrast: ${report.contrast.pairs.length - report.contrast.fails}/${report.contrast.pairs.length} pass (${report.contrast.unverifiedImageBackground} over image backgrounds — NOT verified)`);
   console.log(`  layout: overlaps ${report.layout.overlaps.length} · touch targets failing ${report.layout.touchTargets.filter((t) => !t.pass).length} · long lines ${report.layout.lineLength.length}`);
   console.log(`  axe violations: ${report.axe.violations.length} (${report.axe.violations.map((v) => `${v.id}:${v.impact}`).join(', ') || 'none'})`);

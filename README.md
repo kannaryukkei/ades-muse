@@ -90,6 +90,7 @@ docs/sellable-bar.md                   — the sellable bar: 5 checks + the cap 
 docs/baseline-score.md                 — the demo re-scored against the sellable bar (rubric 6.23, reportable 4/10)
 data/verdicts.md                       — owner pairwise verdicts: 10 pairs, 10 recorded + synthesis
 examples/kedai-roti-arunika/           — demo project: visual-contract.json, index.html, qa/
+examples/roda-pagi/                    — v1.1 proof build (Fase 4.1): fictional bike workshop, closed Sunday, 3 licensed real photos, visual-contract.json, index.html, assets/, qa/ — run with `npm run qa:roda-pagi`
 ```
 
 ## Using ADES-Muse on GPT (or any chat AI)
