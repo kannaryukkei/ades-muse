@@ -64,7 +64,10 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const WIDTHS = [320, 390, 768, 1024, 1280, 1440];
+// 1920 added 2026-12-01: the owner's monitor is 1920 wide, and a hero defect
+// (photo overflowing its figure) was only visible at 1920 — the sweep must
+// cover the screen the verdict is given on.
+const WIDTHS = [320, 390, 768, 1024, 1280, 1440, 1920];
 const GUTTER_MIN_PX = 16;
 const TOUCH_MIN_PX = 44;
 const LINE_LENGTH_MAX_CH = 75;

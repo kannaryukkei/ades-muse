@@ -1,6 +1,6 @@
 {
   "site": "/home/hatch/workspace/ades-muse/examples/roda-pagi",
-  "date": "2026-12-01T14:23:17.282Z",
+  "date": "2026-12-01T14:37:13.201Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -46,6 +46,14 @@
     "1440": {
       "innerWidth": 1440,
       "scrollWidth": 1440,
+      "overflow": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "externalRequests": []
+    },
+    "1920": {
+      "innerWidth": 1920,
+      "scrollWidth": 1920,
       "overflow": false,
       "consoleErrors": [],
       "failedRequests": [],
