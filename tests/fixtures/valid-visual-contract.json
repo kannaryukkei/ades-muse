@@ -46,7 +46,15 @@
   "hero": {
     "framing": "text-led",
     "desktopComposition": "A simple heading above a short explanatory line.",
-    "mobileComposition": "The heading and explanatory line are centered in a narrow single-column composition."
+    "mobileComposition": "The heading and explanatory line are centered in a narrow single-column composition.",
+    "visualAssetPath": "assets/hero-concept.webp",
+    "visualAssetType": "generated-photoreal",
+    "visualAssetPurpose": "Show the offer in a distinctive, credible context so visitors understand its value before scrolling.",
+    "primaryCTA": {
+      "label": "Start your enquiry",
+      "destination": "#contact",
+      "expectedResult": "Moves the visitor to a short enquiry form with the selected offer ready for review."
+    }
   },
   "sections": [
     {
@@ -59,8 +67,53 @@
     "minSideGutterPx": 24,
     "maxLineLengthChars": 70
   },
-  "imagery": [],
-  "interactions": [],
+  "imagery": [
+    {
+      "role": "hero",
+      "assetType": "generated-photoreal",
+      "subject": "Project-specific hero scene showing the product in its intended setting",
+      "purpose": "Make the offer tangible and communicate its distinctive value at first glance.",
+      "source": "Original project-specific generated visual",
+      "rights": "Generated for this project; conceptual and not documentary evidence.",
+      "crop": "Wide desktop composition with deliberate mobile portrait crop; keep the product and focal detail visible.",
+      "localFile": "assets/hero-concept.webp",
+      "loadEvidence": "Local asset file is present and verified in the rendered browser."
+    },
+    {
+      "role": "product",
+      "assetType": "product-render",
+      "subject": "Close product render showing form and material detail",
+      "purpose": "Help visitors inspect the product's most decision-relevant feature.",
+      "source": "Original project-specific product render",
+      "rights": "Created for this project; conceptual where product facts are not verified.",
+      "crop": "Preserve the full product silhouette and show a tighter detail crop on mobile.",
+      "localFile": "assets/product-detail.webp",
+      "loadEvidence": "Local asset file is present and verified in the rendered browser."
+    }
+  ],
+  "interactions": [
+    {
+      "role": "conversion",
+      "name": "Primary enquiry action",
+      "purpose": "Move an interested visitor into the next commercial step.",
+      "expectedBehaviour": "The CTA opens the real contact route or an explicitly labelled prototype form; the destination and resulting state are visible and verified.",
+      "reducedMotion": "No motion is required; focus moves to the destination or form heading."
+    },
+    {
+      "role": "decision",
+      "name": "Offer selector",
+      "purpose": "Help the visitor choose the relevant product or service before making contact.",
+      "expectedBehaviour": "Selecting an option updates the visible summary and carries the choice into the enquiry step without inventing availability or price.",
+      "reducedMotion": "Selection updates immediately with a clear non-animated state."
+    },
+    {
+      "role": "navigation",
+      "name": "Primary navigation",
+      "purpose": "Reach the main information sections.",
+      "expectedBehaviour": "Links navigate to the intended section and mobile navigation closes after selection.",
+      "reducedMotion": "Use instant navigation when reduced motion is requested."
+    }
+  ],
   "banList": [
     "No client identity",
     "No decorative template system"
