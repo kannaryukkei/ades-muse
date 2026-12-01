@@ -96,12 +96,12 @@ if (!isPlainObject(c)) {
 const REQUIRED = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
   'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',
   'imagery', 'interactions', 'banList', 'antiDefault', 'aestheticRisk',
-  'signatureElement', 'operatorApproval', 'stance', 'loadBearingIdea',
+  'signatureElement', 'operatorApproval', 'stance', 'loadBearingIdea', 'schemaVersion',
   'majorDecisions', 'precommitmentPredictions'];
 // Optional metadata fields the schema permits (schemaVersion / project /
 // brief). Anything else at the top level is a typo or a field the validator
 // does not know how to check, and fails.
-const OPTIONAL_META = ['schemaVersion', 'project', 'brief'];
+const OPTIONAL_META = ['project', 'brief'];
 for (const f of REQUIRED) {
   check(`field present: ${f}`, f in c);
 }
@@ -118,6 +118,7 @@ check('mustNotDo present', nonEmptyString(c.mustNotDo, 3));
 check('hardestConstraint present', nonEmptyString(c.hardestConstraint, 3));
 check('aestheticRisk is one justified risk (>= 10 chars)', nonEmptyString(c.aestheticRisk, 10));
 check('signatureElement present (>= 5 chars)', nonEmptyString(c.signatureElement, 5));
+check('schemaVersion is Visual Contract v2', c.schemaVersion === 2, `schemaVersion=${c.schemaVersion}`);
 check('loadBearingIdea present and project-specific (>= 20 chars)', nonEmptyString(c.loadBearingIdea, 20));
 
 // --- palette: tokens + contrast ---
@@ -280,6 +281,7 @@ if (!isPlainObject(c.stance)) {
   check('stance is an object', false);
 } else {
   check('stance.sourceTruth names a real project/customer basis (>= 20 chars)', nonEmptyString(c.stance.sourceTruth, 20));
+  check('stance.sourceTruthEvidence is labelled', ['VERIFIED', 'USER-PROVIDED', 'INFERRED'].includes(c.stance.sourceTruthEvidence));
   check('stance.for states a position (>= 10 chars)', nonEmptyString(c.stance.for, 10));
   check('stance.against states a refusal (>= 10 chars)', nonEmptyString(c.stance.against, 10));
   check('stance.for and stance.against are not identical',
