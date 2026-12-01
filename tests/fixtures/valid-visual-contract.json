@@ -77,7 +77,7 @@
       "rights": "Generated for this project; conceptual and not documentary evidence.",
       "crop": "Wide desktop composition with deliberate mobile portrait crop; keep the product and focal detail visible.",
       "localFile": "assets/hero-concept.webp",
-      "loadEvidence": "Local asset file is present and verified in the rendered browser."
+      "loadEvidence": "Fixture-only declaration; actual asset existence and browser loading must be verified in project QA."
     },
     {
       "role": "product",
@@ -88,7 +88,7 @@
       "rights": "Created for this project; conceptual where product facts are not verified.",
       "crop": "Preserve the full product silhouette and show a tighter detail crop on mobile.",
       "localFile": "assets/product-detail.webp",
-      "loadEvidence": "Local asset file is present and verified in the rendered browser."
+      "loadEvidence": "Fixture-only declaration; actual asset existence and browser loading must be verified in project QA."
     }
   ],
   "interactions": [
