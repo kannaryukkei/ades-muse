@@ -75,9 +75,11 @@
  *     conservative choice for text legibility).
  *   - Translucent panels are composited over ancestor backgrounds only
  *     until the first opaque colour; anything under an image is unknown.
- *   - Screen-reader behaviour, real-device rendering, and reduced-motion
- *     are NOT tested here. Keyboard walkthrough is partial (Tab order is
- *     exercised only for the skip link and the form).
+ *   - Screen-reader behaviour and real-device rendering are NOT tested
+ *     here. Reduced-motion is tested ONLY for the Lenis gate (v2.5):
+ *     whether smooth scroll switches off under prefers-reduced-motion.
+ *     Keyboard walkthrough is partial (Tab order is exercised only for
+ *     the skip link and the form).
  *
  * v2.4 adds (owner verdicts #11–#13, all 5/10 or worse vs Arunika 8/10,
  * RENDER side), active when the contract has schemaVersion 2.4 OR --v24
@@ -104,6 +106,34 @@
  * ("JAM 09.00" claimed before a date is chosen) are too specific to
  * generalise honestly and are left out too. A missing gate reported
  * honestly beats a faked one.
+ *
+ * v2.5 adds (owner verdict #14, 2026-12-03: Pangkas Senja v2.4 scores
+ * 7.5/10 — structure/layout/rhythm now good, but the site does not feel
+ * alive; RENDER side), active when the contract has schemaVersion 2.5 OR
+ * --v25 is passed; when active the v2.4 (and v2.3) gates run too (v2.5
+ * includes v2.4):
+ *   - Lenis OFF under prefers-reduced-motion: in a reduced-motion
+ *     context the page must carry no Lenis class on <html> and a
+ *     programmatic scrollTo must land immediately (a running Lenis
+ *     smooths even programmatic scrolls). Applies only when the
+ *     contract enables Lenis; otherwise NOT_APPLICABLE.
+ *   - WebGL fallback renders: the page re-loaded over file:// in a
+ *     Chromium launched with --disable-webgl --disable-webgl2 (a real
+ *     disable — getContext('webgl') returns null, verified 2026-12-03).
+ *     The [data-webgl-fallback] image must be visible, with zero JS
+ *     errors. Applies only when the contract declares a WebGL library;
+ *     otherwise NOT_APPLICABLE.
+ *   - Scroll pass: the page scrolled top to bottom at 1440px in 400px
+ *     steps. Scrub/pin must produce NO horizontal overflow at any step
+ *     (the existing overflow check, re-measured while scrolling) and NO
+ *     layout shift (cumulative layout shift from a PerformanceObserver
+ *     installed before load, reset after settle so load shifts do not
+ *     count, must stay < 0.1 — the web-vitals "good" line). Scrub/pin
+ *     move things with transforms, never with layout.
+ * The scrub-scrubs / pin-pins / motion-budget gates live in
+ * qa-commercial --v25, which owns the scroll-pass measurements. The
+ * reduced-motion + no-JS guards from v1.2 stay mandatory (the validator
+ * still enforces the prefers-reduced-motion guard in index.html).
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -120,6 +150,11 @@ import {
   normaliseText,
 } from './v23-measure.mjs';
 import { columnBalance } from './v24-measure.mjs';
+import {
+  lenisOffUnderReducedMotion,
+  webglFallbackVisible,
+  layoutShiftOk,
+} from './v25-measure.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -698,8 +733,9 @@ const CLOSED_DAY = CLOSED_DAYS[closedKey] || CLOSED_DAYS.senin;
 // v2.4 includes v2.3: when the v2.4 gates are active, the v2.3 gates run too.
 const v23Flag = args.includes('--v23');
 const v24Flag = args.includes('--v24');
+const v25Flag = args.includes('--v25');
 if (!siteDir || (urlIdx >= 0 && !urlOverride) || (closedIdx >= 0 && !CLOSED_DAYS[closedKey])) {
-  console.error('Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>] [--closed-day senin|selasa|rabu|kamis|jumat|sabtu|minggu] [--v23] [--v24]');
+  console.error('Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>] [--closed-day senin|selasa|rabu|kamis|jumat|sabtu|minggu] [--v23] [--v24] [--v25]');
   // Raw process.exit, not exitAfterFlush: one usage line, and execution
   // MUST stop here — a deferred exit would fall through with siteDir
   // unset and crash in resolve().
@@ -740,8 +776,19 @@ if (existsSync(v23ContractPath)) {
     v23Contract = null;
   }
 }
+const v25Active = v25Flag || !v23ContractPresent
+  || String(v23Contract?.schemaVersion) === '2.5';
+const v25Reason = !v23ContractPresent
+  ? 'no visual-contract.json — v2.5 defaults apply'
+  : v23ContractUnreadable
+    ? 'visual-contract.json unreadable — v2.5 defaults apply'
+    : v25Flag && String(v23Contract?.schemaVersion) !== '2.5'
+      ? `--v25 flag passed (contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'})`
+      : String(v23Contract?.schemaVersion) === '2.5'
+        ? 'contract schemaVersion 2.5'
+        : `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'} and no --v25 flag`;
 const v24Active = v24Flag || !v23ContractPresent
-  || String(v23Contract?.schemaVersion) === '2.4';
+  || String(v23Contract?.schemaVersion) === '2.4' || v25Active;
 const v24Reason = !v23ContractPresent
   ? 'no visual-contract.json — v2.4 defaults apply'
   : v23ContractUnreadable
@@ -750,7 +797,9 @@ const v24Reason = !v23ContractPresent
       ? `--v24 flag passed (contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'})`
       : String(v23Contract?.schemaVersion) === '2.4'
         ? 'contract schemaVersion 2.4'
-        : `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'} and no --v24 flag`;
+        : v25Active
+          ? `v2.5 gates active (${v25Reason}) — v2.4 gates run as part of v2.5`
+          : `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'} and no --v24 flag`;
 const v23Active = v23Flag || !v23ContractPresent
   || String(v23Contract?.schemaVersion) === '2.3' || v24Active;
 const v23Reason = !v23ContractPresent
@@ -848,6 +897,39 @@ if (v24Active && v23ContractPresent && !v23ContractUnreadable) {
   }
 }
 
+// ------------------------------------------------------- v2.5 activation
+// Same missing-field rule as v2.3/v2.4: a silent contract is a MAJOR
+// declaration finding AND the measured check runs against the v2.5
+// default — Lenis disabled (gate (a) NOT_APPLICABLE, there is nothing to
+// switch off) and no WebGL library (gate (b) NOT_APPLICABLE). The scroll
+// pass (e) needs no contract input and always runs when the gates are
+// active. The motion budget is NOT flagged here: qa-commercial --v25
+// owns the budget check and measures against its own defaults.
+const V25_DEFAULTS = { lenisEnabled: false, webglLibrary: 'none' };
+function v25Threshold(field) {
+  if (!v23ContractPresent || v23ContractUnreadable) return { value: V25_DEFAULTS[field], declared: true };
+  const v = field === 'lenisEnabled' ? v23Contract.motion?.lenis?.enabled : v23Contract.motion?.webgl?.library;
+  const ok = field === 'lenisEnabled' ? typeof v === 'boolean' : typeof v === 'string';
+  return ok ? { value: v, declared: true } : { value: V25_DEFAULTS[field], declared: false };
+}
+const v25Thresholds = {
+  lenisEnabled: v25Threshold('lenisEnabled'),
+  webglLibrary: v25Threshold('webglLibrary'),
+};
+const v25MissingFields = [];
+if (v25Active && v23ContractPresent && !v23ContractUnreadable) {
+  if (!v25Thresholds.lenisEnabled.declared) {
+    v25MissingFields.push('motion.lenis');
+    addFinding('MAJOR', 'v2.5', 'contract does not declare motion.lenis — the v2.5 Lenis reduced-motion check runs against the v2.5 default (disabled: NOT_APPLICABLE) instead',
+      `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'}; declare lenis (enabled + both off-switches) in a v2.5 contract`);
+  }
+  if (!v25Thresholds.webglLibrary.declared) {
+    v25MissingFields.push('motion.webgl');
+    addFinding('MAJOR', 'v2.5', 'contract does not declare motion.webgl — the v2.5 WebGL fallback check runs against the v2.5 default (library "none": NOT_APPLICABLE) instead',
+      `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'}; declare webgl (library + fallback) in a v2.5 contract`);
+  }
+}
+
 const report = {
   site: dir,
   date: new Date().toISOString(),
@@ -879,6 +961,14 @@ const report = {
     missingContractFields: v24MissingFields,
     sections: [], // { name, rows: [{ balance, heights }], worstBalance, minColumnBalance }
     summaryOrder: null, // { applicable, section, summaryTop, actionTop, pass, detail }
+  },
+  v25: {
+    active: v25Active, reason: v25Reason,
+    thresholds: { lenisEnabled: v25Thresholds.lenisEnabled.value, webglLibrary: v25Thresholds.webglLibrary.value },
+    missingContractFields: v25MissingFields,
+    lenisReducedMotion: null, // { applicable, hasLenisClass, lenisLoaded, scrollImmediate, target, scrollY, jsErrors, pass, detail }
+    webglFallback: null, // { applicable, fallbackPresent, fallbackVisible, canvasPresent, canvasVisible, webglAvailable, jsErrors, pass, detail }
+    scrollPass: null, // { cls, maxOverflowPx, overflowSteps, steps, pass, detail }
   },
   findings: [],
   summary: {},
@@ -1353,6 +1443,248 @@ async function main() {
       }
     }
 
+    // ---- v2.5 gates (owner verdict #14, RENDER side) ----
+    // (a) Lenis OFF under prefers-reduced-motion, (b) WebGL fallback
+    // renders with WebGL disabled, (e) scroll pass: no overflow and no
+    // layout shift while scrolling. When inactive this block is skipped
+    // entirely: report.v25 stays { active: false, ... } and no finding
+    // is added. (c) scrub scrubs, (d) pin pins and the motion budget
+    // live in qa-commercial --v25.
+    if (v25Active) {
+      const v25r = report.v25;
+
+      // (a) Lenis off under reduced motion (verdict #14, research step 2:
+      // Lenis is the highest-leverage add AND the easiest to get wrong —
+      // a smooth-scroll library that keeps smoothing under
+      // prefers-reduced-motion is a motion-sickness machine). A separate
+      // reduced-motion context: the page must carry no Lenis class on
+      // <html> and a programmatic scrollTo must land immediately. Only
+      // when the contract enables Lenis; otherwise NOT_APPLICABLE.
+      if (v25Thresholds.lenisEnabled.value !== true) {
+        v25r.lenisReducedMotion = {
+          applicable: false, hasLenisClass: null, lenisLoaded: null,
+          scrollImmediate: null, target: null, scrollY: null, jsErrors: [],
+          pass: null, detail: 'motion.lenis.enabled is false — no Lenis to switch off',
+        };
+      } else {
+        const rmContext = await browser.newContext({ timezoneId: 'Asia/Jakarta', reducedMotion: 'reduce' });
+        const rmPage = await rmContext.newPage();
+        const rmErrors = [];
+        rmPage.on('pageerror', (err) => rmErrors.push(err.message));
+        rmPage.on('console', (msg) => { if (msg.type() === 'error') rmErrors.push(msg.text()); });
+        try {
+          await rmPage.setViewportSize({ width: 1440, height: 900 });
+          await rmPage.goto(pageUrl, { waitUntil: 'load' });
+          await rmPage.waitForTimeout(SETTLE_MS);
+          const obs = await rmPage.evaluate(async () => {
+            const html = document.documentElement;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const target = Math.min(500, Math.max(0, maxScroll));
+            let scrollImmediate = null;
+            let scrollY = window.scrollY;
+            if (target >= 50) {
+              window.scrollTo(0, 0);
+              await new Promise((r) => setTimeout(r, 150));
+              window.scrollTo(0, target);
+              await new Promise((r) => setTimeout(r, 150));
+              scrollY = window.scrollY;
+              scrollImmediate = Math.abs(scrollY - target) <= 2;
+            }
+            return {
+              hasLenisClass: html.classList.contains('lenis') || html.classList.contains('lenis-smooth'),
+              lenisLoaded: typeof window.Lenis !== 'undefined',
+              scrollImmediate, target, scrollY,
+            };
+          });
+          if (obs.target < 50) {
+            v25r.lenisReducedMotion = {
+              applicable: false, ...obs, jsErrors: rmErrors, pass: null,
+              detail: 'page too short to test scroll (max scroll < 50px) — NOT_APPLICABLE, not a pass',
+            };
+          } else {
+            const pass = lenisOffUnderReducedMotion(obs);
+            v25r.lenisReducedMotion = {
+              applicable: true, ...obs, jsErrors: rmErrors, pass,
+              detail: pass
+                ? `no lenis class on <html>${obs.lenisLoaded ? ' (Lenis library loaded but not initialised)' : ''}; scrollTo(0, ${obs.target}) landed immediately (scrollY ${obs.scrollY})`
+                : obs.hasLenisClass
+                  ? 'html carries a lenis class under prefers-reduced-motion — Lenis initialised when it must not'
+                  : `scrollTo(0, ${obs.target}) did not land immediately (scrollY ${obs.scrollY} after 150ms) — scrolling is still smoothed under prefers-reduced-motion`,
+            };
+            if (!pass) {
+              addFinding('MAJOR', 'v2.5', 'v2.5 Lenis is still active under prefers-reduced-motion — smooth scroll must switch off (verdict #14: Lenis is OFF on touch and under reduced motion, always)',
+                v25r.lenisReducedMotion.detail);
+            }
+          }
+        } catch (err) {
+          v25r.lenisReducedMotion = {
+            applicable: true, hasLenisClass: null, lenisLoaded: null,
+            scrollImmediate: null, target: null, scrollY: null, jsErrors: rmErrors,
+            pass: false, detail: `reduced-motion probe failed: ${err.message.split('\n')[0]}`,
+          };
+          addFinding('MAJOR', 'v2.5', 'v2.5 Lenis reduced-motion probe failed', err.message.split('\n')[0]);
+        } finally {
+          await rmContext.close();
+        }
+      }
+
+      // (b) WebGL fallback renders (verdict #14, research step 4: the
+      // fallback is not optional, it is the contract — a build opened
+      // from disk must still show the image). A SEPARATE browser
+      // launched with --disable-webgl --disable-webgl2 (a real disable:
+      // getContext('webgl') returns null, verified 2026-12-03 — an
+      // init-script stub would only fake the absence). The page loads
+      // over file://, exactly the case a Three.js import-map build
+      // cannot run in. The [data-webgl-fallback] image must be visible,
+      // with zero JS errors. Only when the contract declares a WebGL
+      // library; otherwise NOT_APPLICABLE.
+      if (v25Thresholds.webglLibrary.value === 'none') {
+        v25r.webglFallback = {
+          applicable: false, fallbackPresent: null, fallbackVisible: null,
+          canvasPresent: null, canvasVisible: null, webglAvailable: null,
+          jsErrors: [], pass: null,
+          detail: 'motion.webgl.library is "none" — no WebGL to fall back from',
+        };
+      } else {
+        let glBrowser = null;
+        try {
+          glBrowser = await chromium.launch({ args: ['--disable-webgl', '--disable-webgl2'] });
+          const glContext = await glBrowser.newContext({ timezoneId: 'Asia/Jakarta' });
+          const glPage = await glContext.newPage();
+          const glErrors = [];
+          glPage.on('pageerror', (err) => glErrors.push(err.message));
+          glPage.on('console', (msg) => { if (msg.type() === 'error') glErrors.push(msg.text()); });
+          await glPage.setViewportSize({ width: 1440, height: 900 });
+          await glPage.goto(pageUrl, { waitUntil: 'load' });
+          await glPage.waitForTimeout(SETTLE_MS);
+          const fb = await glPage.evaluate(() => {
+            const img = document.querySelector('[data-webgl-fallback]');
+            const canvas = document.querySelector('[data-webgl]');
+            const vis = (el) => {
+              if (!el) return false;
+              const cs = getComputedStyle(el);
+              if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+              const r = el.getBoundingClientRect();
+              return r.width > 0 && r.height > 0 && parseFloat(cs.opacity) > 0;
+            };
+            let webglAvailable = null;
+            try { webglAvailable = !!document.createElement('canvas').getContext('webgl'); } catch { webglAvailable = false; }
+            return {
+              fallbackPresent: !!img,
+              fallbackVisible: !!img && img.complete && img.naturalWidth > 0 && vis(img),
+              canvasPresent: !!canvas,
+              canvasVisible: vis(canvas),
+              webglAvailable,
+            };
+          });
+          const pass = webglFallbackVisible({ fallbackVisible: fb.fallbackVisible, jsErrors: glErrors.length });
+          v25r.webglFallback = {
+            applicable: true, ...fb, jsErrors: glErrors, pass,
+            detail: pass
+              ? `fallback image visible with WebGL disabled (canvas ${fb.canvasVisible ? 'VISIBLE — the page shows both canvas and fallback' : 'hidden'}); 0 JS errors`
+              : !fb.fallbackPresent
+                ? 'no [data-webgl-fallback] image in the render — a WebGL build without a fallback image has no fallback'
+                : !fb.fallbackVisible
+                  ? 'fallback image present but not visible with WebGL disabled (not loaded, hidden, or zero-size)'
+                  : `${glErrors.length} JS error(s) with WebGL disabled: ${glErrors.slice(0, 3).join(' | ')}`,
+          };
+          if (!pass) {
+            addFinding('MAJOR', 'v2.5', 'v2.5 WebGL fallback does not render with WebGL disabled — the static image must show, with zero JS errors (verdict #14: the fallback is the contract)',
+              v25r.webglFallback.detail);
+          }
+          await glContext.close();
+        } catch (err) {
+          v25r.webglFallback = {
+            applicable: true, fallbackPresent: null, fallbackVisible: null,
+            canvasPresent: null, canvasVisible: null, webglAvailable: null,
+            jsErrors: [], pass: false,
+            detail: `WebGL-disabled probe failed: ${err.message.split('\n')[0]}`,
+          };
+          addFinding('MAJOR', 'v2.5', 'v2.5 WebGL fallback probe failed', err.message.split('\n')[0]);
+        } finally {
+          if (glBrowser) await glBrowser.close();
+        }
+      }
+
+      // (e) Scroll pass: no overflow, no layout shift while scrolling
+      // (verdict #14: scrub/pin must move things with transforms, never
+      // with layout — a scrub that animates top/height/margin shifts
+      // layout and fails here). A fresh context with a layout-shift
+      // observer installed BEFORE load; the counter is reset after
+      // settle so load shifts do not count — only shifts caused by
+      // scrolling. Steps of 400px at 1440px, 150ms per step.
+      const spContext = await browser.newContext({ timezoneId: 'Asia/Jakarta' });
+      await spContext.addInitScript(() => {
+        window.__v25cls = 0;
+        try {
+          new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              if (!entry.hadRecentInput) window.__v25cls += entry.value;
+            }
+          }).observe({ type: 'layout-shift', buffered: true });
+        } catch { /* PerformanceObserver unavailable: CLS stays 0 and is recorded as not measured */ }
+      });
+      const spPage = await spContext.newPage();
+      try {
+        await spPage.setViewportSize({ width: 1440, height: 900 });
+        await spPage.goto(pageUrl, { waitUntil: 'load' });
+        await spPage.waitForTimeout(SETTLE_MS);
+        await spPage.evaluate(() => { window.__v25cls = 0; });
+        const sp = await spPage.evaluate(async () => {
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          let maxOverflowPx = 0;
+          const overflowSteps = [];
+          let steps = 0;
+          const measure = (y) => {
+            const over = document.documentElement.scrollWidth - window.innerWidth;
+            if (over > maxOverflowPx) maxOverflowPx = over;
+            if (over > 1) overflowSteps.push({ scrollY: y, overflowPx: over });
+          };
+          for (let y = 0; y <= maxScroll; y += 400) {
+            window.scrollTo(0, y);
+            await sleep(150);
+            steps++;
+            measure(y);
+          }
+          const bottom = Math.max(0, maxScroll);
+          window.scrollTo(0, bottom);
+          await sleep(150);
+          steps++;
+          measure(bottom);
+          return {
+            cls: Math.round((window.__v25cls || 0) * 10000) / 10000,
+            clsMeasured: typeof window.__v25cls === 'number',
+            maxOverflowPx, overflowSteps, steps,
+          };
+        });
+        const clsOk = layoutShiftOk(sp.cls);
+        const noOverflow = sp.maxOverflowPx <= 1;
+        v25r.scrollPass = {
+          ...sp, pass: clsOk && noOverflow,
+          detail: sp.clsMeasured
+            ? `CLS ${sp.cls} over ${sp.steps} scroll steps (must be < 0.1); max horizontal overflow ${sp.maxOverflowPx}px`
+            : 'layout-shift observer unavailable — CLS NOT MEASURED (recorded, not passed)',
+        };
+        if (!noOverflow) {
+          addFinding('MAJOR', 'v2.5', `v2.5 scroll pass: horizontal overflow up to ${sp.maxOverflowPx}px while scrolling — scrub/pin must not widen the page (verdict #14)`,
+            `overflow steps: ${sp.overflowSteps.map((o) => `scrollY ${o.scrollY}: +${o.overflowPx}px`).join(', ')}`);
+        }
+        if (!clsOk) {
+          addFinding('MAJOR', 'v2.5', `v2.5 scroll pass: cumulative layout shift ${sp.cls} >= 0.1 while scrolling — scrub/pin must move things with transforms, never with layout (verdict #14)`,
+            `CLS ${sp.cls} over ${sp.steps} scroll steps at 1440px`);
+        }
+      } catch (err) {
+        v25r.scrollPass = {
+          cls: null, clsMeasured: false, maxOverflowPx: null, overflowSteps: [], steps: 0,
+          pass: false, detail: `scroll pass failed: ${err.message.split('\n')[0]}`,
+        };
+        addFinding('MAJOR', 'v2.5', 'v2.5 scroll pass failed', err.message.split('\n')[0]);
+      } finally {
+        await spContext.close();
+      }
+    }
+
     // ---- axe-core (floor, never a verdict) ----
     try {
       const axePath = join(__dirname, '..', 'node_modules', 'axe-core', 'axe.min.js');
@@ -1746,6 +2078,21 @@ function finish(exitCode) {
       if (v.missingContractFields.length) console.log(`    v2.3 missing contract fields: ${v.missingContractFields.join(', ')}`);
     }
   }
+  if (report.v25) {
+    if (!report.v25.active) {
+      console.log(`  v2.5 gates: NOT_APPLICABLE — ${report.v25.reason}`);
+    } else {
+      const v = report.v25;
+      const lm = v.lenisReducedMotion;
+      const wf = v.webglFallback;
+      const sp = v.scrollPass;
+      console.log(`  v2.5 gates: ACTIVE (${v.reason}) · Lenis enabled ${v.thresholds.lenisEnabled} · WebGL library ${v.thresholds.webglLibrary}`);
+      console.log(`    v2.5 Lenis under reduced motion: ${lm === null ? 'NOT MEASURED — no render' : !lm.applicable ? `NOT_APPLICABLE — ${lm.detail}` : lm.pass ? `PASS — ${lm.detail}` : `FAIL — ${lm.detail}`}`);
+      console.log(`    v2.5 WebGL fallback (WebGL disabled, file://): ${wf === null ? 'NOT MEASURED — no render' : !wf.applicable ? `NOT_APPLICABLE — ${wf.detail}` : wf.pass ? `PASS — ${wf.detail}` : `FAIL — ${wf.detail}`}`);
+      console.log(`    v2.5 scroll pass (1440px): ${sp === null ? 'NOT MEASURED — no render' : sp.pass ? `PASS — ${sp.detail}` : `FAIL — ${sp.detail}`}`);
+      if (v.missingContractFields.length) console.log(`    v2.5 missing contract fields: ${v.missingContractFields.join(', ')}`);
+    }
+  }
   if (report.v24) {
     if (!report.v24.active) {
       console.log(`  v2.4 gates: NOT_APPLICABLE — ${report.v24.reason}`);
@@ -1766,7 +2113,7 @@ function finish(exitCode) {
   }
   console.log(`\nQA ${report.summary.verdict} — ${report.summary.critical} CRITICAL, ${report.summary.major} MAJOR, ${report.summary.minor} MINOR`);
   console.log(`Evidence: ${join(qaDir, 'qa.json')} + screenshots in ${qaDir}`);
-  console.log('NOT tested: screen reader, real-device rendering, reduced-motion.');
+  console.log('NOT tested: screen reader, real-device rendering. (Reduced-motion is tested only for the Lenis gate.)');
   exitAfterFlush(exitCode);
 }
 
