@@ -129,6 +129,19 @@
 
 ---
 
+## Pair 16 — The hero-first test: Pangkas Senja hero-test vs Arunika Barbershop
+- A: Pangkas Senja hero-first / character test — hero-first direction, NOT a new system version (system stays v2.5; workspace `goals/ades-muse-10-10-system-build/files/barbershop-hero-test/`, web artifact slug `pangkas-senja-hero`)
+- B: Arunika Barbershop — (see pair 11)
+- Winner: **A (Pangkas Senja)** — FIRST SENJA WIN — recorded 2026-12-03 03:57 WIB
+- Score: **A 8.25/10 vs B 8/10 (Arunika not re-scored this sitting; 8/10 stands from pairs 11–13). PASSES the ≥7 release gate. Hero force + character moved the score +0.45 (7.8 → 8.25).**
+- Why (owner's words, verbatim): "ini 8,25 pantas sih, jujur itu perkembangan yang nyata, cuma gw bingung itu fungsi lingkaran kuning yang bisa gerak di hero apaan? nambah karakter nggak, nambah norak iya. secara keseluruhan gw suka website ini dibanding Arunika sih, karena Arunika masih banyak layout yang berulang seperti layout 3 kotak di satu section misalnya, sedangkan ini nggak ada. tapi ruang untuk perkembangan masih sangat lebar, dari segi UI/UX dan design, kita masih bisa banyak berkembang."
+- What moved it: the hero-first direction + the "literal golden hour" character + layout variety — he likes this site overall more than Arunika, because Arunika repeats layouts (e.g. 3 boxes in one section) while this build has none. The welcome lands (face + smile + fear-answering H1).
+- What failed: the sun disc — the signature element itself. The owner doesn't understand what the moving yellow circle in the hero is FOR; it adds tacky (norak), NOT character. The signature failed even as the build won.
+- What is still missing: lots of room to grow in UI/UX and design (his words) — the next frontier is UI/UX + design depth, not more gates. Character is now diagnosed as a photography problem, not a system problem (blue uniform vs gold; gallery from three continents; legible foreign brand text "Kazitu"/"TWSUN" in photos).
+- What this decides: hero-first direction works (+0.45) and Senja beats Arunika for the first time. The critique scoreboard (Arunika 5, Senja 8, ties 2) AGREED with the owner this time — the first alignment — though the critic itself doubted its own board (three of Senja's wins are aspects the build designed to win; photo/colour/character/trust stay Arunika's, narrowly). The lesson that survives: a signature element must EARN its place — motion for its own sake reads as tacky to the owner, however well it is engineered. The next iteration should remove or radically rethink the sun disc, and attack the photography problem + UI/UX depth.
+
+---
+
 ## Recorded verdicts (fill in as pairs are judged)
 
 1. **Pair 1 (2026-12-01): build 1 beats the OS build.** Animation, responsiveness and interactivity far better; hero less crowded; color composition better. Confirms the owner's 2026-11-20 verdict.
@@ -154,9 +167,11 @@
 
 15. **Pair 15 (2026-12-03): Arunika beats Pangkas Senja v2.5, 8–7.8 — but Senja PASSES the ≥7 gate.** v2.5 moved it +0.3 (micro-interactions); hero again the bottleneck (too ordinary, visuals must be stronger); site still lacks a truly niche character — components not yet harmonious enough to leave a lasting impression. Diminishing returns on gate versions (v2.3: 0, v2.4: +2.5, v2.5: +0.3).
 
-## What the 15 verdicts teach (synthesis, 2026-12-03)
+16. **Pair 16 (2026-12-03): Pangkas Senja hero-test beats Arunika, 8.25–8 — FIRST SENJA WIN.** Hero-first + "literal golden hour" character moved it +0.45; he likes this site more than Arunika overall (Arunika repeats layouts, e.g. 3 boxes per section; this one doesn't). BUT the sun disc (the signature) adds tacky, not character — its function is unclear to him. Lots of room to grow in UI/UX and design.
 
-Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simplified: 1/1. Sela R3: 1/2. Kedai Roti demo: 1/4. Sela R2: 0/2. Nota Ceria, OS build, lever-proof build: 0/1 each. Pangkas Senja: 0/5. Arunika Barbershop: 5/5.
+## What the 16 verdicts teach (synthesis, 2026-12-03)
+
+Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simplified: 1/1. Sela R3: 1/2. Kedai Roti demo: 1/4. Sela R2: 0/2. Nota Ceria, OS build, lever-proof build: 0/1 each. Pangkas Senja: 1/6. Arunika Barbershop: 5/6.
 
 **What verdict 11 adds (2026-12-02):** v2.2 did invert the priority — commercial gates first, form gates second — and a build still passed everything and scored 5/10. The problem was deeper than priority: the gates measured absence of defects, and a defect-free build can still be slop. Verdict 11 is the proof, and v2.3 is the answer: hero benefit lines with a highlight and a live status, an action colour distinct from the accent, a handoff below the hero, kickers on every section, a three-gear type system, honest proof without invention, a micro-interaction budget counted from the CSS, and a jolt in the middle of the page — all declared in the contract and all measured in the render. The teardown numbers are the new floor: a build with 3 `:hover` rules and no kicker anywhere must fail before the owner ever sees it. And the verdict also convicts the critique layer: the fresh-context critique claimed Senja wins three aspects and the owner says none, so the critique gets a new lens too (the "would you remember this tomorrow?" test, forced per-aspect comparison, render on a real network — see `gpt/CRITIQUE-GPT.md`).
 
@@ -165,6 +180,8 @@ Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simpl
 **What verdict 14 adds (2026-12-03):** v2.4 works — the first system change that moved the owner score (5 → 5 → ≤5 → 7.5), and the first Senja build to pass the ≥7 release gate. The pattern library + render-based references fixed structure and rhythm, which is what the owner says moved: layout and section rhythm are now good and neat. What remains is not structure but life: the hero is still weak, especially visually; the site still lacks business character; overall it doesn't feel alive. The owner's pointer is foreign sites' parallax + 3D, naming Remotion and Higgsfield (research in progress). The critique scoreboard (Arunika 7, Senja 2, ties 1) again underrates the build against the owner verdict (7.5 vs 8) — directionally right, but it compresses the gap; the owner verdict stays the only binding measure. The next frontier is motion as a first-class system capability (a v2.5 motion layer), not another correctness gate.
 
 **What verdict 15 adds (2026-12-03):** v2.5 works, but weakly — +0.3 (7.5 → 7.8), the smallest move from a system version. Motion did what it was designed to do (the owner names the micro-interactions as what moved it), but the hero is the wall now: three straight verdicts (#13, #14, #15) name the hero as the bottleneck, and the remaining gap is niche character + harmony across every component (photo, illustration, typography, color, layout) — the thing that leaves a lasting impression. The version-to-version moves are diminishing (v2.3: 0, v2.4: +2.5, v2.5: +0.3), which says the system is approaching the limit of what correctness gates can buy; the next move is a creative-direction experiment (hero-first, character-first), not v2.6 as another gate layer (the pin-continuity gate is a small fix that can ride along). The critique again compresses the gap (7/4/2 vs the owner's 7.8/8) — directionally right, never the verdict.
+
+**What verdict 16 adds (2026-12-03):** Senja beats Arunika for the first time (8.25 vs 8) — the hero-first direction works (+0.45), and layout variety is now a named Senja advantage (Arunika repeats layouts; this build doesn't). But the win comes with the sharpest single-element verdict yet: the sun disc — the build's signature, engineered with a real pointer response, ripple and pulse — reads as TACKY to the owner, not character; he doesn't understand what it's for. A signature must earn its place; motion for its own sake is norak however well built. The critique finally aligned with the owner (5/8/2) — the first alignment — but it doubted its own board on the aspects the owner names (photo/colour/character/trust still Arunika's, narrowly), so the alignment is on the score, not yet on the reasons. The next frontier is the one the owner named: UI/UX + design depth ("ruang untuk perkembangan masih sangat lebar"), plus the photography problem and the sun-disc rethink.
 
 The owner's taste rules, in his own terms:
 
