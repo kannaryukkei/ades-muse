@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "project": "ADES-Muse validator fixture",
+  "brief": "Validator fixture brief: a neutral, synthetic Visual Contract used only to exercise the contract validator. No real client, audience, offer, or visual assets exist for this fixture.",
+  "thesis": "A neutral fixture exists only to exercise the contract validator.",
+  "feeling": "Clear and calm",
+  "visitorJob": "Understand the purpose of this synthetic QA input",
+  "primaryAction": "Read the neutral fixture",
+  "mustNotDo": "Pretend this fixture is a client website",
+  "hardestConstraint": "It must contain no project-specific visual decisions",
+  "palette": {
+    "tokens": [
+      {
+        "name": "Ink",
+        "hex": "#000000",
+        "role": "Text"
+      },
+      {
+        "name": "Paper",
+        "hex": "#FFFFFF",
+        "role": "Background"
+      }
+    ],
+    "contrast": [
+      {
+        "text": "#000000",
+        "background": "#FFFFFF",
+        "backgroundAsRendered": "#FFFFFF",
+        "ratio": 1,
+        "size": "normal",
+        "pass": false
+      }
+    ]
+  },
+  "type": {
+    "families": [
+      "Arial"
+    ],
+    "scale": {
+      "basePx": 16,
+      "ratio": 1.25,
+      "clamp": {}
+    },
+    "bodyMinPx": 16,
+    "labelMinPx": 12
+  },
+  "hero": {
+    "framing": "text-led",
+    "desktopComposition": "A simple heading above a short explanatory line.",
+    "mobileComposition": "The heading and explanatory line are centered in a narrow single-column composition.",
+    "visualAssetPath": "assets/hero-concept.webp",
+    "visualAssetType": "generated-photoreal",
+    "visualAssetPurpose": "Show the offer in a distinctive, credible context so visitors understand its value before scrolling.",
+    "primaryCTA": {
+      "label": "Start your enquiry",
+      "destination": "#contact",
+      "expectedResult": "Moves the visitor to a short enquiry form with the selected offer ready for review."
+    }
+  },
+  "sections": [
+    {
+      "name": "Purpose",
+      "purpose": "Identify the file as a tooling test input.",
+      "visualIdea": "A plain text block with a clear heading."
+    }
+  ],
+  "spacing": {
+    "minSideGutterPx": 24,
+    "maxLineLengthChars": 70
+  },
+  "imagery": [
+    {
+      "role": "hero",
+      "assetType": "generated-photoreal",
+      "subject": "Project-specific hero scene showing the product in its intended setting",
+      "purpose": "Make the offer tangible and communicate its distinctive value at first glance.",
+      "source": "Original project-specific generated visual",
+      "rights": "Generated for this project; conceptual and not documentary evidence.",
+      "crop": "Wide desktop composition with deliberate mobile portrait crop; keep the product and focal detail visible.",
+      "localFile": "assets/hero-concept.webp",
+      "loadEvidence": "Fixture declaration only; actual asset existence and browser loading must be verified in project QA.",
+      "minLongEdgePx": 1920,
+      "minShortEdgePx": 1080,
+      "minDisplayDpr": 2
+    },
+    {
+      "role": "product",
+      "assetType": "product-render",
+      "subject": "Close product render showing form and material detail",
+      "purpose": "Help visitors inspect the product's most decision-relevant feature.",
+      "source": "Original project-specific product render",
+      "rights": "Created for this project; conceptual where product facts are not verified.",
+      "crop": "Preserve the full product silhouette and show a tighter detail crop on mobile.",
+      "localFile": "assets/product-detail.webp",
+      "loadEvidence": "Fixture declaration only; actual asset existence and browser loading must be verified in project QA.",
+      "minLongEdgePx": 1600,
+      "minShortEdgePx": 1200,
+      "minDisplayDpr": 2
+    }
+  ],
+  "interactions": [
+    {
+      "role": "conversion",
+      "name": "Primary enquiry action",
+      "purpose": "Move an interested visitor into the next commercial step.",
+      "expectedBehaviour": "The CTA opens the real contact route or an explicitly labelled prototype form; the destination and resulting state are visible and verified.",
+      "reducedMotion": "No motion is required; focus moves to the destination or form heading."
+    },
+    {
+      "role": "decision",
+      "name": "Offer selector",
+      "purpose": "Help the visitor choose the relevant product or service before making contact.",
+      "expectedBehaviour": "Selecting an option updates the visible summary and carries the choice into the enquiry step without inventing availability or price.",
+      "reducedMotion": "Selection updates immediately with a clear non-animated state."
+    },
+    {
+      "role": "navigation",
+      "name": "Primary navigation",
+      "purpose": "Reach the main information sections.",
+      "expectedBehaviour": "Links navigate to the intended section and mobile navigation closes after selection.",
+      "reducedMotion": "Use instant navigation when reduced motion is requested."
+    }
+  ],
+  "banList": [
+    "No client identity",
+    "No decorative template system"
+  ],
+  "antiDefault": {
+    "genericDefault": "A complete fake business website with invented brand styling.",
+    "whatChanged": "The fixture is intentionally plain and contains no business-specific design."
+  },
+  "aestheticRisk": "The fixture is visually unremarkable by design.",
+  "signatureElement": "No signature element; this is test data only.",
+  "operatorApproval": {
+    "by": "Fixture",
+    "date": "2026-12-01",
+    "version": "fixture-1"
+  },
+  "stance": {
+    "sourceTruth": "This is deliberately synthetic validator data with no real client or customer claims.",
+    "for": "Clarity about purpose and evidence.",
+    "against": "Invented identity, claims, and decorative complexity.",
+    "sourceTruthEvidence": "USER-PROVIDED"
+  },
+  "loadBearingIdea": "Make the contract's role as a neutral, honest test input unmistakable.",
+  "majorDecisions": [
+    {
+      "decision": "Keep the fixture neutral and text-led.",
+      "rejectedAlternative": "Invent a polished fictional business identity.",
+      "reasonClass": "timeless",
+      "reason": "The fixture has no verified client, audience, offer, or visual assets to justify a branded direction.",
+      "cost": "The example cannot demonstrate a distinctive commercial website.",
+      "mitigation": "Use a real approved client brief for production design."
+    },
+    {
+      "decision": "Keep the fixture free of any invented business identity.",
+      "rejectedAlternative": "Invent a polished fictional business with prices and an address.",
+      "reasonClass": "timeless",
+      "reason": "A validator fixture must not look like evidence for a real business.",
+      "cost": "The fixture cannot demonstrate a commercial website end to end.",
+      "mitigation": "Use a real approved client brief for production design work."
+    },
+    {
+      "decision": "Declare exactly two imagery assets, hero and offer, with local files.",
+      "rejectedAlternative": "Declare a single hero image and reuse it for the offer.",
+      "reasonClass": "original",
+      "reason": "A hero-only inventory cannot exercise the distinct-offer checks.",
+      "cost": "The fixture needs a second asset entry and file to stay valid.",
+      "mitigation": "Keep the offer asset a clearly labelled fixture placeholder."
+    }
+  ],
+  "precommitmentPredictions": [
+    {
+      "dimension": "perception",
+      "claim": "A reviewer will recognise this file as synthetic QA data, not a client deliverable.",
+      "viewport": "1440px desktop",
+      "passSignal": "The title and plain content identify the fixture as validator-only material."
+    },
+    {
+      "dimension": "comprehension",
+      "claim": "A reviewer will understand that the contract is a technical test and not a design recommendation.",
+      "viewport": "390px mobile",
+      "passSignal": "The content explicitly states its synthetic purpose without relying on visual styling."
+    },
+    {
+      "dimension": "responsive",
+      "claim": "The neutral fixture content will remain readable without horizontal overflow on a narrow viewport.",
+      "viewport": "390px mobile, 320px overflow check",
+      "passSignal": "Text wraps within the available viewport and no content requires horizontal scrolling."
+    }
+  ]
+}
