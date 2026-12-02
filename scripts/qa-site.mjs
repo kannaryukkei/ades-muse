@@ -83,8 +83,33 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import {
+  countCssRules,
+  hasSpringEasing,
+  kickerMeetsLabelSpec,
+  sectionSignature,
+  emptyFieldRatio,
+  distinctComponentKinds,
+  detectStatefulWidget,
+  normaliseText,
+} from './v23-measure.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+
+// Flush stdout/stderr before exiting. console.log to a pipe is async, and
+// process.exit() discards queued writes — reproduced 2026-12-02 on the
+// v2.3 validator: 3/30 parallel runs lost the ENTIRE stdout (0 FAIL lines,
+// exit 1, verdict on stderr only), which made npm test flake. The empty
+// write's callback fires after the queued output drains; only then do we
+// exit, with the same code.
+function exitAfterFlush(code) {
+  process.exitCode = code;
+  let pending = 2;
+  const done = () => { if (--pending === 0) process.exit(code); };
+  process.stdout.write('', done);
+  process.stderr.write('', done);
+}
+
 // 1920 added 2026-12-01: the owner's monitor is 1920 wide, and a hero defect
 // (photo overflowing its figure) was only visible at 1920 — the sweep must
 // cover the screen the verdict is given on.
@@ -348,6 +373,164 @@ const MEASURE_GUTTER = `(() => {
   };
 })()`;
 
+/** v2.3 measurement (teardown §6, proposals 2/3/4/6): one pass over the
+ * render at 1440px. CSS text is extracted here and COUNTED in Node
+ * (v23-measure.mjs) — the page only hands over strings. Per section:
+ * kicker (class-based, or a label-style element above the section's
+ * first heading), structural signature inputs, the content box (union of
+ * content-bearing leaf rects — wrappers are excluded, or a stretched
+ * flex/grid wrapper would report the whole section as "content"), and
+ * the component kinds present. A label-style kicker must sit ABOVE the
+ * section's first heading: Senja's "BUKA SELASA–MINGGU" small line sits
+ * BELOW its H1, so it is a time label, not a kicker (teardown §2: Senja
+ * has no kicker in any section). */
+const MEASURE_V23 = `(() => {
+  const isVisible = (el) => {
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const hasDirectText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);
+  // (a) CSS text: every same-origin stylesheet's rules. <style> tags
+  // are already in document.styleSheets — reading their textContent
+  // as well would count every inline rule TWICE (the fixture proved
+  // this: 12 hover rules read as 24). Cross-origin sheets throw on
+  // cssRules — skipped, not fatal.
+  let cssText = '';
+  for (const sheet of document.styleSheets) {
+    try { for (const rule of sheet.cssRules) cssText += rule.cssText + '\\n'; } catch (e) { /* cross-origin sheet */ }
+  }
+  // (b) Persistent-motion element: a marquee/ticker whose CSS animation runs.
+  const pmEl = [...document.querySelectorAll('.marquee-track, [class*="marquee"], [class*="ticker"]')]
+    .find((el) => getComputedStyle(el).animationName !== 'none');
+  // (c) Stateful-widget flags.
+  const widgetFlags = {
+    hasOptionGrid: !!document.querySelector('.opt-grid, [data-service], [data-barber], [data-time]'),
+    hasAccordion: !!document.querySelector('details, [aria-expanded]'),
+    hasTabs: !!document.querySelector('[role="tablist"], [role="tab"]'),
+  };
+  // (d) H1 weight.
+  const h1 = document.querySelector('h1');
+  const h1Weight = h1 ? parseInt(getComputedStyle(h1).fontWeight, 10) || 400 : null;
+  // (e) Per-section measurement.
+  const KIND_SELECTORS = [
+    ['badge', '[class*="badge"], [class*="pill"], [class*="tag"]'],
+    ['stat', '[class*="stat"]'],
+    ['divider', 'hr, [class*="divider"]'],
+    ['floating-card', '[class*="floating"], [class*="badge-card"]'],
+    ['price-row', '[class*="price"], [class*="svc"], [class*="row"]'],
+    ['image', 'img, figure'],
+    ['button', 'a.btn, button'],
+    ['accordion', 'details, [aria-expanded]'],
+    ['option-grid', '.opt-grid, [data-service]'],
+    ['ticker', '.marquee-track'],
+    ['testimonial', '[class*="testi"]'],
+    ['gallery-figure', 'figure'],
+    ['form-field', 'input, select, textarea'],
+    ['kicker', '[class*="kicker"], [class*="eyebrow"]'],
+    ['heading', 'h2, h3'],
+  ];
+  const CONTENT_TAGS = new Set(['IMG', 'SVG', 'VIDEO', 'INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'FIGURE']);
+  const sections = [];
+  const secEls = [...document.querySelectorAll('section')];
+  secEls.forEach((sec, i) => {
+    const secRect = sec.getBoundingClientRect();
+    if (secRect.width <= 0 || secRect.height <= 0) return; // hidden section: not judged
+    const h2 = sec.querySelector('h2');
+    const heading = sec.querySelector('h1, h2, h3');
+    const headingTop = heading ? heading.getBoundingClientRect().top : null;
+    const name = (h2 ? h2.textContent.trim() : '') || sec.id || sec.getAttribute('aria-label') || sec.className || ('section ' + (i + 1));
+    // Visible direct children + first visible child's display, measured
+    // at the section's LAYOUT ROOT: sections conventionally wrap their
+    // content in a single .wrap/.container div, so counting the
+    // section's own children would report 1 for every section and make
+    // every signature equal (the fixture proved this: all 7 sections
+    // read children:1 before unwrapping). Unwrap single-child text-less
+    // containers until the node has != 1 visible element children (or
+    // the single child carries text itself — then it IS content, not a
+    // wrapper). The signature is about the section's layout, not its
+    // wrapper, which is what teardown §2 ("11 blocks, no two alike")
+    // actually compares.
+    let layoutRoot = sec;
+    for (;;) {
+      const kids = [...layoutRoot.children].filter(isVisible);
+      if (kids.length !== 1) break;
+      if (hasDirectText(kids[0])) break;
+      layoutRoot = kids[0];
+    }
+    let childCount = 0;
+    let firstChildDisplay = 'none';
+    for (const child of layoutRoot.children) {
+      if (!isVisible(child)) continue;
+      childCount++;
+      if (firstChildDisplay === 'none') firstChildDisplay = getComputedStyle(child).display;
+    }
+    // Kicker: (1) explicit class, first visible match; (2) otherwise the
+    // first label-style element (uppercase + tracking >= .12em, with its
+    // own text) positioned ABOVE the section's first heading.
+    let kicker = null;
+    const classKicker = [...sec.querySelectorAll('[class*="kicker"], [class*="eyebrow"]')].find(isVisible);
+    if (classKicker) {
+      const cs = getComputedStyle(classKicker);
+      kicker = { text: classKicker.textContent.trim().slice(0, 80), textTransform: cs.textTransform, letterSpacingPx: parseFloat(cs.letterSpacing) || 0, fontSizePx: parseFloat(cs.fontSize) || 0 };
+    } else {
+      const walker = document.createTreeWalker(sec, NodeFilter.SHOW_ELEMENT);
+      let el;
+      while ((el = walker.nextNode())) {
+        if (el === sec || !isVisible(el) || !hasDirectText(el)) continue;
+        if (heading && heading.contains(el)) continue;
+        const cs = getComputedStyle(el);
+        const ls = parseFloat(cs.letterSpacing) || 0;
+        const fs = parseFloat(cs.fontSize) || 0;
+        if (cs.textTransform !== 'uppercase' || fs <= 0 || ls < 0.12 * fs) continue;
+        // A label-style element is only a kicker if it sits ABOVE the
+        // section's first heading. With no heading there is nothing for
+        // it to introduce, so it does not count.
+        if (headingTop === null || el.getBoundingClientRect().top >= headingTop) continue;
+        kicker = { text: el.textContent.trim().slice(0, 80), textTransform: cs.textTransform, letterSpacingPx: ls, fontSizePx: fs };
+        break;
+      }
+    }
+    // One walk over descendants: structure flags, component kinds, content box.
+    let hasGrid = false, hasImg = false, hasList = false, hasForm = false;
+    const kinds = new Set();
+    let contentTop = Infinity, contentBottom = -Infinity;
+    const walker = document.createTreeWalker(sec, NodeFilter.SHOW_ELEMENT);
+    let el;
+    while ((el = walker.nextNode())) {
+      if (!isVisible(el)) continue;
+      const cs = getComputedStyle(el);
+      if (cs.display.includes('grid')) hasGrid = true;
+      if (el.tagName === 'IMG' || el.tagName === 'PICTURE') hasImg = true;
+      if (el.tagName === 'UL' || el.tagName === 'OL') hasList = true;
+      if (el.tagName === 'FORM') hasForm = true;
+      for (const [kind, sel] of KIND_SELECTORS) {
+        if (el.matches(sel)) kinds.add(kind);
+      }
+      if (hasDirectText(el) || CONTENT_TAGS.has(el.tagName)) {
+        const r = el.getBoundingClientRect();
+        if (r.top < contentTop) contentTop = r.top;
+        if (r.bottom > contentBottom) contentBottom = r.bottom;
+      }
+    }
+    sections.push({
+      name, id: sec.id || '',
+      kicker,
+      struct: { childCount, hasGrid, hasImg, hasList, hasForm, firstChildDisplay },
+      height: Math.round(secRect.height),
+      contentTop: Number.isFinite(contentTop) ? Math.round(contentTop - secRect.top) : null,
+      contentBottom: Number.isFinite(contentBottom) ? Math.round(contentBottom - secRect.top) : null,
+      componentKinds: [...kinds],
+    });
+  });
+  return {
+    cssText, persistentMotion: !!pmEl,
+    persistentMotionSelector: pmEl ? (pmEl.className || pmEl.tagName) : null,
+    widgetFlags, h1Weight, sections,
+  };
+})()`;
+
 // ---------------------------------------------------------------------- args
 const args = process.argv.slice(2);
 const siteDir = args[0];
@@ -368,14 +551,122 @@ const CLOSED_DAYS = {
 const closedIdx = args.indexOf('--closed-day');
 const closedKey = (closedIdx >= 0 ? args[closedIdx + 1] : 'senin')?.toLowerCase();
 const CLOSED_DAY = CLOSED_DAYS[closedKey] || CLOSED_DAYS.senin;
+// v2.3 gates (teardown §6, proposals 1–6, RENDER side): run when the
+// site's visual-contract.json has schemaVersion 2.3 OR --v23 is passed.
+// Otherwise they are NOT_APPLICABLE (listed, not counted, exit code
+// unchanged). With no contract at all they run on v2.3 defaults.
+const v23Flag = args.includes('--v23');
 if (!siteDir || (urlIdx >= 0 && !urlOverride) || (closedIdx >= 0 && !CLOSED_DAYS[closedKey])) {
-  console.error('Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>] [--closed-day senin|selasa|rabu|kamis|jumat|sabtu|minggu]');
+  console.error('Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>] [--closed-day senin|selasa|rabu|kamis|jumat|sabtu|minggu] [--v23]');
+  // Raw process.exit, not exitAfterFlush: one usage line, and execution
+  // MUST stop here — a deferred exit would fall through with siteDir
+  // unset and crash in resolve().
   process.exit(2);
 }
 const dir = resolve(siteDir);
 const indexPath = join(dir, 'index.html');
 const qaDir = join(dir, 'qa');
 mkdirSync(qaDir, { recursive: true });
+
+// ------------------------------------------------------- v2.3 activation
+// Threshold defaults. A missing field is TWO findings, not a skip:
+// (1) a declaration MAJOR ("contract does not declare ...") — the
+// operator never approved a threshold for this site; and (2) the
+// measured check itself, run against the v2.3 DEFAULT — the default is
+// the system's own published floor, not an invented threshold, and the
+// render is judged on its own merits. A silent contract must not hide
+// a thin render (teardown §6: the whole v2.3 lesson is that gates
+// measure the render, not the paperwork). With no contract at all the
+// gates run on defaults with no declaration finding. The declaration
+// failures are added here, at startup, so they are recorded even on
+// the no-Chromium / crash paths (the exit code is 1 there anyway).
+const V23_DEFAULTS = {
+  maxEmptyFieldRatio: 0.5, minComponents: 3,
+  minHoverRules: 10, minTransitionRules: 10,
+  displayWeight: 800, labelLetterSpacingEm: 0.12,
+};
+const v23ContractPath = join(dir, 'visual-contract.json');
+let v23Contract = null;
+let v23ContractPresent = false;
+let v23ContractUnreadable = false;
+if (existsSync(v23ContractPath)) {
+  v23ContractPresent = true;
+  try {
+    v23Contract = JSON.parse(readFileSync(v23ContractPath, 'utf8'));
+  } catch {
+    v23ContractUnreadable = true;
+    v23Contract = null;
+  }
+}
+const v23Active = v23Flag || !v23ContractPresent
+  || String(v23Contract?.schemaVersion) === '2.3';
+const v23Reason = !v23ContractPresent
+  ? 'no visual-contract.json — v2.3 defaults apply'
+  : v23ContractUnreadable
+    ? 'visual-contract.json unreadable — v2.3 defaults apply'
+    : v23Flag && String(v23Contract?.schemaVersion) !== '2.3'
+      ? `--v23 flag passed (contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'})`
+      : String(v23Contract?.schemaVersion) === '2.3'
+        ? 'contract schemaVersion 2.3'
+        : `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'} and no --v23 flag`;
+// Per-threshold resolution: { value, declared }. A threshold is
+// "declared" when the contract states it; with no contract every
+// threshold is declared-at-default. Per-section thresholds
+// (maxEmptyFieldRatio, minComponents) resolve per section by contract
+// name match, falling back to the first declared value in the contract.
+function v23GlobalThreshold(field) {
+  if (!v23ContractPresent || v23ContractUnreadable) return { value: V23_DEFAULTS[field], declared: true };
+  const holder = field === 'minHoverRules' || field === 'minTransitionRules'
+    ? v23Contract.motion : field === 'displayWeight' ? v23Contract.type : null;
+  if (field === 'labelLetterSpacingEm') {
+    const v = v23Contract.type?.label?.letterSpacingEm;
+    return typeof v === 'number' ? { value: v, declared: true } : { value: V23_DEFAULTS[field], declared: false };
+  }
+  const v = holder?.[field];
+  return typeof v === 'number' ? { value: v, declared: true } : { value: V23_DEFAULTS[field], declared: false };
+}
+function v23SectionThreshold(field, sectionName, sectionId) {
+  if (!v23ContractPresent || v23ContractUnreadable) return { value: V23_DEFAULTS[field], declared: true };
+  const entries = Array.isArray(v23Contract.sections) ? v23Contract.sections : [];
+  const declared = entries.filter((s) => typeof s?.[field] === 'number');
+  if (!declared.length) return { value: V23_DEFAULTS[field], declared: false };
+  const match = declared.find((s) => normaliseText(s.name) === normaliseText(sectionName))
+    || declared.find((s) => s.name && sectionId && normaliseText(s.name) === normaliseText(sectionId));
+  return { value: match ? match[field] : declared[0][field], declared: true };
+}
+const v23Thresholds = {
+  minHoverRules: v23GlobalThreshold('minHoverRules'),
+  minTransitionRules: v23GlobalThreshold('minTransitionRules'),
+  displayWeight: v23GlobalThreshold('displayWeight'),
+  labelLetterSpacingEm: v23GlobalThreshold('labelLetterSpacingEm'),
+};
+// Declaration failures (MAJOR, area v2.3): only when the gates are active
+// AND a contract is present but silent on that field.
+const v23MissingFields = [];
+if (v23Active && v23ContractPresent && !v23ContractUnreadable) {
+  const missing = [
+    ['motion.minHoverRules', v23Thresholds.minHoverRules],
+    ['motion.minTransitionRules', v23Thresholds.minTransitionRules],
+    ['type.displayWeight', v23Thresholds.displayWeight],
+    ['type.label.letterSpacingEm', v23Thresholds.labelLetterSpacingEm],
+  ];
+  for (const [field, t] of missing) {
+    if (!t.declared) {
+      v23MissingFields.push(field);
+      addFinding('MAJOR', 'v2.3', `contract does not declare ${field} — the corresponding v2.3 check runs against the v2.3 default (${t.value}) instead`,
+        `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'}; declare it in a v2.3 contract to set the approved threshold`);
+    }
+  }
+  // Per-section thresholds: one finding per missing field, not per section.
+  const secEntries = Array.isArray(v23Contract.sections) ? v23Contract.sections : [];
+  for (const field of ['maxEmptyFieldRatio', 'minComponents']) {
+    if (!secEntries.some((s) => typeof s?.[field] === 'number')) {
+      v23MissingFields.push(`sections[].${field}`);
+      addFinding('MAJOR', 'v2.3', `contract does not declare sections[].${field} — the corresponding v2.3 per-section check runs against the v2.3 default (${V23_DEFAULTS[field]}) instead`,
+        `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'}; declare ${field} on each sections[] entry in a v2.3 contract to set the approved threshold`);
+    }
+  }
+}
 
 const report = {
   site: dir,
@@ -388,6 +679,20 @@ const report = {
   axe: { violations: [], error: null },
   form: { present: false, steps: [] },
   blockedExternal: null,
+  v23: {
+    active: v23Active, reason: v23Reason,
+    thresholds: {
+      minHoverRules: v23Thresholds.minHoverRules.value,
+      minTransitionRules: v23Thresholds.minTransitionRules.value,
+      displayWeight: v23Thresholds.displayWeight.value,
+      labelLetterSpacingEm: v23Thresholds.labelLetterSpacingEm.value,
+      maxEmptyFieldRatio: V23_DEFAULTS.maxEmptyFieldRatio,
+      minComponents: V23_DEFAULTS.minComponents,
+    },
+    missingContractFields: v23MissingFields,
+    cssCounts: null, springEasing: null, persistentMotion: null,
+    statefulWidget: null, h1Weight: null, sections: [],
+  },
   findings: [],
   summary: {},
 };
@@ -655,6 +960,106 @@ async function main() {
     }
     for (const l of layout.lines) {
       addFinding('MINOR', 'layout', `line length ~${l.estChars}ch > ${LINE_LENGTH_MAX_CH}ch (estimate)`, `"${l.text}" at ${l.widthPx}px / ${l.fontPx}px`);
+    }
+
+    // ---- v2.3 gates (teardown §6, proposals 1–6, RENDER side) ----
+    // 1440px, after the settle. When inactive this block is skipped
+    // entirely: report.v23 stays { active: false, ... } and no finding
+    // is added, so the exit code is unchanged.
+    if (v23Active) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(pageUrl, { waitUntil: 'load' });
+      await page.waitForTimeout(SETTLE_MS);
+      const v23 = await page.evaluate(MEASURE_V23);
+      const v23r = report.v23;
+      // (a) CSS counts + spring easing, counted in Node from the CSS text.
+      v23r.cssCounts = countCssRules(v23.cssText);
+      v23r.springEasing = hasSpringEasing(v23.cssText);
+      v23r.persistentMotion = v23.persistentMotion;
+      v23r.statefulWidget = detectStatefulWidget(v23.widgetFlags);
+      v23r.h1Weight = v23.h1Weight;
+      // Measured checks run against the declared threshold, or the v2.3
+      // default when the contract is silent (the declaration gap is
+      // already a MAJOR above — the render is judged on its merits).
+      if (v23r.cssCounts.hover < v23Thresholds.minHoverRules.value) {
+        addFinding('MAJOR', 'v2.3', `v2.3 micro-interaction: ${v23r.cssCounts.hover} :hover rules < min ${v23Thresholds.minHoverRules.value} (teardown §4: Arunika 31, Senja 3)`,
+          'counted from the rendered stylesheets, not claimed');
+      }
+      if (v23r.cssCounts.transition < v23Thresholds.minTransitionRules.value) {
+        addFinding('MAJOR', 'v2.3', `v2.3 micro-interaction: ${v23r.cssCounts.transition} transition rules < min ${v23Thresholds.minTransitionRules.value} (teardown §4: Arunika 34, Senja 1)`,
+          'counted from the rendered stylesheets, not claimed');
+      }
+      if (!v23r.springEasing) {
+        addFinding('MAJOR', 'v2.3', 'v2.3 micro-interaction: no spring easing token in the site CSS (teardown §4: Arunika declares 3 spring curves)',
+          'no cubic-bezier(...) with a 2nd control value > 1 (overshoot)');
+      }
+      if (!v23r.persistentMotion) {
+        addFinding('MAJOR', 'v2.3', 'v2.3 motion: no persistent-motion element — no marquee/ticker with a running CSS animation (teardown §4: Arunika has a marquee that stops on hover; Senja has none)',
+          'looked for .marquee-track / [class*="marquee"] / [class*="ticker"] with animation-name != none');
+      }
+      if (!v23r.statefulWidget) {
+        addFinding('MAJOR', 'v2.3', 'v2.3 motion: no stateful widget — no option-grid, accordion, or tabs (teardown §4: Arunika has booking option grids + a 6-item FAQ accordion; Senja has a native <select>)',
+          'looked for .opt-grid / [data-service|barber|time], details / [aria-expanded], [role="tablist"] / [role="tab"]');
+      }
+      // (b) H1 display weight.
+      if (v23r.h1Weight === null) {
+        addFinding('MAJOR', 'v2.3', 'v2.3 typography: no H1 in the render — display weight cannot be verified (teardown §3)',
+          `displayWeight min ${v23Thresholds.displayWeight.value}`);
+      } else if (v23r.h1Weight < v23Thresholds.displayWeight.value) {
+        addFinding('MAJOR', 'v2.3', `v2.3 typography: H1 weight ${v23r.h1Weight} < displayWeight min ${v23Thresholds.displayWeight.value} (teardown §3: Arunika 900 ALL-CAPS, Senja 700 sentence-case — bigger in px and still quieter)`,
+          'computed font-weight of the rendered H1');
+      }
+      // (c) Per-section gates: kicker, rhythm (adjacent signatures),
+      // empty-field ratio, component density.
+      v23r.sections = v23.sections.map((s) => {
+        const maxEmpty = v23SectionThreshold('maxEmptyFieldRatio', s.name, s.id);
+        const minComp = v23SectionThreshold('minComponents', s.name, s.id);
+        const ratio = s.contentTop === null || s.contentBottom === null
+          ? 1 : emptyFieldRatio(s.height, s.contentTop, s.contentBottom);
+        const kinds = distinctComponentKinds(s.componentKinds);
+        const kicker = s.kicker
+          ? { ...s.kicker, meetsLabelSpec: kickerMeetsLabelSpec(s.kicker) }
+          : null;
+        return {
+          name: s.name, kicker,
+          signature: sectionSignature(s.struct),
+          emptyFieldRatio: Math.round(ratio * 100) / 100,
+          maxEmptyFieldRatio: maxEmpty.value,
+          componentKinds: s.componentKinds, componentCount: kinds,
+          minComponents: minComp.value,
+        };
+      });
+      for (const s of v23r.sections) {
+        if (!s.kicker) {
+          addFinding('MAJOR', 'v2.3', `v2.3 section "${s.name}" has no kicker — FAIL, not a probe gap (teardown §2/§3)`,
+            'no [class*="kicker"]/[class*="eyebrow"] and no uppercase label with tracking >= .12em above the section heading');
+        } else {
+          // The spec check uses the CONTRACT's letterSpacingEm, or the
+          // v2.3 default when the contract is silent: a kicker can
+          // exist and still fail.
+          const need = v23Thresholds.labelLetterSpacingEm.value * s.kicker.fontSizePx;
+          if (s.kicker.textTransform.toLowerCase() !== 'uppercase' || s.kicker.letterSpacingPx < need - 1e-9) {
+            addFinding('MAJOR', 'v2.3', `v2.3 section "${s.name}" kicker does not meet the label spec — uppercase + letter-spacing >= ${v23Thresholds.labelLetterSpacingEm.value}em (teardown §3)`,
+              `kicker "${s.kicker.text}": text-transform ${s.kicker.textTransform}, letter-spacing ${s.kicker.letterSpacingPx}px at ${s.kicker.fontSizePx}px (needs >= ${Math.round(need * 100) / 100}px)`);
+          }
+        }
+        if (s.emptyFieldRatio > s.maxEmptyFieldRatio) {
+          addFinding('MAJOR', 'v2.3', `v2.3 section "${s.name}" empty-field ratio ${s.emptyFieldRatio} > max ${s.maxEmptyFieldRatio} (teardown §2: Senja's price board is 1021px for 5 rows)`,
+            'content span vs section height, measured from the render');
+        }
+        if (s.componentCount < s.minComponents) {
+          addFinding('MAJOR', 'v2.3', `v2.3 section "${s.name}" has only ${s.componentCount} distinct component kind(s) < min ${s.minComponents} (teardown §5: one idea per section, executed once, reads as AI slop)`,
+            `kinds present: ${s.componentKinds.join(', ') || '(none)'}`);
+        }
+      }
+      for (let i = 0; i + 1 < v23r.sections.length; i++) {
+        const a = v23r.sections[i];
+        const b = v23r.sections[i + 1];
+        if (a.signature === b.signature) {
+          addFinding('MAJOR', 'v2.3', `v2.3 rhythm: sections "${a.name}" and "${b.name}" share the same layout signature — adjacent sections must not share a layout (teardown §2: Arunika has 11 blocks, no two alike; Senja repeats one template)`,
+            `signature ${a.signature}`);
+        }
+      }
     }
 
     // ---- axe-core (floor, never a verdict) ----
@@ -1037,6 +1442,19 @@ function finish(exitCode) {
   console.log(`  layout: overlaps ${report.layout.overlaps.length} · touch targets failing ${report.layout.touchTargets.filter((t) => !t.pass).length} · long lines ${report.layout.lineLength.length}`);
   console.log(`  axe violations: ${report.axe.violations.length} (${report.axe.violations.map((v) => `${v.id}:${v.impact}`).join(', ') || 'none'})`);
   for (const s of report.form.steps) console.log(`  form — ${s.step}: ${s.result} — ${s.output ?? s.detail ?? ''}`);
+  if (report.v23) {
+    if (!report.v23.active) {
+      console.log(`  v2.3 gates: NOT_APPLICABLE — ${report.v23.reason}`);
+    } else {
+      const v = report.v23;
+      const cc = v.cssCounts ?? { hover: '?', transition: '?' };
+      console.log(`  v2.3 gates: ACTIVE (${v.reason}) · :hover ${cc.hover} (min ${v.thresholds.minHoverRules}) · transition ${cc.transition} (min ${v.thresholds.minTransitionRules}) · spring easing ${v.springEasing === null ? '?' : v.springEasing ? 'yes' : 'NO'} · persistent motion ${v.persistentMotion === null ? '?' : v.persistentMotion ? 'yes' : 'NO'} · stateful widget ${v.statefulWidget ?? 'NONE'} · H1 weight ${v.h1Weight ?? '?'} (min ${v.thresholds.displayWeight}) · sections ${v.sections.length}`);
+      for (const s of v.sections) {
+        console.log(`    v2.3 section "${s.name}": kicker ${s.kicker ? `"${s.kicker.text}"` : 'NONE'} · signature ${s.signature} · empty-field ${s.emptyFieldRatio} · components ${s.componentCount} (${s.componentKinds.join(', ') || 'none'})`);
+      }
+      if (v.missingContractFields.length) console.log(`    v2.3 missing contract fields: ${v.missingContractFields.join(', ')}`);
+    }
+  }
   if (findings.length) {
     console.log('\nFindings:');
     for (const f of findings) console.log(`  [${f.severity}] ${f.area}: ${f.message}${f.evidence ? ` — ${f.evidence}` : ''}`);
@@ -1044,7 +1462,7 @@ function finish(exitCode) {
   console.log(`\nQA ${report.summary.verdict} — ${report.summary.critical} CRITICAL, ${report.summary.major} MAJOR, ${report.summary.minor} MINOR`);
   console.log(`Evidence: ${join(qaDir, 'qa.json')} + screenshots in ${qaDir}`);
   console.log('NOT tested: screen reader, real-device rendering, reduced-motion.');
-  process.exit(exitCode);
+  exitAfterFlush(exitCode);
 }
 
 main().catch((err) => {
