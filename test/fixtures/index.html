@@ -1,16 +1,26 @@
 <!DOCTYPE html>
-<!-- Fixture stub for test/fixtures/valid-v2.3-contract.json. NOT a real build.
-     It exists only to satisfy what scripts/qa-creative-contract-v2.3.mjs
-     cross-checks against the page next to the contract:
+<!-- Fixture stub for test/fixtures/valid-v2.3-contract.json and
+     test/fixtures/valid-v2.5-contract.json. NOT a real build.
+     It exists only to satisfy what the contract validators cross-check
+     against the page next to the contract:
      - a prefers-reduced-motion guard string,
      - the CTA anchor targets #pesan (primary) and #layanan (secondary),
      - no external URLs in resource tags (the fixture declares
        external.dependencies: [], i.e. a fully local build).
+     v2.5 additionally needs the motion markers the validator counts in
+     the page source (see scripts/qa-creative-contract-v2.5.mjs):
+     - a data-scrub element and a data-pin element (the declared scrub
+       and pin patterns),
+     - a "lenis" reference (vendor/lenis.min.js — motion.lenis.enabled),
+     - a data-webgl canvas + a data-webgl-fallback image
+       (motion.webgl.library "ogl" + fallback "static-image"),
+     - the four vendored motion files the contract declares in
+       motion.files (test/fixtures/vendor/).
      Nothing here is rendered or measured. -->
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Pangkas Senja — v2.3 fixture stub</title>
+<title>Pangkas Senja — v2.3/v2.5 fixture stub</title>
 <style>
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
@@ -22,6 +32,14 @@
 <main id="utama">
   <section id="layanan"><h2>Layanan &amp; Harga</h2></section>
   <section id="pesan"><h2>Booking</h2></section>
+  <div data-scrub>Hero visual — scrubbed parallax (marker only, not rendered).</div>
+  <div data-pin>Pinned chapter (marker only, not rendered).</div>
+  <canvas data-webgl="hero"></canvas>
+  <img data-webgl-fallback src="assets/hero.jpg" alt="Static-image fallback for the WebGL canvas">
 </main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/ogl.umd.min.js"></script>
 </body>
 </html>
