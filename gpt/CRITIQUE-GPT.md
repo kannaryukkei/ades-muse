@@ -33,3 +33,16 @@ The prompt above is written for the Kedai Roti demo. The lens below applies to a
 3. **Render on a real network.** Type judgments must be made on the real fonts, not the fallback. In the sandbox, Chromium cannot reach Google Fonts, so renders use the system-ui fallback and any judgment about the designed typography is NOT VERIFIED. If you rendered in a sandbox with blocked fonts, say so, and judge only what the fallback shows (weight, caps, tracking, hierarchy) — never the typeface itself.
 
 Honest note for the record: the Senja critique's three claimed wins (price scannability, honesty, mobile hero) were all overruled by the owner verdict. The critique layer is not a second opinion until it survives this lens — it is the same model judging itself, and neatness is its blind spot.
+
+## The v2.4 critique lens (added 2026-12-02 — because the v2.3 fix round was also fooled)
+
+**Why this lens exists.** The v2.3 rematch (5/10) and its fix round (≤5/10) both passed every v2.3 gate and both were still judged AI slop by the owner. The fresh-context critique of the fix round scored Arunika 7–1 and was right on the direction — but it called the booking option-grid the best interaction while the owner called booking the worst part, and it called the colour scheme the memorable part while the owner said the colour composition doesn't work. The critique layer is not a second opinion until it survives this lens.
+
+**The v2.4 questions, judged from the renders only:**
+1. Is there exactly one loud thing in the hero, and is it the H1?
+2. Does any H1 line wrap to a second visual line, and does any line read as a typo rather than a promise?
+3. Does the hero photo show a person doing the work, or an empty room — and if it is not a human moment, does the photo dominate the hero?
+4. Is the signal colour doing exactly one job — how many elements carry it, and do they all mean the same thing?
+5. Does any column sit as an empty void beside a full one?
+6. At 390px, is the booking summary visible before the button that books it?
+7. List defects with severity, section, and width. Do not score the system — only the rendered website.
