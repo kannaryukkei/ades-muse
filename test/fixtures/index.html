@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Fixture stub for test/fixtures/valid-v2.3-contract.json. NOT a real build.
+     It exists only to satisfy what scripts/qa-creative-contract-v2.3.mjs
+     cross-checks against the page next to the contract:
+     - a prefers-reduced-motion guard string,
+     - the CTA anchor targets #pesan (primary) and #layanan (secondary),
+     - no external URLs in resource tags (the fixture declares
+       external.dependencies: [], i.e. a fully local build).
+     Nothing here is rendered or measured. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pangkas Senja — v2.3 fixture stub</title>
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header><a href="#pesan">Booking potong</a></header>
+<main id="utama">
+  <section id="layanan"><h2>Layanan &amp; Harga</h2></section>
+  <section id="pesan"><h2>Booking</h2></section>
+</main>
+</body>
+</html>
