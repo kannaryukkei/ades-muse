@@ -14,12 +14,14 @@ The operator gives you a brief. It must contain: the business (real or fictional
 
 ## Step 1 — Look at real sites (reference intelligence)
 
-Open **3 live websites** in the same category, in your browser/viewer, at desktop and mobile widths. For each, record three separated layers — do not mix them:
+Open **3 live websites** in the same category, in your browser/viewer, at desktop and mobile widths. **Render them — do not just read their text.** Ask the operator to run the reference inspector in render mode on every reference (`node scripts/reference-inspector.mjs --render <url1> [url2 ...] [--out <dir>]` — local files need the explicit `--local` opt-in); read `reference-intelligence/references.json` and the screenshots yourself. Each captured viewport carries `patternObservations` — layout grid, focal point, loud/quiet, colour roles, photo type — measured from the live DOM and the render. Text-only reference reading is retired: a reference you did not render is a reference you did not inspect. For each, record three separated layers — do not mix them:
 - **Observable evidence:** what you actually saw (layout, colours, type, what the hero sells, where prices sit). Cite the URL and the width.
 - **Interpretation:** what you think it means (label it as interpretation).
 - **Design implications:** one thing to steal, one thing to avoid, one thing to ban for this project.
 
 If you cannot open a live site, say so plainly and record the step as NOT VERIFIED. Never claim a reference you did not open. Never write implications from a URL alone.
+
+**Pick patterns from the library — do not invent sections from prior.** The pattern library is `docs/pattern-library.md` with machine-readable records in `data/patterns/` (20 records in v2.4: 16 patterns + 4 anti-patterns, each mined from a render with screenshots at 1440 and 390). Before you build, pick the patterns this build assembles and name each one with its source (e.g. hero: `hero-promise-h1` (Arunika); booking: `option-grid-booking-live-summary` (Arunika); price list: `dotted-leader-price-ledger` (Simplified)). Every section of the build names its pattern. A section with no named pattern is invention from prior, and it is no longer acceptable. Read the 4 anti-pattern records first and confirm none of them is in your plan. If no library pattern fits the brief, say so in the handover and mine a new one first (render a source, measure it, add a record with renders) — do not improvise a layout and call it a pattern. Judge the hero photo from the screenshot, never from alt text or a caption: whether it shows a person doing the work (a human moment) or an empty room is decided by looking.
 
 ## Step 2 — One direction, then the anti-default review
 
@@ -34,7 +36,7 @@ No direction, no build. If the direction is the default with a different adjecti
 
 Write the contract **before** any code. One page. Every line below is required. The operator (the human) approves this contract before you build — **stop and wait for approval**. Silence is not approval.
 
-Schema versions (2026-12-02): **v2.3 is canonical for new projects** (30 required fields; the machine validator runs 322 checks; rendered commercial QA runs 19 checks — the 13 old ones plus 6 new v2.3 checks, 7–12, listed in Step 5). v2.2, v2.1 and v1.2 stay supported/frozen — do not write a new v2.2, v2.1 or v1.2 contract. v2 is draft/experimental — do not write a v2 contract. v2.3 exists because a build can pass every v2.2 gate and still read as generic AI output (the owner scored one 5/10 that was 260/260 on contract and 13/13 on commercial). The new fields below encode presence of quality, not just absence of defects — a green v2.3 suite is necessary, not sufficient; the owner's verdict is still binding. The CTA's canonical location in v2.3 is `hero.primaryCTA` — see CTA below. There is no top-level `cta` object: a contract carrying one fails validation. **External dependencies (owner decision 2026-12-02, unchanged in v2.3): any CDN is allowed, but EVERY external dependency must be declared in the contract's `external.dependencies` with a fallback — see EXTERNAL below. A build that dies when its CDN dies fails.**
+Schema versions (2026-12-02): **v2.4 is canonical for new projects** (32 required fields — the 30 v2.3 fields plus `patterns` and `colorRoles`; the machine validator runs 361 checks; rendered commercial QA runs the base checks plus 6 v2.3 checks, 7–12, plus 4 v2.4 checks, 13–16, listed in Step 5 — the total varies with section count, one word-count check per section; the v2.4 fixture passes 24/24). v2.3, v2.2, v2.1 and v1.2 stay supported/frozen — do not write a new v2.3, v2.2, v2.1 or v1.2 contract. v2 is draft/experimental — do not write a v2 contract. v2.4 exists because a build can pass every v2.3 gate and still score 5/10: the v2.3 rematch passed all 369 contract checks and the owner scored it the same 5/10 as the v2.2 build, and round 2 with 14 fixes scored ≤5/10 (owner verdicts #12 and #13). The v2.3 gates measure presence of features, not their force. The new fields below encode what the owner actually measures — named patterns mined from renders, colour roles with a signal cap, H1 promises on one visual line each, exactly one loud element, a hero photo type — and a green v2.4 suite is necessary, not sufficient; the owner's verdict is still binding. The CTA's canonical location in v2.4 is `hero.primaryCTA` — see CTA below. There is no top-level `cta` object: a contract carrying one fails validation. **External dependencies (owner decision 2026-12-02, unchanged in v2.4): any CDN is allowed, but EVERY external dependency must be declared in the contract's `external.dependencies` with a fallback — see EXTERNAL below. A build that dies when its CDN dies fails.**
 
 ```
 THESIS:          (one sentence — Step 2)
@@ -68,8 +70,11 @@ facts from the brief (hours, seats, address) that make the business
 feel real. A hero with no evidence line fails the build.
 VISUAL SUBJECT — what the hero visual depicts, in plain words. If it
 is not the product, say so — the operator judges that at approval.
-MAX ELEMENTS — a crowding budget for the hero (1–10 visible
-block-level elements). The hero must not be crowded.
+MAX ELEMENTS — a crowding budget for the hero (1–20 PERCEIVED elements).
+A perceived element is a visible element that carries direct text (counted
+once at its topmost text-bearing ancestor — the H1 counts as ONE, not once
+per line-span), or an img/video/input/select/textarea/button, or a
+standalone svg. The hero must not be crowded.
 CTA — `hero.primaryCTA`: label (the text as rendered) + destination (anchor or URL — it must exist in the built page) + expectedResult (what happens when the visitor clicks it) + placement (in the hero or directly under it). There is no top-level `cta` object — a contract that still carries one fails validation, with a migration hint. The hero is the first impression and determines
 50% of it; a primary action that only appears below the fold fails.
 H1 LINES (v2.3) — the H1 as >= 2 benefit lines (verb + outcome, one per
@@ -80,6 +85,26 @@ a palette token whose role contains "action", DIFFERENT from the
 highlight colour. Above the H1, a live-status line (e.g. "Buka hari ini ·
 10.00–21.00"). Below the hero, a handoff element (marquee or ticker)
 that hands the hero off to motion — a hero that ends dead fails.
+HERO COPY (v2.4) — the H1 as customer promises. Each H1 line is at most
+maxWordsPerLine words (1–5) and must fit ONE visual line at the hero panel
+width — measured from the render, not assumed. Attest it:
+`promisesAttested: true` means every H1 line is a customer promise (verb +
+outcome), not a slogan or mood line. The critic checks the attestation from
+the render; the machine check is structural only. A line that wraps, or a
+line that reads as a typo, fails.
+FOCAL POINT (v2.4) — exactly one loud element in the hero, and it is the
+H1: `loudElement: "h1"`, `maxLoudElements: 1`. Loud means weight >= 800 AND
+size >= 32px, or a saturated background (HSL saturation >= 0.5) covering
+>= 5% of the hero area with lightness <= 0.75 — counted outermost-only, so
+the H1 counts once. Zero loud elements also fails (no focal point).
+Everything else in the hero must be quiet: if nothing is quiet, the hero is
+crowded whatever the element count says.
+HERO PHOTO (v2.4) — `photoType` (humanMoment / interior / product /
+illustration / other) + `evidence` (>= 10 chars: what the photo shows,
+concretely, and its source). Judge the type from the render, never the
+caption. If the photo is not a human moment, the hero must NOT be
+photo-dominant: the photo covers < 50% of the hero area, measured from the
+render. An empty room as a photo-dominant hero fails.
 TEXT CAP — maximum visible words in any one section (20–300). Too
 much text makes visitors scroll mindlessly past crowded content.
 
@@ -161,8 +186,13 @@ card-grid, option-widget, steps, gallery, timetable, form,
 testimonials, faq, cta-band, marquee, reference-grid,
 editorial-split, single-column, process, hero — and no two ADJACENT
 sections may share a pattern; at least 3 distinct COMPONENTS (badge,
-divider, stat, floating card, ...); and a MAX EMPTY-FIELD RATIO
-(0–0.6) — a section that is mostly empty bone fails.
+divider, stat, floating card, ...); a MAX EMPTY-FIELD RATIO
+(0–0.6) — a section that is mostly empty bone fails; and a MIN COLUMN
+BALANCE (v2.4, 0.4–0.9, default 0.45) — for each row of side-by-side
+columns, the shortest column's content height / the tallest must be >=
+the budget. The old vertical-span empty-field check passed a section
+whose content spanned the full height in one column while the other
+column sat empty; column balance catches that void.
 
 PROOF (v2.3) — honest proof, never invented proof. Name at least one
 real NAMED PERSON from the brief (name + specialty — the barber, the
@@ -179,6 +209,23 @@ RHYTHM (v2.3) — one JOLT in the middle third of the page: a marquee,
 a dark slab, or a gallery band that breaks the rhythm. Three
 same-feeling sections in a row is monotony, and the jolt is the thing
 that stops it. Name the jolt's kind and the section it lives in.
+
+PATTERNS (v2.4) — at least 3 named patterns this build assembles, from
+Step 1: each `{pattern, source}` — the pattern name (kebab-case) must
+exist in `data/patterns/`, and the source is the site it was mined from.
+Record the render paths you inspected for each pattern. A build that
+mines one pattern is still inventing.
+
+COLOR ROLES (v2.4) — every palette token gets exactly one role: brand
+(the brand voice), signal (the one action/live colour), background (a
+field colour), or text (a text colour). At most 2 tokens may be signal.
+`signalHex` is the signal colour as rendered and must equal a
+signal-role token's hex. `signalMaxElements` (1–6 — the system cap is 6)
+is the declared budget for how many visible elements may carry that
+colour. The signal colour does exactly one job: every element that
+carries it must mean the same thing (e.g. WhatsApp/live). A second
+signal colour is not counted by the machine — the critic checks the
+render for a second loud colour — so do not smuggle one in.
 
 IMAGERY — for each image: source, rights, kind (photo /
 illustration / svg), and how you know it loads. Real photos need
@@ -204,7 +251,7 @@ AESTHETIC RISK — (one, from Step 2, with justification)
 
 ## Step 4 — Build
 
-Build **one** site from the contract, in a single self-contained HTML file unless the brief says otherwise. Any CDN is allowed, but every external dependency (JS, font, CSS, image) must be declared in the contract's `external.dependencies` with a fallback — and the build must still work with every external blocked (Step 5 proves it with a blocked-external render). Implement every contract line: palette tokens, type scale, hero framing, each section's visual idea, spacing, signature element. Every commercial fact comes from the brief. Interactions must work as represented — a form that looks submittable must submit (or clearly state it is a demo and show a confirmation), a date that is closed must be rejected, a total must add up. Do not invent a fact to make the design work.
+Build **one** site from the contract, in a single self-contained HTML file unless the brief says otherwise. Build each section from the pattern it names in the contract — the pattern is the design, not decoration. A section you improvise instead of building from its named pattern is a deviation: note it in one line, with a reason. Any CDN is allowed, but every external dependency (JS, font, CSS, image) must be declared in the contract's `external.dependencies` with a fallback — and the build must still work with every external blocked (Step 5 proves it with a blocked-external render). Implement every contract line: palette tokens, type scale, hero framing, each section's visual idea, spacing, signature element. Every commercial fact comes from the brief. Interactions must work as represented — a form that looks submittable must submit (or clearly state it is a demo and show a confirmation), a date that is closed must be rejected, a total must add up. Do not invent a fact to make the design work.
 
 ## Step 5 — Rendered QA (look at it, do not just read the code)
 
@@ -214,6 +261,7 @@ Open the built file in your browser/viewer and check it live. A code read is not
 - The machine checks (the contract validator, qa-site, qa-commercial) are run by the operator — write the exact command, read the pasted output, and never claim a check you did not see the output for.
 - **Blocked-external render:** reload the page at 1440 and 390 with every http(s) request aborted (the CDN dies). The hero must stay visible, the form (if any) usable, with no page errors and no overflow. A site that dies when its CDN dies FAILS — this is the proof the declared fallbacks work.
 - **Presence-of-quality gates (v2.3):** the checks above prove absence of defects; these prove presence of quality. Measure them from the render, not from your contract: count the `:hover` and `transition` rules in the built CSS (>= 10 each); confirm a spring easing (a cubic-bezier with 2nd control value > 1) is actually used; confirm the persistent motion element keeps moving and the stateful widget changes state when used; every section has a kicker (uppercase, tracking >= 0.12em), an H2 and a sub; no two adjacent sections share a layout pattern; every section has >= 3 distinct components and its empty-field ratio is <= what the contract allows; the H1 renders at weight >= 800. Commercial checks 7–12: the H1 benefit lines render (>= 2 lines), the highlighted line renders in its declared colour, the live status renders with an animated indicator, the primary CTA background is the declared action colour (and not the highlight colour), the handoff renders below the hero, and the proof renders (named people, captioned gallery >= the declared minimum, FAQ >= the declared minimum, process section present). If a v2.3 field is missing from the contract, record a declaration MAJOR and still run the measured check against the v2.3 default (10/10 hover-transition, 800 weight, 0.12em tracking, 0.5 empty-field ratio, 3 components) — a silent contract must not hide a thin render.
+- **Owner's-measure gates (v2.4):** the v2.3 gates prove presence of features; these prove their force. Measure them from the render, with `--v24` on the QA scripts (the operator runs them; you read the output — never claim a check you did not see the output for). Commercial checks 13–16: (13) each H1 line fits ONE visual line at the hero panel width — a line that wraps fails; (14) exactly one loud element in the hero, and it is the H1 (loud = weight >= 800 and size >= 32px, or a saturated background covering >= 5% of the hero area) — zero loud elements fails too, and a chorus of medium-loud elements is the critic's call, not the machine's; (15) the signal colour appears on at most `signalMaxElements` visible elements (system cap 6) — count them from the render; (16) if the hero photo is not a human moment, the photo covers < 50% of the hero area. The hero crowding budget now counts PERCEIVED elements (the H1 counts once, not once per line). On the site side: every section's column balance >= its `minColumnBalance` (default 0.45) — no column sitting as an empty void beside a full one — and at 390px the booking summary must sit ABOVE the booking action (the visitor sees what they booked before the button that books it). Under `--v24` the empty-field ratio is still reported but no longer gates. If a v2.4 field is missing from the contract, the measurement still runs against the system default (signal cap 6, maxLoud 1, column balance 0.45) and the missing declaration is recorded — say so in the report.
 - **Contrast:** measure every text colour against its background **as rendered** (see Step 3). List passes and failures with ratios.
 - **Layout:** side gutter at 390px (>= 16px for brand, kicker, H1), overlapping text, touch targets >= 44px, line length.
 - **Form/interactions:** drive them with real inputs. Empty submit (expect a visible error, never silence), invalid input, the edge state the brief implies (closed day, deadline, invalid time), multi-item totals (compute them by hand and compare).
@@ -224,7 +272,7 @@ Write the findings with severity: CRITICAL (broken, contradictory, or illegible)
 
 ## Step 6 — Fresh-context critique
 
-After the build and QA, re-read your own renders as if you had never seen the project. The lens (v2.3): **would you remember this tomorrow?** — then a forced per-aspect comparison against the strongest real site in the category (hero, section rhythm, typography, micro-interaction, proof): name a winner per aspect, never a blanket verdict. Render on a real network so type judgments are on the real fonts, not the fallback. Judge only what the renders show. Be blunt: a clean bill of health is only useful if it is earned — and neatness is not quality: a neat, clean, defect-free build can still be generic, and if it is, say so. (A fresh-context critique was once fooled by neatness into calling the weaker build the winner on three aspects; the owner's verdict said none. Do not repeat that.) List defects with severity, section, and width. Do not score the system — only the rendered website.
+After the build and QA, re-read your own renders as if you had never seen the project. The lens (v2.3): **would you remember this tomorrow?** — then a forced per-aspect comparison against the strongest real site in the category (hero, section rhythm, typography, micro-interaction, proof): name a winner per aspect, never a blanket verdict. Render on a real network so type judgments are on the real fonts, not the fallback. Judge only what the renders show. Be blunt: a clean bill of health is only useful if it is earned — and neatness is not quality: a neat, clean, defect-free build can still be generic, and if it is, say so. (A fresh-context critique was once fooled by neatness into calling the weaker build the winner on three aspects; the owner's verdict said none. Do not repeat that.) The v2.4 questions, judged from the renders: is there exactly one loud thing in the hero, and is it the H1? Does any H1 line wrap to a second visual line, and does any line read as a typo rather than a promise? Does the hero photo show a person doing the work, or an empty room — and if it is not a human moment, does the photo dominate the hero? Is the signal colour doing exactly one job — how many elements carry it, and do they all mean the same thing? Does any column sit as an empty void beside a full one? At 390px, is the booking summary visible before the button that books it? List defects with severity, section, and width. Do not score the system — only the rendered website.
 
 ## Step 7 — Handover
 
