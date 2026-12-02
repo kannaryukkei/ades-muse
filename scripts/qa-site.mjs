@@ -78,6 +78,32 @@
  *   - Screen-reader behaviour, real-device rendering, and reduced-motion
  *     are NOT tested here. Keyboard walkthrough is partial (Tab order is
  *     exercised only for the skip link and the form).
+ *
+ * v2.4 adds (owner verdicts #11–#13, all 5/10 or worse vs Arunika 8/10,
+ * RENDER side), active when the contract has schemaVersion 2.4 OR --v24
+ * is passed; when active the v2.3 gates run too (v2.4 includes v2.3):
+ *   - column balance (the v2.4 empty-field fix): for each row of
+ *     side-by-side columns in a section, the shortest column's content
+ *     height over the tallest, at 1440px. The v2.3 vertical-span
+ *     emptyFieldRatio is still REPORTED but no longer GATES under --v24 —
+ *     it measured the span of content in the section, not whether a
+ *     column sits empty beside a full one (verdict #13, defect D2: R2's
+ *     booking row is 0.38, the rematch's 0.35; Arunika's worst real row
+ *     is 0.51). Default threshold 0.45, declared per section as
+ *     sections[].minColumnBalance (validator range 0.4–0.9).
+ *   - booking summary order (verdict #13, defect D3): at 390px, in the
+ *     booking section (the contract's hero.primaryCTA.destination), if a
+ *     summary element and a booking action both exist and are visible,
+ *     the summary's top must be above the action's top — the visitor
+ *     must see what they booked before the button that books it. R2's
+ *     summary sits 151px BELOW its submit at 390px. No summary or no
+ *     action: NOT_APPLICABLE, recorded, not a finding.
+ * Row density was investigated and LEFT OUT (no threshold passes the
+ * reference while failing a known-bad case — the definition double-counts
+ * side-by-side content); form-state defects D4 (two date formats) and D5
+ * ("JAM 09.00" claimed before a date is chosen) are too specific to
+ * generalise honestly and are left out too. A missing gate reported
+ * honestly beats a faked one.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -93,6 +119,7 @@ import {
   detectStatefulWidget,
   normaliseText,
 } from './v23-measure.mjs';
+import { columnBalance } from './v24-measure.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -531,6 +558,119 @@ const MEASURE_V23 = `(() => {
   };
 })()`;
 
+/** v2.4 column-balance measurement (owner verdicts #11–#13, defect D2):
+ * one pass over the render at 1440px. For every section — plus the hero
+ * when it is not a <section> — find ROWS of side-by-side columns — an element whose >= 2 visible children share
+ * approximately the same top (within 4px) with non-overlapping x-ranges —
+ * and measure each column's CONTENT height (top of its highest content
+ * leaf to bottom of its lowest; a column's own direct text counts, so a
+ * text-only column is not empty). A column with NO content leaf at all
+ * reports height 0 — the empty navy circle in R2's CTA band is a column
+ * with nothing in it, and it must drag the balance to 0, not excuse the
+ * row. Balances are computed in Node (v24-measure.mjs columnBalance);
+ * the page hands over raw heights plus the substantial-column flags
+ * (width >= 10% of the row width AND box height >= 40px — a 10px live
+ * dot or a 1px divider is not a "column"). Nested rows are reported
+ * too; the Node side takes the WORST balance per section, so a bad
+ * booking row cannot hide behind a good button row. */
+const MEASURE_V24 = `(() => {
+  const isVisible = (el) => {
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const hasDirectText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);
+  const CONTENT_TAGS = new Set(['IMG', 'SVG', 'VIDEO', 'INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'FIGURE']);
+  // Content height of one column: span of its content leaves (direct
+  // text or media/control elements), in page coordinates. A column with
+  // no content leaf at all has height 0 (the empty-column case). The
+  // column itself is considered first — but ONLY when it carries its own
+  // direct text or IS a leaf content element (img, button, ...): a
+  // TreeWalker starts at the column's first DESCENDANT, so a bare button
+  // or link whose only content is its own direct text would otherwise
+  // read as empty. A container column (a div, or a FIGURE whose box is
+  // stretched by the grid) must NOT count its own box — its content is
+  // its descendants, and counting the stretched box would report a
+  // 60px image inside a 427px figure as 427px of content.
+  const LEAF_TAGS = new Set(['IMG', 'SVG', 'VIDEO', 'INPUT', 'SELECT', 'TEXTAREA', 'BUTTON']);
+  const contentHeight = (col) => {
+    let top = Infinity, bottom = -Infinity;
+    const consider = (el, isColumn) => {
+      if (!isVisible(el)) return;
+      const counts = isColumn
+        ? (hasDirectText(el) || LEAF_TAGS.has(el.tagName))
+        : (hasDirectText(el) || CONTENT_TAGS.has(el.tagName));
+      if (!counts) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < top) top = r.top;
+      if (r.bottom > bottom) bottom = r.bottom;
+    };
+    consider(col, true);
+    const walker = document.createTreeWalker(col, NodeFilter.SHOW_ELEMENT);
+    let el;
+    while ((el = walker.nextNode())) consider(el, false);
+    return Number.isFinite(top) ? Math.round(bottom - top) : 0;
+  };
+  const sections = [];
+  // Roots: every <section>, PLUS the hero when it is not a <section>
+  // (Arunika's hero is a <div class="hero"> — without this the most
+  // balance-critical row on the page would escape the gate entirely).
+  // A hero that IS a section is already in the list; it is not added twice.
+  const heroEl = document.querySelector('section.hero') || document.querySelector('.hero');
+  const roots = [...document.querySelectorAll('section')];
+  if (heroEl && heroEl.tagName !== 'SECTION' && !roots.includes(heroEl)) roots.push(heroEl);
+  for (const sec of roots) {
+    const secRect = sec.getBoundingClientRect();
+    if (secRect.width <= 0 || secRect.height <= 0) continue;
+    const h2 = sec.querySelector('h2');
+    const isHeroRoot = sec === heroEl && sec.tagName !== 'SECTION';
+    const name = isHeroRoot ? 'Hero'
+      : (h2 ? h2.textContent.trim() : '') || sec.id || sec.getAttribute('aria-label') || sec.className || 'section';
+    const rows = [];
+    // Every descendant that lays out >= 2 children side by side is a row
+    // candidate: children sharing a top (within 4px) with non-overlapping
+    // x-ranges. The section's own layout root is included (a section
+    // whose direct children are the columns, no wrapper in between).
+    const candidates = [sec, ...sec.querySelectorAll('*')];
+    for (const parent of candidates) {
+      const kids = [...parent.children].filter(isVisible);
+      if (kids.length < 2) continue;
+      const rects = kids.map((k) => k.getBoundingClientRect());
+      // Group children by row: same top within 4px.
+      const groups = [];
+      for (let i = 0; i < kids.length; i++) {
+        const g = groups.find((gg) => Math.abs(rects[i].top - gg.top) <= 4);
+        if (g) g.items.push(i); else groups.push({ top: rects[i].top, items: [i] });
+      }
+      for (const g of groups) {
+        if (g.items.length < 2) continue;
+        const cols = g.items.map((i) => rects[i]);
+        // Side by side means x-ranges do not overlap (a stacked group
+        // shares a top only by coincidence of equal heights — it is not
+        // a row of columns).
+        const sorted = [...cols].sort((a, b) => a.left - b.left);
+        let overlap = false;
+        for (let i = 1; i < sorted.length; i++) {
+          if (sorted[i].left < sorted[i - 1].right - 1) { overlap = true; break; }
+        }
+        if (overlap) continue;
+        const rowWidth = Math.max(...cols.map((r) => r.right)) - Math.min(...cols.map((r) => r.left));
+        const heights = g.items.map((i) => {
+          const r = rects[i];
+          const substantial = rowWidth > 0 && (r.width / rowWidth) >= 0.1 && r.height >= 40;
+          return { height: contentHeight(kids[i]), substantial };
+        });
+        // A row only counts when it has >= 2 substantial columns.
+        if (heights.filter((h) => h.substantial).length < 2) continue;
+        rows.push({ heights });
+      }
+    }
+    sections.push({ name, id: sec.id || '', rows });
+  }
+  return { sections };
+})()`;
+
 // ---------------------------------------------------------------------- args
 const args = process.argv.slice(2);
 const siteDir = args[0];
@@ -555,9 +695,11 @@ const CLOSED_DAY = CLOSED_DAYS[closedKey] || CLOSED_DAYS.senin;
 // site's visual-contract.json has schemaVersion 2.3 OR --v23 is passed.
 // Otherwise they are NOT_APPLICABLE (listed, not counted, exit code
 // unchanged). With no contract at all they run on v2.3 defaults.
+// v2.4 includes v2.3: when the v2.4 gates are active, the v2.3 gates run too.
 const v23Flag = args.includes('--v23');
+const v24Flag = args.includes('--v24');
 if (!siteDir || (urlIdx >= 0 && !urlOverride) || (closedIdx >= 0 && !CLOSED_DAYS[closedKey])) {
-  console.error('Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>] [--closed-day senin|selasa|rabu|kamis|jumat|sabtu|minggu] [--v23]');
+  console.error('Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>] [--closed-day senin|selasa|rabu|kamis|jumat|sabtu|minggu] [--v23] [--v24]');
   // Raw process.exit, not exitAfterFlush: one usage line, and execution
   // MUST stop here — a deferred exit would fall through with siteDir
   // unset and crash in resolve().
@@ -598,8 +740,19 @@ if (existsSync(v23ContractPath)) {
     v23Contract = null;
   }
 }
+const v24Active = v24Flag || !v23ContractPresent
+  || String(v23Contract?.schemaVersion) === '2.4';
+const v24Reason = !v23ContractPresent
+  ? 'no visual-contract.json — v2.4 defaults apply'
+  : v23ContractUnreadable
+    ? 'visual-contract.json unreadable — v2.4 defaults apply'
+    : v24Flag && String(v23Contract?.schemaVersion) !== '2.4'
+      ? `--v24 flag passed (contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'})`
+      : String(v23Contract?.schemaVersion) === '2.4'
+        ? 'contract schemaVersion 2.4'
+        : `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'} and no --v24 flag`;
 const v23Active = v23Flag || !v23ContractPresent
-  || String(v23Contract?.schemaVersion) === '2.3';
+  || String(v23Contract?.schemaVersion) === '2.3' || v24Active;
 const v23Reason = !v23ContractPresent
   ? 'no visual-contract.json — v2.3 defaults apply'
   : v23ContractUnreadable
@@ -608,7 +761,9 @@ const v23Reason = !v23ContractPresent
       ? `--v23 flag passed (contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'})`
       : String(v23Contract?.schemaVersion) === '2.3'
         ? 'contract schemaVersion 2.3'
-        : `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'} and no --v23 flag`;
+        : v24Active
+          ? `v2.4 gates active (${v24Reason}) — v2.3 gates run as part of v2.4`
+          : `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'} and no --v23 flag`;
 // Per-threshold resolution: { value, declared }. A threshold is
 // "declared" when the contract states it; with no contract every
 // threshold is declared-at-default. Per-section thresholds
@@ -668,6 +823,31 @@ if (v23Active && v23ContractPresent && !v23ContractUnreadable) {
   }
 }
 
+// ------------------------------------------------------- v2.4 activation
+// Same missing-field rule as v2.3: a silent contract is a MAJOR
+// declaration finding AND the measured check runs against the v2.4
+// default (0.45 — the system's published floor, calibrated: Arunika's
+// worst real row 0.51, R2's booking void 0.38).
+const V24_DEFAULTS = { minColumnBalance: 0.45 };
+function v24SectionThreshold(field, sectionName, sectionId) {
+  if (!v23ContractPresent || v23ContractUnreadable) return { value: V24_DEFAULTS[field], declared: true };
+  const entries = Array.isArray(v23Contract.sections) ? v23Contract.sections : [];
+  const declared = entries.filter((s) => typeof s?.[field] === 'number');
+  if (!declared.length) return { value: V24_DEFAULTS[field], declared: false };
+  const match = declared.find((s) => normaliseText(s.name) === normaliseText(sectionName))
+    || declared.find((s) => s.name && sectionId && normaliseText(s.name) === normaliseText(sectionId));
+  return { value: match ? match[field] : declared[0][field], declared: true };
+}
+const v24MissingFields = [];
+if (v24Active && v23ContractPresent && !v23ContractUnreadable) {
+  const secEntries = Array.isArray(v23Contract.sections) ? v23Contract.sections : [];
+  if (!secEntries.some((s) => typeof s?.minColumnBalance === 'number')) {
+    v24MissingFields.push('sections[].minColumnBalance');
+    addFinding('MAJOR', 'v2.4', `contract does not declare sections[].minColumnBalance — the v2.4 column-balance check runs against the v2.4 default (${V24_DEFAULTS.minColumnBalance}) instead`,
+      `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'}; declare minColumnBalance on each sections[] entry in a v2.4 contract to set the approved threshold`);
+  }
+}
+
 const report = {
   site: dir,
   date: new Date().toISOString(),
@@ -692,6 +872,13 @@ const report = {
     missingContractFields: v23MissingFields,
     cssCounts: null, springEasing: null, persistentMotion: null,
     statefulWidget: null, h1Weight: null, sections: [],
+  },
+  v24: {
+    active: v24Active, reason: v24Reason,
+    thresholds: { minColumnBalance: V24_DEFAULTS.minColumnBalance },
+    missingContractFields: v24MissingFields,
+    sections: [], // { name, rows: [{ balance, heights }], worstBalance, minColumnBalance }
+    summaryOrder: null, // { applicable, section, summaryTop, actionTop, pass, detail }
   },
   findings: [],
   summary: {},
@@ -1043,7 +1230,13 @@ async function main() {
               `kicker "${s.kicker.text}": text-transform ${s.kicker.textTransform}, letter-spacing ${s.kicker.letterSpacingPx}px at ${s.kicker.fontSizePx}px (needs >= ${Math.round(need * 100) / 100}px)`);
           }
         }
-        if (s.emptyFieldRatio > s.maxEmptyFieldRatio) {
+        // v2.4 replaces the vertical-span empty-field gate with column
+        // balance (verdict #13, defect D2): the ratio is still RECORDED
+        // for diagnosis, but it no longer GATES when the v2.4 gates are
+        // active — a tall section with a full column beside an empty one
+        // can have a low span ratio and still be unbalanced, and vice
+        // versa. Under --v23 alone the old gate still applies.
+        if (s.emptyFieldRatio > s.maxEmptyFieldRatio && !v24Active) {
           addFinding('MAJOR', 'v2.3', `v2.3 section "${s.name}" empty-field ratio ${s.emptyFieldRatio} > max ${s.maxEmptyFieldRatio} (teardown §2: Senja's price board is 1021px for 5 rows)`,
             'content span vs section height, measured from the render');
         }
@@ -1059,6 +1252,104 @@ async function main() {
           addFinding('MAJOR', 'v2.3', `v2.3 rhythm: sections "${a.name}" and "${b.name}" share the same layout signature — adjacent sections must not share a layout (teardown §2: Arunika has 11 blocks, no two alike; Senja repeats one template)`,
             `signature ${a.signature}`);
         }
+      }
+    }
+
+    // ---- v2.4 gates (owner verdicts #11–#13, RENDER side) ----
+    // Column balance at 1440px + booking summary order at 390px. When
+    // inactive this block is skipped entirely: report.v24 stays
+    // { active: false, ... } and no finding is added. The 1440px reload
+    // is done here even though the v2.3 block just did one — the v2.4
+    // block must be correct on its own page state (v24Active implies
+    // v23Active, but the measurement must not depend on that).
+    if (v24Active) {
+      const v24r = report.v24;
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(pageUrl, { waitUntil: 'load' });
+      await page.waitForTimeout(SETTLE_MS);
+      const v24 = await page.evaluate(MEASURE_V24);
+      v24r.sections = v24.sections.map((s) => {
+        const minBal = v24SectionThreshold('minColumnBalance', s.name, s.id);
+        const rows = s.rows.map((r) => {
+          const hs = r.heights.filter((h) => h.substantial).map((h) => h.height);
+          return { balance: columnBalance(hs), heights: hs };
+        });
+        const balances = rows.map((r) => r.balance).filter((b) => b !== null);
+        return {
+          name: s.name,
+          rows,
+          worstBalance: balances.length ? Math.min(...balances) : null,
+          minColumnBalance: minBal.value,
+        };
+      });
+      for (const s of v24r.sections) {
+        if (s.worstBalance !== null && s.worstBalance < s.minColumnBalance) {
+          const worst = s.rows.reduce((w, r) => (r.balance !== null && (w === null || r.balance < w.balance) ? r : w), null);
+          addFinding('MAJOR', 'v2.4', `v2.4 section "${s.name}" column balance ${s.worstBalance} < min ${s.minColumnBalance} — a column sits near-empty beside a full one (verdict #13, defect D2: R2's booking row 0.38, rematch 0.35; Arunika's worst real row 0.51)`,
+            `worst row column content heights: [${(worst?.heights ?? []).join(', ')}]px at 1440px`);
+        }
+      }
+
+      // Booking summary order at 390px (verdict #13, defect D3): in the
+      // booking section — the contract's hero.primaryCTA.destination
+      // anchor, else the first section with a form or option-grid — a
+      // summary element (class/id containing summary/ringkasan/total,
+      // height >= 40px) must sit ABOVE the booking action. No summary
+      // or no action: NOT_APPLICABLE, recorded, not a finding.
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(pageUrl, { waitUntil: 'load' });
+      await page.waitForTimeout(SETTLE_MS);
+      const ctaDest = v23Contract?.hero?.primaryCTA?.destination ?? null;
+      const order = await page.evaluate((dest) => {
+        const isVis = (el) => {
+          const cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.height > 0;
+        };
+        let section = null;
+        let sectionLabel = '';
+        if (typeof dest === 'string' && dest.startsWith('#')) {
+          const anchor = document.querySelector(dest);
+          if (anchor) {
+            section = anchor.closest('section') || (anchor.tagName === 'SECTION' ? anchor : null);
+            sectionLabel = dest;
+          }
+        }
+        if (!section) {
+          section = [...document.querySelectorAll('section')].find((s) => s.querySelector('form, .opt-grid, [data-service]')) || null;
+          sectionLabel = section ? 'first section with a form / option-grid' : '';
+        }
+        if (!section) return { applicable: false, section: null, summaryTop: null, actionTop: null, pass: null, detail: 'no booking section found (no CTA destination anchor, no form / option-grid section)' };
+        const summary = [...section.querySelectorAll('[class*="summary" i], [class*="ringkasan" i], [class*="total" i], [id*="summary" i], [id*="ringkasan" i]')]
+          .find((el) => isVis(el) && el.getBoundingClientRect().height >= 40) || null;
+        const actions = [...section.querySelectorAll('button, a.btn, input[type="submit"]')].filter(isVis);
+        const action = actions.length ? actions[actions.length - 1] : null;
+        if (!summary || !action) {
+          return {
+            applicable: false, section: sectionLabel,
+            summaryTop: summary ? Math.round(summary.getBoundingClientRect().top) : null,
+            actionTop: action ? Math.round(action.getBoundingClientRect().top) : null,
+            pass: null,
+            detail: !summary && !action ? 'no summary element and no booking action in the booking section'
+              : !summary ? 'no summary element in the booking section (height >= 40px)'
+                : 'no booking action (button / a.btn / submit) in the booking section',
+          };
+        }
+        const summaryTop = Math.round(summary.getBoundingClientRect().top);
+        const actionTop = Math.round(action.getBoundingClientRect().top);
+        return {
+          applicable: true, section: sectionLabel, summaryTop, actionTop,
+          pass: summaryTop < actionTop,
+          detail: summaryTop < actionTop
+            ? `summary top ${summaryTop}px is above the booking action top ${actionTop}px`
+            : `summary top ${summaryTop}px is ${summaryTop - actionTop}px BELOW the booking action top ${actionTop}px`,
+        };
+      }, ctaDest);
+      v24r.summaryOrder = order;
+      if (order.applicable && !order.pass) {
+        addFinding('MAJOR', 'v2.4', `v2.4 booking summary sits below the booking action at 390px — the visitor must scroll past the action to see what they booked (verdict #13, defect D3: R2's summary is 151px below its submit)`,
+          `${order.section}: ${order.detail}`);
       }
     }
 
@@ -1453,6 +1744,20 @@ function finish(exitCode) {
         console.log(`    v2.3 section "${s.name}": kicker ${s.kicker ? `"${s.kicker.text}"` : 'NONE'} · signature ${s.signature} · empty-field ${s.emptyFieldRatio} · components ${s.componentCount} (${s.componentKinds.join(', ') || 'none'})`);
       }
       if (v.missingContractFields.length) console.log(`    v2.3 missing contract fields: ${v.missingContractFields.join(', ')}`);
+    }
+  }
+  if (report.v24) {
+    if (!report.v24.active) {
+      console.log(`  v2.4 gates: NOT_APPLICABLE — ${report.v24.reason}`);
+    } else {
+      const v = report.v24;
+      console.log(`  v2.4 gates: ACTIVE (${v.reason}) · column balance default ${v.thresholds.minColumnBalance} · sections ${v.sections.length}`);
+      for (const s of v.sections) {
+        console.log(`    v2.4 section "${s.name}": worst column balance ${s.worstBalance === null ? 'n/a (no side-by-side rows)' : s.worstBalance} (min ${s.minColumnBalance}) · rows ${s.rows.map((r) => `${r.balance}[${r.heights.join('/')}]`).join(', ') || 'none'}`);
+      }
+      const so = v.summaryOrder;
+      console.log(`    v2.4 summary order (390px): ${so === null ? 'NOT MEASURED — no render' : !so.applicable ? `NOT_APPLICABLE — ${so.detail}` : so.pass ? `PASS — ${so.detail}` : `FAIL — ${so.detail}`}`);
+      if (v.missingContractFields.length) console.log(`    v2.4 missing contract fields: ${v.missingContractFields.join(', ')}`);
     }
   }
   if (findings.length) {
