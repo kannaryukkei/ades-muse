@@ -1,0 +1,1897 @@
+#!/usr/bin/env node
+/**
+ * qa-creative-contract-v2.4.mjs — ADES-Muse v2.4
+ *
+ * Validates a Visual Contract JSON file against the rules in
+ * schemas/visual-contract-v2.4.schema.json, WITHOUT importing ajv (hand-rolled,
+ * zero dependencies). The schema file is the human-readable declaration;
+ * this script is the executable enforcement of the same rules.
+ *
+ * This file is the v2.3 validator PLUS the v2.4 delta, exactly as the v2.3
+ * file was the v2.2 validator plus its delta: the v1.2 / v2 / v2.1 /
+ * validateV2_2 / validateV2_3 bodies below are copied verbatim from
+ * scripts/qa-creative-contract-v2.3.mjs (frozen — their check logic is
+ * untouched), with only the dispatch wiring widened in THIS file to accept a
+ * 2.4 contract (the version check and the top-level-field tolerance inside
+ * validateV2_2, and the hero.maxElements ceiling 10 -> 20 for 2.4 contracts
+ * — the perceived-element scale; see the comments at those sites). The new
+ * work is validateV2_4() + the 2.4 dispatch branch.
+ *
+ * Every palette.contrast ratio is RECOMPUTED from the hex values using the
+ * WCAG relative-luminance formula. The recomputed ratio is the authority:
+ * a claimed ratio that disagrees with the recomputed one fails, and a pair
+ * below its size threshold (normal >= 4.5:1, large >= 3:1) fails.
+ *
+ * Usage: node scripts/qa-creative-contract-v2.4.mjs <contract.json> [--assets-manifest <manifest.json>]
+ * Exit 0 only if every check passes; exit 1 otherwise.
+ *
+ * The validator dispatches on schemaVersion: 1.2 -> the v1.2 branch below,
+ * 2 -> validateV2(), 2.1 -> validateV2_1() (v2 concepts + restored v1.2
+ * gates), 2.2 -> validateV2_2() + validateV2_3() + validateV2_4() (a v2.2
+ * contract runs both deltas and FAILS their new gates — certify a v2.2
+ * contract with the frozen scripts/qa-creative-contract.mjs instead), 2.3 ->
+ * validateV2_2() + validateV2_3() + validateV2_4() (a v2.3 contract runs the
+ * v2.4 delta and FAILS its new gates — certify a v2.3 contract with the
+ * frozen scripts/qa-creative-contract-v2.3.mjs instead), 2.4 ->
+ * validateV2_2() + validateV2_3() + validateV2_4() (v2.3 base + the method
+ * fix: mined patterns, colour roles + signal cap, H1 promises, one focal
+ * point, hero photo type, column balance). --assets-manifest supplies
+ * {filename: bytes} evidence for binary images when the run cannot see them
+ * on disk (see validateV2_1).
+ */
+
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HEX_RE = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$/;
+const HERO_FRAMINGS = ['full-bleed-photo', 'immersive-image', 'editorial-asymmetric', 'text-led', 'interaction-led'];
+
+const checks = []; // { name, ok, detail }
+function check(name, ok, detail = '') {
+  checks.push({ name, ok: !!ok, detail });
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`);
+}
+
+// ---------------------------------------------------------------- WCAG colour
+/** Extract the first hex colour from a string ("#123524", "paper #F6F1E7",
+ *  "#123524 solid (darkest stop)"). Returns a normalised #RRGGBB or null.
+ *  The 6-digit alternative is tried first — otherwise "#F6F1E7" would match
+ *  as the 3-digit "#F6F" and expand to the wrong colour. */
+function normaliseHex(raw) {
+  if (typeof raw !== 'string') return null;
+  const m = raw.match(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])/);
+  if (!m) return null;
+  const hex = m[1];
+  if (hex.length === 3) return '#' + [...hex].map((c) => c + c).join('').toLowerCase();
+  return '#' + hex.toLowerCase();
+}
+
+function relativeLuminance(hex) {
+  const r = parseInt(hex.slice(1, 3), 16) / 255;
+  const g = parseInt(hex.slice(3, 5), 16) / 255;
+  const b = parseInt(hex.slice(5, 7), 16) / 255;
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+// WCAG contrast ratio, UNROUNDED. The threshold comparison must use the
+// real value: a 4.497:1 pair is below AA and must fail, even though it
+// displays as 4.50. Fixed 2026-12-02 — the old code rounded to 2 decimals
+// here, so 4.497 read as 4.50 and passed.
+function contrastRatioRaw(hexA, hexB) {
+  const l1 = relativeLuminance(hexA);
+  const l2 = relativeLuminance(hexB);
+  const [hi, lo] = l1 >= l2 ? [l1, l2] : [l2, l1];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+// WCAG contrast ratio, rounded to 2 decimals — DISPLAY ONLY. Never use
+// this value for a threshold comparison; compare contrastRatioRaw.
+function contrastRatio(hexA, hexB) {
+  return Math.round(contrastRatioRaw(hexA, hexB) * 100) / 100;
+}
+
+// ------------------------------------------------------------------- helpers
+function isPlainObject(v) {
+  return v !== null && typeof v === 'object' && !Array.isArray(v);
+}
+function nonEmptyString(v, min = 1) {
+  return typeof v === 'string' && v.trim().length >= min;
+}
+
+// Flush stdout/stderr before exiting. console.log to a pipe is async, and
+// process.exit() discards queued writes — reproduced 2026-12-02: 3/30
+// parallel validator runs lost the ENTIRE stdout (0 FAIL lines, exit 1,
+// verdict on stderr only), which made npm test flake on a different
+// variant test each run. The empty write's callback fires after the
+// queued output drains; only then do we exit, with the same code.
+function exitAfterFlush(code) {
+  process.exitCode = code;
+  let pending = 2;
+  const done = () => { if (--pending === 0) process.exit(code); };
+  process.stdout.write('', done);
+  process.stderr.write('', done);
+}
+
+// ---------------------------------------------------------------------- main
+const [,, contractPath] = process.argv;
+if (!contractPath) {
+  console.error('Usage: node scripts/qa-creative-contract.mjs <contract.json>');
+  // Raw process.exit here, not exitAfterFlush: the preamble prints one
+  // line and execution MUST stop — a deferred exit would fall through
+  // into the contract read with contractPath unset and crash.
+  process.exit(2);
+}
+
+// v2.1 binary-asset evidence (see validateV2_1): --assets-manifest <json>
+// maps {filename: bytes} from a repo tree listing. Parsed up front, like
+// the draft; only v2.1 binary-image checks consult it.
+const manifestFlag = process.argv.indexOf('--assets-manifest');
+let assetsManifest = null;
+if (manifestFlag !== -1) {
+  const manifestPath = process.argv[manifestFlag + 1];
+  if (!manifestPath) {
+    console.error('Usage: node scripts/qa-creative-contract.mjs <contract.json> [--assets-manifest <manifest.json>]');
+    process.exit(2);
+  }
+  try {
+    assetsManifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  } catch (err) {
+    console.error(`FAIL  assets manifest unreadable — ${err.message}`);
+    process.exit(1);
+  }
+}
+
+let raw;
+try {
+  raw = readFileSync(contractPath, 'utf8');
+} catch (err) {
+  console.error(`FAIL  contract file unreadable — ${err.message}`);
+  process.exit(1);
+}
+
+let c;
+try {
+  c = JSON.parse(raw);
+} catch (err) {
+  console.error(`FAIL  contract JSON does not parse — ${err.message}`);
+  process.exit(1);
+}
+if (!isPlainObject(c)) {
+  console.error('FAIL  contract must be a JSON object at the top level');
+  process.exit(1);
+}
+
+
+// Visual Contract v2 has a distinct schema. Preserve the v1.2 validator below.
+function validateV2(c) {
+  const required = ['schemaVersion','project','brief','thesis','feeling','visitorJob','primaryAction','mustNotDo','hardestConstraint','palette','type','hero','sections','spacing','imagery','interactions','banList','antiDefault','aestheticRisk','signatureElement','operatorApproval','stance','loadBearingIdea','majorDecisions','precommitmentPredictions'];
+  for (const k of required) check('v2 field present: ' + k, k in c);
+  for (const k of Object.keys(c)) check('v2 known top-level field: ' + k, required.includes(k));
+  check('schemaVersion is exactly 2', c.schemaVersion === 2);
+  for (const k of ['project','brief','thesis','feeling','visitorJob','primaryAction','mustNotDo','hardestConstraint','aestheticRisk','signatureElement','loadBearingIdea']) check('v2 ' + k + ' is non-empty', nonEmptyString(c[k], k === 'thesis' ? 10 : 3));
+
+  check('v2 palette is an object', isPlainObject(c.palette));
+  if (isPlainObject(c.palette)) {
+    const tokens = Array.isArray(c.palette.tokens) ? c.palette.tokens : [];
+    check('v2 palette has at least two tokens', tokens.length >= 2);
+    tokens.forEach((t,i) => check('v2 palette token ' + i + ' has name, role and valid hex', isPlainObject(t) && nonEmptyString(t.name) && nonEmptyString(t.role) && HEX_RE.test(t.hex ?? '')));
+    check('v2 palette token hexes are unique', new Set(tokens.map(t => String(t?.hex ?? '').toLowerCase())).size === tokens.length);
+    const pairs = Array.isArray(c.palette.contrast) ? c.palette.contrast : [];
+    check('v2 palette contrast is non-empty', pairs.length > 0);
+    pairs.forEach((p,i) => {
+      const fg=normaliseHex(p?.text), bg=normaliseHex(p?.background), rendered=normaliseHex(p?.backgroundAsRendered);
+      const kind=typeof p?.size==='string' && p.size.startsWith('large') ? 'large' : typeof p?.size==='string' && p.size.startsWith('normal') ? 'normal' : null;
+      const valid=isPlainObject(p) && fg && bg && rendered && kind && typeof p.ratio==='number' && typeof p.pass==='boolean';
+      check('v2 contrast ' + i + ' has complete colour evidence', !!valid);
+      if(valid){const actual=contrastRatio(fg,rendered), raw=contrastRatioRaw(fg,rendered), threshold=kind==='large'?3:4.5;
+        check('v2 contrast ' + i + ' claimed ratio matches ' + actual, Math.abs(actual-p.ratio)<=0.05);
+        check('v2 contrast ' + i + ' meets WCAG AA', raw>=threshold && p.pass===(raw>=threshold),
+          raw>=threshold ? '' : `unrounded ${raw.toFixed(5)}:1 is below WCAG AA for ${kind} text`);
+      }
+    });
+  }
+
+  check('v2 type is an object', isPlainObject(c.type));
+  if(isPlainObject(c.type)){
+    check('v2 type has one or two families',Array.isArray(c.type.families)&&c.type.families.length>=1&&c.type.families.length<=2);
+    check('v2 bodyMinPx >= 15',typeof c.type.bodyMinPx==='number'&&c.type.bodyMinPx>=15);
+    check('v2 labelMinPx >= 11',typeof c.type.labelMinPx==='number'&&c.type.labelMinPx>=11);
+    check('v2 type scale is valid',isPlainObject(c.type.scale)&&c.type.scale.basePx>0&&c.type.scale.ratio>1);
+  }
+
+  check('v2 hero is an object',isPlainObject(c.hero));
+  if(isPlainObject(c.hero)){
+    check('v2 hero framing is recognised',HERO_FRAMINGS.includes(c.hero.framing));
+    for(const k of ['desktopComposition','mobileComposition','visualAssetPath','visualAssetType','visualAssetPurpose']) check('v2 hero '+k+' is non-empty',nonEmptyString(c.hero[k],3));
+    check('v2 desktop/mobile compositions differ',c.hero.desktopComposition!==c.hero.mobileComposition);
+    check('v2 primary CTA is complete',isPlainObject(c.hero.primaryCTA)&&['label','destination','expectedResult'].every(k=>nonEmptyString(c.hero.primaryCTA[k],3)));
+  }
+
+  check('v2 sections is non-empty',Array.isArray(c.sections)&&c.sections.length>0);
+  if(Array.isArray(c.sections)){
+    c.sections.forEach((s,i)=>check('v2 section '+i+' has name, purpose and visual idea',isPlainObject(s)&&nonEmptyString(s.name)&&nonEmptyString(s.purpose,3)&&nonEmptyString(s.visualIdea,5)));
+    const ideas=c.sections.map(s=>String(s?.visualIdea??'').trim().toLowerCase()).filter(Boolean);
+    check('v2 section visual ideas are distinct',new Set(ideas).size===ideas.length);
+  }
+
+  check('v2 spacing is an object',isPlainObject(c.spacing));
+  if(isPlainObject(c.spacing)){
+    check('v2 minSideGutterPx >= 16',typeof c.spacing.minSideGutterPx==='number'&&c.spacing.minSideGutterPx>=16);
+    check('v2 maxLineLengthChars is 1–90',typeof c.spacing.maxLineLengthChars==='number'&&c.spacing.maxLineLengthChars>0&&c.spacing.maxLineLengthChars<=90);
+  }
+
+  check('v2 imagery is non-empty',Array.isArray(c.imagery)&&c.imagery.length>0);
+  if(Array.isArray(c.imagery)) c.imagery.forEach((img,i)=>{
+    for(const k of ['source','rights','crop','localFile','loadEvidence','role','assetType','subject','purpose']) check('v2 imagery['+i+'].'+k+' present',nonEmptyString(img?.[k]));
+    const local=img?.localFile;
+    check('v2 imagery['+i+'] local path is not a URL',typeof local==='string'&&!local.startsWith('http://')&&!local.startsWith('https://')&&!local.startsWith('//'));
+    if(nonEmptyString(local)&&!local.startsWith('http://')&&!local.startsWith('https://')) check('v2 imagery['+i+'] file exists',existsSync(join(dirname(resolve(contractPath)),local)),local);
+  });
+
+  check('v2 interactions is non-empty',Array.isArray(c.interactions)&&c.interactions.length>0);
+  if(Array.isArray(c.interactions)) c.interactions.forEach((it,i)=>{for(const k of ['name','purpose','expectedBehaviour','reducedMotion'])check('v2 interaction['+i+'].'+k+' present',nonEmptyString(it?.[k],3));});
+  check('v2 banList is non-empty',Array.isArray(c.banList)&&c.banList.length>0&&c.banList.every(x=>nonEmptyString(x)));
+  check('v2 antiDefault is complete',isPlainObject(c.antiDefault)&&nonEmptyString(c.antiDefault.genericDefault,10)&&nonEmptyString(c.antiDefault.whatChanged,10));
+  check('v2 stance is complete',isPlainObject(c.stance)&&nonEmptyString(c.stance.sourceTruth,10)&&['USER-PROVIDED','VERIFIED','INFERRED'].includes(c.stance.sourceTruthEvidence)&&nonEmptyString(c.stance.for,5)&&nonEmptyString(c.stance.against,5));
+  check('v2 operator approval is complete',isPlainObject(c.operatorApproval)&&nonEmptyString(c.operatorApproval.by)&&/^\d{4}-\d{2}-\d{2}$/.test(c.operatorApproval.date??'')&&nonEmptyString(c.operatorApproval.version));
+
+  check('v2 has 3–5 major decisions',Array.isArray(c.majorDecisions)&&c.majorDecisions.length>=3&&c.majorDecisions.length<=5);
+  if(Array.isArray(c.majorDecisions)) c.majorDecisions.forEach((d,i)=>{
+    for(const k of ['decision','rejectedAlternative','reasonClass','reason','cost','mitigation'])check('v2 decision['+i+'].'+k+' present',nonEmptyString(d?.[k],5));
+    check('v2 decision['+i+'] reason class recognised',['timeless','trend','original','novel'].includes(d?.reasonClass));
+  });
+  check('v2 has 2–3 pre-render predictions',Array.isArray(c.precommitmentPredictions)&&c.precommitmentPredictions.length>=2&&c.precommitmentPredictions.length<=3);
+  if(Array.isArray(c.precommitmentPredictions)) c.precommitmentPredictions.forEach((p,i)=>{
+    check('v2 prediction['+i+'] has dimension, claim, viewport and passSignal',isPlainObject(p)&&['dimension','claim','viewport','passSignal'].every(k=>nonEmptyString(p[k],5)));
+    check('v2 prediction['+i+'] dimension recognised',['perception','comprehension','responsive'].includes(p?.dimension));
+  });
+  const pagePath=join(dirname(resolve(contractPath)),'index.html');
+  let pageSrc=''; try{pageSrc=readFileSync(pagePath,'utf8');}catch{}
+  check('v2 page contains prefers-reduced-motion guard',pageSrc.includes('prefers-reduced-motion'),pageSrc?'guard present':'index.html not found: '+pagePath);
+}
+
+// Visual Contract v2.1: v2's taste-judgment concepts (stance, loadBearingIdea,
+// majorDecisions, precommitmentPredictions) PLUS the v1.2 gates v2 dropped
+// (hero evidence / visualSubject / crowding budget, text cap, full motion
+// budget, distinct section ideas, kind). The CTA lives at hero.primaryCTA
+// only — a top-level `cta` is a half-migrated v1.2 leftover and fails loudly.
+// Spec: archive/docs/v2.1/validator-design.md. Draft: check-v21.mjs (237 checks);
+// this merge adds the design's P4 (palette.contrastNote), which the draft
+// omitted, so the merged function runs 238 checks on the migrated Roda Pagi
+// contract. Check names are the draft's verbatim, so the negative controls
+// stay comparable (v1.2 contract: 32 fails; broken copy: exactly 3).
+function validateV2_1(c) {
+  const REQUIRED_V21 = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
+    'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',
+    'imagery', 'interactions', 'banList', 'antiDefault', 'aestheticRisk',
+    'signatureElement', 'operatorApproval', 'text', 'motion',
+    'schemaVersion', 'project', 'brief',
+    'stance', 'loadBearingIdea', 'majorDecisions', 'precommitmentPredictions'];
+
+  // The site sits beside the contract (index.html + motion files + images).
+  // pageSrc is read once: the anchor checks (H8/H9) and the reduced-motion
+  // guard (M10) both need the built page.
+  const siteDir = dirname(resolve(contractPath));
+  const pagePath = join(siteDir, 'index.html');
+  let pageSrc = '';
+  let pageFound = false;
+  try { pageSrc = readFileSync(pagePath, 'utf8'); pageFound = true; } catch { /* reported by the checks that need the page */ }
+
+  // Binary-asset existence, honest by construction (design §4). Returns true
+  // (verified present), false (verified missing) or null (NOT VERIFIED).
+  // - With --assets-manifest: the manifest ({filename: bytes} from a repo
+  //   tree listing) is the evidence — this is how a contract is validated
+  //   when its images cannot be fetched (the GitHub connector is UTF-8-only).
+  // - Without a manifest, in a real checkout (index.html present): the file
+  //   is checked on disk, and must be real (size > 0) — a zero-byte or
+  //   placeholder image never satisfies the check.
+  // - Without a manifest and without a site dir (a bare contract fetched
+  //   without its images): NOT VERIFIED, never a silent pass and never a
+  //   false "missing" — the run simply cannot tell.
+  // Text assets are always checked on disk with existsSync, exactly as the
+  // v1.2 branch does (motion files, index.html).
+  const BINARY_RE = /\.(jpg|jpeg|png|gif|webp|avif)$/i;
+  function assetExistsV21(localFile) {
+    const base = localFile.split('/').pop();
+    if (BINARY_RE.test(base)) {
+      if (assetsManifest) return typeof assetsManifest[base] === 'number' && assetsManifest[base] > 0;
+      if (pageFound) {
+        try { return statSync(join(siteDir, localFile)).size > 0; } catch { return false; }
+      }
+      return null;
+    }
+    return existsSync(join(siteDir, localFile));
+  }
+
+  // --- shape / version ---
+  for (const f of REQUIRED_V21) check(`field present: ${f}`, f in c);
+  for (const k of Object.keys(c)) check(`no unexpected top-level field: ${k}`, REQUIRED_V21.includes(k));
+  check('schemaVersion is exactly 2.1', c.schemaVersion === 2.1, `schemaVersion=${c.schemaVersion}`);
+  // The one relocation: a top-level cta is a v1.2 leftover and fails loudly,
+  // so a half-migrated contract can never pass as v2.1.
+  check('no top-level cta object (CTA lives at hero.primaryCTA in v2.1)',
+    !('cta' in c), 'cta' in c ? 'migrate cta.primary -> hero.primaryCTA.label, cta.placement -> hero.primaryCTA.placement' : 'CTA is at hero.primaryCTA');
+
+  // --- one-line fields (v1.2 branch) ---
+  check('thesis is one sentence (>= 10 chars)', nonEmptyString(c.thesis, 10));
+  check('feeling present', nonEmptyString(c.feeling, 3));
+  check('visitorJob present', nonEmptyString(c.visitorJob, 3));
+  check('primaryAction present', nonEmptyString(c.primaryAction, 3));
+  check('mustNotDo present', nonEmptyString(c.mustNotDo, 3));
+  check('hardestConstraint present', nonEmptyString(c.hardestConstraint, 3));
+  check('aestheticRisk is one justified risk (>= 10 chars)', nonEmptyString(c.aestheticRisk, 10));
+  check('signatureElement present (>= 5 chars)', nonEmptyString(c.signatureElement, 5));
+  check('project present', nonEmptyString(c.project));
+  check('brief present', nonEmptyString(c.brief));
+  check('loadBearingIdea present (>= 10 chars)', nonEmptyString(c.loadBearingIdea, 10));
+
+  // --- palette: tokens + contrast RECOMPUTED (v2-style, 3 checks per pair) ---
+  // NOTE: this follows the draft, not the v1.2 branch's 8-checks-per-pair
+  // shape. The authority is identical — claimed vs recomputed (±0.05),
+  // recomputed vs threshold, pass flag vs threshold — and the check count
+  // stays comparable to the verified draft (237 + P4 = 238). The v1.2
+  // branch's per-hex / per-size presence checks are folded into the single
+  // "ratio recomputable" gate below: a pair with no hex or no size fails
+  // there instead of passing silently.
+  if (!isPlainObject(c.palette)) {
+    check('palette is an object', false);
+  } else {
+    const tokens = c.palette.tokens;
+    check('palette.tokens is an array of >= 2', Array.isArray(tokens) && tokens.length >= 2);
+    if (Array.isArray(tokens)) {
+      tokens.forEach((t, i) => check(`palette.tokens[${i}] has name + role + valid hex`,
+        isPlainObject(t) && nonEmptyString(t.name) && nonEmptyString(t.role) && HEX_RE.test(t.hex ?? '')));
+      const hexes = tokens.map((t) => t?.hex).filter(Boolean);
+      check('palette.tokens hexes are unique', new Set(hexes.map((h) => h.toLowerCase())).size === hexes.length);
+    }
+    const contrast = c.palette.contrast;
+    check('palette.contrast is a non-empty array', Array.isArray(contrast) && contrast.length >= 1);
+    if (Array.isArray(contrast)) {
+      contrast.forEach((pair, i) => {
+        const label = `palette.contrast[${i}]`;
+        const textHex = normaliseHex(pair?.text);
+        const rendered = normaliseHex(pair?.backgroundAsRendered);
+        const sizeKind = typeof pair?.size === 'string' && pair.size.startsWith('large') ? 'large'
+          : typeof pair?.size === 'string' && pair.size.startsWith('normal') ? 'normal' : null;
+        if (!(rendered && textHex && sizeKind)) { check(`${label}: ratio recomputable`, false); return; }
+        const computed = contrastRatio(textHex, rendered);
+        const raw = contrastRatioRaw(textHex, rendered);
+        const threshold = sizeKind === 'large' ? 3 : 4.5;
+        check(`${label}: claimed ratio ${pair.ratio} matches recomputed ${computed}`,
+          Math.abs(computed - (pair.ratio ?? NaN)) <= 0.05, `recomputed ${computed}:1`);
+        check(`${label}: ratio ${computed}:1 >= ${threshold}:1 (${sizeKind})`, raw >= threshold,
+          raw >= threshold ? '' : `unrounded ${raw.toFixed(5)}:1 is below WCAG AA for ${sizeKind} text`);
+        check(`${label}: pass flag matches the threshold`, pair.pass === (raw >= threshold));
+      });
+    }
+    // Design P4 (not in the draft): palette.contrastNote is optional, but
+    // if present it must be a non-empty string — it legitimises the note
+    // the Roda Pagi contract already carries.
+    check('palette.contrastNote, if present, is a non-empty string',
+      !('contrastNote' in c.palette) || nonEmptyString(c.palette.contrastNote),
+      'contrastNote' in c.palette ? 'contrastNote present' : 'no contrastNote — optional');
+  }
+
+  // --- type (v1.2 branch) ---
+  if (!isPlainObject(c.type)) check('type is an object', false);
+  else {
+    check('type.families has 1–2 families', Array.isArray(c.type.families) && c.type.families.length >= 1 && c.type.families.length <= 2);
+    check('type.bodyMinPx >= 15', typeof c.type.bodyMinPx === 'number' && c.type.bodyMinPx >= 15);
+    check('type.labelMinPx >= 11', typeof c.type.labelMinPx === 'number' && c.type.labelMinPx >= 11);
+    check('type.scale is valid', isPlainObject(c.type.scale) && c.type.scale.basePx > 0 && c.type.scale.ratio > 1);
+  }
+
+  // --- hero: v1.2 gates (restored) + v2 asset fields + canonical CTA (v2.1) ---
+  if (!isPlainObject(c.hero)) check('hero is an object', false);
+  else {
+    const h = c.hero;
+    check('hero.framing is one of the five framings', HERO_FRAMINGS.includes(h.framing));
+    check('hero.desktopComposition present (>= 10 chars)', nonEmptyString(h.desktopComposition, 10));
+    check('hero.mobileComposition present and independent (>= 10 chars)', nonEmptyString(h.mobileComposition, 10));
+    check('hero.mobileComposition differs from desktopComposition', h.mobileComposition !== h.desktopComposition);
+    check('hero.evidence is short evidence text below the hero (10–140 chars)',
+      typeof h.evidence === 'string' && h.evidence.trim().length >= 10 && h.evidence.trim().length <= 140,
+      typeof h.evidence === 'string' ? `"${h.evidence}"` : 'missing');
+    check('hero.visualSubject states what the hero visual depicts (>= 3 chars)', nonEmptyString(h.visualSubject, 3));
+    check('hero.maxElements is a crowding budget (integer 1–10)',
+      Number.isInteger(h.maxElements) && h.maxElements >= 1 && h.maxElements <= 10, `maxElements=${h.maxElements}`);
+    for (const k of ['visualAssetPath', 'visualAssetType', 'visualAssetPurpose'])
+      check(`hero.${k} is non-empty`, nonEmptyString(h[k], k === 'visualAssetPath' ? 1 : 3));
+    const ap = h.visualAssetPath;
+    check('hero.visualAssetPath is a local path (no URL)',
+      typeof ap === 'string' && !/^https?:\/\//i.test(ap) && !ap.startsWith('//'));
+    if (nonEmptyString(ap)) {
+      const ex = assetExistsV21(ap);
+      check('hero.visualAssetPath file exists', ex === true,
+        ex === true ? '' : ex === null ? 'NOT VERIFIED — no assets manifest and binary assets cannot be checked without a site dir' : `missing: ${ap}`);
+    }
+    // Canonical CTA (v2.1): label + destination + expectedResult + placement.
+    const pcta = h.primaryCTA;
+    check('hero.primaryCTA is complete (label + destination + expectedResult + placement)',
+      isPlainObject(pcta) && ['label', 'destination', 'expectedResult', 'placement'].every((k) => nonEmptyString(pcta[k], 3)),
+      isPlainObject(pcta) ? `"${pcta.label ?? '?'}" -> ${pcta.destination ?? '?'}` : 'missing');
+    if (isPlainObject(pcta) && nonEmptyString(pcta.destination)) {
+      if (pcta.destination.startsWith('#')) {
+        const id = pcta.destination.slice(1);
+        check(`hero.primaryCTA.destination #${id} exists in the built page`,
+          pageSrc.includes(`id="${id}"`), pageSrc ? `id="${id}" ${pageSrc.includes(`id="${id}"`) ? 'found' : 'NOT FOUND in index.html'}` : 'index.html not found');
+      } else {
+        check('hero.primaryCTA.destination is an anchor or URL', /^https?:\/\//i.test(pcta.destination) || pcta.destination.startsWith('/'));
+      }
+    }
+    if (h.secondaryCTA !== undefined) {
+      check('hero.secondaryCTA has label + destination',
+        isPlainObject(h.secondaryCTA) && nonEmptyString(h.secondaryCTA.label, 3) && nonEmptyString(h.secondaryCTA.destination));
+      if (isPlainObject(h.secondaryCTA) && h.secondaryCTA.destination?.startsWith('#')) {
+        const id = h.secondaryCTA.destination.slice(1);
+        check(`hero.secondaryCTA.destination #${id} exists in the built page`, pageSrc.includes(`id="${id}"`));
+      }
+    }
+  }
+
+  // --- text discipline (v1.2 branch, restored) ---
+  if (!isPlainObject(c.text)) check('text is an object', false);
+  else check('text.maxWordsPerSection is a cap (20–300 words)',
+    typeof c.text.maxWordsPerSection === 'number' && c.text.maxWordsPerSection >= 20 && c.text.maxWordsPerSection <= 300,
+    `maxWordsPerSection=${c.text.maxWordsPerSection}`);
+
+  // --- motion budget (v1.2 branch, restored — incl. the parallax rules) ---
+  const MOTION_LIBS_V21 = ['gsap', 'css-only', 'vanilla-js', 'none'];
+  if (!isPlainObject(c.motion)) check('motion is an object', false);
+  else {
+    const m = c.motion;
+    check('motion.library is gsap | css-only | vanilla-js | none', MOTION_LIBS_V21.includes(m.library));
+    check('motion.files is an array', Array.isArray(m.files));
+    if (Array.isArray(m.files)) m.files.forEach((f, i) => {
+      const isUrl = typeof f === 'string' && (/^https?:\/\//i.test(f) || f.startsWith('//'));
+      check(`motion.files[${i}] is a local path (no CDN URL)`, nonEmptyString(f) && !isUrl);
+      if (nonEmptyString(f) && !isUrl) check(`motion.files[${i}] exists on disk`, existsSync(join(siteDir, f)));
+    });
+    check('motion.heroLoadInMs is an integer 0–1200', Number.isInteger(m.heroLoadInMs) && m.heroLoadInMs >= 0 && m.heroLoadInMs <= 1200);
+    check('motion.revealCount is an integer >= 0', Number.isInteger(m.revealCount) && m.revealCount >= 0);
+    check('motion.parallaxPct is an integer 0–10', Number.isInteger(m.parallaxPct) && m.parallaxPct >= 0 && m.parallaxPct <= 10);
+    check('motion.parallaxCentred is true when parallaxPct > 0', m.parallaxPct === 0 || m.parallaxCentred === true);
+    check('motion.parallaxOversizePct covers the drift (oversizePct >= parallaxPct)',
+      Number.isInteger(m.parallaxOversizePct) && m.parallaxOversizePct >= 0 && m.parallaxOversizePct >= (m.parallaxPct ?? 0));
+    check('motion.reducedMotion is true', m.reducedMotion === true);
+    if (m.library === 'none') check('motion.library "none" means no motion declared',
+      (Array.isArray(m.files) && m.files.length === 0) && m.heroLoadInMs === 0 && m.revealCount === 0 && m.parallaxPct === 0);
+    check('built index.html contains a prefers-reduced-motion guard', pageSrc.includes('prefers-reduced-motion'),
+      pageSrc ? 'guard present' : `index.html not found (${pagePath})`);
+  }
+
+  // --- sections (v1.2 branch: distinct visual ideas) ---
+  if (!Array.isArray(c.sections) || c.sections.length < 1) check('sections is a non-empty array', false);
+  else {
+    c.sections.forEach((s, i) => check(`sections[${i}] (${s?.name ?? '?'}) has a named visualIdea`,
+      isPlainObject(s) && nonEmptyString(s.name) && nonEmptyString(s.purpose, 3) && nonEmptyString(s.visualIdea, 5)));
+    const ideas = c.sections.map((s) => (s?.visualIdea ?? '').trim().toLowerCase()).filter(Boolean);
+    check('sections visualIdea values are all distinct (no monotony)', new Set(ideas).size === ideas.length);
+  }
+
+  // --- spacing (v1.2 branch) ---
+  if (!isPlainObject(c.spacing)) check('spacing is an object', false);
+  else {
+    check('spacing.minSideGutterPx >= 16', typeof c.spacing.minSideGutterPx === 'number' && c.spacing.minSideGutterPx >= 16);
+    check('spacing.maxLineLengthChars is 1–90', typeof c.spacing.maxLineLengthChars === 'number' && c.spacing.maxLineLengthChars > 0 && c.spacing.maxLineLengthChars <= 90);
+  }
+
+  // --- imagery: v1.2 kind + v2 role/assetType/subject/purpose (v2.1 union) ---
+  if (!Array.isArray(c.imagery) || c.imagery.length < 1) check('imagery is a non-empty array', false);
+  else c.imagery.forEach((img, i) => {
+    for (const k of ['source', 'rights', 'crop', 'localFile', 'loadEvidence', 'role', 'assetType', 'subject', 'purpose'])
+      check(`imagery[${i}].${k} present`, nonEmptyString(img?.[k]));
+    check(`imagery[${i}] declares kind (photo | illustration | svg)`,
+      ['photo', 'illustration', 'svg'].includes(img?.kind), `kind=${img?.kind ?? 'missing'}`);
+    const local = img?.localFile;
+    check(`imagery[${i}] local path is not a URL`,
+      typeof local === 'string' && !local.startsWith('http://') && !local.startsWith('https://') && !local.startsWith('//'));
+    if (nonEmptyString(local)) {
+      const ex = assetExistsV21(local);
+      check(`imagery[${i}] file exists`, ex === true,
+        ex === true ? '' : ex === null ? 'NOT VERIFIED — no assets manifest and binary assets cannot be checked without a site dir' : `missing: ${local}`);
+    }
+  });
+
+  // --- interactions (v1.2 branch + optional v2 role) ---
+  if (!Array.isArray(c.interactions) || c.interactions.length < 1) check('interactions is a non-empty array', false);
+  else c.interactions.forEach((it, i) => check(`interactions[${i}] (${it?.name ?? '?'}) has purpose + expectedBehaviour + reducedMotion`,
+    isPlainObject(it) && nonEmptyString(it.name) && nonEmptyString(it.purpose, 3) && nonEmptyString(it.expectedBehaviour, 3) && nonEmptyString(it.reducedMotion)));
+
+  // --- ban list + anti-default (v1.2 branch) ---
+  check('banList is a non-empty array', Array.isArray(c.banList) && c.banList.length >= 1);
+  if (isPlainObject(c.antiDefault)) {
+    check('antiDefault.genericDefault present (>= 10 chars)', nonEmptyString(c.antiDefault.genericDefault, 10));
+    check('antiDefault.whatChanged present (>= 10 chars)', nonEmptyString(c.antiDefault.whatChanged, 10));
+  } else check('antiDefault is an object', false);
+
+  // --- stance (v2 branch, kept) ---
+  check('v2.1 stance is complete',
+    isPlainObject(c.stance) && nonEmptyString(c.stance.sourceTruth, 10)
+    && ['USER-PROVIDED', 'VERIFIED', 'INFERRED'].includes(c.stance.sourceTruthEvidence)
+    && nonEmptyString(c.stance.for, 5) && nonEmptyString(c.stance.against, 5));
+  if (isPlainObject(c.stance) && c.stance.sourceTruthEvidence === 'INFERRED')
+    console.log('NOTE  stance.sourceTruthEvidence is INFERRED — the stance is a reconstruction; the operator confirms or replaces it at the next verdict.');
+
+  // --- operator approval (v1.2 branch) ---
+  if (!isPlainObject(c.operatorApproval)) check('operatorApproval is an object', false);
+  else {
+    check('operatorApproval.by present', nonEmptyString(c.operatorApproval.by));
+    check('operatorApproval.date is YYYY-MM-DD', /^\d{4}-\d{2}-\d{2}$/.test(c.operatorApproval.date ?? ''));
+    check('operatorApproval.version present', nonEmptyString(c.operatorApproval.version));
+  }
+
+  // --- major decisions (v2 branch, kept) ---
+  check('has 3–5 major decisions', Array.isArray(c.majorDecisions) && c.majorDecisions.length >= 3 && c.majorDecisions.length <= 5);
+  if (Array.isArray(c.majorDecisions)) c.majorDecisions.forEach((d, i) => {
+    for (const k of ['decision', 'rejectedAlternative', 'reasonClass', 'reason', 'cost', 'mitigation'])
+      check(`decision[${i}].${k} present`, nonEmptyString(d?.[k], 5));
+    check(`decision[${i}] reason class recognised`, ['timeless', 'trend', 'original', 'novel'].includes(d?.reasonClass));
+  });
+
+  // --- precommitment predictions (v2 branch, kept) — shape only; the CLAIM
+  // is verified after the build (rendered QA / stranger tests), never by
+  // this script. ---
+  check('has 2–3 pre-render predictions', Array.isArray(c.precommitmentPredictions) && c.precommitmentPredictions.length >= 2 && c.precommitmentPredictions.length <= 3);
+  if (Array.isArray(c.precommitmentPredictions)) c.precommitmentPredictions.forEach((p, i) => {
+    check(`prediction[${i}] has dimension, claim, viewport and passSignal`,
+      isPlainObject(p) && ['dimension', 'claim', 'viewport', 'passSignal'].every((k) => nonEmptyString(p[k], 5)));
+    check(`prediction[${i}] dimension recognised`, ['perception', 'comprehension', 'responsive'].includes(p?.dimension));
+    // v2.1 NEW: the passSignal must STATE a verification status. The script
+    // cannot check whether the claim is true — only that the status is not
+    // left silent. A false VERIFIED claim is caught by the QA report, not here.
+    check(`prediction[${i}] passSignal states a verification status (VERIFIED / NOT VERIFIED)`,
+      typeof p?.passSignal === 'string' && /VERIFIED/i.test(p.passSignal),
+      typeof p?.passSignal === 'string' && !/VERIFIED/i.test(p.passSignal) ? 'no status stated — a prediction must say VERIFIED or NOT VERIFIED' : '');
+  });
+}
+
+// Visual Contract v2.2: validateV2_1 plus the owner decision of 2026-12-02
+// ("bebas pakai CDN apa aja asal ada fallback" — any CDN allowed, as long
+// as it has a fallback). The local-only / zero-external-requests rule is
+// superseded: motion.files entries and hero.visualAssetPath may be CDN
+// URLs when declared in external.dependencies (kind js / image), and the
+// new `external` section checks every declared dependency has a verifiable
+// fallback, every external URL in the built page is declared, and no
+// declaration is a phantom. The v1.2 / v2 / v2.1 branches are untouched.
+// Design: DESIGN-v22.md (archive/docs/v2.2/validator-design.md in the repo).
+function validateV2_2(c) {
+  const REQUIRED_V22 = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
+    'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',
+    'imagery', 'interactions', 'banList', 'antiDefault', 'aestheticRisk',
+    'signatureElement', 'operatorApproval', 'text', 'motion',
+    'schemaVersion', 'project', 'brief',
+    'stance', 'loadBearingIdea', 'majorDecisions', 'precommitmentPredictions', 'external'];
+
+  // The site sits beside the contract (index.html + motion files + images).
+  // pageSrc is read once: the anchor checks (H8/H9) and the reduced-motion
+  // guard (M10) both need the built page.
+  const siteDir = dirname(resolve(contractPath));
+  const pagePath = join(siteDir, 'index.html');
+  let pageSrc = '';
+  let pageFound = false;
+  try { pageSrc = readFileSync(pagePath, 'utf8'); pageFound = true; } catch { /* reported by the checks that need the page */ }
+
+  // Binary-asset existence, honest by construction (design §4). Returns true
+  // (verified present), false (verified missing) or null (NOT VERIFIED).
+  // - With --assets-manifest: the manifest ({filename: bytes} from a repo
+  //   tree listing) is the evidence — this is how a contract is validated
+  //   when its images cannot be fetched (the GitHub connector is UTF-8-only).
+  // - Without a manifest, in a real checkout (index.html present): the file
+  //   is checked on disk, and must be real (size > 0) — a zero-byte or
+  //   placeholder image never satisfies the check.
+  // - Without a manifest and without a site dir (a bare contract fetched
+  //   without its images): NOT VERIFIED, never a silent pass and never a
+  //   false "missing" — the run simply cannot tell.
+  // Text assets are always checked on disk with existsSync, exactly as the
+  // v1.2 branch does (motion files, index.html).
+  const BINARY_RE = /\.(jpg|jpeg|png|gif|webp|avif)$/i;
+  function assetExistsV22(localFile) {
+    const base = localFile.split('/').pop();
+    if (BINARY_RE.test(base)) {
+      if (assetsManifest) return typeof assetsManifest[base] === 'number' && assetsManifest[base] > 0;
+      if (pageFound) {
+        try { return statSync(join(siteDir, localFile)).size > 0; } catch { return false; }
+      }
+      return null;
+    }
+    return existsSync(join(siteDir, localFile));
+  }
+
+  // --- shape / version ---
+  for (const f of REQUIRED_V22) check(`field present: ${f}`, f in c);
+  // v2.3 (THIS FILE ONLY): a 2.3 contract carries two new top-level fields
+  // (proof, rhythm) that v2.2 does not know. They are known here — not
+  // unexpected — because validateV2_2 is the base layer for 2.3 contracts;
+  // validateV2_3 owns their content checks. A v2.2 contract has neither
+  // field, so this tolerance changes nothing for it.
+  // v2.4 (THIS FILE ONLY): a 2.4 contract carries two more new top-level
+  // fields (patterns, colorRoles) that v2.2/v2.3 do not know. They are known
+  // here — not unexpected — because validateV2_2 is the base layer for 2.4
+  // contracts too; validateV2_4 owns their content checks.
+  const V23_TOP_LEVEL = ['proof', 'rhythm'];
+  const V24_TOP_LEVEL = ['patterns', 'colorRoles'];
+  for (const k of Object.keys(c)) check(`no unexpected top-level field: ${k}`, REQUIRED_V22.includes(k) || V23_TOP_LEVEL.includes(k) || V24_TOP_LEVEL.includes(k));
+  // v2.4 (THIS FILE ONLY — the frozen v2.3 validator keeps "2.2 or 2.3"):
+  // validateV2_2 is the base layer for a 2.4 contract too (the dispatcher
+  // runs validateV2_2 + validateV2_3 + validateV2_4 for schemaVersion 2.4),
+  // so it must accept 2.4 here. A 2.4 contract that fails a delta is still
+  // a v2.4 FAIL; the version gate that distinguishes 2.2/2.3 from 2.4 lives
+  // in the dispatcher, not in this check.
+  check('schemaVersion is 2.2, 2.3 or 2.4 (v2.4 runs on the v2.2 base layer)', c.schemaVersion === 2.2 || c.schemaVersion === 2.3 || c.schemaVersion === 2.4, `schemaVersion=${c.schemaVersion}`);
+  // The one relocation: a top-level cta is a v1.2 leftover and fails loudly,
+  // so a half-migrated contract can never pass as v2.2.
+  check('no top-level cta object (CTA lives at hero.primaryCTA in v2.2)',
+    !('cta' in c), 'cta' in c ? 'migrate cta.primary -> hero.primaryCTA.label, cta.placement -> hero.primaryCTA.placement' : 'CTA is at hero.primaryCTA');
+
+  // --- one-line fields (v1.2 branch) ---
+  check('thesis is one sentence (>= 10 chars)', nonEmptyString(c.thesis, 10));
+  check('feeling present', nonEmptyString(c.feeling, 3));
+  check('visitorJob present', nonEmptyString(c.visitorJob, 3));
+  check('primaryAction present', nonEmptyString(c.primaryAction, 3));
+  check('mustNotDo present', nonEmptyString(c.mustNotDo, 3));
+  check('hardestConstraint present', nonEmptyString(c.hardestConstraint, 3));
+  check('aestheticRisk is one justified risk (>= 10 chars)', nonEmptyString(c.aestheticRisk, 10));
+  check('signatureElement present (>= 5 chars)', nonEmptyString(c.signatureElement, 5));
+  check('project present', nonEmptyString(c.project));
+  check('brief present', nonEmptyString(c.brief));
+  check('loadBearingIdea present (>= 10 chars)', nonEmptyString(c.loadBearingIdea, 10));
+
+  // --- palette: tokens + contrast RECOMPUTED (v2-style, 3 checks per pair) ---
+  // NOTE: this follows the draft, not the v1.2 branch's 8-checks-per-pair
+  // shape. The authority is identical — claimed vs recomputed (±0.05),
+  // recomputed vs threshold, pass flag vs threshold — and the check count
+  // stays comparable to the v2.2 branch (238 checks; v2.2 adds the external section). The v1.2
+  // branch's per-hex / per-size presence checks are folded into the single
+  // "ratio recomputable" gate below: a pair with no hex or no size fails
+  // there instead of passing silently.
+  if (!isPlainObject(c.palette)) {
+    check('palette is an object', false);
+  } else {
+    const tokens = c.palette.tokens;
+    check('palette.tokens is an array of >= 2', Array.isArray(tokens) && tokens.length >= 2);
+    if (Array.isArray(tokens)) {
+      tokens.forEach((t, i) => check(`palette.tokens[${i}] has name + role + valid hex`,
+        isPlainObject(t) && nonEmptyString(t.name) && nonEmptyString(t.role) && HEX_RE.test(t.hex ?? '')));
+      const hexes = tokens.map((t) => t?.hex).filter(Boolean);
+      check('palette.tokens hexes are unique', new Set(hexes.map((h) => h.toLowerCase())).size === hexes.length);
+    }
+    const contrast = c.palette.contrast;
+    check('palette.contrast is a non-empty array', Array.isArray(contrast) && contrast.length >= 1);
+    if (Array.isArray(contrast)) {
+      contrast.forEach((pair, i) => {
+        const label = `palette.contrast[${i}]`;
+        const textHex = normaliseHex(pair?.text);
+        const rendered = normaliseHex(pair?.backgroundAsRendered);
+        const sizeKind = typeof pair?.size === 'string' && pair.size.startsWith('large') ? 'large'
+          : typeof pair?.size === 'string' && pair.size.startsWith('normal') ? 'normal' : null;
+        if (!(rendered && textHex && sizeKind)) { check(`${label}: ratio recomputable`, false); return; }
+        const computed = contrastRatio(textHex, rendered);
+        const raw = contrastRatioRaw(textHex, rendered);
+        const threshold = sizeKind === 'large' ? 3 : 4.5;
+        check(`${label}: claimed ratio ${pair.ratio} matches recomputed ${computed}`,
+          Math.abs(computed - (pair.ratio ?? NaN)) <= 0.05, `recomputed ${computed}:1`);
+        check(`${label}: ratio ${computed}:1 >= ${threshold}:1 (${sizeKind})`, raw >= threshold,
+          raw >= threshold ? '' : `unrounded ${raw.toFixed(5)}:1 is below WCAG AA for ${sizeKind} text`);
+        check(`${label}: pass flag matches the threshold`, pair.pass === (raw >= threshold));
+      });
+    }
+    // Design P4 (not in the draft): palette.contrastNote is optional, but
+    // if present it must be a non-empty string — it legitimises the note
+    // the Roda Pagi contract already carries.
+    check('palette.contrastNote, if present, is a non-empty string',
+      !('contrastNote' in c.palette) || nonEmptyString(c.palette.contrastNote),
+      'contrastNote' in c.palette ? 'contrastNote present' : 'no contrastNote — optional');
+  }
+
+  // --- type (v1.2 branch) ---
+  if (!isPlainObject(c.type)) check('type is an object', false);
+  else {
+    check('type.families has 1–2 families', Array.isArray(c.type.families) && c.type.families.length >= 1 && c.type.families.length <= 2);
+    check('type.bodyMinPx >= 15', typeof c.type.bodyMinPx === 'number' && c.type.bodyMinPx >= 15);
+    check('type.labelMinPx >= 11', typeof c.type.labelMinPx === 'number' && c.type.labelMinPx >= 11);
+    check('type.scale is valid', isPlainObject(c.type.scale) && c.type.scale.basePx > 0 && c.type.scale.ratio > 1);
+  }
+
+  // --- hero: v1.2 gates (restored) + v2 asset fields + canonical CTA (v2.2) ---
+  if (!isPlainObject(c.hero)) check('hero is an object', false);
+  else {
+    const h = c.hero;
+    check('hero.framing is one of the five framings', HERO_FRAMINGS.includes(h.framing));
+    check('hero.desktopComposition present (>= 10 chars)', nonEmptyString(h.desktopComposition, 10));
+    check('hero.mobileComposition present and independent (>= 10 chars)', nonEmptyString(h.mobileComposition, 10));
+    check('hero.mobileComposition differs from desktopComposition', h.mobileComposition !== h.desktopComposition);
+    check('hero.evidence is short evidence text below the hero (10–140 chars)',
+      typeof h.evidence === 'string' && h.evidence.trim().length >= 10 && h.evidence.trim().length <= 140,
+      typeof h.evidence === 'string' ? `"${h.evidence}"` : 'missing');
+    check('hero.visualSubject states what the hero visual depicts (>= 3 chars)', nonEmptyString(h.visualSubject, 3));
+    // v2.4 (THIS FILE ONLY): a 2.4 contract counts PERCEIVED elements, not
+    // wrap children — perceived counts run 11-17 on the measured heroes
+    // (Arunika 14, rematch 17, R2 11), so the ceiling is 20 for a 2.4
+    // contract. A 2.2/2.3 contract keeps the frozen 1-10 ceiling.
+    const maxElCeiling = c.schemaVersion === 2.4 ? 20 : 10;
+    check(`hero.maxElements is a crowding budget (integer 1–${maxElCeiling})`,
+      Number.isInteger(h.maxElements) && h.maxElements >= 1 && h.maxElements <= maxElCeiling, `maxElements=${h.maxElements}`);
+    for (const k of ['visualAssetPath', 'visualAssetType', 'visualAssetPurpose'])
+      check(`hero.${k} is non-empty`, nonEmptyString(h[k], k === 'visualAssetPath' ? 1 : 3));
+    const ap = h.visualAssetPath;
+    const apIsUrl = typeof ap === 'string' && (/^https?:\/\//i.test(ap) || ap.startsWith('//'));
+    if (apIsUrl) {
+      // v2.2: a CDN hero asset is allowed ONLY when declared in
+      // external.dependencies with kind image (its local-file fallback is
+      // enforced by the external section below, not here).
+      const declared = Array.isArray(c.external?.dependencies)
+        && c.external.dependencies.some((d) => d?.url === ap && d?.kind === 'image');
+      check('hero.visualAssetPath is a CDN URL declared in external.dependencies (kind image)', declared, `"${ap}"`);
+    } else {
+      check('hero.visualAssetPath is a local path (no URL)',
+        typeof ap === 'string' && !/^https?:\/\//i.test(ap) && !ap.startsWith('//'));
+      if (nonEmptyString(ap)) {
+        const ex = assetExistsV22(ap);
+        check('hero.visualAssetPath file exists', ex === true,
+          ex === true ? '' : ex === null ? 'NOT VERIFIED — no assets manifest and binary assets cannot be checked without a site dir' : `missing: ${ap}`);
+      }
+    }
+    // Canonical CTA (v2.2): label + destination + expectedResult + placement.
+    const pcta = h.primaryCTA;
+    check('hero.primaryCTA is complete (label + destination + expectedResult + placement)',
+      isPlainObject(pcta) && ['label', 'destination', 'expectedResult', 'placement'].every((k) => nonEmptyString(pcta[k], 3)),
+      isPlainObject(pcta) ? `"${pcta.label ?? '?'}" -> ${pcta.destination ?? '?'}` : 'missing');
+    if (isPlainObject(pcta) && nonEmptyString(pcta.destination)) {
+      if (pcta.destination.startsWith('#')) {
+        const id = pcta.destination.slice(1);
+        check(`hero.primaryCTA.destination #${id} exists in the built page`,
+          pageSrc.includes(`id="${id}"`), pageSrc ? `id="${id}" ${pageSrc.includes(`id="${id}"`) ? 'found' : 'NOT FOUND in index.html'}` : 'index.html not found');
+      } else {
+        check('hero.primaryCTA.destination is an anchor or URL', /^https?:\/\//i.test(pcta.destination) || pcta.destination.startsWith('/'));
+      }
+    }
+    if (h.secondaryCTA !== undefined) {
+      check('hero.secondaryCTA has label + destination',
+        isPlainObject(h.secondaryCTA) && nonEmptyString(h.secondaryCTA.label, 3) && nonEmptyString(h.secondaryCTA.destination));
+      if (isPlainObject(h.secondaryCTA) && h.secondaryCTA.destination?.startsWith('#')) {
+        const id = h.secondaryCTA.destination.slice(1);
+        check(`hero.secondaryCTA.destination #${id} exists in the built page`, pageSrc.includes(`id="${id}"`));
+      }
+    }
+  }
+
+  // --- text discipline (v1.2 branch, restored) ---
+  if (!isPlainObject(c.text)) check('text is an object', false);
+  else check('text.maxWordsPerSection is a cap (20–300 words)',
+    typeof c.text.maxWordsPerSection === 'number' && c.text.maxWordsPerSection >= 20 && c.text.maxWordsPerSection <= 300,
+    `maxWordsPerSection=${c.text.maxWordsPerSection}`);
+
+  // --- motion budget (v1.2 branch, restored — incl. the parallax rules) ---
+  const MOTION_LIBS_V22 = ['gsap', 'css-only', 'vanilla-js', 'none'];
+  if (!isPlainObject(c.motion)) check('motion is an object', false);
+  else {
+    const m = c.motion;
+    check('motion.library is gsap | css-only | vanilla-js | none', MOTION_LIBS_V22.includes(m.library));
+    check('motion.files is an array', Array.isArray(m.files));
+    if (Array.isArray(m.files)) m.files.forEach((f, i) => {
+      const isUrl = typeof f === 'string' && (/^https?:\/\//i.test(f) || f.startsWith('//'));
+      if (isUrl) {
+        // v2.2 (owner decision 2026-12-02): a CDN motion file is allowed
+        // ONLY when declared in external.dependencies with kind js.
+        const declared = Array.isArray(c.external?.dependencies)
+          && c.external.dependencies.some((d) => d?.url === f && d?.kind === 'js');
+        check(`motion.files[${i}] is a CDN URL declared in external.dependencies (kind js)`, declared, `"${f}"`);
+      } else {
+        check(`motion.files[${i}] is a local path (no CDN URL)`, nonEmptyString(f) && !isUrl);
+        if (nonEmptyString(f) && !isUrl) check(`motion.files[${i}] exists on disk`, existsSync(join(siteDir, f)));
+      }
+    });
+    check('motion.heroLoadInMs is an integer 0–1200', Number.isInteger(m.heroLoadInMs) && m.heroLoadInMs >= 0 && m.heroLoadInMs <= 1200);
+    check('motion.revealCount is an integer >= 0', Number.isInteger(m.revealCount) && m.revealCount >= 0);
+    check('motion.parallaxPct is an integer 0–10', Number.isInteger(m.parallaxPct) && m.parallaxPct >= 0 && m.parallaxPct <= 10);
+    check('motion.parallaxCentred is true when parallaxPct > 0', m.parallaxPct === 0 || m.parallaxCentred === true);
+    check('motion.parallaxOversizePct covers the drift (oversizePct >= parallaxPct)',
+      Number.isInteger(m.parallaxOversizePct) && m.parallaxOversizePct >= 0 && m.parallaxOversizePct >= (m.parallaxPct ?? 0));
+    check('motion.reducedMotion is true', m.reducedMotion === true);
+    if (m.library === 'none') check('motion.library "none" means no motion declared',
+      (Array.isArray(m.files) && m.files.length === 0) && m.heroLoadInMs === 0 && m.revealCount === 0 && m.parallaxPct === 0);
+    check('built index.html contains a prefers-reduced-motion guard', pageSrc.includes('prefers-reduced-motion'),
+      pageSrc ? 'guard present' : `index.html not found (${pagePath})`);
+  }
+
+  // --- sections (v1.2 branch: distinct visual ideas) ---
+  if (!Array.isArray(c.sections) || c.sections.length < 1) check('sections is a non-empty array', false);
+  else {
+    c.sections.forEach((s, i) => check(`sections[${i}] (${s?.name ?? '?'}) has a named visualIdea`,
+      isPlainObject(s) && nonEmptyString(s.name) && nonEmptyString(s.purpose, 3) && nonEmptyString(s.visualIdea, 5)));
+    const ideas = c.sections.map((s) => (s?.visualIdea ?? '').trim().toLowerCase()).filter(Boolean);
+    check('sections visualIdea values are all distinct (no monotony)', new Set(ideas).size === ideas.length);
+  }
+
+  // --- spacing (v1.2 branch) ---
+  if (!isPlainObject(c.spacing)) check('spacing is an object', false);
+  else {
+    check('spacing.minSideGutterPx >= 16', typeof c.spacing.minSideGutterPx === 'number' && c.spacing.minSideGutterPx >= 16);
+    check('spacing.maxLineLengthChars is 1–90', typeof c.spacing.maxLineLengthChars === 'number' && c.spacing.maxLineLengthChars > 0 && c.spacing.maxLineLengthChars <= 90);
+  }
+
+  // --- imagery: v1.2 kind + v2 role/assetType/subject/purpose (v2.2 union) ---
+  if (!Array.isArray(c.imagery) || c.imagery.length < 1) check('imagery is a non-empty array', false);
+  else c.imagery.forEach((img, i) => {
+    for (const k of ['source', 'rights', 'crop', 'localFile', 'loadEvidence', 'role', 'assetType', 'subject', 'purpose'])
+      check(`imagery[${i}].${k} present`, nonEmptyString(img?.[k]));
+    check(`imagery[${i}] declares kind (photo | illustration | svg)`,
+      ['photo', 'illustration', 'svg'].includes(img?.kind), `kind=${img?.kind ?? 'missing'}`);
+    const local = img?.localFile;
+    check(`imagery[${i}] local path is not a URL`,
+      typeof local === 'string' && !local.startsWith('http://') && !local.startsWith('https://') && !local.startsWith('//'));
+    if (nonEmptyString(local)) {
+      const ex = assetExistsV22(local);
+      check(`imagery[${i}] file exists`, ex === true,
+        ex === true ? '' : ex === null ? 'NOT VERIFIED — no assets manifest and binary assets cannot be checked without a site dir' : `missing: ${local}`);
+    }
+  });
+
+  // --- interactions (v1.2 branch + optional v2 role) ---
+  if (!Array.isArray(c.interactions) || c.interactions.length < 1) check('interactions is a non-empty array', false);
+  else c.interactions.forEach((it, i) => check(`interactions[${i}] (${it?.name ?? '?'}) has purpose + expectedBehaviour + reducedMotion`,
+    isPlainObject(it) && nonEmptyString(it.name) && nonEmptyString(it.purpose, 3) && nonEmptyString(it.expectedBehaviour, 3) && nonEmptyString(it.reducedMotion)));
+
+  // --- ban list + anti-default (v1.2 branch) ---
+  check('banList is a non-empty array', Array.isArray(c.banList) && c.banList.length >= 1);
+  if (isPlainObject(c.antiDefault)) {
+    check('antiDefault.genericDefault present (>= 10 chars)', nonEmptyString(c.antiDefault.genericDefault, 10));
+    check('antiDefault.whatChanged present (>= 10 chars)', nonEmptyString(c.antiDefault.whatChanged, 10));
+  } else check('antiDefault is an object', false);
+
+  // --- stance (v2 branch, kept) ---
+  check('v2.2 stance is complete',
+    isPlainObject(c.stance) && nonEmptyString(c.stance.sourceTruth, 10)
+    && ['USER-PROVIDED', 'VERIFIED', 'INFERRED'].includes(c.stance.sourceTruthEvidence)
+    && nonEmptyString(c.stance.for, 5) && nonEmptyString(c.stance.against, 5));
+  if (isPlainObject(c.stance) && c.stance.sourceTruthEvidence === 'INFERRED')
+    console.log('NOTE  stance.sourceTruthEvidence is INFERRED — the stance is a reconstruction; the operator confirms or replaces it at the next verdict.');
+
+  // --- operator approval (v1.2 branch) ---
+  if (!isPlainObject(c.operatorApproval)) check('operatorApproval is an object', false);
+  else {
+    check('operatorApproval.by present', nonEmptyString(c.operatorApproval.by));
+    check('operatorApproval.date is YYYY-MM-DD', /^\d{4}-\d{2}-\d{2}$/.test(c.operatorApproval.date ?? ''));
+    check('operatorApproval.version present', nonEmptyString(c.operatorApproval.version));
+  }
+
+  // --- major decisions (v2 branch, kept) ---
+  check('has 3–5 major decisions', Array.isArray(c.majorDecisions) && c.majorDecisions.length >= 3 && c.majorDecisions.length <= 5);
+  if (Array.isArray(c.majorDecisions)) c.majorDecisions.forEach((d, i) => {
+    for (const k of ['decision', 'rejectedAlternative', 'reasonClass', 'reason', 'cost', 'mitigation'])
+      check(`decision[${i}].${k} present`, nonEmptyString(d?.[k], 5));
+    check(`decision[${i}] reason class recognised`, ['timeless', 'trend', 'original', 'novel'].includes(d?.reasonClass));
+  });
+
+  // --- precommitment predictions (v2 branch, kept) — shape only; the CLAIM
+  // is verified after the build (rendered QA / stranger tests), never by
+  // this script. ---
+  check('has 2–3 pre-render predictions', Array.isArray(c.precommitmentPredictions) && c.precommitmentPredictions.length >= 2 && c.precommitmentPredictions.length <= 3);
+  if (Array.isArray(c.precommitmentPredictions)) c.precommitmentPredictions.forEach((p, i) => {
+    check(`prediction[${i}] has dimension, claim, viewport and passSignal`,
+      isPlainObject(p) && ['dimension', 'claim', 'viewport', 'passSignal'].every((k) => nonEmptyString(p[k], 5)));
+    check(`prediction[${i}] dimension recognised`, ['perception', 'comprehension', 'responsive'].includes(p?.dimension));
+    // v2.2 NEW: the passSignal must STATE a verification status. The script
+    // cannot check whether the claim is true — only that the status is not
+    // left silent. A false VERIFIED claim is caught by the QA report, not here.
+    check(`prediction[${i}] passSignal states a verification status (VERIFIED / NOT VERIFIED)`,
+      typeof p?.passSignal === 'string' && /VERIFIED/i.test(p.passSignal),
+      typeof p?.passSignal === 'string' && !/VERIFIED/i.test(p.passSignal) ? 'no status stated — a prediction must say VERIFIED or NOT VERIFIED' : '');
+  });
+
+  // --- external dependencies (v2.2, owner decision 2026-12-02) ---
+  // Any CDN/host is allowed, but EVERY external dependency must be declared
+  // in `external.dependencies` with a verifiable fallback. Undeclared
+  // externals, phantom declarations, and declarations without a working
+  // fallback all fail. The validator owns the declaration <-> page match;
+  // the blocked-external render (qa-site.mjs) proves the fallback works
+  // when the CDN actually dies.
+  const GENERIC_FAMILIES = ['serif', 'sans-serif', 'monospace', 'system-ui', 'cursive', 'fantasy'];
+  const EXTERNAL_KINDS = ['js', 'font', 'css', 'image', 'other'];
+  const FALLBACK_KINDS = ['local-file', 'system-font', 'degrades-gracefully'];
+  // Which fallback kind each dependency kind allows (design table,
+  // §Fallback kinds). A js dependency with a system-font fallback is not
+  // a fallback.
+  const FALLBACK_FITS = { js: ['local-file'], css: ['local-file'], image: ['local-file'], font: ['system-font'], other: ['degrades-gracefully'] };
+  const ext = c.external;
+  const deps = isPlainObject(ext) ? ext.dependencies : undefined;
+  const depsArr = Array.isArray(deps) ? deps : [];
+  check('external is an object', isPlainObject(ext));
+  check('external.dependencies is an array', Array.isArray(deps));
+  const depUrls = depsArr.map((d) => (typeof d?.url === 'string' ? d.url : ''));
+  check('external.dependencies has no duplicate URLs',
+    Array.isArray(deps) && new Set(depUrls).size === depUrls.length,
+    Array.isArray(deps)
+      ? `${depUrls.length} dependencies, ${new Set(depUrls).size} distinct URLs`
+      : 'external.dependencies is not an array');
+  // Derive the family name a font dependency loads, so the page-CSS check
+  // below knows what to look for: the family= query param when present,
+  // else a family name the purpose names that the page actually declares.
+  function externalFontFamily(d) {
+    const url = typeof d?.url === 'string' ? d.url : '';
+    const m = url.match(/[?&]family=([^&#:+]+)/);
+    if (m) { try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch { return m[1]; } }
+    if (typeof d?.purpose === 'string') {
+      const declared = [...pageSrc.matchAll(/font-family\s*:\s*([^;{}]+)/gi)]
+        .flatMap((mm) => mm[1].split(',').map((s) => s.trim().replace(/^['"]|['"]$/g, '')));
+      return declared.find((f) => f && d.purpose.toLowerCase().includes(f.toLowerCase())) ?? null;
+    }
+    return null;
+  }
+  function regexEscape(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  depsArr.forEach((d, i) => {
+    const label = `external.dependencies[${i}]`;
+    const url = d?.url;
+    check(`${label}.url is an https:// or // URL`,
+      typeof url === 'string' && (/^https:\/\//i.test(url) || url.startsWith('//')),
+      typeof url === 'string' ? `"${url}"` : 'missing');
+    check(`${label}.kind is js|font|css|image|other`,
+      EXTERNAL_KINDS.includes(d?.kind), `kind=${d?.kind ?? 'missing'}`);
+    check(`${label}.purpose present`, nonEmptyString(d?.purpose, 3));
+    const fb = d?.fallback;
+    check(`${label}.fallback is an object`, isPlainObject(fb));
+    check(`${label}.fallback.kind valid`,
+      FALLBACK_KINDS.includes(fb?.kind), `fallback.kind=${fb?.kind ?? 'missing'}`);
+    check(`${label}.fallback.detail present`, nonEmptyString(fb?.detail, 3));
+    check(`${label}.fallback.localPath required when fallback.kind is local-file`,
+      fb?.kind !== 'local-file' || nonEmptyString(fb?.localPath),
+      fb?.kind === 'local-file' ? `localPath=${fb?.localPath ?? 'missing'}` : 'not a local-file fallback');
+    if (isPlainObject(fb) && EXTERNAL_KINDS.includes(d?.kind)) {
+      check(`${label}.fallback.kind fits kind ${d.kind}`,
+        (FALLBACK_FITS[d.kind] ?? []).includes(fb.kind),
+        `kind=${d.kind}, fallback.kind=${fb.kind} (allowed: ${(FALLBACK_FITS[d.kind] ?? []).join(' | ')})`);
+    }
+    if (fb?.kind === 'local-file' && ['js', 'css'].includes(d?.kind) && nonEmptyString(fb?.localPath)) {
+      check(`${label}.fallback file exists on disk`, existsSync(join(siteDir, fb.localPath)), fb.localPath);
+    }
+    if (fb?.kind === 'local-file' && d?.kind === 'image' && nonEmptyString(fb?.localPath)) {
+      const ex = assetExistsV22(fb.localPath);
+      check(`${label}.fallback file exists on disk`, ex === true,
+        ex === true ? '' : ex === null ? 'NOT VERIFIED — no assets manifest and binary assets cannot be checked without a site dir' : `missing: ${fb.localPath}`);
+    }
+    if (fb?.kind === 'local-file' && ['js', 'css'].includes(d?.kind) && nonEmptyString(fb?.localPath)) {
+      const base = fb.localPath.split('/').pop();
+      // A declared local file nobody loads is not a fallback: the page
+      // must reference the file itself, guard on the missing global, or
+      // load it from an onerror handler. (For js the basename also
+      // appears in the CDN URL itself when the file keeps its name, so
+      // this check is weak for same-named files — the blocked-external
+      // render is the real proof.)
+      const loadsFallback = pageSrc.includes(base)
+        || /typeof\s+[A-Za-z_$][\w$]*\s*===?\s*['"]undefined['"]/.test(pageSrc)
+        || /window\.[A-Za-z_$][\w$]*\s*===?\s*undefined/.test(pageSrc)
+        || /onerror\s*=/.test(pageSrc);
+      check(`${label}.page loads the fallback`, loadsFallback, `localPath=${fb.localPath}`);
+    }
+    if (fb?.kind === 'local-file' && d?.kind === 'image' && nonEmptyString(fb?.localPath)) {
+      const base = fb.localPath.split('/').pop();
+      const escBase = regexEscape(base);
+      const hasOnerrorFallback = /onerror\s*=/.test(pageSrc) && pageSrc.includes(base);
+      const hasLocalSrc = new RegExp(`<(?:img|source)[^>]*\\bsrc\\s*=\\s*["'][^"']*${escBase}["']`, 'i').test(pageSrc);
+      check(`${label}.page has an onerror fallback or local src`, hasOnerrorFallback || hasLocalSrc, `localPath=${fb.localPath}`);
+    }
+    if (d?.kind === 'font' && fb?.kind === 'system-font') {
+      const genericInDetail = GENERIC_FAMILIES.some((g) => typeof fb?.detail === 'string' && fb.detail.toLowerCase().includes(g));
+      check(`${label}.fallback detail names a generic family`, genericInDetail,
+        typeof fb?.detail === 'string' ? `"${fb.detail}"` : 'missing detail');
+      const family = externalFontFamily(d);
+      if (!family) {
+        check(`${label}.page CSS has a generic fallback for that family`, false, 'cannot derive family name');
+      } else {
+        const re = new RegExp(`font-family\\s*:[^;{}]*['"]?${regexEscape(family)}['"]?[^;{}]*(?:sans-serif|serif|monospace|system-ui|cursive|fantasy)`, 'i');
+        check(`${label}.page CSS has a generic fallback for that family`, re.test(pageSrc), `family=${family}`);
+      }
+    }
+    if (d?.kind === 'other' && fb?.kind === 'degrades-gracefully') {
+      check(`${label}.fallback detail explains graceful degradation (>= 10 chars)`,
+        typeof fb?.detail === 'string' && fb.detail.trim().length >= 10,
+        'the blocked-external render (qa-site) is the proof — the validator cannot prove grace by text alone');
+    }
+  });
+  // Every external URL the built page actually loads must be declared.
+  // Resource loads only: a plain <a href> is navigation, not a dependency
+  // the page loads — Roda Pagi's footer links to creativecommons.org, and
+  // those links must not fail a fully-local build. (The design cites
+  // qa-site's src|href text scan; that scan is blunt and also catches
+  // anchors. Scoped here to resource-loading tags.)
+  const RESOURCE_TAGS = ['script', 'link', 'img', 'source', 'video', 'audio', 'iframe', 'embed', 'object'];
+  const pageExternalUrls = [...new Set([...pageSrc.matchAll(/<([A-Za-z][\w-]*)[^>]*?\s(?:src|href)\s*=\s*["'](https?:\/\/[^"'\s>]+)["']/gi)]
+    .filter((m) => RESOURCE_TAGS.includes(m[1].toLowerCase()))
+    .map((m) => m[2]))];
+  if (pageExternalUrls.length === 0) {
+    check('no external URLs in the built page', true, 'the built page loads nothing from outside');
+  } else {
+    pageExternalUrls.forEach((u) => {
+      check(`external URL in the built page is declared: ${u}`,
+        depUrls.includes(u), depUrls.includes(u) ? 'declared in external.dependencies' : 'NOT DECLARED in external.dependencies');
+    });
+  }
+  // Every declared dependency must actually appear in the built page —
+  // a declaration for a URL the page never loads is a phantom.
+  if (depsArr.length === 0) {
+    check('no external dependencies declared', true, 'external.dependencies is empty — the build is fully local');
+  } else {
+    depsArr.forEach((d, i) => {
+      check(`external.dependencies[${i}] URL appears in the built page`,
+        typeof d?.url === 'string' && pageSrc.includes(d.url),
+        typeof d?.url === 'string' ? `"${d.url}"` : 'missing url');
+    });
+  }
+
+}
+
+// Visual Contract v2.3: validateV2_2 plus the teardown delta (TEARDOWN.md
+// §6, proposals 1–6 on the contract side — the Arunika 8–5 verdict,
+// 2026-12-02). The v2.2 base layer runs first (its schemaVersion and
+// top-level-field gates are widened in THIS file only to accept a 2.3
+// contract — see the comments inside validateV2_2); validateV2_3 then
+// enforces the new fields. Every check name starts with "v2.3 " so a run's
+// delta failures are separable from the v2.2 base layer. The
+// render-measured companions (hover/transition counts, empty-field ratio,
+// jolt visibility) live in qa-site / qa-commercial — this function checks
+// the contract DECLARES them; the sibling gates measure them. Gate-and-
+// skip, the v2.2 pattern: a missing parent object fails once and its
+// dependent checks are not emitted. For hero/type/motion/sections the
+// base layer owns existence, so a missing parent there is skipped, not
+// re-failed; proof and rhythm are new top-level fields, so v2.3 owns
+// their existence and fails them itself.
+function validateV2_3(c) {
+  const LAYOUT_PATTERNS = ['price-board', 'card-grid', 'option-widget', 'steps', 'gallery', 'timetable', 'form', 'testimonials', 'faq', 'cta-band', 'marquee', 'reference-grid', 'editorial-split', 'single-column', 'process', 'hero'];
+  const sectionNames = Array.isArray(c.sections)
+    ? c.sections.map((s) => s?.name).filter((n) => typeof n === 'string')
+    : [];
+
+  // --- hero: benefit lines, not a mood sentence (teardown §1) ---
+  // Arunika's H1 is three promises ("POTONG RAPI. / TANPA ANTRE. /
+  // HARGA JELAS."), one highlighted; Senja's is a mood sentence and its
+  // biggest element is a time. Size is not the issue — weight + caps +
+  // words + layers are. These checks measure strength, not count.
+  if (isPlainObject(c.hero)) {
+    const h = c.hero;
+    const h1ok = Array.isArray(h.h1Lines) && h.h1Lines.length >= 2;
+    check('v2.3 hero.h1Lines is an array of >= 2 benefit lines', h1ok,
+      h1ok ? '' : 'hero.h1Lines missing — v2.3: H1 must be benefit lines, not a mood sentence (teardown §1)');
+    if (Array.isArray(h.h1Lines)) {
+      h.h1Lines.forEach((line, i) => check(`v2.3 hero.h1Lines[${i}] is a benefit line (>= 3 chars)`,
+        typeof line === 'string' && line.trim().length >= 3,
+        typeof line === 'string' ? `"${line}"` : 'not a string — a benefit line is verb + outcome, e.g. "POTONG RAPI."'));
+      check('v2.3 hero.highlightedLine is an index into h1Lines',
+        Number.isInteger(h.highlightedLine) && h.highlightedLine >= 0 && h.highlightedLine < h.h1Lines.length,
+        `highlightedLine=${h.highlightedLine}, h1Lines.length=${h.h1Lines.length} — v2.3: one H1 line is highlighted (teardown §1)`);
+    }
+    const tokens = Array.isArray(c.palette?.tokens) ? c.palette.tokens : [];
+    const tokenByHex = (hex) => (typeof hex === 'string'
+      ? tokens.find((t) => typeof t?.hex === 'string' && t.hex.toLowerCase() === hex.toLowerCase())
+      : undefined);
+    check('v2.3 hero.highlightColor is a palette token', !!tokenByHex(h.highlightColor),
+      'hero.highlightColor missing or not a palette token — v2.3: the highlighted H1 line must use a palette token (teardown §1)');
+    check('v2.3 hero.liveStatus is a live-status element (>= 3 chars)', nonEmptyString(h.liveStatus, 3),
+      'hero.liveStatus missing — v2.3: a live-status element above the H1 is mandatory (teardown §1)');
+    const actionToken = tokenByHex(h.actionColor);
+    check('v2.3 hero.actionColor is a palette token whose role contains "action"',
+      !!actionToken && typeof actionToken.role === 'string' && /action/i.test(actionToken.role),
+      !actionToken
+        ? 'hero.actionColor missing or not a palette token — v2.3: the primary CTA needs a third colour, an action colour, not the accent (teardown §1)'
+        : `token "${actionToken.name}" has no "action" in its role — v2.3: the action colour must be declared as the action colour (teardown §1)`);
+    if (typeof h.actionColor === 'string' && typeof h.highlightColor === 'string') {
+      check('v2.3 hero.actionColor differs from hero.highlightColor',
+        h.actionColor.toLowerCase() !== h.highlightColor.toLowerCase(),
+        'hero.actionColor equals hero.highlightColor — v2.3: the CTA colour is a third colour, distinct from the accent (teardown §1)');
+    }
+    check('v2.3 hero.handoff.kind is marquee | ticker',
+      isPlainObject(h.handoff) && ['marquee', 'ticker'].includes(h.handoff.kind),
+      'hero.handoff missing — v2.3: the hero must hand off to motion below it, not stop at a flat edge (teardown §1)');
+  }
+
+  // --- sections: rhythm is layout variety per section (teardown §2) ---
+  // Senja has a named idea per section but executes them all in one
+  // one-column template with the same spacing. No two adjacent sections
+  // may share a layoutPattern, every section needs kicker + H2 + sub, and
+  // every section declares its empty-field budget and component minimum.
+  if (Array.isArray(c.sections)) {
+    c.sections.forEach((s, i) => {
+      const label = `sections[${i}] (${s?.name ?? '?'})`;
+      check(`v2.3 ${label} layoutPattern is a declared pattern`,
+        LAYOUT_PATTERNS.includes(s?.layoutPattern),
+        `layoutPattern=${s?.layoutPattern ?? 'missing'} — v2.3: every section declares its layout pattern (teardown §2)`);
+      check(`v2.3 ${label} kicker present (>= 3 chars)`, nonEmptyString(s?.kicker, 3),
+        'kicker missing — v2.3: "no kicker" is a FAIL, not a probe gap (teardown §2/§3)');
+      check(`v2.3 ${label} sub present (>= 3 chars)`, nonEmptyString(s?.sub, 3),
+        'sub missing — v2.3: every section has kicker + H2 + sub (teardown §2)');
+      check(`v2.3 ${label} maxEmptyFieldRatio is 0–0.6`,
+        typeof s?.maxEmptyFieldRatio === 'number' && s.maxEmptyFieldRatio >= 0 && s.maxEmptyFieldRatio <= 0.6,
+        `maxEmptyFieldRatio=${s?.maxEmptyFieldRatio ?? 'missing'} — v2.3: the empty-field budget caps bone voids (teardown §2; measured from the render by qa-site)`);
+      check(`v2.3 ${label} minComponents is an integer >= 3`,
+        Number.isInteger(s?.minComponents) && s.minComponents >= 3,
+        `minComponents=${s?.minComponents ?? 'missing'} — v2.3: one idea per section, executed once, is AI slop (teardown §5)`);
+    });
+    for (let i = 0; i + 1 < c.sections.length; i++) {
+      const a = c.sections[i]?.layoutPattern;
+      const b = c.sections[i + 1]?.layoutPattern;
+      // Only comparable when both patterns are declared: a missing pattern
+      // already fails its own check, and must not also fail its neighbour.
+      if (LAYOUT_PATTERNS.includes(a) && LAYOUT_PATTERNS.includes(b)) {
+        check(`v2.3 sections[${i}] and sections[${i + 1}] have different layoutPattern values`, a !== b,
+          `"${a}" twice in a row ("${c.sections[i]?.name}" then "${c.sections[i + 1]?.name}") — v2.3: no two adjacent sections share a layout (teardown §2)`);
+      }
+    }
+  }
+
+  // --- type: three gears, enforced (teardown §3) ---
+  // Display / label / body. Senja runs on two weights and no labels;
+  // Arunika's hierarchy reads even in a fallback font because 900 + caps
+  // + tracking survive. The label gear is uppercase + tracking >= .12em.
+  if (isPlainObject(c.type)) {
+    check('v2.3 type.displayWeight is an integer >= 800',
+      Number.isInteger(c.type.displayWeight) && c.type.displayWeight >= 800,
+      `displayWeight=${c.type.displayWeight ?? 'missing'} — v2.3: display weight >= 800 (teardown §3)`);
+    if (!isPlainObject(c.type.label)) {
+      check('v2.3 type.label is an object', false,
+        'type.label missing — v2.3: the label gear (uppercase + tracking >= .12em) is mandatory in every section (teardown §3)');
+    } else {
+      check('v2.3 type.label.uppercase is exactly true', c.type.label.uppercase === true,
+        `label.uppercase=${c.type.label.uppercase} — v2.3: labels are uppercase (teardown §3)`);
+      check('v2.3 type.label.letterSpacingEm is >= 0.12',
+        typeof c.type.label.letterSpacingEm === 'number' && c.type.label.letterSpacingEm >= 0.12,
+        `label.letterSpacingEm=${c.type.label.letterSpacingEm ?? 'missing'} — v2.3: label tracking >= .12em (teardown §3)`);
+    }
+  }
+
+  // --- proof without invention (teardown §5) ---
+  // The honesty rule is correct and it left a proof vacuum: no named
+  // people, no gallery, no FAQ. The fix is honest proof from the brief —
+  // barbers with specialties, captioned gallery, FAQ as anticipated
+  // objections (not facts), a process section — never invented testimony.
+  if (!isPlainObject(c.proof)) {
+    check('v2.3 proof is an object', false,
+      'proof missing — v2.3: honest proof (named people, gallery, FAQ, process) fills the proof vacuum without inventing anything (teardown §5)');
+  } else {
+    const p = c.proof;
+    check('v2.3 proof.namedPeople is an array of >= 1 named person',
+      Array.isArray(p.namedPeople) && p.namedPeople.length >= 1,
+      'proof.namedPeople missing or empty — v2.3: at least one named person with a specialty (teardown §5)');
+    if (Array.isArray(p.namedPeople)) {
+      p.namedPeople.forEach((person, i) => check(`v2.3 proof.namedPeople[${i}] has a name and a specialty (>= 3 chars)`,
+        isPlainObject(person) && nonEmptyString(person.name, 1) && nonEmptyString(person.specialty, 3),
+        `namedPeople[${i}] has no usable name/specialty — v2.3: a named person is a name + a specialty (teardown §5)`));
+    }
+    check('v2.3 proof.galleryMin is an integer >= 4',
+      Number.isInteger(p.galleryMin) && p.galleryMin >= 4,
+      `galleryMin=${p.galleryMin ?? 'missing'} — v2.3: captioned gallery of >= 4 (teardown §5)`);
+    check('v2.3 proof.faqMin is an integer >= 4',
+      Number.isInteger(p.faqMin) && p.faqMin >= 4,
+      `faqMin=${p.faqMin ?? 'missing'} — v2.3: FAQ of >= 4, answering real objections (teardown §5)`);
+    check('v2.3 proof.processSection names a real section',
+      typeof p.processSection === 'string' && sectionNames.includes(p.processSection),
+      `processSection="${p.processSection ?? 'missing'}" — v2.3: the process section must be one of the contract's sections: ${sectionNames.join(', ') || '(no sections)'} (teardown §5)`);
+  }
+
+  // --- motion budget: more than one idea, counted (teardown §4) ---
+  // ADES motion was one idea counted 25 times (GSAP reveal). The budget
+  // is: a spring easing token (overshoot is the signature), one persistent
+  // motion element, one stateful widget, and >= 10 hover / >= 10
+  // transition rules. The counts are DECLARED here and MEASURED from the
+  // CSS by the sibling QA gates — this script checks the declaration.
+  if (isPlainObject(c.motion)) {
+    const m = c.motion;
+    // Spring signature: cubic-bezier(x1, y1, x2, y2) with the 2nd value
+    // (y1) > 1 — the overshoot. The loose pattern /^cubic-bezier\([^)]*\)$/
+    // is implied by the strict 4-number parse below.
+    const SPRING_RE = /^cubic-bezier\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)$/;
+    function springProblem(e) {
+      if (!isPlainObject(e)) return 'not an object';
+      if (!nonEmptyString(e.name, 1)) return 'no name';
+      if (typeof e.cubicBezier !== 'string') return 'no cubicBezier string';
+      const match = e.cubicBezier.match(SPRING_RE);
+      if (!match) return `"${e.cubicBezier}" is not a 4-number cubic-bezier`;
+      if (!(Number(match[2]) > 1)) return `"${e.cubicBezier}" has no overshoot (2nd value ${match[2]} must be > 1)`;
+      return null;
+    }
+    check('v2.3 motion.springEasing is an array of >= 1 spring',
+      Array.isArray(m.springEasing) && m.springEasing.length >= 1,
+      'motion.springEasing missing or empty — v2.3: a spring easing token is mandatory (teardown §4)');
+    if (Array.isArray(m.springEasing)) {
+      m.springEasing.forEach((e, i) => {
+        const problem = springProblem(e);
+        check(`v2.3 motion.springEasing[${i}] is a named spring (cubic-bezier with overshoot, 2nd value > 1)`,
+          problem === null,
+          problem ?? `"${e?.name ?? '?'}" — ${e?.cubicBezier ?? ''}`);
+      });
+    }
+    check('v2.3 motion.persistentMotion.kind is marquee | ticker',
+      isPlainObject(m.persistentMotion) && ['marquee', 'ticker'].includes(m.persistentMotion.kind),
+      'motion.persistentMotion missing — v2.3: one persistent motion element (marquee/ticker) is mandatory (teardown §4)');
+    check('v2.3 motion.statefulWidget.kind is option-grid | accordion | tabs',
+      isPlainObject(m.statefulWidget) && ['option-grid', 'accordion', 'tabs'].includes(m.statefulWidget.kind),
+      'motion.statefulWidget missing — v2.3: one stateful widget (option-grid/accordion/tabs) is mandatory; a native <select> is not a widget (teardown §4)');
+    check('v2.3 motion.minHoverRules is an integer >= 10',
+      Number.isInteger(m.minHoverRules) && m.minHoverRules >= 10,
+      `minHoverRules=${m.minHoverRules ?? 'missing'} — v2.3: >= 10 :hover rules, counted from the CSS by QA (teardown §4)`);
+    check('v2.3 motion.minTransitionRules is an integer >= 10',
+      Number.isInteger(m.minTransitionRules) && m.minTransitionRules >= 10,
+      `minTransitionRules=${m.minTransitionRules ?? 'missing'} — v2.3: >= 10 transition rules, counted from the CSS by QA (teardown §4)`);
+  }
+
+  // --- rhythm: one jolt in the middle third (teardown §2) ---
+  // Arunika's page is two dark tones + one amber jolt (the marquee).
+  // Senja is one bone field after another. The jolt must land mid-page:
+  // indices floor(N/3) .. ceil(2N/3)-1 of the sections list.
+  if (!isPlainObject(c.rhythm)) {
+    check('v2.3 rhythm is an object', false,
+      'rhythm missing — v2.3: one mid-page jolt (marquee, dark slab, or gallery) is mandatory (teardown §2)');
+  } else if (!isPlainObject(c.rhythm.jolt)) {
+    check('v2.3 rhythm.jolt is an object', false,
+      'rhythm.jolt missing — v2.3: the jolt (kind + section) is mandatory (teardown §2)');
+  } else {
+    const j = c.rhythm.jolt;
+    check('v2.3 rhythm.jolt.kind is marquee | dark-slab | gallery',
+      ['marquee', 'dark-slab', 'gallery'].includes(j.kind),
+      `jolt.kind=${j.kind ?? 'missing'} — v2.3: the jolt is a marquee, a dark slab, or a gallery (teardown §2)`);
+    const namesReal = typeof j.section === 'string' && sectionNames.includes(j.section);
+    check('v2.3 rhythm.jolt.section names a real section', namesReal,
+      `jolt.section="${j.section ?? 'missing'}" — v2.3: the jolt section must be one of the contract's sections: ${sectionNames.join(', ') || '(no sections)'} (teardown §2)`);
+    if (namesReal) {
+      const idx = sectionNames.indexOf(j.section);
+      const n = sectionNames.length;
+      const lo = Math.floor(n / 3);
+      const hi = Math.ceil((2 * n) / 3) - 1;
+      check('v2.3 rhythm.jolt.section is in the middle third of sections', idx >= lo && idx <= hi,
+        `jolt.section "${j.section}" is index ${idx} of ${n} (middle third ${lo}..${hi}) — v2.3: the jolt must land mid-page (teardown §2)`);
+    }
+  }
+}
+
+// ------------------------------------------------------------------ v2.4: pattern library
+// The pattern library lives at <repo>/data/patterns/ (repo root = this
+// script's parent dir). ADES_PATTERNS_DIR overrides it — used by the test
+// suite, which points at a fixture library so the suite runs anywhere, and
+// by any operator whose library lives elsewhere.
+// A pattern name is recognised from, in order:
+//   - a *.json file's `name` / `pattern` / `id` field, or its `patterns`
+//     array (each entry a string, or an object with a name/pattern/id field);
+//   - otherwise the basename of a per-pattern *.json / *.md file — except
+//     index.json / manifest.json / README.md, which are indexes, not patterns;
+//   - a render PNG's basename with its -1440 / -390 viewport suffix stripped
+//     (renders/hero-promise-h1-1440.png -> hero-promise-h1). Renders ARE
+//     evidence of a pattern: the library is mined WITH renders, so a pattern
+//     that only has renders still counts as a named pattern.
+// The library is a work in progress (a parallel agent is still writing it);
+// the loader reads whatever is there at run time and reports what it found.
+// If the directory is missing or empty, the patterns gate fails honestly
+// (NOT_VERIFIED, never a silent pass): a contract cannot be certified
+// against a library that is not there.
+function loadPatternLibrary() {
+  const override = process.env.ADES_PATTERNS_DIR;
+  const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+  const dir = override ? resolve(override) : join(repoRoot, 'data', 'patterns');
+  const names = new Set();
+  let found = false;
+  const INDEX_FILES = new Set(['index.json', 'manifest.json', 'readme.md']);
+  function addName(n) {
+    if (typeof n === 'string' && n.trim()) names.add(n.trim());
+  }
+  const walk = (d) => {
+    let entries;
+    try { entries = readdirSync(d, { withFileTypes: true }); } catch { return; }
+    found = true;
+    for (const e of entries) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (e.name.endsWith('.json')) {
+        let parsed = null;
+        try { parsed = JSON.parse(readFileSync(p, 'utf8')); } catch { /* unreadable JSON: basename still counts */ }
+        if (parsed && typeof parsed === 'object') {
+          addName(parsed.name);
+          addName(parsed.pattern);
+          addName(parsed.id);
+          if (Array.isArray(parsed.patterns)) {
+            for (const entry of parsed.patterns) {
+              if (typeof entry === 'string') addName(entry);
+              else if (entry && typeof entry === 'object') {
+                addName(entry.name);
+                addName(entry.pattern);
+                addName(entry.id);
+              }
+            }
+          }
+          // A per-pattern file with no name fields: its basename IS the name.
+          if (!parsed.name && !parsed.pattern && !parsed.id && !parsed.patterns
+            && !INDEX_FILES.has(e.name.toLowerCase())) {
+            addName(e.name.replace(/\.json$/, ''));
+          }
+        } else if (!INDEX_FILES.has(e.name.toLowerCase())) {
+          addName(e.name.replace(/\.json$/, ''));
+        }
+      } else if (e.name.endsWith('.md')) {
+        if (!INDEX_FILES.has(e.name.toLowerCase())) addName(e.name.replace(/\.md$/, ''));
+      } else if (e.name.endsWith('.png')) {
+        const base = e.name.replace(/\.png$/, '').replace(/-(1440|390)$/, '');
+        if (base) addName(base);
+      }
+    }
+  };
+  walk(dir);
+  return { dir, found, names };
+}
+
+// Visual Contract v2.4: validateV2_2 + validateV2_3 plus the method fix
+// (owner verdicts #11-#13, all 5/10 or worse vs Arunika 8/10). The v2.3
+// gates measure what is easy to measure; v2.4 measures what the owner
+// measures: mined patterns, colour roles + the signal cap, H1 promises, one
+// focal point, the hero photo's type, and column balance. Every check name
+// starts with "v2.4 " so a run's delta failures are separable from the
+// v2.2/v2.3 base layers. Gate-and-skip, the v2.2 pattern: a missing parent
+// object fails once and its dependent checks are not emitted. For
+// hero.copy / hero.focalPoint / hero.photo the base layer owns hero's
+// existence, so a missing hero is skipped, not re-failed; patterns and
+// colorRoles are new top-level fields, so v2.4 owns their existence and
+// fails them itself.
+function validateV2_4(c) {
+  const KEBAB_RE = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
+  const COLOR_ROLES = ['brand', 'signal', 'background', 'text'];
+  const PHOTO_TYPES = ['humanMoment', 'interior', 'product', 'illustration', 'other'];
+  // SIGNAL_CAP is the system cap on signal-colour usage, calibrated from
+  // live renders at 1440px (2026-12-02): Arunika uses its signal green
+  // (#22c064) on 4 elements page-wide; the rematch on 8, R2 on 9. 6 sits
+  // between — it passes the 8/10 reference with headroom for one or two more
+  // legitimate signal uses and fails the 8-9-element pattern by a clear
+  // margin. A cap of 4 would pass Arunika only exactly (one added toast
+  // breaks a good build); 7+ would pass the rematch.
+  const SIGNAL_CAP = 6;
+  const MIN_COLUMN_BALANCE = 0.4;
+  const MAX_COLUMN_BALANCE = 0.9;
+
+  // --- patterns: mined, named, from the library (the method fix) ---
+  // Arunika was built by assembling named patterns mined from ~18 repos;
+  // ADES builds invent each section from the model's prior. A contract
+  // that names no patterns is still inventing, whatever its gates say.
+  if (!Array.isArray(c.patterns)) {
+    check('v2.4 patterns is an array of >= 3 named patterns', false,
+      'patterns missing — v2.4: the build must name >= 3 mined patterns from data/patterns/ (the method fix — owner verdicts #11-#13)');
+  } else {
+    check('v2.4 patterns is an array of >= 3 named patterns',
+      c.patterns.length >= 3,
+      `${c.patterns.length} pattern(s) — v2.4: a build that mines one pattern is still inventing (min 3)`);
+    c.patterns.forEach((p, i) => check(`v2.4 patterns[${i}] has a kebab-case pattern name and a source`,
+      isPlainObject(p) && KEBAB_RE.test(p.pattern ?? '') && nonEmptyString(p.source, 1),
+      isPlainObject(p) ? `pattern="${p.pattern ?? '?'}" source="${p.source ?? '?'}" — v2.4: a pattern is a kebab-case library name + the site it was mined from`
+        : 'not an object — v2.4: a pattern is { pattern, source }'));
+    const names = c.patterns.map((p) => p?.pattern).filter((n) => typeof n === 'string');
+    check('v2.4 pattern names are unique', new Set(names).size === names.length,
+      'a pattern named twice is one pattern counted twice — v2.4: the patterns list is a set of distinct mined patterns');
+    const lib = loadPatternLibrary();
+    if (!lib.found || lib.names.size === 0) {
+      check('v2.4 pattern library (data/patterns/) is present and non-empty', false,
+        `library dir ${lib.dir} is missing or empty — NOT VERIFIED, never a silent pass: a contract cannot be certified against a library that is not there`);
+    } else {
+      c.patterns.forEach((p, i) => {
+        if (typeof p?.pattern === 'string' && KEBAB_RE.test(p.pattern)) {
+          check(`v2.4 patterns[${i}] "${p.pattern}" exists in the pattern library`,
+            lib.names.has(p.pattern),
+            lib.names.has(p.pattern) ? `found in ${lib.dir}` : `"${p.pattern}" is not in the pattern library (${lib.names.size} patterns: ${[...lib.names].sort().join(', ')}) — v2.4: a referenced pattern must exist in data/patterns/`);
+        }
+      });
+    }
+  }
+
+  // --- colorRoles: every colour's role + the signal cap (the green fix) ---
+  // R2's bright-green action colour sits on ~10 buttons, outside the dusk
+  // palette, fighting the terracotta on every CTA; Arunika's green is used
+  // twice (WhatsApp CTA + live dot) and means "WhatsApp/live". The fix is
+  // not the hue — it is the count: the signal colour is budgeted like any
+  // other scarce resource, and the budget is capped by the system.
+  if (!isPlainObject(c.colorRoles)) {
+    check('v2.4 colorRoles is an object', false,
+      'colorRoles missing — v2.4: every palette token needs a role (brand / signal / background / text) + a signal cap (the green fix)');
+  } else {
+    const cr = c.colorRoles;
+    const tokens = Array.isArray(c.palette?.tokens) ? c.palette.tokens : [];
+    const tokenNames = tokens.map((t) => t?.name).filter((n) => typeof n === 'string');
+    const roles = isPlainObject(cr.roles) ? cr.roles : {};
+    check('v2.4 colorRoles.roles covers every palette token exactly once',
+      tokenNames.length > 0 && tokenNames.every((n) => n in roles) && Object.keys(roles).every((n) => tokenNames.includes(n)),
+      tokenNames.length === 0 ? 'the contract has no palette tokens to cover — the palette is the base layer\'s job, and it already failed'
+        : `tokens: ${tokenNames.join(', ')}; roles given for: ${Object.keys(roles).join(', ') || '(none)'} — v2.4: every token gets exactly one role, no token left role-less, no role for a token that does not exist`);
+    const badValues = Object.entries(roles).filter(([, v]) => !COLOR_ROLES.includes(v));
+    check('v2.4 colorRoles.roles values are brand | signal | background | text',
+      badValues.length === 0,
+      badValues.length ? `bad roles: ${badValues.map(([k, v]) => `${k}="${v}"`).join(', ')} — v2.4: a colour is brand, signal, background, or text` : '');
+    const roleList = Object.values(roles);
+    check('v2.4 colorRoles has at least one brand role', roleList.includes('brand'),
+      'no brand role — v2.4: the palette needs a brand voice (the colour the visitor remembers)');
+    check('v2.4 colorRoles has at least one background role', roleList.includes('background'),
+      'no background role — v2.4: the palette needs a field colour (a page is mostly field, not voice)');
+    const signalCount = roleList.filter((r) => r === 'signal').length;
+    check('v2.4 colorRoles has at most 2 signal roles', signalCount <= 2,
+      `${signalCount} signal roles — v2.4: at most 2 colours may shout "action/live"; more than 2 is a palette with no quiet colours`);
+    check('v2.4 colorRoles.signalMaxElements is an integer 1–6 (system cap 6)',
+      Number.isInteger(cr.signalMaxElements) && cr.signalMaxElements >= 1 && cr.signalMaxElements <= SIGNAL_CAP,
+      `signalMaxElements=${cr.signalMaxElements ?? 'missing'} — v2.4: the declared signal budget is 1-6; the system cap is 6 (Arunika 4, rematch 8, R2 9)`);
+    const signalHex = typeof cr.signalHex === 'string' ? normaliseHex(cr.signalHex) : null;
+    check('v2.4 colorRoles.signalHex is a valid hex', !!signalHex,
+      `signalHex="${cr.signalHex ?? 'missing'}" — v2.4: the signal colour as rendered, e.g. "#25D366"`);
+    if (signalHex) {
+      const signalTokens = tokens.filter((t) => roles[t?.name] === 'signal');
+      check('v2.4 colorRoles.signalHex equals a signal-role token hex',
+        signalTokens.some((t) => normaliseHex(t.hex) === signalHex),
+        signalTokens.length === 0 ? 'no token has role "signal" — the signalHex names a colour that is not declared as the signal colour'
+          : `signal token(s): ${signalTokens.map((t) => `${t.name} ${t.hex}`).join(', ')} — v2.4: the counted colour must be the declared signal colour`);
+    }
+    // The action colour is a voice, not a field: it must be the signal
+    // colour or a brand colour. (Arunika's WhatsApp CTA is green = signal;
+    // a terracotta/amber CTA is brand. Either is legitimate — what the cap
+    // measures is the COUNT, not the hue.)
+    const actionHex = typeof c.hero?.actionColor === 'string' ? normaliseHex(c.hero.actionColor) : null;
+    if (actionHex) {
+      const actionToken = tokens.find((t) => normaliseHex(t.hex) === actionHex);
+      check('v2.4 hero.actionColor token role is signal or brand',
+        !!actionToken && (roles[actionToken.name] === 'signal' || roles[actionToken.name] === 'brand'),
+        !actionToken ? `hero.actionColor ${c.hero.actionColor} is not a palette token — the base layer already failed this; v2.4 cannot role it`
+          : `token "${actionToken.name}" has role "${roles[actionToken.name] ?? '?'}" — v2.4: the action colour must be the signal colour or a brand colour, never a background or text colour`);
+    }
+  }
+
+  // --- hero.copy: H1 lines are customer promises (structural check only) ---
+  // The machine check is shape: short lines, each a promise. Whether a line
+  // is fresh wording, a real promise rather than a slogan, or reads as a typo
+  // (R2: "JAMMU SUDAH DITAHAN" reads as a typo of jamu before it reads as
+  // jam-mu) is the fresh-context critic's job — the validator cannot judge
+  // wording and does not claim to. The one-visual-line rule is the render's
+  // job (qa-commercial --v24); the validator checks the line is short
+  // enough to have a chance of fitting.
+  if (isPlainObject(c.hero)) {
+    const h = c.hero;
+    if (!isPlainObject(h.copy)) {
+      check('v2.4 hero.copy is an object', false,
+        'hero.copy missing — v2.4: the H1 must be customer promises (verb + outcome), each short enough to fit one visual line');
+    } else {
+      check('v2.4 hero.copy.maxWordsPerLine is an integer 1–5',
+        Number.isInteger(h.copy.maxWordsPerLine) && h.copy.maxWordsPerLine >= 1 && h.copy.maxWordsPerLine <= 5,
+        `maxWordsPerLine=${h.copy.maxWordsPerLine ?? 'missing'} — v2.4: a promise-shaped line is at most 5 words (Arunika 2, R2 3)`);
+      check('v2.4 hero.copy.promisesAttested is exactly true', h.copy.promisesAttested === true,
+        `promisesAttested=${h.copy.promisesAttested ?? 'missing'} — v2.4: the builder attests every H1 line is a customer promise, not a slogan; the critic checks the attestation from the render`);
+      if (Array.isArray(h.h1Lines) && Number.isInteger(h.copy.maxWordsPerLine)) {
+        h.h1Lines.forEach((line, i) => {
+          const words = typeof line === 'string' ? line.trim().split(/\s+/).filter(Boolean).length : 0;
+          check(`v2.4 hero.h1Lines[${i}] is <= ${h.copy.maxWordsPerLine} words (a promise, not a sentence)`,
+            words >= 1 && words <= h.copy.maxWordsPerLine,
+            `"${typeof line === 'string' ? line : '?'}" is ${words} word(s) — v2.4: a line over ${h.copy.maxWordsPerLine} words is a sentence, not a promise-shaped line`);
+        });
+      }
+    }
+
+    // --- hero.focalPoint: exactly one loud element ---
+    // Arunika has one loud thing (the H1) and everything else quiet. The
+    // count itself is the render's job (qa-commercial --v24, loud proxy);
+    // the validator checks the contract DECLARES one loud element, and that
+    // it is the H1.
+    if (!isPlainObject(h.focalPoint)) {
+      check('v2.4 hero.focalPoint is an object', false,
+        'hero.focalPoint missing — v2.4: exactly one loud element in the hero (the H1), everything else quiet');
+    } else {
+      check('v2.4 hero.focalPoint.loudElement is exactly "h1"', h.focalPoint.loudElement === 'h1',
+        `loudElement="${h.focalPoint.loudElement ?? 'missing'}" — v2.4: the one loud element is the H1 (displayWeight >= 800 already makes it the loudest)`);
+      check('v2.4 hero.focalPoint.maxLoudElements is exactly 1', h.focalPoint.maxLoudElements === 1,
+        `maxLoudElements=${h.focalPoint.maxLoudElements ?? 'missing'} — v2.4: the quiet/loud budget is exactly 1 (one loud thing, everything else quiet)`);
+    }
+
+    // --- hero.photo: the photo's type + evidence (human-attested) ---
+    // Arunika's photo is a human moment (barber + client, faces, warm skin)
+    // — you feel the service. R2's is an empty, cluttered, filtered interior
+    // — you see a room. No person = no character. The "human moment"
+    // judgment is HUMAN-ATTESTED: the builder attests it here and the
+    // fresh-context critic checks it from the render. There is no
+    // machine-vision check and none is claimed — a builder who declares
+    // humanMoment for an empty room is caught by the critic, not by this
+    // script. What the machine CAN check: the type is declared, the evidence
+    // says what the photo shows, and (in QA) a non-humanMoment hero is not
+    // photo-dominant.
+    if (!isPlainObject(h.photo)) {
+      check('v2.4 hero.photo is an object', false,
+        'hero.photo missing — v2.4: the hero photo\'s type (humanMoment vs other) + evidence of what it shows must be declared');
+    } else {
+      check('v2.4 hero.photo.photoType is humanMoment | interior | product | illustration | other',
+        PHOTO_TYPES.includes(h.photo.photoType),
+        `photoType="${h.photo.photoType ?? 'missing'}" — v2.4: say what the photo is (Arunika: humanMoment; R2: interior)`);
+      check('v2.4 hero.photo.evidence describes what the photo shows (>= 10 chars)',
+        nonEmptyString(h.photo.evidence, 10),
+        typeof h.photo.evidence === 'string' ? `"${h.photo.evidence}" — v2.4: evidence names what the photo shows + its source; a one-word claim is not evidence` : 'evidence missing — v2.4: what does the photo show, and where is it from?');
+    }
+  }
+
+  // --- sections: column balance (the empty-field fix) ---
+  // v2.3 measured vertical span (content top/bottom vs section height). It
+  // passes a section whose content spans the full height in ONE column while
+  // the other column is an empty void — R2's booking: the summary panel is
+  // much shorter than the form column, a large empty bone void to the right
+  // of the Jam/Nama steps, and the span reads fine. v2.4 declares the
+  // balance budget per section; qa-site --v24 measures it from the render
+  // (shortest column content height / tallest, per row of side-by-side
+  // columns). Calibrated: Arunika's worst real row is its sticky process pin
+  // at 0.51; R2 booking is 0.38, rematch booking 0.35. Below 0.4 is not a
+  // budget (it would pass R2's 0.38 void); above 0.9 demands near-identical
+  // columns no real row meets.
+  if (Array.isArray(c.sections)) {
+    c.sections.forEach((s, i) => check(`v2.4 sections[${i}] (${s?.name ?? '?'}) minColumnBalance is 0.4–0.9`,
+      typeof s?.minColumnBalance === 'number' && s.minColumnBalance >= MIN_COLUMN_BALANCE && s.minColumnBalance <= MAX_COLUMN_BALANCE,
+      `minColumnBalance=${s?.minColumnBalance ?? 'missing'} — v2.4: the column-balance budget (default 0.45); measured from the render by qa-site --v24`));
+  }
+}
+
+// Version dispatch: ONE branch runs, then the process exits after the
+// output drains (exitAfterFlush). The branches are an if/else-if chain
+// (not separate ifs) and the pass line lives in an else — because
+// exitAfterFlush is deferred, a fall-through would otherwise run the
+// v1.2 body after a 2.x verdict (8 extra checks) and print PASS after
+// FAIL. The v1.2 body runs only in the final else.
+if (c.schemaVersion===2.4){
+  validateV2_2(c);
+  validateV2_3(c);
+  validateV2_4(c);
+  const failedV24=checks.filter(x=>!x.ok);
+  console.log('\n'+(checks.length-failedV24.length)+'/'+checks.length+' checks passed.');
+  if(failedV24.length){console.error('\nCONTRACT v2.4 FAIL — '+failedV24.length+' check(s) failed.');exitAfterFlush(1);}
+  else {console.log('\nCONTRACT v2.4 PASS — Visual Contract v2.4 is machine-checkable.');exitAfterFlush(0);}
+}
+else if (c.schemaVersion===2.3){
+  validateV2_2(c);
+  validateV2_3(c);
+  validateV2_4(c);
+  const failedV24=checks.filter(x=>!x.ok);
+  console.log('\n'+(checks.length-failedV24.length)+'/'+checks.length+' checks passed.');
+  if(failedV24.length){console.error('\nCONTRACT v2.4 FAIL — '+failedV24.length+' check(s) failed.');exitAfterFlush(1);}
+  else {console.log('\nCONTRACT v2.4 PASS — Visual Contract v2.4 is machine-checkable.');exitAfterFlush(0);}
+}
+else if (c.schemaVersion===2.2){
+  validateV2_2(c);
+  validateV2_3(c);
+  validateV2_4(c);
+  const failedV24=checks.filter(x=>!x.ok);
+  console.log('\n'+(checks.length-failedV24.length)+'/'+checks.length+' checks passed.');
+  if(failedV24.length){console.error('\nCONTRACT v2.4 FAIL — '+failedV24.length+' check(s) failed.');exitAfterFlush(1);}
+  else {console.log('\nCONTRACT v2.4 PASS — Visual Contract v2.4 is machine-checkable.');exitAfterFlush(0);}
+}
+else if (c.schemaVersion===2.1){
+  validateV2_1(c);
+  const failedV21=checks.filter(x=>!x.ok);
+  console.log('\n'+(checks.length-failedV21.length)+'/'+checks.length+' checks passed.');
+  if(failedV21.length){console.error('\nCONTRACT v2.1 FAIL — '+failedV21.length+' check(s) failed.');exitAfterFlush(1);}
+  else {console.log('\nCONTRACT v2.1 PASS — Visual Contract v2.1 is machine-checkable.');exitAfterFlush(0);}
+}
+else if(c.schemaVersion===2){
+  validateV2(c);
+  const failedV2=checks.filter(x=>!x.ok);
+  console.log('\\n'+(checks.length-failedV2.length)+'/'+checks.length+' checks passed.');
+  if(failedV2.length){console.error('\\nCONTRACT v2 FAIL — '+failedV2.length+' check(s) failed.');exitAfterFlush(1);}
+  else {console.log('\\nCONTRACT v2 PASS — Visual Contract v2 is machine-checkable.');exitAfterFlush(0);}
+}
+else if(c.schemaVersion!==undefined&&c.schemaVersion!==1.2&&c.schemaVersion!=='1.2'){
+  console.error('FAIL  unsupported Visual Contract schemaVersion='+c.schemaVersion+'; supported: 1.2, 2, 2.1, 2.2, 2.3, 2.4');
+  exitAfterFlush(1);
+} else {
+// --- required top-level fields (schema: all required, no extra keys) ---
+const REQUIRED = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
+  'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',
+  'imagery', 'interactions', 'banList', 'antiDefault', 'aestheticRisk',
+  'signatureElement', 'operatorApproval', 'cta', 'text', 'motion'];
+// Optional metadata fields the schema permits (schemaVersion / project /
+// brief). Anything else at the top level is a typo or a field the validator
+// does not know how to check, and fails.
+const OPTIONAL_META = ['schemaVersion', 'project', 'brief'];
+for (const f of REQUIRED) {
+  check(`field present: ${f}`, f in c);
+}
+for (const k of Object.keys(c)) {
+  check(`no unexpected top-level field: ${k}`, REQUIRED.includes(k) || OPTIONAL_META.includes(k));
+}
+
+// --- schema version (v1.2) ---
+check('schemaVersion is 1.2 (migrate older contracts)',
+  c.schemaVersion === 1.2 || c.schemaVersion === '1.2',
+  `schemaVersion=${c.schemaVersion}`);
+
+// --- one-line fields ---
+check('thesis is one sentence (>= 10 chars)', nonEmptyString(c.thesis, 10));
+check('feeling present', nonEmptyString(c.feeling, 3));
+check('visitorJob present', nonEmptyString(c.visitorJob, 3));
+check('primaryAction present', nonEmptyString(c.primaryAction, 3));
+check('mustNotDo present', nonEmptyString(c.mustNotDo, 3));
+check('hardestConstraint present', nonEmptyString(c.hardestConstraint, 3));
+check('aestheticRisk is one justified risk (>= 10 chars)', nonEmptyString(c.aestheticRisk, 10));
+check('signatureElement present (>= 5 chars)', nonEmptyString(c.signatureElement, 5));
+
+// --- palette: tokens + contrast ---
+if (!isPlainObject(c.palette)) {
+  check('palette is an object', false);
+} else {
+  const tokens = c.palette.tokens;
+  check('palette.tokens is an array of >= 2', Array.isArray(tokens) && tokens.length >= 2);
+  if (Array.isArray(tokens)) {
+    tokens.forEach((t, i) => {
+      check(`palette.tokens[${i}] has name + role + valid hex`,
+        isPlainObject(t) && nonEmptyString(t.name) && nonEmptyString(t.role) && HEX_RE.test(t.hex ?? ''));
+    });
+    const hexes = tokens.map((t) => t?.hex).filter(Boolean);
+    check('palette.tokens hexes are unique', new Set(hexes.map((h) => h.toLowerCase())).size === hexes.length,
+      hexes.length ? '' : 'no tokens to check');
+  }
+
+  const contrast = c.palette.contrast;
+  check('palette.contrast is a non-empty array', Array.isArray(contrast) && contrast.length >= 1);
+  if (Array.isArray(contrast)) {
+    contrast.forEach((pair, i) => {
+      const label = `palette.contrast[${i}]`;
+      const base = `${label} (${pair?.text ?? '?'} on ${pair?.backgroundAsRendered ?? '?'})`;
+      if (!isPlainObject(pair)) { check(`${base} is an object`, false); return; }
+      // Colour fields may carry a name/note alongside the hex ("paper
+      // #F6F1E7", "pine #123524"). The hex is extracted and is what gets
+      // recomputed — a field with no hex at all fails.
+      const textHex = normaliseHex(pair.text);
+      const bgHex = normaliseHex(pair.background);
+      check(`${base}: text contains a hex`, textHex !== null, textHex ?? 'no hex in text field');
+      check(`${base}: background contains a hex`, bgHex !== null, bgHex ?? 'no hex in background field');
+      // backgroundAsRendered is REQUIRED and must carry a real hex. It may
+      // carry a short note in parentheses, e.g. "#2B1D12 (darkest gradient stop)".
+      const rendered = normaliseHex(pair.backgroundAsRendered);
+      check(`${base}: backgroundAsRendered present with a hex`, rendered !== null,
+        rendered ? '' : 'missing or unparseable — a token hex is not a rendered background');
+      if (rendered && bgHex) {
+        const same = rendered === bgHex;
+        check(`${base}: backgroundAsRendered ${same ? 'equals' : 'differs from'} nominal background`,
+          true, same ? 'flat background — equal is correct here' : 'rendered background stated (gradient stop / panel over photo)');
+      }
+      // size may carry a note ("large (display headline)"); the threshold
+      // comes from the leading word.
+      const sizeKind = typeof pair.size === 'string' && pair.size.startsWith('large') ? 'large'
+        : typeof pair.size === 'string' && pair.size.startsWith('normal') ? 'normal' : null;
+      check(`${base}: size starts with normal|large`, sizeKind !== null, `size=${pair.size}`);
+      const threshold = sizeKind === 'large' ? 3 : 4.5;
+      if (rendered && textHex && sizeKind) {
+        const computed = contrastRatio(textHex, rendered);
+        const raw = contrastRatioRaw(textHex, rendered);
+        const claimed = typeof pair.ratio === 'number' ? pair.ratio : NaN;
+        check(`${base}: claimed ratio ${claimed} matches recomputed ${computed}`,
+          Math.abs(computed - claimed) <= 0.05,
+          `recomputed ${computed}:1 from ${textHex} on ${rendered}`);
+        check(`${base}: ratio ${computed}:1 >= ${threshold}:1 (${sizeKind})`,
+          raw >= threshold, raw >= threshold ? '' : `below WCAG AA for ${sizeKind} text — unrounded ${raw.toFixed(5)}:1`);
+        check(`${base}: pass flag matches the threshold`,
+          pair.pass === (raw >= threshold),
+          pair.pass ? 'claims pass' : 'claims fail');
+      } else {
+        check(`${base}: ratio recomputable`, false, 'bad hex in text/backgroundAsRendered or bad size');
+      }
+    });
+  }
+}
+
+// --- type ---
+if (!isPlainObject(c.type)) {
+  check('type is an object', false);
+} else {
+  check('type.families has 1–2 families',
+    Array.isArray(c.type.families) && c.type.families.length >= 1 && c.type.families.length <= 2,
+    Array.isArray(c.type.families) ? `${c.type.families.length} families` : 'not an array');
+  check('type.bodyMinPx >= 15', typeof c.type.bodyMinPx === 'number' && c.type.bodyMinPx >= 15,
+    `bodyMinPx=${c.type.bodyMinPx}`);
+  check('type.labelMinPx >= 11', typeof c.type.labelMinPx === 'number' && c.type.labelMinPx >= 11,
+    `labelMinPx=${c.type.labelMinPx}`);
+  if (isPlainObject(c.type.scale)) {
+    check('type.scale.basePx > 0', typeof c.type.scale.basePx === 'number' && c.type.scale.basePx > 0);
+    check('type.scale.ratio > 1', typeof c.type.scale.ratio === 'number' && c.type.scale.ratio > 1);
+  } else {
+    check('type.scale is an object', false);
+  }
+}
+
+// --- hero ---
+if (!isPlainObject(c.hero)) {
+  check('hero is an object', false);
+} else {
+  check('hero.framing is one of the five framings',
+    HERO_FRAMINGS.includes(c.hero.framing), `framing=${c.hero.framing}`);
+  check('hero.desktopComposition present (>= 10 chars)', nonEmptyString(c.hero.desktopComposition, 10));
+  check('hero.mobileComposition present and independent (>= 10 chars)',
+    nonEmptyString(c.hero.mobileComposition, 10));
+  check('hero.mobileComposition differs from desktopComposition',
+    c.hero.mobileComposition !== c.hero.desktopComposition,
+    c.hero.mobileComposition === c.hero.desktopComposition
+      ? 'identical to desktop — mobile must be a re-composition, not a stack'
+      : 'mobile re-composition stated');
+  // v1.1 — verdict-driven hero gates (owner's 10 pairwise verdicts, 2026-12-01):
+  // the hero decides (first impression = 50%), it must not be crowded, and
+  // short evidence text directly below it builds trust.
+  check('hero.evidence is short evidence text below the hero (10–140 chars)',
+    typeof c.hero.evidence === 'string' && c.hero.evidence.trim().length >= 10
+    && c.hero.evidence.trim().length <= 140,
+    typeof c.hero.evidence === 'string' ? `"${c.hero.evidence}" (${c.hero.evidence.trim().length} chars)` : 'missing');
+  check('hero.visualSubject states what the hero visual depicts (>= 3 chars)',
+    nonEmptyString(c.hero.visualSubject, 3),
+    typeof c.hero.visualSubject === 'string' ? `"${c.hero.visualSubject}"` : 'missing');
+  check('hero.maxElements is a crowding budget (integer 1–10)',
+    Number.isInteger(c.hero.maxElements) && c.hero.maxElements >= 1 && c.hero.maxElements <= 10,
+    `maxElements=${c.hero.maxElements}`);
+}
+
+// --- CTA hierarchy (v1.1) ---
+if (!isPlainObject(c.cta)) {
+  check('cta is an object', false);
+} else {
+  check('cta.primary is the primary CTA text as rendered (>= 3 chars)',
+    nonEmptyString(c.cta.primary, 3), typeof c.cta.primary === 'string' ? `"${c.cta.primary}"` : 'missing');
+  check('cta.placement puts the primary CTA in/just under the hero (>= 3 chars)',
+    nonEmptyString(c.cta.placement, 3), typeof c.cta.placement === 'string' ? `"${c.cta.placement}"` : 'missing');
+}
+
+// --- text discipline (v1.1) ---
+if (!isPlainObject(c.text)) {
+  check('text is an object', false);
+} else {
+  check('text.maxWordsPerSection is a cap (20–300 words)',
+    typeof c.text.maxWordsPerSection === 'number' && c.text.maxWordsPerSection >= 20
+    && c.text.maxWordsPerSection <= 300,
+    `maxWordsPerSection=${c.text.maxWordsPerSection}`);
+}
+
+// --- motion budget (v1.2) ---
+// The owner's 7/10 verdict on Roda Pagi named motion as the deciding gap,
+// and the motion pass then shipped a real defect: the hero photo, scaled
+// 1.18 for parallax, overflowed its figure past the gradient scrim and
+// showed a bright strip behind the hero text (found by the owner at
+// 1920px). These checks make the motion decision machine-checkable.
+const MOTION_LIBS = ['gsap', 'css-only', 'vanilla-js', 'none'];
+if (!isPlainObject(c.motion)) {
+  check('motion is an object', false);
+} else {
+  const m = c.motion;
+  check('motion.library is gsap | css-only | vanilla-js | none',
+    MOTION_LIBS.includes(m.library), `library=${m.library}`);
+  check('motion.files is an array',
+    Array.isArray(m.files), Array.isArray(m.files) ? `${m.files.length} file(s)` : 'not an array');
+  if (Array.isArray(m.files)) {
+    // Files are relative to the example directory (the contract's own
+    // directory), and must be local: a URL is a CDN dependency, and this
+    // system ships zero external requests.
+    const exampleDir = dirname(resolve(contractPath));
+    m.files.forEach((f, i) => {
+      const isUrl = typeof f === 'string' && (/^https?:\/\//i.test(f) || f.startsWith('//'));
+      check(`motion.files[${i}] is a local path (no CDN URL)`, nonEmptyString(f) && !isUrl, `"${f}"`);
+      if (nonEmptyString(f) && !isUrl) {
+        check(`motion.files[${i}] exists on disk`, existsSync(join(exampleDir, f)), join(exampleDir, f));
+      }
+    });
+  }
+  check('motion.heroLoadInMs is an integer 0–1200 (QA settles 1200ms before measuring)',
+    Number.isInteger(m.heroLoadInMs) && m.heroLoadInMs >= 0 && m.heroLoadInMs <= 1200,
+    `heroLoadInMs=${m.heroLoadInMs}`);
+  check('motion.revealCount is an integer >= 0',
+    Number.isInteger(m.revealCount) && m.revealCount >= 0, `revealCount=${m.revealCount}`);
+  check('motion.parallaxPct is an integer 0–10',
+    Number.isInteger(m.parallaxPct) && m.parallaxPct >= 0 && m.parallaxPct <= 10,
+    `parallaxPct=${m.parallaxPct}`);
+  check('motion.parallaxCentred is true when parallaxPct > 0 (one-way drift leaves a bare band)',
+    m.parallaxPct === 0 || m.parallaxCentred === true,
+    `parallaxPct=${m.parallaxPct}, parallaxCentred=${m.parallaxCentred}`);
+  check('motion.parallaxOversizePct covers the drift (oversizePct >= parallaxPct)',
+    Number.isInteger(m.parallaxOversizePct) && m.parallaxOversizePct >= 0
+    && m.parallaxOversizePct >= (m.parallaxPct ?? 0),
+    `parallaxOversizePct=${m.parallaxOversizePct}, parallaxPct=${m.parallaxPct}`);
+  check('motion.reducedMotion is true',
+    m.reducedMotion === true, `reducedMotion=${m.reducedMotion}`);
+  // A build with library "none" must declare no motion at all — otherwise
+  // the declaration is a lie by omission.
+  if (m.library === 'none') {
+    check('motion.library "none" means no motion declared (no files, no load-in, no reveals, no parallax)',
+      (Array.isArray(m.files) && m.files.length === 0) && m.heroLoadInMs === 0
+      && m.revealCount === 0 && m.parallaxPct === 0,
+      `files=${m.files?.length ?? '?'}, heroLoadInMs=${m.heroLoadInMs}, revealCount=${m.revealCount}, parallaxPct=${m.parallaxPct}`);
+  }
+  // The reduced-motion guard must exist in the built page, not just in the
+  // declaration. The page sits next to the contract (index.html in the
+  // example directory). A build with no motion at all still carries the
+  // guard — one media query — because hover transitions count as motion.
+  const pagePath = join(dirname(resolve(contractPath)), 'index.html');
+  let pageSrc = '';
+  try { pageSrc = readFileSync(pagePath, 'utf8'); } catch { /* handled below */ }
+  check('built index.html contains a prefers-reduced-motion guard',
+    pageSrc.includes('prefers-reduced-motion'),
+    pageSrc
+      ? (pageSrc.includes('prefers-reduced-motion') ? 'guard present in index.html' : 'index.html read — the guard string is not in it')
+      : `index.html not found next to the contract (${pagePath})`);
+}
+
+// --- sections: every section needs a visualIdea ---
+if (!Array.isArray(c.sections) || c.sections.length < 1) {
+  check('sections is a non-empty array', false);
+} else {
+  c.sections.forEach((s, i) => {
+    const ok = isPlainObject(s) && nonEmptyString(s.name) && nonEmptyString(s.purpose, 3)
+      && nonEmptyString(s.visualIdea, 5);
+    check(`sections[${i}] (${s?.name ?? '?'}) has a named visualIdea`,
+      ok, ok ? `"${s.visualIdea}"` : 'a section with no idea defaults to the card grid — flagged');
+  });
+  // v1.1 — monotony check (owner verdict 10): two sections sharing one
+  // visual idea are the same section twice. Each idea must be distinct.
+  const ideas = c.sections.map((s) => (s?.visualIdea ?? '').trim().toLowerCase()).filter(Boolean);
+  check('sections visualIdea values are all distinct (no repeated idea = no monotony)',
+    new Set(ideas).size === ideas.length,
+    ideas.length ? `${ideas.length} ideas, ${new Set(ideas).size} distinct` : 'no ideas to check');
+}
+
+// --- spacing ---
+if (!isPlainObject(c.spacing)) {
+  check('spacing is an object', false);
+} else {
+  check('spacing.minSideGutterPx >= 16 at <=390px',
+    typeof c.spacing.minSideGutterPx === 'number' && c.spacing.minSideGutterPx >= 16,
+    `minSideGutterPx=${c.spacing.minSideGutterPx}`);
+  check('spacing.maxLineLengthChars is a number <= 90',
+    typeof c.spacing.maxLineLengthChars === 'number' && c.spacing.maxLineLengthChars > 0
+    && c.spacing.maxLineLengthChars <= 90, `maxLineLengthChars=${c.spacing.maxLineLengthChars}`);
+}
+
+// --- imagery ---
+if (!Array.isArray(c.imagery)) {
+  check('imagery is an array', false);
+} else {
+  c.imagery.forEach((img, i) => {
+    check(`imagery[${i}] has source + rights + crop + localFile + loadEvidence`,
+      isPlainObject(img) && ['source', 'rights', 'crop', 'localFile', 'loadEvidence']
+        .every((f) => nonEmptyString(img[f])));
+    // v1.1 — kind must be declared (photo | illustration | svg). The check
+    // verifies honesty, not that a photo exists: an all-SVG build passes
+    // with the gap stated in the open, so the operator sees it at approval.
+    check(`imagery[${i}] declares kind (photo | illustration | svg)`,
+      isPlainObject(img) && ['photo', 'illustration', 'svg'].includes(img.kind),
+      `kind=${img?.kind ?? 'missing'}`);
+  });
+  // Note: an all-SVG build passes the kind check with the gap stated in the
+  // open (kind: svg on every entry). The gap is a commercial fact, not a
+  // contract failure — see archive/docs/baseline-score.md. A photo would be required
+  // for a sellable build, and the operator sees "svg only" at approval time.
+}
+
+// --- interactions ---
+if (!Array.isArray(c.interactions)) {
+  check('interactions is an array', false);
+} else {
+  c.interactions.forEach((it, i) => {
+    check(`interactions[${i}] (${it?.name ?? '?'}) has purpose + expectedBehaviour + reducedMotion`,
+      isPlainObject(it) && nonEmptyString(it.name) && nonEmptyString(it.purpose, 3)
+      && nonEmptyString(it.expectedBehaviour, 3) && nonEmptyString(it.reducedMotion));
+  });
+}
+
+// --- ban list + anti-default ---
+check('banList is a non-empty array', Array.isArray(c.banList) && c.banList.length >= 1,
+  Array.isArray(c.banList) ? `${c.banList.length} bans` : 'not an array');
+if (isPlainObject(c.antiDefault)) {
+  check('antiDefault.genericDefault present (>= 10 chars)', nonEmptyString(c.antiDefault.genericDefault, 10));
+  check('antiDefault.whatChanged present (>= 10 chars)', nonEmptyString(c.antiDefault.whatChanged, 10));
+} else {
+  check('antiDefault is an object', false);
+}
+
+// --- operator approval ---
+if (!isPlainObject(c.operatorApproval)) {
+  check('operatorApproval is an object', false);
+} else {
+  check('operatorApproval.by present', nonEmptyString(c.operatorApproval.by));
+  check('operatorApproval.date is YYYY-MM-DD',
+    typeof c.operatorApproval.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.operatorApproval.date));
+  check('operatorApproval.version present', nonEmptyString(c.operatorApproval.version));
+}
+
+// -------------------------------------------------------------------- verdict
+const failed = checks.filter((x) => !x.ok);
+console.log(`\n${checks.length - failed.length}/${checks.length} checks passed.`);
+if (failed.length) {
+  console.error(`\nCONTRACT FAIL — ${failed.length} check(s) failed. Fix the contract and re-run.`);
+  exitAfterFlush(1);
+} else {
+  console.log('\nCONTRACT PASS — the direction is machine-checkable. The operator approval on this file is the direction approval.');
+}
+} // end of the v1.2 else branch (see the version dispatch above)
