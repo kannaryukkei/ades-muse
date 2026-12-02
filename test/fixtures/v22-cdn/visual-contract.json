@@ -1,0 +1,195 @@
+{
+  "aestheticRisk": "A fixture with no real design could be mistaken for a real build if copied blindly.",
+  "antiDefault": {
+    "genericDefault": "A generic card-grid page with a stock hero image.",
+    "whatChanged": "Nothing — this is a minimal fixture, not a design."
+  },
+  "banList": [
+    "Invented commercial facts"
+  ],
+  "brief": "Synthetic fixture for the v2.2 validator: a minimal valid v2.2 contract whose page loads GSAP and a webfont from a CDN, each with a declared fallback.",
+  "external": {
+    "dependencies": [
+      {
+        "fallback": {
+          "detail": "loads vendor/gsap.min.js when window.gsap is undefined",
+          "kind": "local-file",
+          "localPath": "vendor/gsap.min.js"
+        },
+        "kind": "js",
+        "purpose": "GSAP animation library",
+        "url": "https://cdn.example.com/gsap.min.js"
+      },
+      {
+        "fallback": {
+          "detail": "font stack falls back to system-ui, sans-serif",
+          "kind": "system-font"
+        },
+        "kind": "font",
+        "purpose": "TestFont display font",
+        "url": "https://fonts.googleapis.com/css2?family=TestFont"
+      }
+    ]
+  },
+  "feeling": "Direct and honest — a fixture, not a brand.",
+  "hardestConstraint": "Stay minimal while satisfying every v2.2 check, so each negative control fails on exactly the check it targets.",
+  "hero": {
+    "desktopComposition": "Photo-field hero with a short headline and one demo form below it.",
+    "evidence": "Synthetic fixture — no real hours, no real prices, no real business.",
+    "framing": "full-bleed-photo",
+    "maxElements": 7,
+    "mobileComposition": "Independent composition: photo as a top band, headline and form stacked below it.",
+    "primaryCTA": {
+      "destination": "#pesan",
+      "expectedResult": "Jumps to the demo form (#pesan).",
+      "label": "Booking servis",
+      "placement": "Hero, directly under the evidence line"
+    },
+    "visualAssetPath": "assets/hero.jpg",
+    "visualAssetPurpose": "Satisfies the hero asset existence check in the fixture.",
+    "visualAssetType": "placeholder image",
+    "visualSubject": "Plain placeholder image standing in for a hero photo."
+  },
+  "imagery": [
+    {
+      "assetType": "placeholder image",
+      "crop": "1x1 placeholder",
+      "kind": "photo",
+      "loadEvidence": "Fixture placeholder; the validator checks size > 0 on disk.",
+      "localFile": "assets/hero.jpg",
+      "purpose": "Satisfies the hero asset existence check in the fixture.",
+      "rights": "Fixture-only placeholder; not a real photo.",
+      "role": "hero",
+      "source": "Synthetic 1x1 placeholder JPEG generated for the fixture.",
+      "subject": "Plain placeholder image"
+    }
+  ],
+  "interactions": [
+    {
+      "expectedBehaviour": "The form has a name field and a submit button.",
+      "name": "Demo form",
+      "purpose": "Prove the form exists and submits.",
+      "reducedMotion": "No motion in the form."
+    }
+  ],
+  "loadBearingIdea": "The declared CDN dependencies with working fallbacks are the whole point of this fixture.",
+  "majorDecisions": [
+    {
+      "cost": "The fixture needs a fallback loader and a local GSAP stand-in file.",
+      "decision": "The fixture page loads GSAP from a CDN with a local-file fallback.",
+      "mitigation": "The loader is three lines and the stand-in is a commented placeholder.",
+      "reason": "The fixture exists to prove the CDN-with-fallback gate, so it must use a CDN.",
+      "reasonClass": "original",
+      "rejectedAlternative": "Loading GSAP from local files only, which would not exercise the v2.2 CDN path."
+    },
+    {
+      "cost": "The fixture page carries a font link it does not need for its design.",
+      "decision": "The fixture font is a Google Fonts URL with a system-font fallback.",
+      "mitigation": "The link is labelled as fixture-only in the page and the contract.",
+      "reason": "The font fallback check needs a font dependency to check.",
+      "reasonClass": "original",
+      "rejectedAlternative": "System fonts only, which would not exercise the font fallback check."
+    },
+    {
+      "cost": "The fixture proves the validator, not a design.",
+      "decision": "The fixture contract is minimal — one section, one image, one interaction.",
+      "mitigation": "Nothing to mitigate — proving the validator is the fixture's only job.",
+      "reason": "A minimal contract makes each negative control fail on exactly the check it targets.",
+      "reasonClass": "timeless",
+      "rejectedAlternative": "Copying the full Roda Pagi contract, which would drag in four photos and a full site."
+    }
+  ],
+  "motion": {
+    "files": [
+      "https://cdn.example.com/gsap.min.js"
+    ],
+    "heroLoadInMs": 0,
+    "library": "gsap",
+    "parallaxCentred": true,
+    "parallaxOversizePct": 0,
+    "parallaxPct": 0,
+    "reducedMotion": true,
+    "revealCount": 0
+  },
+  "mustNotDo": "Never claim this fixture is a real business or a real design.",
+  "operatorApproval": {
+    "by": "ADES v2.2 fixture",
+    "date": "2026-12-02",
+    "version": "2.2 fixture"
+  },
+  "palette": {
+    "contrast": [
+      {
+        "background": "#F7F3EC",
+        "backgroundAsRendered": "#F7F3EC",
+        "pass": true,
+        "ratio": 13.32,
+        "size": "normal",
+        "text": "#1E2A2E"
+      }
+    ],
+    "tokens": [
+      {
+        "hex": "#1E2A2E",
+        "name": "ink",
+        "role": "Text and dark field."
+      },
+      {
+        "hex": "#F7F3EC",
+        "name": "paper",
+        "role": "Light field."
+      }
+    ]
+  },
+  "precommitmentPredictions": [
+    {
+      "claim": "A reader of the fixture page can tell within seconds that it is a test fixture, not a business.",
+      "dimension": "perception",
+      "passSignal": "The page says 'synthetic fixture' in its first paragraph. STATUS: VERIFIED — the sentence is in index.html.",
+      "viewport": "1440px desktop, first viewport"
+    },
+    {
+      "claim": "At 390px the fixture page has zero horizontal overflow.",
+      "dimension": "responsive",
+      "passSignal": "A 390px render shows scrollWidth equal to innerWidth. STATUS: NOT VERIFIED — no rendered QA run exists for this fixture; the claim is shape-only here.",
+      "viewport": "390x844 mobile"
+    }
+  ],
+  "primaryAction": "Submit the demo form.",
+  "project": "ADES v2.2 CDN fixture — synthetic, not a real business",
+  "schemaVersion": 2.2,
+  "sections": [
+    {
+      "name": "Hero",
+      "purpose": "State the offer in one glance.",
+      "visualIdea": "Photo-field hero with a short headline and one form."
+    }
+  ],
+  "signatureElement": "The CDN fallback loader itself.",
+  "spacing": {
+    "maxLineLengthChars": 68,
+    "minSideGutterPx": 20
+  },
+  "stance": {
+    "against": "Pretending to be a real business.",
+    "for": "Proving the v2.2 gates.",
+    "sourceTruth": "A fixture must prove the gate it tests, nothing more.",
+    "sourceTruthEvidence": "INFERRED"
+  },
+  "text": {
+    "maxWordsPerSection": 160
+  },
+  "thesis": "A minimal page that proves the CDN-with-fallback rule: every external dependency is declared, and the page still works when the CDN is blocked.",
+  "type": {
+    "bodyMinPx": 17,
+    "families": [
+      "system-ui"
+    ],
+    "labelMinPx": 12,
+    "scale": {
+      "basePx": 17,
+      "ratio": 1.25
+    }
+  },
+  "visitorJob": "See that the page works with and without its CDN dependencies."
+}

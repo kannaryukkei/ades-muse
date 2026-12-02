@@ -1,5 +1,9 @@
 # Changelog
 
+## Restructure — 2026-12-02 (no system change)
+
+**What moved, nothing changed:** the repo is tidied so the live surface is only what a new project needs. Frozen history moved to `archive/` (frozen schemas v1.2–v2.2, the old execution companion — its design discipline, motion planning, library-selection, and critique aids folded into `ADES.md` — the v2.1/v2.2 validator-design docs, the v2.1 commercial-QA doc, the two 2026-12-02 decision records, the Kedai Roti demo contract + QA, the skipped A/B test and its blind-scoring kit, the demo baseline re-score). Archived files are byte-identical to their main originals; do not edit them, do not build from them. The duplicate test directories merged into a single `test/` (the full suite is still 90 tests; the unreferenced fixture `index.html` was dropped). `npm test` now runs `node --test test/*.test.mjs` so the v22-cdn fixture's GSAP stand-in under `test/` is not executed as a test. `README.md` is rewritten as the front door (run-it-anywhere first, live repo map only). `gpt/ADES-MUSE-GPT.md` gains the who-runs-what rule: terminal + node is the operator's job — the AI writes the exact command, one step at a time, and never runs terminal or node itself, and stays in scope while building a website for ADES. v2.3 stays canonical (30 fields, 322 checks); no gate, approval, or workflow rule changed.
+
 ## v2.3.0 — 2026-12-02
 
 **Why:** Pangkas Senja passed every v2.2 gate (contract 260/260, commercial 13/13, form 5/5, contrast 92/92) and the owner scored it 5/10 against Arunika Barbershop's 8/10 — "AI slop", no aspect won (verdict #11, `data/verdicts.md`). The v2.2 gates measure absence of defects; the owner measures presence of quality. v2.3 encodes the 7 lessons from the Arunika teardown as machine-checkable contract fields and render gates. A green v2.3 suite is necessary, not sufficient — the owner verdict is still binding and the rubric is still capped at verdict + 1.

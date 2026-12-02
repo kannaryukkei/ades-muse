@@ -1,4 +1,4 @@
 node_modules/
 .DS_Store
 reference-intelligence/
-tests/fixtures/qa-site/qa/
+test/fixtures/qa-site/qa/
