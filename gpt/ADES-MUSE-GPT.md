@@ -32,7 +32,7 @@ No direction, no build. If the direction is the default with a different adjecti
 
 Write the contract **before** any code. One page. Every line below is required. The operator (the human) approves this contract before you build — **stop and wait for approval**. Silence is not approval.
 
-Schema versions (2026-12-02): v2.2 is canonical for new projects (28 required fields; the machine validator runs 245 checks; rendered commercial QA runs 13 checks, including check 7 — the hero must render the asset the contract declares). v2.1 and v1.2 stay supported/frozen — do not write a new v2.1 or v1.2 contract. v2 is draft/experimental — do not write a v2 contract. The CTA's canonical location in v2.2 is `hero.primaryCTA` — see CTA below. There is no top-level `cta` object: a contract carrying one fails validation. **External dependencies (v2.2, owner decision 2026-12-02): any CDN is allowed, but EVERY external dependency must be declared in the contract's `external.dependencies` with a fallback — see EXTERNAL below. A build that dies when its CDN dies fails.**
+Schema versions (2026-12-02): **v2.3 is canonical for new projects** (30 required fields; the machine validator runs 322 checks; rendered commercial QA runs 19 checks — the 13 old ones plus 6 new v2.3 checks, 7–12, listed in Step 5). v2.2, v2.1 and v1.2 stay supported/frozen — do not write a new v2.2, v2.1 or v1.2 contract. v2 is draft/experimental — do not write a v2 contract. v2.3 exists because a build can pass every v2.2 gate and still read as generic AI output (the owner scored one 5/10 that was 260/260 on contract and 13/13 on commercial). The new fields below encode presence of quality, not just absence of defects — a green v2.3 suite is necessary, not sufficient; the owner's verdict is still binding. The CTA's canonical location in v2.3 is `hero.primaryCTA` — see CTA below. There is no top-level `cta` object: a contract carrying one fails validation. **External dependencies (owner decision 2026-12-02, unchanged in v2.3): any CDN is allowed, but EVERY external dependency must be declared in the contract's `external.dependencies` with a fallback — see EXTERNAL below. A build that dies when its CDN dies fails.**
 
 ```
 THESIS:          (one sentence — Step 2)
@@ -52,6 +52,10 @@ If a pair fails, change the colours, not the threshold.
 
 TYPE — at most 2 families. Body >= 15px, smallest label >= 11px.
 Type scale as numbers (base px × ratio, as clamp() values).
+Three gears, not two: DISPLAY (the H1 and section H2s, weight >= 800 —
+the H1 is the loudest element on the page), LABEL (kickers and eyebrows,
+UPPERCASE with tracking >= 0.12em, in every section), BODY (everything
+else). A site with two weights and no label gear reads flat.
 
 HERO — framing (one of: full-bleed-photo / immersive-image /
 editorial-asymmetric / text-led / interaction-led). Desktop composition
@@ -66,10 +70,18 @@ MAX ELEMENTS — a crowding budget for the hero (1–10 visible
 block-level elements). The hero must not be crowded.
 CTA — `hero.primaryCTA`: label (the text as rendered) + destination (anchor or URL — it must exist in the built page) + expectedResult (what happens when the visitor clicks it) + placement (in the hero or directly under it). There is no top-level `cta` object — a contract that still carries one fails validation, with a migration hint. The hero is the first impression and determines
 50% of it; a primary action that only appears below the fold fails.
+H1 LINES (v2.3) — the H1 as >= 2 benefit lines (verb + outcome, one per
+line — e.g. "POTONG RAPI." / "TANPA ANTRE." / "HARGA JELAS."). A mood
+sentence is not a benefit line. One line is highlighted: name its index
+and its colour (a palette token). The primary CTA gets its own colour —
+a palette token whose role contains "action", DIFFERENT from the
+highlight colour. Above the H1, a live-status line (e.g. "Buka hari ini ·
+10.00–21.00"). Below the hero, a handoff element (marquee or ticker)
+that hands the hero off to motion — a hero that ends dead fails.
 TEXT CAP — maximum visible words in any one section (20–300). Too
 much text makes visitors scroll mindlessly past crowded content.
 
-MOTION (v2.2) — a motion budget, written before any code. If the site
+MOTION (v2.3) — a motion budget, written before any code. If the site
 has no motion at all, say so (library: none) and declare zeros
 everywhere — a "none" that hides motion is a lie by omission.
 - LIBRARY — one of: gsap (local files, or a CDN URL declared in
@@ -100,12 +112,23 @@ everywhere — a "none" that hides motion is a lie by omission.
   here, and put the guard in the code (a media query and, for JS
   motion, an early return). A contract that declares reduced motion
   without the guard in the code fails.
+- SPRING + DENSITY (v2.3) — your easing must carry a spring signature:
+  at least one cubic-bezier whose 2nd control value is > 1 (overshoot).
+  The CSS must contain >= 10 `:hover` rules and >= 10 `transition`
+  rules — count them, do not estimate. Name ONE persistent motion
+  element (something that keeps moving without scrolling — a marquee,
+  a ticker, a looping element) and ONE stateful widget (a control whose
+  state visibly changes when used — a native <select> is not a widget;
+  a booking grid, an accordion, a tab set is). One motion idea repeated
+  everywhere is not motion density.
 Check your own motion by reading your code: files local or declared
 CDN with a fallback, load-in duration from the code, guard string
 present, parallax centred with oversize covering it, reveal count by
-counting class="reveal".
+counting class="reveal", hover/transition counts from the CSS, spring
+easing from the easing tokens, persistent motion and stateful widget by
+using them.
 
-EXTERNAL (v2.2, required) — every external dependency the build loads,
+EXTERNAL (required — unchanged from v2.2) — every external dependency the build loads,
 with its fallback. Any CDN/host is allowed; an undeclared external
 fails, a declaration without a working fallback fails.
 - For each dependency: the full URL exactly as referenced in the page,
@@ -129,6 +152,31 @@ Card grids are banned unless the contract justifies one. Every
 section's visual idea must be DIFFERENT from every other section's
 — two sections sharing one idea is monotony, and monotony kills:
 even a good hero cannot save a monotonous site.
+Every section also carries (v2.3): a KICKER (uppercase label line,
+tracking >= 0.12em) + H2 + SUB (one line under the H2) — a section
+with no kicker fails; a LAYOUT PATTERN, one of: price-board,
+card-grid, option-widget, steps, gallery, timetable, form,
+testimonials, faq, cta-band, marquee, reference-grid,
+editorial-split, single-column, process, hero — and no two ADJACENT
+sections may share a pattern; at least 3 distinct COMPONENTS (badge,
+divider, stat, floating card, ...); and a MAX EMPTY-FIELD RATIO
+(0–0.6) — a section that is mostly empty bone fails.
+
+PROOF (v2.3) — honest proof, never invented proof. Name at least one
+real NAMED PERSON from the brief (name + specialty — the barber, the
+mechanic, the baker; first names only if that is all the brief gives).
+A GALLERY of >= 4 captioned real photos (rights from the brief or
+licensed). An FAQ of >= 4 entries answering real objections from the
+brief. A PROCESS section (one of your sections, by name) that shows
+how the work happens. If the brief gives you no names, no photos and
+no facts to answer, say so and mark the proof NOT VERIFIED — do not
+invent a testimonial, a name, or a review to fill the gap. A build
+with no proof reads as a template.
+
+RHYTHM (v2.3) — one JOLT in the middle third of the page: a marquee,
+a dark slab, or a gallery band that breaks the rhythm. Three
+same-feeling sections in a row is monotony, and the jolt is the thing
+that stops it. Name the jolt's kind and the section it lives in.
 
 IMAGERY — for each image: source, rights, kind (photo /
 illustration / svg), and how you know it loads. Real photos need
@@ -162,6 +210,7 @@ Open the built file in your browser/viewer and check it live. A code read is not
 
 - **Widths:** 320, 390, 768, 1024, 1280, 1440, 1920. At each: horizontal overflow (inner vs scroll width), console errors, failed requests, external requests (recorded, not a failure — a FAILED external request still fails).
 - **Blocked-external render:** reload the page at 1440 and 390 with every http(s) request aborted (the CDN dies). The hero must stay visible, the form (if any) usable, with no page errors and no overflow. A site that dies when its CDN dies FAILS — this is the proof the declared fallbacks work.
+- **Presence-of-quality gates (v2.3):** the checks above prove absence of defects; these prove presence of quality. Measure them from the render, not from your contract: count the `:hover` and `transition` rules in the built CSS (>= 10 each); confirm a spring easing (a cubic-bezier with 2nd control value > 1) is actually used; confirm the persistent motion element keeps moving and the stateful widget changes state when used; every section has a kicker (uppercase, tracking >= 0.12em), an H2 and a sub; no two adjacent sections share a layout pattern; every section has >= 3 distinct components and its empty-field ratio is <= what the contract allows; the H1 renders at weight >= 800. Commercial checks 7–12: the H1 benefit lines render (>= 2 lines), the highlighted line renders in its declared colour, the live status renders with an animated indicator, the primary CTA background is the declared action colour (and not the highlight colour), the handoff renders below the hero, and the proof renders (named people, captioned gallery >= the declared minimum, FAQ >= the declared minimum, process section present). If a v2.3 field is missing from the contract, record a declaration MAJOR and still run the measured check against the v2.3 default (10/10 hover-transition, 800 weight, 0.12em tracking, 0.5 empty-field ratio, 3 components) — a silent contract must not hide a thin render.
 - **Contrast:** measure every text colour against its background **as rendered** (see Step 3). List passes and failures with ratios.
 - **Layout:** side gutter at 390px (>= 16px for brand, kicker, H1), overlapping text, touch targets >= 44px, line length.
 - **Form/interactions:** drive them with real inputs. Empty submit (expect a visible error, never silence), invalid input, the edge state the brief implies (closed day, deadline, invalid time), multi-item totals (compute them by hand and compare).
@@ -172,7 +221,7 @@ Write the findings with severity: CRITICAL (broken, contradictory, or illegible)
 
 ## Step 6 — Fresh-context critique
 
-After the build and QA, re-read your own renders as if you had never seen the project, with one lens (the operator picks it, or use this default: **composition + hierarchy + typography + spacing**). Judge only what the renders show. Be blunt: a clean bill of health is only useful if it is earned. List defects with severity, section, and width. Do not score the system — only the rendered website.
+After the build and QA, re-read your own renders as if you had never seen the project. The lens (v2.3): **would you remember this tomorrow?** — then a forced per-aspect comparison against the strongest real site in the category (hero, section rhythm, typography, micro-interaction, proof): name a winner per aspect, never a blanket verdict. Render on a real network so type judgments are on the real fonts, not the fallback. Judge only what the renders show. Be blunt: a clean bill of health is only useful if it is earned — and neatness is not quality: a neat, clean, defect-free build can still be generic, and if it is, say so. (A fresh-context critique was once fooled by neatness into calling the weaker build the winner on three aspects; the owner's verdict said none. Do not repeat that.) List defects with severity, section, and width. Do not score the system — only the rendered website.
 
 ## Step 7 — Handover
 
