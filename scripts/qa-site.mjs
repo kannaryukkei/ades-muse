@@ -1166,8 +1166,8 @@ async function driveForm(page) {
     // "confirmation" on every submit, including empty ones — false positive.
     const form = document.querySelector('form');
     if (!form) return null;
-    // Indonesian confirmation ids/classes, ported 2026-12-02 from the retired
-    // gpt/eval/qa-site-roda-pagi.mjs copy (an id="konfirmasi" was invisible
+    // Indonesian confirmation ids/classes, ported 2026-12-02 from a retired
+    // eval-kit copy (kit now in archive/gpt/eval/); an id="konfirmasi" was invisible
     // to the confirm/ringkasan/summary matcher and mis-scored correct builds).
     for (const el of form.querySelectorAll('[id*="confirm"], [id*="konfirm"], [id*="berhasil"], [id*="sukses"], [id*="ringkasan"], [id*="summary"], [class*="konfirm"], [class*="berhasil"], [role="status"]')) {
       if (el.id && /statuspill|pill/i.test(el.id)) continue;
