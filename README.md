@@ -22,7 +22,7 @@ Nothing else is mandatory. Everything else is optional, or removed.
 | # | Component | What it is | Where it lives |
 |---|---|---|---|
 | 1 | Brief + intake | One form: business, audience, goals, primary visitor task, scope, factual sources, brand inputs, constraints, asset rights, unverified facts, five-line summary, decision/approval log | `PROJECT_BRIEF.md` |
-| 2 | Visual Contract | Versioned contract: v1.2 remains supported; v2 adds source truth, stance, load-bearing idea, major decisions with costs/mitigations, and falsifiable pre-render predictions; v2.1 merges the two (27 required fields, 238 validator checks); v2.2 is canonical for new projects (28 required fields, 245 validator checks — adds the required `external` object: any CDN allowed, every external dependency declared with a fallback) | `schemas/visual-contract.schema.json` (v1.2), `schemas/visual-contract-v2.schema.json` (v2), `schemas/visual-contract-v2.1.schema.json` (v2.1), `schemas/visual-contract-v2.2.schema.json` (v2.2), written per project as `visual-contract.json` |
+| 2 | Visual Contract | Versioned contract: v1.2 remains supported; v2 adds source truth, stance, load-bearing idea, major decisions with costs/mitigations, and falsifiable pre-render predictions; v2.1 merges the two (27 required fields, 238 validator checks); v2.2 added the required `external` object (28 required fields, 245 validator checks): any CDN allowed, every external dependency declared with a fallback; **v2.3 is canonical for new projects (30 required fields, 322 validator checks — adds the presence-of-quality fields: benefit-led hero, kickers, three-gear type, honest proof, micro-interaction budget, mid-page jolt)** | `schemas/visual-contract.schema.json` (v1.2), `schemas/visual-contract-v2.schema.json` (v2), `schemas/visual-contract-v2.1.schema.json` (v2.1), `schemas/visual-contract-v2.2.schema.json` (v2.2), `schemas/visual-contract-v2.3.schema.json` (v2.3), written per project as `visual-contract.json` |
 | 3 | One builder | A single agent, one context, building from the contract | The operator's AI of choice — not a file in this repo |
 | 4 | Reference inspector | Playwright tooling that opens real reference sites in a real browser and captures screenshots + DOM facts, with observation, interpretation, and design implications kept in separate layers | `scripts/reference-inspector.mjs` |
 | 5 | Rendered QA | Playwright + axe-core checks of the built site at seven widths (320–1920), contrast from computed styles, layout rules from computed geometry, golden + aria snapshots, and a functional edge-state driver | `scripts/qa-site.mjs`, `scripts/qa-creative-contract.mjs` |
@@ -30,6 +30,10 @@ Nothing else is mandatory. Everything else is optional, or removed.
 | 7 | Handover packet | Runbook, ownership, access, costs, risks, and an explicit NOT VERIFIED list | A process step in `ADES.md` |
 
 Optional, never mandatory: a divergent-exploration track (three rendered concepts, judged side by side), a complex/backend track (same-task stack spikes, dynamic-service harnesses), a panel/jury for high-stakes work, a curated component vocabulary. The default path never pays for the optional tracks.
+
+## What's new in v2.3
+
+v2.3 adds **presence-of-quality gates**: the contract now declares what a good render must contain (benefit-led H1 with a highlight and a live status, an action colour distinct from the accent, a handoff below the hero, kickers on every section, a three-gear type system, honest proof, a micro-interaction budget counted from the CSS, a jolt in the middle of the page), and the render QA measures each of those in the render. It exists because Pangkas Senja passed every v2.2 gate and scored 5/10 — the old gates measured absence of defects, not presence of quality. Validate a v2.3 contract with `npm run qa:v23 -- <path/to/visual-contract.json>` (322 checks on a valid contract); run the render gates with `npm run qa:site -- --v23` and `npm run qa:commercial -- --v23` (or a contract with `schemaVersion: 2.3`). A green v2.3 suite is necessary, not sufficient — the owner verdict is still binding. v2.3 is canonical for new projects; v2.2, v2.1, and v1.2 stay supported/frozen. `gpt/ADES-MUSE-GPT.md` is not yet updated for v2.3 (follow-up).
 
 ## Quickstart — run a project in 5 steps
 
@@ -73,12 +77,16 @@ docs/ades-playbook.md                  — portable execution playbook: design d
 data/repo-library.json                 — curated machine-readable repo/tool library; select by need, verify before reuse
 PROJECT_BRIEF.md                       — brief + intake template
 LICENSE                                — MIT
-package.json                           — scripts: qa, qa:contract, qa:site, qa:commercial, refs, test
-CHANGELOG.md                           — version history (v2.2.0: any CDN allowed with a declared fallback)
-schemas/visual-contract.schema.json    — Visual Contract schema v1.2
+package.json                           — scripts: qa, qa:contract, qa:v23, qa:site, qa:commercial, refs, test
+CHANGELOG.md                           — version history (v2.3.0: presence-of-quality gates)
+schemas/visual-contract.schema.json    — Visual Contract schema v1.2 (frozen)
+schemas/visual-contract-v2.3.schema.json — Visual Contract schema v2.3 (presence of quality; 30 required fields)
 scripts/qa-creative-contract.mjs       — validates a contract JSON (no extra deps)
-scripts/qa-site.mjs                    — Playwright QA for a built site (incl. the v2.2 blocked-external run: the page re-loaded with every http(s) request aborted)
-scripts/qa-commercial.mjs              — rendered commercial QA: hero evidence, hero budget, text cap, CTA, hero visual
+scripts/qa-creative-contract-v2.3.mjs  — v2.3 validator: 322 checks on a valid v2.3 contract (`npm run qa:v23`)
+scripts/v23-measure.mjs                — 8 pure measurement helpers behind the v2.3 render gates
+scripts/qa-site.mjs                    — Playwright QA for a built site (incl. the v2.2 blocked-external run: the page re-loaded with every http(s) request aborted; v2.3 gates with `--v23`)
+scripts/qa-commercial.mjs              — rendered commercial QA: hero evidence, hero budget, text cap, CTA, hero visual (+ v2.3 checks 7–12 with `--v23`)
+test/                                  — v2.3 validator + render-gate tests (12 + 17) with fixtures
 scripts/reference-inspector.mjs        — Playwright reference capture (bounded)
 docs/what-ten-looks-like.md            — what 10/10 looks like, per dimension
 docs/reference-library.md              — 20 real sites, opened live: steal / avoid / ban per site; + Appendix 2026-12-02: 80-resource designer index (TikTok @ux_dose, names only, NOT VERIFIED live)
@@ -89,7 +97,7 @@ gpt/CRITIQUE-GPT.md                    — independent-critic prompt: judge the 
 gpt/eval/                              — blind-scoring kit for the Roda Pagi test (Sunday-patched QA + keyboard/fact checks + sealed-key runner)
 docs/sellable-bar.md                   — the sellable bar: 5 checks + the cap rule (owner verdict + 1)
 docs/baseline-score.md                 — the demo re-scored against the sellable bar (rubric 6.23, reportable 4/10)
-data/verdicts.md                       — owner pairwise verdicts: 10 pairs, 10 recorded + synthesis
+data/verdicts.md                       — owner pairwise verdicts: 11 pairs, 11 recorded + synthesis
 examples/kedai-roti-arunika/           — demo project: visual-contract.json, index.html, qa/
 examples/roda-pagi/                    — v2.2 proof build (Fase 4.1 + motion pass): fictional bike workshop, closed Sunday, 4 licensed real photos, visual-contract.json, index.html, assets/, vendor/ (local GSAP), qa/ — run with `npm run qa:roda-pagi`
 ```
@@ -100,7 +108,7 @@ examples/roda-pagi/                    — v2.2 proof build (Fase 4.1 + motion p
 
 **It is currently dormant: the account's GitHub Actions billing is unpaid and the free minutes are exhausted, so runs fail on billing, not on code.** The workflow file stays as the record of what CI would run. Nothing in this repo promises a green Actions run.
 
-The canonical gate is local — run `npm test` (61/61) and `npm run qa:roda-pagi` on your own machine. A passing test suite is not a releasable site (see "Evidence vocabulary" above); a green local QA run is.
+The canonical gate is local — run `npm test` (90/90) and `npm run qa:roda-pagi` on your own machine. A passing test suite is not a releasable site (see "Evidence vocabulary" above); a green local QA run is.
 
 ## Using ADES-Muse on GPT (or any chat AI)
 
