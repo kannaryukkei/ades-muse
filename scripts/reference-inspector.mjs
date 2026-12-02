@@ -178,7 +178,7 @@ async function main() {
   try {
     ({ chromium } = await import('playwright'));
   } catch (err) {
-    fail(`Playwright not installed: ${err.message} — run: npm install`);
+    fail(`Playwright not installed: ${err.message} — run: npm.cmd install`);
   }
 
   const results = [];
@@ -186,7 +186,7 @@ async function main() {
   try {
     browser = await chromium.launch();
   } catch (err) {
-    fail(`Chromium could not launch: ${err.message.split('\n')[0]} — run: npx playwright install chromium`);
+    fail(`Chromium could not launch: ${err.message.split('\n')[0]} — run: npx.cmd playwright install chromium`);
   }
 
   for (const raw of urls) {

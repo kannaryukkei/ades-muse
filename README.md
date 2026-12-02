@@ -15,11 +15,13 @@ v2.3 is canonical for new projects: the Visual Contract has 30 required fields a
 
 ## Run it locally (this repo)
 
-1. Clone and install: `git clone https://github.com/kannaryukkei/ades-muse.git && cd ades-muse && npm ci` (Node 24; no other accounts, keys, or services).
+**Windows PowerShell:** run npm and npx as `npm.cmd` and `npx.cmd` (including `npx.cmd playwright install chromium`) — PowerShell otherwise resolves `npm.ps1` and may refuse it under the script execution policy; `npm.cmd` sidesteps that entirely. On macOS/Linux, plain `npm` / `npx` is fine. Give one command per line — Windows PowerShell 5.1 does not support `&&` chains.
+
+1. Clone and install: `git clone https://github.com/kannaryukkei/ades-muse.git`, then `cd ades-muse`, then `npm.cmd ci` (Node 24; no other accounts, keys, or services).
 2. Write the brief: copy `PROJECT_BRIEF.md`, fill it in, get the operator's approval. Nothing is built before it.
-3. Research and write the contract: inspect at least three live reference sites with `npm run refs`, write the one-page Visual Contract (`schemas/visual-contract-v2.3.schema.json`), get the operator's approval.
-4. Build: consult `data/repo-library.json` only when a base solves a real need; verify licences before reuse. One agent, one context, one build. Check the contract first: `npm run qa:contract`.
-5. Render, verify, verdict: `npm run qa:roda-pagi` for the proof build (`npm run qa` runs the same chain) — fix evidenced defects (at most two correction rounds), take the fresh-context critique, and let the operator inspect the render at 1440 and 390 and give the verdict.
+3. Research and write the contract: inspect at least three live reference sites with `npm.cmd run refs`, write the one-page Visual Contract (`schemas/visual-contract-v2.3.schema.json`), get the operator's approval.
+4. Build: consult `data/repo-library.json` only when a base solves a real need; verify licences before reuse. One agent, one context, one build. Check the contract first: `npm.cmd run qa:contract`.
+5. Render, verify, verdict: `npm.cmd run qa:roda-pagi` for the proof build (`npm.cmd run qa` runs the same chain) — fix evidenced defects (at most two correction rounds), take the fresh-context critique, and let the operator inspect the render at 1440 and 390 and give the verdict.
 
 `ADES.md` is the canonical workflow and approval authority — start there. The operator reads three artefacts and nothing else: the brief, the contract, and the render.
 
@@ -66,12 +68,12 @@ data/verdicts.md                       — owner pairwise verdicts: 11 pairs + s
 docs/reference-library.md              — 20 real sites, opened live: steal / avoid / ban per site; + Appendix: 80-resource designer index (names only, NOT VERIFIED live)
 docs/sellable-bar.md                   — the sellable bar: 5 checks + the cap rule (owner verdict + 1)
 docs/what-ten-looks-like.md            — what 10/10 looks like, per dimension
-examples/roda-pagi/                    — v2.2 proof build: fictional bike workshop, closed Sunday, 4 licensed real photos, visual-contract.json, index.html, assets/, vendor/ (local GSAP), qa/ — run with `npm run qa:roda-pagi`
+examples/roda-pagi/                    — v2.2 proof build: fictional bike workshop, closed Sunday, 4 licensed real photos, visual-contract.json, index.html, assets/, vendor/ (local GSAP), qa/ — run with `npm.cmd run qa:roda-pagi`
 gpt/ADES-MUSE-GPT.md                   — the whole system in one file, written to be run by an AI in a chat (ChatGPT, Claude, …)
 gpt/CRITIQUE-GPT.md                    — independent-critic prompt: judge a build blind, without the pack or the self-score
 schemas/visual-contract-v2.3.schema.json — Visual Contract schema v2.3 (canonical; 30 required fields)
 scripts/qa-creative-contract.mjs       — validates a contract JSON (v1.2 / v2 / v2.1 / v2.2 branches; no extra deps)
-scripts/qa-creative-contract-v2.3.mjs  — v2.3 validator: 322 checks on a valid v2.3 contract (`npm run qa:v23`)
+scripts/qa-creative-contract-v2.3.mjs  — v2.3 validator: 322 checks on a valid v2.3 contract (`npm.cmd run qa:v23`)
 scripts/v23-measure.mjs                — 8 pure measurement helpers behind the v2.3 render gates
 scripts/qa-site.mjs                    — Playwright QA for a built site (incl. the blocked-external run; v2.3 gates with `--v23`)
 scripts/qa-commercial.mjs              — rendered commercial QA: hero evidence, hero budget, text cap, CTA, hero visual (+ v2.3 checks 7–12 with `--v23`)
@@ -87,7 +89,7 @@ Frozen history lives in `archive/` — do not edit it, do not build from it. It 
 
 ## Continuous integration (currently dormant)
 
-`.github/workflows/ades-quality.yml` runs `npm ci`, `npm test`, installs Chromium, and runs `npm run qa:roda-pagi` on push/PR to main. **It is currently dormant: the account's GitHub Actions billing is unpaid and the free minutes are exhausted, so runs fail on billing, not on code.** The workflow file stays as the record of what CI would run. Nothing in this repo promises a green Actions run. The canonical gate is local — run `npm test` (90/90) and `npm run qa:roda-pagi` on your own machine.
+`.github/workflows/ades-quality.yml` runs `npm ci`, `npm test`, installs Chromium, and runs `npm run qa:roda-pagi` on push/PR to main. **It is currently dormant: the account's GitHub Actions billing is unpaid and the free minutes are exhausted, so runs fail on billing, not on code.** The workflow file stays as the record of what CI would run. Nothing in this repo promises a green Actions run. The canonical gate is local — run `npm.cmd test` (90/90) and `npm.cmd run qa:roda-pagi` on your own machine.
 
 ## Honest limits
 
