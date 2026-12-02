@@ -243,7 +243,7 @@ function validateV2(c) {
 // (hero evidence / visualSubject / crowding budget, text cap, full motion
 // budget, distinct section ideas, kind). The CTA lives at hero.primaryCTA
 // only — a top-level `cta` is a half-migrated v1.2 leftover and fails loudly.
-// Spec: docs/v2.1/validator-design.md. Draft: check-v21.mjs (237 checks);
+// Spec: archive/docs/v2.1/validator-design.md. Draft: check-v21.mjs (237 checks);
 // this merge adds the design's P4 (palette.contrastNote), which the draft
 // omitted, so the merged function runs 238 checks on the migrated Roda Pagi
 // contract. Check names are the draft's verbatim, so the negative controls
@@ -542,7 +542,7 @@ function validateV2_1(c) {
 // new `external` section checks every declared dependency has a verifiable
 // fallback, every external URL in the built page is declared, and no
 // declaration is a phantom. The v1.2 / v2 / v2.1 branches are untouched.
-// Design: DESIGN-v22.md (docs/v2.2/validator-design.md in the repo).
+// Design: DESIGN-v22.md (archive/docs/v2.2/validator-design.md in the repo).
 function validateV2_2(c) {
   const REQUIRED_V22 = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
     'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',
@@ -1538,7 +1538,7 @@ if (!Array.isArray(c.imagery)) {
   });
   // Note: an all-SVG build passes the kind check with the gap stated in the
   // open (kind: svg on every entry). The gap is a commercial fact, not a
-  // contract failure — see docs/baseline-score.md. A photo would be required
+  // contract failure — see archive/docs/baseline-score.md. A photo would be required
   // for a sellable build, and the operator sees "svg only" at approval time.
 }
 
