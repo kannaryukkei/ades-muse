@@ -15,7 +15,7 @@ ADES-Muse has 7 mandatory components. This Playbook maps onto them; nothing here
 | 3. One builder | The operator's AI of choice | §3 — the repo library: what the builder may draw on, and the licence rule before reuse |
 | 4. Reference inspector | `scripts/reference-inspector.mjs` | §4 — how to use references: what to steal, avoid, and ban |
 | 5. Rendered QA | `scripts/qa-site.mjs`, `scripts/qa-commercial.mjs`, `scripts/qa-creative-contract.mjs` | §5 — the QA checklist in Playwright terms, plus the two-round correction limit |
-| 6. Fresh-context critique | A process step in `ADES.md` | §5 — the anti-slop double pass (Impeccable, then hallmark) as critique lenses |
+| 6. Fresh-context critique | A process step in `ADES.md` | §5 — the anti-slop passes: the unslop 9-pass redline during build, then Impeccable, then hallmark as critique lenses |
 | 7. Handover packet | A process step in `ADES.md` | §6 — the handover contents and the NOT VERIFIED rule |
 
 The ADES-Muse workflow is Step 1 Brief → Step 2 Look at real websites → Step 3 One direction → Step 4 Visual Contract → Step 5 Build → Step 6 Render and verify → Step 7 Handover. Release needs the operator's scored verdict of **7 or higher** ("would I show this to a paying client?"), recorded in the handover packet. Public release is a separate, explicit authorisation.
@@ -75,7 +75,7 @@ Every project writes its own ban list (from rendered references and the anti-def
 
 ## 3. Repo library — start from a proven base
 
-Do not start from a blank page when a maintained base fits. The machine-readable library is `data/repo-library.json` (21 Core entries, stars verified 2026-12-02). It contains only repos whose pattern, component, or check directly changes the built website or its QA verdict. Repos that only support the process, only promote the finished site, or could not be verified are excluded — they are not listed here. Read the library before choosing a stack. Star counts are a snapshot on the verification date, not permanent facts.
+Do not start from a blank page when a maintained base fits. The machine-readable library is `data/repo-library.json` (22 Core entries, stars verified 2026-12-02; unslop verified 2026-12-03). It contains only repos whose pattern, component, or check directly changes the built website or its QA verdict. Repos that only support the process, only promote the finished site, or could not be verified are excluded — they are not listed here. Read the library before choosing a stack. Star counts are a snapshot on the verification date, not permanent facts.
 
 ### 3.1 Core library — select by need, not as a bundle
 
@@ -97,7 +97,7 @@ The Core label means an entry is eligible for use when its stated need exists; i
 5. Check maintenance. Prefer repos still updated with an active community.
 6. Do not add a dependency without a need. Every new library is load cost and maintenance cost.
 
-Special cases recorded in the library: Firecrawl is AGPL-3.0 — never copy its core into a client project; use the official API / MIT-licensed MCP server instead. react-bits has a **NOT VERIFIED** licence — pattern/inspiration only until the licence is checked.
+Special cases recorded in the library: Firecrawl is AGPL-3.0 — never copy its core into a client project; use the official API / MIT-licensed MCP server instead. react-bits has a **NOT VERIFIED** licence — pattern/inspiration only until the licence is checked. unslop is CC BY 4.0 — credit Damir Sokolovsky (@heydamir) + link back in any adaptation; no paid image generation, no Higgsfield.
 
 ### 3.4 Honesty about what actually runs
 
@@ -111,7 +111,7 @@ A URL is not render evidence. A reference that was not rendered is a reference t
 
 Helpers from the library: Firecrawl extracts reference content to clean markdown for analysis (never to copy it); screenshot-to-code reads a reference's visual structure as a starting point for analysis — with the binding copyright warning never to copy the reference's identity or design. The ban list comes out of this step and goes into the Visual Contract.
 
-Then write **one** direction (Step 3): a thesis in one sentence, visual identity, composition (a named hero treatment and one visual idea per major section), image approach, responsive approach, and interaction approach. Run the **anti-default review** on the draft: what would the model produce for a similar generic prompt? If the draft overlaps with that generic answer, revise it and write down what changed. Name **one justified aesthetic risk** and **one signature element** — one of each, both in the contract. Inputs for direction: UI UX Pro Max (tokens), Impeccable (design vocabulary), TasteSkill (art direction from reference images). The contract is written in `visual-contract.json` against the schema matching its `schemaVersion`: v1.2 uses `schemas/visual-contract.schema.json`; v2 uses `schemas/visual-contract-v2.schema.json`. `scripts/qa-creative-contract.mjs` dispatches by version and `npm run qa:contract` checks either format before anyone builds from it.
+Then write **one** direction (Step 3): a thesis in one sentence, visual identity, composition (a named hero treatment and one visual idea per major section), image approach, responsive approach, and interaction approach. Run the **anti-default review** on the draft: what would the model produce for a similar generic prompt? If the draft overlaps with that generic answer, revise it and write down what changed. Name **one justified aesthetic risk** and **one signature element** — one of each, both in the contract. Inputs for direction: UI UX Pro Max (tokens), Impeccable (design vocabulary), TasteSkill (art direction from reference images). Hero-first: build and judge the hero before the rest of the page — the hero patterns, photo-treatment checklist, and composition decision tree live in `docs/hero-patterns.md`, with the hero QA gate in §5.2. The contract is written in `visual-contract.json` against the schema matching its `schemaVersion`: v1.2 uses `schemas/visual-contract.schema.json`; v2 uses `schemas/visual-contract-v2.schema.json`. `scripts/qa-creative-contract.mjs` dispatches by version and `npm run qa:contract` checks either format before anyone builds from it.
 
 ## 5. Motion catalogue and QA (ADES-Muse Steps 5–6)
 
@@ -131,9 +131,9 @@ Motion sources: Magic UI (animated components), scroll-craft (scroll-driven patt
 
 ### 5.2 QA checklist — run on the render, not the code
 
-Run `npm run qa` (commercial gates first in `scripts/qa-commercial.mjs`, then technical gates in `scripts/qa-site.mjs`). The commercial gates check: hero evidence text is present in the render; hero element count is within the contract's crowding budget at 1440px and 390px; every section's visible word count is within the contract's cap; the primary CTA appears in the hero; the hero contains a visual. The technical gates check at 320, 390, 768, 1024, 1280, 1440, and 1920px: horizontal overflow, console errors, failed requests, unexpected external requests; every image actually loaded; contrast from **computed styles as rendered**; layout rules from computed geometry (minimum side gutter, no text overlap, touch targets ≥ 44px, line-length caps, heading scale ratio); an axe-core run (a floor, never a verdict); golden screenshots and aria snapshots at 390 and 1440; functional edge states driven live (empty submit, invalid input, same-day deadline, multi-item totals). **The page's own claims are the oracle** — if the hero says the shop is closed today, the form must refuse a same-day pickup.
+Run `npm run qa` (commercial gates first in `scripts/qa-commercial.mjs`, then technical gates in `scripts/qa-site.mjs`). The commercial gates check: hero evidence text is present in the render; hero element count is within the contract's crowding budget at 1440px and 390px; every section's visible word count is within the contract's cap; the primary CTA appears in the hero; the hero contains a visual. The hero gate (`docs/hero-patterns.md` §3) runs with the commercial gates: photo-treatment checklist, one dominant element, the 5-second test, and the template check — a failed hero gate is a failed QA run, not a note. The technical gates check at 320, 390, 768, 1024, 1280, 1440, and 1920px: horizontal overflow, console errors, failed requests, unexpected external requests; every image actually loaded; contrast from **computed styles as rendered**; layout rules from computed geometry (minimum side gutter, no text overlap, touch targets ≥ 44px, line-length caps, heading scale ratio); an axe-core run (a floor, never a verdict); golden screenshots and aria snapshots at 390 and 1440; functional edge states driven live (empty submit, invalid input, same-day deadline, multi-item totals). **The page's own claims are the oracle** — if the hero says the shop is closed today, the form must refuse a same-day pickup.
 
-Then take the **fresh-context critique**: one pass from a non-author agent, one rotating lens (composition and hierarchy; typography and spacing; imagery and crop; interaction and motion), with screenshot evidence for every finding. Add the anti-slop double pass: Impeccable audit against the ban list on the render, then hallmark as the second pass.
+Then take the **fresh-context critique**: one pass from a non-author agent, one rotating lens (composition and hierarchy; typography and spacing; imagery and crop; interaction and motion), with screenshot evidence for every finding. Run the unslop 9-pass redline on the render first (audit → five-line direction → spacing, color, icons, copy, type, layout, details, visuals, motion → checklist + template check; no paid image generation, no Higgsfield — the visuals pass uses licensed real photos or code-built previews only). Then the anti-slop double pass: Impeccable audit against the ban list on the render, then hallmark as the second pass.
 
 **Convergence** means two consecutive clean sweeps — a QA run and a critique pass with no new MAJOR or CRITICAL finding. **At most two correction rounds.** Fix only evidenced defects, from observed evidence. Then the operator decides: accept, redirect, or stop.
 
@@ -154,13 +154,13 @@ Component documentation follows the Storybook pattern: every core component (§2
 
 1. Duplicate the brief template (§1) and fill it in with the owner. Get brief approval.
 2. Research 3 live references (Step 2) — use the reference inspector; Firecrawl, Browser-Use, and screenshot-to-code are optional aids only when available and actually run. Write the ban list.
-3. Propose 1 creative direction, get approval. Direction inputs: UI UX Pro Max, Impeccable, TasteSkill.
+3. Propose 1 creative direction, get approval — hero-first: the hero is built and judged first (`docs/hero-patterns.md`). Direction inputs: UI UX Pro Max, Impeccable, TasteSkill.
 4. Write the Visual Contract, check with `npm run qa:contract`, get approval.
 5. Choose stack and base from §3 / `data/repo-library.json`, check and record licences (§3.3).
 6. Set brand-specific design tokens (§2) and pick only the motion layers that serve the contract (§5.1). Magic UI and scroll-craft are optional pattern sources, not defaults to install.
-7. Build the complete first version, inspect with §5.2, fix at most two rounds.
+7. Build the complete first version (hero first), inspect with §5.2 including the hero gate, fix at most two rounds.
 8. Fresh-context critique, then handover with the packet in §6. Release needs the operator's scored verdict ≥ 7.
 
 ---
 
-*Portable Playbook — pure version: only variables that directly change output quality. Library data: `data/repo-library.json` (21 Core entries), stars verified 2026-12-02. Re-verify the library periodically: stars, maintenance status, and licences change.*
+*Portable Playbook — pure version: only variables that directly change output quality. Library data: `data/repo-library.json` (22 Core entries), stars verified 2026-12-02 (unslop 2026-12-03). Re-verify the library periodically: stars, maintenance status, and licences change.*

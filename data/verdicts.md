@@ -4,7 +4,7 @@
 
 **How to fill it in:** open both builds, pick the one you would show to a paying client, write the winner and one sentence. One sentence is enough — "warmer", "the prices are easier to find", "the hero feels like a real shop" is a complete verdict.
 
-**Status:** 13 of 13 recorded — complete 2026-12-02.
+**Status:** 17 of 17 recorded — complete 2026-12-03.
 
 ## Pair 1 — Laundry Ceria: build 1 vs build 2 (OS build)
 - A: build 1 — aqua-sunshine, illustration-led hero (web artifact, slug `laundry-ceria`)
@@ -142,6 +142,18 @@
 
 ---
 
+## Pair 17 — The hero-arc test: Pangkas Senja v23 vs Arunika Barbershop
+- A: Pangkas Senja v23 — the hero-test build after the sun-disc rethink arc: unslop redline, grounded annotation anchors, simplified hero, flat gold, marquee removed, gallery end fixed, fitted wordmark with pin-free rise (workspace `workspace/migration/senja-v17/`, web artifact slug `pangkas-senja-hero-v23`)
+- B: Arunika Barbershop — (see pair 11)
+- Winner: **A (Pangkas Senja)** — SECOND SENJA WIN — recorded 2026-12-03 ~06:22 WIB
+- Score: **A 8.5/10 vs B 8/10 (Arunika not re-scored this sitting; 8/10 stands from pairs 11–13). PASSES the ≥7 release gate. The hero arc moved the score +0.25 (8.25 → 8.5) — the highest Senja score yet.**
+- Why (owner's words, verbatim): "mantap sempurna bro, gw rate website ini 8,5 secara keseluruhan, hero bisa lebih kuat, dan terlalu banyak pengulangan micro-interaction, serta layout/ritme section keseluruhan yang terasa 'template'."
+- What moved it: the hero arc itself — sun disc removed outright; annotation anchors grounded to real visible points (an annotation whose target is not visible in the photo deleted, not faked); hero simplified to one statement + one subline + two buttons + one proof strip; gold underlines and divider lines removed (flat gold kept); the unreadable moving marquee deleted; the gallery end fixed so the last figure is fully visible; the wordmark fitted whole with a pin-free rise. The owner calls the result "sempurna" (perfect) apart from the three open points below.
+- What is still missing: (1) the hero can still be stronger; (2) too much micro-interaction repetition; (3) section layout/rhythm still feels like a template.
+- What this decides: the hero arc works — seven iterations on one hero, each answering a named owner complaint, moved the score where a new system version could not. Every lesson is now a written rule (`docs/hero-patterns.md`): annotations grounded or deleted, flat gold, no unreadable marquee, horizontal-scroll ends measured against the pin, no pin that can trap an element. The three open debts are the next frontier, and none of them is a correctness gate: hero force, motion discipline (one idea, used once, or not at all), and section-rhythm variety. No fresh-context critique was run on this arc — the owner verdict stands alone, as it should for a hero judgement.
+
+---
+
 ## Recorded verdicts (fill in as pairs are judged)
 
 1. **Pair 1 (2026-12-01): build 1 beats the OS build.** Animation, responsiveness and interactivity far better; hero less crowded; color composition better. Confirms the owner's 2026-11-20 verdict.
@@ -169,9 +181,11 @@
 
 16. **Pair 16 (2026-12-03): Pangkas Senja hero-test beats Arunika, 8.25–8 — FIRST SENJA WIN.** Hero-first + "literal golden hour" character moved it +0.45; he likes this site more than Arunika overall (Arunika repeats layouts, e.g. 3 boxes per section; this one doesn't). BUT the sun disc (the signature) adds tacky, not character — its function is unclear to him. Lots of room to grow in UI/UX and design.
 
-## What the 16 verdicts teach (synthesis, 2026-12-03)
+17. **Pair 17 (2026-12-03): Pangkas Senja v23 beats Arunika, 8.5–8 — SECOND SENJA WIN.** The sun-disc rethink arc works (+0.25): grounded annotations, simplified hero, flat gold, no marquee, gallery end fixed, fitted wordmark with pin-free rise. Still open: the hero can be stronger, micro-interactions repeat too much, section rhythm still reads as template.
 
-Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simplified: 1/1. Sela R3: 1/2. Kedai Roti demo: 1/4. Sela R2: 0/2. Nota Ceria, OS build, lever-proof build: 0/1 each. Pangkas Senja: 1/6. Arunika Barbershop: 5/6.
+## What the 17 verdicts teach (synthesis, 2026-12-03)
+
+Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simplified: 1/1. Sela R3: 1/2. Kedai Roti demo: 1/4. Sela R2: 0/2. Nota Ceria, OS build, lever-proof build: 0/1 each. Pangkas Senja: 2/7. Arunika Barbershop: 5/7.
 
 **What verdict 11 adds (2026-12-02):** v2.2 did invert the priority — commercial gates first, form gates second — and a build still passed everything and scored 5/10. The problem was deeper than priority: the gates measured absence of defects, and a defect-free build can still be slop. Verdict 11 is the proof, and v2.3 is the answer: hero benefit lines with a highlight and a live status, an action colour distinct from the accent, a handoff below the hero, kickers on every section, a three-gear type system, honest proof without invention, a micro-interaction budget counted from the CSS, and a jolt in the middle of the page — all declared in the contract and all measured in the render. The teardown numbers are the new floor: a build with 3 `:hover` rules and no kicker anywhere must fail before the owner ever sees it. And the verdict also convicts the critique layer: the fresh-context critique claimed Senja wins three aspects and the owner says none, so the critique gets a new lens too (the "would you remember this tomorrow?" test, forced per-aspect comparison, render on a real network — see `gpt/CRITIQUE-GPT.md`).
 
@@ -182,6 +196,8 @@ Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simpl
 **What verdict 15 adds (2026-12-03):** v2.5 works, but weakly — +0.3 (7.5 → 7.8), the smallest move from a system version. Motion did what it was designed to do (the owner names the micro-interactions as what moved it), but the hero is the wall now: three straight verdicts (#13, #14, #15) name the hero as the bottleneck, and the remaining gap is niche character + harmony across every component (photo, illustration, typography, color, layout) — the thing that leaves a lasting impression. The version-to-version moves are diminishing (v2.3: 0, v2.4: +2.5, v2.5: +0.3), which says the system is approaching the limit of what correctness gates can buy; the next move is a creative-direction experiment (hero-first, character-first), not v2.6 as another gate layer (the pin-continuity gate is a small fix that can ride along). The critique again compresses the gap (7/4/2 vs the owner's 7.8/8) — directionally right, never the verdict.
 
 **What verdict 16 adds (2026-12-03):** Senja beats Arunika for the first time (8.25 vs 8) — the hero-first direction works (+0.45), and layout variety is now a named Senja advantage (Arunika repeats layouts; this build doesn't). But the win comes with the sharpest single-element verdict yet: the sun disc — the build's signature, engineered with a real pointer response, ripple and pulse — reads as TACKY to the owner, not character; he doesn't understand what it's for. A signature must earn its place; motion for its own sake is norak however well built. The critique finally aligned with the owner (5/8/2) — the first alignment — but it doubted its own board on the aspects the owner names (photo/colour/character/trust still Arunika's, narrowly), so the alignment is on the score, not yet on the reasons. The next frontier is the one the owner named: UI/UX + design depth ("ruang untuk perkembangan masih sangat lebar"), plus the photography problem and the sun-disc rethink.
+
+**What verdict 17 adds (2026-12-03):** the hero arc works — a second Senja win and the highest Senja score yet (8.5 vs 8). Seven iterations on one hero moved the score +0.25, and every lesson is now a written rule (`docs/hero-patterns.md`): annotations must be grounded to visible features or deleted, not faked; gold underlines and divider lines read as AI-generated while flat gold reads as editorial; an unreadable moving marquee is deleted, not restyled; a horizontal-scroll end must be measured against the pin's visible window, not the viewport; a pinned hero plus a downward tween can trap a wordmark at the bottom edge on short viewports. The three open debts the owner names are the next frontier, and none of them is a correctness gate: the hero can still be stronger, micro-interactions repeat too much (motion discipline: one idea, used once, or not at all), and section layout/rhythm still reads as a template (rhythm variety is now a named debt, not a vibe). No fresh-context critique was run on this arc — the owner verdict stands alone, as it should for a hero judgement.
 
 The owner's taste rules, in his own terms:
 
