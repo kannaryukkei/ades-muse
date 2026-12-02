@@ -62,6 +62,34 @@
  * "v2.3 (7)"–"v2.3 (12)" and the pre-existing hero-asset check keeps
  * its name; the v23 object in commercial.json lists the six new checks
  * by those numbers.
+ * v2.4 adds checks (13)–(16) (owner verdicts #11–#13, all 5/10 or worse vs
+ * Arunika 8/10, RENDER side) plus a new counting method for check 2:
+ * H1-wrap (each H1 line fits one visual line at the hero panel width),
+ * focal-point budget (exactly one loud element in the hero, loud proxy:
+ * font-weight >= 800 AND font-size >= 32px, or a saturated background
+ * covering >= 5% of the hero area and not too light to read as a colour
+ * (HSL lightness <= 0.75 — bone reads 0.51 saturated, and without this
+ * guard a bone hero panel would count as loud), outermost-only), signal-colour count
+ * (visible elements carrying the declared signal colour, at most the
+ * declared cap — system cap 6, calibrated: Arunika 4, rematch 8, R2 9),
+ * and photo-type/dominance (a non-humanMoment hero must not be
+ * photo-dominant: photo area < 50% of hero area). Check 2's hero element
+ * budget counts PERCEIVED elements under --v24 (visible text-bearing
+ * elements + media + controls, the H1 counting once), not wrap children —
+ * the v2.3 count reported 2–3 for every hero. They run when the contract
+ * has schemaVersion 2.4 OR --v24 is passed; otherwise they are recorded as
+ * NOT_APPLICABLE in commercial.json and do not change the exit code. When
+ * active, v2.3 gates run too (v2.4 includes v2.3). The v2.4 rule for a
+ * missing contract field differs from v2.3's on purpose: the validator
+ * already owns declarations, so QA measures whenever the measurement is
+ * possible — checks (14) and (15) run against system defaults (maxLoud
+ * 1; signal hex = hero.actionColor, cap 6) and only record the missing
+ * declaration, while checks (13) and (16) cannot run without their contract
+ * input (the H1 lines; the photo type) and FAIL with "contract does not
+ * declare ...". Honest limits: the "human moment" judgment is
+ * human-attested (builder attests, critic checks) — no machine-vision check
+ * is claimed; the loud proxy does not count a chorus of medium-loud
+ * elements; the signal cap counts the ONE declared signalHex only.
  *
  * Exit 1 if any check fails; 0 otherwise.
  *
@@ -73,6 +101,13 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import {
+  countLoudElements,
+  countSignalElements,
+  countVisualLines,
+  isLoud,
+  photoDominant,
+} from './v24-measure.mjs';
 
 // Flush stdout/stderr before exiting. console.log to a pipe is async, and
 // process.exit() discards queued writes — reproduced 2026-12-02 on the
@@ -90,9 +125,10 @@ function exitAfterFlush(code) {
 
 const argv = process.argv.slice(2);
 const v23Flag = argv.includes('--v23');
+const v24Flag = argv.includes('--v24');
 const siteDirArg = argv.find((a) => !a.startsWith('--'));
 if (!siteDirArg) {
-  console.error('Usage: node scripts/qa-commercial.mjs <site-dir> [--v23]');
+  console.error('Usage: node scripts/qa-commercial.mjs <site-dir> [--v23] [--v24]');
   // Raw process.exit, not exitAfterFlush: one line, and execution MUST
   // stop here — a deferred exit would fall through with siteDir unset.
   process.exit(2);
@@ -147,12 +183,46 @@ const sameRgb = (a, b) => Array.isArray(a) && Array.isArray(b)
 // Same rule as qa-site: schemaVersion 2.3 OR --v23. (This script requires
 // a contract file to exist at all, so the no-contract/defaults case
 // cannot arise here — it exits above when visual-contract.json is absent.)
-const v23Active = v23Flag || String(contract.schemaVersion) === '2.3';
+// v2.4 includes v2.3: when the v2.4 gates are active, the v2.3 gates run too.
+const v24Active = v24Flag || String(contract.schemaVersion) === '2.4';
+const v24Reason = v24Flag && String(contract.schemaVersion) !== '2.4'
+  ? `--v24 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
+  : String(contract.schemaVersion) === '2.4'
+    ? 'contract schemaVersion 2.4'
+    : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v24 flag`;
+const v23Active = v23Flag || String(contract.schemaVersion) === '2.3' || v24Active;
 const v23Reason = v23Flag && String(contract.schemaVersion) !== '2.3'
   ? `--v23 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
   : String(contract.schemaVersion) === '2.3'
     ? 'contract schemaVersion 2.3'
-    : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v23 flag`;
+    : v24Active
+      ? `v2.4 gates active (${v24Reason}) — v2.3 gates run as part of v2.4`
+      : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v23 flag`;
+// v2.4 check records: same shape as v23Checks. When the gates are
+// inactive every entry is NOT_APPLICABLE; when active they mirror the
+// appended checks (pass/fail) or NOT_VERIFIED if no render was produced.
+const v24Checks = [];
+function v24check(id, name, ok, detail = '') {
+  const rec = { id, name, status: ok ? 'pass' : 'fail', detail };
+  v24Checks.push(rec);
+  // Reuse the normal check() line so the console shows one stream; the
+  // v24 object in commercial.json carries the structured record.
+  check(`v2.4 (${id}) ${name}`, ok, detail);
+  return ok;
+}
+// v2.4 thresholds, resolved from the contract with system defaults. The
+// validator owns declarations; QA measures whenever the measurement is
+// possible, so a missing field falls back to the default here (and the
+// missing declaration is recorded in the check detail) instead of skipping
+// the measurement. signalHex falls back to hero.actionColor — the action
+// colour IS the signal colour in every measured build (Arunika's WhatsApp
+// green, Senja's #25D366). signalMaxElements falls back to the system cap.
+const V24_DEFAULTS = { signalMaxElements: 6, maxLoudElements: 1 };
+const v24SignalHex = contract.colorRoles?.signalHex ?? contract.hero?.actionColor ?? null;
+const v24SignalCap = typeof contract.colorRoles?.signalMaxElements === 'number'
+  ? contract.colorRoles.signalMaxElements : V24_DEFAULTS.signalMaxElements;
+const v24MaxLoud = typeof contract.hero?.focalPoint?.maxLoudElements === 'number'
+  ? contract.hero.focalPoint.maxLoudElements : V24_DEFAULTS.maxLoudElements;
 // v2.3 check records: { id, name, status, detail }. When the gates are
 // inactive every entry is NOT_APPLICABLE; when active they mirror the
 // appended checks (pass/fail) or NOT_VERIFIED if no render was produced.
@@ -169,6 +239,10 @@ function v23check(id, name, ok, detail = '') {
 let rendered = false;
 let renderError = null;
 let ctaSource = 'none';
+// Declared outside the try so the commercial.json measurements object
+// (built below, outside the try) can read them; null when no render ran.
+let data = null;
+let mobile = null;
 try {
   const { chromium } = await import('playwright');
   const browser = await chromium.launch();
@@ -185,7 +259,7 @@ try {
   ctaSource = contract.hero?.primaryCTA?.label ? 'hero.primaryCTA.label'
     : contract.cta?.primary ? 'cta.primary (v1.2 contract)' : 'none';
 
-  const data = await page.evaluate((ctaLabel) => {
+  data = await page.evaluate(({ ctaLabel, signalHex }) => {
     const hero = document.querySelector('section.hero') || document.querySelector('.hero');
     const heroText = hero ? hero.innerText : '';
     // Visible block-level elements in the hero: the wrap's children plus
@@ -306,14 +380,135 @@ try {
       name: sec.className || '',
       heading: (sec.querySelector('h2')?.textContent || '').trim(),
     }));
+    // ---- v2.4 measurements (owner verdicts #11-#13) ----
+    // (a) H1 wrap: for each LOGICAL H1 line (childNodes split on <br>),
+    // the number of VISUAL lines it occupies, from Range.getClientRects
+    // tops. A line that fits its panel is 1 visual line; R2's three lines
+    // are 2 each (6 visual lines in the 45% panel).
+    const h1WrapLines = [];
+    if (h1) {
+      const logical = [];
+      let cur = [];
+      for (const n of h1.childNodes) {
+        if (n.nodeName === 'BR') { logical.push(cur); cur = []; } else cur.push(n);
+      }
+      logical.push(cur);
+      for (const nodes of logical) {
+        let text = '';
+        for (const n of nodes) text += n.textContent;
+        text = text.trim();
+        if (!text) continue;
+        let tops = [];
+        try {
+          const first = nodes.find((n) => (n.nodeType === 3 && n.textContent.trim()) || n.nodeType === 1);
+          const last = [...nodes].reverse().find((n) => (n.nodeType === 3 && n.textContent.trim()) || n.nodeType === 1);
+          if (first && last) {
+            const range = document.createRange();
+            range.setStart(first, 0);
+            range.setEnd(last, last.nodeType === 3 ? last.textContent.length : last.childNodes.length);
+            tops = [...range.getClientRects()].map((r) => Math.round(r.top));
+          }
+        } catch { tops = []; }
+        h1WrapLines.push({ text: text.slice(0, 40), tops });
+      }
+    }
+    // Shared in-page helpers for (b)-(d).
+    const heroRect = hero ? hero.getBoundingClientRect() : null;
+    const heroArea = heroRect ? heroRect.width * heroRect.height : 0;
+    const parseRgb = (s) => { const m = String(s || '').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/); return m ? [+m[1], +m[2], +m[3]] : null; };
+    const satOf = (rgb) => { if (!rgb) return 0; const [r, g, b] = rgb.map((v) => v / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx === mn) return 0; const l = (mx + mn) / 2; return l > 0.5 ? (mx - mn) / (2 - mx - mn) : (mx - mn) / (mx + mn); };
+    const lightOf = (rgb) => { if (!rgb) return 0; const [r, g, b] = rgb.map((v) => v / 255); return (Math.max(r, g, b) + Math.min(r, g, b)) / 2; };
+    const isVis = (el) => { const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const hasDirectText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);
+    // (b) Loud elements in the hero (outermost-only: the H1 counts once,
+    // not once per line-span) and perceived elements (topmost text-bearing
+    // element, or media / control, or a standalone svg).
+    const loudItems = [];
+    const perceivedList = [];
+    if (hero && heroArea > 0) {
+      const countedLoud = new Set();
+      const walker = document.createTreeWalker(hero, NodeFilter.SHOW_ELEMENT);
+      let e;
+      while ((e = walker.nextNode())) {
+        if (!isVis(e)) continue;
+        const cs = getComputedStyle(e);
+        const fs = parseFloat(cs.fontSize);
+        const fw = parseInt(cs.fontWeight, 10) || 400;
+        const bg = parseRgb(cs.backgroundColor);
+        const sat = (bg && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') ? satOf(bg) : 0;
+        const light = (bg && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') ? lightOf(bg) : 0;
+        const r = e.getBoundingClientRect();
+        const areaFrac = (r.width * r.height) / heroArea;
+        // The loud proxy (v24-measure.mjs isLoud — this mirrors it exactly,
+        // including the lightness guard: a near-white field is quiet
+        // whatever its hue, so bone #f6efe3 at 0.51 saturated does not
+        // count). The in-page value decides the ancestorLoud set; the
+        // COUNT is re-derived in Node with isLoud, so the two cannot drift.
+        const loud = (fw >= 800 && fs >= 32) || (sat >= 0.5 && light <= 0.75 && areaFrac >= 0.05);
+        let ancestorLoud = false;
+        let anc = e.parentElement;
+        while (anc && anc !== hero) { if (countedLoud.has(anc)) { ancestorLoud = true; break; } anc = anc.parentElement; }
+        if (loud) {
+          loudItems.push({ tag: e.tagName.toLowerCase(), cls: String(e.className).split(' ')[0] || '', text: (e.textContent || '').trim().slice(0, 30), fontSizePx: fs, fontWeight: fw, bgSaturation: Math.round(sat * 100) / 100, bgLightness: Math.round(light * 100) / 100, areaFrac: Math.round(areaFrac * 1000) / 1000, ancestorLoud });
+          if (!ancestorLoud) countedLoud.add(e);
+        }
+        const textBearingAncestor = (() => {
+          let n = e.parentElement;
+          while (n && n !== hero) { if (hasDirectText(n) && isVis(n)) return true; n = n.parentElement; }
+          return false;
+        })();
+        if (hasDirectText(e) && !textBearingAncestor) {
+          perceivedList.push({ kind: 'text', tag: e.tagName.toLowerCase(), cls: String(e.className).split(' ')[0] || '', text: (e.textContent || '').trim().slice(0, 30) });
+        } else if (['IMG', 'VIDEO'].includes(e.tagName)) {
+          perceivedList.push({ kind: 'media', tag: e.tagName.toLowerCase(), cls: String(e.className).split(' ')[0] || '', text: '' });
+        } else if (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(e.tagName)) {
+          perceivedList.push({ kind: 'control', tag: e.tagName.toLowerCase(), cls: String(e.className).split(' ')[0] || '', text: (e.textContent || '').trim().slice(0, 20) });
+        } else if (e.tagName === 'SVG' && !textBearingAncestor) {
+          let n = e.parentElement, insideText = false;
+          while (n && n !== hero) { if (hasDirectText(n)) { insideText = true; break; } n = n.parentElement; }
+          if (!insideText) perceivedList.push({ kind: 'svg', tag: 'svg', cls: String(e.className).split(' ')[0] || '', text: '' });
+        }
+      }
+    }
+    // (c) Signal-colour usage, page-wide, outermost-only: an element whose
+    // ancestor already carries the signal colour is the same signal use,
+    // not a second one. The signal hex arrives as an argument (declared
+    // signalHex, else hero.actionColor).
+    const sigRgb = (() => { const h = String(signalHex || '').trim().replace(/^#/, ''); if (/^[0-9a-fA-F]{3}$/.test(h)) return [...h].map((c) => parseInt(c + c, 16)); if (/^[0-9a-fA-F]{6}$/.test(h)) return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; return null; })();
+    const signalItems = [];
+    if (sigRgb) {
+      const countedSig = new Set();
+      const w2 = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
+      let e2;
+      const same = (a, b) => a && b && a.every((v, i) => v === b[i]);
+      while ((e2 = w2.nextNode())) {
+        if (!isVis(e2)) continue;
+        const cs2 = getComputedStyle(e2);
+        const bgSig = same(parseRgb(cs2.backgroundColor), sigRgb);
+        const fgSig = same(parseRgb(cs2.color), sigRgb);
+        if (!bgSig && !fgSig) continue;
+        let ancestorSignal = false;
+        let anc2 = e2.parentElement;
+        while (anc2) { if (countedSig.has(anc2)) { ancestorSignal = true; break; } anc2 = anc2.parentElement; }
+        signalItems.push({ tag: e2.tagName.toLowerCase(), cls: String(e2.className).split(' ')[0] || '', text: (e2.textContent || '').trim().slice(0, 30), via: bgSig ? (fgSig ? 'bg+fg' : 'bg') : 'fg', inHero: hero ? hero.contains(e2) : false, signal: true, ancestorSignal });
+        if (!ancestorSignal) countedSig.add(e2);
+      }
+    }
+    // (d) Photo area fraction: first hero img's box over the hero's box.
+    let photoAreaFrac = null;
+    if (hero && heroImg && heroArea > 0) {
+      const ir = heroImg.getBoundingClientRect();
+      photoAreaFrac = Math.round(((ir.width * ir.height) / heroArea) * 100) / 100;
+    }
     return {
       heroText, heroElements, sections, hasVisual, revealCount, heroImgSrc,
       h1Text: h1 ? h1.innerText : '', h1Lines, h1Separable,
       liveIndicator, primaryCtaBg, primaryCtaFound, handoff,
       pageText: document.body.innerText || '',
       galleryFigures, faqCount, sectionIdentifiers,
+      h1WrapLines, loudItems, perceivedList, signalItems, photoAreaFrac,
     };
-  }, cta);
+  }, { ctaLabel: cta, signalHex: v24SignalHex });
 
   // 1. Hero evidence
   const evidence = contract.hero?.evidence ?? '';
@@ -321,18 +516,23 @@ try {
     normalise(data.heroText).includes(normalise(evidence)),
     evidence ? `"${evidence}"` : 'contract has no hero.evidence');
 
-  // 2. Hero element budget (1440px)
+  // 2. Hero element budget (1440px). Under --v24 the budget counts
+  // PERCEIVED elements (visible text-bearing elements + media + controls,
+  // the H1 counting once) — the v2.3 wrap-children count reported 2–3 for
+  // every hero and hid the crowding. The wrap count is still recorded.
   const maxEl = contract.hero?.maxElements;
-  check(`hero element count ${data.heroElements} <= maxElements ${maxEl} (1440px)`,
-    typeof maxEl === 'number' && data.heroElements <= maxEl,
-    `${data.heroElements} visible hero elements at 1440px`);
+  const heroCount1440 = v24Active ? data.perceivedList.length : data.heroElements;
+  const heroCountLabel = v24Active ? 'perceived hero elements' : 'visible hero elements';
+  check(`hero element count ${heroCount1440} <= maxElements ${maxEl} (1440px)`,
+    typeof maxEl === 'number' && heroCount1440 <= maxEl,
+    `${heroCount1440} ${heroCountLabel} at 1440px${v24Active ? ` (wrap-children count ${data.heroElements})` : ''}`);
 
   // 2b. Same count at 390px (mobile hero is a re-composition, not a stack —
   // it must not be more crowded than the desktop hero).
   await page.setViewportSize({ width: 390, height: 844 });
-  const mobile = await page.evaluate(() => {
+  mobile = await page.evaluate(() => {
     const hero = document.querySelector('section.hero') || document.querySelector('.hero');
-    if (!hero) return { elements: 0 };
+    if (!hero) return { elements: 0, perceived: 0 };
     let n = 0;
     for (const child of hero.children) {
       if (child.classList.contains('wrap')) {
@@ -341,11 +541,29 @@ try {
         n += 1;
       }
     }
-    return { elements: n };
+    // Perceived elements at 390px (same definition as at 1440px).
+    const isVis = (el) => { const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const hasDirectText = (el) => [...el.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim().length > 0);
+    const textBearingAncestor = (el) => { let p = el.parentElement; while (p && p !== hero) { if (hasDirectText(p) && isVis(p)) return true; p = p.parentElement; } return false; };
+    let perceived = 0;
+    const walker = document.createTreeWalker(hero, NodeFilter.SHOW_ELEMENT);
+    let e;
+    while ((e = walker.nextNode())) {
+      if (!isVis(e)) continue;
+      if (hasDirectText(e) && !textBearingAncestor(e)) perceived += 1;
+      else if (['IMG', 'VIDEO', 'INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(e.tagName)) perceived += 1;
+      else if (e.tagName === 'SVG' && !textBearingAncestor(e)) {
+        let p = e.parentElement, insideText = false;
+        while (p && p !== hero) { if (hasDirectText(p)) { insideText = true; break; } p = p.parentElement; }
+        if (!insideText) perceived += 1;
+      }
+    }
+    return { elements: n, perceived };
   });
-  check(`hero element count ${mobile.elements} <= maxElements ${maxEl} (390px)`,
-    typeof maxEl === 'number' && mobile.elements <= maxEl,
-    `${mobile.elements} visible hero elements at 390px`);
+  const heroCount390 = v24Active ? mobile.perceived : mobile.elements;
+  check(`hero element count ${heroCount390} <= maxElements ${maxEl} (390px)`,
+    typeof maxEl === 'number' && heroCount390 <= maxEl,
+    `${heroCount390} ${heroCountLabel} at 390px${v24Active ? ` (wrap-children count ${mobile.elements})` : ''}`);
 
   // 3. Text discipline per section
   const cap = contract.text?.maxWordsPerSection;
@@ -549,6 +767,97 @@ try {
     }
   }
 
+  // ---- v2.4 checks (13)–(16) (owner verdicts #11–#13) ----
+  // Run only when the gates are active; otherwise each is recorded
+  // NOT_APPLICABLE in the v24 object below. The missing-field rule differs
+  // from v2.3's on purpose: the validator owns declarations, so QA measures
+  // whenever the measurement is possible — (14) and (15) run against system
+  // defaults and only record the missing declaration, while (13) and (16)
+  // cannot run without their contract input and FAIL with "contract does
+  // not declare ...".
+  if (v24Active) {
+    // 13. H1-wrap: every declared H1 line fits ONE visual line at the hero
+    // panel width (verdict #13, hero point 2: R2's three lines wrap to 6
+    // visual lines). The validator already checks the WORD count per line;
+    // this check measures the RENDERED line count.
+    const h1LinesDeclared = contract.hero?.h1Lines;
+    if (!Array.isArray(h1LinesDeclared) || !h1LinesDeclared.length) {
+      v24check(13, 'each H1 line fits one visual line at the hero panel width', false,
+        'contract does not declare hero.h1Lines');
+    } else if (!data.h1WrapLines.length) {
+      v24check(13, 'each H1 line fits one visual line at the hero panel width', false,
+        'no H1 lines measured in the render (no H1 in the hero)');
+    } else {
+      const measured = data.h1WrapLines
+        .map((l) => ({ ...l, visualLines: countVisualLines(l.tops) }))
+        .filter((l) => Array.isArray(l.tops) && l.tops.length > 0);
+      if (!measured.length) {
+        v24check(13, 'each H1 line fits one visual line at the hero panel width', false,
+          'H1 lines found but line boxes could not be measured in the render');
+      } else {
+        const wrapped = measured.filter((l) => l.visualLines !== 1);
+        v24check(13, 'each H1 line fits one visual line at the hero panel width', wrapped.length === 0,
+          wrapped.length
+            ? `lines wrapping to more than one visual line: ${wrapped.map((l) => `"${l.text}" (${l.visualLines} lines)`).join(', ')}`
+            : `${measured.length} H1 line(s), each exactly one visual line`);
+      }
+    }
+
+    // 14. Focal-point budget: exactly one loud element in the hero, and it
+    // must be the H1 (verdict #13, hero point 3: Arunika's H1 is the one
+    // loud thing; Senja v2.2 has NONE — its H1 is 700 weight). Loud proxy:
+    // font-weight >= 800 AND font-size >= 32px, or a saturated background
+    // covering >= 5% of the hero area and not too light to read as a
+    // colour (lightness <= 0.75); outermost-only. Loudness is re-derived
+    // here with isLoud from the raw measurements — the in-page flag is
+    // not trusted for the count.
+    const loudElems = data.loudItems.filter((it) => isLoud(it) && !it.ancestorLoud);
+    const loud = countLoudElements(data.loudItems);
+    const loudOk = loud === v24MaxLoud && loudElems.every((it) => it.tag === 'h1');
+    const loudDetail = loudElems.length
+      ? `${loud} loud element(s): ${loudElems.map((it) => `<${it.tag} class="${it.cls}"> "${it.text}"`).join(', ')} (max ${v24MaxLoud})`
+      : `no loud element in the hero — the hero has no focal point (max ${v24MaxLoud})`;
+    v24check(14, `focal-point budget: exactly ${v24MaxLoud} loud element in the hero, and it is the H1`, loudOk,
+      contract.hero?.focalPoint
+        ? loudDetail
+        : `${loudDetail} · contract does not declare hero.focalPoint (measured against the system default max ${V24_DEFAULTS.maxLoudElements})`);
+
+    // 15. Signal-colour count: visible elements carrying the declared signal
+    // colour, at most the declared cap (verdict #13, hero point 7: Arunika
+    // 4 page-wide, rematch 8, R2 9; system cap 6). Counts the ONE declared
+    // signalHex (or hero.actionColor as fallback).
+    const sigCount = countSignalElements(data.signalItems);
+    const sigDetail = v24SignalHex
+      ? `${sigCount} element(s) carry signal colour ${v24SignalHex} (cap ${v24SignalCap})`
+        + (sigCount > v24SignalCap
+          ? `: ${data.signalItems.filter((it) => it.signal && !it.ancestorSignal).map((it) => `<${it.tag} class="${it.cls}"> "${it.text}"${it.inHero ? ' [hero]' : ''}`).join(', ')}`
+          : '')
+      : 'no signal colour declared (no colorRoles.signalHex, no hero.actionColor) — nothing to count';
+    v24check(15, `signal-colour usage <= cap ${v24SignalCap}`, v24SignalHex ? sigCount <= v24SignalCap : false,
+      contract.colorRoles?.signalHex ? sigDetail
+        : `${sigDetail} · contract does not declare colorRoles.signalHex (measured against hero.actionColor, cap ${v24SignalCap})`);
+
+    // 16. Photo-type/dominance: a non-humanMoment hero must NOT be
+    // photo-dominant (photo area < 50% of hero area; verdict #13, hero
+    // point 1: Arunika's photo is a human moment, so it may dominate;
+    // R2's empty interior room may not). The human-moment judgment itself
+    // is human-attested — this check only enforces the declared type.
+    const photoType = contract.hero?.photo?.photoType;
+    if (!photoType) {
+      v24check(16, 'photo-type/dominance: non-humanMoment hero is not photo-dominant', false,
+        'contract does not declare hero.photo.photoType');
+    } else if (photoType === 'humanMoment') {
+      v24check(16, 'photo-type/dominance: non-humanMoment hero is not photo-dominant', true,
+        `photoType humanMoment (human-attested) — exempt from the dominance rule; photo area ${data.photoAreaFrac ?? 'unknown'} of the hero`);
+    } else if (data.photoAreaFrac === null) {
+      v24check(16, 'photo-type/dominance: non-humanMoment hero is not photo-dominant', false,
+        `photoType ${photoType} but no hero photo measured (no img in the hero)`);
+    } else {
+      v24check(16, 'photo-type/dominance: non-humanMoment hero is not photo-dominant', !photoDominant(data.photoAreaFrac),
+        `photoType ${photoType}; photo area ${data.photoAreaFrac} of the hero (must be < 0.5)`);
+    }
+  }
+
   await browser.close();
 } catch (err) {
   renderError = err.message;
@@ -576,13 +885,30 @@ if (!v23Active) {
     v23Checks.push({ id: Number(id), name, status: 'not_verified', detail: 'no render was produced' });
   }
 }
+// v2.4 records when the checks never ran (same rule as v2.3).
+const V24_CHECK_NAMES = {
+  13: 'each H1 line fits one visual line at the hero panel width',
+  14: 'focal-point budget: exactly one loud element in the hero, and it is the H1',
+  15: 'signal-colour usage <= cap',
+  16: 'photo-type/dominance: non-humanMoment hero is not photo-dominant',
+};
+if (!v24Active) {
+  for (const [id, name] of Object.entries(V24_CHECK_NAMES)) {
+    v24Checks.push({ id: Number(id), name, status: 'not_applicable', detail: v24Reason });
+  }
+} else if (!rendered) {
+  for (const [id, name] of Object.entries(V24_CHECK_NAMES)) {
+    v24Checks.push({ id: Number(id), name, status: 'not_verified', detail: 'no render was produced' });
+  }
+}
 const failed = checks.filter((x) => !x.ok);
 const v23Passed = v23Checks.filter((x) => x.status === 'pass').length;
+const v24Passed = v24Checks.filter((x) => x.status === 'pass').length;
 const result = {
   tool: 'qa-commercial.mjs',
-  // v2.3 gates active: the run is stamped 2.3. Otherwise the stamp keeps
-  // the contract's own version (1.2 for v1.2 contracts).
-  schemaVersion: v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
+  // v2.4 gates active: the run is stamped 2.4; v2.3 active: 2.3. Otherwise
+  // the stamp keeps the contract's own version (1.2 for v1.2 contracts).
+  schemaVersion: v24Active ? '2.4' : v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
   ctaSource,
   rendered,
   renderError,
@@ -590,11 +916,33 @@ const result = {
   passed: checks.length - failed.length,
   total: checks.length,
   v23: { active: v23Active, reason: v23Reason, checks: v23Checks },
+  v24: {
+    active: v24Active,
+    reason: v24Reason,
+    checks: v24Checks,
+    // The raw v2.4 measurements, recorded regardless of pass/fail so a
+    // failing gate can be diagnosed from commercial.json alone. Guarded:
+    // if the render failed mid-way, data/mobile may not exist even though
+    // rendered is true (the evaluate or a check threw after goto).
+    measurements: (rendered && data) ? {
+      h1WrapLines: data.h1WrapLines.map((l) => ({ text: l.text, visualLines: countVisualLines(l.tops) })),
+      loudElements: data.loudItems.filter((it) => isLoud(it) && !it.ancestorLoud),
+      perceivedHeroElements1440: data.perceivedList.length,
+      perceivedHeroElements390: mobile ? mobile.perceived : null,
+      signalElements: data.signalItems.filter((it) => it.signal && !it.ancestorSignal),
+      signalHex: v24SignalHex,
+      signalCap: v24SignalCap,
+      photoAreaFrac: data.photoAreaFrac,
+      photoType: contract.hero?.photo?.photoType ?? null,
+    } : null,
+  },
 };
 writeFileSync(join(qaDir, 'commercial.json'), JSON.stringify(result, null, 2));
 console.log(`\n${result.passed}/${result.total} commercial checks passed.`);
 if (v23Active) console.log(`v2.3 gates: ${v23Passed}/${v23Checks.length} passed (${v23Reason}).`);
 else console.log(`v2.3 gates: NOT_APPLICABLE — ${v23Reason}.`);
+if (v24Active) console.log(`v2.4 gates: ${v24Passed}/${v24Checks.length} passed (${v24Reason}).`);
+else console.log(`v2.4 gates: NOT_APPLICABLE — ${v24Reason}.`);
 if (!rendered || failed.length) {
   console.error(failed.length
     ? `\nCOMMERCIAL FAIL — ${failed.length} check(s) failed.`
@@ -603,5 +951,5 @@ if (!rendered || failed.length) {
 } else {
   // else, not fall-through: exitAfterFlush is deferred, so the PASS line
   // must not print on a FAIL run.
-  console.log(`\nCOMMERCIAL PASS — the render does what the verdicts require: evidence under the hero, an uncrowded hero, disciplined text, the CTA in the hero, a visual in the hero, the declared motion (reveal count), and the hero shows the asset the contract declares (check 7).${v23Active ? ` The v2.3 gates also pass (${v23Passed}/${v23Checks.length}): benefit-line H1 with a highlighted line, live status, action-colour CTA, marquee handoff, and proof in the render.` : ''}`);
+  console.log(`\nCOMMERCIAL PASS — the render does what the verdicts require: evidence under the hero, an uncrowded hero, disciplined text, the CTA in the hero, a visual in the hero, the declared motion (reveal count), and the hero shows the asset the contract declares (check 7).${v23Active ? ` The v2.3 gates also pass (${v23Passed}/${v23Checks.length}): benefit-line H1 with a highlighted line, live status, action-colour CTA, marquee handoff, and proof in the render.` : ''}${v24Active ? ` The v2.4 gates also pass (${v24Passed}/${v24Checks.length}): H1 lines fit one visual line each, exactly one loud element (the H1), signal colour within the cap, and a non-humanMoment hero is not photo-dominant.` : ''}`);
 }
