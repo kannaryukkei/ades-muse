@@ -21,3 +21,15 @@
 ## How to use the result
 
 Save GPT's reply next to this file. The comparison that matters is GPT's critique vs Muse's own fresh-context critique (in `examples/kedai-roti-arunika/qa/REPORT.md`): what did GPT catch that Muse missed, and what did Muse catch that GPT missed? If GPT's scores and defects line up with the owner's verdict (3/10), the independent critic is a usable second opinion. If GPT is far more generous than the owner, the critic is not a judge — it is a mirror of the same optimism.
+
+## The v2.3 critique lens (added 2026-12-02 — because the Senja critique was fooled)
+
+The prompt above is written for the Kedai Roti demo. The lens below applies to any build — when critiquing another build, swap in its brief facts and its comparator, and add these instructions to the prompt:
+
+**Why this lens exists.** The fresh-context critique of Pangkas Senja (2026-12-02) was fooled by neatness: it called the price board "the best element on the page" and claimed Senja wins three aspects — price scannability, honesty, and mobile hero. The owner's verdict (5/10 vs Arunika 8/10) says no aspect wins. A tidy, contract-compliant build can read as AI slop, and a critic that grades tidiness will bless it. This lens exists to stop that.
+
+1. **The "would you remember this tomorrow?" test.** After the 5-second test, ask: if you saw this site yesterday, what one thing would you still remember today? If the answer is nothing — no image, no line, no moment — say so plainly. A site nobody remembers is not a site that is merely tidy; it has failed. Name the single most memorable thing, or state that there is none.
+2. **Forced per-aspect comparison against the comparator.** Do not give a blanket verdict. Compare the build against the named comparator on EACH aspect separately — hero, section rhythm, typography, micro-interaction, proof — and name a winner per aspect, with one concrete reason each. A build may win one aspect and lose four; the critic must say which. A blanket "this one is better" is not an answer.
+3. **Render on a real network.** Type judgments must be made on the real fonts, not the fallback. In the sandbox, Chromium cannot reach Google Fonts, so renders use the system-ui fallback and any judgment about the designed typography is NOT VERIFIED. If you rendered in a sandbox with blocked fonts, say so, and judge only what the fallback shows (weight, caps, tracking, hierarchy) — never the typeface itself.
+
+Honest note for the record: the Senja critique's three claimed wins (price scannability, honesty, mobile hero) were all overruled by the owner verdict. The critique layer is not a second opinion until it survives this lens — it is the same model judging itself, and neatness is its blind spot.
