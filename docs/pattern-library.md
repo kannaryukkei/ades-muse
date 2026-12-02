@@ -1,6 +1,6 @@
-# ADES-Muse Pattern Library (v2.4)
+# ADES-Muse Pattern Library (v2.4 + v2.5 motion)
 
-**Built:** 2026-12-02 · **Status:** v2.4 library, mined from renders — not from text descriptions.
+**Built:** 2026-12-02 · **Motion extension:** 2026-12-03 · **Status:** v2.4 library, mined from renders — not from text descriptions — plus 8 motion patterns (v2.5), mined from recorded interaction, not from stills.
 
 ## Why this library exists
 
@@ -30,12 +30,65 @@ failure it prevents). Renders live at
 `data/patterns/renders/<slug>-1440.png` and `<slug>-390.png`.
 
 Honesty labels: every record's `measurements.status` says how it was
-verified. All 20 records in this version are `VERIFIED — rendered locally
-in Chromium 2026-12-02`. Anything the DOM cannot establish (e.g. whether a
+verified. The 20 v2.4 records are `VERIFIED — rendered locally
+in Chromium 2026-12-02`, and the 8 v2.5 motion records are `VERIFIED —
+rendered + driven locally in Chromium 2026-12-03` (see § Motion
+measurement below). Anything the DOM cannot establish (e.g. whether a
 photo shows a human moment) is marked as judged from the render, and
-anything not established is left out — see § Gaps.
+anything not established is left out — see § Gaps. Three technique records (`scrub-parallax-hero`, `pinned-chapter`, `webgl-shader-hero`) were written from the v2.5 research note by a parallel track while the measured motion records were being built; they were `NOT VERIFIED`, had no renders, and duplicated the measured records under different slugs, so they were removed from `data/patterns/` on 2026-12-03 (coordinator reconciliation). The technique content lives in the v2.5 research note, not in this library.
 
-## Index — 16 patterns, 4 anti-patterns
+## § Motion measurement — recorded interaction, not stills
+
+A still cannot prove a motion pattern. A screenshot of a parallax
+section proves the section exists; it does not prove the layers move at
+different speeds, the pin holds, or the scroll is smooth. Every motion
+record in this library is therefore measured by *driving* the page and
+recording the numbers, and the stills are only the index.
+
+The instrument is `test/fixtures/v25-motion-demo/index.html` — one local
+page demonstrating all 8 motion patterns (GSAP 3.13 + ScrollTrigger +
+SplitText, Lenis 1.3.30, CSS scroll-driven animations, OGL 1.0.11,
+Three.js 0.187.0, all vendored locally; see the fixture's `README.md`
+for the vendor inventory with md5s) — plus
+`scripts/measure-motion-patterns.mjs`, which serves the fixture over
+http://127.0.0.1, drives scroll in Playwright Chromium at 1440 + 390,
+and records:
+
+- **Scrub:** each layer's `translateY` from the computed transform at
+  three scroll positions (enter / mid / exit) — the speed ratio must
+  match the declared speeds.
+- **Pin:** the pinned element's `getBoundingClientRect().top` across the
+  pin range (must stay 0) and each chapter's opacity at pin start / mid
+  / end (exactly one chapter visible at a time).
+- **Horizontal scroll:** the track's `translateX` at pin start / mid /
+  end against the target (track width − viewport), plus
+  `document.scrollWidth − innerWidth == 0` at every sampled position.
+- **SplitText:** per-character opacity + `translateY` sampled mid-stagger
+  (a real gradient across the characters, not a block fade) and after
+  settle (all opacity 1).
+- **Lenis:** `window.scrollY` sampled every 50–100ms during an animated
+  `lenis.scrollTo` — a monotonic ramp with ≥5 distinct steps landing
+  exactly on target; a jump (start, end) means Lenis is not running.
+- **CSS scroll-driven:** the progress bar's computed `scaleX` at scroll
+  0 / 50% / max (0 / ~0.5 / 1.0), plus `CSS.supports(
+  'animation-timeline: scroll()')`.
+- **WebGL (OGL / Three.js):** context type + drawing-buffer size,
+  rotation angle advancing over 600ms (Three.js), and — the part that
+  matters — the fallback passes: WebGL disabled (`--disable-webgl`
+  `--disable-webgl2`), opened from `file://` (ES modules cannot load),
+  and `prefers-reduced-motion: reduce`. In every failure run the canvas
+  must hide and the real `<img>` underneath must show, with zero JS
+  errors.
+- **Reduced motion (whole page):** Lenis off, SplitText at final state,
+  parallax layers at identity transform, chapters all opacity 1,
+  progress bar hidden, both WebGL fallbacks shown.
+
+A motion record is VERIFIED only if its numbers were recorded this way.
+A record whose `measurements.status` is NOT VERIFIED is a technique
+note, not a pattern — it may guide a build, but no build may claim the
+pattern from it.
+
+## Index — 16 patterns, 4 anti-patterns, 8 motion patterns
 
 ### Hero
 
@@ -72,6 +125,19 @@ anything not established is left out — see § Gaps.
 | `anti-badge-as-price-tag` | Senja v2.3 round 2 (≤5/10) | Hero badge chip repeats the Rp95.000 price instead of adding proof. |
 | `anti-disclaimer-under-hero-photo` | Senja v2.3 round 2 (≤5/10) | Licensing disclaimer under the hero photo punctures the hero; the photo is an empty room with no person. |
 
+### Motion (v2.5 — measured by recorded interaction, see § Motion measurement)
+
+| Pattern | Source | What it is, in one line |
+|---|---|---|
+| `scrub-parallax-multi-speed` | v2.5 motion demo | 3 layers, speeds ×0.25 / ×0.6 / ×1.0 — translateY −17.9/−43/−71.7px at entry, ratio matches the speeds. |
+| `pinned-hero-chapter` | v2.5 motion demo | 100vh pinned for 1,800px; pin top stays 0, exactly one of 3 chapters visible (mid-pin: ch.2 at 0.94). |
+| `horizontal-scroll-gallery` | v2.5 motion demo | 3,830px track, 2,390px travel; translateX 0 → −1,192 → −2,379, zero page overflow. |
+| `splittext-character-reveal` | v2.5 motion demo | 14 chars, stagger 0.028s, y 44px; at 350ms chars 0–4 done, char 13 at opacity 0.81 / 8.3px. |
+| `lenis-smooth-scroll` | v2.5 motion demo | Lenis 1.3.30; scrollTo(600) traces 10 distinct scrollY steps, monotonic, lands exactly on 600. |
+| `css-scroll-driven-progress` | v2.5 motion demo | Zero-JS progress bar; scaleX 0 / 0.5 / 1.0 at scroll 0 / 50% / max. |
+| `ogl-shader-signature` | v2.5 motion demo | OGL 1.0.11 shader hero, webgl2 1440×900; WebGL-off, reduced-motion, and file:// fallbacks all show the `<img>`. |
+| `threejs-signature-scene` | v2.5 motion demo | Three.js 0.187.0 torus knot, angle +0.2765 rad / 600ms; file://, WebGL-off, and reduced-motion fallbacks all show the static image. |
+
 ## Sources rendered (all local — see § Gaps for why)
 
 - Arunika Barbershop — `~/workspace/user/files/Arunika_Barbershop.html`
@@ -83,6 +149,10 @@ anything not established is left out — see § Gaps.
   (won verdicts #5 and #9 on the hero, 1 pattern).
 - Pangkas Senja v2.3 round 2 — `~/workspace/goals/ades-muse-10-10-system-build/files/barbershop-rematch-v23-r2/site/index.html`
   (owner verdict #13, ≤5/10, 4 anti-patterns).
+- ADES-Muse v2.5 motion demo — `test/fixtures/v25-motion-demo/index.html`
+  (local fixture built 2026-12-03; 8 motion patterns, each measured by
+  recorded interaction — see § Motion measurement; renders at
+  `data/patterns/renders/<motion-slug>-1440.png` / `-390.png`).
 - Also rendered and measured for comparison (no pattern taken): Senja v2.2
   (H1 84px/700, 3 `:hover`, 1 transition, 0 green elements, 0 FAQ),
   Senja v2.3 rematch (H1 56px/900, 3 lines, 8 green elements, 6 FAQ),
@@ -182,10 +252,17 @@ Default mode (no `--render`) is unchanged: evidence + interpretation
    rendered and measured; Sela R2 lost both its verdicts (0/2) and Core's
    hierarchy win is already covered by existing patterns. Deliberately
    omitted, not missed.
-3. **No motion pattern.** Arunika's spring tokens (3 curves, 180/320/600ms)
-   and Roda Pagi's GSAP reveals are real, but motion cannot be measured
-   from a still render, and this pass mined stills only. A motion pattern
-   needs a different measurement (recorded interaction), not a screenshot.
+3. **No motion pattern.** — CLOSED 2026-12-03. The 8 v2.5 motion
+   patterns above exist now, each measured by recorded interaction
+   (see § Motion measurement), not by stills: scrub speeds, pin
+   position, horizontal travel, SplitText stagger, Lenis scroll trace,
+   CSS scaleX triple, WebGL context + rotation angle, and the fallback
+   passes (WebGL disabled, file://, reduced motion). The instrument is
+   the local demo fixture + `scripts/measure-motion-patterns.mjs`;
+   re-run it to re-verify. What remains NOT VERIFIED in motion: Lenis
+   on a real touch device (this VM has no touch input — the disable
+   path is code-only), and any motion pattern mined from a live
+   reference site (the demo is a fixture, not a reference site).
 4. **Photo-type human-moment judgment is manual.** The inspector records
    `NOT_DETERMINED` for it by design. Every `humanMoment` claim in this
    library was judged by looking at the render, and the renders are on
