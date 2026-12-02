@@ -90,6 +90,32 @@
  * human-attested (builder attests, critic checks) — no machine-vision check
  * is claimed; the loud proxy does not count a chorus of medium-loud
  * elements; the signal cap counts the ONE declared signalHex only.
+ * v2.5 adds checks (17)–(19) (owner verdict #14, 2026-12-03: Pangkas Senja
+ * v2.4 scores 7.5/10 — structure/layout/rhythm now good, but the site
+ * does not feel alive; RENDER side, measured from one scroll pass at
+ * 1440px, after the v2.3/v2.4 measurements so scrolling cannot disturb
+ * them): (17) scrub actually scrubs — a [data-scrub] element's computed
+ * transform/opacity differs between two scroll positions (a scrub that
+ * never moves is a static element wearing a marker); (18) pin actually
+ * pins — EVERY [data-pin] element's viewport top stays constant while
+ * the page scrolls >= 100px through its pin range (position:sticky and
+ * GSAP ScrollTrigger pin both hold the same way — the gate measures the
+ * behaviour, not the implementation; measuring only the first pin would
+ * let a second, broken pin scroll away unnoticed); (19) motion budget —
+ * the live-DOM
+ * counts of [data-pin] / [data-webgl] / [data-horizontal] fit the
+ * contract's motion.budget caps (defaults 1/1/0 when the contract is
+ * silent; the validator counts the same markers in index.html text).
+ * They run when the contract has schemaVersion 2.5 OR --v25 is passed;
+ * otherwise they are recorded as NOT_APPLICABLE in commercial.json and do
+ * not change the exit code. When active, v2.4 (and v2.3) gates run too
+ * (v2.5 includes v2.4). The Lenis-off-under-reduced-motion gate, the
+ * WebGL-fallback gate and the no-overflow / no-layout-shift scroll pass
+ * live in qa-site --v25, which can run the reduced-motion and
+ * WebGL-disabled contexts this script's single browser cannot. Honest
+ * limit: the scrub gate is "it moves", not "it moves a lot" — a 1px
+ * scrub passes; the size of the move is the builder's (and the critic's)
+ * judgment, not a number in this file.
  *
  * Exit 1 if any check fails; 0 otherwise.
  *
@@ -108,6 +134,11 @@ import {
   isLoud,
   photoDominant,
 } from './v24-measure.mjs';
+import {
+  scrubChanged,
+  pinHeld,
+  withinBudget,
+} from './v25-measure.mjs';
 
 // Flush stdout/stderr before exiting. console.log to a pipe is async, and
 // process.exit() discards queued writes — reproduced 2026-12-02 on the
@@ -126,9 +157,10 @@ function exitAfterFlush(code) {
 const argv = process.argv.slice(2);
 const v23Flag = argv.includes('--v23');
 const v24Flag = argv.includes('--v24');
+const v25Flag = argv.includes('--v25');
 const siteDirArg = argv.find((a) => !a.startsWith('--'));
 if (!siteDirArg) {
-  console.error('Usage: node scripts/qa-commercial.mjs <site-dir> [--v23] [--v24]');
+  console.error('Usage: node scripts/qa-commercial.mjs <site-dir> [--v23] [--v24] [--v25]');
   // Raw process.exit, not exitAfterFlush: one line, and execution MUST
   // stop here — a deferred exit would fall through with siteDir unset.
   process.exit(2);
@@ -184,12 +216,20 @@ const sameRgb = (a, b) => Array.isArray(a) && Array.isArray(b)
 // a contract file to exist at all, so the no-contract/defaults case
 // cannot arise here — it exits above when visual-contract.json is absent.)
 // v2.4 includes v2.3: when the v2.4 gates are active, the v2.3 gates run too.
-const v24Active = v24Flag || String(contract.schemaVersion) === '2.4';
+const v25Active = v25Flag || String(contract.schemaVersion) === '2.5';
+const v25Reason = v25Flag && String(contract.schemaVersion) !== '2.5'
+  ? `--v25 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
+  : String(contract.schemaVersion) === '2.5'
+    ? 'contract schemaVersion 2.5'
+    : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v25 flag`;
+const v24Active = v24Flag || String(contract.schemaVersion) === '2.4' || v25Active;
 const v24Reason = v24Flag && String(contract.schemaVersion) !== '2.4'
   ? `--v24 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
   : String(contract.schemaVersion) === '2.4'
     ? 'contract schemaVersion 2.4'
-    : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v24 flag`;
+    : v25Active
+      ? `v2.5 gates active (${v25Reason}) — v2.4 gates run as part of v2.5`
+      : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v24 flag`;
 const v23Active = v23Flag || String(contract.schemaVersion) === '2.3' || v24Active;
 const v23Reason = v23Flag && String(contract.schemaVersion) !== '2.3'
   ? `--v23 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
@@ -223,6 +263,40 @@ const v24SignalCap = typeof contract.colorRoles?.signalMaxElements === 'number'
   ? contract.colorRoles.signalMaxElements : V24_DEFAULTS.signalMaxElements;
 const v24MaxLoud = typeof contract.hero?.focalPoint?.maxLoudElements === 'number'
   ? contract.hero.focalPoint.maxLoudElements : V24_DEFAULTS.maxLoudElements;
+function isPlainObject(v) {
+  return v !== null && typeof v === 'object' && !Array.isArray(v);
+}
+// v2.5 check records: same shape as v23Checks/v24Checks. When the gates are
+// inactive every entry is NOT_APPLICABLE; when active they mirror the
+// appended checks (pass/fail) or NOT_VERIFIED if no render was produced.
+const v25Checks = [];
+function v25check(id, name, ok, detail = '') {
+  const rec = { id, name, status: ok ? 'pass' : 'fail', detail };
+  v25Checks.push(rec);
+  // Reuse the normal check() line so the console shows one stream; the
+  // v25 object in commercial.json carries the structured record.
+  check(`v2.5 (${id}) ${name}`, ok, detail);
+  return ok;
+}
+// v2.5 thresholds, resolved from the contract with system defaults. The
+// validator owns declarations; QA measures whenever the measurement is
+// possible, so a missing budget falls back to the defaults here (and the
+// missing declaration is recorded in the check detail) instead of skipping
+// the measurement. The scrub/pin declarations come from motion.patterns:
+// a pattern name containing "scrub" / "pin" declares that technique.
+const V25_DEFAULTS = { maxPinnedSections: 1, maxWebGL: 1, maxHorizontalSections: 0 };
+const v25Budget = isPlainObject(contract.motion?.budget) ? contract.motion.budget : {};
+const v25CapPinned = typeof v25Budget.maxPinnedSections === 'number'
+  ? v25Budget.maxPinnedSections : V25_DEFAULTS.maxPinnedSections;
+const v25CapWebGL = typeof v25Budget.maxWebGL === 'number'
+  ? v25Budget.maxWebGL : V25_DEFAULTS.maxWebGL;
+const v25CapHorizontal = typeof v25Budget.maxHorizontalSections === 'number'
+  ? v25Budget.maxHorizontalSections : V25_DEFAULTS.maxHorizontalSections;
+const v25MotionNames = Array.isArray(contract.motion?.patterns)
+  ? contract.motion.patterns.map((p) => p?.pattern).filter((n) => typeof n === 'string')
+  : [];
+const v25ScrubDeclared = v25MotionNames.some((n) => n.includes('scrub'));
+const v25PinDeclared = v25MotionNames.some((n) => n.includes('pin'));
 // v2.3 check records: { id, name, status, detail }. When the gates are
 // inactive every entry is NOT_APPLICABLE; when active they mirror the
 // appended checks (pass/fail) or NOT_VERIFIED if no render was produced.
@@ -243,6 +317,8 @@ let ctaSource = 'none';
 // (built below, outside the try) can read them; null when no render ran.
 let data = null;
 let mobile = null;
+let v25Motion = null;
+let v25ScrollError = null;
 try {
   const { chromium } = await import('playwright');
   const browser = await chromium.launch();
@@ -858,6 +934,126 @@ try {
     }
   }
 
+  // ---- v2.5 checks (17)–(19) (owner verdict #14) ----
+  // One scroll pass at 1440px, AFTER the v2.3/v2.4 measurements, so
+  // scrolling cannot disturb them. The pass reads the scrubbed element's
+  // computed transform/opacity at the top and after scrolling, samples
+  // the pinned element's viewport top at 400px steps, and counts the
+  // budget markers in the live DOM. 500ms per step: Lenis + ScrollTrigger
+  // settle after each programmatic jump (window.scrollTo is not smoothed
+  // by Lenis — only wheel/touch input is — so the jump lands immediately
+  // and the wait is for ScrollTrigger, not for the scroll).
+  if (v25Active) {
+    try {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(pathToFileURL(indexPath).href, { waitUntil: 'load' });
+      await page.waitForTimeout(1200);
+      v25Motion = await page.evaluate(async () => {
+        const readScrub = () => {
+          const el = document.querySelector('[data-scrub]');
+          if (!el) return null;
+          const cs = getComputedStyle(el);
+          return { transform: cs.transform, opacity: cs.opacity };
+        };
+        // Every [data-pin] element is sampled at every step: a build
+        // with two pins where only one holds has a broken pin, and the
+        // gate must catch it — measuring only the first would let the
+        // second scroll away unnoticed.
+        const readPins = () => [...document.querySelectorAll('[data-pin]')].map((el) => (
+          { scrollY: window.scrollY, top: Math.round(el.getBoundingClientRect().top * 10) / 10 }
+        ));
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const scrubBefore = readScrub();
+        const pinSteps = [readPins()];
+        for (let y = 400; y <= maxScroll; y += 400) {
+          window.scrollTo(0, y);
+          await sleep(500);
+          pinSteps.push(readPins());
+        }
+        window.scrollTo(0, Math.max(0, maxScroll));
+        await sleep(500);
+        pinSteps.push(readPins());
+        // Transpose: per-element sample lists [{ scrollY, top }, ...].
+        const pinSamples = [];
+        for (const step of pinSteps) {
+          step.forEach((sample, i) => {
+            (pinSamples[i] = pinSamples[i] || []).push(sample);
+          });
+        }
+        return {
+          scrubBefore,
+          scrubAfter: readScrub(),
+          pinSamples,
+          pinnedCount: document.querySelectorAll('[data-pin]').length,
+          webglCount: document.querySelectorAll('[data-webgl]').length,
+          horizontalCount: document.querySelectorAll('[data-horizontal]').length,
+          scrubPresent: !!document.querySelector('[data-scrub]'),
+          pinPresent: !!document.querySelector('[data-pin]'),
+          maxScroll,
+        };
+      });
+    } catch (err) {
+      v25ScrollError = err.message;
+    }
+    // 17. Scrub actually scrubs: the scrubbed element moves between two
+    // scroll positions (verdict #14: a scrub that never moves is a static
+    // element wearing a data-scrub marker — the contract declares motion,
+    // the render must show it).
+    if (!v25ScrubDeclared) {
+      v25check(17, 'scrub actually scrubs: a scrubbed element moves between two scroll positions', false,
+        'contract does not declare a scrub motion pattern (motion.patterns needs a name containing "scrub")');
+    } else if (!v25Motion) {
+      v25check(17, 'scrub actually scrubs: a scrubbed element moves between two scroll positions', false,
+        v25ScrollError ? `scroll pass failed: ${v25ScrollError.split('\n')[0]}` : 'no scroll pass was produced');
+    } else if (!v25Motion.scrubPresent) {
+      v25check(17, 'scrub actually scrubs: a scrubbed element moves between two scroll positions', false,
+        'no [data-scrub] element in the render — the declared scrub pattern has no element');
+    } else {
+      const moved = scrubChanged(v25Motion.scrubBefore, v25Motion.scrubAfter);
+      v25check(17, 'scrub actually scrubs: a scrubbed element moves between two scroll positions', moved,
+        `transform ${v25Motion.scrubBefore?.transform ?? '?'} -> ${v25Motion.scrubAfter?.transform ?? '?'}; opacity ${v25Motion.scrubBefore?.opacity ?? '?'} -> ${v25Motion.scrubAfter?.opacity ?? '?'}`);
+    }
+    // 18. Pin actually pins: the pinned element holds its viewport top
+    // while the page scrolls through its pin range (verdict #14: a pin
+    // that scrolls away with the page is not a pin — the gate measures
+    // the behaviour, not the implementation, so position:sticky and GSAP
+    // ScrollTrigger pin both pass the same way).
+    if (!v25PinDeclared) {
+      v25check(18, 'pin actually pins: a pinned element holds its viewport position across its pin range', false,
+        'contract does not declare a pin motion pattern (motion.patterns needs a name containing "pin")');
+    } else if (!v25Motion) {
+      v25check(18, 'pin actually pins: a pinned element holds its viewport position across its pin range', false,
+        v25ScrollError ? `scroll pass failed: ${v25ScrollError.split('\n')[0]}` : 'no scroll pass was produced');
+    } else if (!v25Motion.pinPresent) {
+      v25check(18, 'pin actually pins: a pinned element holds its viewport position across its pin range', false,
+        'no [data-pin] element in the render — the declared pin pattern has no element');
+    } else {
+      const heldByElement = v25Motion.pinSamples.map((samples) => pinHeld(samples));
+      const held = heldByElement.length > 0 && heldByElement.every(Boolean);
+      const tops = v25Motion.pinSamples.map((samples, i) => `[${i}] ${samples.map((s) => `${s.scrollY}:${s.top}`).join(' ')}`).join(' · ');
+      v25check(18, 'pin actually pins: a pinned element holds its viewport position across its pin range', held,
+        held ? `every pinned element holds its top across its range (${tops})`
+          : `a pinned element does not hold its top across >= 100px of scroll (${tops})`);
+    }
+    // 19. Motion budget: the live-DOM counts fit the declared caps
+    // (verdict #14: one pinned section, one WebGL canvas, one horizontal
+    // section at most — a build that pins, scrubs and WebGLs everything
+    // is a showreel, not a shop). The validator counts the same markers
+    // in index.html text; the two counts must agree, and both must fit.
+    if (!v25Motion) {
+      v25check(19, 'motion budget: pinned / WebGL / horizontal counts fit the declared caps', false,
+        v25ScrollError ? `scroll pass failed: ${v25ScrollError.split('\n')[0]}` : 'no scroll pass was produced');
+    } else {
+      const ok = withinBudget(v25Motion.pinnedCount, v25CapPinned)
+        && withinBudget(v25Motion.webglCount, v25CapWebGL)
+        && withinBudget(v25Motion.horizontalCount, v25CapHorizontal);
+      v25check(19, 'motion budget: pinned / WebGL / horizontal counts fit the declared caps', ok,
+        `pinned ${v25Motion.pinnedCount} <= ${v25CapPinned} · WebGL ${v25Motion.webglCount} <= ${v25CapWebGL} · horizontal ${v25Motion.horizontalCount} <= ${v25CapHorizontal}`
+        + (isPlainObject(contract.motion?.budget) ? '' : ' · contract does not declare motion.budget (measured against the system defaults 1/1/0)'));
+    }
+  }
+
   await browser.close();
 } catch (err) {
   renderError = err.message;
@@ -885,6 +1081,21 @@ if (!v23Active) {
     v23Checks.push({ id: Number(id), name, status: 'not_verified', detail: 'no render was produced' });
   }
 }
+// v2.5 records when the checks never ran (same rule as v2.3/v2.4).
+const V25_CHECK_NAMES = {
+  17: 'scrub actually scrubs: a scrubbed element moves between two scroll positions',
+  18: 'pin actually pins: a pinned element holds its viewport position across its pin range',
+  19: 'motion budget: pinned / WebGL / horizontal counts fit the declared caps',
+};
+if (!v25Active) {
+  for (const [id, name] of Object.entries(V25_CHECK_NAMES)) {
+    v25Checks.push({ id: Number(id), name, status: 'not_applicable', detail: v25Reason });
+  }
+} else if (!rendered) {
+  for (const [id, name] of Object.entries(V25_CHECK_NAMES)) {
+    v25Checks.push({ id: Number(id), name, status: 'not_verified', detail: 'no render was produced' });
+  }
+}
 // v2.4 records when the checks never ran (same rule as v2.3).
 const V24_CHECK_NAMES = {
   13: 'each H1 line fits one visual line at the hero panel width',
@@ -904,11 +1115,13 @@ if (!v24Active) {
 const failed = checks.filter((x) => !x.ok);
 const v23Passed = v23Checks.filter((x) => x.status === 'pass').length;
 const v24Passed = v24Checks.filter((x) => x.status === 'pass').length;
+const v25Passed = v25Checks.filter((x) => x.status === 'pass').length;
 const result = {
   tool: 'qa-commercial.mjs',
-  // v2.4 gates active: the run is stamped 2.4; v2.3 active: 2.3. Otherwise
-  // the stamp keeps the contract's own version (1.2 for v1.2 contracts).
-  schemaVersion: v24Active ? '2.4' : v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
+  // v2.5 gates active: the run is stamped 2.5; v2.4 active: 2.4; v2.3
+  // active: 2.3. Otherwise the stamp keeps the contract's own version
+  // (1.2 for v1.2 contracts).
+  schemaVersion: v25Active ? '2.5' : v24Active ? '2.4' : v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
   ctaSource,
   rendered,
   renderError,
@@ -936,6 +1149,39 @@ const result = {
       photoType: contract.hero?.photo?.photoType ?? null,
     } : null,
   },
+  v25: {
+    active: v25Active,
+    reason: v25Reason,
+    checks: v25Checks,
+    // The raw v2.5 measurements, recorded regardless of pass/fail so a
+    // failing gate can be diagnosed from commercial.json alone. Null when
+    // the scroll pass never ran (render failed before it, or the gates
+    // are inactive).
+    measurements: v25Motion ? {
+      scrub: {
+        patternDeclared: v25ScrubDeclared,
+        present: v25Motion.scrubPresent,
+        before: v25Motion.scrubBefore,
+        after: v25Motion.scrubAfter,
+        changed: scrubChanged(v25Motion.scrubBefore, v25Motion.scrubAfter),
+      },
+      pin: {
+        patternDeclared: v25PinDeclared,
+        present: v25Motion.pinPresent,
+        samples: v25Motion.pinSamples,
+        held: v25Motion.pinSamples.length > 0
+          && v25Motion.pinSamples.every((samples) => pinHeld(samples)),
+      },
+      budget: {
+        pinned: v25Motion.pinnedCount,
+        webgl: v25Motion.webglCount,
+        horizontal: v25Motion.horizontalCount,
+        caps: { maxPinnedSections: v25CapPinned, maxWebGL: v25CapWebGL, maxHorizontalSections: v25CapHorizontal },
+      },
+      maxScroll: v25Motion.maxScroll,
+      scrollError: v25ScrollError,
+    } : null,
+  },
 };
 writeFileSync(join(qaDir, 'commercial.json'), JSON.stringify(result, null, 2));
 console.log(`\n${result.passed}/${result.total} commercial checks passed.`);
@@ -943,6 +1189,8 @@ if (v23Active) console.log(`v2.3 gates: ${v23Passed}/${v23Checks.length} passed 
 else console.log(`v2.3 gates: NOT_APPLICABLE — ${v23Reason}.`);
 if (v24Active) console.log(`v2.4 gates: ${v24Passed}/${v24Checks.length} passed (${v24Reason}).`);
 else console.log(`v2.4 gates: NOT_APPLICABLE — ${v24Reason}.`);
+if (v25Active) console.log(`v2.5 gates: ${v25Passed}/${v25Checks.length} passed (${v25Reason}).`);
+else console.log(`v2.5 gates: NOT_APPLICABLE — ${v25Reason}.`);
 if (!rendered || failed.length) {
   console.error(failed.length
     ? `\nCOMMERCIAL FAIL — ${failed.length} check(s) failed.`
@@ -951,5 +1199,5 @@ if (!rendered || failed.length) {
 } else {
   // else, not fall-through: exitAfterFlush is deferred, so the PASS line
   // must not print on a FAIL run.
-  console.log(`\nCOMMERCIAL PASS — the render does what the verdicts require: evidence under the hero, an uncrowded hero, disciplined text, the CTA in the hero, a visual in the hero, the declared motion (reveal count), and the hero shows the asset the contract declares (check 7).${v23Active ? ` The v2.3 gates also pass (${v23Passed}/${v23Checks.length}): benefit-line H1 with a highlighted line, live status, action-colour CTA, marquee handoff, and proof in the render.` : ''}${v24Active ? ` The v2.4 gates also pass (${v24Passed}/${v24Checks.length}): H1 lines fit one visual line each, exactly one loud element (the H1), signal colour within the cap, and a non-humanMoment hero is not photo-dominant.` : ''}`);
+  console.log(`\nCOMMERCIAL PASS — the render does what the verdicts require: evidence under the hero, an uncrowded hero, disciplined text, the CTA in the hero, a visual in the hero, the declared motion (reveal count), and the hero shows the asset the contract declares (check 7).${v23Active ? ` The v2.3 gates also pass (${v23Passed}/${v23Checks.length}): benefit-line H1 with a highlighted line, live status, action-colour CTA, marquee handoff, and proof in the render.` : ''}${v24Active ? ` The v2.4 gates also pass (${v24Passed}/${v24Checks.length}): H1 lines fit one visual line each, exactly one loud element (the H1), signal colour within the cap, and a non-humanMoment hero is not photo-dominant.` : ''}${v25Active ? ` The v2.5 gates also pass (${v25Passed}/${v25Checks.length}): the scrub moves, the pin holds, and the motion budget fits.` : ''}`);
 }

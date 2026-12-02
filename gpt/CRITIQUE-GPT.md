@@ -46,3 +46,15 @@ Honest note for the record: the Senja critique's three claimed wins (price scann
 5. Does any column sit as an empty void beside a full one?
 6. At 390px, is the booking summary visible before the button that books it?
 7. List defects with severity, section, and width. Do not score the system — only the rendered website.
+
+## The v2.5 motion lens (added 2026-12-03 — because the v2.4 build passes the gate but still doesn't feel alive)
+
+**Why this lens exists.** The v2.4 Senja build scored 7.5/10 from the owner (verdict #14) — the first Senja build to pass the ≥7 release gate. Structure, layout and section rhythm are now good and neat. What is still missing: the hero is weak visually, business character is absent, and the site doesn't feel alive. The owner's pointer is foreign sites' parallax + 3D. The research found the alive feel comes from free open-source web tech (advanced GSAP ScrollTrigger, Lenis, CSS scroll-driven animations, one WebGL signature) — not from Remotion or Higgsfield, which are not web-animation tools at all. Motion fixes only the "alive" gap, not the hero or the character gap. This lens exists so the critic judges whether the motion is real and felt, not merely declared — a build can carry motion markers and a motion budget and still sit dead on the page.
+
+**The v2.5 questions, judged from the renders only:**
+1. Does the motion make the site feel alive, or is it a static page wearing motion markers? Name the single moment that feels most alive — or state that there is none.
+2. Do scrub and pin actually work from the render — does a scrubbed element move between two scroll positions, and does every pinned element hold while its scroll range passes? A pin that scrolls away and a scrub that never moves are defects, not motion.
+3. Is there exactly one WebGL signature, or is the page a demo reel — more than one canvas, a pin on every section, motion on everything? One signature moment is a build; motion everywhere is a showreel, not a shop.
+4. Does Lenis stay off under reduced-motion — and with WebGL disabled, does the static fallback image actually show? Smooth scroll that keeps smoothing for a reduced-motion visitor is a motion-sickness machine, and a WebGL hero with no fallback is a blank hero for that visitor.
+5. Does any scrub or pin shift the layout while scrolling — horizontal overflow, content jumping, a section that changes height mid-scroll? Motion must move things with transforms, never with layout.
+6. List defects with severity, section, and width. Do not score the system — only the rendered website.
