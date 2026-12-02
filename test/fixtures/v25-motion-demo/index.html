@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADES-Muse v2.5 — Motion Demo (fixture)</title>
+<meta name="description" content="Local fixture demonstrating the ADES-Muse v2.5 motion patterns: GSAP ScrollTrigger scrub/pin/horizontal/SplitText, Lenis, CSS scroll-driven animations, OGL shader signature, Three.js signature scene. All vendors local; no network.">
+<style>
+  :root{
+    --navy:#14213d; --navy-2:#0e1830; --terra:#c96f4a; --bone:#f4ead9;
+    --amber:#e8a33d; --green:#22c064; --ink:#1c1a17;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bone);color:var(--ink)}
+  /* --- pattern: css-scroll-driven-progress --- */
+  #progress{position:fixed;top:0;left:0;right:0;height:6px;z-index:60;
+    background:var(--terra);transform:scaleX(0);transform-origin:0 50%}
+  @supports (animation-timeline: scroll()){
+    #progress{animation:progress-grow linear both;animation-timeline:scroll(root)}
+    @keyframes progress-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+  @media (prefers-reduced-motion: reduce){ #progress{display:none} }
+  header{position:sticky;top:6px;z-index:50;background:var(--navy);color:var(--bone);
+    display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
+  header b{letter-spacing:.14em;font-size:13px}
+  header span{font-size:13px;opacity:.8}
+  section{position:relative;overflow:hidden}
+  .label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+  /* --- hero: ogl-shader-signature + splittext-character-reveal --- */
+  #hero{min-height:100vh;min-height:100svh;background:var(--navy-2);color:var(--bone);
+    display:flex;flex-direction:column;justify-content:center;padding:8vh 6vw}
+  #hero-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  #ogl-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+  .hero-inner{position:relative;z-index:2;max-width:1000px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(20,33,61,.72);
+    border:1px solid rgba(244,234,217,.35);border-radius:999px;padding:8px 14px;font-size:13px}
+  .pill i{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block}
+  #hero-h1{font-size:clamp(56px,9vw,128px);line-height:.98;margin:22px 0 18px;
+    font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+  #hero-h1 .char{display:inline-block;will-change:transform,opacity}
+  .hero-sub{font-size:clamp(17px,2vw,22px);max-width:560px;line-height:1.5;opacity:.92;margin:0 0 26px}
+  .cta{display:inline-block;background:var(--terra);color:#fff;border:0;border-radius:10px;
+    padding:14px 26px;font-size:16px;font-weight:700;cursor:pointer}
+  /* --- pattern: scrub-parallax-multi-speed --- */
+  #parallax{height:170vh;background:var(--navy);color:var(--bone)}
+  #parallax .plx{position:absolute;left:0;right:0;height:62vh;display:flex;
+    align-items:center;justify-content:center;will-change:transform}
+  #parallax .plx span{font-size:clamp(28px,4.5vw,64px);font-weight:900;letter-spacing:-.01em}
+  .plx-slow{top:6vh;background:rgba(201,111,74,.28)}
+  .plx-mid{top:52vh;background:rgba(232,163,61,.30)}
+  .plx-fast{top:98vh;background:rgba(34,192,100,.22)}
+  #parallax .cap{position:absolute;left:6vw;top:12px;z-index:3}
+  /* --- pattern: pinned-hero-chapter --- */
+  #chapters{background:var(--bone)}
+  .chapters-pin{height:100vh;height:100svh;display:flex;flex-direction:column;
+    justify-content:center;padding:0 6vw;position:relative}
+  .chapter{position:absolute;left:6vw;right:6vw;top:50%;transform:translateY(-50%);opacity:0}
+  .chapter h2{font-size:clamp(34px,5.5vw,72px);line-height:1.02;margin:10px 0;font-weight:900}
+  .chapter p{font-size:clamp(16px,2vw,21px);max-width:560px;line-height:1.55;margin:0}
+  .chapter-num{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);font-weight:700}
+  /* --- pattern: horizontal-scroll-gallery --- */
+  #gallery{background:var(--navy-2);color:var(--bone)}
+  .gallery-pin{height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+  .gallery-track{display:flex;flex:none;will-change:transform}
+  .panel{flex:none;width:78vw;max-width:900px;height:68vh;margin-right:4vw;border-radius:18px;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:28px;
+    background:linear-gradient(160deg,#c96f4a,#8a3b22)}
+  .panel:nth-child(2){background:linear-gradient(160deg,#e8a33d,#9a6a14)}
+  .panel:nth-child(3){background:linear-gradient(160deg,#2a4a7f,#14213d)}
+  .panel:nth-child(4){background:linear-gradient(160deg,#3f7d5a,#1e4632)}
+  .panel h3{font-size:clamp(26px,3.5vw,44px);margin:0 0 8px}
+  .panel p{margin:0;opacity:.9;line-height:1.5}
+  /* --- pattern: threejs-signature-scene --- */
+  #three-sec{background:var(--bone);padding:10vh 6vw}
+  #three-sec h2{font-size:clamp(30px,4.5vw,58px);margin:8px 0 12px;font-weight:900}
+  #three-sec>p{max-width:620px;line-height:1.6;margin:0 0 28px}
+  .three-stage{position:relative;width:100%;height:70vh;min-height:420px;border-radius:18px;
+    overflow:hidden;background:var(--navy)}
+  #three-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #three-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .three-note{font-size:13px;opacity:.7;margin-top:12px}
+  footer{background:var(--navy);color:var(--bone);padding:12vh 6vw;min-height:60vh}
+  footer h2{font-size:clamp(28px,4vw,52px);margin:0 0 14px}
+  footer p{max-width:640px;line-height:1.65;opacity:.9}
+  @media (prefers-reduced-motion: reduce){
+    #ogl-canvas{display:none}
+    .chapter{position:static;transform:none;opacity:1;margin:0 0 32px}
+    .chapters-pin{height:auto;padding:10vh 6vw}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header><b>PANGKAS SENJA — MOTION DEMO</b><span>ADES-Muse v2.5 fixture · GSAP 3.13 + Lenis + OGL + Three.js</span></header>
+
+<!-- HERO: ogl-shader-signature + splittext-character-reveal -->
+<section id="hero" aria-label="Hero">
+  <!-- Real <img> underneath the WebGL canvas: the fallback when WebGL is unavailable. -->
+  <img id="hero-fallback" alt="Senja di atas barbershop — ilustrasi fallback"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2314213d'/%3E%3Cstop offset='.62' stop-color='%23c96f4a'/%3E%3Cstop offset='1' stop-color='%23e8a33d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23g)'/%3E%3Ccircle cx='1080' cy='330' r='180' fill='%23f4ead9' opacity='.85'/%3E%3Crect y='720' width='1440' height='180' fill='%230e1830'/%3E%3C/svg%3E">
+  <canvas id="ogl-canvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <span class="pill"><i></i>BUKA HARI INI · 09.00–20.00 WIB</span>
+    <h1 id="hero-h1">POTONG<br>PRESISI.</h1>
+    <p class="hero-sub">Kursi siap, harga jelas, bayar di tempat. Demo gerak v2.5 — scroll ke bawah, setiap pola diukur, bukan ditebak.</p>
+    <button class="cta" type="button">Booking kursi</button>
+  </div>
+</section>
+
+<!-- scrub-parallax-multi-speed -->
+<section id="parallax" aria-label="Parallax tiga kecepatan">
+  <p class="cap label">Scrub parallax — tiga lapis, tiga kecepatan</p>
+  <div class="plx plx-slow" data-speed="0.25"><span>LAPIS LAMBAT · ×0.25</span></div>
+  <div class="plx plx-mid" data-speed="0.6"><span>LAPIS TENGAH · ×0.6</span></div>
+  <div class="plx plx-fast" data-speed="1.0"><span>LAPIS CEPAT · ×1.0</span></div>
+</section>
+
+<!-- pinned-hero-chapter -->
+<section id="chapters" aria-label="Bab yang dipin">
+  <div class="chapters-pin" id="chapters-pin">
+    <p class="label">Pinned chapter — satu layar, tiga bab</p>
+    <div class="chapter" data-chapter="1"><span class="chapter-num">Bab 01</span><h2>Datang, duduk.</h2><p>Tanpa antre: kursi sudah dipesan atas namamu sebelum kamu sampai.</p></div>
+    <div class="chapter" data-chapter="2"><span class="chapter-num">Bab 02</span><h2>Potong presisi.</h2><p>Satu barber, satu kursi, satu kepala — tidak ada yang dikerjakan setengah jalan.</p></div>
+    <div class="chapter" data-chapter="3"><span class="chapter-num">Bab 03</span><h2>Pulang rapi.</h2><p>Bayar di tempat, harga yang di layar sama dengan harga di kasir.</p></div>
+  </div>
+</section>
+
+<!-- horizontal-scroll-gallery -->
+<section id="gallery" aria-label="Galeri horizontal">
+  <div class="gallery-pin" id="gallery-pin">
+    <div class="gallery-track" id="gallery-track">
+      <div class="panel"><h3>01 · Kursi</h3><p>Kursi kulit, sandaran tegak, cermin setinggi dada. Duduk, sisanya urusan kami.</p></div>
+      <div class="panel"><h3>02 · Gunting</h3><p>Alat diasah tiap pagi, dicatat tiap malam. Presisi bukan janji — kebiasaan.</p></div>
+      <div class="panel"><h3>03 · Cermin</h3><p>Kamu melihat hasil sebelum bayar. Kalau kurang, kami betulkan di tempat.</p></div>
+      <div class="panel"><h3>04 · Senja</h3><p>Jam terakhir selalu paling ramai — cahaya senja masuk lewat jendela barat.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- threejs-signature-scene -->
+<section id="three-sec" aria-label="Adegan 3D">
+  <p class="label">Three.js signature — satu adegan 3D, satu fallback statis</p>
+  <h2>Satu simpul, berputar pelan.</h2>
+  <p>Torus knot 3D di atas kanvas WebGL. Kalau modul gagal dimuat (mis. dibuka dari file://) atau WebGL mati, gambar statis di bawahnya yang tampil — halaman tetap utuh.</p>
+  <div class="three-stage">
+    <canvas id="three-canvas" aria-hidden="true"></canvas>
+    <img id="three-fallback" alt="Simpul torus statis — fallback"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'%3E%3Crect width='1200' height='700' fill='%2314213d'/%3E%3Cg fill='none' stroke='%23c96f4a' stroke-width='10'%3E%3Ccircle cx='600' cy='350' r='220'/%3E%3Ccircle cx='600' cy='350' r='150'/%3E%3Ccircle cx='600' cy='350' r='80'/%3E%3C/g%3E%3Ccircle cx='600' cy='350' r='26' fill='%23e8a33d'/%3E%3C/svg%3E">
+  </div>
+  <p class="three-note" id="three-note">Status 3D: memuat…</p>
+</section>
+
+<footer>
+  <h2>Akhir demo.</h2>
+  <p>Delapan pola gerak v2.5 ada di halaman ini, masing-masing dengan pengukuran interaksi yang terekam (bukan tangkapan layar): posisi pin, laju parallax, geser horizontal, karakter SplitText, kelancaran Lenis, bilah progres CSS, kanvas OGL, dan sudut rotasi Three.js. Pengukuran lengkap ada di <code>data/patterns/&lt;slug&gt;.json</code>.</p>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/ogl.umd.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.__motion = {
+    reducedMotion: reduceMotion,
+    gsapVersion: (window.gsap && gsap.version) || null,
+    lenisActive: false, lenisVersion: null,
+    splitChars: 0, splitDone: false,
+    oglReady: false, oglReason: null,
+    threeReady: false, threeAngle: 0, threeReason: null
+  };
+
+  /* ---------- Lenis smooth scroll (disabled on touch + reduced motion) ---------- */
+  var lenis = null;
+  var isTouch = window.matchMedia('(hover: none)').matches;
+  if (!reduceMotion && !isTouch && window.Lenis) {
+    lenis = new Lenis({ autoRaf: false });
+    window.__motion.lenisActive = true;
+    window.__motion.lenisVersion = '1.3.30';
+    window.__lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  /* ---------- splittext-character-reveal (hero H1) ---------- */
+  var split = new SplitText('#hero-h1', { type: 'chars', charsClass: 'char' });
+  var chars = split.chars || [];
+  window.__motion.splitChars = chars.length;
+  if (reduceMotion) {
+    gsap.set(chars, { opacity: 1, y: 0 });
+    window.__motion.splitDone = true;
+  } else {
+    gsap.from(chars, { y: 44, opacity: 0, duration: 0.6, ease: 'power3.out',
+      stagger: 0.028, onComplete: function(){ window.__motion.splitDone = true; } });
+  }
+
+  /* ---------- scrub-parallax-multi-speed ---------- */
+  document.querySelectorAll('#parallax .plx').forEach(function(layer){
+    var speed = parseFloat(layer.dataset.speed || '0.5');
+    if (reduceMotion) { gsap.set(layer, { y: 0 }); return; }
+    gsap.fromTo(layer, { yPercent: -14 * speed }, { yPercent: 14 * speed, ease: 'none',
+      scrollTrigger: { trigger: '#parallax', start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* ---------- pinned-hero-chapter ---------- */
+  var chapters = gsap.utils.toArray('.chapter');
+  if (reduceMotion) {
+    gsap.set(chapters, { opacity: 1 });
+  } else {
+    var tl = gsap.timeline({ scrollTrigger: {
+      trigger: '#chapters-pin', start: 'top top', end: '+=200%', pin: true, scrub: true } });
+    chapters.forEach(function(ch, i){
+      tl.to(ch, { opacity: 1, duration: 1 }, i * 2);
+      if (i < chapters.length - 1) tl.to(ch, { opacity: 0, duration: 1 }, i * 2 + 1);
+    });
+    tl.to({}, { duration: 0.5 }); /* hold the last chapter */
+  }
+
+  /* ---------- horizontal-scroll-gallery ---------- */
+  var track = document.getElementById('gallery-track');
+  if (!reduceMotion) {
+    var getX = function(){ return -(track.scrollWidth - window.innerWidth); };
+    gsap.to(track, { x: getX, ease: 'none',
+      scrollTrigger: { trigger: '#gallery', start: 'top top',
+        end: function(){ return '+=' + (track.scrollWidth - window.innerWidth); },
+        pin: true, scrub: 1, invalidateOnRefresh: true } });
+  }
+
+  /* ---------- ogl-shader-signature (hero canvas, real <img> underneath) ---------- */
+  (function initOGL(){
+    var canvas = document.getElementById('ogl-canvas');
+    var fail = function(reason){
+      window.__motion.oglReady = false; window.__motion.oglReason = reason;
+      canvas.style.display = 'none'; /* the <img> underneath shows */
+    };
+    if (reduceMotion) { fail('reduced motion — static fallback image shown'); return; }
+    try {
+      var OGL = window.ogl; /* OGL UMD exposes lowercase window.ogl */
+      if (!OGL || !OGL.Renderer) throw new Error('window.ogl missing after UMD load');
+      var renderer = new OGL.Renderer({ canvas: canvas, dpr: Math.min(window.devicePixelRatio, 2) });
+      var gl = renderer.gl;
+      var program = new OGL.Program(gl, {
+        vertex: 'attribute vec2 position; varying vec2 vUv; void main(){ vUv = position * 0.5 + 0.5; gl_Position = vec4(position, 0.0, 1.0); }',
+        fragment: 'precision highp float; varying vec2 vUv; uniform float uTime; uniform vec2 uMouse;' +
+          'void main(){ vec2 uv = vUv; uv.x += sin(uv.y * 6.0 + uTime * 0.6) * 0.012;' +
+          'uv += (uMouse - 0.5) * 0.06 * uv.y;' +
+          'float d = distance(uv, vec2(0.75, 0.38));' +
+          'vec3 navy = vec3(0.078, 0.129, 0.239); vec3 terra = vec3(0.788, 0.435, 0.290); vec3 amber = vec3(0.910, 0.639, 0.239);' +
+          'vec3 col = mix(navy, terra, smoothstep(0.15, 0.85, uv.y + sin(uTime * 0.25) * 0.05));' +
+          'col = mix(col, amber, smoothstep(0.55, 0.0, d) * 0.85);' +
+          'col += 0.03 * sin(uv.x * 40.0 + uTime); gl_FragColor = vec4(col, 1.0); }',
+        uniforms: { uTime: { value: 0 }, uMouse: { value: new OGL.Vec2(0.5, 0.5) } }
+      });
+      var mesh = new OGL.Mesh(gl, { geometry: new OGL.Triangle(gl), program: program });
+      var mouse = { x: 0.5, y: 0.5 };
+      window.addEventListener('pointermove', function(e){
+        mouse.x = e.clientX / window.innerWidth; mouse.y = 1 - e.clientY / window.innerHeight; });
+      var resize = function(){ renderer.setSize(window.innerWidth, window.innerHeight); };
+      window.addEventListener('resize', resize); resize();
+      var tick = function(t){
+        program.uniforms.uTime.value = t * 0.001;
+        program.uniforms.uMouse.value.set(mouse.x, mouse.y);
+        renderer.render({ scene: mesh });
+      };
+      gsap.ticker.add(tick);
+      window.__motion.oglReady = true;
+    } catch (err) { fail('WebGL/OGL init failed: ' + (err && err.message)); }
+  })();
+
+  /* ---------- threejs-signature-scene (dynamic import; static <img> fallback) ---------- */
+  (function initThree(){
+    var canvas = document.getElementById('three-canvas');
+    var img = document.getElementById('three-fallback');
+    var note = document.getElementById('three-note');
+    var showFallback = function(reason){
+      window.__motion.threeReady = false; window.__motion.threeReason = reason;
+      canvas.style.display = 'none'; img.style.display = 'block';
+      note.textContent = 'Status 3D: fallback statis — ' + reason;
+    };
+    if (reduceMotion) { showFallback('reduced motion — static fallback image shown'); return; }
+    import('./vendor/three.module.js').then(function(THREE){
+      try {
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+        var scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x14213d);
+        var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+        camera.position.set(0, 0, 7);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+        var dir = new THREE.DirectionalLight(0xf4ead9, 1.6); dir.position.set(3, 4, 5); scene.add(dir);
+        var knot = new THREE.Mesh(
+          new THREE.TorusKnotGeometry(1.15, 0.38, 220, 36),
+          new THREE.MeshStandardMaterial({ color: 0xc96f4a, metalness: 0.35, roughness: 0.4 }));
+        scene.add(knot);
+        var size = function(){
+          var r = canvas.parentElement.getBoundingClientRect();
+          renderer.setSize(r.width, r.height, false);
+          camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+        };
+        window.addEventListener('resize', size); size();
+        var clock = new THREE.Clock();
+        var loop = function(){
+          var t = clock.getElapsedTime();
+          knot.rotation.x = t * 0.25; knot.rotation.y = t * 0.4;
+          window.__motion.threeAngle = knot.rotation.y;
+          renderer.render(scene, camera);
+          requestAnimationFrame(loop);
+        };
+        window.__motion.threeReady = true;
+        note.textContent = 'Status 3D: live — Three.js 0.187.0, torus knot berputar.';
+        loop();
+      } catch (err) { showFallback('WebGL/Three init failed: ' + (err && err.message)); }
+    }).catch(function(err){ showFallback('module import failed: ' + (err && err.message)); });
+  })();
+})();
+</script>
+</body>
+</html>
