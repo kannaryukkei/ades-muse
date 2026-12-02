@@ -5,8 +5,26 @@
  * Captures rendered references the way the Visual Contract needs them:
  * real pages, in a real browser, at desktop (1440x1000) and mobile (390x844).
  *
- * Usage: node scripts/reference-inspector.mjs <url1> [url2 ...] [--out <dir>]
+ * Usage: node scripts/reference-inspector.mjs <url1> [url2 ...] [--out <dir>] [--render] [--local]
  *   Default output dir: ./reference-intelligence (relative to cwd).
+ *
+ * Render mode (--render, v2.4): for each reference, capture screenshots
+ * (1440 + 390) AND extract pattern-level observations in machine-readable
+ * form — layout grid, focal point, loud/quiet elements, color roles, and
+ * photo type — written as `patternObservations` in references.json. The
+ * observations are rule-based measurements from the live DOM + the render;
+ * anything the script cannot measure from the DOM (e.g. whether a hero
+ * photo shows a human moment) is recorded as NOT_DETERMINED for the
+ * author/operator to judge from the screenshot, never guessed.
+ * The observations are usable by the builder and recordable in the
+ * contract (see docs/pattern-library.md § workflow). Default mode
+ * (no --render) is unchanged: evidence + interpretation + empty
+ * designImplications, exactly as in v1.
+ *
+ * --local: allow file:// URLs (local comparator/build files, e.g. the
+ * Arunika file). Without it only http(s) is accepted. file:// URLs are
+ * never fetched over the network; the flag only opts in to reading a
+ * local file the operator named on the command line.
  *
  * Bounded by design (the spec, not a suggestion):
  *   - max 5 URLs, max 3 pages per URL, max 8 interactions total per URL
@@ -76,12 +94,16 @@ function isPrivateHost(hostname) {
   return false;
 }
 
-async function guardUrl(raw) {
+async function guardUrl(raw, allowLocal) {
   let u;
   try {
     u = new URL(raw);
   } catch {
     return { ok: false, reason: `not a URL: ${raw}` };
+  }
+  if (u.protocol === 'file:') {
+    if (!allowLocal) return { ok: false, reason: `file:// URL needs --local (explicit opt-in for local files)` };
+    return { ok: true, url: u.href };
   }
   if (u.protocol !== 'http:' && u.protocol !== 'https:') {
     return { ok: false, reason: `scheme ${u.protocol} is not http(s)` };
@@ -106,16 +128,19 @@ async function guardUrl(raw) {
 
 // ---------------------------------------------------------------------- args
 const args = process.argv.slice(2);
+const renderMode = args.includes('--render');
+const allowLocal = args.includes('--local');
 const outIdx = args.indexOf('--out');
 const outDir = resolve(outIdx >= 0 ? args[outIdx + 1] : 'reference-intelligence');
 const urls = args.filter((a, i) => a !== '--out' && i !== outIdx + 1 && !a.startsWith('--'));
-if (!urls.length) fail('Usage: node scripts/reference-inspector.mjs <url1> [url2 ...] [--out <dir>]');
+if (!urls.length) fail('Usage: node scripts/reference-inspector.mjs <url1> [url2 ...] [--out <dir>] [--render] [--local]');
 if (urls.length > MAX_URLS) fail(`max ${MAX_URLS} URLs per run (got ${urls.length}) — split the run`);
+if (renderMode) console.log('render mode: pattern observations will be extracted per viewport (layout grid, focal point, loud/quiet, color roles, photo type).');
 
 mkdirSync(outDir, { recursive: true });
 
 // ------------------------------------------------------- per-page capture
-async function capturePage(page, url, viewport, shotPath, interactionsLeft) {
+async function capturePage(page, url, viewport, shotPath, interactionsLeft, renderMode) {
   const consoleErrors = [];
   page.on('console', (msg) => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
   page.on('pageerror', (err) => consoleErrors.push(`pageerror: ${err.message}`));
@@ -169,7 +194,147 @@ async function capturePage(page, url, viewport, shotPath, interactionsLeft) {
     };
   });
   page.removeAllListeners();
-  return { facts, consoleErrors, pageStatus };
+  const patternObservations = renderMode ? await extractPatternObservations(page) : null;
+  return { facts, consoleErrors, pageStatus, patternObservations };
+}
+
+// ------------------------------------------------- render-mode observations
+// Rule-based only: measurements from the live DOM + the captured render.
+// Anything the DOM cannot establish (notably: does the hero photo show a
+// human moment?) is NOT_DETERMINED — the author judges it from the
+// screenshot and records it in the pattern record / contract. The script
+// never guesses it.
+async function extractPatternObservations(page) {
+  return await page.evaluate(() => {
+    const inViewport = (el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
+    };
+    const textOf = (el) => (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+
+    // --- layout grid: sections, hero shape, page height
+    // NOTE: a combined selector list returns the first match in DOCUMENT
+    // order, so a nav <header> (67px) would beat a later .hero (761px).
+    // Try the selectors in priority order, one querySelector each.
+    const hero = (() => {
+      for (const sel of ['[class*="hero"]', 'header.hero', 'section:first-of-type', 'header', 'main > *:first-child']) {
+        const el = document.querySelector(sel);
+        if (el) return el;
+      }
+      return null;
+    })();
+    const heroCs = hero ? getComputedStyle(hero) : null;
+    const heroRect = hero?.getBoundingClientRect();
+    const sections = [...document.querySelectorAll('section, header, footer')]
+      .map((s) => {
+        const r = s.getBoundingClientRect();
+        const h = s.querySelector(':scope h1, :scope h2');
+        return {
+          heading: h ? textOf(h) : null,
+          heightPx: Math.round(r.height),
+          background: getComputedStyle(s).backgroundColor,
+        };
+      })
+      .filter((s) => s.heightPx > 40);
+    const layoutGrid = {
+      sectionCount: sections.length,
+      sections: sections.slice(0, 16),
+      hero: hero ? {
+        heightPx: Math.round(heroRect.height),
+        heroViewportShare: +(heroRect.height / window.innerHeight).toFixed(2),
+        display: heroCs.display,
+        gridColumns: heroCs.gridTemplateColumns && heroCs.gridTemplateColumns !== 'none' ? heroCs.gridTemplateColumns : null,
+        flexDirection: heroCs.display.includes('flex') ? heroCs.flexDirection : null,
+      } : null,
+      pageHeightPx: document.body.scrollHeight,
+      horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth,
+    };
+
+    // --- focal point: the largest-type element above the fold
+    const candidates = [...document.querySelectorAll('h1, h2, h3, p, a, button, span, div')]
+      .filter(inViewport)
+      .filter((el) => el.children.length === 0 || el.tagName.match(/^H[123]$/))
+      .map((el) => {
+        const cs = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return { el, size: parseFloat(cs.fontSize), weight: cs.fontWeight, text: textOf(el), color: cs.color, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) };
+      })
+      .filter((c) => c.text && c.size >= 12);
+    candidates.sort((a, b) => b.size - a.size || b.text.length - a.text.length);
+    const focal = candidates[0] || null;
+    const focalPoint = focal
+      ? { tag: focal.el.tagName, text: focal.text, fontSizePx: focal.size, fontWeight: focal.weight, color: focal.color, x: focal.x, y: focal.y, widthPx: focal.w }
+      : null;
+
+    // --- loud / quiet: heavy or huge type above the fold vs body copy
+    const loud = [...document.querySelectorAll('h1, h2, h3, p, a, button, span')]
+      .filter(inViewport)
+      .filter((el) => el.children.length === 0 || /^H[123]$/.test(el.tagName))
+      .map((el) => {
+        const cs = getComputedStyle(el);
+        return { text: textOf(el), fontSizePx: parseFloat(cs.fontSize), fontWeight: cs.fontWeight };
+      })
+      .filter((c) => c.text && (parseInt(c.fontWeight, 10) >= 800 || c.fontSizePx >= 40));
+    const quiet = [...document.querySelectorAll('p')]
+      .filter(inViewport)
+      .filter((el) => { const cs = getComputedStyle(el); return parseFloat(cs.fontSize) <= 18 && parseInt(cs.fontWeight, 10) < 700; })
+      .length;
+    const loudQuiet = {
+      loudCount: loud.length,
+      loudElements: loud.slice(0, 8),
+      quietParagraphsAboveFold: quiet,
+      // One loud thing and the rest quiet is the Arunika shape; many loud
+      // things and nothing quiet is the Senja R2 shape (verdict #13).
+      verdictHint: loud.length <= 3 ? 'one-or-few loud elements (focal point likely holds)' : 'many loud elements — check the render: is anything quiet?',
+    };
+
+    // --- color roles: section backgrounds + CTA button colors
+    const bgCounts = {};
+    sections.forEach((s) => { bgCounts[s.background] = (bgCounts[s.background] || 0) + 1; });
+    const ctaColors = [...document.querySelectorAll('a, button')]
+      .filter(inViewport)
+      .map((el) => ({ text: textOf(el), background: getComputedStyle(el).backgroundColor, color: getComputedStyle(el).color }))
+      .filter((c) => c.text && c.background !== 'rgba(0, 0, 0, 0)' && c.background !== 'transparent');
+    const distinctCtaBgs = [...new Set(ctaColors.map((c) => c.background))];
+    const colorRoles = {
+      bodyBackground: getComputedStyle(document.body).backgroundColor,
+      bodyColor: getComputedStyle(document.body).color,
+      sectionBackgrounds: Object.entries(bgCounts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([color, sections]) => ({ color, sections })),
+      ctaButtonsAboveFold: ctaColors.slice(0, 10),
+      distinctCtaBackgrounds: distinctCtaBgs.length,
+      // A signal color earns its job only if it is used for ONE job
+      // (Arunika: green = WhatsApp/live, 2 buttons + 2 dots). If the
+      // primary-action color appears on many unrelated buttons, it is a
+      // fourth voice fighting the palette (Senja R2, verdict #13).
+      signalColorHint: distinctCtaBgs.length <= 2
+        ? 'few CTA colors — a signal color can own one job'
+        : `${distinctCtaBgs.length} distinct CTA backgrounds above the fold — check whether any one color owns a single job`,
+    };
+
+    // --- photo type: raster photo vs SVG illustration vs none, hero only.
+    // Human-moment judgment is NOT determinable from the DOM.
+    const heroImg = hero?.querySelector('img') || document.querySelector('header img, [class*="hero"] img');
+    const heroBg = heroCs?.backgroundImage && heroCs.backgroundImage !== 'none' ? heroCs.backgroundImage.slice(0, 120) : null;
+    let photoType;
+    if (heroImg) {
+      const src = (heroImg.currentSrc || heroImg.src || '').split('?')[0];
+      const isSvg = /\.svg$/i.test(src) || (heroImg.src || '').startsWith('data:image/svg');
+      photoType = {
+        kind: isSvg ? 'illustration-svg' : 'photo',
+        alt: heroImg.alt || '(no alt)',
+        naturalSize: `${heroImg.naturalWidth}x${heroImg.naturalHeight}`,
+        loaded: heroImg.complete && heroImg.naturalWidth > 0,
+        src: src.slice(-80),
+        humanMoment: 'NOT_DETERMINED — judge from the screenshot: does the photo show a person doing the work (human moment) or an empty room / object only?',
+      };
+    } else if (heroBg) {
+      photoType = { kind: 'css-background', backgroundImage: heroBg, humanMoment: 'NOT_DETERMINED — judge from the screenshot.' };
+    } else {
+      photoType = { kind: 'none', humanMoment: 'NOT_DETERMINED — no hero image found.' };
+    }
+
+    return { layoutGrid, focalPoint, loudQuiet, colorRoles, photoType };
+  });
 }
 
 // ---------------------------------------------------------------------- main
@@ -190,14 +355,16 @@ async function main() {
   }
 
   for (const raw of urls) {
-    const guard = await guardUrl(raw);
+    const guard = await guardUrl(raw, allowLocal);
     if (!guard.ok) {
       console.error(`SKIP  ${raw} — ${guard.reason}`);
       results.push({ url: raw, status: 'rejected', reason: guard.reason });
       continue;
     }
     const url = guard.url;
-    const slug = url.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60) || 'reference';
+    const slug = url.startsWith('file://')
+      ? (decodeURIComponent(url).split('/').filter(Boolean).slice(-2).join('-').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60) || 'local-file')
+      : url.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60) || 'reference';
     const refDir = join(outDir, slug);
     mkdirSync(refDir, { recursive: true });
     const context = await browser.newContext();
@@ -215,10 +382,11 @@ async function main() {
         const page = await context.newPage();
         const shotPath = join(refDir, `${label}.png`);
         try {
-          const { facts, consoleErrors, pageStatus } = await capturePage(page, url, viewport, shotPath, interactionsLeft);
+          const { facts, consoleErrors, pageStatus, patternObservations } = await capturePage(page, url, viewport, shotPath, interactionsLeft, renderMode);
           evidence.push({
             url, viewport: label, width: viewport.width, height: viewport.height,
             screenshot: shotPath, consoleErrors, pageStatus, ...facts,
+            ...(patternObservations ? { patternObservations } : {}),
           });
           const marker = pageStatus.status === 'usable' ? 'OK' : 'BLOCKED';
           console.log(`  ${marker}  ${label} ${viewport.width}x${viewport.height} — "${facts.title.slice(0, 60)}"${pageStatus.reason ? ` — ${pageStatus.reason}` : ''}`);
@@ -260,10 +428,11 @@ async function main() {
 
   await browser.close();
   const outFile = join(outDir, 'references.json');
-  writeFileSync(outFile, JSON.stringify({ date: new Date().toISOString(), bounds: { maxUrls: MAX_URLS, maxPagesPerUrl: MAX_PAGES, maxInteractionsPerUrl: MAX_INTERACTIONS, navTimeoutMs: NAV_TIMEOUT_MS }, references: results }, null, 2));
+  writeFileSync(outFile, JSON.stringify({ date: new Date().toISOString(), renderMode, bounds: { maxUrls: MAX_URLS, maxPagesPerUrl: MAX_PAGES, maxInteractionsPerUrl: MAX_INTERACTIONS, navTimeoutMs: NAV_TIMEOUT_MS }, references: results }, null, 2));
   const captured = results.filter((r) => r.status === 'captured').length;
   const blocked = results.filter((r) => r.status === 'blocked').length;
   console.log(`\n${captured}/${results.length} references fully usable; ${blocked} blocked; ${results.filter((r) => r.status === 'partial').length} partial. Output: ${outFile}`);
+  if (renderMode) console.log('Render mode: each captured viewport carries patternObservations { layoutGrid, focalPoint, loudQuiet, colorRoles, photoType } — rule-based measurements; photoType.humanMoment is NOT_DETERMINED by the script and must be judged from the screenshot.');
   console.log('Layers per reference: observableEvidence (captured facts) / interpretation (NOT_PERFORMED by script) / designImplications (empty — author/operator judgment).');
   process.exit(results.some((r) => ['failed', 'rejected', 'blocked', 'partial'].includes(r.status)) ? 1 : 0);
 }
