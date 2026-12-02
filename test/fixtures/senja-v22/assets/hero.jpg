@@ -1,0 +1,6 @@
+Placeholder hero image for the vendored Senja v2.2 fixture (test/fixtures/senja-v22/).
+NOT a real photo: a text stand-in so the fixture stays pushable through the
+UTF-8-only GitHub connector (real JPEGs cannot go through it). The validator
+only checks existence + size > 0 for binary assets, so this satisfies the
+file-exists checks. Replace with a real image if the fixture ever needs a
+rendered check.

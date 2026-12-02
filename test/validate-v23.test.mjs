@@ -14,7 +14,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,8 +23,12 @@ const REPO = dirname(HERE);
 const VALIDATOR = join(REPO, 'scripts', 'qa-creative-contract-v2.3.mjs');
 const FIXTURE_DIR = join(HERE, 'fixtures');
 const FIXTURE_CONTRACT = join(FIXTURE_DIR, 'valid-v2.3-contract.json');
-// Senja v2.2 contract — read-only; never copied into the repo.
-const SENJA_CONTRACT = join(homedir(), 'workspace', 'goals', 'ades-muse-10-10-system-build', 'files', 'barbershop-test', 'site', 'visual-contract.json');
+// Senja v2.2 contract — vendored as a fixture (contract verbatim + a stub
+// site: stub index.html, stub vendor files, stub images) so the suite runs
+// anywhere. The real Pangkas Senja site stays in the goals workspace; the
+// fixture is behaviourally identical — the validator gives 260/309 with the
+// same 49 v2.3 delta failures on both. Never edit the vendored contract.
+const SENJA_CONTRACT = join(FIXTURE_DIR, 'senja-v22', 'visual-contract.json');
 
 const VALID_TOTAL = 322;
 const SENJA_TOTAL = 309;
