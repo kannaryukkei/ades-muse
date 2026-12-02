@@ -28,3 +28,9 @@ The live schema is `schemas/visual-contract-v2.3.schema.json` (canonical for new
 | `archive/schemas/visual-contract-v2.schema.json` | `schemas/visual-contract-v2.schema.json` | v2 schema (draft/experimental; frozen). |
 | `archive/schemas/visual-contract-v2.1.schema.json` | `schemas/visual-contract-v2.1.schema.json` | v2.1 schema (frozen). |
 | `archive/schemas/visual-contract-v2.2.schema.json` | `schemas/visual-contract-v2.2.schema.json` | v2.2 schema (frozen). |
+
+## Archived later (owner decision, 2026-12-02)
+
+| Archived path | Was | Why it moved |
+|---|---|---|
+| `archive/SPEC.md` | local-only `SPEC.md` (never on main) | v1 build spec (three-repo audit, Deliverable E). Planning doc from the v1 build; its paths are stale (v1 schema + Kedai site). Archived frozen by owner decision 2026-12-02. |
