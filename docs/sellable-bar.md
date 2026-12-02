@@ -18,6 +18,12 @@ A website is **sellable** when a stranger would trust it with money. Technical c
 
 The system's weighted rubric score is **capped at the owner verdict + 1**. If the owner scores a build 3/10, the system may not report more than 4/10 for it — however clean the technical checks are. This is the rule that stops a technically perfect, commercially dead site from scoring 8.21 again. The gap between the rubric and the verdict is itself a finding: it means the rubric is measuring hygiene, not selling.
 
+## The 5/10 lesson (Pangkas Senja, 2026-12-02)
+
+Pangkas Senja passed every v2.2 gate — contract 260/260, commercial 13/13, form 5/5, contrast 92/92, axe 0, zero overflow, blocked-external clean — and the owner scored it **5/10** against Arunika Barbershop's 8/10: "AI slop", no aspect won (verdict #11, `data/verdicts.md`). The gates measured absence of defects; the owner measured presence of quality — hero punch, section rhythm, typography, micro-interaction — and the build had none of it in the render. Following the system faithfully produced slop, which means the system itself was the slacking, not just the execution.
+
+The bar now includes the **v2.3 presence-of-quality gates**: the contract must declare benefit-led H1 lines with a highlight and a live status, an action colour distinct from the accent, a handoff below the hero, kickers and subs on every section, a three-gear type system, honest proof (named people, captioned gallery, FAQ, process section), a micro-interaction budget counted from the CSS, and a jolt in the middle of the page — and the render QA must measure each of those in the render, not take them on trust. A green v2.3 suite is necessary, not sufficient: the cap rule below still applies, the owner verdict is still binding, and a build that passes all 322 contract checks can still be refused at release.
+
 ## What "done" means
 
-A build is done when: the five checks are recorded with evidence (who was tested, what they said, what the owner scored), the contract QA and rendered QA pass, and the owner verdict is 7 or higher. Anything less is a draft, and the handover packet says so.
+A build is done when: the five checks are recorded with evidence (who was tested, what they said, what the owner scored), the contract QA and rendered QA pass — including the v2.3 presence-of-quality gates where the contract is v2.3 — and the owner verdict is 7 or higher. Anything less is a draft, and the handover packet says so.
