@@ -4,7 +4,7 @@
 
 **How to fill it in:** open both builds, pick the one you would show to a paying client, write the winner and one sentence. One sentence is enough — "warmer", "the prices are easier to find", "the hero feels like a real shop" is a complete verdict.
 
-**Status:** 10 of 10 recorded — complete 2026-12-01.
+**Status:** 11 of 11 recorded — complete 2026-12-02.
 
 ## Pair 1 — Laundry Ceria: build 1 vs build 2 (OS build)
 - A: build 1 — aqua-sunshine, illustration-led hero (web artifact, slug `laundry-ceria`)
@@ -71,6 +71,17 @@
 
 ---
 
+## Pair 11 — The system test: Pangkas Senja vs Arunika Barbershop
+- A: Pangkas Senja — fictional barbershop, Yogyakarta, navy + terracotta, Space Grotesk + Inter, ADES v2.2 build (workspace `goals/ades-muse-10-10-system-build/files/barbershop-test/`, web artifact slug `pangkas-senja`)
+- B: Arunika Barbershop — single-file build, charcoal + amber, Archivo, built by the owner with 18 reference repos (`~/workspace/user/files/Arunika_Barbershop.html`)
+- Winner: **B (Arunika)** — recorded 2026-12-02 07:08 WIB
+- Score: **Pangkas Senja 5/10, Arunika 8/10. Pangkas Senja FAILS the ≥7 release gate. System rubric capped at verdict + 1 = 6.**
+- Why (owner's words, verbatim): "secara skor sih gitu, tapi sejatinya jaraknya bak langit dan bumi, gaada satupun aspen Arunika yang kalah dari Pangkas Senja, rasanya lu slacking off pas ngebuat Pangkas Senja ini. dari hero, section rythme, typography, micro interaction, semua diborong Arunika, sedangkan Pangkas Senja terasa seperti AI Slop lainnya."
+- Teardown (measured from code + live renders, `qa/TEARDOWN.md`): **Hero** — Arunika H1 68.8px/900/ALL-CAPS, 3 benefit lines + live-status pill + green WhatsApp CTA + 3 named stats + warm photo + floating badge + amber marquee; Senja H1 is BIGGER (84px) but weight 700, sentence-case mood line, and its biggest element is a time (09.00), not a benefit. **Rhythm** — Arunika 11 blocks, no two sharing a layout, every section kicker+H2+sub; Senja 7 sections, 3 bone in a row, no kickers anywhere. **Typography** — Arunika 3 gears (Archivo 500–900 + Narrow labels, tracking −.02 to .3em); Senja 2 weights, no labels. **Micro-interaction (counted from CSS)** — Arunika 31 `:hover` / 34 transitions / 32 buttons + booking option grids + FAQ accordion + marquee; Senja 3 `:hover` / 1 transition / 3 buttons, one motion idea repeated 25×. **Proof vacuum** — the honesty rule left Senja with no testimonials, names, gallery, or FAQ; the fix is honest proof (named barbers with specialties, captioned gallery, FAQ answering real objections, a process section), not invented proof. **Decision density** — Arunika 1,798 lines / ~20 named patterns vs Senja ~600 lines, one idea per section. And the verdict overrides the fresh-context critique on every aspect: the critique had claimed Senja wins price scannability, honesty, and mobile hero — the owner says none. The critique layer was fooled by neatness too.
+- The hard finding: every ADES gate was green (contract 260/260, commercial 13/13, form 5/5, contrast 92/92, axe 0, 0 overflow, blocked-external clean) and the build still reads as AI slop. The gates measure what is easy to measure — absence of defects — not what the owner measures. This verdict is what v2.3 is built on.
+
+---
+
 ## Recorded verdicts (fill in as pairs are judged)
 
 1. **Pair 1 (2026-12-01): build 1 beats the OS build.** Animation, responsiveness and interactivity far better; hero less crowded; color composition better. Confirms the owner's 2026-11-20 verdict.
@@ -86,9 +97,13 @@
 
 ---
 
-## What the 10 verdicts teach (synthesis, 2026-12-01)
+11. **Pair 11 (2026-12-02): Arunika beats Pangkas Senja 8–5.** Every ADES v2.2 gate was green and the build still reads as AI slop: hero, section rhythm, typography, micro-interaction — Arunika sweeps them all. The verdict overrides the fresh-context critique on every aspect. Pangkas Senja FAILS the ≥7 release gate; rubric capped at 6. This verdict is what v2.3 is built on.
 
-Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simplified: 1/1. Sela R3: 1/2. Kedai Roti demo: 1/4. Sela R2: 0/2. Nota Ceria, OS build, lever-proof build: 0/1 each.
+## What the 11 verdicts teach (synthesis, 2026-12-02)
+
+Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simplified: 1/1. Sela R3: 1/2. Kedai Roti demo: 1/4. Sela R2: 0/2. Nota Ceria, OS build, lever-proof build: 0/1 each. Pangkas Senja: 0/1. Arunika Barbershop: 1/1.
+
+**What verdict 11 adds (2026-12-02):** v2.2 did invert the priority — commercial gates first, form gates second — and a build still passed everything and scored 5/10. The problem was deeper than priority: the gates measured absence of defects, and a defect-free build can still be slop. Verdict 11 is the proof, and v2.3 is the answer: hero benefit lines with a highlight and a live status, an action colour distinct from the accent, a handoff below the hero, kickers on every section, a three-gear type system, honest proof without invention, a micro-interaction budget counted from the CSS, and a jolt in the middle of the page — all declared in the contract and all measured in the render. The teardown numbers are the new floor: a build with 3 `:hover` rules and no kicker anywhere must fail before the owner ever sees it. And the verdict also convicts the critique layer: the fresh-context critique claimed Senja wins three aspects and the owner says none, so the critique gets a new lens too (the "would you remember this tomorrow?" test, forced per-aspect comparison, render on a real network — see `gpt/CRITIQUE-GPT.md`).
 
 The owner's taste rules, in his own terms:
 
