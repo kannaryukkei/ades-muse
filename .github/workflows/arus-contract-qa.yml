@@ -6,7 +6,7 @@ on:
     paths:
       - 'scripts/qa-creative-contract.mjs'
       - 'scripts/qa-site.mjs'
-      - 'schemas/visual-contract-v2.schema.json'
+      - 'archive/schemas/visual-contract-v2.schema.json'
       - '.github/workflows/arus-contract-qa.yml'
   workflow_dispatch:
 
