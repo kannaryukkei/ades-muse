@@ -726,7 +726,7 @@ async function main() {
     ({ chromium } = await import('playwright'));
   } catch (err) {
     console.error(`Playwright not installed or not importable: ${err.message}`);
-    console.error('Run: npm install   (then npx playwright install chromium)');
+    console.error('Run: npm.cmd install   (then npx.cmd playwright install chromium)');
     staticChecks();
     finish(1);
     return;
@@ -738,7 +738,7 @@ async function main() {
   } catch (err) {
     // Degrade gracefully: no render is claimed, static checks only.
     console.error(`\nCHROMIUM UNAVAILABLE — no live render was performed: ${err.message.split('\n')[0]}`);
-    console.error('Static checks only. Install a browser with: npx playwright install chromium');
+    console.error('Static checks only. Install a browser with: npx.cmd playwright install chromium');
     staticChecks();
     addFinding('CRITICAL', 'render', 'Chromium could not launch — rendered QA NOT VERIFIED', err.message.split('\n')[0]);
     finish(1);
