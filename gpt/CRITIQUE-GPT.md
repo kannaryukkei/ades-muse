@@ -20,7 +20,7 @@
 
 ## How to use the result
 
-Save GPT's reply next to this file. The comparison that matters is GPT's critique vs Muse's own fresh-context critique (in `examples/kedai-roti-arunika/qa/REPORT.md`): what did GPT catch that Muse missed, and what did Muse catch that GPT missed? If GPT's scores and defects line up with the owner's verdict (3/10), the independent critic is a usable second opinion. If GPT is far more generous than the owner, the critic is not a judge — it is a mirror of the same optimism.
+Save GPT's reply next to this file. The comparison that matters is GPT's critique vs Muse's own fresh-context critique (in `archive/examples/kedai-roti-arunika/qa/REPORT.md`): what did GPT catch that Muse missed, and what did Muse catch that GPT missed? If GPT's scores and defects line up with the owner's verdict (3/10), the independent critic is a usable second opinion. If GPT is far more generous than the owner, the critic is not a judge — it is a mirror of the same optimism.
 
 ## The v2.3 critique lens (added 2026-12-02 — because the Senja critique was fooled)
 
