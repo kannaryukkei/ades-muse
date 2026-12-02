@@ -241,6 +241,18 @@
       "use_when": "Anti-slop checklist for Claude Code / Cursor / Codex builders."
     },
     {
+      "ades_step": "Step 3 — Write one direction",
+      "canonical": "heydamir/unslop",
+      "license": "CC BY 4.0",
+      "name": "unslop",
+      "notes": "CC BY 4.0 — credit Damir Sokolovsky (@heydamir) + link back in any adaptation. Audit first, direction in 5 lines, then 9 passes in order (spacing, color, icons, copy, type, layout, details, visuals, motion); checklist + template check. ADES RULE: no paid image generation (fal/Replicate/OpenAI) and no Higgsfield — visuals pass uses licensed real photos / code-built previews only.",
+      "slot": "Anti-slop redline method",
+      "stars": 25234,
+      "stars_verified_date": "2026-12-03",
+      "status": "Core",
+      "use_when": "Redline pass on a rendered build when the UI reads as AI-generated; run before the fresh-context critique."
+    },
+    {
       "ades_step": "Step 6 — Render and verify",
       "canonical": "microsoft/playwright",
       "license": "Apache-2.0",
@@ -260,6 +272,6 @@
     "Supporting": "Use when the specific need arises, under the stated rule."
   },
   "verified_date": "2026-12-02",
-  "version": "1.1-pure",
+  "version": "1.2-pure",
   "warning": "Star counts are a snapshot on verified_date, not permanent facts. Re-verify stars, maintenance status, and licence before quoting or reusing. A licence value of NOT VERIFIED means: do not copy code verbatim until the repo LICENSE file has been read and recorded. Identities that could not be verified are excluded from this library entirely."
 }
