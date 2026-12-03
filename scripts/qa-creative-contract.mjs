@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * qa-creative-contract.mjs — ADES-Muse v1
+ * qa-creative-contract.mjs — ADES-Muse v2.2 (frozen)
  *
- * Validates a Visual Contract JSON file against the rules in
- * schemas/visual-contract.schema.json, WITHOUT importing ajv (hand-rolled,
+ * Validates a Visual Contract JSON file against the frozen v1.2–v2.2 rules
+ * (human-readable schemas in archive/schemas/), WITHOUT importing ajv (hand-rolled,
  * zero dependencies). The schema file is the human-readable declaration;
  * this script is the executable enforcement of the same rules.
  *

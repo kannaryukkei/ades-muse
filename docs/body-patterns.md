@@ -1,7 +1,7 @@
 # Body Patterns (ADES)
 
-> **Proposed repo path:** `docs/body-patterns.md`
-> **Status:** draft for review — covers the iteration arc from the body-character pass
+> **Repo path:** `docs/body-patterns.md`
+> **Status:** merged 2026-12-03 (PR #14) — covers the iteration arc from the body-character pass
 > through the first proof run of the candidate gates (§8.6).
 > **Companion docs:** `docs/hero-patterns.md` (the hero), the playbook §5 (motion and QA),
 > §8 (minimal-code discipline, direct manipulation, motion vocabulary, candidate gates).
@@ -681,8 +681,7 @@ reason the proof run in §7 is reported as a proof run, not as a pass.
   network, no mixed content, the error string stays a string). The audit method is
   the security-audit skill (§8.2); this is its first worked example on a finished
   build.
-- **One writing-rules source, applied to the finished copy.** The writing rules
-  (§8.2) applied to a finished build, with counts: ~40 em dashes used as connectors
+- **One writing-rules source (Unslop Cursor), applied to the finished copy.** Unslop Cursor's 33 numbered rules (§8.2) applied to a finished build, with counts: ~40 em dashes used as connectors
   → commas, periods, middots, colons; two "not just X but Y" hedges → direct
   statements; four Title Case headings → sentence case; five curly quotes →
   straight quotes. One em dash survives as a placeholder in a date summary, and
@@ -734,7 +733,7 @@ bar / icon swap at rung 4; toggle / form / FAQ / status / escaping at rung 3.
 leaders; pop-in #2 = the dot and the slot pop; kinetic-typography #7 = the pin-shrink
 + the closing-band stagger; overshoot-easing #18 = the hover spring. The rest is
 unnamed (entrance, progress bar, arrow slide, gallery pin, process scrub, summary
-flash, icon swap, accordion, smooth scroll). No rejected effect (§8.5) is in the
+flash, icon swap, accordion, smooth scroll). No rejected effect (§8.4) is in the
 build. No new component was built.
 
 ---

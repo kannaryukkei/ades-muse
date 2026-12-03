@@ -2,7 +2,7 @@
 
 > **If you are the AI agent Aman handed this file to, this whole document is your briefing. Read it all before you do anything.** Do not build, change, or push anything until Aman tells you to. When you are unsure, ask him — one question at a time, in plain language, in casual direct Indonesian ("bro", "gas") the way he talks to you. This file lives at the root of `kannaryukkei/ades-muse` so any agent with repo access can read it.
 >
-> Last updated **2026-12-03 ~04:00 WIB** (after verdict #16, v2.5.0 on main `5acdf45`). All dates/times are WIB (Asia/Bangkok) unless noted. This handover was written because Aman's quota on the first Muse account is nearly exhausted and the work migrates to another account — you are the continuation, not a fresh start.
+> Last updated **2026-12-03** (after verdict #19; v2.5.0 + playbook v1.4 §8 + body-patterns, on main `f848417`). All dates/times are WIB (Asia/Bangkok) unless noted. This handover was written because Aman's quota on the first Muse account is nearly exhausted and the work migrates to another account — you are the continuation, not a fresh start.
 
 ## 1. What you are continuing
 
@@ -41,7 +41,7 @@ The repo is `kannaryukkei/ades-muse` (GitHub, connected as `kannaryukkei`). The 
 
 ## 4. Current state (2026-12-03 ~04:00 WIB)
 
-- **System: ADES-Muse v2.5.0, on main `5acdf45`** (shipped 2026-12-03 ~02:47 WIB). Change set: 72 files — Aman's `fabe2f7` (20 oversize: 16 motion-render PNGs + the v2.5 validator + 3 demo vendors, uploaded from his terminal) + 52 via the connector in 18 commits, `VERIFY_ALL_OK` (all byte-identical, no failures/timeouts/retries). `qa-site.mjs` (118,258 B) landed as a single; no terminal fallback was needed.
+- **System: ADES-Muse v2.5.0, on main `f848417`** (v2.5.0 shipped 2026-12-03 ~02:47 WIB; PR #11/#12/#14 merged since — see `CHANGELOG.md`). Change set: 72 files — Aman's `fabe2f7` (20 oversize: 16 motion-render PNGs + the v2.5 validator + 3 demo vendors, uploaded from his terminal) + 52 via the connector in 18 commits, `VERIFY_ALL_OK` (all byte-identical, no failures/timeouts/retries). `qa-site.mjs` (118,258 B) landed as a single; no terminal fallback was needed.
 - **Schema v2.5** (validator `scripts/qa-creative-contract-v2.5.mjs`, 400/400 on the valid fixture): motion fields `patterns` (≥2 named, ≥1 containing "scrub" + ≥1 containing "pin", names must exist in `data/patterns/`), `budget` (maxPinnedSections 0–2, maxWebGL 0–1, maxHorizontalSections 0–1), `lenis` (enabled, disabledOnTouch true, disabledOnReducedMotion true), `webgl` (library ogl|threejs|none, static-image fallback when used), `cssScrollDriven` (declared-only, no render gate). The validator dispatches 2.5 → v2.2+v2.3+v2.4 base + v2.5 delta; frozen validators untouched. It takes the contract file path as arg 1 and resolves the site from the contract's own directory — **always validate the `site/` copy**, never the folder-root copy (validating the wrong copy produced wrong fail counts in v2.5).
 - **Pattern library: 28 records** (`docs/pattern-library.md` + `data/patterns/`, 56 renders at 1440+390) — 20 visual + 8 motion, all VERIFIED by recorded interaction, not stills. Sources: 12 Arunika, 2 Roda Pagi, 2 benchmark, 4 Senja anti-patterns, 8 motion. **Honest gap: the 20 reference-library sites were NEVER rendered** — the first agent's Chromium cannot reach the web (tunnel failures; curl 0 bytes). The library is Arunika/Roda Pagi/benchmark/Senja only. (A later agent on a machine with web access should render them — see §7.)
 - **`--v25` gates:** commercial (17) scrub actually scrubs, (18) pin actually pins (every `[data-pin]`), (19) motion budget from live DOM; qa-site (a) Lenis OFF under reduced-motion, (b) WebGL fallback renders (WebGL disabled + file:// → static image, 0 JS errors), (e) scroll pass (no overflow >1px, CLS <0.1). **System finding (v2.6 candidate, NOT built):** the gates cannot catch pin entry/exit discontinuity — gate 18 samples tops only DURING the pin, CLS is 0 because the jump is a `position:fixed` toggle, overflow is 0 because the void is empty space. A "pin entry/exit continuity" check is missing.
@@ -143,4 +143,4 @@ This repo is the system, but it is **not** the whole workspace. The following li
 
 ---
 
-*End of handover. The next verdict is the next chapter — verdict #17 decides whether the sun-disc rethink + UI/UX depth moves the score above 8.25.*
+*End of handover. The next verdict is the next chapter — verdict #17 decided it: the sun-disc rethink scored 8.5, and verdicts #18–#19 followed (8.75, 9 — see `data/verdicts.md`).*

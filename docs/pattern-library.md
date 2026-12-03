@@ -233,6 +233,8 @@ Default mode (no `--render`) is unchanged: evidence + interpretation
 
 ## Gaps — what is NOT in this library (honest list)
 
+Closed 2026-12-03: the motion-pattern gap — the 8 v2.5 motion patterns now exist, each measured by recorded interaction (see § Motion measurement). What remains NOT VERIFIED in motion: Lenis on a real touch device (this VM has no touch input — the disable path is code-only), and any motion pattern mined from a live reference site (the demo is a fixture, not a reference site).
+
 1. **The 20 reference-library sites were NOT rendered.** All 20 sites in
    `docs/reference-library.md` (Tartine, Poilâne, Levain, Flour, Angry
    Catfish, Campfire, Skip's, Spoke, The Sill, Bloomscape, Patch, Grace &
@@ -252,22 +254,11 @@ Default mode (no `--render`) is unchanged: evidence + interpretation
    rendered and measured; Sela R2 lost both its verdicts (0/2) and Core's
    hierarchy win is already covered by existing patterns. Deliberately
    omitted, not missed.
-3. **No motion pattern.** — CLOSED 2026-12-03. The 8 v2.5 motion
-   patterns above exist now, each measured by recorded interaction
-   (see § Motion measurement), not by stills: scrub speeds, pin
-   position, horizontal travel, SplitText stagger, Lenis scroll trace,
-   CSS scaleX triple, WebGL context + rotation angle, and the fallback
-   passes (WebGL disabled, file://, reduced motion). The instrument is
-   the local demo fixture + `scripts/measure-motion-patterns.mjs`;
-   re-run it to re-verify. What remains NOT VERIFIED in motion: Lenis
-   on a real touch device (this VM has no touch input — the disable
-   path is code-only), and any motion pattern mined from a live
-   reference site (the demo is a fixture, not a reference site).
-4. **Photo-type human-moment judgment is manual.** The inspector records
+3. **Photo-type human-moment judgment is manual.** The inspector records
    `NOT_DETERMINED` for it by design. Every `humanMoment` claim in this
    library was judged by looking at the render, and the renders are on
    disk for anyone to re-check.
-5. **Renders are local-file renders.** Arunika and the benchmarks were
+4. **Renders are local-file renders.** Arunika and the benchmarks were
    rendered from local files, not from their live URLs (Arunika has no
    live URL — it is a file the owner showed). Google Fonts were blocked in
    the sandbox for some builds, so typography measurements are on fallback

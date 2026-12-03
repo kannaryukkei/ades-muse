@@ -373,5 +373,5 @@ Reason: heavy 3D production, out of scope for a small-business site that must lo
 ## Counts
 - Source: 100 names across 10 slides (10 per slide).
 - Unique: 99 (Spline duplicated).
-- IN: 80 (8 categories x 10). OUT: 20 (2 categories x 10). Overlap with the 20 live entries above: 0 — none of these 99 names appears in the main library.
+- IN: 80 (8 categories x 10). OUT: 20 names listed (2 categories x 10), 19 unique — Spline is already counted under Animation & Motion and is not double-counted here. Overlap with the 20 live entries above: 0 — none of these 99 names appears in the main library.
 - Next step for any resource the builder actually uses: open it live, record its canonical URL + licence / cost, and only then promote it to a full STEAL / AVOID / BAN entry. Until then it stays a name in this index.

@@ -117,7 +117,7 @@ function exitAfterFlush(code) {
 // ---------------------------------------------------------------------- main
 const [,, contractPath] = process.argv;
 if (!contractPath) {
-  console.error('Usage: node scripts/qa-creative-contract.mjs <contract.json>');
+  console.error('Usage: node scripts/qa-creative-contract-v2.4.mjs <contract.json>');
   // Raw process.exit here, not exitAfterFlush: the preamble prints one
   // line and execution MUST stop — a deferred exit would fall through
   // into the contract read with contractPath unset and crash.
@@ -132,7 +132,7 @@ let assetsManifest = null;
 if (manifestFlag !== -1) {
   const manifestPath = process.argv[manifestFlag + 1];
   if (!manifestPath) {
-    console.error('Usage: node scripts/qa-creative-contract.mjs <contract.json> [--assets-manifest <manifest.json>]');
+    console.error('Usage: node scripts/qa-creative-contract-v2.4.mjs <contract.json> [--assets-manifest <manifest.json>]');
     process.exit(2);
   }
   try {
