@@ -263,6 +263,18 @@
       "stars_verified_date": "2026-12-02",
       "status": "Core",
       "use_when": "QA scenarios mirroring the checklist: three widths, no overflow, no console errors, primary flow end to end, empty-form validation."
+    },
+    {
+      "ades_step": "Step 5 — Build",
+      "canonical": "DietrichGebert/ponytail",
+      "license": "MIT",
+      "name": "Ponytail",
+      "notes": "Ladder 7 rungs before writing code: (1) does it need to exist, (2) already in the codebase, (3) stdlib, (4) native platform feature, (5) installed dependency, (6) one line, (7) only then write the minimum that works + one small test if there is logic. Record the rung used in the project notes. README benchmark numbers ('-53% code' etc.) are the repo's own claims, NOT verified facts — do not quote as targets.",
+      "slot": "Minimal-code discipline / reuse check",
+      "stars": 203813,
+      "stars_verified_date": "2026-12-03",
+      "status": "Core",
+      "use_when": "Before adding any dependency, component, or section. The only new Core entry of this set."
     }
   ],
   "source": "ADES Playbook, pruned to essential variables only (2026-12-02). Core entries only: repos whose pattern, component, or check directly changes the built website or its QA verdict. Supporting-only and Held identities were removed, not downgraded.",
