@@ -183,6 +183,8 @@
 
 17. **Pair 17 (2026-12-03): Pangkas Senja v23 beats Arunika, 8.5–8 — SECOND SENJA WIN.** The sun-disc rethink arc works (+0.25): grounded annotations, simplified hero, flat gold, no marquee, gallery end fixed, fitted wordmark with pin-free rise. Still open: the hero can be stronger, micro-interactions repeat too much, section rhythm still reads as template.
 
+**Note — hero monument build (2026-12-03, not a scored pair).** After pair 17 the hero was rebuilt in three directions: photo-as-surface (owner liked it), statement-first (owner rejected it — too spacey and empty, composition and hierarchy failed), and name-as-monument (wordmark at ~90vw over a fully darkened photo, pin-shrink on scroll). The owner approved the monument hero as his favourite — as good as or better than the split hero, more varied and fresh. Two real desktop bugs on the way (monument invisible; photo dark only at the top) were fixed by removing the monument from a double GSAP tween and resetting a leftover overlay height. **No numeric score was given. Verdict #18 awaits the owner's score; do not invent one.**
+
 ## What the 17 verdicts teach (synthesis, 2026-12-03)
 
 Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simplified: 1/1. Sela R3: 1/2. Kedai Roti demo: 1/4. Sela R2: 0/2. Nota Ceria, OS build, lever-proof build: 0/1 each. Pangkas Senja: 2/7. Arunika Barbershop: 5/7.

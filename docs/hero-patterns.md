@@ -20,13 +20,15 @@ hero before the rest of the page.
 **Sources:** 12 researched hero references (§1), the @designgrids carousel
 (§1b), the unslop redline method (§5, [heydamir/unslop](https://github.com/heydamir/unslop)
 by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0 — credit
-+ link back in any adaptation), and one seven-iteration hero arc that moved
-an owner score from 8.25 to 8.5 (verdict #17, §4).
++ link back in any adaptation), one seven-iteration hero arc that moved
+an owner score from 8.25 to 8.5 (verdict #17, §4), and the HERO FORCE
+research plus the three-direction arc that followed it (§3, §4i) — including
+the direction the owner approved as his favourite.
 
 **How to use this file:** hero-first. The hero is built first and judged
-first — before the sections below it. The hero gate (§3) runs with the
-commercial QA gates: a failed hero gate is a failed QA run, not a note. The
-verdict always asks the hero question (§6).
+first — before the sections below it. The hero gate (§3) and the HERO FORCE
+gate (§3) run with the commercial QA gates: a failed gate is a failed QA run,
+not a note. The verdict always asks the hero question (§6).
 
 ---
 
@@ -214,6 +216,35 @@ the QA run fails, it is not a note.**
 - [ ] Motion: one meaningful movement, no decorative looping
 - [ ] Template check passes
 
+### The HERO FORCE gate — five yes/no checks (strength, not just defects)
+
+The checklist above measures absence of defects; a defect-free hero can
+still read as a template. HERO FORCE measures strength, on one hero
+screenshot — no scroll, no code. **Pass = F1 mandatory YES + total ≥ 4/5.**
+
+| # | Check | YES/NO test on one screenshot |
+|---|-------|-------------------------------|
+| F1 | **One thing remembered after 1 second** | Show the hero for 1 second, hide it, ask a stranger what they remember. YES if the answer is one sentence — or the brand name (see the F1 revision below). A generic category ("a barbershop") is NO. |
+| F2 | **Cannot be swapped to another brand** | Swap the brand name for a similar brand's. YES if the hero feels WRONG — because its statement, numbers, or composition belong only to this brand. Still fitting = NO. |
+| F3 | **Visual treated, not displayed** | YES if the photo shows ≥1 visible treatment: total duotone/grade, hard crop, halftone/pixel, masking, annotation on the photo, or type crossing the photo. A raw full-bleed photo with text on it = NO. |
+| F4 | **Composition tension** | YES if ≥1 deliberate grid violation is visible: type crossing the photo's edge, scale contrast ≥4:1 between largest and smallest text, extreme asymmetry, or one tilted/floating element. A balanced split or centered layout = NO. |
+| F5 | **One unavoidable action** | YES if in 1 second the eye lands on ONE action (one dominant button, one price, one slot, one personal answer) — not two equal buttons + a link. |
+
+**F1 revision — "one thing remembered: a sentence OR the name."** The gate
+as first written demanded a sentence. The name-as-monument direction (§4i,
+direction C) proved in the owner's eyes that a name can be the remembered
+thing: the owner approved it as his favourite hero, as good as or better
+than the split hero, more varied and fresh — while the gate as written still
+scored it F1 NO. When a gate and the owner disagree, the gate is revised,
+not the score inflated. So F1 passes on a sentence **or** the name — never on
+a generic category, and never by re-scoring a failure as a pass.
+
+**A self-scored pass does not count.** Record a self-score as a claim, never
+as a pass — only the owner verdict ratifies it. Evidence: one build
+self-scored 5/5 (gate passed on paper) and the owner rejected it as too
+spacey and empty, with failed composition and hierarchy. The gate is a tool
+for judging, not a certificate.
+
 ---
 
 ## 4. Hard lessons from the verdict-#17 hero arc
@@ -292,13 +323,56 @@ proof strip) fixed it. That is the ceiling, not a starting point: one
 dominant H1, everything else quiet and level. Count the hero's visible text
 elements in the render; more than ~9 with annotations on is a smell.
 
-**(h) Open debts (verdict #17, not yet rules).** Three things the owner
-named and the arc did not solve: the hero can still be stronger; micro-
-interactions repeat too much (motion discipline: one idea, used once, or
-not at all — repetition is the next audit, not a style); and section
-layout/rhythm still reads as a template (rhythm variety is a named debt,
-not a vibe — no two adjacent sections share a layout). These are the next
+**(h) Open debts (verdict #17, partly resolved).** Three things the owner
+named and the arc did not solve: the hero can still be stronger — that debt
+is now a gate (§3, HERO FORCE) rather than a vibe, but no build has yet
+passed it under an owner score; micro-interactions repeat too much (motion
+discipline: one idea, used once, or not at all — repetition is the next
+audit, not a style); and section layout/rhythm still reads as a template
+(rhythm variety is a named debt, not a vibe — no two adjacent sections share
+a layout). The 1-second stranger test for F1/F2 is still owed: no gate
+self-score has ever been confirmed by a stranger. These are the next
 frontier, not a footnote.
+
+**(i) Three hero directions, with their outcomes — not theory.** After the
+verdict-#17 arc, three directions were tried on the same hero, in order:
+- **A — Photo as surface.** Total duotone + annotations projected onto the
+  photo + a halftone band. The owner liked it; it raises F3 and F4. It does
+  not pass the gate alone — copy (F1/F2) and the single action (F5) are
+  untouched by it.
+- **B — Statement first.** A giant headline with the photo demoted to an
+  evidence box. **Failed.** The owner called it too spacey and empty, with
+  failed composition and hierarchy, and far preferred direction A. Lesson: a
+  giant statement plus a small photo leaves holes the page cannot fill —
+  scale contrast without a composition that fills the frame reads as empty,
+  not bold.
+- **C — Name as monument.** The brand name at ~90vw over a fully darkened
+  photo, pinned while shrinking on scroll. The owner's favourite — as good
+  as or better than the split hero, more varied and fresh. Lesson: the name
+  itself can be the remembered thing (hence the F1 revision in §3); a pin
+  must shrink (scale), not move down, and must release cleanly — see (f).
+
+**(j) One element, one tween.** Driving the same element with two GSAP
+tweens at once — a group entrance tween and a pin scrub tween — left its
+opacity stuck at 0: the element laid out perfectly and was invisible on
+desktop, while it showed on mobile. The fix was to take the element out of
+the group tween and give its entrance to pure CSS, keeping the pin scrub.
+Rule: one element, one tween. If an element needs an entrance and a scroll
+effect, give the entrance to CSS or a wrapper — never a second tween on the
+same element. And never trust a mock or a static capture on this: only a
+real browser render proves an element is actually painted.
+
+**(k) An overlay pseudo-element must reset every property the old rule
+set.** A dark overlay limited to the top 22% of the photo was caused by a
+leftover `height:22%` from an old rule surviving the cascade — same
+specificity, the property present only in the old rule, so it stayed in
+force while the new rule's `inset:0` was ignored on that axis. Rule: when
+overriding a pseudo-element, reset every property the old rule set
+(`height:auto` with `inset:0`), and verify coverage in the render, not the
+code. Related, and the same failure class: scroll-reveal tweens must use
+`immediateRender:false`, or content sits at opacity 0 from load — links and
+sections hidden until scroll. Content is visible by default; a reveal
+animates on scroll, it never hides content waiting for scroll.
 
 ---
 
@@ -357,7 +431,9 @@ not expect a redline pass to do a direction's job.
   `hero.second_reading` (present or not, and in what form),
   `hero.mobile_composition`.
 - **Build (Step 5):** hero-first — the hero is built first and judged first.
-- **QA (Step 6):** the hero gate (§3) runs with the commercial gates.
+- **QA (Step 6):** the hero gate (§3) and the HERO FORCE gate (§3) run with the commercial gates.
 - **Verdict (Step 7):** the hero question is always asked — does the photo
   feel like the brand's character, or still like a stock photo? — plus the
-  5-second test (H1) and the template check (H10).
+  5-second test (H1), the template check (H10), and the HERO FORCE result.
+  A self-scored HERO FORCE pass is reported as a claim; only the owner
+  verdict ratifies it.
