@@ -1,10 +1,9 @@
-# Owner pairwise verdicts
 
 **Purpose:** the taste data the system learns from. Each pair is two builds the owner has seen. The owner picks a winner and writes one sentence for why. These verdicts train the future judge (Fase 2 of the roadmap) and settle "which direction is better" with evidence instead of argument.
 
 **How to fill it in:** open both builds, pick the one you would show to a paying client, write the winner and one sentence. One sentence is enough — "warmer", "the prices are easier to find", "the hero feels like a real shop" is a complete verdict.
 
-**Status:** 17 of 17 recorded — complete 2026-12-03.
+**Status:** 18 of 18 recorded — complete 2026-12-03.
 
 ## Pair 1 — Laundry Ceria: build 1 vs build 2 (OS build)
 - A: build 1 — aqua-sunshine, illustration-led hero (web artifact, slug `laundry-ceria`)
@@ -154,6 +153,18 @@
 
 ---
 
+## Pair 18 — The monument test: Pangkas Senja v27 vs Arunika Barbershop
+- A: Pangkas Senja v27 — the monument hero: name-as-monument wordmark at ~90vw over a fully darkened photo, pin-shrink on scroll; chosen after three directions (photo-as-surface liked, statement-first rejected, monument favourite) (workspace `workspace/migration/senja-v17/`, web artifact slug `pangkas-senja-hero-v27`)
+- B: Arunika Barbershop — (see pair 11)
+- Winner: **A (Pangkas Senja)** — THIRD SENJA WIN — recorded 2026-12-03 ~11:13 WIB
+- Score: **A 8.75/10 vs B 8/10 (Arunika not re-scored this sitting; 8/10 stands from pairs 11–13). PASSES the ≥7 release gate. The monument hero moved the score +0.25 (8.5 → 8.75) — the highest Senja score yet.**
+- Why (owner's words, verbatim): "jujur gw bisa kasih 8,75 sih bro, hero nya sangat kuat, tapi sangking kuatnya konten websitenya sekarang jadi keliatan kontras, hampir seperti 'jelek' kalau dibandingkan heronya, atau mungkin cuma butuh penyesuaian ulang agar konten website karakternya sesuai dengan hero, tapi gw ngerasa konten websitenya emang agak sloppy sih, kayak masih keliatan banget ai yang buat karena in a way, 'terlalu rapi' gitu."
+- What moved it: the monument hero — the wordmark as a monument over a fully darkened photo, pinned while shrinking on scroll. The owner calls it "MANTAP BRO ITU BAGUSSSSSS" and his favourite hero — as good as or better than the split hero, more varied and fresh. Two real desktop bugs on the way (monument invisible; photo dark only at the top) were fixed by removing the monument from a double GSAP tween (one element, one tween) and resetting a leftover overlay height.
+- What is still missing: the body now contrasts with the hero — it reads as almost 'ugly' next to it and sloppy, still visibly AI-made because in a way it is 'too neat'. The body's character needs readjustment to match the hero. (The pair-17 debts — micro-interaction repetition, template section rhythm — carry over, now as body debts.)
+- What this decides: a hero can now outrun the body — a strong hero exposes a weak body instead of saving it. The next frontier is a body/content character pass, not another hero round: the body must stop reading as 'too neat' AI output and earn the hero's character. The HERO FORCE gate's F1 revision (one thing remembered: sentence OR name) survives its first owner test — the name-monument passes the owner's eye. No fresh-context critique was run on this arc — the owner verdict stands alone, as it should for a hero judgement.
+
+---
+
 ## Recorded verdicts (fill in as pairs are judged)
 
 1. **Pair 1 (2026-12-01): build 1 beats the OS build.** Animation, responsiveness and interactivity far better; hero less crowded; color composition better. Confirms the owner's 2026-11-20 verdict.
@@ -183,11 +194,11 @@
 
 17. **Pair 17 (2026-12-03): Pangkas Senja v23 beats Arunika, 8.5–8 — SECOND SENJA WIN.** The sun-disc rethink arc works (+0.25): grounded annotations, simplified hero, flat gold, no marquee, gallery end fixed, fitted wordmark with pin-free rise. Still open: the hero can be stronger, micro-interactions repeat too much, section rhythm still reads as template.
 
-**Note — hero monument build (2026-12-03, not a scored pair).** After pair 17 the hero was rebuilt in three directions: photo-as-surface (owner liked it), statement-first (owner rejected it — too spacey and empty, composition and hierarchy failed), and name-as-monument (wordmark at ~90vw over a fully darkened photo, pin-shrink on scroll). The owner approved the monument hero as his favourite — as good as or better than the split hero, more varied and fresh. Two real desktop bugs on the way (monument invisible; photo dark only at the top) were fixed by removing the monument from a double GSAP tween and resetting a leftover overlay height. **No numeric score was given. Verdict #18 awaits the owner's score; do not invent one.**
+18. **Pair 18 (2026-12-03): Pangkas Senja v27 beats Arunika, 8.75–8 — THIRD SENJA WIN.** The monument hero works (+0.25): name-as-monument over a fully darkened photo, pin-shrink on scroll. New problem: the hero is now so strong the body looks contrasting, almost 'ugly' next to it — sloppy, still visibly AI-made because in a way it is 'too neat'; the body's character must be readjusted to match the hero.
 
-## What the 17 verdicts teach (synthesis, 2026-12-03)
+## What the 18 verdicts teach (synthesis, 2026-12-03)
 
-Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simplified: 1/1. Sela R3: 1/2. Kedai Roti demo: 1/4. Sela R2: 0/2. Nota Ceria, OS build, lever-proof build: 0/1 each. Pangkas Senja: 2/7. Arunika Barbershop: 5/7.
+Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simplified: 1/1. Sela R3: 1/2. Kedai Roti demo: 1/4. Sela R2: 0/2. Nota Ceria, OS build, lever-proof build: 0/1 each. Pangkas Senja: 3/8. Arunika Barbershop: 5/8.
 
 **What verdict 11 adds (2026-12-02):** v2.2 did invert the priority — commercial gates first, form gates second — and a build still passed everything and scored 5/10. The problem was deeper than priority: the gates measured absence of defects, and a defect-free build can still be slop. Verdict 11 is the proof, and v2.3 is the answer: hero benefit lines with a highlight and a live status, an action colour distinct from the accent, a handoff below the hero, kickers on every section, a three-gear type system, honest proof without invention, a micro-interaction budget counted from the CSS, and a jolt in the middle of the page — all declared in the contract and all measured in the render. The teardown numbers are the new floor: a build with 3 `:hover` rules and no kicker anywhere must fail before the owner ever sees it. And the verdict also convicts the critique layer: the fresh-context critique claimed Senja wins three aspects and the owner says none, so the critique gets a new lens too (the "would you remember this tomorrow?" test, forced per-aspect comparison, render on a real network — see `gpt/CRITIQUE-GPT.md`).
 
@@ -200,6 +211,8 @@ Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simpl
 **What verdict 16 adds (2026-12-03):** Senja beats Arunika for the first time (8.25 vs 8) — the hero-first direction works (+0.45), and layout variety is now a named Senja advantage (Arunika repeats layouts; this build doesn't). But the win comes with the sharpest single-element verdict yet: the sun disc — the build's signature, engineered with a real pointer response, ripple and pulse — reads as TACKY to the owner, not character; he doesn't understand what it's for. A signature must earn its place; motion for its own sake is norak however well built. The critique finally aligned with the owner (5/8/2) — the first alignment — but it doubted its own board on the aspects the owner names (photo/colour/character/trust still Arunika's, narrowly), so the alignment is on the score, not yet on the reasons. The next frontier is the one the owner named: UI/UX + design depth ("ruang untuk perkembangan masih sangat lebar"), plus the photography problem and the sun-disc rethink.
 
 **What verdict 17 adds (2026-12-03):** the hero arc works — a second Senja win and the highest Senja score yet (8.5 vs 8). Seven iterations on one hero moved the score +0.25, and every lesson is now a written rule (`docs/hero-patterns.md`): annotations must be grounded to visible features or deleted, not faked; gold underlines and divider lines read as AI-generated while flat gold reads as editorial; an unreadable moving marquee is deleted, not restyled; a horizontal-scroll end must be measured against the pin's visible window, not the viewport; a pinned hero plus a downward tween can trap a wordmark at the bottom edge on short viewports. The three open debts the owner names are the next frontier, and none of them is a correctness gate: the hero can still be stronger, micro-interactions repeat too much (motion discipline: one idea, used once, or not at all), and section layout/rhythm still reads as a template (rhythm variety is now a named debt, not a vibe). No fresh-context critique was run on this arc — the owner verdict stands alone, as it should for a hero judgement.
+
+**What verdict 18 adds (2026-12-03):** the hero can now outrun the body. In pair 11 a defect-free build scored 5 because the hero was weak; now the hero is strong (8.75, the highest Senja score yet) and the score is capped by the body instead — the body reads as contrasting, almost 'ugly' next to the hero, sloppy, still visibly AI-made because in a way it is 'too neat'. The frontier flips from hero to body character: 'too neat' is not a defect a gate can remove, it is a character the body has to earn — the next pass is a body/content character readjustment to match the monument hero, not another hero round. The HERO FORCE gate's F1 revision (one thing remembered: sentence OR name) survives its first owner test — the name-monument passes the owner's eye, and the gate's three-direction record (A liked, B failed, C favourite) is now evidence, not theory. No fresh-context critique was run on this arc — the owner verdict stands alone, as it should for a hero judgement.
 
 The owner's taste rules, in his own terms:
 
