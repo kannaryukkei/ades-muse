@@ -217,7 +217,11 @@ function makeVariantA(dir) {
 // + booking summary moved below the booking action.
 function makeVariantB(dir) {
   const indexPath = join(dir, 'index.html');
-  let html = readFileSync(indexPath, 'utf8');
+  // Normalise CRLF: on a Windows checkout (git core.autocrlf, no
+  // .gitattributes in the repo) the fixture is read back with \r\n, but
+  // the `summary` literal below ends with \n — without this, includes()
+  // fails even though the div is in the fixture. No-op on LF checkouts.
+  let html = readFileSync(indexPath, 'utf8').replace(/\r\n/g, '\n');
   html = html.replace(
     '<img src="assets/hero.svg" alt="Ilustrasi: barber memotong rambut klien di kursi" width="800" height="600">',
     '<img src="assets/hero.svg" alt="Ilustrasi: barber memotong rambut klien di kursi" style="height:60px;width:100%;object-fit:cover">',

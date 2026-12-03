@@ -203,7 +203,12 @@ function makeVariantE(dir) {
 // header comment on why a layout-property scrub is not the control.
 function makeVariantF(dir) {
   const p = join(dir, 'index.html');
-  const html = readFileSync(p, 'utf8');
+  // Normalise CRLF: on a Windows checkout (git core.autocrlf, no
+  // .gitattributes in the repo) the fixture is read back with \r\n, but
+  // the oldBlock template literal below is LF-only (Node normalises CRLF
+  // to LF inside template literals) — without this, includes() fails even
+  // though the block is in the fixture. No-op on LF checkouts.
+  const html = readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
   const oldBlock = `  // Scrub: the hero visual drifts against the scroll (transform only —
   // never layout, so the scroll pass measures no layout shift).
   if (!reduceMotion && hasGsap) {

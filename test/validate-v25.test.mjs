@@ -222,13 +222,17 @@ test('css-scroll-driven-string: a non-boolean cssScrollDriven fails exactly that
 
 test('page-no-scrub: a declared scrub pattern with no data-scrub element fails exactly the page check', async (t) => {
   const p = makeVariant(t, (c) => { /* contract unchanged */ },
-    (html) => html.replace('  <div data-scrub>Hero visual — scrubbed parallax (marker only, not rendered).</div>\n', ''));
+    // No trailing '\n' in the search string: on a CRLF checkout the line
+    // ends '\r\n', so a '\n'-terminated pattern never matches and the
+    // replace silently no-ops, leaving the fixture unmutated.
+    (html) => html.replace('  <div data-scrub>Hero visual — scrubbed parallax (marker only, not rendered).</div>', ''));
   await assertFailsExactly(p, ['v2.5 page marks scrubbed elements with data-scrub']);
 });
 
 test('page-no-fallback: a WebGL library with no data-webgl-fallback image fails exactly the page check', async (t) => {
   const p = makeVariant(t, (c) => { /* contract unchanged */ },
-    (html) => html.replace('  <img data-webgl-fallback src="assets/hero.jpg" alt="Static-image fallback for the WebGL canvas">\n', ''));
+    // No trailing '\n' — same CRLF reason as page-no-scrub above.
+    (html) => html.replace('  <img data-webgl-fallback src="assets/hero.jpg" alt="Static-image fallback for the WebGL canvas">', ''));
   await assertFailsExactly(p, ['v2.5 page has a static-image fallback (data-webgl-fallback) for the WebGL canvas']);
 });
 
