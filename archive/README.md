@@ -1,6 +1,6 @@
 # Archive — frozen history
 
-Do not edit anything in here — with one exception: `archive/docs/ades-playbook.md` is the live execution companion (extended 2026-12-03 by PR #12 and PR #14) and is edited, not frozen. Do not build from anything else in here. The other files are preserved byte-identical to their last state on main so the history stays readable; the live system does not depend on them. Live pointers into the archive: the frozen-schema note and Kedai Roti reference in `ADES.md`, the decision pointer in `PROJECT_BRIEF.md` §10, the Archive section in `README.md`, the baseline-score and Kedai QA paths in `docs/what-ten-looks-like.md`, the Kedai path in `gpt/CRITIQUE-GPT.md`, the decision pointer in `examples/roda-pagi/qa/REPORT.md`, and the Kedai path in `test/qa-creative-contract.test.mjs`.
+Do not edit anything in here. Do not build from anything in here. The playbook used to be the one exception to this rule; it moved back to `docs/ades-playbook.md` on 2026-12-03 (see "Moved back out" below) — a 3-line stub remains at its old path. The other files are preserved byte-identical to their last state on main so the history stays readable; the live system does not depend on them. Live pointers into the archive: the frozen-schema note and Kedai Roti reference in `ADES.md`, the decision pointer in `PROJECT_BRIEF.md` §10, the Archive section in `README.md`, the baseline-score and Kedai QA paths in `docs/what-ten-looks-like.md`, the Kedai path in `gpt/CRITIQUE-GPT.md`, the decision pointer in `examples/roda-pagi/qa/REPORT.md`, and the Kedai path in `test/qa-creative-contract.test.mjs`.
 
 The live schema is `schemas/visual-contract-v2.5.schema.json` (canonical for new projects). The live tests live in `test/` (a single directory).
 
@@ -8,7 +8,6 @@ The live schema is `schemas/visual-contract-v2.5.schema.json` (canonical for new
 
 | Archived path | Was | Why it moved |
 |---|---|---|
-| `archive/docs/ades-playbook.md` | `docs/ades-playbook.md` | **Live execution companion (not frozen — see the note above).** Its token/component discipline, motion planning, library-selection rules, and two-lens critique aids are folded into `ADES.md` (Steps 2–6); its §8 (minimal-code discipline, direct manipulation, motion vocabulary, candidate gates) lives only here. |
 | `archive/docs/baseline-score.md` | `docs/baseline-score.md` | Demo re-scored against the sellable bar (v1.0.0 era); superseded by the sellable bar + verdicts. |
 | `archive/docs/decisions/2026-12-02-cdn-fallback.md` | `docs/decisions/2026-12-02-cdn-fallback.md` | Decision record: any CDN allowed, every external dependency declared with a fallback. |
 | `archive/docs/decisions/2026-12-02-schema-version.md` | `docs/decisions/2026-12-02-schema-version.md` | Decision record: v1.2 stays canonical, v2 draft/experimental, v2.1 the merge target (later superseded by v2.2, then v2.3). |
@@ -28,6 +27,12 @@ The live schema is `schemas/visual-contract-v2.5.schema.json` (canonical for new
 | `archive/schemas/visual-contract-v2.schema.json` | `schemas/visual-contract-v2.schema.json` | v2 schema (draft/experimental; frozen). |
 | `archive/schemas/visual-contract-v2.1.schema.json` | `schemas/visual-contract-v2.1.schema.json` | v2.1 schema (frozen). |
 | `archive/schemas/visual-contract-v2.2.schema.json` | `schemas/visual-contract-v2.2.schema.json` | v2.2 schema (frozen). |
+
+## Moved back out (2026-12-03)
+
+| Moved back to | Was archived at | Why |
+|---|---|---|
+| `docs/ades-playbook.md` | `archive/docs/ades-playbook.md` | The live execution companion (extended 2026-12-03 by PR #12 and PR #14) was the one file here that was live, not frozen. A 3-line stub remains at the old path pointing to the new location; delete the stub from a terminal if a clean archive is wanted. |
 
 ## Archived later (owner decision, 2026-12-02)
 

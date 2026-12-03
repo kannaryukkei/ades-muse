@@ -2,7 +2,7 @@
 
 This is the front door. Read it top to bottom, one step at a time. Each step ends before the next one begins. Nothing in this document is optional except the parts it marks optional.
 
-The design discipline, library-selection rules, motion planning, and critique aids that used to live in a separate companion file are folded into this document (Steps 2–6) — except §8 of the companion (minimal-code discipline, direct manipulation, motion vocabulary, candidate gates), which lives only there. The companion is preserved at `archive/docs/ades-playbook.md` and is the live companion, not frozen: it was extended 2026-12-03 (PR #12, PR #14). The machine-readable source is [`data/repo-library.json`](data/repo-library.json). This file remains the canonical workflow and approval authority. Library entries are options selected by need, not a mandate to install every tool.
+The design discipline, library-selection rules, motion planning, and critique aids that used to live in a separate companion file are folded into this document (Steps 2–6) — except §8 of the companion (minimal-code discipline, direct manipulation, motion vocabulary, candidate gates), which lives only there. The companion lives at `docs/ades-playbook.md` (moved from `archive/docs/ades-playbook.md` 2026-12-03) and is the live companion, not frozen: it was extended 2026-12-03 (PR #12, PR #14). The machine-readable source is [`data/repo-library.json`](data/repo-library.json). This file remains the canonical workflow and approval authority. Library entries are options selected by need, not a mandate to install every tool.
 
 One AI, one brief, one direction, one build — with a machine-checkable contract between direction and build, and a rendered eye on the result.
 

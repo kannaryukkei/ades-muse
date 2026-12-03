@@ -93,7 +93,7 @@ test/                                  — the full suite (164 tests): validator
 
 ## Archive
 
-Frozen history lives in `archive/` — do not edit it, do not build from it — with one exception: `archive/docs/ades-playbook.md` is the live execution companion (see `archive/README.md`). It holds: the old execution companion's design/motion/QA detail (folded into `ADES.md`, except its §8); the frozen v1.2–v2.2 schemas; the v2.1/v2.2 validator-design docs and the v2.1 commercial-QA doc; the two 2026-12-02 decision records (CDN fallback, schema version); the Kedai Roti demo contract + QA (its site was deleted); the skipped A/B test and its blind-scoring kit; the demo's baseline re-score. See `archive/README.md` for the full moved-from table.
+Frozen history lives in `archive/` — do not edit it, do not build from it. The live execution companion now lives at `docs/ades-playbook.md` (moved out of the archive 2026-12-03; its §8 lives only there). It holds: the frozen v1.2–v2.2 schemas; the v2.1/v2.2 validator-design docs and the v2.1 commercial-QA doc; the two 2026-12-02 decision records (CDN fallback, schema version); the Kedai Roti demo contract + QA (its site was deleted); the skipped A/B test and its blind-scoring kit; the demo's baseline re-score. See `archive/README.md` for the full moved-from table.
 
 ## Continuous integration (currently dormant)
 

@@ -4,6 +4,7 @@
 
 - **Verdicts #15–#19 recorded in `data/verdicts.md`** (synthesis to 19 verdicts: Senja 4/9, Arunika 5/9): #15 v2.5 test build 7.8 — v2.5 moved the score above 7.5; #16 hero-first 8.25 (first Senja win); #17 v23 8.5; #18 v27 8.75; #19 v40 9 (first 9, fourth Senja win — the first G1–G8 proof run found a flaw in a gate, not the page: G1 counts the signature per section, recorded as a v2.6 proposal).
 - **PR #11 merged** (verdict #18); **PR #12 merged** (playbook v1.4 pure: §8 — Ponytail Core, direct manipulation, motion vocabulary, candidate gates G1–G8, schema v2.6 candidate); **PR #14 merged** (`docs/body-patterns.md` — body character, one component family, carousel, annotation, motion/load, process rules — plus verdict pair 19 and playbook pointer edits).
+- **Playbook moved `archive/docs/ades-playbook.md` → `docs/ades-playbook.md`** (this PR): the live execution companion now sits with the other live docs; a 3-line stub remains at the old path pointing to the new location (delete it from a terminal if a clean archive is wanted). The playbook also records a one-sentence owner proposal for what "pure" means, marked as a proposal, not canon.
 
 ## v2.5.0 — 2026-12-03
 
