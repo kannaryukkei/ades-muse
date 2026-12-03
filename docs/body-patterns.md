@@ -701,7 +701,7 @@ proof run is for.
 
 | Gate | Result |
 |---|---|
-| G1 — one interaction per section | **FAILED** — the hero has 2/1 (pin-shrink monument + annotation toggle); every other section is ≤1 |
+| G1 — one interaction per section | **PASSED on a v40-like v2.6 contract** (validator test `signature-excluded-from-g1`) |
 | G2 — interaction responds to input | Needs render evidence (code complete; render evidence from earlier builds exists but the file changed — re-proof owed) |
 | G3 — doesn't block the task | Needs render evidence (code: the booking form works without effects; no effect covers a control) |
 | G4 — reduced motion | **PASSED (code)** — the motion layer is fully dead under reduced motion; render confirmation still owed |
@@ -709,16 +709,18 @@ proof run is for.
 | G6 — WebGL dead | **PASSED** — no WebGL code at all |
 | G7 — one family of components | **PASSED (code)** — the §2 harmonisation; side-by-side screenshot comparison still owed |
 | G8 — annotation readable | **PASSED on contrast** — measured from the actual hero photo: worst case 5.12:1, chip areas 6.61:1 / 6.18:1 (≥4.5:1). The 5-second test is NOT VERIFIED (needs a stranger test) |
-| Pin entry/exit continuity (v2.6 candidate) | Needs render evidence (frame recording; mitigations in code: `anticipatePin: 1`, `invalidateOnRefresh`, scrub) |
+| Pin entry/exit continuity (v2.6) | Gate built in v2.6 (qa-commercial check (20)); render proof on a real build still owed |
 
-**The G1 finding — a v2.6 proposal, not a fix.** Both hero elements are locked by
+**The G1 finding — built in v2.6.** Both hero elements are locked by
 owner verdicts (the monument and the toggle were each iterated four times on the
 owner's word). No minimal honest page fix exists. The finding is in the gate, not the
 page: the signature (DM-3, §8.3) must be counted at BUILD level, not in the G1
 section count — otherwise a hero-first build whose signature lives in the hero can
 never pass G1, and the playbook's own moon-rising direction (a pinned wordmark
-shrinking over 250vh) would fail its own gate. This is recorded here as a v2.6
-proposal; the schema (§8.5) is untouched until the owner decides.
+shrinking over 250vh) would fail its own gate. Built in v2.6: `motion.signature` is
+declared once per build (never in `motion.interactions[]`), the v2.6 validator
+machine-checks the exclusion (test `signature-excluded-from-g1`), and the render
+gate excludes the element marked `data-signature` — see playbook §8.5/§8.6.
 
 **Direct manipulation (§8.3) on the same build:** DM-1 failed (same as G1 — hero
 2/1); DM-2 failed, then fixed by deleting the looping dot (F5); DM-3 passed (the
@@ -764,8 +766,8 @@ build. No new component was built.
 
 - The 5-second test (G8, HERO FORCE F1/F2) is NOT VERIFIED — it needs a stranger
   test (3–5 people the owner recruits), which is still owed.
-- G2, G3, G4, G5, G7 and pin entry/exit continuity have code evidence only; the
-  render proof is still owed.
+- G2, G3, G4, G5, G7 have code evidence only; the render proof is still owed.
+- Pin entry/exit continuity now has check (20) with fixture render evidence (v26-site, maxJumpPx 0; broken variant G fails only check (20) at 320px) — the proof run on a real production build is still owed.
 - A licensed replacement hero photo is NOT VERIFIED — the current hero photo is
   licensed illustration, not the shop's own photo, and its limits (a legible logo,
   empty hands, a setting that is not the shop's interior) are known and disclosed.

@@ -1,0 +1,511 @@
+{
+  "aestheticRisk": "A dark navy hero for a barbershop \u2014 dark heroes can read heavy and hide the offer. Justified because the bone H1 at 64px/900 carries the panel, and the amber highlight plus terracotta illustration keep it warm, not funereal.",
+  "antiDefault": {
+    "genericDefault": "Cream paper page, Georgia serif headline with an italic accent word, two-column hero with text left and a small barber photo in a rounded card, service cards in a grid.",
+    "whatChanged": "System-ui type, navy hero panel, three-line promise H1, price board instead of cards, option-grid booking with a live summary."
+  },
+  "banList": [
+    "Cream-paper dominant page field",
+    "Georgia or any serif display type",
+    "Charcoal + amber palette (Arunika's identity \u2014 this test must not copy it)",
+    "Archivo typeface (Arunika's typeface)",
+    "Symmetric 50/50 two-column hero (text left / photo card right)",
+    "Card grids for services, steps, or hours",
+    "Dotted-leader price ledger",
+    "Generic AI-default fingerprints: all-caps eyebrow + middle-dot meta line, numbered 01/02/03 markers on non-sequences, fade-and-slide on every section, italic accent word in the headline",
+    "Any invented commercial fact (testimonials, ratings, WhatsApp number, extra services, scarcity claims without a source)",
+    "Presenting a licensed photo as a photo of Pangkas Senja \u2014 every photo is captioned as illustrative",
+    "Long paragraphs: no section over 160 visible words",
+    "Copying Arunika's prices (Rp55.000 / Rp85.000 / Rp120.000), address, or copy"
+  ],
+  "brief": "Fictional barbershop, Yogyakarta. Jl. Prawirotaman No. 14. Tue\u2013Sun 09.00\u201320.00, closed Monday. Services: Potong Reguler Rp45.000; Potong + Cuci Rp65.000; Cukur Jenggot Rp30.000; Paket Senja Rp95.000; Potong Anak Rp35.000. 4 chairs, 3 barbers (Andi \u2014 Fade \u2014 and Bimo \u2014 Klasik \u2014 named in the booking section). Demo option-grid booking, no data sent, no WhatsApp number.",
+  "external": {
+    "dependencies": []
+  },
+  "feeling": "Tenang dan jelas \u2014 seperti barber langganan yang tidak perlu banyak tanya.",
+  "hardestConstraint": "Each H1 line must fit one visual line at 64px in a 58% panel, with exactly one loud element in the hero and the signal green used at most 6 times page-wide.",
+  "hero": {
+    "desktopComposition": "Editorial-asymmetric: navy panel left (58%) carrying the H1 \"Potong rapi, / tanpa antre, / harga jelas.\" in bone system-ui 900, the second line in amber, a live-status line, evidence line, one CTA row (Booking potong + Lihat harga) and the price anchor \"Potong dari Rp30.000\"; the drawn barber illustration right (42%) in a terracotta panel. The type is the offer, the illustration is the proof.",
+    "evidence": "Sejak 2019 \u00b7 4 kursi \u00b7 3 barber \u00b7 Booking 2 menit, tanpa antre",
+    "framing": "editorial-asymmetric",
+    "maxElements": 14,
+    "mobileComposition": "Independent composition: navy panel stacked above the illustration, H1, live line, evidence and CTA stacked, evidence line and CTA inside the first viewport at 390x844. Gutter 20px at 390px.",
+    "primaryCTA": {
+      "label": "Booking potong",
+      "destination": "#pesan",
+      "placement": "Hero, in the CTA row directly under the evidence line",
+      "expectedResult": "Jumps to the booking section (#pesan); the visitor picks a service and sees its live summary before committing."
+    },
+    "secondaryCTA": {
+      "label": "Lihat harga",
+      "destination": "#layanan"
+    },
+    "visualAssetPath": "assets/hero.svg",
+    "visualAssetPurpose": "The hero's visual: a drawn barber cutting a client's hair \u2014 the work itself, drawn, not a photograph.",
+    "visualAssetType": "illustration",
+    "visualSubject": "Illustration: barber cutting a client's hair in the chair (terracotta panel, 800x600).",
+    "h1Lines": [
+      "Potong rapi",
+      "tanpa antre",
+      "harga jelas"
+    ],
+    "highlightedLine": 2,
+    "highlightColor": "#f59e0b",
+    "liveStatus": "Buka hari ini \u00b7 09.00\u201320.00",
+    "actionColor": "#15803d",
+    "handoff": {
+      "kind": "marquee"
+    },
+    "copy": {
+      "maxWordsPerLine": 3,
+      "promisesAttested": true
+    },
+    "focalPoint": {
+      "loudElement": "h1",
+      "maxLoudElements": 1
+    },
+    "photo": {
+      "photoType": "illustration",
+      "evidence": "Inline SVG illustration (800x600 terracotta panel): a barber cutting a client's hair in the chair. Drawn for the fixture \u2014 no photograph, no human moment claimed."
+    }
+  },
+  "imagery": [
+    {
+      "assetType": "illustration (inline SVG, drawn for the fixture)",
+      "crop": "800x600 panel, terracotta field, no crop \u2014 the whole drawing is the hero visual.",
+      "kind": "svg",
+      "loadEvidence": "Renders from assets/hero.svg; no external request.",
+      "localFile": "assets/hero.svg",
+      "purpose": "The hero visual: the work itself, drawn \u2014 a barber at work, not an empty room.",
+      "rights": "Original fixture art, no licence needed.",
+      "role": "Hero visual",
+      "source": "Drawn for the fixture",
+      "subject": "Barber cutting a client's hair in the chair"
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Option-grid booking",
+      "purpose": "Pick a service and a barber without a form.",
+      "expectedBehaviour": "Clicking an option button marks it pressed (aria-pressed) and updates the summary line above the booking action with service, barber, price, day and time. No data is sent or stored.",
+      "reducedMotion": "No animation on the option buttons; pressed state is a colour/border change only."
+    },
+    {
+      "name": "FAQ accordion",
+      "purpose": "Answer objections without leaving the page.",
+      "expectedBehaviour": "Clicking a question button toggles its answer (hidden attribute) and aria-expanded. Only the clicked answer opens; the others stay closed.",
+      "reducedMotion": "Answers appear instantly; no height animation."
+    }
+  ],
+  "loadBearingIdea": "The promise H1 IS the hero \u2014 three short benefit lines, each one visual line, with the drawn barber-at-work illustration beside it. Remove the H1's fit or the illustration and the hero is an empty navy panel.",
+  "majorDecisions": [
+    {
+      "decision": "Hero is editorial-asymmetric (navy panel 58% + drawn illustration 42%), not a 50/50 split.",
+      "reason": "The promise H1 needs the wider panel so each line fits one visual line at 64px; the illustration is the visual proof, not a decoration.",
+      "reasonClass": "original",
+      "cost": "The illustration is drawn, not a photograph \u2014 the hero cannot claim a real shop.",
+      "mitigation": "The contract declares photoType illustration honestly; the evidence line carries the real facts (since 2019, 4 chairs, 3 barbers).",
+      "rejectedAlternative": "Two-column hero with a photo card right (Arunika's layout and the AI default)."
+    },
+    {
+      "decision": "Services are a price board with right-aligned prices on a bone band, not service cards.",
+      "reason": "Prices must be scannable in one glance; cards would hide them behind clicks and images.",
+      "reasonClass": "timeless",
+      "cost": "Less room per service \u2014 no space for a paragraph of description.",
+      "mitigation": "One line per service plus a Populer badge; the booking section names the barbers.",
+      "rejectedAlternative": "Service cards with an image each (the AI default for service sections)."
+    },
+    {
+      "decision": "Signal green (#15803d) is used for the booking action only \u2014 at most 6 elements page-wide \u2014 never as a field or a headline colour.",
+      "reason": "The owner verdicts: bright green on ~10 buttons fights the dusk palette; green must mean 'go book', nothing else.",
+      "reasonClass": "original",
+      "cost": "The live-status dot needs its own green (#22c55e), a second green in the render.",
+      "mitigation": "The dot is a status indicator, not a signal action; the signal cap counts only the declared signalHex.",
+      "rejectedAlternative": "Green primary actions throughout the page (the v2.2/v2.3 Senja builds)."
+    }
+  ],
+  "motion": {
+    "library": "gsap",
+    "files": [
+      "vendor/gsap.min.js",
+      "vendor/ScrollTrigger.min.js",
+      "vendor/lenis.min.js",
+      "vendor/ogl.umd.min.js"
+    ],
+    "heroLoadInMs": 0,
+    "revealCount": 3,
+    "parallaxPct": 6,
+    "parallaxCentred": true,
+    "parallaxOversizePct": 6,
+    "reducedMotion": true,
+    "springEasing": [
+      {
+        "name": "spring",
+        "cubicBezier": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+      }
+    ],
+    "persistentMotion": {
+      "kind": "marquee"
+    },
+    "statefulWidget": {
+      "kind": "option-grid"
+    },
+    "minHoverRules": 10,
+    "minTransitionRules": 10,
+    "patterns": [
+      {
+        "pattern": "scrub-parallax-multi-speed",
+        "source": "GSAP ScrollTrigger docs"
+      },
+      {
+        "pattern": "pinned-hero-chapter",
+        "source": "GSAP ScrollTrigger docs"
+      },
+      {
+        "pattern": "lenis-smooth-scroll",
+        "source": "Lenis docs (darkroomengineering/lenis)"
+      },
+      {
+        "pattern": "ogl-shader-signature",
+        "source": "OGL examples (oframe/ogl)"
+      },
+      {
+        "pattern": "css-scroll-driven-progress",
+        "source": "CSS scroll-driven animations (Baseline 2026)"
+      }
+    ],
+    "budget": {
+      "maxPinnedSections": 1,
+      "maxWebGL": 1,
+      "maxHorizontalSections": 0,
+      "maxInteractionsPerSection": 1,
+      "maxSignatureElements": 1
+    },
+    "lenis": {
+      "enabled": true,
+      "disabledOnTouch": true,
+      "disabledOnReducedMotion": true
+    },
+    "webgl": {
+      "library": "ogl",
+      "fallback": "static-image"
+    },
+    "cssScrollDriven": true,
+    "vocabulary": [
+      "kinetic-typography",
+      "line-draw",
+      "pop-in",
+      "count-up"
+    ],
+    "interactions": [
+      {
+        "section": "Hero",
+        "effect": "line-draw",
+        "trigger": "click",
+        "purpose": "Annotation toggle draws the leaders on tap",
+        "fallback": "tap"
+      },
+      {
+        "section": "Layanan & Harga",
+        "effect": "count-up",
+        "trigger": "scroll",
+        "purpose": "Prices count up when the section enters view",
+        "fallback": "scroll-reveal"
+      },
+      {
+        "section": "Cara Booking",
+        "effect": "pop-in",
+        "trigger": "scroll",
+        "purpose": "Step cards pop in as the visitor scrolls the process",
+        "fallback": "scroll-reveal"
+      }
+    ],
+    "signature": {
+      "section": "Hero",
+      "effect": "kinetic-typography",
+      "justification": "The pinned monument wordmark is the one remembered thing; only a scroll-driven shrink explains it.",
+      "webgl": false
+    },
+    "rejected": [
+      "glitch — reads as an error",
+      "motion-trail — dead on touch"
+    ]
+  },
+  "mustNotDo": "Never invent testimonials, ratings, a WhatsApp number, or extra services; never present the drawn illustration as a photograph of a real shop; never copy Arunika's charcoal + amber identity.",
+  "operatorApproval": {
+    "by": "ADES-Muse v2.4 fixture",
+    "date": "2026-12-02",
+    "version": "2.5 (fixture \u2014 Fajar structure + v2.5 motion layer)"
+  },
+  "palette": {
+    "tokens": [
+      {
+        "name": "ink",
+        "hex": "#1f2937",
+        "role": "Dark text \u2014 body copy on bone fields."
+      },
+      {
+        "name": "navy",
+        "hex": "#16283d",
+        "role": "Dominant dark field \u2014 hero panel, footer band."
+      },
+      {
+        "name": "bone",
+        "hex": "#f6efe3",
+        "role": "Light field \u2014 page background, services band."
+      },
+      {
+        "name": "terra",
+        "hex": "#92400e",
+        "role": "Brand accent \u2014 kickers, secondary emphasis."
+      },
+      {
+        "name": "amber",
+        "hex": "#f59e0b",
+        "role": "Brand highlight \u2014 the highlighted H1 line."
+      },
+      {
+        "name": "action",
+        "hex": "#15803d",
+        "role": "Signal \u2014 the booking action only."
+      }
+    ],
+    "contrast": [
+      {
+        "background": "navy #16283d",
+        "backgroundAsRendered": "#16283d solid",
+        "pass": true,
+        "ratio": 13.08,
+        "size": "large (hero headline)",
+        "text": "bone #f6efe3"
+      },
+      {
+        "background": "navy #16283d",
+        "backgroundAsRendered": "#16283d solid",
+        "pass": true,
+        "ratio": 13.08,
+        "size": "normal",
+        "text": "bone #f6efe3"
+      },
+      {
+        "background": "navy #16283d",
+        "backgroundAsRendered": "#16283d solid",
+        "pass": true,
+        "ratio": 6.96,
+        "size": "large (highlighted H1 line)",
+        "text": "amber #f59e0b"
+      },
+      {
+        "background": "action #15803d",
+        "backgroundAsRendered": "#15803d solid",
+        "pass": true,
+        "ratio": 5.02,
+        "size": "normal",
+        "text": "white #ffffff"
+      },
+      {
+        "background": "bone #f6efe3",
+        "backgroundAsRendered": "#f6efe3 solid",
+        "pass": true,
+        "ratio": 12.84,
+        "size": "normal",
+        "text": "ink #1f2937"
+      },
+      {
+        "background": "bone #f6efe3",
+        "backgroundAsRendered": "#f6efe3 solid",
+        "pass": true,
+        "ratio": 6.2,
+        "size": "normal",
+        "text": "terra #92400e"
+      }
+    ],
+    "contrastNote": "Ratios recomputed from the token hexes; the hero H1 is bone on navy, the CTA is white on action."
+  },
+  "precommitmentPredictions": [
+    {
+      "claim": "A first-time visitor at 1440px can state the offer \u2014 a barbershop with clear prices and booking \u2014 within 5 seconds of the hero, without scrolling.",
+      "dimension": "perception",
+      "viewport": "1440px desktop hero, first viewport",
+      "passSignal": "Stranger 5-second test. STATUS: NOT VERIFIED \u2014 stranger tests have not run; the prediction stands untested."
+    },
+    {
+      "claim": "At 390px the hero re-composes (single column, illustration below the panel) with zero horizontal overflow and the booking summary sits above the booking action.",
+      "dimension": "responsive",
+      "viewport": "390px mobile",
+      "passSignal": "qa-site --v24 390px sweep. STATUS: VERIFIED 2026-12-02 \u2014 zero horizontal overflow at 390px; booking summary top 4682px sits above the booking action top 4841px."
+    }
+  ],
+  "primaryAction": "Book a cut (demo option-grid).",
+  "project": "Pangkas Fajar \u2014 v2.5 fixture (fictional barbershop, built to PASS the v2.5 gates; v2.6 copy adds the signature + pin-continuity gate)",
+  "schemaVersion": 2.6,
+  "sections": [
+    {
+      "name": "Hero",
+      "purpose": "State the offer in one glance: a barbershop, prices visible, booking starts here.",
+      "visualIdea": "Editorial-asymmetric hero: navy panel left with a three-line promise H1, drawn barber illustration right.",
+      "layoutPattern": "hero",
+      "kicker": "Barbershop Yogyakarta",
+      "sub": "Potong rapi, tanpa antre, harga jelas.",
+      "maxEmptyFieldRatio": 0.5,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Layanan & Harga",
+      "purpose": "Show every price before the visitor sits down.",
+      "visualIdea": "Price board: service rows with prices right-aligned on a bone band.",
+      "layoutPattern": "price-board",
+      "kicker": "Layanan & Harga",
+      "sub": "Semua harga terlihat sebelum duduk.",
+      "maxEmptyFieldRatio": 0.5,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Cara Booking",
+      "purpose": "Three steps to a booked chair, in two minutes.",
+      "visualIdea": "Numbered photo-steps: three steps with giant numerals, no cards.",
+      "layoutPattern": "steps",
+      "kicker": "Cara Booking",
+      "sub": "Tiga langkah, dua menit.",
+      "maxEmptyFieldRatio": 0.5,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Di Dalam Bengkel",
+      "purpose": "Show the room so the visitor trusts the chair.",
+      "visualIdea": "Gallery grid: four interior angles in a 4-column grid.",
+      "layoutPattern": "gallery",
+      "kicker": "Di Dalam Bengkel",
+      "sub": "Empat sudut ruangan.",
+      "maxEmptyFieldRatio": 0.5,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Proses Potong",
+      "purpose": "The same four steps at every chair, stated plainly.",
+      "visualIdea": "Numbered process: four steps in a row with giant numerals.",
+      "layoutPattern": "process",
+      "kicker": "Proses Potong",
+      "sub": "Empat langkah yang sama di setiap kursi.",
+      "maxEmptyFieldRatio": 0.5,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Pertanyaan Umum",
+      "purpose": "Answer the objections before booking.",
+      "visualIdea": "FAQ accordion: questions as buttons, answers hidden until opened.",
+      "layoutPattern": "faq",
+      "kicker": "Pertanyaan Umum",
+      "sub": "Keberatan yang paling sering ditanyakan.",
+      "maxEmptyFieldRatio": 0.5,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Booking Potong",
+      "purpose": "Pick a service and a barber, see the live summary, book.",
+      "visualIdea": "Option-grid booking: service buttons plus a live summary above the action.",
+      "layoutPattern": "option-widget",
+      "kicker": "Booking Potong",
+      "sub": "Pilih layanan dan barber.",
+      "maxEmptyFieldRatio": 0.5,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    }
+  ],
+  "signatureElement": "The three-line promise H1 in bone on navy, with the second line in amber \u2014 plus the terracotta illustration panel beside it. The promise is the signature.",
+  "spacing": {
+    "maxLineLengthChars": 68,
+    "minSideGutterPx": 20
+  },
+  "stance": {
+    "against": "Generic promises, invented testimonials and ratings, and polish that makes every barbershop look the same.",
+    "for": "Showing real prices, real hours and the work itself, with nothing invented and nothing hidden.",
+    "sourceTruth": "A barbershop is judged by the cut and the price you can see before sitting down \u2014 not by promises.",
+    "sourceTruthEvidence": "INFERRED"
+  },
+  "text": {
+    "maxWordsPerSection": 160
+  },
+  "thesis": "Potong rapi tanpa antre, harga jelas sebelum duduk \u2014 barbershop Yogyakarta yang jujur soal harga dan jam.",
+  "type": {
+    "families": [
+      "system-ui"
+    ],
+    "bodyMinPx": 17,
+    "labelMinPx": 12,
+    "scale": {
+      "basePx": 17,
+      "display": "clamp(40px, 6vw, 64px)",
+      "h1": "clamp(40px, 6vw, 64px)",
+      "h2": "clamp(28px, 4vw, 40px)",
+      "ratio": 1.25
+    },
+    "displayWeight": 900,
+    "label": {
+      "uppercase": true,
+      "letterSpacingEm": 0.14
+    }
+  },
+  "visitorJob": "See prices, check hours and location, and book a cut.",
+  "proof": {
+    "namedPeople": [
+      {
+        "name": "Andi",
+        "specialty": "Fade"
+      },
+      {
+        "name": "Bimo",
+        "specialty": "Klasik"
+      }
+    ],
+    "galleryMin": 4,
+    "faqMin": 4,
+    "processSection": "Cara Booking"
+  },
+  "rhythm": {
+    "jolt": {
+      "kind": "gallery",
+      "section": "Di Dalam Bengkel"
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "hero-promise-h1",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "live-status-pill",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "hero-photo-human-moment",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "named-stats-strip",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "price-marquee-handoff",
+      "source": "Arunika Barbershop"
+    }
+  ],
+  "colorRoles": {
+    "roles": {
+      "ink": "text",
+      "navy": "background",
+      "bone": "background",
+      "terra": "brand",
+      "amber": "brand",
+      "action": "signal"
+    },
+    "signalHex": "#15803d",
+    "signalMaxElements": 6
+  }
+}
