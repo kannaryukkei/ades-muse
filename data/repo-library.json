@@ -283,7 +283,7 @@
     "Held": "Do not install or cite yet; reason recorded.",
     "Supporting": "Use when the specific need arises, under the stated rule."
   },
-  "verified_date": "2026-12-02",
-  "version": "1.2-pure",
+  "verified_date": "2026-12-03",
+  "version": "1.3-pure",
   "warning": "Star counts are a snapshot on verified_date, not permanent facts. Re-verify stars, maintenance status, and licence before quoting or reusing. A licence value of NOT VERIFIED means: do not copy code verbatim until the repo LICENSE file has been read and recorded. Identities that could not be verified are excluded from this library entirely."
 }

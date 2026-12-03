@@ -64,7 +64,7 @@ package.json                           — scripts: qa, qa:contract, qa:v23, qa:
 .github/workflows/ades-quality.yml     — CI workflow (Node 24, npm ci, npm test, npm run qa:roda-pagi) — currently dormant, see below
 .github/workflows/arus-contract-qa.yml — CI workflow validating the ARUS v2 contract + rendered QA — also dormant
 data/repo-library.json                 — curated machine-readable repo/tool library; select by need, verify before reuse
-data/verdicts.md                       — owner pairwise verdicts: 14 pairs + synthesis (taste data, not a jury)
+data/verdicts.md                       — owner pairwise verdicts: 19 pairs + synthesis (taste data, not a jury)
 docs/pattern-library.md                — the pattern library: 28 records (16 visual patterns + 4 anti-patterns mined from renders, 8 motion patterns mined from recorded interaction), with the binding builder workflow
 data/patterns/                         — the machine-readable pattern records + their 1440/390 renders (`data/patterns/renders/`)
 docs/reference-library.md              — 20 real sites, opened live: steal / avoid / ban per site; + Appendix: 80-resource designer index (names only, NOT VERIFIED live) — none of the 20 were rendered on this VM, so none of them is a pattern in the library (see CHANGELOG v2.4.0)
@@ -93,7 +93,7 @@ test/                                  — the full suite (164 tests): validator
 
 ## Archive
 
-Frozen history lives in `archive/` — do not edit it, do not build from it. It holds: the old execution companion and its design/motion/QA detail (folded into `ADES.md`); the frozen v1.2–v2.2 schemas; the v2.1/v2.2 validator-design docs and the v2.1 commercial-QA doc; the two 2026-12-02 decision records (CDN fallback, schema version); the Kedai Roti demo contract + QA (its site was deleted); the skipped A/B test and its blind-scoring kit; the demo's baseline re-score. See `archive/README.md` for the full moved-from table.
+Frozen history lives in `archive/` — do not edit it, do not build from it — with one exception: `archive/docs/ades-playbook.md` is the live execution companion (see `archive/README.md`). It holds: the old execution companion's design/motion/QA detail (folded into `ADES.md`, except its §8); the frozen v1.2–v2.2 schemas; the v2.1/v2.2 validator-design docs and the v2.1 commercial-QA doc; the two 2026-12-02 decision records (CDN fallback, schema version); the Kedai Roti demo contract + QA (its site was deleted); the skipped A/B test and its blind-scoring kit; the demo's baseline re-score. See `archive/README.md` for the full moved-from table.
 
 ## Continuous integration (currently dormant)
 

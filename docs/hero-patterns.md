@@ -284,7 +284,7 @@ of moving price text below the hero could not be read and had no visible
 point. It was removed entirely, with no moving-text replacement. Prices stay
 where they belong: the services section, the booking summary, and one static
 one-line proof strip. Motion that cannot be read is decoration; decoration
-that cannot be read is removed.
+that cannot be read is removed. This bans an unreadable moving marquee in the hero. A legible price marquee used as a section handoff is a different use — see `data/patterns/price-marquee-handoff.json` — the ban here is about legibility, not the marquee form.
 
 **(e) A horizontal-scroll end must be measured against the pin's visible
 window, not the viewport.** The classic end formula (`track.scrollWidth −
@@ -332,7 +332,7 @@ audit, not a style); and section layout/rhythm still reads as a template
 (rhythm variety is a named debt, not a vibe — no two adjacent sections share
 a layout). The 1-second stranger test for F1/F2 is still owed: no gate
 self-score has ever been confirmed by a stranger. These are the next
-frontier, not a footnote.
+frontier, not a footnote. Follow-up, 2026-12-03: the body half of this debt is now audited in `docs/body-patterns.md` §1 B1 (rhythm variety) and B5 (motion budget), and the frontier has moved past the body (`data/verdicts.md` pairs 18–19) — but the 1-second stranger test is still owed, so no debt here is declared closed.
 
 **(i) Three hero directions, with their outcomes — not theory.** After the
 verdict-#17 arc, three directions were tried on the same hero, in order:
@@ -369,10 +369,17 @@ specificity, the property present only in the old rule, so it stayed in
 force while the new rule's `inset:0` was ignored on that axis. Rule: when
 overriding a pseudo-element, reset every property the old rule set
 (`height:auto` with `inset:0`), and verify coverage in the render, not the
-code. Related, and the same failure class: scroll-reveal tweens must use
-`immediateRender:false`, or content sits at opacity 0 from load — links and
-sections hidden until scroll. Content is visible by default; a reveal
-animates on scroll, it never hides content waiting for scroll.
+code. Related, and the same failure class — with the opposite fix from the one
+first written here: a scroll-reveal entrance must start hidden — from CSS or
+from init — never from a `from()` tween with `immediateRender:false` behind
+a scroll trigger. The trigger fires after the element is already visible, so
+the element jumps to hidden and animates back: a glitch, not an entrance
+(`docs/body-patterns.md` §5 F1–F2). This reverses the prescription first
+written here after the v27 monument fix, which solved content stuck at opacity
+0 from load; the v35 body pass proved the same flag is itself the flash on
+entry. If the entrance cannot start hidden from CSS or init, do not build the
+reveal. Content is visible by default; a reveal animates on scroll, it never
+hides content waiting for scroll.
 
 ---
 

@@ -14,7 +14,7 @@
  *   a script that hard-codes Monday fails a correct Sunday-closing site
  *   (caught live 2026-12-01 on a Roda Pagi fixture).
  *
- * What it checks (all at widths 320 / 390 / 768 / 1024 / 1280 / 1440):
+ * What it checks (all at widths 320 / 390 / 768 / 1024 / 1280 / 1440 / 1920):
  *   - horizontal overflow (innerWidth vs scrollWidth), console errors,
  *     failed requests, external requests (anything not the local file).
  *     External requests are RECORDED, not findings: since v2.2 (owner
