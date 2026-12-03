@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<!-- Fixture stub for test/fixtures/valid-v2.3-contract.json and
-     test/fixtures/valid-v2.5-contract.json. NOT a real build.
+<!-- Fixture stub for test/fixtures/valid-v2.3-contract.json,
+     test/fixtures/valid-v2.5-contract.json and
+     test/fixtures/valid-v2.6-contract.json. NOT a real build.
      It exists only to satisfy what the contract validators cross-check
      against the page next to the contract:
      - a prefers-reduced-motion guard string,
@@ -11,6 +12,10 @@
      the page source (see scripts/qa-creative-contract-v2.5.mjs):
      - a data-scrub element and a data-pin element (the declared scrub
        and pin patterns),
+     v2.6 additionally needs the signature marker the validator counts in
+     the page source (see scripts/qa-creative-contract-v2.6.mjs):
+     - a data-signature element (the declared signature, exactly one —
+       the pinned monument wordmark);
      - a "lenis" reference (vendor/lenis.min.js — motion.lenis.enabled),
      - a data-webgl canvas + a data-webgl-fallback image
        (motion.webgl.library "ogl" + fallback "static-image"),
@@ -34,6 +39,7 @@
   <section id="pesan"><h2>Booking</h2></section>
   <div data-scrub>Hero visual — scrubbed parallax (marker only, not rendered).</div>
   <div data-pin>Pinned chapter (marker only, not rendered).</div>
+  <div data-signature>Pinned monument (marker only, not rendered).</div>
   <canvas data-webgl="hero"></canvas>
   <img data-webgl-fallback src="assets/hero.jpg" alt="Static-image fallback for the WebGL canvas">
 </main>

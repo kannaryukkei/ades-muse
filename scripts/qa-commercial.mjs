@@ -116,6 +116,26 @@
  * limit: the scrub gate is "it moves", not "it moves a lot" — a 1px
  * scrub passes; the size of the move is the builder's (and the critic's)
  * judgment, not a number in this file.
+ * v2.6 adds check (20) (owner verdict #19, 2026-12-03: Pangkas Senja v40
+ * scores 9/10, but the v2.5 test build showed a pin created out of
+ * document order teleporting its section 975px at pin start and leaving
+ * a ~750px void at pin end, which the v2.5 gates could not catch — CLS
+ * stays 0 and overflow stays 0, because the jump is a position:fixed
+ * toggle, not layout instability): pin entry/exit continuity — for every
+ * [data-pin] element, the FOLLOWER's document top (getBoundingClientRect
+ * ().top + scrollY) is sampled at every 400px scroll step of the same
+ * pass; a step-to-step jump > 2px, or a pre/post-exit median shift >
+ * 2px, fails. The follower is the first element after the pin-spacer —
+ * for a CSS position:sticky pin with no spacer, the next element after
+ * the pin's containing block. A pin with no follower (it is the last
+ * element on the page) has nothing to measure: check (20) is recorded
+ * NOT_APPLICABLE for it, not passed. It runs when the contract has
+ * schemaVersion 2.6 OR --v26 is passed; when active, the v2.5 (and
+ * v2.4/v2.3) gates run too (v2.6 includes v2.5). Honest limit: the 400px
+ * sampler cannot see jank that appears and disappears inside one step,
+ * and it does not measure a reveal triggered too early (~1600px on the
+ * v2.5 build) — that is a ScrollTrigger start-position bug, not a
+ * pin-position discontinuity, and needs its own gate.
  *
  * Exit 1 if any check fails; 0 otherwise.
  *
@@ -139,6 +159,12 @@ import {
   pinHeld,
   withinBudget,
 } from './v25-measure.mjs';
+import {
+  pinContinuityOk,
+  pinContinuityJumps,
+  pinContinuityPrePost,
+  followerStates,
+} from './v26-measure.mjs';
 
 // Flush stdout/stderr before exiting. console.log to a pipe is async, and
 // process.exit() discards queued writes — reproduced 2026-12-02 on the
@@ -158,9 +184,10 @@ const argv = process.argv.slice(2);
 const v23Flag = argv.includes('--v23');
 const v24Flag = argv.includes('--v24');
 const v25Flag = argv.includes('--v25');
+const v26Flag = argv.includes('--v26');
 const siteDirArg = argv.find((a) => !a.startsWith('--'));
 if (!siteDirArg) {
-  console.error('Usage: node scripts/qa-commercial.mjs <site-dir> [--v23] [--v24] [--v25]');
+  console.error('Usage: node scripts/qa-commercial.mjs <site-dir> [--v23] [--v24] [--v25] [--v26]');
   // Raw process.exit, not exitAfterFlush: one line, and execution MUST
   // stop here — a deferred exit would fall through with siteDir unset.
   process.exit(2);
@@ -216,12 +243,20 @@ const sameRgb = (a, b) => Array.isArray(a) && Array.isArray(b)
 // a contract file to exist at all, so the no-contract/defaults case
 // cannot arise here — it exits above when visual-contract.json is absent.)
 // v2.4 includes v2.3: when the v2.4 gates are active, the v2.3 gates run too.
-const v25Active = v25Flag || String(contract.schemaVersion) === '2.5';
+const v26Active = v26Flag || String(contract.schemaVersion) === '2.6';
+const v26Reason = v26Flag && String(contract.schemaVersion) !== '2.6'
+  ? `--v26 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
+  : String(contract.schemaVersion) === '2.6'
+    ? 'contract schemaVersion 2.6'
+    : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v26 flag`;
+const v25Active = v25Flag || String(contract.schemaVersion) === '2.5' || v26Active;
 const v25Reason = v25Flag && String(contract.schemaVersion) !== '2.5'
   ? `--v25 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
   : String(contract.schemaVersion) === '2.5'
     ? 'contract schemaVersion 2.5'
-    : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v25 flag`;
+    : v26Active
+      ? `v2.6 gates active (${v26Reason}) — v2.5 gates run as part of v2.6`
+      : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v25 flag`;
 const v24Active = v24Flag || String(contract.schemaVersion) === '2.4' || v25Active;
 const v24Reason = v24Flag && String(contract.schemaVersion) !== '2.4'
   ? `--v24 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
@@ -276,6 +311,21 @@ function v25check(id, name, ok, detail = '') {
   // Reuse the normal check() line so the console shows one stream; the
   // v25 object in commercial.json carries the structured record.
   check(`v2.5 (${id}) ${name}`, ok, detail);
+  return ok;
+}
+// v2.6 check records: same shape as v23Checks/v24Checks/v25Checks. When
+// the gates are inactive the entry is NOT_APPLICABLE; when active it
+// mirrors the appended check (pass/fail) or NOT_VERIFIED if no render was
+// produced — except when no pin has a measurable follower, in which case
+// check (20) cannot run at all and is recorded NOT_APPLICABLE (see the
+// check itself).
+const v26Checks = [];
+function v26check(id, name, ok, detail = '') {
+  const rec = { id, name, status: ok ? 'pass' : 'fail', detail };
+  v26Checks.push(rec);
+  // Reuse the normal check() line so the console shows one stream; the
+  // v26 object in commercial.json carries the structured record.
+  check(`v2.6 (${id}) ${name}`, ok, detail);
   return ok;
 }
 // v2.5 thresholds, resolved from the contract with system defaults. The
@@ -962,18 +1012,44 @@ try {
         const readPins = () => [...document.querySelectorAll('[data-pin]')].map((el) => (
           { scrollY: window.scrollY, top: Math.round(el.getBoundingClientRect().top * 10) / 10 }
         ));
+        // v2.6 (check (20)): the follower of each pin — the first element
+        // after the pin-spacer; a CSS position:sticky pin has no spacer,
+        // so the next element after the pin's containing block (walk up
+        // from the pin until an ancestor has a next sibling). The
+        // follower's DOCUMENT top (rect.top + scrollY) is what the
+        // continuity gate measures: a pin created out of document order
+        // teleports it at entry and leaves a void at exit, while a pin
+        // in document order leaves it exactly where it was.
+        const followerOf = (el) => {
+          if (el.nextElementSibling) return el.nextElementSibling;
+          let n = el.parentElement;
+          while (n) {
+            if (n.nextElementSibling) return n.nextElementSibling;
+            n = n.parentElement;
+          }
+          return null;
+        };
+        const readFollowers = () => [...document.querySelectorAll('[data-pin]')].map((el) => {
+          const f = followerOf(el);
+          return f
+            ? { scrollY: window.scrollY, absTop: Math.round((f.getBoundingClientRect().top + window.scrollY) * 10) / 10 }
+            : { scrollY: window.scrollY, absTop: null };
+        });
         const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         const scrubBefore = readScrub();
         const pinSteps = [readPins()];
+        const followerSteps = [readFollowers()];
         for (let y = 400; y <= maxScroll; y += 400) {
           window.scrollTo(0, y);
           await sleep(500);
           pinSteps.push(readPins());
+          followerSteps.push(readFollowers());
         }
         window.scrollTo(0, Math.max(0, maxScroll));
         await sleep(500);
         pinSteps.push(readPins());
+        followerSteps.push(readFollowers());
         // Transpose: per-element sample lists [{ scrollY, top }, ...].
         const pinSamples = [];
         for (const step of pinSteps) {
@@ -981,10 +1057,20 @@ try {
             (pinSamples[i] = pinSamples[i] || []).push(sample);
           });
         }
+        // Transpose the same way: per-pin follower lists
+        // [{ scrollY, absTop }, ...] (absTop null when the pin has no
+        // follower — the gate records that pin NOT_APPLICABLE, not passed).
+        const followerSamples = [];
+        for (const step of followerSteps) {
+          step.forEach((sample, i) => {
+            (followerSamples[i] = followerSamples[i] || []).push(sample);
+          });
+        }
         return {
           scrubBefore,
           scrubAfter: readScrub(),
           pinSamples,
+          followerSamples,
           pinnedCount: document.querySelectorAll('[data-pin]').length,
           webglCount: document.querySelectorAll('[data-webgl]').length,
           horizontalCount: document.querySelectorAll('[data-horizontal]').length,
@@ -1052,6 +1138,68 @@ try {
         `pinned ${v25Motion.pinnedCount} <= ${v25CapPinned} · WebGL ${v25Motion.webglCount} <= ${v25CapWebGL} · horizontal ${v25Motion.horizontalCount} <= ${v25CapHorizontal}`
         + (isPlainObject(contract.motion?.budget) ? '' : ' · contract does not declare motion.budget (measured against the system defaults 1/1/0)'));
     }
+
+    // 20. Pin entry/exit continuity (v2.6): a pinned section's follower
+    // holds its DOCUMENT position across pin entry and exit (verdict
+    // #19: the v2.5 test build's out-of-order pin teleported its section
+    // 975px at pin start and left a ~750px void at pin end, and the v2.5
+    // gates missed it — CLS 0, overflow 0, because the jump is a
+    // position:fixed toggle). BOTH criteria must hold per pin: no
+    // step-to-step jump > 2px, and no pre/post-exit median shift > 2px.
+    // A pin with no follower has nothing to measure and is recorded
+    // NOT_APPLICABLE (not passed); when NO pin has a follower the check
+    // is recorded NOT_APPLICABLE as a whole and does not change the exit
+    // code — the same rule as the inactive gates below.
+    if (v26Active) {
+      if (!v25Motion) {
+        v26check(20, "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit", false,
+          v25ScrollError ? `scroll pass failed: ${v25ScrollError.split('\n')[0]}` : 'no scroll pass was produced');
+      } else if (!v25Motion.pinPresent) {
+        v26check(20, "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit", false,
+          'no [data-pin] element in the render — a continuity gate with no pin has nothing to measure');
+      } else {
+        const perPin = v25Motion.followerSamples.map((rawSamples, i) => {
+          const states = followerStates(v25Motion.pinSamples[i] ?? []);
+          const samples = rawSamples.map((s, j) => ({ ...s, state: states[j] ?? 'before' }));
+          const measurable = samples.every((s) => typeof s.absTop === 'number');
+          const jumps = measurable ? pinContinuityJumps(samples) : [];
+          const prePost = measurable ? pinContinuityPrePost(samples) : { applicable: false, preMedian: null, postMedian: null, shiftPx: null, ok: false };
+          const maxJumpPx = jumps.length ? Math.max(...jumps.map((j) => j.jumpPx)) : 0;
+          return {
+            pin: i,
+            measurable,
+            samples,
+            jumps,
+            maxJumpPx,
+            prePost,
+            ok: measurable && pinContinuityOk(samples),
+          };
+        });
+        const measurablePins = perPin.filter((p) => p.measurable);
+        if (measurablePins.length === 0) {
+          v26Checks.push({
+            id: 20,
+            name: "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit",
+            status: 'not_applicable',
+            detail: 'no [data-pin] element has a measurable follower (every pin is the last element on the page) — nothing to measure, not a pass',
+          });
+          console.log('NOTE  v2.6 (20) pin entry/exit continuity: NOT_APPLICABLE — no [data-pin] element has a measurable follower.');
+        } else {
+          const ok = measurablePins.every((p) => p.ok);
+          const detail = perPin.map((p) => {
+            if (!p.measurable) return `[${p.pin}] no follower — NOT_APPLICABLE`;
+            const pp = p.prePost.applicable
+              ? `pre/post median ${p.prePost.preMedian} -> ${p.prePost.postMedian} (shift ${p.prePost.shiftPx}px)`
+              : 'pre/post median NOT_APPLICABLE (pin never exits, or starts pinned)';
+            const jj = p.jumps.length
+              ? `jumps ${p.jumps.map((j) => `@${j.scrollY}px ${j.from}->${j.to}`).join(', ')}`
+              : 'no step-to-step jump';
+            return `[${p.pin}] ${p.samples.length} samples, maxJump ${p.maxJumpPx}px, ${jj}; ${pp}`;
+          }).join(' · ');
+          v26check(20, "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit", ok, detail);
+        }
+      }
+    }
   }
 
   await browser.close();
@@ -1096,6 +1244,22 @@ if (!v25Active) {
     v25Checks.push({ id: Number(id), name, status: 'not_verified', detail: 'no render was produced' });
   }
 }
+// v2.6 records when the check never ran (same rule as v2.3/v2.4/v2.5).
+// NOT_APPLICABLE when the gates are inactive; NOT_VERIFIED when they are
+// active but no render exists. (The no-measurable-follower case is
+// recorded at the check itself, not here.)
+const V26_CHECK_NAMES = {
+  20: "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit",
+};
+if (!v26Active) {
+  for (const [id, name] of Object.entries(V26_CHECK_NAMES)) {
+    v26Checks.push({ id: Number(id), name, status: 'not_applicable', detail: v26Reason });
+  }
+} else if (!rendered) {
+  for (const [id, name] of Object.entries(V26_CHECK_NAMES)) {
+    v26Checks.push({ id: Number(id), name, status: 'not_verified', detail: 'no render was produced' });
+  }
+}
 // v2.4 records when the checks never ran (same rule as v2.3).
 const V24_CHECK_NAMES = {
   13: 'each H1 line fits one visual line at the hero panel width',
@@ -1116,12 +1280,13 @@ const failed = checks.filter((x) => !x.ok);
 const v23Passed = v23Checks.filter((x) => x.status === 'pass').length;
 const v24Passed = v24Checks.filter((x) => x.status === 'pass').length;
 const v25Passed = v25Checks.filter((x) => x.status === 'pass').length;
+const v26Passed = v26Checks.filter((x) => x.status === 'pass').length;
 const result = {
   tool: 'qa-commercial.mjs',
-  // v2.5 gates active: the run is stamped 2.5; v2.4 active: 2.4; v2.3
-  // active: 2.3. Otherwise the stamp keeps the contract's own version
-  // (1.2 for v1.2 contracts).
-  schemaVersion: v25Active ? '2.5' : v24Active ? '2.4' : v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
+  // v2.6 gates active: the run is stamped 2.6; v2.5 active: 2.5; v2.4
+  // active: 2.4; v2.3 active: 2.3. Otherwise the stamp keeps the
+  // contract's own version (1.2 for v1.2 contracts).
+  schemaVersion: v26Active ? '2.6' : v25Active ? '2.5' : v24Active ? '2.4' : v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
   ctaSource,
   rendered,
   renderError,
@@ -1182,6 +1347,35 @@ const result = {
       scrollError: v25ScrollError,
     } : null,
   },
+  v26: {
+    active: v26Active,
+    reason: v26Reason,
+    checks: v26Checks,
+    // The raw v2.6 measurements, recorded regardless of pass/fail so a
+    // failing gate can be diagnosed from commercial.json alone. Null when
+    // the scroll pass never ran (render failed before it, or the gates
+    // are inactive). Per pin: the follower's document-top samples with
+    // their phase (before/pinned/after), the step-to-step jumps, the
+    // pre/post-exit median comparison, and the max jump observed.
+    measurements: v25Motion ? {
+      pins: v25Motion.followerSamples.map((rawSamples, i) => {
+        const states = followerStates(v25Motion.pinSamples[i] ?? []);
+        const samples = rawSamples.map((smp, j) => ({ ...smp, state: states[j] ?? 'before' }));
+        const measurable = samples.every((smp) => typeof smp.absTop === 'number');
+        const jumps = measurable ? pinContinuityJumps(samples) : [];
+        const prePost = measurable ? pinContinuityPrePost(samples) : null;
+        return {
+          pin: i,
+          followerPresent: measurable,
+          samples,
+          jumps,
+          maxJumpPx: jumps.length ? Math.max(...jumps.map((j) => j.jumpPx)) : 0,
+          prePost,
+          ok: measurable && pinContinuityOk(samples),
+        };
+      }),
+    } : null,
+  },
 };
 writeFileSync(join(qaDir, 'commercial.json'), JSON.stringify(result, null, 2));
 console.log(`\n${result.passed}/${result.total} commercial checks passed.`);
@@ -1191,6 +1385,9 @@ if (v24Active) console.log(`v2.4 gates: ${v24Passed}/${v24Checks.length} passed 
 else console.log(`v2.4 gates: NOT_APPLICABLE — ${v24Reason}.`);
 if (v25Active) console.log(`v2.5 gates: ${v25Passed}/${v25Checks.length} passed (${v25Reason}).`);
 else console.log(`v2.5 gates: NOT_APPLICABLE — ${v25Reason}.`);
+if (v26Active && v26Checks.some((c) => c.status === 'not_applicable' && c.detail.includes('no [data-pin] element has a measurable follower'))) console.log(`v2.6 gates: NOT_APPLICABLE — no [data-pin] element has a measurable follower.`);
+else if (v26Active) console.log(`v2.6 gates: ${v26Passed}/${v26Checks.length} passed (${v26Reason}).`);
+else console.log(`v2.6 gates: NOT_APPLICABLE — ${v26Reason}.`);
 if (!rendered || failed.length) {
   console.error(failed.length
     ? `\nCOMMERCIAL FAIL — ${failed.length} check(s) failed.`
@@ -1199,5 +1396,5 @@ if (!rendered || failed.length) {
 } else {
   // else, not fall-through: exitAfterFlush is deferred, so the PASS line
   // must not print on a FAIL run.
-  console.log(`\nCOMMERCIAL PASS — the render does what the verdicts require: evidence under the hero, an uncrowded hero, disciplined text, the CTA in the hero, a visual in the hero, the declared motion (reveal count), and the hero shows the asset the contract declares (check 7).${v23Active ? ` The v2.3 gates also pass (${v23Passed}/${v23Checks.length}): benefit-line H1 with a highlighted line, live status, action-colour CTA, marquee handoff, and proof in the render.` : ''}${v24Active ? ` The v2.4 gates also pass (${v24Passed}/${v24Checks.length}): H1 lines fit one visual line each, exactly one loud element (the H1), signal colour within the cap, and a non-humanMoment hero is not photo-dominant.` : ''}${v25Active ? ` The v2.5 gates also pass (${v25Passed}/${v25Checks.length}): the scrub moves, the pin holds, and the motion budget fits.` : ''}`);
+  console.log(`\nCOMMERCIAL PASS — the render does what the verdicts require: evidence under the hero, an uncrowded hero, disciplined text, the CTA in the hero, a visual in the hero, the declared motion (reveal count), and the hero shows the asset the contract declares (check 7).${v23Active ? ` The v2.3 gates also pass (${v23Passed}/${v23Checks.length}): benefit-line H1 with a highlighted line, live status, action-colour CTA, marquee handoff, and proof in the render.` : ''}${v24Active ? ` The v2.4 gates also pass (${v24Passed}/${v24Checks.length}): H1 lines fit one visual line each, exactly one loud element (the H1), signal colour within the cap, and a non-humanMoment hero is not photo-dominant.` : ''}${v25Active ? ` The v2.5 gates also pass (${v25Passed}/${v25Checks.length}): the scrub moves, the pin holds, and the motion budget fits.` : ''}${v26Active ? ` The v2.6 gate also passes (${v26Passed}/${v26Checks.length}): the pinned section's follower holds its document position across pin entry and exit.` : ''}`);
 }

@@ -88,7 +88,7 @@ Facts that are needed, plausible, or asserted, but not yet verified. Each one: t
 
 ## 10. Visual Contract (approved direction)
 
-The one-page Visual Contract is recorded here in full, or by reference to the approved `visual-contract.json` (file path + version + SHA). Record schemaVersion: 2.5 — v2.5 is the canonical version for new projects (32 required fields, `schemas/visual-contract-v2.5.schema.json`). v2.4, v2.3, v2.2, v2.1 and v1.2 stay supported/frozen — do not write a new contract on them; v2 is draft/experimental. The fields below (stance, load-bearing idea, major decisions) are v2 concepts carried into v2.5.
+The one-page Visual Contract is recorded here in full, or by reference to the approved `visual-contract.json` (file path + version + SHA). Record schemaVersion: 2.6 — v2.6 is the canonical version for new projects (32 required fields, `schemas/visual-contract-v2.6.schema.json`). v2.5, v2.4, v2.3, v2.2, v2.1 and v1.2 stay supported/frozen — do not write a new contract on them; v2 is draft/experimental. The fields below (stance, load-bearing idea, major decisions) are v2 concepts carried into v2.6.
 
 - Source truth (specific customer moment, product/asset/process, category convention, or visitor friction that gives the idea legitimacy):
 - Brand stance — what it is for:
