@@ -1,9 +1,10 @@
+# Owner pairwise verdicts
 
 **Purpose:** the taste data the system learns from. Each pair is two builds the owner has seen. The owner picks a winner and writes one sentence for why. These verdicts train the future judge (Fase 2 of the roadmap) and settle "which direction is better" with evidence instead of argument.
 
 **How to fill it in:** open both builds, pick the one you would show to a paying client, write the winner and one sentence. One sentence is enough — "warmer", "the prices are easier to find", "the hero feels like a real shop" is a complete verdict.
 
-**Status:** 18 of 18 recorded — complete 2026-12-03.
+**Status:** 19 of 19 recorded — complete 2026-12-03.
 
 ## Pair 1 — Laundry Ceria: build 1 vs build 2 (OS build)
 - A: build 1 — aqua-sunshine, illustration-led hero (web artifact, slug `laundry-ceria`)
@@ -165,6 +166,17 @@
 
 ---
 
+## Pair 19 — The nine: Pangkas Senja v40 vs Arunika Barbershop
+- A: Pangkas Senja v40 — the first G1–G8 proof run on the v39 build, plus the §8.8 test plan (direct-manipulation audit, motion-vocabulary rename, minimal-code ladder, writing-rules audit, slop-score run, security-audit phases 1–4) (workspace `workspace/migration/senja-v17/`, web artifact slug `pangkas-senja-hero-v40`)
+- B: Arunika Barbershop — (see pair 11)
+- Winner: **A (Pangkas Senja)** — FOURTH SENJA WIN, FIRST 9 — recorded 2026-12-03
+- Score: **A 9/10 vs B 8/10 (Arunika not re-scored this sitting; 8/10 stands from pairs 11–13). PASSES the ≥7 release gate. The highest Senja score yet, +0.25 (8.75 → 9).**
+- Why (owner's words, verbatim): "jujur ini 9 sih bro, gw bahkan udah bingung mana lagi yang harus dikoreksi wkwk"
+- What moved it: the first proof run of the candidate gates on a finished build, and the small fixes it produced — the looping live dot deleted, user input escaped before it enters the page, the writing rules applied to the finished copy, the motion renamed from the vocabulary, the ladder rungs recorded, the slop score 0/100. The build is now the first to be measured against the newest workflow, and it passes everything except the one gate that turns out to be miscounted (G1). The owner calls it a 9 and says he is confused what else there is to correct.
+- What is still missing: two small things he named right after the 9 — the hero wordmark's contrast is slightly low (almost invisible) and the best-seller badge on the pricing card needs more pop. Both became the next revision (v41, in progress). The 5-second test is still owed (stranger test), and G2/G3 plus pin entry/exit continuity still need render evidence.
+- What this decides: the candidate gates can be run on a finished build, and the run found a real flaw in a gate — G1 counts the signature per section, so a hero-first build whose signature lives in the hero can never pass. A proof run is for finding exactly that: the gate is the thing that needs fixing, not the page. The frontier is no longer the hero or the body character; it is the workflow itself (v2.6) and the last two small corrections. No fresh-context critique was run on this arc — the owner verdict stands alone.
+
+---
 ## Recorded verdicts (fill in as pairs are judged)
 
 1. **Pair 1 (2026-12-01): build 1 beats the OS build.** Animation, responsiveness and interactivity far better; hero less crowded; color composition better. Confirms the owner's 2026-11-20 verdict.
@@ -195,10 +207,11 @@
 17. **Pair 17 (2026-12-03): Pangkas Senja v23 beats Arunika, 8.5–8 — SECOND SENJA WIN.** The sun-disc rethink arc works (+0.25): grounded annotations, simplified hero, flat gold, no marquee, gallery end fixed, fitted wordmark with pin-free rise. Still open: the hero can be stronger, micro-interactions repeat too much, section rhythm still reads as template.
 
 18. **Pair 18 (2026-12-03): Pangkas Senja v27 beats Arunika, 8.75–8 — THIRD SENJA WIN.** The monument hero works (+0.25): name-as-monument over a fully darkened photo, pin-shrink on scroll. New problem: the hero is now so strong the body looks contrasting, almost 'ugly' next to it — sloppy, still visibly AI-made because in a way it is 'too neat'; the body's character must be readjusted to match the hero.
+19. **Pair 19 (2026-12-03): Pangkas Senja v40 beats Arunika, 9–8 — FOURTH SENJA WIN, FIRST 9.** The first G1–G8 proof run on a finished build (+0.25): looping dot deleted, user input escaped, writing rules applied, motion renamed, slop score 0/100. G1 fails — and the failure is in the gate (the signature must be counted at build level, not per section), not the page. The owner: "jujur ini 9 sih bro, gw bahkan udah bingung mana lagi yang harus dikoreksi wkwk". Two small corrections follow (wordmark contrast, best-seller badge pop).
 
-## What the 18 verdicts teach (synthesis, 2026-12-03)
+## What the 19 verdicts teach (synthesis, 2026-12-03)
 
-Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simplified: 1/1. Sela R3: 1/2. Kedai Roti demo: 1/4. Sela R2: 0/2. Nota Ceria, OS build, lever-proof build: 0/1 each. Pangkas Senja: 3/8. Arunika Barbershop: 5/8.
+Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simplified: 1/1. Sela R3: 1/2. Kedai Roti demo: 1/4. Sela R2: 0/2. Nota Ceria, OS build, lever-proof build: 0/1 each. Pangkas Senja: 4/9. Arunika Barbershop: 5/9.
 
 **What verdict 11 adds (2026-12-02):** v2.2 did invert the priority — commercial gates first, form gates second — and a build still passed everything and scored 5/10. The problem was deeper than priority: the gates measured absence of defects, and a defect-free build can still be slop. Verdict 11 is the proof, and v2.3 is the answer: hero benefit lines with a highlight and a live status, an action colour distinct from the accent, a handoff below the hero, kickers on every section, a three-gear type system, honest proof without invention, a micro-interaction budget counted from the CSS, and a jolt in the middle of the page — all declared in the contract and all measured in the render. The teardown numbers are the new floor: a build with 3 `:hover` rules and no kicker anywhere must fail before the owner ever sees it. And the verdict also convicts the critique layer: the fresh-context critique claimed Senja wins three aspects and the owner says none, so the critique gets a new lens too (the "would you remember this tomorrow?" test, forced per-aspect comparison, render on a real network — see `gpt/CRITIQUE-GPT.md`).
 
@@ -213,6 +226,8 @@ Win/loss record: Laundry build 1: 4/4. Advanced benchmark: 2/2. Core: 1/2. Simpl
 **What verdict 17 adds (2026-12-03):** the hero arc works — a second Senja win and the highest Senja score yet (8.5 vs 8). Seven iterations on one hero moved the score +0.25, and every lesson is now a written rule (`docs/hero-patterns.md`): annotations must be grounded to visible features or deleted, not faked; gold underlines and divider lines read as AI-generated while flat gold reads as editorial; an unreadable moving marquee is deleted, not restyled; a horizontal-scroll end must be measured against the pin's visible window, not the viewport; a pinned hero plus a downward tween can trap a wordmark at the bottom edge on short viewports. The three open debts the owner names are the next frontier, and none of them is a correctness gate: the hero can still be stronger, micro-interactions repeat too much (motion discipline: one idea, used once, or not at all), and section layout/rhythm still reads as a template (rhythm variety is now a named debt, not a vibe). No fresh-context critique was run on this arc — the owner verdict stands alone, as it should for a hero judgement.
 
 **What verdict 18 adds (2026-12-03):** the hero can now outrun the body. In pair 11 a defect-free build scored 5 because the hero was weak; now the hero is strong (8.75, the highest Senja score yet) and the score is capped by the body instead — the body reads as contrasting, almost 'ugly' next to the hero, sloppy, still visibly AI-made because in a way it is 'too neat'. The frontier flips from hero to body character: 'too neat' is not a defect a gate can remove, it is a character the body has to earn — the next pass is a body/content character readjustment to match the monument hero, not another hero round. The HERO FORCE gate's F1 revision (one thing remembered: sentence OR name) survives its first owner test — the name-monument passes the owner's eye, and the gate's three-direction record (A liked, B failed, C favourite) is now evidence, not theory. No fresh-context critique was run on this arc — the owner verdict stands alone, as it should for a hero judgement.
+
+**What verdict 19 adds (2026-12-03):** the first 9 — and the proof run works as a method. The score progression is now 5 → 5 → ≤5 → 7.5 → 7.8 → 8.25 → 8.5 → 8.75 → 9, and the last +0.25 did not come from a new direction or a new hero: it came from running the newest workflow against a finished build and fixing what the run found (a looping dot, an unescaped input, the writing rules, the motion names, a slop score of 0/100 with a control). The run's most important finding is not a fix but a flaw in a gate: G1 counts the signature per section, so a hero-first build whose signature lives in the hero can never pass — the playbook's own moon-rising direction would fail its own gate. That is exactly what a first proof run is for, and it is recorded as a v2.6 proposal, not as a page fix and not as a schema change. The frontier flips a second time: pair 11 the hero was weak, pair 18 the body was weak, pair 19 the workflow is the thing being tested. What remains is small and named: two corrections the owner gave right after the 9 (wordmark contrast, best-seller badge pop), the 5-second stranger test, and render evidence for G2/G3 and pin entry/exit continuity. No fresh-context critique was run on this arc — the owner verdict stands alone.
 
 The owner's taste rules, in his own terms:
 
