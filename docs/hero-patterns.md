@@ -2,7 +2,7 @@
 
 A repeatable method for building a hero section that carries the site — written
 so **any AI** can run it. It is a companion to `ADES.md` and to the portable
-Playbook (`archive/docs/ades-playbook.md`); if this file and `ADES.md`
+Playbook (`docs/ades-playbook.md`); if this file and `ADES.md`
 conflict, `ADES.md` wins.
 
 **Status:** pure version, 2026-12-03. Only variables that directly change the
