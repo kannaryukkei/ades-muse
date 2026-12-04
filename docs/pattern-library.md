@@ -269,3 +269,9 @@ Closed 2026-12-03: the motion-pattern gap — the 8 v2.5 motion patterns now exi
 ## Cross-cutting quality benchmark
 
 See `docs/benchmarks/pangkas-senja-v41.md`. Pangkas Senja v41 is an owner-rated, source-inspected benchmark, not a render-verified pattern. Use as a critical lens, not a template.
+
+## Commercial and resource reference companions
+
+- `docs/reference-intelligence/business-site-deep-audit-2026-12-04.md` contains the refreshed 20-site offer/content/IA research. These pages were inspected as text/DOM sources, not rendered in this audit; they are not measured visual patterns.
+- `docs/reference-intelligence/resource-catalogue.md` classifies the 80 original resource names. It is a supporting catalogue, not a dependency checklist or pattern source.
+- Only add a pattern to `data/patterns/` after rendering/driving the actual source at the required viewports and recording evidence in the canonical record shape. Commercial text, screenshots in a gallery, and a tool's marketing page do not qualify.

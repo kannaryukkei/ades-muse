@@ -3,7 +3,9 @@
 **Built:** 2026-12-01 (Fase 2.3 of the roadmap to sellable websites)
 **Purpose:** 20 real-business websites opened and read as text sources, mined for offer, pricing, copy, positioning and trust observations. This is a content/commercial research notebook, **not a rendered visual reference library**; none of the 20 sites was rendered in the cited research pass.
 
-**Active-use boundary:** use these entries for content and commercial questions only. Do not derive visual hierarchy, responsive composition, motion or measured patterns from the text extracts. Those require a directly inspected render. The former 80-resource designer name index is archived at `archive/reference-research/unverified-designer-resource-index-2026-12-02.md` and is not part of the active workflow.
+**Current companion audit (2026-12-04):** see [`docs/reference-intelligence/business-site-deep-audit-2026-12-04.md`](reference-intelligence/business-site-deep-audit-2026-12-04.md) for the current 20-site recheck, corrections to outdated claims and extracted principles. See [`docs/reference-intelligence/resource-catalogue.md`](reference-intelligence/resource-catalogue.md) for all 80 original IN resource names, individually classified, and [`docs/reference-intelligence/operating-rules.md`](reference-intelligence/operating-rules.md) for the evidence contract. The original 80-name source index remains preserved in archive.
+
+**Active-use boundary:** use this original 2026-12-01 file as the historical source record; for current commercial observations use the dated 2026-12-04 companion audit and refresh dynamic facts at project time. Text/DOM observations can inform offer, pricing, copy, positioning, trust, visitor tasks and IA. They cannot establish visual hierarchy, responsive composition, warmth, motion or measured patterns; those still require a controlled render and interaction evidence.
 
 ## How it was built
 
@@ -265,6 +267,10 @@
 - **NOT VERIFIED:** Could not verify the booking flow completes (Book a Stay links out to a third-party engine, via.eviivo.com), could not verify the $165 starting price against any live rate, could not see the render (page text only; only one image, the parlor, was listed in the extracted text).
 
 ---
+
+# Historical synthesis — 2026-12-01 (superseded by the current deep audit)
+
+The following original five-pattern/five-anti-pattern summaries are retained as the first-pass research snapshot. Several interpretations changed after the 2026-12-04 recheck: Roots' different lunch/dinner prices carry separate menu context; Smithfield's average single-room rate differs from its named suite table; Dishoom has task navigation despite the editorial story; Dellarocco's currently links a dedicated menu; Flour's own menu page lists item prices and dietary markers. Do not apply the historical claims below without checking the current deep audit.
 
 # What the best sites have in common
 
