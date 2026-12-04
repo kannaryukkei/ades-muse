@@ -96,7 +96,7 @@ pattern from it.
 |---|---|---|
 | `hero-promise-h1` | Arunika Barbershop | H1 = 3 promises, 1 line each, 68.8px/900/uppercase, 3rd line amber + underline. |
 | `live-status-pill` | Arunika Barbershop | Pulsing green dot + "BUKA HARI INI · 10.00–21.00 WIB" directly above the H1. |
-| `hero-photo-human-moment` | Arunika Barbershop | Human moment (barber + client, faces visible) fading into the hero background, floating proof badge on the photo. |
+| `hero-photo-human-moment` | Arunika Barbershop | Human working moment in a full-height split hero; a gradient integrates photo and copy, with a proof badge over the image. |
 | `named-stats-strip` | Arunika Barbershop | 3 named stats below the CTAs, each a big value + one explanation line (Rp35rb / 45 mnt / 3 barber: Andi, Bimo, Reza). |
 | `price-marquee-handoff` | Arunika Barbershop | 43px amber marquee below the hero, prices + promises, pauses on hover. |
 | `hero-evidence-strip` | Roda Pagi (7/10) | 4 checkable facts below the hero sub + a live open/closed pill; the time supports the promise, it does not replace it. |
@@ -108,9 +108,9 @@ pattern from it.
 | Pattern | Source | What it is, in one line |
 |---|---|---|
 | `section-head-h2-plus-sub` | Arunika Barbershop | 9/9 sections open with H2 + one specific sub-paragraph. (Correction: the v2.2 teardown called these "kickers" — there is no kicker element in the file; the head is H2 + sub.) |
-| `no-two-sections-share-layout` | Arunika Barbershop | 11 blocks, no two sharing a layout; heights 43–2,932px; two dark tones + amber jolt. |
-| `option-grid-booking-live-summary` | Arunika Barbershop | 3 option grids (service / barber / time, 16 options) + live summary card with price, always visible. |
-| `faq-accordion-objections` | Arunika Barbershop | 6 FAQ accordions answering real objections — honest proof without invention. |
+| `no-two-sections-share-layout` | Arunika Barbershop | Distinct section roles within one visual grammar; vary by visitor task, not a rigid no-reuse quota. |
+| `option-grid-booking-live-summary` | Arunika + Pangkas Senja v41 | Linked booking choices + live derived summary, cross-section preselection and bounded sticky behavior. |
+| `faq-accordion-objections` | Arunika + Pangkas Senja v41 | FAQ count follows real objections; grid-row height/opacity transition rather than abrupt display swapping. |
 | `sources-wall-show-your-work` | Arunika Barbershop | "Dibangun Dengan" wall: 26 cards naming repo + pattern + state, plus one reasoned rejection. |
 | `three-gear-type-system` | Arunika Barbershop | Archivo 500–900 + Archivo Narrow labels: display / label / body, type used as decoration. |
 | `signal-color-single-job` | Arunika Barbershop | Green (rgb 34,192,100) on exactly 4 elements, all meaning WhatsApp/live. Amber is the brand; green is the signal. |
@@ -160,21 +160,20 @@ pattern from it.
   losing build), Core benchmark (won verdict #4 on hierarchy, but its
   pattern is already covered by `section-head-h2-plus-sub` + `hero-price-strip-three`).
 
+## Owner benchmark pair — how to learn without copying
+
+Pangkas Senja v41 and Arunika Barbershop are complementary operator-provided products. Pangkas teaches photo-led art direction, expert second-reading annotations, responsive crop and selective narrative motion; Arunika teaches commercial option selection, live summaries, cross-section state handoff and bounded sticky booking context.
+
+They are **not two templates to average**. Select principles by visitor task and available assets. Neither source file nor its embedded photos, fonts, code or vendor bundle grants reuse rights. Source fingerprints and evidence boundaries live in the two benchmark notes.
+
+The Arunika source/tool credit wall is provenance material, not a required visitor-facing section. Layout variety is not a quota: sections need distinct jobs but should share a grid, type system, image language and recurring cues (see `docs/body-patterns.md` B14).
+
 ## § Workflow — what the builder must do differently (v2.4)
 
 This is the binding part. Read it as instructions, not advice.
 
-1. **Pick patterns FROM this library, named with sources.** Every section
-   of a new build names the pattern it uses and the record it comes from
-   (e.g. "hero: `hero-promise-h1` (Arunika); booking:
-   `option-grid-booking-live-summary` (Arunika); price list:
-   `dotted-leader-price-ledger` (Simplified)"). A section with no named
-   pattern is not a design decision — it is invention from prior, and it
-   is no longer acceptable.
-2. **Inventing a section from prior is not acceptable.** If no library
-   pattern fits the brief, the builder says so in the handover and mines a
-   new pattern first (render a source, measure it, add a record with
-   renders) — it does not improvise a layout and call it a pattern.
+1. **Name the decision and its evidence.** Each section maps to a visitor job and, where useful, names the closest verified pattern/source. A pattern is a reference, not a command to copy a source layout unchanged.
+2. **Do not force-fit a library pattern.** When no record fits, describe the project-specific composition, its purpose, grid and relationships to adjacent sections. It is not a canonical pattern until rendered, measured and reviewed. Do not borrow an unrelated pattern just to fill a checklist.
 3. **The contract records the renders inspected.** For each pattern used,
    the contract records the pattern name, its source, and the render paths
    (`data/patterns/renders/<slug>-1440.png` / `-390.png`) the builder

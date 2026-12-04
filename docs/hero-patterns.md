@@ -176,6 +176,18 @@ below must then work harder.
   scale/rotate on cards. Motion explains something, or it does not exist.
 - A pin only when the scene carries an argument. A pin that holds an
   element in place after the user has scrolled past it is a defect (§4f).
+- If information is best understood at once, show it at once. Do not make
+  the visitor tap through switchers just to reveal information that belongs
+  in the same story.
+- For genuinely sequential information, a scroll-led chapter can reduce
+  repeated tapping. Pace state changes for reading, not spectacle: each
+  paragraph and fact must remain readable; measure start/hold/release;
+  provide touch-native swipe or a static stack where pinning is unsuitable.
+  Never use a pin simply to satisfy an effect quota.
+- For browsing a small set of images, use a manually navigable, swipe-native
+  carousel; for linked booking choices, update a live summary; for a long
+  form, consider a bounded sticky summary. These are different jobs, not
+  interchangeable animation treatments.
 
 ### H8 — Mobile is a second composition, not a collapse
 
@@ -199,6 +211,23 @@ below must then work harder.
 - Run the 5-second test (H1) before the verdict.
 
 ---
+
+## 2a. Paired photo-composition lessons — Arunika + Pangkas
+
+The owner benchmarks demonstrate two different ways to make the image carry the hero:
+
+- **Integrated split (Arunika):** the copy has a protected field; the working photograph fills the other side at full hero height. A gradient makes the columns one continuous scene. The photo remains a primary visual, not a small bordered card.
+- **Immersive (Pangkas v41):** one strong image fills the hero; a dark treatment and large brand wordmark interlock with the scene. The photo becomes the world the brand inhabits.
+
+Choose from the image and message, not from a fixed ADES hero template. A full-bleed hero is not automatically stronger; a split hero is not automatically safer. The failure to avoid is an underpowered, boxed image that cannot carry the section's visual weight.
+
+**Photo-first art direction:** shortlist and inspect real candidate assets before locking the hero layout. Evaluate the actual subject, action, light, background clutter, available negative space, crop latitude, rights and truthful disclosure. Test `object-position` separately at 1440px and 390px; do not assume one crop serves both. If no candidate can carry the hero, source a better photograph before adding decoration.
+
+**Transparent cut-out exploration (operator-proposed, not present in either source):** a high-quality subject cut-out can be composited over a bespoke background to create a more ownable scene. Attempt it only when the cut-out is legitimately sourced, edges (especially hair/fine detail) are clean, lighting and shadows agree with the background, and the composition survives mobile cropping. A weak extraction or mismatched lighting is worse than a well-treated original photograph. This is an optional experiment, not an ADES rule.
+
+### The pair's shared rule
+
+The photo and the interface must read as one composition. Put only grounded, useful evidence on or around the photo; integrate the gradient, caption, type and controls into the image's visual world. Do not shrink the photo to a decorative tile, and do not force it to 100% of the hero when the message needs a separate copy field.
 
 ## 3. Photo-treatment checklist — the hero gate
 

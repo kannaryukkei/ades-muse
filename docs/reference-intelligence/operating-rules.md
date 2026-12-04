@@ -11,6 +11,17 @@
 | B — Live page/source text and navigation | Published offer, product/service facts, information labels, page routes and stated policies at checked date | Visual hierarchy, responsiveness, accessibility, real inventory or transaction completion | Commercial/content/IA research; label extracted-DOM limitations |
 | C — Tool/product/repository/terms | Product purpose, available features, current service status and specific licence/plan evidence inspected | That it improves generated websites, is right for every project, or can be installed safely without project checks | Supporting resource catalogue; use only for a stated project need |
 
+## Owner-supplied benchmark files
+
+Owner-supplied HTML such as Pangkas Senja v41 and Arunika Barbershop is a separate cross-cutting benchmark class; it is not automatically one of the three category references and it is not a licence grant.
+
+- Preserve a SHA-256 fingerprint, byte size, line count, upload date and inspection status for each supplied source.
+- Source inspection can establish what HTML/CSS/JavaScript declares and implements. It cannot establish rendered appearance, responsive behavior, interaction timing, accessibility or conversion outcome.
+- Only call a source **RENDERED** or a behavior **VERIFIED** after the exact source copy has been rendered/driven and the evidence is retained. Do not transfer verification from an older comparator build when the file fingerprint is unknown.
+- Extract principles with a use condition, non-use condition and relevant counterexample. High owner ratings are preference evidence, not universal proof.
+- Compare owner benchmarks by their strengths. A creative benchmark and commercial-flow benchmark may be complementary; do not average them into one generic template.
+- Do not commit embedded media, fonts, scripts or vendor payloads to the reference-learning layer. Store extracted principles and provenance; independently source/license assets for each client.
+
 ## How ADES consumes the catalogue
 
 1. Start with the approved brief and visitor task. Do not load the entire catalogue by default.
