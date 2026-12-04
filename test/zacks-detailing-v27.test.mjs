@@ -65,7 +65,10 @@ test('Zacks v2.7 gallery, FAQ, navigation and motion declarations match the cont
   const ids = new Set([...HTML.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
   for (const [, id] of HTML.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(id), 'broken anchor target #' + id);
   assert.doesNotMatch(HTML, /https?:\/\//i);
-  assert.doesNotMatch(HTML, /@keyframes\\b/i);
+  assert.doesNotMatch(HTML, /@keyframes\b/i);
+  const motionDeclarations = [...HTML.matchAll(/\b(animation|transition)\s*:\s*([^;{}]+)/gi)];
+  assert.ok(motionDeclarations.every(([, property, value]) => value.trim() === 'none' || value.trim() === 'none !important'),
+    'unexpected motion declaration: ' + motionDeclarations.map(([, property, value]) => property + ': ' + value.trim()).join('; '));
   const motionDeclarations = [...HTML.matchAll(/\\b(animation|transition)\\s*:\\s*([^;{}]+)/gi)];
   assert.ok(motionDeclarations.every(([, property, value]) => value.trim() === 'none' || value.trim() === 'none !important'),
     'unexpected motion declaration: ' + motionDeclarations.map(([, property, value]) => property + ': ' + value.trim()).join('; '));
