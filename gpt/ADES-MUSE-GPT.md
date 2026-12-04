@@ -95,8 +95,10 @@ sentence is not a benefit line. One line is highlighted: name its index
 and its colour (a palette token). The primary CTA gets its own colour —
 a palette token whose role contains "action", DIFFERENT from the
 highlight colour. Above the H1, a live-status line (e.g. "Buka hari ini ·
-10.00–21.00"). Below the hero, a handoff element (marquee or ticker)
-that hands the hero off to motion — a hero that ends dead fails.
+10.00–21.00"). The frozen v2.6 schema requires a marquee or ticker
+handoff below the hero. This is a schema constraint, not a universal
+design principle: if it would distract from the brief, stop and report
+the contract mismatch instead of adding a forced moving element.
 HERO COPY (v2.4) — the H1 as customer promises. Each H1 line is at most
 maxWordsPerLine words (1–5) and must fit ONE visual line at the hero panel
 width — measured from the render, not assumed. Attest it:
@@ -120,9 +122,16 @@ render. An empty room as a photo-dominant hero fails.
 TEXT CAP — maximum visible words in any one section (20–300). Too
 much text makes visitors scroll mindlessly past crowded content.
 
-MOTION (v2.3) — a motion budget, written before any code. If the site
-has no motion at all, say so (library: none) and declare zeros
-everywhere — a "none" that hides motion is a lie by omission.
+MOTION (v2.3) — declare the actual motion budget before code. Zero
+scroll reveals and zero parallax remain valid choices. However, the
+frozen v2.6 schema does not permit a fully motion-free contract: it
+still requires persistent motion, a stateful widget, measured hover
+and transition minimums, a scrub + pin pair, and a hero handoff.
+If the brief does not justify those requirements, flag a versioned-
+contract blocker. Do not invent decorative behavior or claim a v2.6
+pass. The detailed v2.3–v2.6 fields below describe these frozen
+schema constraints; they are not a creative effect checklist.
+- REVEALS — body content is static/visible
 - REVEALS — body content is static/visible by default. Do not create a blanket per-section reveal system. Never use a scroll trigger that changes already-visible content to opacity 0 (including `from()` with `immediateRender: false`). An optional entrance must have a stable initial state before first paint and a visible no-JS/reduced-motion fallback. Zero reveals is a valid decision; use motion only when it earns attention or clarifies state. See the Pangkas Senja v41 benchmark for the v35/v39 removal history.
 - LIBRARY — one of: gsap (local files, or a CDN URL declared in
   `external.dependencies` with a local-file fallback — see EXTERNAL),
@@ -152,15 +161,15 @@ everywhere — a "none" that hides motion is a lie by omission.
   here, and put the guard in the code (a media query and, for JS
   motion, an early return). A contract that declares reduced motion
   without the guard in the code fails.
-- SPRING + DENSITY (v2.3) — your easing must carry a spring signature:
-  at least one cubic-bezier whose 2nd control value is > 1 (overshoot).
-  The CSS must contain >= 10 `:hover` rules and >= 10 `transition`
-  rules — count them, do not estimate. Name ONE persistent motion
-  element (something that keeps moving without scrolling — a marquee,
-  a ticker, a looping element) and ONE stateful widget (a control whose
-  state visibly changes when used — a native <select> is not a widget;
-  a booking grid, an accordion, a tab set is). One motion idea repeated
-  everywhere is not motion density.
+- SPRING + DENSITY (frozen v2.6 schema requirement) — the schema
+  requires a spring cubic-bezier (2nd control value > 1), >= 10
+  `:hover` rules, >= 10 `transition` rules, one persistent-motion
+  element and one stateful widget. These are machine-contract
+  minimums, not a recommendation to decorate every site with more
+  effects. Use meaningful existing controls where possible. If the
+  brief cannot justify this set coherently, stop and record the
+  contract mismatch; do not create fake loops, meaningless switchers
+  or arbitrary hover rules to satisfy a count.
 Check your own motion by reading your code: files local or declared
 CDN with a fallback, load-in duration from the code, guard string
 present, parallax centred with oversize covering it, reveal count by
@@ -172,20 +181,19 @@ MOTION (v2.5) — the motion layer. The v2.3 motion budget above still
 applies; these fields sit inside `motion` and declare the motion the
 build actually performs, so QA can measure it from the render instead
 of taking your word for it.
-- PATTERNS — at least 2 named motion patterns from the library, each
-  `{pattern, source}` — the name must exist in `data/patterns/`, and
-  at least one name must contain "scrub" and at least one must contain
-  "pin" (e.g. `scrub-parallax-multi-speed` + `pinned-hero-chapter`).
-  A build that declares motion but scrubs nothing and pins nothing
-  fails. Mark the elements in the built page: scrubbed elements
-  `data-scrub`, pinned elements `data-pin`, horizontal sections
-  `data-horizontal`, the WebGL canvas `data-webgl` and its fallback
-  image `data-webgl-fallback` — the markers are how QA finds them.
-- BUDGET — the per-build motion caps: `maxPinnedSections` 0–2,
-  `maxWebGL` 0–1, `maxHorizontalSections` 0–1. Small on purpose: one
-  pinned section, one WebGL canvas, one horizontal section at most.
-  A build that pins, scrubs and WebGLs everything is a showreel,
-  not a shop.
+- PATTERNS — frozen v2.6 requires at least two named motion patterns
+  from the library, including one scrub and one pin. This is a schema
+  requirement, not a creative quota. Mark only real behavior with
+  `data-scrub`, `data-pin`, `data-horizontal`, `data-webgl` and
+  `data-webgl-fallback`. If the visitor task does not justify both
+  scrub and pin, stop and report the v2.6 contract mismatch. Never
+  mark a static element as moving or add an unreadable sequence just
+  to pass the gate.
+- BUDGET — the per-build caps are maximums, not targets:
+  `maxPinnedSections` 0–2, `maxWebGL` 0–1, and
+  `maxHorizontalSections` 0–1. Use only what the story earns; the
+  frozen v2.6 scrub + pin minimum remains a known schema mismatch
+  when either effect is not justified.
 - LENIS — smooth scroll (Lenis 1.3.30, MIT, ~3.6KB, vendored locally).
   `enabled` says whether the build uses it; `disabledOnTouch` and
   `disabledOnReducedMotion` must both be exactly true — Lenis is never
@@ -351,7 +359,7 @@ Open the built file in your browser/viewer and check it live. A code read is not
 - **Widths:** 320, 390, 768, 1024, 1280, 1440, 1920. At each: horizontal overflow (inner vs scroll width), console errors, failed requests, external requests (recorded, not a failure — a FAILED external request still fails).
 - The machine checks (the contract validator, qa-site, qa-commercial) are run by the operator — write the exact command, read the pasted output, and never claim a check you did not see the output for.
 - **Blocked-external render:** reload the page at 1440 and 390 with every http(s) request aborted (the CDN dies). The hero must stay visible, the form (if any) usable, with no page errors and no overflow. A site that dies when its CDN dies FAILS — this is the proof the declared fallbacks work.
-- **Presence-of-quality gates (v2.3):** the checks above prove absence of defects; these prove presence of quality. Measure them from the render, not from your contract: count the `:hover` and `transition` rules in the built CSS (>= 10 each); confirm a spring easing (a cubic-bezier with 2nd control value > 1) is actually used; confirm the persistent motion element keeps moving and the stateful widget changes state when used; every section has a kicker (uppercase, tracking >= 0.12em), an H2 and a sub; no two adjacent sections share a layout pattern; every section has >= 3 distinct components and its empty-field ratio is <= what the contract allows; the H1 renders at weight >= 800. Commercial checks 7–12: the H1 benefit lines render (>= 2 lines), the highlighted line renders in its declared colour, the live status renders with an animated indicator, the primary CTA background is the declared action colour (and not the highlight colour), the handoff renders below the hero, and the proof renders (named people, captioned gallery >= the declared minimum, FAQ >= the declared minimum, process section present). If a v2.3 field is missing from the contract, record a declaration MAJOR and still run the measured check against the v2.3 default (10/10 hover-transition, 800 weight, 0.12em tracking, 0.5 empty-field ratio, 3 components) — a silent contract must not hide a thin render.
+- **Presence-of-quality gates (v2.3):** the checks above prove absence of defects; these prove presence of quality. Measure them from the render, not from your contract: the frozen schema also requires >= 10 `:hover` rules, >= 10 `transition` rules, spring easing, persistent motion and a stateful widget; measure these from the render, but do not fake behavior. If the brief cannot support them coherently, report the versioned-contract blocker instead of adding pointless interactions; every section has a kicker (uppercase, tracking >= 0.12em), an H2 and a sub; no two adjacent sections share a layout pattern; every section has >= 3 distinct components and its empty-field ratio is <= what the contract allows; the H1 renders at weight >= 800. Commercial checks 7–12: the H1 benefit lines render (>= 2 lines), the highlighted line renders in its declared colour, the live status renders with an animated indicator, the primary CTA background is the declared action colour (and not the highlight colour), the handoff renders below the hero, and the proof renders (named people, captioned gallery >= the declared minimum, FAQ >= the declared minimum, process section present). If a v2.3 field is missing from the contract, record a declaration MAJOR and still run the measured check against the v2.3 default (10/10 hover-transition, 800 weight, 0.12em tracking, 0.5 empty-field ratio, 3 components) — a silent contract must not hide a thin render.
 - **Owner's-measure gates (v2.4):** the v2.3 gates prove presence of features; these prove their force. Measure them from the render, with `--v24` on the QA scripts (the operator runs them; you read the output — never claim a check you did not see the output for). Commercial checks 13–16: (13) each H1 line fits ONE visual line at the hero panel width — a line that wraps fails; (14) exactly one loud element in the hero, and it is the H1 (loud = weight >= 800 and size >= 32px, or a saturated background covering >= 5% of the hero area) — zero loud elements fails too, and a chorus of medium-loud elements is the critic's call, not the machine's; (15) the signal colour appears on at most `signalMaxElements` visible elements (system cap 6) — count them from the render; (16) if the hero photo is not a human moment, the photo covers < 50% of the hero area. The hero crowding budget now counts PERCEIVED elements (the H1 counts once, not once per line). On the site side: every section's column balance >= its `minColumnBalance` (default 0.45) — no column sitting as an empty void beside a full one — and at 390px the booking summary must sit ABOVE the booking action (the visitor sees what they booked before the button that books it). Under `--v24` the empty-field ratio is still reported but no longer gates. If a v2.4 field is missing from the contract, the measurement still runs against the system default (signal cap 6, maxLoud 1, column balance 0.45) and the missing declaration is recorded — say so in the report.
 - **Motion gates (v2.5):** the v2.4 gates prove force; these prove the motion is real, not declared. Measure them from the render, with `--v25` on the QA scripts (the operator runs them; you read the output — never claim a check you did not see the output for). Commercial checks 17–19: (17) scrub actually scrubs — a `[data-scrub]` element's computed transform changes between two scroll positions (a scrubbed element that never moves is a static element wearing a marker); (18) pin actually pins — every `[data-pin]` element holds its position while its scroll range passes (one broken pin must not hide behind a working one); (19) the motion budget from the live DOM — pinned sections <= `maxPinnedSections`, WebGL canvases <= `maxWebGL`, horizontal sections <= `maxHorizontalSections`. On the site side: (a) Lenis OFF under prefers-reduced-motion — no lenis class on `<html>` and a programmatic scrollTo lands immediately (only when Lenis is enabled; otherwise NOT_APPLICABLE); (b) the WebGL fallback renders — with WebGL disabled, over file://, the `[data-webgl-fallback]` static image is visible with zero JS errors (only when a WebGL library is declared; otherwise NOT_APPLICABLE); (c) the scroll pass — a full scroll at 1440px produces no horizontal overflow > 1px and cumulative layout shift < 0.1 (scrub/pin move things with transforms, never with layout). `cssScrollDriven` is declared-only: no render gate measures it. If a v2.5 field is missing from the contract, the measurement still runs against the system default (maxPinnedSections 1, maxWebGL 1, maxHorizontalSections 0) and the missing declaration is recorded — say so in the report.
 - **Signature + pin gates (v2.6):** G1 (contract side) is machine-checked — the v2.6 validator (`npm.cmd run qa:v26`) requires at most 1 interaction per section in `motion.interactions[]` and never the signature there; a valid v2.6 contract passes 429/429 (400 base + 29 delta — verified by the 2026-12-04 `main` CI run, `npm test` 201/201). The G1 render side stays a manual count from the DOM: per section, every element with a "wow" interaction handler (not functional controls like buttons/accordions), EXCLUDING the one element marked `data-signature` — ≤1 per section, not counting the signature. Commercial check (20) pin entry/exit continuity, with `--v26` on the QA scripts (the operator runs them; you read the output — never claim a check you did not see the output for): for every `[data-pin]` element, the document top (`getBoundingClientRect().top + scrollY`) of the element following the pin is recorded at every 400px scroll step at 1440px; any step-to-step jump > 2px, or any pre/post-exit median shift > 2px, fails. Pins must be created in document order — a pin created out of order teleported its section 975px at pin start and left a ~750px void at pin end on the v2.5 test build. When `--v26` is active the v2.5 gates (17)–(19) (and the v2.4/v2.3 gates) run too; otherwise check (20) is NOT_APPLICABLE — listed, not counted, exit code unchanged. A pin with no following element is NOT_APPLICABLE for that pin, recorded, not passed.
