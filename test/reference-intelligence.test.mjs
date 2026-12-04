@@ -32,7 +32,7 @@ test('20 business references have unique, evidence-bounded machine-readable reco
   const dellarocco = index.references.find(site => site.id === 'SITE-15');
   const oasi = index.references.find(site => site.id === 'SITE-18');
   assert.ok(dellarocco.risks.some(item => /horizontal overflow/i.test(item)));
-  assert.ok(oasi.risks.some(item => /NOT VERIFIED/i.test(item)));
+  assert.ok(oasi.risks.some(item => /NOT[_ ]VERIFIED/i.test(item)));
 
   assert.ok(index.references.every(site => site.promotion !== 'PROMOTED'));
   assert.match(review, /Dellarocco.*MOBILE OVERFLOW OBSERVED/s);
