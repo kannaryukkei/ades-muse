@@ -37,6 +37,11 @@ test('v2.7 static commercial proof is a complete, self-contained, motion-free pa
   ]);
   assert.match(CONTRACT.majorDecisions[3].decision, /Motion is intentionally absent/i);
   assert.equal(CONTRACT.colorRoles.signalHex, CONTRACT.hero.actionColor);
+  assert.equal((HTML.match(/id="serviceChoice"/g) || []).length, 1);
+  assert.equal((HTML.match(/id="hargaLive"/g) || []).length, 1);
+  assert.equal((HTML.match(/id="layanan"/g) || []).length, 1);
+  assert.equal((HTML.match(/id="bookingRecap"/g) || []).length, 1);
+  assert.ok(HTML.includes('.faq-item > p { display: none;'));
   for (const asset of CONTRACT.imagery) {
     assert.ok(existsSync(resolve(SITE, asset.localFile)), 'missing local asset: ' + asset.localFile);
   }

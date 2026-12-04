@@ -157,7 +157,7 @@
   ],
   "interactions": [
     {
-      "expectedBehaviour": "The service select (five services) updates the summary with the exact listed price. The barber select offers Bimo, Arka, Dimas or Siapa saja. Name and date are required. A Monday date is rejected with a visible message. The static weekly-hours line states Selasa–Minggu 09.00–20.00 and Senin tutup; the form rejects Monday rather than implying live availability. A same-day request after 10.00 is moved to the next open day and explained in the confirmation. Empty submit lists every missing field. Valid submit shows a demo-only confirmation with service, barber, price and date, stating that no data is sent or stored.",
+      "expectedBehaviour": "The service select (five services) updates the live #hargaLive value and the booking recap with the exact listed price. The barber select offers Bimo, Arka, Dimas or Siapa saja. Name and date are required. A Monday date is rejected with a visible message. The weekly-hours line states Selasa–Minggu 09.00–20.00 and Senin tutup; the form enforces Monday closure. A same-day request after 10.00 is moved to the next open day and explained in the confirmation. Empty submit lists every missing field. Valid submit shows a demo-only confirmation with service, barber, price and date, stating that no data is sent or stored.",
       "name": "Booking form",
       "purpose": "Primary conversion: book one service for a day and show its price before the visitor commits.",
       "reducedMotion": "No motion in the form. Focus moves to the error panel on failed submit; focus moves to the confirmation on success."
@@ -390,7 +390,7 @@
     {
       "name": "Layanan & Harga",
       "purpose": "Every price scannable at a glance; the visitor's first job is price.",
-      "visualIdea": "Price board on a bone band — five service rows under a strong ink rule; service name and one concise description on the left, a large aligned price on the right. The Paket Senja row receives one quiet terracotta rule, not a card or repeated price badge.",
+      "visualIdea": "A bone price board paired with a small razor illustration, from-price anchor and direct booking link; five service rows remain scannable with an aligned right-hand price.",
       "layoutPattern": "price-board",
       "kicker": "LAYANAN & HARGA",
       "sub": "Semua harga di satu papan — tanpa antre, tanpa tebak-tebakan.",
@@ -422,8 +422,8 @@
     },
     {
       "name": "Jam & Lokasi",
-      "purpose": "Answer 'are you open now, where are you' with the same directness as the hero; Monday closed is visible, not footnoted.",
-      "visualIdea": "Timetable on navy: days in bone, hours as large tabular numerals; the Monday row reads 'SENIN — TUTUP' in terra with the hours struck through. Address as a large address block, not a card.",
+      "purpose": "Answer opening days and location clearly, then reinforce the fictional shop's capacity facts and offer a direct route to the booking simulation.",
+      "visualIdea": "Navy timetable and address composition, accented by one original barber-chair illustration, a clear booking link and a short strip of three grounded service facts.",
       "layoutPattern": "timetable",
       "kicker": "JAM & LOKASI",
       "sub": "Selasa–Minggu 09.00–20.00, Senin tutup.",
