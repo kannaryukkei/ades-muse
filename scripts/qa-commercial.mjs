@@ -489,7 +489,7 @@ try {
     let handoff = null;
     let staticHandoff = null;
     const HANDOFF_SEL = '.marquee-track, [class*="marquee"], [class*="ticker"]';
-    const STATIC_HANDOFF_SEL = '[data-static-handoff], .hero-proof-strip, .hero-evidence-strip, .trust-strip';
+    const STATIC_HANDOFF_SEL = '[data-static-handoff], .hero-proof-strip, .hero-evidence-strip';
     if (hero) {
       if (hero.nextElementSibling && hero.nextElementSibling.matches(HANDOFF_SEL)) {
         handoff = 'next sibling of the hero';

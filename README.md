@@ -95,7 +95,7 @@ scripts/qa-creative-contract-v2.3.mjs  — v2.3 validator: 322 checks on a valid
 scripts/qa-creative-contract-v2.4.mjs  — v2.4 validator: 361 checks on a valid v2.4 contract (`npm.cmd run qa:v24`)
 scripts/qa-creative-contract-v2.5.mjs  — v2.5 validator: 400 checks on a valid v2.5 contract (`npm.cmd run qa:v25`)
 scripts/qa-creative-contract-v2.6.mjs  — frozen v2.6 validator: 429/429 on the valid v2.6 fixture
-scripts/qa-creative-contract-v2.7.mjs  — v2.7 task-led validator; includes the no-motion fixture (`npm.cmd run qa:v27`)
+scripts/qa-creative-contract-v2.7.mjs  — v2.7 task-led validator; `npm.cmd run qa:v27 -- <contract.json>` validates a project; `qa:v27:fixture` validates the no-motion fixture
 test/fixtures/v27-static-site/         — valid v2.7 `motion.mode: none` contract and static HTML fixture
 scripts/v23-measure.mjs                — 8 pure measurement helpers behind the v2.3 render gates
 scripts/v24-measure.mjs                — 12 pure measurement helpers behind the v2.4 render gates (loud proxy, signal count, column balance, visual lines, photo dominance, perceived elements)
