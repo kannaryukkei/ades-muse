@@ -32,7 +32,7 @@ test('Core workflow uses both benchmarks and flags the frozen motion-contract mi
 test('booking pattern teaches bounded sticky summaries and honest transaction boundaries', async () => {
   const record = JSON.parse(await read('../data/patterns/option-grid-booking-live-summary.json'));
   assert.match(record.what, /bounded sticky/i);
-  assert.match(record.what, /cross-section/i);
+  assert.match(record.what, /preselect/i);
   assert.match(record.whenNotToUse, /confirmed booking/i);
 });
 
