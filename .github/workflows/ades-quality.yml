@@ -7,9 +7,14 @@ on:
       - 'scripts/**'
       - 'schemas/**'
       - 'examples/roda-pagi/**'
+      - 'docs/**'
+      - 'data/**'
+      - 'gpt/**'
+      - 'ADES.md'
+      - 'README.md'
       - 'package.json'
       - 'package-lock.json'
-      - 'test/**''
+      - 'test/**'
       - '.github/workflows/ades-quality.yml'
   pull_request:
     branches: [main]
@@ -19,7 +24,7 @@ on:
       - 'examples/roda-pagi/**'
       - 'package.json'
       - 'package-lock.json'
-      - 'test/**''
+      - 'test/**'
       - '.github/workflows/ades-quality.yml'
   workflow_dispatch:
 
