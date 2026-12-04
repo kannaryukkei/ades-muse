@@ -93,8 +93,8 @@
       font-size: clamp(40px, 5.1vw, 78px); line-height: .9;
       font-weight: 900; letter-spacing: -.085em; text-transform: uppercase;
     }
-    .h1-line { display: block; white-space: nowrap; }
-    .h1-line.highlight { color: var(--coral); }
+    .h1-line { display: block; width: max-content; max-width: 100%; white-space: nowrap; }
+    .h1-line.highlight { padding: .08em .16em .14em .08em; background: var(--ink); color: var(--coral); box-decoration-break: clone; }
     .hero-description {
       max-width: 49ch; margin: 27px 0 0; color: var(--steel);
       font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5;
@@ -210,7 +210,7 @@
       display: grid; grid-template-columns: 66px minmax(0, 1fr);
       gap: 18px; padding: 26px 0; border-bottom: 1px solid var(--line);
     }
-    .process-number { color: var(--coral); font-size: 34px; line-height: 1; font-weight: 900; letter-spacing: -.08em; }
+    .process-number { color: var(--cobalt); font-size: 34px; line-height: 1; font-weight: 900; letter-spacing: -.08em; }
     .process-step h3 { margin: 0; font-size: clamp(21px, 2.3vw, 29px); line-height: 1.1; letter-spacing: -.05em; }
     .process-step p { max-width: 54ch; margin: 8px 0 0; color: var(--steel); font-size: 14px; }
     .gallery-section { background: var(--ink); color: var(--paper); }
@@ -280,7 +280,7 @@
       gap: 18px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 900;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after { content: "+"; color: var(--coral); font-size: 25px; font-weight: 500; }
+    .faq-item summary::after { content: "+"; color: var(--cobalt); font-size: 25px; font-weight: 500; }
     .faq-item[open] summary::after { content: "−"; }
     .faq-item p { max-width: 66ch; margin: 0 36px 20px 0; color: var(--steel); font-size: 14px; }
     .briefing-section { background: var(--ink); color: var(--paper); }
@@ -314,6 +314,7 @@
       background: #FFFFFF; color: var(--ink);
     }
     .field textarea { min-height: 100px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--steel); opacity: 1; }
     .field-help { margin: 0; color: var(--steel); font-size: 11px; }
     .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
     .form-actions .btn { border: 0; }
