@@ -25,7 +25,7 @@
   "feeling": "Hangat dan tenang seperti sore di Jogja — rapi tanpa ribet.",
   "hardestConstraint": "Create a distinctive Yogyakarta dusk identity with a compact, high-clarity hero and useful price-led sections, using original illustrations because the business is fictional; avoid unsupported claims, false documentary proof and motion that does not help a visitor task.",
   "hero": {
-    "desktopComposition": "Editorial-asymmetric: a navy ink copy field at roughly 58% width and an original barber-at-work SVG illustration at roughly 42%, separated by a deep-terracotta offset frame. The H1 carries three short customer promises on one visual line each; a static weekly-hours line, three checkable facts, two direct CTAs and a restrained from-price complete the first impression. The illustration is explicitly not documentary photography.",
+    "desktopComposition": "Editorial-asymmetric: a navy ink copy field at roughly 58% width and an original barber-at-work SVG illustration at roughly 42%, separated by a deep-terracotta offset frame. The H1 carries three short customer promises on one visual line each, using a 58px maximum display size; a static weekly-hours line, three checkable facts, two direct CTAs and a restrained from-price complete the first impression. The illustration is explicitly not documentary photography.",
     "evidence": "Sejak 2019 · 4 kursi · 3 barber",
     "framing": "editorial-asymmetric",
     "maxElements": 14,
@@ -477,8 +477,8 @@
     "labelMinPx": 12,
     "scale": {
       "basePx": 17,
-      "display": "clamp(40px, 5vw, 68px)",
-      "h1": "clamp(40px, 5vw, 68px)",
+      "display": "clamp(38px, 4.1vw, 58px)",
+      "h1": "clamp(38px, 4.1vw, 58px)",
       "h2": "clamp(34px, 5vw, 58px)",
       "ratio": 1.25
     },
