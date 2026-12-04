@@ -69,6 +69,7 @@ docs/pattern-library.md                — the pattern library: 28 records (16 v
 data/patterns/                         — the machine-readable pattern records + their 1440/390 renders (`data/patterns/renders/`)
 docs/reference-library.md              — original 20 business-site notes (2026-12-01; historical text extraction)
 docs/reference-intelligence/business-site-deep-audit-2026-12-04.md — current 20-site commercial/IA audit with corrections and explicit NOT VERIFIED boundaries
+docs/reference-intelligence/business-site-render-review-2026-12-04.md — 37/40 usable desktop/mobile page captures with visual observations, blockers, defects and candidate lessons
 docs/reference-intelligence/resource-catalogue.md + .json — all 80 original IN resource names audited and classified; reference catalogue, not 80 dependencies
 docs/reference-intelligence/operating-rules.md — evidence classes, Core promotion criteria and project-use rules
 docs/reference-intelligence/business-site-render-manifest-2026-12-04.json — 20 representative public routes for the 1440px/390px render pass
