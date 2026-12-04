@@ -34,7 +34,7 @@ test('20 business references have unique, evidence-bounded machine-readable reco
   assert.ok(dellarocco.risks.some(item => /horizontal overflow/i.test(item)));
   assert.ok(oasi.risks.some(item => /NOT VERIFIED/i.test(item)));
 
-  assert.ok(index.references.every(site => site.pattern_status !== 'PROMOTED'));
+  assert.ok(index.references.every(site => site.promotion !== 'PROMOTED'));
   assert.match(review, /Dellarocco.*MOBILE OVERFLOW OBSERVED/s);
   assert.match(review, /Oasi.*SIGNAL ONLY/s);
   assert.match(review, /Cloudflare/);
