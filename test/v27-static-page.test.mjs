@@ -25,6 +25,9 @@ test('v2.7 static commercial proof is a complete, self-contained, motion-free pa
   assert.ok(HTML.includes(CONTRACT.hero.liveStatus));
   assert.ok(HTML.includes(CONTRACT.hero.primaryCTA.label));
   assert.ok(HTML.includes('@media (prefers-reduced-motion: reduce)'));
+  const heroHeading = HTML.match(/<h1 id="hero-title">([\\s\\S]*?)<\\/h1>/)?.[1] ?? '';
+  assert.equal((heroHeading.match(/<br>/g) || []).length, 2);
+  assert.ok(HTML.includes('.h1-line { display: inline; white-space: nowrap; }'));
   assert.ok(!/data-(scrub|pin|horizontal|webgl|signature)\b/.test(HTML));
   const motionDeclarations = [...HTML.matchAll(/\b(animation|transition)\s*:\s*([^;}]+)/gi)];
   assert.equal(motionDeclarations.length, 2);

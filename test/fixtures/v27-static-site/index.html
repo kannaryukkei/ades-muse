@@ -74,7 +74,7 @@
       font-size: clamp(38px, 4.1vw, 58px); font-weight: 900;
       line-height: .98; letter-spacing: -.075em; text-transform: uppercase;
     }
-    .h1-line { display: block; white-space: nowrap; }
+    .h1-line { display: inline; white-space: nowrap; }
     .h1-line.highlight { color: var(--terra); text-decoration-line: underline; text-decoration-color: var(--terra); text-decoration-thickness: 5px; text-underline-offset: 10px; }
     .hero-status {
       display: flex; align-items: center; gap: 11px; margin: 26px 0 10px;
@@ -333,9 +333,8 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Barbershop · Yogyakarta · Sejak 2019</p>
-          <h1 id="hero-title">
-            <span class="h1-line">POTONG RAPI.</span>
-            <span class="h1-line">TANPA ANTRE.</span>
+          <h1 id="hero-title"><span class="h1-line">POTONG RAPI.</span><br>
+            <span class="h1-line">TANPA ANTRE.</span><br>
             <span class="h1-line highlight">HARGA JELAS.</span>
           </h1>
           <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span>Selasa–Minggu buka · 09.00–20.00 · Senin tutup</span></p>
