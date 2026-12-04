@@ -266,8 +266,8 @@
     .faq-section { background: var(--paper); }
     .faq-section .section-head { display: flex; flex-direction: column; }
     .faq-layout {
-      display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-      gap: clamp(30px, 7vw, 100px); align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1fr);
+      gap: 28px; align-items: start; max-width: 960px;
     }
     .faq-side-note { padding-left: 18px; border-left: 3px solid var(--coral); color: var(--steel); font-size: 13px; }
     .faq-side-note p { margin: 0 0 16px; }
@@ -755,6 +755,17 @@
         packageState.textContent = value
           ? "Minat paket dipilih: " + value + "."
           : "Belum ada minat paket yang dipilih.";
+      });
+
+      [packageField, motorField, cityField, areaField, notesField].forEach((field) => {
+        field.addEventListener("input", () => {
+          preview.hidden = true;
+          errors.hidden = true;
+        });
+        field.addEventListener("change", () => {
+          preview.hidden = true;
+          errors.hidden = true;
+        });
       });
 
       form.addEventListener("submit", (event) => {
