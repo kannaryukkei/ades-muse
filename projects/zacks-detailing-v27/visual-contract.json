@@ -463,9 +463,9 @@
     "dependencies": []
   },
   "operatorApproval": {
-    "by": "Aman — project brief approved; Visual Contract approval pending",
+    "by": "Aman — explicit approval in conversation",
     "date": "2026-12-05",
-    "version": "Visual Contract v2.7 — review draft"
+    "version": "Visual Contract v2.7 — approved for implementation"
   },
   "motion": {
     "library": "none",
