@@ -17,6 +17,9 @@ test('v2.7 static commercial proof is a complete, self-contained, motion-free pa
   assert.equal(CONTRACT.motion.budget.maxPinnedSections, 0);
   assert.equal(CONTRACT.hero.photo.photoType, 'illustration');
   assert.equal(CONTRACT.hero.visualAssetPath, 'assets/hero.svg');
+  assert.equal(CONTRACT.type.scale.h1, 'clamp(40px, 5vw, 68px)');
+  assert.ok(HTML.includes('font-size: clamp(40px, 5vw, 68px); font-weight: 900;'));
+  assert.ok(!HTML.includes('class="nav-book" href="#pesan">Booking potong</a>'));
   assert.ok(HTML.includes(CONTRACT.hero.evidence));
   assert.ok(HTML.includes(CONTRACT.hero.liveStatus));
   assert.ok(HTML.includes(CONTRACT.hero.primaryCTA.label));

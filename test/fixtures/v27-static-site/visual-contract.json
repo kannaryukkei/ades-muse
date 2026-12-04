@@ -477,8 +477,8 @@
     "labelMinPx": 12,
     "scale": {
       "basePx": 17,
-      "display": "clamp(42px, 6.1vw, 82px)",
-      "h1": "clamp(42px, 6.1vw, 82px)",
+      "display": "clamp(40px, 5vw, 68px)",
+      "h1": "clamp(40px, 5vw, 68px)",
       "h2": "clamp(34px, 5vw, 58px)",
       "ratio": 1.25
     },
