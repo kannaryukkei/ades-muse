@@ -27,7 +27,7 @@ test('Zacks v2.7 page follows the approved Visual Contract and uses its declared
   assert.ok(HTML.includes('class="hero-rule"'));
   for (const asset of CONTRACT.imagery) {
     assert.ok(existsSync(join(PROJECT, asset.localFile)), 'missing local artwork: ' + asset.localFile);
-    assert.match(readFileSync(join(PROJECT, asset.localFile), 'utf8'), /^<svg\\b/);
+    assert.match(readFileSync(join(PROJECT, asset.localFile), 'utf8'), /^<svg\b/);
   }
 });
 
@@ -37,7 +37,7 @@ test('Zacks v2.7 preserves the approved package and service-area scope without i
   assert.ok(HTML.includes('Surabaya'));
   assert.ok(HTML.includes('Sidoarjo'));
   assert.ok(HTML.includes('Gresik'));
-  assert.doesNotMatch(HTML, /Rp\\s?[0-9]|WhatsApp|wa\\.me|rating [0-9]|testimonial|testimoni/i);
+  assert.doesNotMatch(HTML, /Rp\s?[0-9]|WhatsApp|wa\.me|rating [0-9]|testimonial|testimoni/i);
   assert.match(HTML, /rincian.*belum diverifikasi/i);
   assert.match(HTML, /Cakupan per kecamatan.*belum diverifikasi/i);
   assert.match(HTML, /Bukan foto motor pelanggan/i);
@@ -48,9 +48,9 @@ test('Zacks v2.7 local briefing has honest validation and no send, storage, or b
   assert.match(HTML, /id="briefing-errors" role="alert"/);
   assert.match(HTML, /id="local-preview" role="status"/);
   assert.match(HTML, /PREVIEW LOKAL — BELUM TERKIRIM/);
-  assert.match(HTML, /event\\.preventDefault\\(\\)/);
+  assert.match(HTML, /event\.preventDefault\(\)/);
   assert.doesNotMatch(HTML, /<form[^>]+action=/i);
-  assert.doesNotMatch(HTML, /\\b(fetch|XMLHttpRequest|sendBeacon)\\s*\\(/);
+  assert.doesNotMatch(HTML, /\b(fetch|XMLHttpRequest|sendBeacon)\s*\(/);
   assert.doesNotMatch(HTML, /localStorage|sessionStorage|indexedDB/i);
   assert.doesNotMatch(HTML, /<input[^>]+type="(tel|email|password)"/i);
 });
@@ -62,9 +62,9 @@ test('Zacks v2.7 gallery, FAQ, navigation and motion declarations match the cont
   assert.ok(HTML.includes('class="process-badge"'));
   assert.ok(HTML.includes('class="area-badge"'));
   assert.ok(HTML.includes('class="faq-footnote"'));
-  const ids = new Set([...HTML.matchAll(/\\bid="([^"]+)"/g)].map((m) => m[1]));
+  const ids = new Set([...HTML.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
   for (const [, id] of HTML.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(id), 'broken anchor target #' + id);
-  assert.doesNotMatch(HTML, /https?:\\/\\//i);
-  assert.doesNotMatch(HTML, /@keyframes|animation\\s*:\\s*(?!none)|transition\\s*:\\s*(?!none)/i);
-  assert.match(HTML, /@media \\(prefers-reduced-motion: reduce\\)/);
+  assert.doesNotMatch(HTML, /https?:\/\//i);
+  assert.doesNotMatch(HTML, /@keyframes|animation\s*:\s*(?!none)|transition\s*:\s*(?!none)/i);
+  assert.match(HTML, /@media \(prefers-reduced-motion: reduce\)/);
 });
