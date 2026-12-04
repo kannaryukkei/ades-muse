@@ -243,20 +243,25 @@ const sameRgb = (a, b) => Array.isArray(a) && Array.isArray(b)
 // a contract file to exist at all, so the no-contract/defaults case
 // cannot arise here — it exits above when visual-contract.json is absent.)
 // v2.4 includes v2.3: when the v2.4 gates are active, the v2.3 gates run too.
-const v26Active = v26Flag || String(contract.schemaVersion) === '2.6';
-const v26Reason = v26Flag && String(contract.schemaVersion) !== '2.6'
-  ? `--v26 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
-  : String(contract.schemaVersion) === '2.6'
-    ? 'contract schemaVersion 2.6'
-    : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v26 flag`;
+const v27Active = String(contract.schemaVersion) === '2.7';
+const v26Active = v26Flag || String(contract.schemaVersion) === '2.6' || v27Active;
+const v26Reason = v27Active
+  ? 'v2.7 motion policy: pin continuity is measured only when a pin is selected'
+  : v26Flag && String(contract.schemaVersion) !== '2.6'
+    ? `--v26 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
+    : String(contract.schemaVersion) === '2.6'
+      ? 'contract schemaVersion 2.6'
+      : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v26 flag`;
 const v25Active = v25Flag || String(contract.schemaVersion) === '2.5' || v26Active;
-const v25Reason = v25Flag && String(contract.schemaVersion) !== '2.5'
-  ? `--v25 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
-  : String(contract.schemaVersion) === '2.5'
-    ? 'contract schemaVersion 2.5'
-    : v26Active
-      ? `v2.6 gates active (${v26Reason}) — v2.5 gates run as part of v2.6`
-      : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v25 flag`;
+const v25Reason = v27Active
+  ? 'v2.7 policy: measure every selected scrub/pin and the motion budget; unselected effects are NOT_APPLICABLE'
+  : v25Flag && String(contract.schemaVersion) !== '2.5'
+    ? `--v25 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
+    : String(contract.schemaVersion) === '2.5'
+      ? 'contract schemaVersion 2.5'
+      : v26Active
+        ? `v2.6 gates active (${v26Reason}) — v2.5 gates run as part of v2.6`
+        : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v25 flag`;
 const v24Active = v24Flag || String(contract.schemaVersion) === '2.4' || v25Active;
 const v24Reason = v24Flag && String(contract.schemaVersion) !== '2.4'
   ? `--v24 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
@@ -788,11 +793,12 @@ try {
         'contract does not declare hero.liveStatus');
     } else {
       const textFound = normalise(data.heroText).includes(normalise(liveStatus));
-      v23check(9, 'live status text + animated indicator in the hero',
-        textFound && !!data.liveIndicator,
+      const indicatorRequired = !v27Active;
+      v23check(9, v27Active ? 'live status text appears in the hero (motion optional)' : 'live status text + animated indicator in the hero',
+        textFound && (!indicatorRequired || !!data.liveIndicator),
         !textFound ? `"${liveStatus}" not found in the rendered hero`
-          : !data.liveIndicator ? `"${liveStatus}" is present but no animated indicator (dot/pulse/live) exists in the hero`
-            : `"${liveStatus}" + ${data.liveIndicator}`);
+          : indicatorRequired && !data.liveIndicator ? `"${liveStatus}" is present but no animated indicator exists in the hero`
+            : `"${liveStatus}"${data.liveIndicator ? ' + ' + data.liveIndicator : ' (static status accepted by v2.7)'}`);
     }
 
     // 10. Action colour: the primary CTA's rendered background equals
@@ -827,8 +833,13 @@ try {
       v23check(11, 'handoff (marquee/ticker) directly below the hero', false,
         'contract does not declare hero.handoff');
     } else {
-      v23check(11, 'handoff (marquee/ticker) directly below the hero', !!data.handoff,
-        data.handoff ? `${handoff.kind} found — ${data.handoff}` : `no marquee/ticker directly below the hero (declared kind: ${handoff.kind})`);
+      if (v27Active && handoff.kind === 'none') {
+        v23check(11, 'hero has no animated handoff in motion.mode none', !data.handoff,
+          data.handoff ? `unexpected animated handoff found at ${data.handoff}` : 'no marquee/ticker rendered; the static hero handoff is valid');
+      } else {
+        v23check(11, v27Active ? 'hero handoff matches the declared static/animated treatment' : 'handoff (marquee/ticker) directly below the hero', !!data.handoff,
+          data.handoff ? `${handoff.kind} found — ${data.handoff}` : `no marquee/ticker directly below the hero (declared kind: ${handoff.kind})`);
+      }
     }
 
     // 12. Proof in the render: named people, captioned gallery, FAQ,
@@ -1086,7 +1097,9 @@ try {
     // scroll positions (verdict #14: a scrub that never moves is a static
     // element wearing a data-scrub marker — the contract declares motion,
     // the render must show it).
-    if (!v25ScrubDeclared) {
+    if (!v25ScrubDeclared && v27Active) {
+      v25Checks.push({ id: 17, name: 'scrub actually scrubs: a scrubbed element moves between two scroll positions', status: 'not_applicable', detail: 'no scrub pattern selected in Visual Contract v2.7' });
+    } else if (!v25ScrubDeclared) {
       v25check(17, 'scrub actually scrubs: a scrubbed element moves between two scroll positions', false,
         'contract does not declare a scrub motion pattern (motion.patterns needs a name containing "scrub")');
     } else if (!v25Motion) {
@@ -1105,7 +1118,9 @@ try {
     // that scrolls away with the page is not a pin — the gate measures
     // the behaviour, not the implementation, so position:sticky and GSAP
     // ScrollTrigger pin both pass the same way).
-    if (!v25PinDeclared) {
+    if (!v25PinDeclared && v27Active) {
+      v25Checks.push({ id: 18, name: 'pin actually pins: a pinned element holds its viewport position across its pin range', status: 'not_applicable', detail: 'no pin pattern selected in Visual Contract v2.7' });
+    } else if (!v25PinDeclared) {
       v25check(18, 'pin actually pins: a pinned element holds its viewport position across its pin range', false,
         'contract does not declare a pin motion pattern (motion.patterns needs a name containing "pin")');
     } else if (!v25Motion) {
@@ -1151,7 +1166,9 @@ try {
     // is recorded NOT_APPLICABLE as a whole and does not change the exit
     // code — the same rule as the inactive gates below.
     if (v26Active) {
-      if (!v25Motion) {
+      if (v27Active && !v25PinDeclared) {
+        v26Checks.push({ id: 20, name: "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit", status: 'not_applicable', detail: 'no pin selected in Visual Contract v2.7; there is no pin continuity behavior to measure' });
+      } else if (!v25Motion) {
         v26check(20, "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit", false,
           v25ScrollError ? `scroll pass failed: ${v25ScrollError.split('\n')[0]}` : 'no scroll pass was produced');
       } else if (!v25Motion.pinPresent) {
@@ -1215,9 +1232,9 @@ mkdirSync(qaDir, { recursive: true });
 const V23_CHECK_NAMES = {
   7: 'H1 benefit lines appear in the rendered H1',
   8: 'highlighted H1 line uses hero.highlightColor',
-  9: 'live status text + animated indicator in the hero',
+  9: v27Active ? 'live status text appears in the hero (motion optional)' : 'live status text + animated indicator in the hero',
   10: 'primary CTA background is hero.actionColor',
-  11: 'handoff (marquee/ticker) directly below the hero',
+  11: v27Active ? 'hero handoff matches declared static/animated treatment' : 'handoff (marquee/ticker) directly below the hero',
   12: 'proof in the render (named people, gallery, FAQ, process)',
 };
 if (!v23Active) {
@@ -1286,7 +1303,7 @@ const result = {
   // v2.6 gates active: the run is stamped 2.6; v2.5 active: 2.5; v2.4
   // active: 2.4; v2.3 active: 2.3. Otherwise the stamp keeps the
   // contract's own version (1.2 for v1.2 contracts).
-  schemaVersion: v26Active ? '2.6' : v25Active ? '2.5' : v24Active ? '2.4' : v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
+  schemaVersion: v27Active ? '2.7' : v26Active ? '2.6' : v25Active ? '2.5' : v24Active ? '2.4' : v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
   ctaSource,
   rendered,
   renderError,

@@ -734,6 +734,8 @@ const CLOSED_DAY = CLOSED_DAYS[closedKey] || CLOSED_DAYS.senin;
 const v23Flag = args.includes('--v23');
 const v24Flag = args.includes('--v24');
 const v25Flag = args.includes('--v25');
+const v27Active = String(v23Contract?.schemaVersion) === '2.7';
+const v27NoneMode = v27Active && v23Contract?.motion?.mode === 'none';
 if (!siteDir || (urlIdx >= 0 && !urlOverride) || (closedIdx >= 0 && !CLOSED_DAYS[closedKey])) {
   console.error('Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>] [--closed-day senin|selasa|rabu|kamis|jumat|sabtu|minggu] [--v23] [--v24] [--v25]');
   // Raw process.exit, not exitAfterFlush: one usage line, and execution
@@ -777,7 +779,7 @@ if (existsSync(v23ContractPath)) {
   }
 }
 const v25Active = v25Flag || !v23ContractPresent
-  || String(v23Contract?.schemaVersion) === '2.5';
+  || String(v23Contract?.schemaVersion) === '2.5' || v27Active;
 const v25Reason = !v23ContractPresent
   ? 'no visual-contract.json — v2.5 defaults apply'
   : v23ContractUnreadable
@@ -819,6 +821,10 @@ const v23Reason = !v23ContractPresent
 // (maxEmptyFieldRatio, minComponents) resolve per section by contract
 // name match, falling back to the first declared value in the contract.
 function v23GlobalThreshold(field) {
+  if (v27Active && (field === 'minHoverRules' || field === 'minTransitionRules')) {
+    const value = v23Contract?.motion?.[field];
+    return { value: typeof value === 'number' ? value : 0, declared: true };
+  }
   if (!v23ContractPresent || v23ContractUnreadable) return { value: V23_DEFAULTS[field], declared: true };
   const holder = field === 'minHoverRules' || field === 'minTransitionRules'
     ? v23Contract.motion : field === 'displayWeight' ? v23Contract.type : null;
@@ -1266,17 +1272,26 @@ async function main() {
         addFinding('MAJOR', 'v2.3', `v2.3 micro-interaction: ${v23r.cssCounts.transition} transition rules < min ${v23Thresholds.minTransitionRules.value} (teardown §4: Arunika 34, Senja 1)`,
           'counted from the rendered stylesheets, not claimed');
       }
-      if (!v23r.springEasing) {
-        addFinding('MAJOR', 'v2.3', 'v2.3 micro-interaction: no spring easing token in the site CSS (teardown §4: Arunika declares 3 spring curves)',
+      const springDeclared = Array.isArray(v23Contract?.motion?.springEasing) && v23Contract.motion.springEasing.length > 0;
+      const persistentDeclared = !!v23Contract?.motion?.persistentMotion;
+      const widgetDeclared = !!v23Contract?.motion?.statefulWidget;
+      if ((!v27Active || springDeclared) && !v23r.springEasing) {
+        addFinding('MAJOR', 'v2.3', 'v2.3 micro-interaction: no spring easing token in the site CSS (teardown §4)',
           'no cubic-bezier(...) with a 2nd control value > 1 (overshoot)');
       }
-      if (!v23r.persistentMotion) {
-        addFinding('MAJOR', 'v2.3', 'v2.3 motion: no persistent-motion element — no marquee/ticker with a running CSS animation (teardown §4: Arunika has a marquee that stops on hover; Senja has none)',
+      if ((!v27Active || persistentDeclared) && !v23r.persistentMotion) {
+        addFinding('MAJOR', 'v2.3', 'v2.3 motion: declared persistent motion has no running marquee/ticker element',
           'looked for .marquee-track / [class*="marquee"] / [class*="ticker"] with animation-name != none');
       }
-      if (!v23r.statefulWidget) {
-        addFinding('MAJOR', 'v2.3', 'v2.3 motion: no stateful widget — no option-grid, accordion, or tabs (teardown §4: Arunika has booking option grids + a 6-item FAQ accordion; Senja has a native <select>)',
+      if ((!v27Active || widgetDeclared) && !v23r.statefulWidget) {
+        addFinding('MAJOR', 'v2.3', 'v2.3 motion: declared stateful widget is not present in the render',
           'looked for .opt-grid / [data-service|barber|time], details / [aria-expanded], [role="tablist"] / [role="tab"]');
+      }
+      if (v27NoneMode) {
+        const activeAnimations = await page.evaluate(() => document.getAnimations()
+          .filter((animation) => animation.playState === 'running').length);
+        if (activeAnimations > 0) addFinding('MAJOR', 'v2.7', `motion.mode none has ${activeAnimations} running browser animation(s)`,
+          'document.getAnimations() at the settled 1440px render');
       }
       // (b) H1 display weight.
       if (v23r.h1Weight === null) {
