@@ -181,8 +181,8 @@
     },
     {
       "cost": "Less room per service — no space for a paragraph of description.",
-      "decision": "Services are a price board with giant numerals on a bone band, not service cards.",
-      "mitigation": "One short line + duration per service; Paket Senja gets a terracotta feature row, never hidden.",
+      "decision": "Services are presented as a five-row price board, framed by a small craft illustration and a separate full-width booking handoff strip—not service cards or a repeated price marquee.",
+      "mitigation": "A short third-row handoff links price comparison to the booking form; the five service prices remain aligned and visible at a glance.",
       "reason": "The visitor's first job is price; a board makes every price scannable in one glance.",
       "reasonClass": "original",
       "rejectedAlternative": "Card grid with icons, one card per service."
@@ -390,7 +390,7 @@
     {
       "name": "Layanan & Harga",
       "purpose": "Every price scannable at a glance; the visitor's first job is price.",
-      "visualIdea": "A bone price board paired with a small razor illustration, from-price anchor and direct booking link; five service rows remain scannable with an aligned right-hand price.",
+      "visualIdea": "A three-part price section: asymmetric editorial introduction and from-price with small razor illustration, the five-row price board, then a full-width booking handoff strip. The strip gives the section a distinct structural signature and closes the visitor's compare-to-book decision.",
       "layoutPattern": "price-board",
       "kicker": "LAYANAN & HARGA",
       "sub": "Semua harga di satu papan — tanpa antre, tanpa tebak-tebakan.",
@@ -423,7 +423,7 @@
     {
       "name": "Jam & Lokasi",
       "purpose": "Answer opening days and location clearly, then reinforce the fictional shop's capacity facts and offer a direct route to the booking simulation.",
-      "visualIdea": "Navy timetable and address composition, accented by one original barber-chair illustration, a clear booking link and a short strip of three grounded service facts.",
+      "visualIdea": "A balanced two-column navy section: the timetable column carries a short strip of three grounded operating facts beneath the hours table; the address column uses an original barber-chair illustration, address block and a direct booking link.",
       "layoutPattern": "timetable",
       "kicker": "JAM & LOKASI",
       "sub": "Selasa–Minggu 09.00–20.00, Senin tutup.",

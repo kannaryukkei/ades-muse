@@ -121,7 +121,10 @@
     .price-art { width: 132px; margin: 22px 0 16px; }
     .price-art img { width: 132px; height: 132px; object-fit: cover; }
     .price-art figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; }
-    .price-cta { margin-top: 2px; }
+    .price-action-strip { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 18px; border-top: 1px solid var(--rule); }
+    .price-action-strip p { margin: 0; max-width: 58ch; color: var(--muted); font-size: 14px; }
+    .price-cta { margin-top: 2px; flex: 0 0 auto; }
+    @media (max-width: 640px) { .price-action-strip { align-items: flex-start; flex-direction: column; } }
     .price-board { border-top: 3px solid var(--ink); }
     .price-group-label { padding: 15px 0 8px; color: var(--ink); font-size: 12px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
     .price-row {
@@ -199,9 +202,10 @@
     .hours-art figcaption { margin-top: 4px; color: var(--bone); font-size: 12px; }
     .location-address { max-width: 13ch; margin: 0; font-size: clamp(30px, 4.5vw, 54px); font-weight: 900; line-height: 1.02; letter-spacing: -.06em; }
     .location-note { color: #E7E0D6; max-width: 42ch; margin: 20px 0 18px; font-size: 14px; }
-    .hours-proof { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; margin-top: 42px; padding-top: 20px; border-top: 1px solid rgba(246,239,227,.3); }
+    .hours-proof { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(246,239,227,.3); }
     .hours-proof .stat { margin: 0; display: flex; flex-direction: column; gap: 3px; }
-    .hours-proof .stat strong { color: var(--terra-light); font-size: 26px; line-height: 1; }
+    .hours-proof .stat strong { color: var(--terra-light); font-size: 24px; line-height: 1; }
+    .hours-proof .stat span { max-width: 12ch; }
     .hours-proof .stat span { color: var(--bone); font-size: 13px; }
     .booking-section { background: var(--bone); }
     .booking-layout { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(26px, 6vw, 80px); align-items: start; }
@@ -355,7 +359,6 @@
           <p class="section-sub">Lima layanan, satu papan harga. Pilih yang kamu perlukan sebelum duduk.</p>
           <p class="price-from">Rp30.000<span>Harga mulai dari</span></p>
           <figure class="price-art"><img src="assets/razor.svg" alt="Ilustrasi orisinal alat cukur." width="180" height="180"><figcaption>Peralatan pangkas / ilustrasi orisinal</figcaption></figure>
-          <a class="btn btn-primary price-cta" href="#pesan">Pilih layanan</a>
         </div>
         <div class="price-board" aria-label="Daftar layanan dan harga">
           <div class="price-group-label">Potongan</div>
@@ -381,6 +384,10 @@
             <p class="price-value">Rp35.000</p>
           </article>
           <p class="note">Harga dalam demo mengikuti brief; halaman ini tidak memproses transaksi.</p>
+        </div>
+        <div class="price-action-strip">
+          <p>Semua layanan dan harga tampil di atas. Pilih layanan untuk melihat rincian booking demo.</p>
+          <a class="btn btn-primary price-cta" href="#pesan">Pilih layanan</a>
         </div>
       </div>
     </section>
@@ -461,6 +468,11 @@
               </tbody>
             </table>
             <p class="note" style="color:#E7E0D6">Jam operasional pada brief demo.</p>
+            <div class="hours-proof" aria-label="Fakta layanan demo">
+              <p class="stat"><strong>4</strong><span>Kursi pangkas</span></p>
+              <p class="stat"><strong>3</strong><span>Barber bernama</span></p>
+              <p class="stat"><strong>6 hari</strong><span>Operasional per minggu</span></p>
+            </div>
           </div>
           <div class="location-block">
             <p class="location-label">Alamat demo</p>
@@ -469,11 +481,6 @@
             <p class="location-note">Yogyakarta. Alamat ini bagian dari brief fiktif, bukan petunjuk menuju usaha nyata.</p>
             <a class="btn btn-secondary" href="#pesan">Pilih jadwal booking</a>
           </div>
-        </div>
-        <div class="hours-proof" aria-label="Fakta layanan demo">
-          <p class="stat"><strong>4</strong><span>Kursi pangkas</span></p>
-          <p class="stat"><strong>3</strong><span>Barber bernama</span></p>
-          <p class="stat"><strong>6 hari</strong><span>Operasional per minggu</span></p>
         </div>
       </div>
     </section>
