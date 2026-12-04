@@ -16,7 +16,7 @@
       --terra-deep: #C75B39;
       --terra-light: #F09A6B;
       --muted: #5A6B7F;
-      --action: #25D366;
+      --action: #A94426;
       --rule: #D7CDBD;
       --max: 1240px;
       --gutter: clamp(20px, 4vw, 54px);
@@ -82,7 +82,7 @@
     }
     .status-dot {
       width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px;
-      display: inline-block; background: var(--action);
+      display: inline-block; background: var(--terra-light);
     }
     .hero-evidence { margin: 0 0 24px; color: #F6EFE3; font-weight: 600; max-width: 58ch; }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -91,8 +91,8 @@
       padding: 12px 19px; border: 2px solid transparent; text-decoration: none;
       font-size: 15px; line-height: 1.25; font-weight: 900; cursor: pointer;
     }
-    .btn-primary { background: var(--action); color: var(--ink); }
-    .btn-primary:hover { background: #48E27F; color: var(--ink); }
+    .btn-primary { background: var(--action); color: var(--bone); }
+    .btn-primary:hover { background: var(--action); color: var(--bone); text-decoration: underline; }
     .btn-secondary { border-color: var(--bone); color: var(--bone); background: transparent; }
     .btn-secondary:hover { background: var(--bone); color: var(--ink); }
     .hero-price { margin: 22px 0 0; color: var(--terra-light); font-size: 15px; font-weight: 800; }
@@ -281,6 +281,10 @@
       .footer-grid { grid-template-columns: 1fr 1fr; }
       .footer-grid > :first-child { grid-column: 1 / -1; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
     @media (max-width: 360px) {
       .h1-line { white-space: normal; }
       .hero-actions { align-items: stretch; }
@@ -314,7 +318,7 @@
             <span class="h1-line highlight">HARGA JELAS.</span>
           </h1>
           <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span>Selasa–Minggu buka · 09.00–20.00 · Senin tutup</span></p>
-          <p class="hero-evidence">Sejak 2019 · 4 kursi · 3 barber · Booking 2 menit, tanpa antre</p>
+          <p class="hero-evidence">Sejak 2019 · 4 kursi · 3 barber</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#pesan">Booking potong</a>
             <a class="btn btn-secondary" href="#layanan">Lihat harga</a>
