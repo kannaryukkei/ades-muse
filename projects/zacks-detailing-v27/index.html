@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F2F0E9">
+  <meta name="description" content="Zacks Detailing — home detailing motor di Surabaya, Sidoarjo, dan Gresik. Kenali pilihan paket dan siapkan briefing awal.">
+  <title>Zacks Detailing — Home Motorcycle Detailing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #101820;
+      --paper: #F2F0E9;
+      --mist: #DCE4E9;
+      --cobalt: #3455F3;
+      --coral: #FF704F;
+      --steel: #53616B;
+      --action: #C7EC69;
+      --line: rgba(16, 24, 32, .2);
+      --line-light: rgba(242, 240, 233, .24);
+      --max: 1280px;
+      --gutter: 20px;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 4px; }
+    .wrap { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .skip-link {
+      position: absolute; left: 12px; top: 12px; z-index: 20;
+      padding: 12px 16px; background: var(--action); color: var(--ink);
+      transform: translateY(-180%); font-weight: 900;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .header-row {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 22px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      min-height: 44px; text-decoration: none; line-height: 1;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      background: var(--ink); color: var(--paper);
+      font-weight: 900; font-size: 18px; letter-spacing: -.08em;
+    }
+    .brand-copy { display: flex; flex-direction: column; gap: 5px; }
+    .brand-copy strong { font-size: 17px; letter-spacing: -.045em; font-weight: 900; }
+    .brand-copy span { color: var(--steel); font-size: 10px; font-weight: 900; letter-spacing: .2em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.7vw, 34px); }
+    .nav-links a {
+      min-height: 44px; display: inline-flex; align-items: center;
+      text-decoration: none; font-size: 13px; font-weight: 800;
+    }
+    .nav-links a:not(.nav-cta):hover { color: var(--cobalt); }
+    .nav-links .nav-cta {
+      padding: 10px 15px; background: var(--ink); color: var(--paper);
+    }
+    .nav-links .nav-cta:hover { color: var(--action); }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+      min-height: 680px; background: var(--paper); overflow: hidden;
+    }
+    .hero-copy {
+      grid-column: 1; grid-row: 1; align-self: center;
+      width: min(100% - 40px, 650px); margin-inline: auto;
+      padding: 72px 0 78px;
+    }
+    .hero-status {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin: 0 0 26px; color: var(--steel);
+      font-size: 11px; line-height: 1.4; font-weight: 900;
+      letter-spacing: .15em; text-transform: uppercase;
+    }
+    .status-mark { width: 8px; height: 8px; flex: 0 0 8px; background: var(--coral); }
+    h1 {
+      max-width: 680px; margin: 0;
+      font-size: clamp(40px, 5.1vw, 78px); line-height: .9;
+      font-weight: 900; letter-spacing: -.085em; text-transform: uppercase;
+    }
+    .h1-line { display: block; white-space: nowrap; }
+    .h1-line.highlight { color: var(--coral); }
+    .hero-description {
+      max-width: 49ch; margin: 27px 0 0; color: var(--steel);
+      font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5;
+    }
+    .hero-evidence {
+      max-width: 52ch; margin: 19px 0 0; padding-left: 13px;
+      border-left: 3px solid var(--cobalt); color: var(--ink);
+      font-size: 14px; font-weight: 800;
+    }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      min-height: 50px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 12px; padding: 13px 18px; border: 1px solid var(--ink);
+      text-decoration: none; font-size: 14px; line-height: 1.2;
+      font-weight: 900; cursor: pointer;
+    }
+    .btn-primary { background: var(--action); color: var(--ink); border-color: var(--action); }
+    .btn-primary:hover { background: var(--ink); color: var(--action); border-color: var(--ink); }
+    .btn-secondary { background: transparent; color: var(--ink); }
+    .btn-secondary:hover { background: var(--mist); }
+    .btn-arrow { font-size: 20px; line-height: .8; }
+    .hero-footnote { margin: 18px 0 0; color: var(--steel); font-size: 11px; letter-spacing: .04em; }
+    .hero-art {
+      grid-column: 2; grid-row: 1; position: relative;
+      min-width: 0; min-height: 680px; margin: 0;
+      overflow: hidden; background: var(--ink);
+    }
+    .hero-art img { width: 100%; height: 100%; min-height: 680px; object-fit: contain; object-position: center; }
+    .hero-art figcaption {
+      position: absolute; right: 20px; bottom: 18px; left: 20px;
+      padding-top: 10px; border-top: 1px solid var(--line-light);
+      color: var(--paper); font-size: 10px; letter-spacing: .13em;
+      text-transform: uppercase; text-align: right;
+    }
+    .hero-proof-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: var(--ink); color: var(--paper);
+      border-top: 1px solid var(--line-light);
+    }
+    .hero-proof-item {
+      min-height: 72px; display: flex; align-items: center; gap: 13px;
+      padding: 14px clamp(18px, 4vw, 54px);
+      border-right: 1px solid var(--line-light);
+    }
+    .hero-proof-item:last-child { border-right: 0; }
+    .hero-proof-item strong { color: var(--coral); font-size: 12px; letter-spacing: .12em; }
+    .hero-proof-item span { color: var(--paper); font-size: 12px; font-weight: 700; }
+    .section { padding: clamp(76px, 9vw, 132px) 0; }
+    .section-head { max-width: 760px; margin-bottom: 44px; }
+    .section-kicker {
+      margin: 0 0 12px; color: var(--cobalt);
+      font-size: 11px; line-height: 1.4; letter-spacing: .19em;
+      font-weight: 900; text-transform: uppercase;
+    }
+    h2 {
+      max-width: 18ch; margin: 0; font-size: clamp(38px, 5vw, 72px);
+      line-height: .98; letter-spacing: -.075em; font-weight: 900;
+    }
+    .section-sub { max-width: 64ch; margin: 16px 0 0; color: var(--steel); font-size: 16px; }
+    .package-section { background: var(--mist); }
+    .package-layout {
+      display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: clamp(30px, 6vw, 88px); align-items: start;
+    }
+    .package-intro { padding-top: 6px; }
+    .package-note {
+      margin: 26px 0 0; padding: 16px 18px; border-left: 3px solid var(--coral);
+      color: var(--ink); background: rgba(242,240,233,.68); font-size: 13px;
+    }
+    .package-picker { border-top: 2px solid var(--ink); }
+    .package-choice {
+      width: 100%; min-height: 112px; display: grid;
+      grid-template-columns: 54px minmax(0, 1fr) 34px; gap: 16px;
+      align-items: center; padding: 20px 4px;
+      border: 0; border-bottom: 1px solid var(--line);
+      background: transparent; text-align: left; cursor: pointer;
+    }
+    .package-choice:hover .package-title { color: var(--cobalt); }
+    .package-index { align-self: start; padding-top: 3px; color: var(--steel); font-size: 12px; font-weight: 900; }
+    .package-title { display: block; font-size: clamp(25px, 3vw, 39px); line-height: 1; font-weight: 900; letter-spacing: -.06em; }
+    .package-caption { display: block; margin-top: 9px; color: var(--steel); font-size: 13px; }
+    .package-mark {
+      width: 26px; height: 26px; display: grid; place-items: center;
+      border: 1px solid var(--steel); border-radius: 50%; font-size: 14px; font-weight: 900;
+    }
+    .package-choice[aria-pressed="true"] { background: var(--paper); padding-inline: 15px; border-left: 4px solid var(--coral); }
+    .package-choice[aria-pressed="true"] .package-mark { background: var(--coral); border-color: var(--coral); color: var(--ink); }
+    .package-unsure {
+      margin-top: 20px; padding: 0; border: 0; border-bottom: 1px solid var(--ink);
+      background: transparent; color: var(--ink); font-size: 13px;
+      font-weight: 800; cursor: pointer;
+    }
+    .package-unsure:hover { color: var(--cobalt); border-color: var(--cobalt); }
+    .process-section { background: var(--paper); }
+    .process-grid {
+      display: grid; grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+      gap: clamp(34px, 7vw, 100px); align-items: start;
+    }
+    .process-aside {
+      padding: 25px 0 0 22px; border-left: 3px solid var(--cobalt);
+      color: var(--steel); font-size: 14px;
+    }
+    .process-aside strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 19px; }
+    .process-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+    .process-step {
+      display: grid; grid-template-columns: 66px minmax(0, 1fr);
+      gap: 18px; padding: 26px 0; border-bottom: 1px solid var(--line);
+    }
+    .process-number { color: var(--coral); font-size: 34px; line-height: 1; font-weight: 900; letter-spacing: -.08em; }
+    .process-step h3 { margin: 0; font-size: clamp(21px, 2.3vw, 29px); line-height: 1.1; letter-spacing: -.05em; }
+    .process-step p { max-width: 54ch; margin: 8px 0 0; color: var(--steel); font-size: 14px; }
+    .gallery-section { background: var(--ink); color: var(--paper); }
+    .gallery-section .section-kicker { color: var(--coral); }
+    .gallery-section .section-sub { color: var(--mist); }
+    .gallery-topline {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 24px; margin-bottom: 38px;
+    }
+    .gallery-topline .section-head { margin: 0; }
+    .gallery-index { color: var(--coral); font-size: 12px; font-weight: 900; letter-spacing: .16em; white-space: nowrap; }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: clamp(180px, 18vw, 258px); gap: 16px; align-items: stretch;
+    }
+    .gallery-figure {
+      min-width: 0; min-height: 0; display: flex; flex-direction: column;
+      margin: 0; background: var(--mist); color: var(--ink);
+      border: 1px solid rgba(242,240,233,.15);
+    }
+    .gallery-figure:first-child { grid-column: span 2; grid-row: span 2; }
+    .gallery-figure img { width: 100%; height: 100%; min-height: 0; flex: 1; object-fit: cover; }
+    .gallery-figure figcaption {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 11px 13px 12px; font-size: 11px; font-weight: 800;
+    }
+    .gallery-figure figcaption span:last-child { color: var(--steel); font-size: 10px; font-weight: 700; text-align: right; }
+    .gallery-disclaimer {
+      margin: 26px 0 0; padding-top: 16px; border-top: 1px solid var(--line-light);
+      color: var(--mist); font-size: 12px;
+    }
+    .area-section { background: var(--mist); }
+    .area-layout {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: clamp(30px, 7vw, 96px); align-items: stretch;
+    }
+    .city-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+    .city-list li {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 17px 0; border-bottom: 1px solid var(--line);
+      font-size: clamp(27px, 3.7vw, 48px); font-weight: 900;
+      letter-spacing: -.06em; line-height: 1;
+    }
+    .city-list small { color: var(--steel); font-size: 10px; letter-spacing: .16em; }
+    .area-note {
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 300px; padding: clamp(24px, 3vw, 38px);
+      background: var(--paper); border-top: 5px solid var(--cobalt);
+    }
+    .area-note-label { margin: 0; color: var(--cobalt); font-size: 11px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+    .area-note h3 { max-width: 13ch; margin: 24px 0; font-size: clamp(27px, 3vw, 42px); line-height: .99; letter-spacing: -.065em; }
+    .area-note p:last-child { max-width: 48ch; margin: 0; color: var(--steel); font-size: 13px; }
+    .faq-section { background: var(--paper); }
+    .faq-layout {
+      display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: clamp(30px, 7vw, 100px); align-items: start;
+    }
+    .faq-side-note { padding-left: 18px; border-left: 3px solid var(--coral); color: var(--steel); font-size: 13px; }
+    .faq-list { border-top: 2px solid var(--ink); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary {
+      min-height: 66px; display: flex; justify-content: space-between; align-items: center;
+      gap: 18px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 900;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; color: var(--coral); font-size: 25px; font-weight: 500; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { max-width: 66ch; margin: 0 36px 20px 0; color: var(--steel); font-size: 14px; }
+    .briefing-section { background: var(--ink); color: var(--paper); }
+    .briefing-section .section-kicker { color: var(--coral); }
+    .briefing-section .section-sub { color: var(--mist); }
+    .briefing-layout {
+      display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+      gap: clamp(30px, 6vw, 84px); align-items: start;
+    }
+    .briefing-aside { padding-top: 12px; }
+    .briefing-aside h3 { max-width: 13ch; margin: 0; font-size: clamp(32px, 4vw, 54px); line-height: .98; letter-spacing: -.07em; }
+    .briefing-aside p { max-width: 43ch; margin: 18px 0 0; color: var(--mist); font-size: 14px; }
+    .briefing-aside .honesty-note {
+      margin-top: 30px; padding: 15px 16px; border-left: 3px solid var(--coral);
+      background: rgba(220,228,233,.08); color: var(--paper); font-size: 12px;
+    }
+    .briefing-form { min-width: 0; padding: clamp(22px, 3.5vw, 38px); background: var(--paper); color: var(--ink); }
+    .form-topline {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin: 0 0 25px; padding-bottom: 13px; border-bottom: 1px solid var(--line);
+    }
+    .form-topline strong { font-size: 12px; letter-spacing: .13em; }
+    .form-topline span { color: var(--steel); font-size: 10px; font-weight: 900; letter-spacing: .1em; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 19px 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 900; }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 50px; padding: 12px;
+      border: 1px solid #7F8B92; border-radius: 0;
+      background: #FFFFFF; color: var(--ink);
+    }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field-help { margin: 0; color: var(--steel); font-size: 11px; }
+    .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+    .form-actions .btn { border: 0; }
+    .form-small { margin: 0; color: var(--steel); font-size: 11px; }
+    .form-error, .local-preview {
+      margin-top: 17px; padding: 16px; border-left: 4px solid var(--coral);
+      background: var(--mist); color: var(--ink); font-size: 13px;
+    }
+    .form-error[hidden], .local-preview[hidden] { display: none; }
+    .form-error strong, .local-preview strong { display: block; margin-bottom: 6px; }
+    .form-error ul { margin: 6px 0 0; padding-left: 18px; }
+    .local-preview { border-left-color: var(--cobalt); }
+    .local-preview p { margin: 5px 0 0; }
+    .local-preview .preview-label { color: var(--cobalt); font-size: 10px; font-weight: 900; letter-spacing: .15em; }
+    .site-footer { padding: 48px 0 26px; background: var(--ink); color: var(--paper); }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 28px; padding-bottom: 34px;
+    }
+    .footer-brand { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -.06em; }
+    .footer-label { margin: 0 0 11px; color: var(--coral); font-size: 10px; font-weight: 900; letter-spacing: .17em; }
+    .footer-grid p, .footer-grid li { color: var(--mist); font-size: 12px; }
+    .footer-grid ul { margin: 0; padding: 0; list-style: none; }
+    .footer-grid li { margin-bottom: 7px; }
+    .footer-disclaimer {
+      margin: 0; padding-top: 18px; border-top: 1px solid var(--line-light);
+      color: var(--mist); font-size: 11px;
+    }
+    .footer-end {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; margin-top: 22px; color: var(--mist); font-size: 10px;
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    @media (max-width: 920px) {
+      .hero { min-height: 590px; }
+      .hero-copy { padding-block: 55px; }
+      .hero-art, .hero-art img { min-height: 590px; }
+      .package-layout, .process-grid, .faq-layout, .briefing-layout { gap: 30px; }
+      .gallery-grid { grid-auto-rows: 210px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(calc(100% - 40px), var(--max)); }
+      .header-row { min-height: 66px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-links .nav-cta { min-height: 42px; padding: 9px 12px; font-size: 12px; }
+      .hero { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .hero-art { grid-column: 1; grid-row: 1; min-height: 0; height: clamp(205px, 58vw, 260px); }
+      .hero-art img { min-height: 0; height: 100%; object-fit: cover; object-position: center 50%; }
+      .hero-art figcaption { right: 13px; bottom: 11px; left: 13px; font-size: 8px; }
+      .hero-copy { grid-column: 1; grid-row: 2; width: calc(100% - 40px); padding: 30px 0 42px; }
+      .hero-status { margin-bottom: 18px; font-size: 9px; letter-spacing: .12em; }
+      h1 { font-size: clamp(34px, 9.1vw, 43px); letter-spacing: -.09em; line-height: .94; }
+      .hero-description { margin-top: 20px; font-size: 16px; }
+      .hero-evidence { margin-top: 15px; font-size: 13px; }
+      .hero-actions { margin-top: 22px; align-items: stretch; }
+      .hero-actions .btn { flex: 1 1 140px; }
+      .hero-proof-strip { grid-template-columns: 1fr; }
+      .hero-proof-item { min-height: 49px; padding: 10px 20px; border-right: 0; border-bottom: 1px solid var(--line-light); }
+      .hero-proof-item:last-child { border-bottom: 0; }
+      .section { padding: 70px 0; }
+      .section-head { margin-bottom: 30px; }
+      h2 { font-size: clamp(36px, 9vw, 54px); }
+      .package-layout, .process-grid, .area-layout, .faq-layout, .briefing-layout { grid-template-columns: 1fr; }
+      .package-layout { gap: 27px; }
+      .package-note { margin-top: 18px; }
+      .package-choice { min-height: 95px; grid-template-columns: 36px minmax(0,1fr) 28px; gap: 12px; }
+      .package-title { font-size: 28px; }
+      .process-grid { gap: 26px; }
+      .process-aside { padding-top: 0; }
+      .gallery-topline { align-items: flex-start; flex-direction: column; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 180px; gap: 11px; }
+      .gallery-figure:first-child { grid-column: span 2; grid-row: span 1; }
+      .gallery-figure figcaption { align-items: flex-start; flex-direction: column; gap: 2px; padding: 9px; font-size: 10px; }
+      .gallery-figure figcaption span:last-child { text-align: left; }
+      .area-layout { gap: 24px; }
+      .city-list li { font-size: 36px; }
+      .area-note { min-height: 230px; }
+      .faq-layout { gap: 25px; }
+      .briefing-layout { gap: 30px; }
+      .briefing-aside h3 { max-width: 15ch; }
+      .field-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .briefing-form { padding: 22px 18px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
+      .footer-end { align-items: flex-start; flex-direction: column; gap: 7px; }
+    }
+    @media (max-width: 360px) {
+      .brand-copy strong { font-size: 15px; }
+      .brand-copy span { font-size: 9px; }
+      .nav-links .nav-cta { padding-inline: 9px; font-size: 11px; }
+      .hero-copy { width: calc(100% - 32px); }
+      h1 { font-size: 33px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .package-choice { grid-template-columns: 28px minmax(0,1fr) 25px; gap: 9px; }
+      .package-title { font-size: 25px; }
+      .gallery-grid { grid-auto-rows: 160px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Zacks Detailing, kembali ke awal">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <span class="brand-copy"><strong>ZACKS DETAILING</strong><span>HOME MOTORCYCLE CARE</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#paket">Pilihan paket</a>
+        <a href="#surface">Surface studies</a>
+        <a href="#area">Area layanan</a>
+        <a class="nav-cta" href="#briefing">Mulai briefing <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-status"><span class="status-mark" aria-hidden="true"></span>HOME DETAILING · SURABAYA / SIDOARJO / GRESIK</p>
+        <h1 id="hero-title"><span class="h1-line">DETAILING MOTOR.</span><span class="h1-line highlight">DI TEMPATMU.</span></h1>
+        <p class="hero-description">Perawatan motor datang ke lokasi pilihanmu. Mulai dari mengenali pilihan paket sampai menyiapkan konteks motor dan area.</p>
+        <p class="hero-evidence">Home detailing untuk Surabaya, Sidoarjo, dan Gresik.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#briefing">Mulai briefing <span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="#paket">Lihat paket</a>
+        </div>
+        <p class="hero-footnote">Pilihan paket dan briefing awal — bukan konfirmasi layanan.</p>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/zacks-motorcycle-blueprint.svg" alt="Ilustrasi konsep motor tampak samping dengan grid teknis dan penanda inspeksi." width="1200" height="800">
+        <figcaption>Surface Trace / Original concept artwork · ZD—01</figcaption>
+      </figure>
+    </section>
+
+    <div class="hero-proof-strip" data-static-handoff aria-label="Ringkasan identitas prototype">
+      <div class="hero-proof-item"><strong>01</strong><span>Home detailing motor</span></div>
+      <div class="hero-proof-item"><strong>02</strong><span>Motor Express / Motor Signature</span></div>
+      <div class="hero-proof-item"><strong>03</strong><span>Briefing lokal · belum terkirim</span></div>
+    </div>
+
+    <section class="section package-section" id="paket" aria-labelledby="package-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">Pilihan minat / 01</p>
+          <h2 id="package-title">Dua nama. Satu pilihan awal.</h2>
+          <p class="section-sub">Pilih nama paket yang ingin kamu tanyakan. Rincian isi dan harga belum ditampilkan karena belum terverifikasi untuk halaman ini.</p>
+        </div>
+        <div class="package-layout">
+          <div class="package-intro">
+            <p class="package-note"><strong>Catatan transparansi.</strong> Halaman ini hanya membawa minat paket ke ringkasan lokal. Pilihan di sini belum menjadi pesanan atau jadwal layanan.</p>
+          </div>
+          <div>
+            <div class="package-picker" role="group" aria-label="Pilih minat paket">
+              <button class="package-choice" type="button" data-package="Motor Express" aria-pressed="false">
+                <span class="package-index">A / 01</span>
+                <span><strong class="package-title">Motor Express</strong><span class="package-caption">Pilih sebagai minat awal</span></span>
+                <span class="package-mark" aria-hidden="true">+</span>
+              </button>
+              <button class="package-choice" type="button" data-package="Motor Signature" aria-pressed="false">
+                <span class="package-index">B / 02</span>
+                <span><strong class="package-title">Motor Signature</strong><span class="package-caption">Pilih sebagai minat awal</span></span>
+                <span class="package-mark" aria-hidden="true">+</span>
+              </button>
+            </div>
+            <button class="package-unsure" type="button" data-package="Belum yakin">Belum yakin — tentukan nanti di briefing</button>
+            <p class="field-help" id="package-state" aria-live="polite">Belum ada minat paket yang dipilih.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="cara" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">Sebelum bertanya / 02</p>
+          <h2 id="process-title">Mulai dari konteks yang jelas.</h2>
+          <p class="section-sub">Briefing awal akan lebih mudah dipahami saat informasi dasar motor dan area sudah siap.</p>
+        </div>
+        <div class="process-grid">
+          <aside class="process-aside">
+            <strong>Bukan diagnosis teknis.</strong>
+            <span>Kamu tidak perlu menebak nama treatment atau hasil yang akan didapat. Cukup ceritakan motor dan hal yang ingin ditanyakan.</span>
+          </aside>
+          <ol class="process-list">
+            <li class="process-step">
+              <span class="process-number">01</span>
+              <div><h3>Kenali motor</h3><p>Siapkan jenis dan model motor agar konteks awal tidak terlalu umum.</p></div>
+            </li>
+            <li class="process-step">
+              <span class="process-number">02</span>
+              <div><h3>Sebutkan area</h3><p>Pilih kota dan tulis area atau kecamatan bila sudah diketahui. Cakupan detail tetap perlu dikonfirmasi.</p></div>
+            </li>
+            <li class="process-step">
+              <span class="process-number">03</span>
+              <div><h3>Pilih minat paket</h3><p>Gunakan Motor Express, Motor Signature, atau belum yakin sebagai topik awal pertanyaan.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="surface" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="gallery-topline">
+          <div class="section-head">
+            <p class="section-kicker">Surface Trace / 03</p>
+            <h2 id="gallery-title">Bentuk. Pantulan. Detail.</h2>
+            <p class="section-sub">Empat studi visual untuk membangun bahasa desain yang berangkat dari bentuk motor dan permukaan.</p>
+          </div>
+          <p class="gallery-index">ZD / STUDIES 01—04</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-figure">
+            <img src="assets/panel-study.svg" alt="Ilustrasi konseptual bidang panel dan garis refleksi." width="640" height="760" loading="lazy">
+            <figcaption><span>Panel geometry</span><span>STUDY / 02</span></figcaption>
+          </figure>
+          <figure class="gallery-figure">
+            <img src="assets/wheel-study.svg" alt="Ilustrasi konseptual geometri roda." width="640" height="760" loading="lazy">
+            <figcaption><span>Wheel geometry</span><span>STUDY / 03</span></figcaption>
+          </figure>
+          <figure class="gallery-figure">
+            <img src="assets/light-study.svg" alt="Ilustrasi konseptual pita pantulan cahaya." width="640" height="760" loading="lazy">
+            <figcaption><span>Reflected light</span><span>STUDY / 04</span></figcaption>
+          </figure>
+          <figure class="gallery-figure">
+            <img src="assets/detail-study.svg" alt="Ilustrasi konseptual lapisan material dan detail permukaan." width="640" height="760" loading="lazy">
+            <figcaption><span>Material detail</span><span>STUDY / 05</span></figcaption>
+          </figure>
+        </div>
+        <p class="gallery-disclaimer">Seluruh gambar pada bagian ini adalah ilustrasi konsep orisinal. Bukan foto motor pelanggan, dokumentasi pekerjaan, foto teknisi, atau bukti hasil detailing Zacks.</p>
+      </div>
+    </section>
+
+    <section class="section area-section" id="area" aria-labelledby="area-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">Area layanan / 04</p>
+          <h2 id="area-title">Dekat dengan lokasi pilihanmu.</h2>
+          <p class="section-sub">Tiga kota yang tercantum dalam brief layanan Zacks Detailing.</p>
+        </div>
+        <div class="area-layout">
+          <ul class="city-list" aria-label="Kota area layanan yang disebutkan">
+            <li><span>Surabaya</span><small>01 / CITY</small></li>
+            <li><span>Sidoarjo</span><small>02 / CITY</small></li>
+            <li><span>Gresik</span><small>03 / CITY</small></li>
+          </ul>
+          <aside class="area-note">
+            <p class="area-note-label">Perlu konfirmasi</p>
+            <h3>Area detail tetap dibicarakan.</h3>
+            <p>Cakupan per kecamatan, biaya perjalanan, dan kemungkinan layanan di titik tertentu belum diverifikasi pada prototype ini. Sebutkan area pilihanmu saat menyiapkan briefing.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">Pertanyaan awal / 05</p>
+          <h2 id="faq-title">Hal yang perlu diketahui.</h2>
+          <p class="section-sub">Jawaban singkat berdasarkan informasi yang sudah tersedia, bukan kebijakan operasional yang belum dikonfirmasi.</p>
+        </div>
+        <div class="faq-layout">
+          <aside class="faq-side-note">Detail paket dan cakupan yang belum tersedia ditandai apa adanya. Jangan anggap halaman demo ini sebagai penawaran atau konfirmasi jadwal.</aside>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Apa yang dimaksud home detailing?</summary>
+              <p>Home detailing pada brief ini merujuk pada layanan detailing motor di lokasi pilihan pelanggan, bukan kunjungan ke alamat workshop yang tercantum di website.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Paket apa yang tersedia?</summary>
+              <p>Dua nama paket yang tercantum adalah Motor Express dan Motor Signature. Rincian pekerjaan, durasi, serta harga masing-masing belum diverifikasi pada prototype ini.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Apakah semua area di tiga kota terjangkau?</summary>
+              <p>Surabaya, Sidoarjo, dan Gresik tercantum sebagai area layanan. Batas kecamatan atau titik layanan tertentu masih perlu dikonfirmasi.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Informasi apa yang sebaiknya disiapkan?</summary>
+              <p>Jenis atau model motor, kota dan area pilihan, serta paket yang ingin ditanyakan sudah cukup untuk menyusun konteks briefing awal.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Apakah formulir ini langsung menghubungi Zacks?</summary>
+              <p>Tidak. Formulir hanya menghasilkan preview lokal di browser ini. Tidak ada pesan yang dikirim, data yang disimpan, atau jadwal yang dibuat.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section briefing-section" id="briefing" aria-labelledby="briefing-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">Briefing lokal / 06</p>
+          <h2 id="briefing-title">Mulai dengan informasi yang tepat.</h2>
+          <p class="section-sub">Susun ringkasan minat dan konteks motor. Hasilnya hanya tampil di halaman ini.</p>
+        </div>
+        <div class="briefing-layout">
+          <aside class="briefing-aside">
+            <h3>Belum terkirim. Belum terikat.</h3>
+            <p>Gunakan preview untuk memeriksa kembali informasi yang kamu pilih sebelum menghubungi bisnis melalui kanal resmi yang nantinya dikonfirmasi.</p>
+            <p class="honesty-note"><strong>Prototype lokal.</strong> Tidak ada endpoint kontak atau sistem booking yang terhubung. Jangan masukkan nomor telepon, alamat rumah, atau informasi pribadi sensitif.</p>
+          </aside>
+          <form class="briefing-form" id="briefing-form" novalidate>
+            <div class="form-topline"><strong>INITIAL BRIEF / ZD</strong><span>LOCAL ONLY · 01</span></div>
+            <div class="field-grid">
+              <div class="field full">
+                <label for="package-choice">Minat paket</label>
+                <select id="package-choice" name="package" required>
+                  <option value="">Pilih minat paket</option>
+                  <option value="Motor Express">Motor Express</option>
+                  <option value="Motor Signature">Motor Signature</option>
+                  <option value="Belum yakin">Belum yakin</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="motor-model">Jenis / model motor</label>
+                <input id="motor-model" name="vehicle" type="text" autocomplete="off" placeholder="Contoh: skuter matik 150 cc" required>
+              </div>
+              <div class="field full">
+                <label for="service-city">Kota area pilihan</label>
+                <select id="service-city" name="city" required>
+                  <option value="">Pilih kota</option>
+                  <option value="Surabaya">Surabaya</option>
+                  <option value="Sidoarjo">Sidoarjo</option>
+                  <option value="Gresik">Gresik</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="service-area">Area / kecamatan <span>(opsional)</span></label>
+                <input id="service-area" name="area" type="text" autocomplete="off" placeholder="Tulis area bila sudah diketahui">
+                <p class="field-help">Bukan pemeriksa cakupan otomatis. Detail wilayah tetap perlu dikonfirmasi.</p>
+              </div>
+              <div class="field full">
+                <label for="brief-notes">Hal yang ingin ditanyakan <span>(opsional)</span></label>
+                <textarea id="brief-notes" name="notes" rows="3" placeholder="Tulis konteks singkat tentang motor atau pertanyaanmu."></textarea>
+              </div>
+            </div>
+            <div class="form-error" id="briefing-errors" role="alert" tabindex="-1" hidden></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Buat preview lokal <span class="btn-arrow" aria-hidden="true">↗</span></button>
+              <p class="form-small">Tidak ada pengiriman data atau penyimpanan.</p>
+            </div>
+            <div class="local-preview" id="local-preview" role="status" tabindex="-1" hidden>
+              <p class="preview-label">PREVIEW LOKAL — BELUM TERKIRIM</p>
+              <strong>Ringkasan briefing awal</strong>
+              <p id="preview-package"></p>
+              <p id="preview-motor"></p>
+              <p id="preview-location"></p>
+              <p id="preview-notes"></p>
+              <p><strong>Belum ada kontak, pesanan, transaksi, atau jadwal yang dibuat.</strong></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">ZACKS DETAILING</p>
+          <p>Home motorcycle detailing.</p>
+        </div>
+        <div>
+          <p class="footer-label">PACKAGE INTEREST</p>
+          <ul><li>Motor Express</li><li>Motor Signature</li><li>Rincian belum diverifikasi</li></ul>
+        </div>
+        <div>
+          <p class="footer-label">AREA IN BRIEF</p>
+          <ul><li>Surabaya</li><li>Sidoarjo</li><li>Gresik</li></ul>
+        </div>
+      </div>
+      <p class="footer-disclaimer">Halaman ini adalah prototype konsep. Ilustrasi bukan dokumentasi pekerjaan. Harga, rincian paket, cakupan detail, kanal kontak, dan mekanisme booking belum diverifikasi. Form hanya membuat preview lokal dan tidak mengirim atau menyimpan data.</p>
+      <div class="footer-end"><span>Surface Trace / ZD-Prototype</span><span>Visual Contract v2.7</span></div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const packageButtons = [...document.querySelectorAll("[data-package]")];
+      const packageSelect = document.getElementById("package-choice");
+      const packageState = document.getElementById("package-state");
+      const form = document.getElementById("briefing-form");
+      const packageField = document.getElementById("package-choice");
+      const motorField = document.getElementById("motor-model");
+      const cityField = document.getElementById("service-city");
+      const areaField = document.getElementById("service-area");
+      const notesField = document.getElementById("brief-notes");
+      const errors = document.getElementById("briefing-errors");
+      const preview = document.getElementById("local-preview");
+
+      const selectPackage = (value) => {
+        packageSelect.value = value;
+        packageButtons.forEach((button) => {
+          const selected = button.dataset.package === value;
+          button.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+        packageState.textContent = value
+          ? "Minat paket dipilih: " + value + ". Pilihan ini akan terbawa ke briefing lokal."
+          : "Belum ada minat paket yang dipilih.";
+        if (preview.hidden === false) preview.hidden = true;
+      };
+
+      packageButtons.forEach((button) => {
+        button.addEventListener("click", () => selectPackage(button.dataset.package));
+      });
+      packageField.addEventListener("change", () => {
+        const value = packageField.value;
+        packageButtons.forEach((button) => {
+          const selected = button.dataset.package === value;
+          button.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+        packageState.textContent = value
+          ? "Minat paket dipilih: " + value + "."
+          : "Belum ada minat paket yang dipilih.";
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        errors.hidden = true;
+        preview.hidden = true;
+        errors.textContent = "";
+
+        const missing = [];
+        if (!packageField.value) missing.push("Pilih minat paket.");
+        if (!motorField.value.trim()) missing.push("Isi jenis atau model motor.");
+        if (!cityField.value) missing.push("Pilih kota area.");
+
+        if (missing.length) {
+          const heading = document.createElement("strong");
+          heading.textContent = "Lengkapi informasi berikut:";
+          const list = document.createElement("ul");
+          missing.forEach((message) => {
+            const item = document.createElement("li");
+            item.textContent = message;
+            list.appendChild(item);
+          });
+          errors.replaceChildren(heading, list);
+          errors.hidden = false;
+          errors.focus();
+          return;
+        }
+
+        document.getElementById("preview-package").textContent = "Minat paket: " + packageField.value;
+        document.getElementById("preview-motor").textContent = "Motor: " + motorField.value.trim();
+        document.getElementById("preview-location").textContent = "Area: " + cityField.value + (areaField.value.trim() ? " · " + areaField.value.trim() : "");
+        document.getElementById("preview-notes").textContent = notesField.value.trim()
+          ? "Pertanyaan: " + notesField.value.trim()
+          : "Pertanyaan: belum ditambahkan.";
+        preview.hidden = false;
+        preview.focus();
+      });
+
+      selectPackage("");
+    })();
+  </script>
+</body>
+</html>
