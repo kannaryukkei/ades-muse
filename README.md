@@ -67,7 +67,7 @@ data/repo-library.json                 — curated machine-readable repo/tool li
 data/verdicts.md                       — owner pairwise verdicts: 19 pairs + synthesis (taste data, not a jury)
 docs/pattern-library.md                — the pattern library: 28 records (16 visual patterns + 4 anti-patterns mined from renders, 8 motion patterns mined from recorded interaction), with the binding builder workflow
 data/patterns/                         — the machine-readable pattern records + their 1440/390 renders (`data/patterns/renders/`)
-docs/reference-library.md              — 20 real sites, opened live: steal / avoid / ban per site; + Appendix: 80-resource designer index (names only, NOT VERIFIED live) — none of the 20 were rendered on this VM, so none of them is a pattern in the library (see CHANGELOG v2.4.0)
+docs/reference-library.md              — 20 business-site text research notes (NOT rendered; useful for offer/pricing/copy/trust, not visual patterns). The unverified 80-name designer index is preserved in archive only.
 docs/benchmarks/pangkas-senja-v41.md  — Tier 0 owner-rated benchmark: creative decisions, interaction, motion restraint and v2.6 compatibility limits (not a universal template)
 docs/sellable-bar.md                   — the sellable bar: 5 checks + the cap rule (owner verdict + 1)
 docs/what-ten-looks-like.md            — what 10/10 looks like, per dimension
