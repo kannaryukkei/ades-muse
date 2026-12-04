@@ -113,6 +113,7 @@ much text makes visitors scroll mindlessly past crowded content.
 MOTION (v2.3) — a motion budget, written before any code. If the site
 has no motion at all, say so (library: none) and declare zeros
 everywhere — a "none" that hides motion is a lie by omission.
+- REVEALS — body content is static/visible by default. Do not create a blanket per-section reveal system. Never use a scroll trigger that changes already-visible content to opacity 0 (including `from()` with `immediateRender: false`). An optional entrance must have a stable initial state before first paint and a visible no-JS/reduced-motion fallback. Zero reveals is a valid decision; use motion only when it earns attention or clarifies state. See the Pangkas Senja v41 benchmark for the v35/v39 removal history.
 - LIBRARY — one of: gsap (local files, or a CDN URL declared in
   `external.dependencies` with a local-file fallback — see EXTERNAL),
   css-only (CSS animations/transitions), vanilla-js (hand-written JS),
