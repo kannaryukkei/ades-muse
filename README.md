@@ -4,7 +4,7 @@
 
 One AI, one brief, one direction, one build — with a machine-checkable contract between direction and build, and a rendered eye on the result. No API keys, no paid services, no orchestrator.
 
-v2.6 is canonical for new projects: the Visual Contract has 32 required fields plus the v2.6 motion fields inside `motion`, and the machine validator runs 429 checks (`schemas/visual-contract-v2.6.schema.json`, `npm.cmd run qa:v26`) — 429 is calculated from the counting rules, pending the `npm test` proof run. New in v2.6: the signature at build level — the G1 gate no longer counts the signature per section (`motion.signature`, marked `data-signature` in the page) — and the pin entry/exit continuity gate (commercial check (20), `--v26`), which catches the 975px pin teleport the v2.5 gates missed. The v2.5 motion layer stays: advanced GSAP ScrollTrigger (scrub, pin, horizontal, SplitText) + Lenis smooth scroll + CSS scroll-driven animations + one WebGL signature per build (OGL first, Three.js only for a real 3D scene) — with 8 motion patterns in the library measured by recorded interaction and render gates that prove the motion is real, not declared (`--v25`). The builder still assembles the site from named patterns mined from real sites with renders (`docs/pattern-library.md`, `data/patterns/` — 28 records), and every reference is still inspected in render mode, not read as text (`scripts/reference-inspector.mjs --render`).
+v2.6 is canonical for new projects: the Visual Contract has 32 required fields plus the v2.6 motion fields inside `motion`, and the machine validator runs 429 checks (`schemas/visual-contract-v2.6.schema.json`, `npm.cmd run qa:v26`) — 429 is calculated from the counting rules, pending the `npm test` proof run. New in v2.6: the signature at build level — the G1 gate no longer counts the signature per section (`motion.signature`, marked `data-signature` in the page) — and the pin entry/exit continuity gate (commercial check (20), `--v26`), which catches the 975px pin teleport the v2.5 gates missed. The v2.5 motion layer stays: advanced GSAP ScrollTrigger (scrub, pin, horizontal, SplitText) + Lenis smooth scroll + CSS scroll-driven animations + one WebGL signature per build (OGL first, Three.js only for a real 3D scene) — with 8 motion patterns in the library measured by recorded interaction and render gates that prove the motion is real, not declared (`--v25`). The builder still assembles the site from named visual patterns mined from renders (`docs/pattern-library.md`, `data/patterns/` — 28 records). Three or more visual references must be rendered at desktop/mobile; the separate business-site audit supplies commercial/content/IA intelligence only, and the 80-resource catalogue helps select tools/assets by need. Text-only sources never count as visual pattern evidence.
 
 ## Run it anywhere (no install)
 
@@ -67,7 +67,17 @@ data/repo-library.json                 — curated machine-readable repo/tool li
 data/verdicts.md                       — owner pairwise verdicts: 19 pairs + synthesis (taste data, not a jury)
 docs/pattern-library.md                — the pattern library: 28 records (16 visual patterns + 4 anti-patterns mined from renders, 8 motion patterns mined from recorded interaction), with the binding builder workflow
 data/patterns/                         — the machine-readable pattern records + their 1440/390 renders (`data/patterns/renders/`)
-docs/reference-library.md              — 20 real sites, opened live: steal / avoid / ban per site; + Appendix: 80-resource designer index (names only, NOT VERIFIED live) — none of the 20 were rendered on this VM, so none of them is a pattern in the library (see CHANGELOG v2.4.0)
+docs/reference-library.md              — original 20 business-site notes (2026-12-01; historical text extraction)
+docs/reference-intelligence/business-site-deep-audit-2026-12-04.md — current 20-site commercial/IA audit with corrections and explicit NOT VERIFIED boundaries
+docs/reference-intelligence/business-site-render-review-2026-12-04.md — 37/40 usable desktop/mobile page captures with visual observations, blockers, defects and candidate lessons
+docs/reference-intelligence/business-site-evidence-index.json — machine-readable SITE-01…SITE-20 records joining commercial, visual, capture and pattern-promotion evidence
+docs/reference-intelligence/resource-catalogue.md + .json — all 80 original IN resource names audited and classified; reference catalogue, not 80 dependencies
+docs/reference-intelligence/business-pattern-knowledge.md + .json — 14 reusable business-design and QA rules extracted from the 20-site evidence
+docs/reference-intelligence/operating-rules.md — evidence classes, Core promotion criteria and project-use rules
+docs/reference-intelligence/business-site-render-manifest-2026-12-04.json — 20 representative public routes for the 1440px/390px render pass
+scripts/capture-business-reference-set.mjs — runs the 20-site capture in bounded batches of five; output under `artifacts/business-reference-render/2026-12-04/`
+archive/reference-research/unverified-designer-resource-index-2026-12-02.md — original source index preserved for provenance
+docs/benchmarks/pangkas-senja-v41.md  — Tier 0 owner-rated benchmark: creative decisions, interaction, motion restraint and v2.6 compatibility limits (not a universal template)
 docs/sellable-bar.md                   — the sellable bar: 5 checks + the cap rule (owner verdict + 1)
 docs/what-ten-looks-like.md            — what 10/10 looks like, per dimension
 examples/roda-pagi/                    — v2.2 proof build: fictional bike workshop, closed Sunday, 4 licensed real photos, visual-contract.json, index.html, assets/, vendor/ (local GSAP), qa/ — run with `npm.cmd run qa:roda-pagi`
@@ -109,3 +119,14 @@ Frozen history lives in `archive/` — do not edit it, do not build from it. The
 - **The pattern library is mined from local renders and recorded interaction only.** Its 28 records come from Arunika, Roda Pagi, the two benchmarks, and Senja round 2 (visual, rendered locally) plus the local v2.5 motion demo fixture (motion, measured by recorded interaction — not from a live reference site). The 20 reference-library sites were NOT rendered on this VM (its Chromium cannot reach the web), so none of them contributed a pattern. A pattern is only in the library if its source was actually rendered or measured.
 - **One build, one brief.** The evidence for this system is a handful of verified projects and one controlled benchmark. It has not been tested across models, across brief types, or at scale.
 - **Screen-reader behaviour, real-device rendering, and field performance data are checked where the QA scripts reach them, and otherwise recorded as NOT VERIFIED.** Lab results are lab results.
+
+
+## Latest validation evidence — 2026-12-04
+
+- ADES Core workflow [47302081540](https://github.com/kannaryukkei/ades-muse/actions/runs/47302081540): **201/201 tests passed**.
+- Visual Contract: **245/245 checks passed**.
+- Roda Pagi rendered QA: **PASS — 0 critical, 0 major, 0 minor**.
+- Commercial QA: **13/13 checks passed**.
+- This validation includes the 14-rule BIZ reference-integrity test and the reference-intelligence documentation/prompt wiring.
+
+The 20 external business sites remain first-viewport captures only (37/40 usable pages); no booking, payment, checkout or full accessibility conformance test is claimed.

@@ -8,7 +8,7 @@
 //   A (qa-commercial): H1 line 1 lengthened (wraps to 2 visual lines) +
 //      5 extra signal-colour buttons (7 > cap 6) — checks (13) and (15)
 //      must FAIL, (14) and (16) must still PASS.
-//   B (qa-site): hero figure shrunk to 60px (hero row balance 0.14) +
+//   B (qa-site): hero figure shrunk to 60px (measured row balance ~0.13–0.14) +
 //      booking summary moved below the booking action at 390px — the
 //      column-balance gate and the summary-order gate must FAIL.
 //   C (qa-commercial): hero re-laid-out as a single column, so the
@@ -316,11 +316,11 @@ test('integration: variant B FAILS qa-site column balance and summary order', { 
   const site = runScript('qa-site.mjs', dir, ['--v24']);
   const out = `${site.stdout}\n${site.stderr}`;
   assert.notEqual(site.status, 0, 'variant B unexpectedly passed qa-site');
-  assert.match(out, /v2\.4 section "beranda" column balance 0\.14 < min 0\.45/);
+  assert.match(out, /v2\.4 section "beranda" column balance 0\.1[34] < min 0\.45/);
   assert.match(out, /v2\.4 booking summary sits below the booking action at 390px/);
   const qa = JSON.parse(readFileSync(join(dir, 'qa', 'qa.json'), 'utf8'));
   const hero = qa.v24.sections.find((s) => s.name === 'beranda');
-  assert.equal(hero.worstBalance, 0.14);
+  assert.ok(hero.worstBalance >= 0.1 && hero.worstBalance < 0.15, `expected the deliberately imbalanced hero row to remain below the 0.45 gate; got ${hero.worstBalance}`);
   assert.equal(qa.v24.summaryOrder.applicable, true);
   assert.equal(qa.v24.summaryOrder.pass, false);
 });

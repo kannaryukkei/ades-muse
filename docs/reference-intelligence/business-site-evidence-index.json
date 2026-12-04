@@ -1,0 +1,718 @@
+{
+  "schema_version": "1.0.0",
+  "title": "ADES Business Reference Evidence Index",
+  "audit_date": "2026-12-04",
+  "source_documents": [
+    "docs/reference-intelligence/business-site-deep-audit-2026-12-04.md",
+    "docs/reference-intelligence/business-site-render-review-2026-12-04.md",
+    "docs/reference-intelligence/business-site-render-manifest-2026-12-04.json"
+  ],
+  "capture": {
+    "workflow_run_url": "https://github.com/kannaryukkei/ades-experimental-studio/actions/runs/47292128652",
+    "browser": "Playwright Chromium",
+    "viewports": [
+      {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "usable_viewport_pages": 37,
+    "expected_viewport_pages": 40,
+    "fully_usable_sites": 18,
+    "partial_sites": [
+      "SITE-06"
+    ],
+    "blocked_sites": [
+      "SITE-13"
+    ],
+    "no_form_booking_checkout_login_or_payment_submitted": true,
+    "screenshot_artifact": "ades-business-reference-render-2026-12-04"
+  },
+  "evidence_policy": {
+    "commercial": "Published text/DOM observation; refresh dynamic facts before project use.",
+    "visual": "First-viewport screenshot and DOM observations at listed viewport only.",
+    "inference": "Transferable principle derived from observation; not a proven conversion effect.",
+    "not_verified": "A route, viewport, state, behavior, licence or claim unavailable for inspection.",
+    "pattern_status": "CANDIDATE_ONLY means do not add to the measured pattern library until the pattern itself is deeply inspected, measured, rights-checked and interaction-tested."
+  },
+  "references": [
+    {
+      "id": "SITE-01",
+      "visual": [
+        "Large bread/product image carries the first impression; a readable white bakery-information panel overlays the image.",
+        "Desktop and mobile preserve the image-led composition."
+      ],
+      "overlays": [
+        "Mobile cookie/privacy panel obscures lower first-view content."
+      ],
+      "commercial": [
+        "Bakery location page identifies address, phone, hours and ordering; special-order cakes need seven days.",
+        "Sample-menu disclosure separates static samples from daily live menu/order truth."
+      ],
+      "lesson": "Pair real product/process imagery with a stable visit-information block; clearly identify the current source of menu/availability truth.",
+      "risks": [
+        "Menu detail/prices are not all present on the captured location route.",
+        "No order or preorder was submitted."
+      ],
+      "candidate": "photo + operational-info overlay for local bakery/service hero",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Tartine Bakery",
+      "category": "artisan bakery/cafe",
+      "inspected_page_url": "https://tartinebakery.com/san-francisco/bakery",
+      "page_role": "bakery location/offer",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-01/tartinebakery-com-san-francisco-bakery/desktop.png",
+        "batch-01/tartinebakery-com-san-francisco-bakery/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-02",
+      "visual": [
+        "Full-width editorial bread imagery and large 'NOURRIR' wordmark establish a distinct food/craft identity.",
+        "The 'OUT OF THE OVEN' product rail follows the hero with named products and prices."
+      ],
+      "overlays": [
+        "A delivery-status banner is visible; current international deliveries are temporarily unavailable."
+      ],
+      "commercial": [
+        "Named product, price and availability state are adjacent in the merchandise rail.",
+        "Craft credibility is explained through process and family history."
+      ],
+      "lesson": "Use an ownable brand story, then connect it immediately to a price/availability-aware product route.",
+      "risks": [
+        "No checkout/restock flow tested.",
+        "Delivery constraints are dynamic."
+      ],
+      "candidate": "editorial food hero + price/availability product rail",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Poilâne",
+      "category": "artisan bakery/cafe",
+      "inspected_page_url": "https://www.poilane.com/en/pages/home",
+      "page_role": "ecommerce homepage",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-01/www-poilane-com-en-pages-home/desktop.png",
+        "batch-01/www-poilane-com-en-pages-home/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-03",
+      "visual": [
+        "Location-specific 'NoHo, NYC' identity and food photography lead the local visit page.",
+        "Mobile visit details form a compact sequence below the hero."
+      ],
+      "overlays": [
+        "Desktop free-tote/signup modal heavily obscures the first viewport."
+      ],
+      "commercial": [
+        "Page acts as a local visit planner with menu categories, contact, hours and nearby context.",
+        "Delivery/pickup destinations are separate from the in-person visit."
+      ],
+      "lesson": "Local pages should answer where, when, what is sold and how to order/visit without merging all intents into one CTA.",
+      "risks": [
+        "Desktop overlay obstructs visual review.",
+        "No delivery/pickup flow tested."
+      ],
+      "candidate": "location-specific bakery visit planner",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Levain Bakery — NoHo",
+      "category": "artisan bakery/cafe",
+      "inspected_page_url": "https://levainbakery.com/pages/noho",
+      "page_role": "local store visit planner",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-01/levainbakery-com-pages-noho/desktop.png",
+        "batch-01/levainbakery-com-pages-noho/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-04",
+      "visual": [
+        "Menu page begins with a pastry collage and a prominent MENU label.",
+        "Desktop and mobile use compact pill/category controls before item listings."
+      ],
+      "overlays": [
+        "Cookie consent panel covers part of the lower desktop/mobile viewport."
+      ],
+      "commercial": [
+        "Official menu page lists item names, descriptions, dietary markers and prices.",
+        "Menu utility links include download, ingredients, cakes and allergen guide."
+      ],
+      "lesson": "Treat a menu as a product interface: category navigation first, then item name, useful description, dietary information and price together.",
+      "risks": [
+        "No order flow or location-specific availability tested."
+      ],
+      "candidate": "category-first menu with item-level price and dietary context",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Flour Bakery + Cafe",
+      "category": "artisan bakery/cafe",
+      "inspected_page_url": "https://www.flourbakery.com/menu",
+      "page_role": "product menu",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-01/www-flourbakery-com-menu/desktop.png",
+        "batch-01/www-flourbakery-com-menu/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-05",
+      "visual": [
+        "Service/retail brand uses a bold red service message and distinct store identity.",
+        "Mobile shows a prominent schedule-service prompt."
+      ],
+      "overlays": [
+        "Desktop discount/signup modal and privacy notice obstruct much of first view."
+      ],
+      "commercial": [
+        "Appointment CTA is visible on current homepage.",
+        "Historic service inclusion/estimate details should be rechecked before reuse."
+      ],
+      "lesson": "For capacity-constrained service, show a specific appointment action and explain estimate, approval and service inclusions before intake.",
+      "risks": [
+        "No appointment submitted.",
+        "Desktop first-view composition is overlay-obstructed."
+      ],
+      "candidate": "service appointment CTA integrated into retail/service homepage",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Angry Catfish Bicycle Shop + Coffee Bar",
+      "category": "bike/repair/service",
+      "inspected_page_url": "https://www.angrycatfishbicycle.com/",
+      "page_role": "local service homepage",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-01/www-angrycatfishbicycle-com/desktop.png",
+        "batch-01/www-angrycatfishbicycle-com/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-06",
+      "visual": [
+        "Desktop repair-pricing page uses a restrained layout, service heading, workshop image and a grouped price list."
+      ],
+      "overlays": [
+        "Mobile route returns Cloudflare 'Just a moment' challenge; actual mobile content unavailable."
+      ],
+      "commercial": [
+        "Current page exposes hourly/labour price items and separate surcharges/parts context.",
+        "Proofreading errors in technical copy remain visible in the text source."
+      ],
+      "lesson": "Group long service pricing by customer-recognisable system; keep labour, parts, minimum fees and surcharges distinct.",
+      "risks": [
+        "Mobile visual/behavior NOT_VERIFIED.",
+        "No booking/estimate form tested."
+      ],
+      "candidate": "grouped itemized service-price ledger",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Campfire Cycling",
+      "category": "bike/repair/service",
+      "inspected_page_url": "https://www.campfirecycling.com/bicycle-repair-center",
+      "page_role": "repair service/pricing",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "BLOCKED_CLOUDFLARE"
+      },
+      "screenshot_paths": [
+        "batch-02/www-campfirecycling-com-bicycle-repair-center/desktop.png",
+        "batch-02/www-campfirecycling-com-bicycle-repair-center/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-07",
+      "visual": [
+        "Desktop pairs a large 'Tell Skip what's up' headline and named mechanic imagery with the intake form.",
+        "Mobile stacks the promise, photo checklist, contact alternative and service choice into a readable sequence."
+      ],
+      "overlays": [],
+      "commercial": [
+        "Form educates the customer about evidence needed: whole bike, problem close-up and model sticker.",
+        "Named person/response promise and 'not sure' choice reduce diagnostic burden."
+      ],
+      "lesson": "Use a guided evidence request for complex services; allow a 'not sure' path and state the next step after submission.",
+      "risks": [
+        "No form submitted; live response promise/current pricing not verified.",
+        "Upload privacy, file limits and storage need validation."
+      ],
+      "candidate": "owner-led guided service-intake hero",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Skip's Mobile Bike Repair",
+      "category": "bike/repair/service",
+      "inspected_page_url": "https://www.skipsbikecompany.com/book/",
+      "page_role": "mobile repair intake/booking",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-02/www-skipsbikecompany-com-book/desktop.png",
+        "batch-02/www-skipsbikecompany-com-book/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-08",
+      "visual": [
+        "Black/cream/orange palette, oversized 'Your Bike. Serviced Your Way.' hero and two clear actions.",
+        "Mobile preserves the hierarchy and follows the proposition with three service-relevant proof points."
+      ],
+      "overlays": [],
+      "commercial": [
+        "Onsite service model, service tiers and starting price are grouped in the first scroll sequence.",
+        "Pricing and booking are distinct actions."
+      ],
+      "lesson": "A service hero can use one strong type-led proposition plus a few directly relevant proof points instead of generic feature badges.",
+      "risks": [
+        "Service metrics and booking availability not independently tested.",
+        "No booking flow executed."
+      ],
+      "candidate": "type-led onsite-service hero + proof strip",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Spoke Project",
+      "category": "bike/repair/service",
+      "inspected_page_url": "https://spokeproject.org/",
+      "page_role": "onsite servicing homepage",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-02/spokeproject-org/desktop.png",
+        "batch-02/spokeproject-org/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-09",
+      "visual": [
+        "Lifestyle image of a furnished home with plants pairs with a clear 'Spruce Up Your Home' headline.",
+        "Mobile places the image before the headline and supporting copy; shopping/match actions follow."
+      ],
+      "overlays": [
+        "Floating chat control overlaps/competes with part of the lower CTA region in mobile capture."
+      ],
+      "commercial": [
+        "Catalogue and categories expose product names and prices.",
+        "Plant Match asks about light, pets and care confidence."
+      ],
+      "lesson": "Frame product matching around customer constraints rather than internal product taxonomy; keep floating support controls clear of primary CTAs.",
+      "risks": [
+        "Quiz recommendation logic not tested.",
+        "No product checkout or stock verification."
+      ],
+      "candidate": "home-context product hero + customer-language matcher",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "The Sill",
+      "category": "boutique retail/plant shop",
+      "inspected_page_url": "https://www.thesill.com/collections/live-plants",
+      "page_role": "live plant catalogue",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-02/www-thesill-com-collections-live-plants/desktop.png",
+        "batch-02/www-thesill-com-collections-live-plants/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-10",
+      "visual": [
+        "Seasonal plant/product hero uses lifestyle photography and a campaign-led headline."
+      ],
+      "overlays": [
+        "Promotional/newsletter modal dominates desktop and mobile first viewport."
+      ],
+      "commercial": [
+        "Product page care metadata, size/pot options, prices and guarantee support product choice."
+      ],
+      "lesson": "Campaign overlays must not obscure the offer or primary route; show variant and delivery eligibility before checkout.",
+      "risks": [
+        "Underlying homepage hierarchy is partly hidden by the modal.",
+        "No purchase/shipping eligibility checkout."
+      ],
+      "candidate": "seasonal ecommerce campaign overlay treatment (review risk, not recommendation)",
+      "promotion": "NOT_PROMOTED",
+      "business_name": "Bloomscape",
+      "category": "boutique retail/plant shop",
+      "inspected_page_url": "https://bloomscape.com/",
+      "page_role": "ecommerce homepage",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-02/bloomscape-com/desktop.png",
+        "batch-02/bloomscape-com/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-11",
+      "visual": [
+        "Image-led plant retail page with a broad catalogue proposition and editorial product photos."
+      ],
+      "overlays": [
+        "Cookie preference modal covers central desktop/mobile first-view content."
+      ],
+      "commercial": [
+        "Customer-facing taxonomy includes easy-care, pet-friendly and low-light categories.",
+        "Three-question Plant Match and 30-day guarantee appear in current content."
+      ],
+      "lesson": "Organise product choices around customer context and constraints; make consent settings usable without accepting optional tracking.",
+      "risks": [
+        "Central hero is obscured by consent modal.",
+        "No quiz, warranty claim or checkout tested."
+      ],
+      "candidate": "constraint-led plant discovery / product-matching entry",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Patch Plants",
+      "category": "boutique retail/plant shop",
+      "inspected_page_url": "https://www.patchplants.com/",
+      "page_role": "ecommerce homepage",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-03/www-patchplants-com/desktop.png",
+        "batch-03/www-patchplants-com/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-12",
+      "visual": [
+        "Flower/product imagery and white editorial navigation establish a boutique florist identity."
+      ],
+      "overlays": [
+        "Promotional/newsletter panel obscures much of the desktop/mobile view."
+      ],
+      "commercial": [
+        "Shipping page distinguishes same-day London, nationwide next-day and click-and-collect; published weekday cutoff language differs between Shipping and FAQ."
+      ],
+      "lesson": "Present delivery as destination + cutoff + delivery window + fee + exclusions; keep shipping policy, FAQ and checkout terminology in sync.",
+      "risks": [
+        "Visible first-screen design partly obscured.",
+        "No delivery checkout tested; cutoff wording requires owner reconciliation."
+      ],
+      "candidate": "fulfilment-choice and delivery promise information pattern",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Grace & Thorn",
+      "category": "boutique retail/plant shop",
+      "inspected_page_url": "https://graceandthorn.com/",
+      "page_role": "floral/plant shop homepage",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-03/graceandthorn-com/desktop.png",
+        "batch-03/graceandthorn-com/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-13",
+      "visual": [],
+      "overlays": [
+        "Cloudflare 'Attention Required / blocked' page at both viewports."
+      ],
+      "commercial": [
+        "Menu text supports dish description, shareability and preparation-time observations."
+      ],
+      "lesson": "Use menu copy to set portion, sharing and preparation expectations; no visual lesson may be inferred from the blocked render.",
+      "risks": [
+        "Rendered design NOT_VERIFIED at both viewports.",
+        "No reservation or menu interaction tested."
+      ],
+      "candidate": "none until authorised render access exists",
+      "promotion": "NOT_VERIFIED",
+      "business_name": "Estéban Restaurant",
+      "category": "restaurant",
+      "inspected_page_url": "https://www.estebanrestaurant.com/menus/dinner-menu",
+      "page_role": "restaurant menu",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "BLOCKED_CLOUDFLARE",
+        "mobile": "BLOCKED_CLOUDFLARE"
+      },
+      "screenshot_paths": [
+        "batch-03/www-estebanrestaurant-com-menus-dinner-menu/desktop.png",
+        "batch-03/www-estebanrestaurant-com-menus-dinner-menu/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-14",
+      "visual": [
+        "Dark restaurant imagery and formal wordmark lead a location-specific page.",
+        "Hours/location and visit details are separated into distinct content blocks; mobile uses compact reservation navigation."
+      ],
+      "overlays": [],
+      "commercial": [
+        "Lunch and dinner menus have different prices in explicitly labelled service-period contexts.",
+        "Location page supports reservation and visit-planning tasks."
+      ],
+      "lesson": "Attach price to service period/variant and expose local visit information near the reservation action.",
+      "risks": [
+        "Reservation inventory not tested.",
+        "Menu periods must be kept context-specific."
+      ],
+      "candidate": "dark editorial restaurant location/visit-planner page",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Roots Steakhouse — Princeton",
+      "category": "restaurant",
+      "inspected_page_url": "https://rootssteakhouse.com/locations-hours/princeton/",
+      "page_role": "location/visit planner",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-03/rootssteakhouse-com-locations-hours-princeton/desktop.png",
+        "batch-03/rootssteakhouse-com-locations-hours-princeton/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-15",
+      "visual": [
+        "Desktop uses large pizza photography, strong serif brand lettering and a short wood-fired craft statement.",
+        "Mobile hero title and some controls clip at the right viewport edge; inspector also detects horizontal overflow."
+      ],
+      "overlays": [],
+      "commercial": [
+        "Current homepage has separate menu, reservation/event, delivery and gift-card routes.",
+        "Craft proof names chef/process/equipment."
+      ],
+      "lesson": "Keep high-intent routes separate, but verify hero typography/control bounds at narrow widths; desktop scale-down can fail.",
+      "risks": [
+        "Confirmed mobile horizontal overflow at 390px; root cause not isolated in this capture.",
+        "No menu/order/reservation flow tested."
+      ],
+      "candidate": "large photographic restaurant hero + craft proof; also responsive anti-pattern case",
+      "promotion": "CANDIDATE_ONLY_WITH_CONFIRMED_MOBILE_DEFECT",
+      "business_name": "Dellarocco's of Brooklyn",
+      "category": "restaurant",
+      "inspected_page_url": "https://www.dellaroccospizza.com/",
+      "page_role": "restaurant homepage",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-03/www-dellaroccospizza-com/desktop.png",
+        "batch-03/www-dellaroccospizza-com/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-16",
+      "visual": [
+        "Large editorial/restaurant image and Dishoom wordmark establish place and brand mood.",
+        "Mobile header keeps a visible Book action; story and menu/visit/FAQ routes are separate."
+      ],
+      "overlays": [
+        "Cookie preference panel covers lower mobile first view."
+      ],
+      "commercial": [
+        "Queue and visit guidance, dietary/accessibility information, booking rules and menu prices are published across linked routes."
+      ],
+      "lesson": "Editorial storytelling can coexist with task-first navigation when menu, visit and booking remain easy to reach.",
+      "risks": [
+        "No booking, queue or venue accessibility test.",
+        "Cookie overlay masks some first-view content."
+      ],
+      "candidate": "editorial restaurant hero with persistent booking route",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Dishoom Kensington",
+      "category": "restaurant",
+      "inspected_page_url": "https://www.dishoom.com/kensington/",
+      "page_role": "restaurant location/visit planner",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-04/www-dishoom-com-kensington/desktop.png",
+        "batch-04/www-dishoom-com-kensington/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-17",
+      "visual": [
+        "Immersive destination photography with overlapping activity/location image collage and script display lettering.",
+        "Mobile retains the destination image and collage, with text/booking action layered into a single vertical hero."
+      ],
+      "overlays": [
+        "Floating chat affordance appears near lower viewport."
+      ],
+      "commercial": [
+        "Offer bundles accommodation and experiences; group/retreat and individual stay are different buyer tasks."
+      ],
+      "lesson": "Use imagery to sell the destination while keeping base stay inclusions and paid add-ons distinct.",
+      "risks": [
+        "No booking/current inventory tested; public diagnostic/availability data must not be used as commercial fact."
+      ],
+      "candidate": "destination-led collage hero",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Bohemia Experience",
+      "category": "hotel/retreat",
+      "inspected_page_url": "https://bohemiacr.com/",
+      "page_role": "hotel/retreat homepage",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-04/bohemiacr-com/desktop.png",
+        "batch-04/bohemiacr-com/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-18",
+      "visual": [
+        "Room photograph and centered destination-led heading open the desktop/mobile rooms page.",
+        "Mobile preserves the hero and book-now/navigation header; cookie panel obscures content below."
+      ],
+      "overlays": [
+        "Cookie consent panel covers lower mobile view."
+      ],
+      "commercial": [
+        "Room categories provide persona/fit guidance; standard and prepaid cancellation/payment conditions differ."
+      ],
+      "lesson": "Combine destination and room discovery while keeping rate type, cancellation and payment conditions attached to the choice.",
+      "risks": [
+        "DOM reports mobile horizontal overflow but screenshot does not reveal a clipped element; root cause NOT_VERIFIED.",
+        "No room/date/rate or booking test."
+      ],
+      "candidate": "destination-led rooms selection hero",
+      "promotion": "CANDIDATE_ONLY_WITH_OVERFLOW_SIGNAL",
+      "business_name": "Oasi Eco Boutique Hotel",
+      "category": "hotel/retreat",
+      "inspected_page_url": "https://www.oasihotel.eu/rooms",
+      "page_role": "rooms/product selection",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-04/www-oasihotel-eu-rooms/desktop.png",
+        "batch-04/www-oasihotel-eu-rooms/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-19",
+      "visual": [
+        "Bedroom photograph leads a simple hospitality hero; compact top navigation overlays the image.",
+        "Mobile shows concise offer copy, starting price for two and Book a Room CTA over the room image."
+      ],
+      "overlays": [],
+      "commercial": [
+        "Five-room offer, breakfast inclusion and starting price are shown together."
+      ],
+      "lesson": "For small accommodation offers, combine property identity, occupancy/inclusions and price with a clear booking action; verify rate eligibility.",
+      "risks": [
+        "No date-specific availability or booking confirmation.",
+        "Visual render is one route only."
+      ],
+      "candidate": "room photo + offer/inclusion/price hero",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "Château Le Tour",
+      "category": "hotel/retreat",
+      "inspected_page_url": "https://www.chateauletour.com/en/bed-and-breakfast/",
+      "page_role": "bed-and-breakfast offer",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-04/www-chateauletour-com-en-bed-and-breakfast/desktop.png",
+        "batch-04/www-chateauletour-com-en-bed-and-breakfast/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    },
+    {
+      "id": "SITE-20",
+      "visual": [
+        "Heritage wordmark and accommodation image carry the first view; a strong Book a Stay action and category icons follow.",
+        "Mobile shows average nightly price and room/experience cards."
+      ],
+      "overlays": [
+        "Desktop has a seasonal offer banner near the page header."
+      ],
+      "commercial": [
+        "Named suites have weekday/weekend rate distinctions; average single-room price is a different price class."
+      ],
+      "lesson": "Keep accommodation class, average vs guaranteed price, weekday/weekend and inclusion context attached to every rate.",
+      "risks": [
+        "No availability/date-specific rate or booking engine tested."
+      ],
+      "candidate": "heritage accommodation rate/room selection presentation",
+      "promotion": "CANDIDATE_ONLY",
+      "business_name": "The Smithfield Inn",
+      "category": "hotel/retreat",
+      "inspected_page_url": "https://smithfieldinn.net/stay/",
+      "page_role": "accommodation/rates",
+      "evidence_cutoff": "2026-12-04",
+      "viewport_evidence": {
+        "desktop": "USABLE",
+        "mobile": "USABLE"
+      },
+      "screenshot_paths": [
+        "batch-04/smithfieldinn-net-stay/desktop.png",
+        "batch-04/smithfieldinn-net-stay/mobile.png"
+      ],
+      "evidence_origin": "Official public page capture where usable; no access control bypass; screenshot is first viewport only."
+    }
+  ]
+}

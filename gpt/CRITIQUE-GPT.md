@@ -18,6 +18,15 @@
 >
 > Be blunt. A clean bill of health is only useful if it is earned. At the end, list anything you could not check and label it NOT VERIFIED.
 
+## Pangkas Senja v41 — cross-cutting benchmark lens
+
+Use `docs/benchmarks/pangkas-senja-v41.md` as an owner-rated (9/10 USER-PROVIDED), source-inspected benchmark. It is not a template and is not render-verified in this audit. Compare the candidate with it aspect by aspect: specific art direction, first-screen clarity, service/price legibility, connection between discovery and booking, meaningful interaction, responsive alternatives, token consistency, motion restraint, and content stability. Name a winner per aspect and cite what is visible in each render. Do not reward motion quantity, a marquee, WebGL or section reveals by themselves. Do not claim the benchmark proves a pass where the current v2.6 schema has a conflict; list that as NOT VERIFIED / schema limitation.
+
+## Commercial reference cross-check (optional, evidence-bounded)
+
+When the project has a comparable service, menu, product, location, booking or policy decision, select only the relevant examples from `docs/reference-intelligence/business-site-deep-audit-2026-12-04.md`. Compare offer clarity, price/variant context, visitor self-selection, operational promises, trust evidence, local visit planning and external handoffs. Cite the exact source page and checked date in the critique. These 20 sites were inspected as text/DOM sources, not rendered for this audit: do not use them to score visual hierarchy, warmth, responsive composition or animation. Refresh dynamic facts before treating them as current. In particular, compare like with like (lunch vs dinner, room class, size/variant, delivery zone, labour vs parts); do not flag context-specific differences as contradictions. The 80-resource catalogue is for selecting tools/assets, not benchmarking the candidate's visual quality.
+Use `docs/reference-intelligence/business-pattern-knowledge.md` as a checklist of possible commercial/UX decisions. Select only rules relevant to the brief; critique whether the candidate supports the equivalent customer decision and meets the acceptance tests. Do not treat a BIZ rule as a measured visual pattern or proven conversion effect.
+
 ## How to use the result
 
 Save GPT's reply next to this file. The comparison that matters is GPT's critique vs Muse's own fresh-context critique (in `archive/examples/kedai-roti-arunika/qa/REPORT.md`): what did GPT catch that Muse missed, and what did Muse catch that GPT missed? If GPT's scores and defects line up with the owner's verdict (3/10), the independent critic is a usable second opinion. If GPT is far more generous than the owner, the critic is not a judge — it is a mirror of the same optimism.

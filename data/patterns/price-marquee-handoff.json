@@ -1,1 +1,22 @@
-{"measurements":{"animation":"32s linear infinite; pauses on hover","bandBackground":"amber","bandHeightPx":43,"bandPosition":"directly below the 761px hero","namedPatternInCss":"Magic UI marquee","status":"VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots","trackItems":"Regular Cut Rp55.000, Premium Cut + Cuci Rp85.000, Beard Trim Rp35.000, Full Package Rp120.000, Tanpa Antre, Harga Jelas di Depan, Buka Setiap Hari 10.00–21.00 (repeating loop)"},"name":"price-marquee-handoff","prevents":"verdict #11 — hero ends at a hard line, no handoff (Senja v2.2); verdict #10 — a good hero that does not carry the visitor into the page","renders":{"1440":"data/patterns/renders/price-marquee-handoff-1440.png","390":"data/patterns/renders/price-marquee-handoff-390.png"},"sourceSite":"Arunika Barbershop (comparator file, shown by Aman 2026-12-02)","sourceUrl":"local file: ~/workspace/user/files/Arunika_Barbershop.html","what":"The hero does not end at a hard line: a 43px amber marquee band directly below it scrolls prices and promises in a repeating loop ('Regular Cut · Rp55.000 / Premium Cut + Cuci · Rp85.000 / Beard Trim · Rp35.000 / Full Package · Rp120.000 / Tanpa Antre / Harga Jelas di Depan / Buka Setiap Hari · 10.00–21.00'), and pauses on hover. It is the handoff from hero to page — motion that carries the price, not decoration. Named in the CSS as a Magic UI marquee pattern, reimplemented in pure CSS.","whenNotToUse":"Do not use a marquee of generic words with no prices, and do not end the hero at a flat line with no handoff (Senja v2.2: hero stops at a navy line).","whenToUse":"Below the hero on any price-led business, when the brief fixes 3–5 prices. The marquee repeats prices + one-line promises; it must pause on hover."}
+{
+  "measurements": {
+    "animation": "32s linear infinite; pauses on hover",
+    "bandBackground": "amber",
+    "bandHeightPx": 43,
+    "bandPosition": "directly below the 761px hero",
+    "namedPatternInCss": "Magic UI marquee",
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots",
+    "trackItems": "Regular Cut Rp55.000, Premium Cut + Cuci Rp85.000, Beard Trim Rp35.000, Full Package Rp120.000, Tanpa Antre, Harga Jelas di Depan, Buka Setiap Hari 10.00–21.00 (repeating loop)"
+  },
+  "name": "price-marquee-handoff",
+  "prevents": "Prevents a dead, information-free hero-to-body transition when a moving price/proof strip genuinely improves scanning. It is not a universal cure for a flat hero edge.",
+  "renders": {
+    "390": "data/patterns/renders/price-marquee-handoff-390.png",
+    "1440": "data/patterns/renders/price-marquee-handoff-1440.png"
+  },
+  "sourceSite": "Arunika Barbershop (original pattern) + Pangkas Senja v41 (counterexample: removed in v20)",
+  "sourceUrl": "local file: ~/workspace/user/files/Arunika_Barbershop.html; Pangkas Senja v41: operator-supplied local HTML (2026-12-04; source-inspected, not render-verified); Pangkas Senja v41: operator-supplied local HTML (2026-12-04; source-inspected, not render-verified)",
+  "what": "The hero does not end at a hard line: a 43px amber marquee band directly below it scrolls prices and promises in a repeating loop ('Regular Cut · Rp55.000 / Premium Cut + Cuci · Rp85.000 / Beard Trim · Rp35.000 / Full Package · Rp120.000 / Tanpa Antre / Harga Jelas di Depan / Buka Setiap Hari · 10.00–21.00'), and pauses on hover. It is the handoff from hero to page — motion that carries the price, not decoration. Named in the CSS as a Magic UI marquee pattern, reimplemented in pure CSS. Counterexample: Pangkas Senja v41 removes its gold marquee in v20 and preserves the information in static proof, the price ledger and booking summary. This is source-inspected, not render-verified in the current audit.",
+  "whenNotToUse": "Do not use for generic words, when moving copy is hard to read, when the same prices/promises are already visible elsewhere, or when motion adds no decision value. Pangkas Senja v41 records removal of its gold marquee in v20 after operator feedback that moving text was hard to read and its message unclear; the final page keeps static hero proof, a complete ledger and a live booking summary.",
+  "whenToUse": "Optional, only when a moving strip carries useful, current, price-led information that is not already legible in the hero, price ledger, or booking summary. A static hero-to-section handoff is valid; this pattern must earn its motion and repeat rate."
+}

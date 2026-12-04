@@ -1,1 +1,30 @@
-{"measurements":{"charCount":14,"charsText":"POTONG (6) + PRESISI. (8)","durationS":0.6,"ease":"power3.out","gsapVersion":"3.13.0","h1":"clamp(56px, 9vw, 128px) / 900 / uppercase, two lines","midFlightAt350msAfterDomContentLoaded":{"char0to4":"opacity 1.00, translateY 0px (done)","char13Last":"opacity 0.81, translateY 8.3px (still travelling)","chars5to13":"opacity 0.99 down to 0.81, translateY 0.3px up to 8.3px — a clean stagger gradient, not a block fade"},"splitDone":true,"staggerS":0.028,"status":"VERIFIED — rendered + driven locally in Chromium 2026-12-03 (Playwright, http://127.0.0.1), measured from the live DOM: per-character opacity + translateY sampled 350ms after load (mid-stagger) and at 1,250ms (all 14 at opacity 1)","yFromPx":44},"name":"splittext-character-reveal","prevents":"verdict #11 — the H1 that is bigger in pixels but quieter: a static H1 is read once and forgotten; per-character arrival makes the promise land one letter at a time, and it is the cheapest 'alive' jump in the stack (free SplitText since GSAP 3.13)","renders":{"1440":"data/patterns/renders/splittext-character-reveal-1440.png","390":"data/patterns/renders/splittext-character-reveal-390.png"},"sourceSite":"ADES-Muse v2.5 motion demo (local fixture)","sourceUrl":"local file: test/fixtures/v25-motion-demo/index.html (#hero-h1)","what":"The hero H1 ('POTONG / PRESISI.') split into 14 characters by GSAP SplitText (free since GSAP 3.13 — earlier versions were Club-only, so this pattern requires the vendored 3.13.0), each rising 44px and fading in with a 0.028s stagger. Measured mid-flight: at 350ms the first five characters are already settled while the last is still at opacity 0.81 / 8.3px — the stagger is real, not a block fade. At 1,250ms all 14 sit at opacity 1, transform identity. Under prefers-reduced-motion the characters render at their final state immediately (measured: all opacity 1, splitDone true, no animation).","whenNotToUse":"Do not split more than ~20 characters (the stagger outlasts the visitor's patience), do not use it on body copy or anything below the hero, and do not animate y from more than ~48px (characters visibly detach from the line). Never leave the H1 at opacity 0 without JS — the chars must be visible if the script fails.","whenToUse":"The hero H1 only, once per build. SplitText type 'chars', charsClass 'char', gsap.from y:44 opacity:0 duration 0.6 stagger 0.028 ease power3.out. The H1 must already be the promise pattern (hero-promise-h1) — SplitText animates the arrival, it does not fix weak copy."}
+{
+  "measurements": {
+    "charCount": 14,
+    "charsText": "POTONG (6) + PRESISI. (8)",
+    "durationS": 0.6,
+    "ease": "power3.out",
+    "gsapVersion": "3.13.0",
+    "h1": "clamp(56px, 9vw, 128px) / 900 / uppercase, two lines",
+    "midFlightAt350msAfterDomContentLoaded": {
+      "char0to4": "opacity 1.00, translateY 0px (done)",
+      "char13Last": "opacity 0.81, translateY 8.3px (still travelling)",
+      "chars5to13": "opacity 0.99 down to 0.81, translateY 0.3px up to 8.3px — a clean stagger gradient, not a block fade"
+    },
+    "splitDone": true,
+    "staggerS": 0.028,
+    "status": "VERIFIED — rendered + driven locally in Chromium 2026-12-03 (Playwright, http://127.0.0.1), measured from the live DOM: per-character opacity + translateY sampled 350ms after load (mid-stagger) and at 1,250ms (all 14 at opacity 1)",
+    "yFromPx": 44
+  },
+  "name": "splittext-character-reveal",
+  "prevents": "A secondary-heading entrance that adds a controlled final emphasis; it does not fix weak hero copy and should not be a default H1 treatment.",
+  "renders": {
+    "390": "data/patterns/renders/splittext-character-reveal-390.png",
+    "1440": "data/patterns/renders/splittext-character-reveal-1440.png"
+  },
+  "sourceSite": "ADES-Muse v2.5 local motion demo (original measurement) + Pangkas Senja v41 (placement counterexample)",
+  "sourceUrl": "local file: test/fixtures/v25-motion-demo/index.html (#hero-h1); Pangkas Senja v41: operator-supplied local HTML (2026-12-04; source-inspected, not render-verified); Pangkas Senja v41: operator-supplied local HTML (2026-12-04; source-inspected, not render-verified)",
+  "what": "The hero H1 ('POTONG / PRESISI.') split into 14 characters by GSAP SplitText (free since GSAP 3.13 — earlier versions were Club-only, so this pattern requires the vendored 3.13.0), each rising 44px and fading in with a 0.028s stagger. Measured mid-flight: at 350ms the first five characters are already settled while the last is still at opacity 0.81 / 8.3px — the stagger is real, not a block fade. At 1,250ms all 14 sit at opacity 1, transform identity. Under prefers-reduced-motion the characters render at their final state immediately (measured: all opacity 1, splitDone true, no animation). Pangkas Senja v41 places its short character entrance on the closing CTA H2 (#siap), not the hero H1. Its comments explain that splitting the H1 would damage the H1-wrap gate and inflate perceived-element count; the visible hero wordmark is handled separately. The original measurements in this record belong to the v2.5 demo and do not prove the CTA variant without a fresh render.",
+  "whenNotToUse": "Do not split the hero H1, body copy, long headings or multiple headings. Do not leave text hidden if JavaScript fails. Keep a semantic heading and visible no-JS fallback; avoid character-by-character motion when it harms line wrapping, screen-reader output or first paint.",
+  "whenToUse": "Optional: one short, secondary/closing CTA heading when the motion adds a purposeful final emphasis. Keep the main hero H1 plain, semantic and stable. The Pangkas Senja placement is source-inspected; render-measure the actual chosen implementation before claiming it verified."
+}

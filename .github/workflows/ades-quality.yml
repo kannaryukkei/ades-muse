@@ -7,9 +7,14 @@ on:
       - 'scripts/**'
       - 'schemas/**'
       - 'examples/roda-pagi/**'
+      - 'docs/**'
+      - 'data/**'
+      - 'gpt/**'
+      - 'ADES.md'
+      - 'README.md'
       - 'package.json'
       - 'package-lock.json'
-      - 'test/**''
+      - 'test/**'
       - '.github/workflows/ades-quality.yml'
   pull_request:
     branches: [main]
@@ -19,7 +24,7 @@ on:
       - 'examples/roda-pagi/**'
       - 'package.json'
       - 'package-lock.json'
-      - 'test/**''
+      - 'test/**'
       - '.github/workflows/ades-quality.yml'
   workflow_dispatch:
 
@@ -39,10 +44,10 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Run unit tests
-        run: npm test
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Run unit and rendered integration tests
+        run: npm test
       - name: QA Roda Pagi (contract + rendered site + commercial)
         run: npm run qa:roda-pagi
       - name: Upload Roda Pagi QA evidence

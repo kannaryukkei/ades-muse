@@ -1,1 +1,38 @@
-{"measurements":{"canvasPx":{"height":900,"width":1440},"contextType":"webgl2","drawingBufferPx":[1440,900],"fallbackImg":{"naturalWidthPx":1440,"src":"inline SVG data URI (navy-to-terracotta dusk gradient), a real <img> in the DOM underneath the canvas"},"fallbackVerified":{"reducedMotion":"canvas display none, fallback shown (measured)","webglDisabledChromiumArgs":"--disable-webgl --disable-webgl2 --disable-gpu: OGL init threw 'Cannot set properties of null (setting renderer)', canvas display none, fallback <img> visible with naturalWidth 1440 (measured)"},"globalName":"window.ogl (lowercase — the UMD bundle sets global.ogl, NOT global.OGL; using OGL.Renderer throws 'OGL is not defined')","oglReady":true,"shader":"fullscreen Triangle, fragment shader: navy-to-terracotta vertical gradient + amber radial glow + sin-wave banding + mouse-reactive uv distortion (uMouse), time uniform via gsap.ticker","status":"VERIFIED — rendered + driven locally in Chromium 2026-12-03 (Playwright, http://127.0.0.1): webgl2 context live, 1440x900 drawing buffer, fallback paths measured in three runs (WebGL-disabled, reduced-motion, file://)","version":"1.0.11 (Unlicense, UMD ogl.umd.js, 280,796 bytes)","worksFromFileUrl":true},"name":"ogl-shader-signature","prevents":"verdict #14 — 'hero weak visually' + 'doesn't feel alive': the hero is the first thing the owner scores, and a flat gradient hero is the AI-default look; one living shader plane behind the hero is the single WebGL moment the v2.5 research prescribes (OGL first, ~25KB, before ever reaching for Three.js)","renders":{"1440":"data/patterns/renders/ogl-shader-signature-1440.png","390":"data/patterns/renders/ogl-shader-signature-390.png"},"sourceSite":"ADES-Muse v2.5 motion demo (local fixture)","sourceUrl":"local file: test/fixtures/v25-motion-demo/index.html (#hero, #ogl-canvas)","what":"One WebGL signature per build, OGL first: a fullscreen shader plane behind the hero — a flowing navy-to-terracotta gradient with an amber glow that drifts with time and leans toward the pointer — rendered by OGL 1.0.11 (Unlicense, ~25KB) on a webgl2 context, 1,440×900 drawing buffer. The safety is the design: a real <img> sits underneath the canvas in the DOM, and every failure path was measured, not assumed — WebGL disabled: the canvas hides and the image shows; reduced motion: the canvas hides and the image shows; file:// open: OGL still runs (classic UMD script, no modules). One shader, one hero, nothing else on the page is WebGL.","whenNotToUse":"Do not use OGL where a real 3D scene is needed (no scene graph, no loaders — that is the Three.js pattern), do not put a shader behind body copy (readability dies), and do not use it without the <img> underneath — the fallback is not optional, it is the pattern. OGL is alpha, last updated Apr 2025, small community: if the UMD ever fails to load, the hero must still be the image.","whenToUse":"Exactly one hero per build, as the single WebGL moment: fullscreen Triangle + one fragment shader (gradient + glow + mouse), ~150 lines of GLSL, driven by gsap.ticker. QA must run the WebGL-disabled pass (canvas hidden, image visible) and the reduced-motion pass — a signature with no verified fallback fails the build."}
+{
+  "measurements": {
+    "canvasPx": {
+      "height": 900,
+      "width": 1440
+    },
+    "contextType": "webgl2",
+    "drawingBufferPx": [
+      1440,
+      900
+    ],
+    "fallbackImg": {
+      "naturalWidthPx": 1440,
+      "src": "inline SVG data URI (navy-to-terracotta dusk gradient), a real <img> in the DOM underneath the canvas"
+    },
+    "fallbackVerified": {
+      "reducedMotion": "canvas display none, fallback shown (measured)",
+      "webglDisabledChromiumArgs": "--disable-webgl --disable-webgl2 --disable-gpu: OGL init threw 'Cannot set properties of null (setting renderer)', canvas display none, fallback <img> visible with naturalWidth 1440 (measured)"
+    },
+    "globalName": "window.ogl (lowercase — the UMD bundle sets global.ogl, NOT global.OGL; using OGL.Renderer throws 'OGL is not defined')",
+    "oglReady": true,
+    "shader": "fullscreen Triangle, fragment shader: navy-to-terracotta vertical gradient + amber radial glow + sin-wave banding + mouse-reactive uv distortion (uMouse), time uniform via gsap.ticker",
+    "status": "VERIFIED — rendered + driven locally in Chromium 2026-12-03 (Playwright, http://127.0.0.1): webgl2 context live, 1440x900 drawing buffer, fallback paths measured in three runs (WebGL-disabled, reduced-motion, file://)",
+    "version": "1.0.11 (Unlicense, UMD ogl.umd.js, 280,796 bytes)",
+    "worksFromFileUrl": true
+  },
+  "name": "ogl-shader-signature",
+  "prevents": "A genuinely useful shader-based signature when the brief benefits from one; it is not a mandatory fix for a flat hero.",
+  "renders": {
+    "390": "data/patterns/renders/ogl-shader-signature-390.png",
+    "1440": "data/patterns/renders/ogl-shader-signature-1440.png"
+  },
+  "sourceSite": "ADES-Muse v2.5 local motion demo (original technique) + Pangkas Senja v41 (counterexample: removed in v17)",
+  "sourceUrl": "local file: test/fixtures/v25-motion-demo/index.html (#hero, #ogl-canvas); Pangkas Senja v41: operator-supplied local HTML (2026-12-04; source-inspected, not render-verified); Pangkas Senja v41: operator-supplied local HTML (2026-12-04; source-inspected, not render-verified)",
+  "what": "One WebGL signature per build, OGL first: a fullscreen shader plane behind the hero — a flowing navy-to-terracotta gradient with an amber glow that drifts with time and leans toward the pointer — rendered by OGL 1.0.11 (Unlicense, ~25KB) on a webgl2 context, 1,440×900 drawing buffer. The safety is the design: a real <img> sits underneath the canvas in the DOM, and every failure path was measured, not assumed — WebGL disabled: the canvas hides and the image shows; reduced motion: the canvas hides and the image shows; file:// open: OGL still runs (classic UMD script, no modules). One shader, one hero, nothing else on the page is WebGL. Counterexample: Pangkas Senja v41 explicitly removes OGL in v17; the final site has no WebGL signature. This is counter-evidence to treating a shader as a quality requirement, not proof that OGL is never useful.",
+  "whenNotToUse": "Do not use by default, behind body copy, where it adds no project-specific meaning, or without a real static-image fallback. Pangkas Senja v41 records OGL removal in v17; its 9/10 rating is USER-PROVIDED, not independent validation.",
+  "whenToUse": "Rare, optional signature treatment only when a shader materially expresses the approved concept and has a static-image fallback. The absence of WebGL is a valid design decision; do not use a shader to satisfy a motion or quality quota."
+}
