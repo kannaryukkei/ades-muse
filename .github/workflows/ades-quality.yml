@@ -18,7 +18,7 @@ on:
       - 'test/**'
       - '.github/workflows/ades-quality.yml'
   pull_request:
-    branches: [main]
+    branches: [main, 'feat/visual-contract-v2.7-task-led-motion']
     paths:
       - 'scripts/**'
       - 'schemas/**'
