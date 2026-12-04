@@ -10,6 +10,8 @@
 
 Pangkas Senja is a rare ADES artifact that contains both a finished design and a legible history of design judgement. Its comments record choices that were tried, rejected, and simplified after operator feedback. ADES should learn from those decisions, not merely imitate the final screenshot.
 
+**Implementation is not the benchmark.** The only `<h1>` in the source is visually hidden; the visible SENJA wordmark is a paragraph. That is a project-specific choice, not a semantic pattern to copy blindly. Keep a visible, meaningful semantic H1 in new work unless an explicit, tested design/accessibility decision justifies otherwise. The source is also a 2.27 MB single-file bundle with embedded fonts, eight images and four vendor scripts. Its own v39 comments tie late animation glitches to parsing a large base64 payload. Learn from the design decisions, not the monolithic delivery format.
+
 The site is a fictional barbershop demo. Its business identity, address, hours, prices, barber profiles, availability and booking confirmation are illustrative—not factual business intelligence. The footer identifies the photography as licensed illustration, not documentary photography of this business. The booking form explicitly remains a demo: it does not send or store data and has no real availability backend or WhatsApp handoff.
 
 ## What to learn from it
@@ -75,7 +77,7 @@ The final “Mata Barber” hero suggests a distinct pattern: a service photogra
 
 ## v2.6 compatibility gap — do not silently bypass
 
-The existing v2.6 contract/validator still requires a marquee-or-ticker hero handoff, persistent marquee/ticker motion, at least two named motion patterns including scrub and pin, and a bounded pin/WebGL/horizontal budget. The source inspected here removes the marquee and has three pin triggers in its JavaScript, while retaining selective scrub/pin motion. This means the benchmark is **not evidence of a clean v2.6 contract pass**.
+The existing v2.6 contract/validator still requires a marquee-or-ticker hero handoff, persistent marquee/ticker motion, at least two named motion patterns including scrub and pin, and a bounded pin/WebGL/horizontal budget. The source inspected here removes the marquee and has three pin triggers in its JavaScript, while retaining selective scrub/pin motion. This means the benchmark is **not evidence of a clean v2.6 contract pass**. The three source pin triggers are the desktop hero wordmark, the horizontal gallery and the process section; together they also exceed v2.6's maximum pin count of two. Their presence in a high-rated owner example does not justify raising that cap without measured rendered continuity and a versioned rule change.
 
 Do not fake a marquee, mislabel a static strip, or weaken the frozen v2.6 validator. Record the following for a versioned v2.7 design:
 - allow a deliberately static hero handoff and zero persistent motion when justified;
