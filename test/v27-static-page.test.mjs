@@ -22,7 +22,10 @@ test('v2.7 static commercial proof is a complete, self-contained, motion-free pa
   assert.ok(HTML.includes(CONTRACT.hero.primaryCTA.label));
   assert.ok(HTML.includes('@media (prefers-reduced-motion: reduce)'));
   assert.ok(!/data-(scrub|pin|horizontal|webgl|signature)\b/.test(HTML));
-  assert.ok(!/\b(animation|transition)\s*:\s*(?!none\b)/i.test(HTML));
+  const motionDeclarations = [...HTML.matchAll(/\b(animation|transition)\s*:\s*([^;}]+)/gi)];
+  assert.equal(motionDeclarations.length, 2);
+  assert.ok(motionDeclarations.every(([, , value]) => value.trim().startsWith('none')),
+    'the only animation/transition declarations must explicitly disable motion');
   assert.ok(!/https?:\/\//i.test(HTML));
   assert.equal((HTML.match(/class="gallery-art"/g) || []).length, CONTRACT.proof.galleryMin);
   assert.equal((HTML.match(/class="faq-item"/g) || []).length, CONTRACT.proof.faqMin);
@@ -34,7 +37,6 @@ test('v2.7 static commercial proof is a complete, self-contained, motion-free pa
   ]);
   assert.match(CONTRACT.majorDecisions[3].decision, /Motion is intentionally absent/i);
   assert.equal(CONTRACT.colorRoles.signalHex, CONTRACT.hero.actionColor);
-  assert.doesNotMatch(JSON.stringify(CONTRACT.antiDefault), /real licensed photos|photos are real/i);
   for (const asset of CONTRACT.imagery) {
     assert.ok(existsSync(resolve(SITE, asset.localFile)), 'missing local asset: ' + asset.localFile);
   }

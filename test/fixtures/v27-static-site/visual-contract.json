@@ -157,7 +157,7 @@
   ],
   "interactions": [
     {
-      "expectedBehaviour": "Service select (5 services, prices as briefed) shows a live price. Barber select (Bimo / Arka / Dimas / siapa saja). Name and date are required. A Monday date is rejected with a visible message ('Kami tutup hari Senin — pilih hari lain') and the hero's open/closed pill must agree with the form's decision. A same-day booking after 10.00 is confirmed for the NEXT open day, stated plainly in the confirmation. Empty submit shows a visible error panel listing every missing field. Valid submit shows a demo-only confirmation with service, barber, price, date and day-note, stating plainly that no data is sent or stored. No invented facts: hours exactly 09.00–20.00, Monday closed.",
+      "expectedBehaviour": "The service select (five services) updates the summary with the exact listed price. The barber select offers Bimo, Arka, Dimas or Siapa saja. Name and date are required. A Monday date is rejected with a visible message. The static weekly-hours line states Selasa–Minggu 09.00–20.00 and Senin tutup; the form rejects Monday rather than implying live availability. A same-day request after 10.00 is moved to the next open day and explained in the confirmation. Empty submit lists every missing field. Valid submit shows a demo-only confirmation with service, barber, price and date, stating that no data is sent or stored.",
       "name": "Booking form",
       "purpose": "Primary conversion: book one service for a day and show its price before the visitor commits.",
       "reducedMotion": "No motion in the form. Focus moves to the error panel on failed submit; focus moves to the confirmation on success."
@@ -263,14 +263,6 @@
         "background": "ink #16283D",
         "backgroundAsRendered": "#16283D solid",
         "pass": true,
-        "ratio": 14.95,
-        "size": "large (hero headline)",
-        "text": "white #FFFFFF"
-      },
-      {
-        "background": "ink #16283D",
-        "backgroundAsRendered": "#16283D solid",
-        "pass": true,
         "ratio": 5.03,
         "size": "normal",
         "text": "terra #E07A4F"
@@ -298,14 +290,6 @@
         "ratio": 4.78,
         "size": "normal",
         "text": "slateText #5A6B7F"
-      },
-      {
-        "background": "terra #E07A4F",
-        "backgroundAsRendered": "#E07A4F solid (CTA button)",
-        "pass": true,
-        "ratio": 5.03,
-        "size": "normal",
-        "text": "ink #16283D"
       },
       {
         "text": "terraLight #F09A6B",
@@ -357,14 +341,9 @@
         "role": "Secondary text on bone only (notes, captions). Never on ink."
       },
       {
-        "hex": "#FFFFFF",
-        "name": "white",
-        "role": "Hero headline text on the solid navy ink field."
-      },
-      {
         "hex": "#F09A6B",
         "name": "terraLight",
-        "role": "Light terracotta — text on navy ONLY (the SENIN — TUTUP row). Never on bone (1.93:1)."
+        "role": "Light terracotta text on dark ink/navy fields — eyebrow, step numbers, operating-hours note and footer note; 6.79:1 on ink and 5.33:1 on navy. Never use on bone."
       },
       {
         "name": "action",
@@ -383,7 +362,7 @@
     {
       "claim": "At 390px the hero re-composes (original illustration top band, ink copy panel below) with zero horizontal overflow and the evidence line plus primary CTA inside the first viewport.",
       "dimension": "responsive",
-      "passSignal": "qa-site 390px sweep: scrollWidth equals innerWidth and evidence + primary CTA are visible above the fold.",
+      "passSignal": "STATUS: NOT VERIFIED — pending the rendered 390×844 browser QA; pass when scrollWidth equals innerWidth and the evidence line plus primary CTA are visible above the fold.",
       "viewport": "390x844 mobile hero"
     },
     {
@@ -484,7 +463,7 @@
     "against": "Generic promises, invented testimonials and ratings, and stock-photo polish that makes every barbershop look the same.",
     "for": "Showing the service clearly through honest illustration, visible prices, named barbers and exact operating rules—without pretending a fictional business has documentary evidence.",
     "sourceTruth": "For this visitor task, trust comes from a clear offer, visible prices, named service choices and accurate operating rules—not unsupported claims or borrowed photographs.",
-    "sourceTruthEvidence": "INFERRED FROM THE VISITOR TASK AND THE FICTIONAL PROJECT BRIEF"
+    "sourceTruthEvidence": "INFERRED"
   },
   "text": {
     "maxWordsPerSection": 160
@@ -498,9 +477,9 @@
     "labelMinPx": 12,
     "scale": {
       "basePx": 17,
-      "display": "clamp(56px, 10vw, 120px)",
-      "h1": "clamp(40px, 7vw, 84px)",
-      "h2": "clamp(28px, 4vw, 40px)",
+      "display": "clamp(42px, 6.1vw, 82px)",
+      "h1": "clamp(42px, 6.1vw, 82px)",
+      "h2": "clamp(34px, 5vw, 58px)",
       "ratio": 1.25
     },
     "displayWeight": 900,
@@ -561,7 +540,6 @@
       "terra": "brand",
       "terraDeep": "brand",
       "slateText": "text",
-      "white": "text",
       "terraLight": "text",
       "action": "signal"
     },
