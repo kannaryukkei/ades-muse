@@ -1219,7 +1219,16 @@ function validateV2_3(c) {
       check('v2.3 motion.minHoverRules is an integer >= 10', Number.isInteger(m.minHoverRules) && m.minHoverRules >= 10);
       check('v2.3 motion.minTransitionRules is an integer >= 10', Number.isInteger(m.minTransitionRules) && m.minTransitionRules >= 10);
     } else {
-      if (m.springEasing !== undefined) check('v2.7 motion.springEasing is an array (empty allowed)', Array.isArray(m.springEasing));
+      if (m.springEasing !== undefined) {
+        const springRe = /^cubic-bezier\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)$/;
+        check('v2.7 motion.springEasing is an array when declared', Array.isArray(m.springEasing));
+        if (Array.isArray(m.springEasing)) m.springEasing.forEach((spring, index) => {
+          const match = isPlainObject(spring) && typeof spring.cubicBezier === 'string' ? spring.cubicBezier.match(springRe) : null;
+          check('v2.7 motion.springEasing[' + index + '] is a named spring with overshoot when declared',
+            isPlainObject(spring) && nonEmptyString(spring.name) && !!match && Number(match[2]) > 1,
+            'a declared spring requires a name and cubic-bezier whose second control value is > 1');
+        });
+      }
       if (m.persistentMotion !== undefined) check('v2.7 persistentMotion is a supported declaration', isPlainObject(m.persistentMotion) && ['marquee', 'ticker'].includes(m.persistentMotion.kind));
       if (m.statefulWidget !== undefined) check('v2.7 statefulWidget is a supported declaration', isPlainObject(m.statefulWidget) && ['option-grid', 'accordion', 'tabs'].includes(m.statefulWidget.kind));
       for (const field of ['minHoverRules', 'minTransitionRules']) {
@@ -2032,7 +2041,7 @@ function validateV2_7(c) {
     check('v2.7 none mode has no persistent motion', !persistent);
     check('v2.7 none mode uses no motion library', m?.library === 'none' && Array.isArray(m?.files) && m.files.length === 0);
     check('v2.7 none mode has no hero load-in, reveals or parallax', m?.heroLoadInMs === 0 && m?.revealCount === 0 && m?.parallaxPct === 0);
-    check('v2.7 none mode has no spring easing', Array.isArray(m?.springEasing) && m.springEasing.length === 0);
+    check('v2.7 none mode has no spring easing', m?.springEasing === undefined || (Array.isArray(m.springEasing) && m.springEasing.length === 0));
     check('v2.7 none mode disables Lenis and WebGL', m?.lenis?.enabled === false && m?.webgl?.library === 'none');
     check('v2.7 none mode disables CSS scroll-driven animation', m?.cssScrollDriven === false);
     check('v2.7 none mode has zero motion budgets', m?.budget?.maxPinnedSections === 0 && m?.budget?.maxWebGL === 0 && m?.budget?.maxHorizontalSections === 0 && m?.budget?.maxInteractionsPerSection === 0 && m?.budget?.maxSignatureElements === 0);
@@ -2046,15 +2055,12 @@ function validateV2_7(c) {
     }
   } else if (mode === 'selective') {
     const anyDeclared = patterns.length > 0 || vocab.length > 0 || interactions.length > 0 || signature || persistent
-      || (Array.isArray(m?.springEasing) && m.springEasing.length > 0)
       || (typeof m?.heroLoadInMs === 'number' && m.heroLoadInMs > 0)
       || (typeof m?.revealCount === 'number' && m.revealCount > 0)
       || (typeof m?.parallaxPct === 'number' && m.parallaxPct > 0)
       || (m?.lenis?.enabled === true)
       || (m?.webgl?.library && m.webgl.library !== 'none')
-      || (m?.cssScrollDriven === true)
-      || (typeof m?.minHoverRules === 'number' && m.minHoverRules > 0)
-      || (typeof m?.minTransitionRules === 'number' && m.minTransitionRules > 0);
+      || (m?.cssScrollDriven === true);
     check('v2.7 selective mode declares at least one motion technique', anyDeclared);
     if (handoff === 'marquee' || handoff === 'ticker') check('v2.7 animated hero handoff has matching persistent motion', persistent && m.persistentMotion.kind === handoff);
     if (interactions.length > 0) check('v2.7 selective interactions have a vocabulary', vocab.length > 0);
