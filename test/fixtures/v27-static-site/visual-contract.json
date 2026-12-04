@@ -25,7 +25,7 @@
   "feeling": "Hangat dan tenang seperti sore di Jogja — rapi tanpa ribet.",
   "hardestConstraint": "Create a distinctive Yogyakarta dusk identity with a compact, high-clarity hero and useful price-led sections, using original illustrations because the business is fictional; avoid unsupported claims, false documentary proof and motion that does not help a visitor task.",
   "hero": {
-    "desktopComposition": "Editorial-asymmetric: a navy ink copy field at roughly 58% width and an original barber-at-work SVG illustration at roughly 42%, separated by a deep-terracotta offset frame. The H1 carries three short customer promises; a static weekly-hours line, three checkable facts, two direct CTAs and a restrained from-price complete the first impression. The illustration is explicitly not documentary photography.",
+    "desktopComposition": "Editorial-asymmetric: a navy ink copy field at roughly 58% width and an original barber-at-work SVG illustration at roughly 42%, separated by a deep-terracotta offset frame. The H1 carries three short customer promises on one visual line each; a static weekly-hours line, three checkable facts, two direct CTAs and a restrained from-price complete the first impression. The illustration is explicitly not documentary photography.",
     "evidence": "Sejak 2019 · 4 kursi · 3 barber",
     "framing": "editorial-asymmetric",
     "maxElements": 14,
@@ -412,10 +412,10 @@
     {
       "name": "Di Dalam Kursi",
       "purpose": "Show the craft atmosphere through six original illustrations, clearly labelled as artwork rather than photos of a real shop.",
-      "visualIdea": "Six original vector illustrations show the chair, station, tools and finishing details as an editorial gallery. Each caption identifies the artwork as illustrative, not a photograph of the fictional shop.",
+      "visualIdea": "Six original vector artworks are presented as one asymmetric, captioned gallery; the section introduction states plainly that they are illustrations, not venue photographs.",
       "layoutPattern": "gallery",
       "kicker": "DI DALAM KURSI",
-      "sub": "Enam ilustrasi orisinal — gambaran suasana, bukan foto lokasi.",
+      "sub": "Enam ilustrasi orisinal — bukan foto lokasi usaha nyata.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 3,
       "minColumnBalance": 0.45
