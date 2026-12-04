@@ -1,0 +1,840 @@
+{
+  "schema_version": "1.0.0",
+  "title": "ADES Business Reference Knowledge Bank",
+  "status": "CORE_REFERENCE_RULES — not canonical rendered pattern records",
+  "audit_date": "2026-12-04",
+  "source_set": "20 business websites SITE-01…SITE-20; 18 usable at both viewports, one desktop-only, one blocked; 37/40 usable first-viewport capture pages.",
+  "purpose": "Reusable commercial, service-design, information-architecture, operational-trust and responsive-QA knowledge.",
+  "governance": {
+    "notVisualPatterns": "Generalized rules, not canonical data/patterns records. Canonical patterns require source-specific screenshots and measurements; interaction patterns require driven behavior evidence.",
+    "noConversionClaims": "No conversion uplift is inferred from screenshots or published website claims.",
+    "refreshDynamicFacts": "Prices, stock, hours, delivery, availability, policies, people and offers must be refreshed at use.",
+    "selectiveUse": "Select only rules relevant to the approved visitor task.",
+    "assetRights": "A source render does not grant rights to imagery, copy, fonts, brand assets or code.",
+    "confidenceMeaning": "Confidence refers to evidence strength, not sales impact."
+  },
+  "rules": [
+    {
+      "id": "BIZ-01",
+      "slug": "guided-service-intake",
+      "name": "Guided service intake: ask for evidence before a diagnosis",
+      "kind": "SERVICE_INTAKE",
+      "confidence": "HIGH_FOR_INFORMATION_ARCHITECTURE / FORM_BEHAVIOR_NOT_VERIFIED",
+      "sources": [
+        {
+          "site": "SITE-07",
+          "name": "Skip's Mobile Bike Repair",
+          "url": "https://www.skipsbikecompany.com/book/",
+          "evidenceScope": "render + text/DOM; no submission",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "When a service cannot quote accurately before seeing the issue, teach the customer what evidence to send before presenting a long form. Request observable material; do not ask customers to diagnose what they cannot know.",
+      "useWhen": [
+        [
+          "Repair, detailing, maintenance, installation and bespoke work where scope is uncertain."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "Fixed-price services that can be booked directly; unnecessary evidence or sensitive data."
+        ]
+      ],
+      "implementation": [
+        "Explain evidence → review → quote → approval → confirmed appointment.",
+        "Ask for 2–4 observable evidence items and explain why each helps.",
+        "Offer a 'not sure' path and a clear call/text fallback.",
+        "Define file types, sizes, count, consent, storage and retention.",
+        "Distinguish response time, completion time, quote and booking confirmation."
+      ],
+      "acceptance": [
+        "Customer understands what to send before upload.",
+        "Required/optional fields and upload constraints are accessible and validated.",
+        "'Not sure' is a genuine route; success explains next step without implying confirmed booking."
+      ],
+      "notVerified": [
+        [
+          "Form submission, validation, storage, privacy and operator response were NOT VERIFIED.",
+          "Visible price and 'usually same day' response are source claims observed 2026-12-04; refresh."
+        ]
+      ],
+      "doNotCopy": "Do not copy Skip's branding, copy, portrait, phone, prices, colors or form implementation."
+    },
+    {
+      "id": "BIZ-02",
+      "slug": "service-proposition-proof-strip",
+      "name": "Service proposition → operational explanation → two actions → relevant proof",
+      "kind": "SERVICE_HERO",
+      "confidence": "HIGH_FOR_FIRST_VIEW / METRICS_ARE_SOURCE_CLAIMS",
+      "sources": [
+        {
+          "site": "SITE-08",
+          "name": "Spoke Project",
+          "url": "https://spokeproject.org/",
+          "evidenceScope": "render + text/DOM; no booking",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "For a service with a clear offer and operational differentiator, explain the promise and delivery model before showing a few relevant proof points. Make booking and price research distinct.",
+      "useWhen": [
+        [
+          "A service has one clear proposition and visitors need booking plus pricing routes."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "Unverified statistics, multiple incompatible audiences, or oversized type that harms mobile."
+        ]
+      ],
+      "implementation": [
+        "State one specific promise and how/where service is delivered.",
+        "Make booking primary and pricing secondary.",
+        "Use only proof points that answer buyer questions; each needs source, owner and checked date."
+      ],
+      "acceptance": [
+        "At 390px proposition, service model and CTA remain clear without overflow.",
+        "Primary and secondary actions have distinct destinations.",
+        "Every metric has provenance; display type does not hide the CTA."
+      ],
+      "notVerified": [
+        [
+          "Spoke's metrics are business claims, not independently verified.",
+          "No booking/pricing action was submitted."
+        ]
+      ],
+      "doNotCopy": "Do not copy Spoke's headline, typeface, palette, proof values, service tiers or layout."
+    },
+    {
+      "id": "BIZ-03",
+      "slug": "menu-as-decision-interface",
+      "name": "A menu is a product decision interface, not a text dump",
+      "kind": "MENU_INFORMATION_ARCHITECTURE",
+      "confidence": "HIGH_FOR_MENU_CONTENT_AND_FIRST_VIEW",
+      "sources": [
+        {
+          "site": "SITE-04",
+          "name": "Flour Bakery + Cafe",
+          "url": "https://www.flourbakery.com/menu",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-06",
+          "name": "Campfire Cycling",
+          "url": "https://www.campfirecycling.com/bicycle-repair-center",
+          "evidenceScope": "desktop render only; mobile challenge",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "Structure menus and service lists around how customers compare choices. Keep name, useful description, attributes and applicable price together.",
+      "useWhen": [
+        [
+          "Food menus, product ranges, packages and repair/service lists with comparable options."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "One simple offer or catalogues better served by search/filter."
+        ]
+      ],
+      "implementation": [
+        "Group by customer-recognisable category/task.",
+        "Keep item description, dietary/technical attributes, price and exclusions adjacent.",
+        "Expose high-utility actions (ingredients, allergens, booking, parts) near the top."
+      ],
+      "acceptance": [
+        "Item, scope and price are clear without unexplained handoff.",
+        "Category links work by keyboard/touch.",
+        "Price context and exclusions remain attached."
+      ],
+      "notVerified": [
+        [
+          "Flour ordering/location-specific availability not tested.",
+          "Campfire mobile blocked; no mobile pattern claim."
+        ]
+      ],
+      "doNotCopy": "Do not copy Flour imagery, fonts, buttons, item names or prices."
+    },
+    {
+      "id": "BIZ-04",
+      "slug": "customer-context-product-matcher",
+      "name": "Let customers self-select by real-world constraints",
+      "kind": "PRODUCT_DISCOVERY",
+      "confidence": "MEDIUM / QUIZ_BEHAVIOR_NOT_VERIFIED",
+      "sources": [
+        {
+          "site": "SITE-09",
+          "name": "The Sill",
+          "url": "https://www.thesill.com/collections/live-plants",
+          "evidenceScope": "render + text/DOM; quiz not tested",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-10",
+          "name": "Bloomscape",
+          "url": "https://bloomscape.com/",
+          "evidenceScope": "render + product/shipping text",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-11",
+          "name": "Patch Plants",
+          "url": "https://www.patchplants.com/",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "Translate specialist attributes into customer-language questions or filters (environment, skill, budget, use). Visitors should not need internal taxonomy to choose.",
+      "useWhen": [
+        [
+          "Product choice depends on buyer environment, capability, constraints or intended use."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "Unreliable metadata, safety-sensitive claims without authority, or a simple filter is enough."
+        ]
+      ],
+      "implementation": [
+        "Ask only questions that change the result.",
+        "Map answers to actual product attributes and explain fit.",
+        "Allow browse-without-quiz and editable answers.",
+        "Source-check safety/care claims; keep chat UI clear of the main CTA."
+      ],
+      "acceptance": [
+        "Each question maps to testable product data.",
+        "Visitors can see why results fit and change answers.",
+        "Safety/care/shipping claims are sourced and dated.",
+        "Keyboard/touch works and browsing without quiz is possible."
+      ],
+      "notVerified": [
+        [
+          "The Sill quiz not completed; recommendation logic NOT_VERIFIED.",
+          "Floating chat overlap needs bounding-box retest.",
+          "Bloomscape/Patch quiz behavior not tested."
+        ]
+      ],
+      "doNotCopy": "Do not copy product names, images, brand voice, categories or exact quiz questions."
+    },
+    {
+      "id": "BIZ-05",
+      "slug": "editorial-story-to-product-rail",
+      "name": "Follow brand story with a decision-ready product/availability rail",
+      "kind": "MERCHANDISING",
+      "confidence": "MEDIUM / TRANSACTION_NOT_VERIFIED",
+      "sources": [
+        {
+          "site": "SITE-02",
+          "name": "Poilâne",
+          "url": "https://www.poilane.com/en/pages/home",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-09",
+          "name": "The Sill",
+          "url": "https://www.thesill.com/collections/live-plants",
+          "evidenceScope": "render + text/DOM; quiz not tested",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "Connect editorial story quickly to named products with current price, variant, availability and valid next action.",
+      "useWhen": [
+        [
+          "Craft/provenance matters but the visitor also has purchase intent."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "Inventory is volatile and cards cannot stay accurate; page is purely editorial."
+        ]
+      ],
+      "implementation": [
+        "Attach price, variant and stock state to each item.",
+        "Provide real product destinations.",
+        "Give sold-out items an alternative/restock route or clear state.",
+        "Show shipping restrictions before checkout."
+      ],
+      "acceptance": [
+        "Cards map to current products/variants.",
+        "Price/stock/shipping share a source of truth.",
+        "Unavailable items have truthful next step.",
+        "Mobile rail is navigable without page overflow."
+      ],
+      "notVerified": [
+        [
+          "No checkout, inventory feed or restock behavior tested.",
+          "Poilâne delivery status is dynamic."
+        ]
+      ],
+      "doNotCopy": "Do not copy Poilâne's bread imagery, product names, story or visual identity."
+    },
+    {
+      "id": "BIZ-06",
+      "slug": "local-visit-planner",
+      "name": "Treat location pages as visit planners",
+      "kind": "LOCAL_BUSINESS_INFORMATION_ARCHITECTURE",
+      "confidence": "HIGH_FOR_PUBLISHED_CONTENT / INTERACTIONS_NOT_TESTED",
+      "sources": [
+        {
+          "site": "SITE-01",
+          "name": "Tartine Bakery",
+          "url": "https://tartinebakery.com/san-francisco/bakery",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-03",
+          "name": "Levain Bakery — NoHo",
+          "url": "https://levainbakery.com/pages/noho",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-14",
+          "name": "Roots Steakhouse — Princeton",
+          "url": "https://rootssteakhouse.com/locations-hours/princeton/",
+          "evidenceScope": "render + menu text",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-16",
+          "name": "Dishoom Kensington",
+          "url": "https://www.dishoom.com/kensington/",
+          "evidenceScope": "render + visit/FAQ/menu text",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "A location page should answer where, when, what's available, how to arrive and what to do next. Keep walk-in visits distinct from pickup, delivery and booking.",
+      "useWhen": [
+        [
+          "Physical location, walk-in, service area or on-site logistics matter."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "Remote-only business with no location-dependent customer task."
+        ]
+      ],
+      "implementation": [
+        "Show correct address, hours and contact.",
+        "Separate visit, menu/service, reservation, pickup, delivery and events.",
+        "Add local context only when verified and useful.",
+        "Name the live menu/order source when daily availability changes."
+      ],
+      "acceptance": [
+        "Location data maps to correct branch.",
+        "Visitors distinguish each intent.",
+        "Mobile exposes directions/hours clearly.",
+        "Dynamic hours are dated and sourced."
+      ],
+      "notVerified": [
+        [
+          "No booking, order or directions interaction was completed.",
+          "Hours and seasonal operations change."
+        ]
+      ],
+      "doNotCopy": "Never copy another business's location, map, hours or neighborhood claim."
+    },
+    {
+      "id": "BIZ-07",
+      "slug": "fulfilment-promise-matrix",
+      "name": "Make delivery/fulfilment promises operationally complete",
+      "kind": "FULFILMENT_POLICY",
+      "confidence": "HIGH_FOR_CONTENT_REQUIREMENTS / CHECKOUT_NOT_TESTED",
+      "sources": [
+        {
+          "site": "SITE-02",
+          "name": "Poilâne",
+          "url": "https://www.poilane.com/en/pages/home",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-10",
+          "name": "Bloomscape",
+          "url": "https://bloomscape.com/",
+          "evidenceScope": "render + product/shipping text",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-12",
+          "name": "Grace & Thorn",
+          "url": "https://graceandthorn.com/",
+          "evidenceScope": "render + shipping/FAQ text",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "A delivery promise is a full tuple: destination eligibility, cutoff, delivery date/window, fee, product restrictions and exception policy.",
+      "useWhen": [
+        [
+          "E-commerce, floristry, food or time-bound fulfilment."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "No delivery service exists."
+        ]
+      ],
+      "implementation": [
+        "Define zone/postcode and cutoff day/timezone.",
+        "Show date/window, fee and restrictions before commitment.",
+        "Keep product, policy, FAQ, cart and checkout aligned.",
+        "State when service is unavailable."
+      ],
+      "acceptance": [
+        "Same order receives same fee/window across pages.",
+        "Exclusions appear before payment.",
+        "Every promise has owner/source/date.",
+        "Unavailable routes are explicit."
+      ],
+      "notVerified": [
+        [
+          "No checkout/postcode calculation executed.",
+          "Grace & Thorn's page/FAQ cutoff mismatch needs reconciliation."
+        ]
+      ],
+      "doNotCopy": "Do not copy delivery zones, cutoffs, fees or guarantees."
+    },
+    {
+      "id": "BIZ-08",
+      "slug": "price-context-integrity",
+      "name": "Never display or compare a price without its context",
+      "kind": "COMMERCIAL_DATA_QUALITY",
+      "confidence": "HIGH",
+      "sources": [
+        {
+          "site": "SITE-14",
+          "name": "Roots Steakhouse — Princeton",
+          "url": "https://rootssteakhouse.com/locations-hours/princeton/",
+          "evidenceScope": "render + menu text",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-18",
+          "name": "Oasi Eco Boutique Hotel",
+          "url": "https://www.oasihotel.eu/rooms",
+          "evidenceScope": "render + policy text; overflow signal unconfirmed",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-19",
+          "name": "Château Le Tour",
+          "url": "https://www.chateauletour.com/en/bed-and-breakfast/",
+          "evidenceScope": "render + room/price text",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-20",
+          "name": "The Smithfield Inn",
+          "url": "https://smithfieldinn.net/stay/",
+          "evidenceScope": "render + rate text",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "A price belongs to an item/variant, unit, period, date, location, occupancy, channel, inclusions, fees and conditions. Different numbers are not contradictory until context matches.",
+      "useWhen": [
+        [
+          "Menus, services, packages, room rates, subscriptions and seasonal pricing."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "A value has no current source or cannot be represented accurately."
+        ]
+      ],
+      "implementation": [
+        "Model price context as structured data.",
+        "Label from/average/per-person/per-night and weekday/weekend accurately.",
+        "Show what's included and extra.",
+        "Compare like with like before reporting discrepancy."
+      ],
+      "acceptance": [
+        "Each price maps to active item/rate and dated source.",
+        "Variant, currency, unit, period and exclusions are visible.",
+        "Hero/list/summary/checkout reconcile.",
+        "QA compares context fields before flagging amounts."
+      ],
+      "notVerified": [
+        [
+          "No hotel inventory, booking or checkout tested."
+        ]
+      ],
+      "doNotCopy": "Never import reference prices as client content."
+    },
+    {
+      "id": "BIZ-09",
+      "slug": "small-hospitality-offer-stack",
+      "name": "Make the room offer understandable before asking for a booking",
+      "kind": "HOSPITALITY_COMMERCE",
+      "confidence": "HIGH_FOR_FIRST_VIEW / RATE_ENGINE_NOT_TESTED",
+      "sources": [
+        {
+          "site": "SITE-18",
+          "name": "Oasi Eco Boutique Hotel",
+          "url": "https://www.oasihotel.eu/rooms",
+          "evidenceScope": "render + policy text; overflow signal unconfirmed",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-19",
+          "name": "Château Le Tour",
+          "url": "https://www.chateauletour.com/en/bed-and-breakfast/",
+          "evidenceScope": "render + room/price text",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-20",
+          "name": "The Smithfield Inn",
+          "url": "https://smithfieldinn.net/stay/",
+          "evidenceScope": "render + rate text",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "Sequence accommodation choice: place/property → room fit → occupancy/inclusions → rate/cancellation → real availability/booking.",
+      "useWhen": [
+        [
+          "Hotels, guesthouses, retreats, B&Bs or rentals with room/rate variants."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "No meaningful room/rate variants."
+        ]
+      ],
+      "implementation": [
+        "Use rights-cleared property photography.",
+        "Differentiate rooms by capacity, bed, size, view, access and fit.",
+        "Attach rate to occupancy/date/plan/tax/inclusion.",
+        "Place cancellation/payment next to rate.",
+        "Label inquiry as inquiry without a live booking engine."
+      ],
+      "acceptance": [
+        "Visitor compares fit/inclusions before payment.",
+        "Average/from is not a guaranteed rate.",
+        "Cancellation/payment visible before commitment.",
+        "Mobile rate/booking clear with no unexplained overflow."
+      ],
+      "notVerified": [
+        [
+          "No live date-specific inventory or booking tested."
+        ]
+      ],
+      "doNotCopy": "Do not copy room photos, names, rates or destination story."
+    },
+    {
+      "id": "BIZ-10",
+      "slug": "operational-expectation-disclosure",
+      "name": "Put lead times, wait times and limits beside the decision",
+      "kind": "OPERATIONS_AND_TRUST",
+      "confidence": "HIGH_FOR_INFORMATION_PRINCIPLE",
+      "sources": [
+        {
+          "site": "SITE-01",
+          "name": "Tartine Bakery",
+          "url": "https://tartinebakery.com/san-francisco/bakery",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-07",
+          "name": "Skip's Mobile Bike Repair",
+          "url": "https://www.skipsbikecompany.com/book/",
+          "evidenceScope": "render + text/DOM; no submission",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-16",
+          "name": "Dishoom Kensington",
+          "url": "https://www.dishoom.com/kensington/",
+          "evidenceScope": "render + visit/FAQ/menu text",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "Disclose operational reality before commitment: lead time, response time, queue, prep time, capacity, service area and exceptions.",
+      "useWhen": [
+        [
+          "Made-to-order, booking, repair, catering, queues and seasonal services."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "Operator cannot maintain the statement or no meaningful estimate exists."
+        ]
+      ],
+      "implementation": [
+        "State trigger, duration, timezone and exceptions.",
+        "Separate response from completion and quote from confirmation.",
+        "Use live status only with a reliable data source.",
+        "Explain what happens when promise cannot be met."
+      ],
+      "acceptance": [
+        "Every SLA has owner/source.",
+        "An estimate is not presented as guarantee.",
+        "Capacity limits are near CTA.",
+        "Dynamic status cannot remain stale."
+      ],
+      "notVerified": [
+        [
+          "Queue, staff capacity and response performance were not independently tested."
+        ]
+      ],
+      "doNotCopy": "Do not reuse reference lead times or wait estimates as client promises."
+    },
+    {
+      "id": "BIZ-11",
+      "slug": "specific-proof-over-generic-claims",
+      "name": "Use attributable evidence instead of generic superiority claims",
+      "kind": "TRUST_AND_PROOF",
+      "confidence": "HIGH_FOR_CONTENT_STRATEGY",
+      "sources": [
+        {
+          "site": "SITE-05",
+          "name": "Angry Catfish Bicycle Shop + Coffee Bar",
+          "url": "https://www.angrycatfishbicycle.com/",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-07",
+          "name": "Skip's Mobile Bike Repair",
+          "url": "https://www.skipsbikecompany.com/book/",
+          "evidenceScope": "render + text/DOM; no submission",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-15",
+          "name": "Dellarocco's of Brooklyn",
+          "url": "https://www.dellaroccospizza.com/",
+          "evidenceScope": "render; mobile overflow visibly confirmed",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-16",
+          "name": "Dishoom Kensington",
+          "url": "https://www.dishoom.com/kensington/",
+          "evidenceScope": "render + visit/FAQ/menu text",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "Trust comes from proof visitors can understand and verify: named people, real process, inclusions, sourceable metrics, actual hours and honest limits.",
+      "useWhen": [
+        [
+          "Expertise, risk, price or service trust changes the purchase decision."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "Evidence is unauthorised, stale, irrelevant or unsupported."
+        ]
+      ],
+      "implementation": [
+        "Ask for proof before inventing badges/counters.",
+        "Name who performs work and what is included.",
+        "Attribute metrics, credentials and reviews.",
+        "Separate client-supplied claims from independent verification."
+      ],
+      "acceptance": [
+        "Every metric/person/credential/testimonial has source and permission.",
+        "Stock images never imply real staff/customer/premises/results.",
+        "Claim strength does not exceed evidence."
+      ],
+      "notVerified": [
+        [
+          "No person, qualification, testimonial or credential independently verified."
+        ]
+      ],
+      "doNotCopy": "Never reuse source names, portraits, reviews, claims or photos."
+    },
+    {
+      "id": "BIZ-12",
+      "slug": "editorial-story-with-task-navigation",
+      "name": "Let brand story coexist with obvious customer tasks",
+      "kind": "EDITORIAL_INFORMATION_ARCHITECTURE",
+      "confidence": "HIGH_FOR_INFORMATION_ARCHITECTURE",
+      "sources": [
+        {
+          "site": "SITE-01",
+          "name": "Tartine Bakery",
+          "url": "https://tartinebakery.com/san-francisco/bakery",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-02",
+          "name": "Poilâne",
+          "url": "https://www.poilane.com/en/pages/home",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-16",
+          "name": "Dishoom Kensington",
+          "url": "https://www.dishoom.com/kensington/",
+          "evidenceScope": "render + visit/FAQ/menu text",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "Storytelling fails when it hides menu, location, offer or booking; it can coexist with task-first navigation.",
+      "useWhen": [
+        [
+          "Founder, craft, history, place or point of view explains value."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "An urgent task would be delayed by story-first experience."
+        ]
+      ],
+      "implementation": [
+        "Use task-oriented navigation.",
+        "Connect story to offer/menu/booking early.",
+        "Place operational proof near offer.",
+        "Provide short paths for returning visitors."
+      ],
+      "acceptance": [
+        "First-time visitor identifies offer and main task without reading everything.",
+        "Returning visitor reaches price/menu/book/location through clear nav.",
+        "Mobile task paths remain discoverable."
+      ],
+      "notVerified": [
+        [
+          "Navigation click-through and conversion not measured."
+        ]
+      ],
+      "doNotCopy": "Do not copy source story, wording, photos or art direction."
+    },
+    {
+      "id": "BIZ-13",
+      "slug": "overlay-interference-check",
+      "name": "Treat consent, promotions and chat overlays as first-view QA states",
+      "kind": "ANTI_PATTERN_AND_QA",
+      "confidence": "HIGH_FOR_OBSERVED_INTERFERENCE",
+      "sources": [
+        {
+          "site": "SITE-03",
+          "name": "Levain Bakery — NoHo",
+          "url": "https://levainbakery.com/pages/noho",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-05",
+          "name": "Angry Catfish Bicycle Shop + Coffee Bar",
+          "url": "https://www.angrycatfishbicycle.com/",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-10",
+          "name": "Bloomscape",
+          "url": "https://bloomscape.com/",
+          "evidenceScope": "render + product/shipping text",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-11",
+          "name": "Patch Plants",
+          "url": "https://www.patchplants.com/",
+          "evidenceScope": "render + text/DOM",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-12",
+          "name": "Grace & Thorn",
+          "url": "https://graceandthorn.com/",
+          "evidenceScope": "render + shipping/FAQ text",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-16",
+          "name": "Dishoom Kensington",
+          "url": "https://www.dishoom.com/kensington/",
+          "evidenceScope": "render + visit/FAQ/menu text",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "An overlay can become the actual first screen. Evaluate what visitors see, not the page after assuming a modal disappears.",
+      "useWhen": [
+        [
+          "Consent, signup, sale, sticky banner, modal or floating chat is present."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "Do not add interruption UI for decoration."
+        ]
+      ],
+      "implementation": [
+        "Test initial and consent-safe states.",
+        "Do not obscure H1, price, primary CTA or focus.",
+        "Provide clear close/reject controls.",
+        "Keep floating chat clear of primary controls."
+      ],
+      "acceptance": [
+        "At 390px offer and main action remain understandable.",
+        "Consent choice is accessible and non-deceptive.",
+        "Focus/close behavior is correct.",
+        "Offer remains clear after dismissal."
+      ],
+      "notVerified": [
+        [
+          "Keyboard/dismiss/persistence behavior not tested; screenshots show initial states."
+        ]
+      ],
+      "doNotCopy": "These are interference examples, not patterns to imitate."
+    },
+    {
+      "id": "BIZ-14",
+      "slug": "responsive-overflow-proofing",
+      "name": "Treat horizontal overflow as measurable defect, not visual hunch",
+      "kind": "RESPONSIVE_ANTI_PATTERN",
+      "confidence": "HIGH_FOR_DELLAROCCO / SIGNAL_ONLY_FOR_OASI",
+      "sources": [
+        {
+          "site": "SITE-15",
+          "name": "Dellarocco's of Brooklyn",
+          "url": "https://www.dellaroccospizza.com/",
+          "evidenceScope": "render; mobile overflow visibly confirmed",
+          "evidenceFile": "business-site-evidence-index.json"
+        },
+        {
+          "site": "SITE-18",
+          "name": "Oasi Eco Boutique Hotel",
+          "url": "https://www.oasihotel.eu/rooms",
+          "evidenceScope": "render + policy text; overflow signal unconfirmed",
+          "evidenceFile": "business-site-evidence-index.json"
+        }
+      ],
+      "principle": "Measure document scrollWidth against viewport and identify the offending node before patching; a page-level flag alone does not prove cause.",
+      "useWhen": [
+        [
+          "All responsive sites, especially oversized type, fixed controls, absolute positioning, carousels and embeds."
+        ]
+      ],
+      "avoidWhen": [
+        [
+          "Do not hide body overflow globally; it may conceal clipped content and focus."
+        ]
+      ],
+      "implementation": [
+        "Measure at 320/360/390/768/1024/1440/1920.",
+        "Inspect H1, controls, nav, media, tables, floating widgets and transforms.",
+        "Fix with responsive type, max-width, min-width:0, wrapping or component-specific rules."
+      ],
+      "acceptance": [
+        "No unexplained page overflow at target widths.",
+        "Text/control bounds remain visible and focusable.",
+        "Fix does not clip focus/menu or intended scroll containers.",
+        "Intentional carousels documented separately."
+      ],
+      "notVerified": [
+        [
+          "Dellarocco clipping/page overflow confirmed but exact node not isolated.",
+          "Oasi overflow is DOM signal only; screenshot does not confirm visible clipping."
+        ]
+      ],
+      "doNotCopy": "Do not apply global overflow:hidden or call Oasi a confirmed visual defect."
+    }
+  ]
+}

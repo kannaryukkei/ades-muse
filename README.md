@@ -71,8 +71,8 @@ docs/reference-library.md              — original 20 business-site notes (2026
 docs/reference-intelligence/business-site-deep-audit-2026-12-04.md — current 20-site commercial/IA audit with corrections and explicit NOT VERIFIED boundaries
 docs/reference-intelligence/business-site-render-review-2026-12-04.md — 37/40 usable desktop/mobile page captures with visual observations, blockers, defects and candidate lessons
 docs/reference-intelligence/business-site-evidence-index.json — machine-readable SITE-01…SITE-20 records joining commercial, visual, capture and pattern-promotion evidence
-docs/reference-intelligence/business-site-evidence-index.json — machine-readable SITE-01…SITE-20 catalogue joining commercial, visual, capture and promotion evidence
 docs/reference-intelligence/resource-catalogue.md + .json — all 80 original IN resource names audited and classified; reference catalogue, not 80 dependencies
+docs/reference-intelligence/business-pattern-knowledge.md + .json — 14 reusable business-design and QA rules extracted from the 20-site evidence
 docs/reference-intelligence/operating-rules.md — evidence classes, Core promotion criteria and project-use rules
 docs/reference-intelligence/business-site-render-manifest-2026-12-04.json — 20 representative public routes for the 1440px/390px render pass
 scripts/capture-business-reference-set.mjs — runs the 20-site capture in bounded batches of five; output under `artifacts/business-reference-render/2026-12-04/`

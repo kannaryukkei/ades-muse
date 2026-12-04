@@ -84,3 +84,10 @@ node scripts/capture-business-reference-set.mjs
 The runner processes the 20 public routes in groups of five using `scripts/reference-inspector.mjs --render`. It captures 1440×1000 and 390×844, screenshots, DOM-derived page facts and rule-based pattern observations. Output is under `artifacts/business-reference-render/2026-12-04/`.
 
 This snapshot does not submit forms, bookings, payments or checkouts; it does not test every route/state, establish rights to any media, or prove accessibility conformance. A challenge/interstitial, HTTP error or inaccessible route remains NOT VERIFIED. Before a site becomes a visual pattern source, a human must inspect the actual screenshots and relevant source/interaction evidence. The capture runner never auto-generates STEAL / AVOID / BAN or promotes patterns. The first completed visual review is `business-site-render-review-2026-12-04.md`; it records every site, viewport result, overlay/challenge state, actual first-screen observations, two mobile overflow findings and a pending pattern-candidate list. Use this as the human-reviewed interpretation layer for the run artifact.
+
+
+## Business-pattern knowledge bank
+
+`business-pattern-knowledge.md` and `.json` contain 14 generalized business-design rules extracted from the 20-site evidence set. They cover service intake, service propositions, menus, product matching, merchandising, location visits, fulfilment, pricing context, hospitality offers, operations, trust, editorial navigation, overlays and responsive overflow. Select only rules relevant to the approved task and translate acceptance tests into client QA where practical.
+
+These are **CORE REFERENCE RULES**, not canonical render-measured data/patterns records. They grant no asset rights, prove no conversion performance and do not bypass source-specific pattern verification.

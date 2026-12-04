@@ -25,6 +25,7 @@ Use `docs/benchmarks/pangkas-senja-v41.md` as an owner-rated (9/10 USER-PROVIDED
 ## Commercial reference cross-check (optional, evidence-bounded)
 
 When the project has a comparable service, menu, product, location, booking or policy decision, select only the relevant examples from `docs/reference-intelligence/business-site-deep-audit-2026-12-04.md`. Compare offer clarity, price/variant context, visitor self-selection, operational promises, trust evidence, local visit planning and external handoffs. Cite the exact source page and checked date in the critique. These 20 sites were inspected as text/DOM sources, not rendered for this audit: do not use them to score visual hierarchy, warmth, responsive composition or animation. Refresh dynamic facts before treating them as current. In particular, compare like with like (lunch vs dinner, room class, size/variant, delivery zone, labour vs parts); do not flag context-specific differences as contradictions. The 80-resource catalogue is for selecting tools/assets, not benchmarking the candidate's visual quality.
+Use `docs/reference-intelligence/business-pattern-knowledge.md` as a checklist of possible commercial/UX decisions. Select only rules relevant to the brief; critique whether the candidate supports the equivalent customer decision and meets the acceptance tests. Do not treat a BIZ rule as a measured visual pattern or proven conversion effect.
 
 ## How to use the result
 
