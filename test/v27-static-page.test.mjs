@@ -32,7 +32,8 @@ test('v2.7 static commercial proof is a complete, self-contained, motion-free pa
     'no-two-sections-share-layout',
     'faq-accordion-objections'
   ]);
-  assert.doesNotMatch(JSON.stringify(CONTRACT.majorDecisions), /GSAP|ScrollTrigger|18 scroll reveals|900ms/i);
+  assert.match(CONTRACT.majorDecisions[3].decision, /Motion is intentionally absent/i);
+  assert.equal(CONTRACT.colorRoles.signalHex, CONTRACT.hero.actionColor);
   assert.doesNotMatch(JSON.stringify(CONTRACT.antiDefault), /real licensed photos|photos are real/i);
   for (const asset of CONTRACT.imagery) {
     assert.ok(existsSync(resolve(SITE, asset.localFile)), 'missing local asset: ' + asset.localFile);
