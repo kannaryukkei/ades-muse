@@ -2,7 +2,7 @@ name: ADES quality
 
 on:
   push:
-    branches: [main, 'experiment/**']
+    branches: [main]
     paths:
       - 'scripts/**'
       - 'schemas/**'
