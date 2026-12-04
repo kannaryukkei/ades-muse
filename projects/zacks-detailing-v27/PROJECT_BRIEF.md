@@ -1,6 +1,6 @@
 # ADES Project Brief — Zacks Detailing (v2.7 experiment)
 
-**Status:** REVIEW_REQUIRED — brief draft only; no Visual Contract or site build is approved yet.  
+**Status:** BUILD_IMPLEMENTED — Visual Contract v2.7 approved; prototype implemented; rendered QA and production release remain pending.  
 **Purpose:** Test ADES v2.7 on a real local-service context that differs from the frozen Roda Pagi and the barbershop benchmarks. This is a concept/QA build until the operator verifies the outstanding business facts.  
 **Evidence labels:** USER-PROVIDED / INFERRED / NOT VERIFIED. No unverified item may appear as a business claim on the site.
 
@@ -12,10 +12,10 @@
 - **Project entry:** `new_build`
 - **Website repository:** `kannaryukkei/ades-muse`, branch `experiment/zacks-detailing-v27`, project folder `projects/zacks-detailing-v27/`
 - **Existing website:** NOT VERIFIED / URL not supplied
-- **Current stage:** Step 4 — Visual Contract v2.7 review; brief and reference selection are prepared; design contract is awaiting operator approval
-- **Overall status:** `REVIEW_REQUIRED`
-- **Last verified state:** PR #27 head `99cbad1`; Core quality workflow passed on 2026-12-04. ARUS integration itself was skipped because its credential was absent.
-- **Next action:** Operator approves/corrects the Visual Contract v2.7. No site build begins before that gate.
+- **Current stage:** Step 5 — implementation and QA of the approved Visual Contract v2.7 prototype
+- **Overall status:** `BUILD_IMPLEMENTED / QA_PENDING`
+- **Last verified state:** Visual Contract approved on 2026-12-05. Project page and five original SVG concepts are committed to `experiment/zacks-detailing-v27`. Draft PR #28 currently targets `main` temporarily for its quality run; it will be retargeted to PR #27's v2.7 foundation branch after checks. An earlier run exposed a duplicate declaration in the new test file; that declaration has been removed and the latest head is awaiting its check result.
+- **Next action:** Complete unit, rendered-site and commercial QA; fix measured defects. No merge, live booking, deployment or public release is authorized.
 
 ## 2. Business and audience
 
@@ -43,12 +43,12 @@
 
 ## 5. Scope
 
-**Proposed first build:** One responsive landing page, designed as a concept/QA build, with:
-- A distinctive service-led hero explaining home detailing.
-- A clear service/package comparison only to the level supported by verified facts.
-- A guided inquiry path that teaches the customer what information helps the team assess the request.
-- A process explanation with explicit “request received” versus “booking confirmed” boundaries.
-- Service-area explanation, FAQ and contact handoff only after the facts and destination are confirmed.
+**Implemented prototype:** One responsive Indonesian landing page, designed as a concept/QA build, with:
+- A distinctive editorial hero with original motorcycle concept artwork and a static factual service-area proof strip.
+- A two-option package-interest selector for Motor Express / Motor Signature / Belum yakin; no invented prices or inclusions.
+- A three-step context guide, four captioned conceptual surface studies, city coverage note and five FAQs.
+- A local-only briefing form with visible validation and an explicitly labelled preview; selection carries into the form.
+- Clear “preview only / not sent” language. No real contact handoff or booking confirmation.
 
 **Out of scope until separately authorised:** backend, real booking/availability, payment, customer accounts, photo storage, WhatsApp integration, analytics, deployment and public release.
 
@@ -67,10 +67,10 @@
 ## 6. Brand and assets
 
 - **Name:** Zacks Detailing (USER-PROVIDED).
-- **Logo, palette, typefaces:** No approved source supplied; do not invent or imply an existing identity.
+- **Logo, palette, typefaces:** No existing approved identity supplied. The `Surface Trace` palette and type treatment are an approved prototype art direction only, not a claim about the business's existing brand.
 - **Voice direction (INFERRED):** Technically confident, clear and practical; explain value without unsupported superlatives.
-- **Photography:** No approved Zacks photo set supplied. Do not present generated imagery or generic stock imagery as photographs of Zacks work.
-- **Asset rule:** Every shipped asset needs source, rights, local path and load evidence. No assets are approved yet.
+- **Photography:** No approved Zacks photo set supplied. The prototype uses only original conceptual SVG illustrations, explicitly labelled as not documentary evidence of Zacks work.
+- **Asset rule:** Every shipped asset needs source, rights, local path and load evidence. Source and local paths are recorded below; browser load evidence is pending rendered QA.
 
 ## 7. Constraints
 
@@ -84,7 +84,11 @@
 
 | Asset | Source | Rights / licence | Local file | Load evidence |
 |---|---|---|---|---|
-| None approved | — | — | — | — |
+| Motorcycle blueprint hero | Original SVG created for this prototype by ADES builder | Original project artwork; no third-party content; not documentary evidence | `assets/zacks-motorcycle-blueprint.svg` | Path verified; browser loading pending |
+| Panel study | Original SVG created for this prototype by ADES builder | Original conceptual artwork; not customer work | `assets/panel-study.svg` | Path verified; browser loading pending |
+| Wheel study | Original SVG created for this prototype by ADES builder | Original conceptual artwork; not customer work | `assets/wheel-study.svg` | Path verified; browser loading pending |
+| Light study | Original SVG created for this prototype by ADES builder | Original conceptual artwork; not customer work | `assets/light-study.svg` | Path verified; browser loading pending |
+| Detail study | Original SVG created for this prototype by ADES builder | Original conceptual artwork; not customer work | `assets/detail-study.svg` | Path verified; browser loading pending |
 
 ## 9. Unverified facts requiring resolution before a production-ready build
 
@@ -101,7 +105,7 @@
 
 ## 10. Visual Contract
 
-**Pending.** Do not build until the brief is approved and the one-page Visual Contract v2.7 is drafted and approved. The contract will be a project-specific decision record, not a copy of either barbershop benchmark.
+**Approved on 2026-12-05.** The operator explicitly approved the Zacks Detailing Visual Contract v2.7 for implementation. It is recorded in `visual-contract.json` with the approval date and version. The approved direction is `Surface Trace`: warm paper and ink, cobalt structure, coral highlights and acid-lime action, with task-led static presentation. The implemented page follows the declared seven-section structure. This approval authorizes the prototype only, not production identity claims or release.
 
 ## 11. Stack decision
 
@@ -111,10 +115,12 @@
 
 ## 12. Verification and handover
 
-- Rendered site QA: NOT RUN — no site exists yet.
-- Accessibility / real-device checks: NOT RUN.
-- Working vs simulated functions: No functions implemented.
-- Known limitations: All unverified facts above remain excluded from public-facing claims.
+- Contract validation: structural/schema check passed before implementation; final official CI validation on the latest PR head is pending.
+- Unit tests: latest PR head rerun pending after the duplicate declaration fix; the prior run failed before browser QA because of that test-file syntax error.
+- Rendered browser QA (responsive widths, accessibility scan, image loading, contrast, layout and form driver): PENDING; no pass is claimed yet.
+- Commercial QA: PENDING; no pass is claimed yet.
+- Working functions: package-interest selection and local preview/validation only. Simulated/not connected: contact, order, booking, availability, payment and storage.
+- Known limitations: all unverified facts above remain excluded from public-facing claims; original SVGs are conceptual, not real portfolio proof.
 - Release status: NOT APPROVED.
 
 ## 13. Decision and approval log
@@ -122,7 +128,8 @@
 | Date | Decision | By | Evidence |
 |---|---|---|---|
 | 2026-12-05 | Zacks experiment and concept-prototype boundary approved | Operator | Explicit approval in conversation; no production booking system, deployment or public release authorized |
-| 2026-12-05 | Brief, reference decisions and Visual Contract v2.7 draft prepared | ADES builder | Links in the experiment branch; Visual Contract approval remains pending |
-| — | Brief approval | Pending | — |
-| — | Visual Contract v2.7 approval | Pending | — |
-| — | Release approval | Not requested | — |
+| 2026-12-05 | Brief, reference decisions and Visual Contract v2.7 draft prepared | ADES builder | Files committed in `projects/zacks-detailing-v27/` |
+| 2026-12-05 | Visual Contract v2.7 explicitly approved for implementation | Operator | `visual-contract.json` operatorApproval record; explicit approval in conversation |
+| 2026-12-05 | Static prototype implemented and opened as draft PR #28 | ADES builder | `index.html`, five original SVGs, project tests and QA command on `experiment/zacks-detailing-v27`; PR remains draft and unmerged |
+| 2026-12-05 | QA test syntax issue identified and duplicate declaration removed | ADES builder | Latest branch head awaits full CI results |
+| — | Business-fact verification and production release approval | Pending | Not requested; no live release authorized |
