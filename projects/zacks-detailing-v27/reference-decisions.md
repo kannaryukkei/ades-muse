@@ -41,7 +41,6 @@ Evidence boundary: the 2026-12-05 uploaded source was inspected; that exact uplo
 
 - **BIZ-01 — Guided service intake:** relevant because detailing scope may depend on observable vehicle condition. Ask only for evidence that helps assessment; offer “not sure”; explain the path from evidence → review → quote → customer approval → confirmed booking. Upload/storage/privacy are NOT implemented or verified.
 - **BIZ-02 — Service proposition → operational explanation → actions → proof:** considered, but proof metrics are excluded until Zacks supplies verifiable source facts. The structural sequence may inform the page; no stats are to be invented.
-- **BIZ-10 (or another matching rule):** do not select until exact rule name/source is checked against the complete knowledge file; no rule is assumed here.
 
 ## 4. Initial steal / avoid / ban
 
