@@ -75,7 +75,7 @@
       line-height: .98; letter-spacing: -.075em; text-transform: uppercase;
     }
     .h1-line { display: block; white-space: nowrap; }
-    .h1-line.highlight { color: var(--terra); }
+    .h1-line.highlight { color: var(--terra); text-decoration-line: underline; text-decoration-color: var(--terra); text-decoration-thickness: 5px; text-underline-offset: 10px; }
     .hero-status {
       display: flex; align-items: center; gap: 11px; margin: 26px 0 10px;
       font-size: 14px; font-weight: 800; color: var(--bone);
@@ -106,7 +106,7 @@
     .section-head { max-width: 720px; margin-bottom: 38px; }
     .section-kicker {
       margin: 0 0 10px; font-size: 11px; line-height: 1.4; letter-spacing: .2em;
-      font-weight: 900; text-transform: uppercase; color: var(--terra-deep);
+      font-weight: 900; text-transform: uppercase; color: var(--ink);
     }
     h2 {
       margin: 0; font-size: clamp(34px, 5vw, 58px); line-height: 1.02;
@@ -162,9 +162,10 @@
     .team-person { border-left: 1px solid var(--rule); padding-left: 15px; }
     .team-person strong { display: block; font-size: 19px; letter-spacing: -.04em; }
     .team-person span { display: block; color: var(--muted); font-size: 13px; }
-    .faq-block { margin-top: 74px; display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(28px, 7vw, 88px); }
-    .faq-heading { max-width: 320px; }
+    .faq-block { margin-top: 74px; display: block; }
+    .faq-heading { max-width: 720px; margin-bottom: 20px; }
     .faq-heading h3 { margin: 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.08; letter-spacing: -.05em; }
+    .faq-heading .section-sub { margin-top: 8px; }
     .faq-list { border-top: 2px solid var(--ink); }
     .faq-item { border-bottom: 1px solid var(--rule); padding: 0; }
     .faq-item summary {
@@ -414,7 +415,7 @@
         </div>
 
         <div class="faq-block" id="faq">
-          <div class="faq-heading"><p class="section-kicker">Sebelum datang</p><h3>Yang perlu kamu tahu.</h3></div>
+          <div class="faq-heading"><p class="section-kicker">Sebelum datang</p><h3>Yang perlu kamu tahu.</h3><p class="section-sub">Jawaban singkat tentang layanan, jam operasional, pilihan barber dan aturan booking.</p></div>
           <div class="faq-list">
             <details class="faq-item"><summary>Kapan Pangkas Senja buka?</summary><p>Selasa sampai Minggu, pukul 09.00–20.00. Senin tutup.</p></details>
             <details class="faq-item"><summary>Berapa harga potong reguler?</summary><p>Potong Reguler Rp45.000. Semua harga tercantum di papan layanan.</p></details>
