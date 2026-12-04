@@ -867,9 +867,19 @@ try {
     } else {
       const subs = [];
       let ok = true;
-      if (!Array.isArray(proof.namedPeople) || !proof.namedPeople.length) {
+      if (!Array.isArray(proof.namedPeople)) {
         ok = false;
-        subs.push('contract does not declare proof.namedPeople');
+        subs.push('contract does not declare proof.namedPeople as an array');
+      } else if (proof.namedPeople.length === 0) {
+        const omissionReason = typeof proof.namedPeopleOmissionReason === 'string'
+          ? proof.namedPeopleOmissionReason.trim()
+          : '';
+        if (v27Active && omissionReason.length >= 20) {
+          subs.push(`0 public profiles intentionally omitted in v2.7 with reason: ${omissionReason}`);
+        } else {
+          ok = false;
+          subs.push('no named people are declared; an empty list is permitted only in v2.7 with namedPeopleOmissionReason (>= 20 chars)');
+        }
       } else {
         const missing = proof.namedPeople.filter((p) => !normalise(data.pageText).includes(normalise(p.name)));
         if (missing.length) {

@@ -7,6 +7,7 @@ on:
       - 'scripts/**'
       - 'schemas/**'
       - 'examples/roda-pagi/**'
+      - 'projects/**'
       - 'docs/**'
       - 'data/**'
       - 'gpt/**'
@@ -17,11 +18,12 @@ on:
       - 'test/**'
       - '.github/workflows/ades-quality.yml'
   pull_request:
-    branches: [main]
+    branches: [main, 'feat/visual-contract-v2.7-task-led-motion']
     paths:
       - 'scripts/**'
       - 'schemas/**'
       - 'examples/roda-pagi/**'
+      - 'projects/**'
       - 'package.json'
       - 'package-lock.json'
       - 'test/**'
@@ -52,6 +54,15 @@ jobs:
         run: npm run qa:roda-pagi
       - name: QA v2.7 static proof (contract + rendered site + commercial)
         run: npm run qa:v27:static
+      - name: QA Zacks Detailing v2.7 project
+        run: npm run qa:zacks-detailing
+      - name: Upload Zacks Detailing QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zacks-detailing-v27-qa
+          path: projects/zacks-detailing-v27/qa/
+          if-no-files-found: warn
       - name: Upload v2.7 static QA evidence
         if: always()
         uses: actions/upload-artifact@v4

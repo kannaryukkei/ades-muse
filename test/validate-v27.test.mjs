@@ -71,3 +71,40 @@ test('v2.7 none mode rejects a motion pattern added to the declaration', async (
   assert.notEqual(result.code, 0, result.stdout);
   assert.match(result.stdout, /v2\.7 none mode has no patterns/);
 });
+
+
+test('v2.7 permits omitting public people only with an explicit reason; frozen legacy versions still require a named person', async (t) => {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'ades-v27-proof-'));
+  t.after(() => rmSync(tempRoot, { recursive: true, force: true }));
+  const siteDir = join(tempRoot, 'site');
+  cpSync(join(HERE, 'fixtures', 'v27-static-site'), siteDir, { recursive: true });
+  cpSync(join(HERE, 'fixtures', 'assets'), join(tempRoot, 'assets'), { recursive: true });
+  const contractPath = join(siteDir, 'visual-contract.json');
+  const contract = JSON.parse(readFileSync(contractPath, 'utf8'));
+  contract.proof.namedPeople = [];
+  contract.proof.namedPeopleOmissionReason = 'No individual is verified and approved for public identification in this project brief; the prototype intentionally omits staff profiles.';
+  writeFileSync(contractPath, JSON.stringify(contract, null, 2));
+  const accepted = await run(contractPath);
+  assert.equal(accepted.code, 0, accepted.stdout + '\n' + accepted.stderr);
+  assert.match(accepted.stdout, /reasoned public-profile omission/);
+
+  delete contract.proof.namedPeopleOmissionReason;
+  writeFileSync(contractPath, JSON.stringify(contract, null, 2));
+  const rejected = await run(contractPath);
+  assert.notEqual(rejected.code, 0, rejected.stdout);
+  assert.match(rejected.stdout, /namedPeopleOmissionReason/);
+
+  contract.schemaVersion = 2.6;
+  contract.proof.namedPeopleOmissionReason = 'No individual is verified and approved for public identification in this project brief; the prototype intentionally omits staff profiles.';
+  writeFileSync(contractPath, JSON.stringify(contract, null, 2));
+  const legacy = await run(contractPath);
+  assert.notEqual(legacy.code, 0, legacy.stdout);
+  assert.match(legacy.stdout, /v2.3-v2.6: at least one named person/);
+});
+
+
+test('v2.7 commercial QA permits an explicitly reasoned omission, not an unexplained empty people list', () => {
+  const commercialQA = readFileSync(join(REPO, 'scripts', 'qa-commercial.mjs'), 'utf8');
+  assert.match(commercialQA, /v27Active && omissionReason\.length >= 20/);
+  assert.match(commercialQA, /empty list is permitted only in v2\.7 with namedPeopleOmissionReason/);
+});

@@ -1,0 +1,529 @@
+{
+  "project": "Zacks Detailing — home motorcycle detailing concept prototype",
+  "brief": "USER-PROVIDED: Zacks Detailing offers home detailing in Surabaya, Sidoarjo and Gresik, with Motor Express and Motor Signature named packages. Package inclusions, pricing, exact coverage boundaries, hours, contact channel, and booking operations are NOT VERIFIED and must not be invented or shown as facts.",
+  "schemaVersion": 2.7,
+  "thesis": "Treat Zacks as a mobile detailing field desk: a precise, human service interface where the motorcycle is the subject, the next decision is obvious, and no promise outruns verified operations.",
+  "feeling": "Tenang, yakin, dan paham langkah berikutnya—tanpa merasa dipaksa booking.",
+  "visitorJob": "Understand that Zacks is a home motorcycle-detailing service, choose which known package to ask about, and prepare the location and vehicle context for an initial inquiry.",
+  "primaryAction": "Create a clearly labelled, local-only inquiry preview; it is not transmitted, stored, or treated as a booking.",
+  "mustNotDo": "Never imply that a visitor has contacted Zacks, secured a time slot, paid, or confirmed an appointment.",
+  "hardestConstraint": "No approved Zacks work photography, package inclusions, current price mapping, precise coverage boundaries, public staff profiles, contact endpoint, or booking backend has been supplied; the prototype must remain commercially honest without becoming visually generic.",
+  "stance": {
+    "sourceTruth": "Zacks Detailing is a home-detailing service covering Surabaya, Sidoarjo and Gresik, and the known package names are Motor Express and Motor Signature.",
+    "sourceTruthEvidence": "USER-PROVIDED",
+    "for": "Clear, calm service discovery: show the known service model, preserve the two package names, and help visitors prepare a useful inquiry without inventing detail.",
+    "against": "Fake before/after results, invented package descriptions or prices, unsupported operational promises, dark-luxury automotive clichés, and pretend booking confirmations."
+  },
+  "loadBearingIdea": "Surface Trace: the motorcycle is treated as a carefully inspected object, represented by original technical linework and a few grounded visual callouts—not a generic glossy vehicle photograph.",
+  "majorDecisions": [
+    {
+      "decision": "Use a light technical field-manual art direction with ink, cobalt, coral and high-visibility acid rather than the category's expected black-and-gold luxury detailing look.",
+      "rejectedAlternative": "A dark black-and-gold page with a large generic motorcycle photograph and a repeated service-card grid.",
+      "reasonClass": "original",
+      "reason": "No approved work photography exists, and the visual direction should feel specific without pretending to document Zacks jobs.",
+      "cost": "A diagrammatic look can feel more like a product manual than a welcoming local service.",
+      "mitigation": "Use a large human-scale motorcycle silhouette, plain Indonesian copy, warm paper fields and one obvious inquiry path."
+    },
+    {
+      "decision": "Keep Motor Express and Motor Signature as selectable inquiry interests, but do not publish prices, inclusions or a comparison claim until the current package sheet is verified.",
+      "rejectedAlternative": "Invent a feature matrix or publish the historical Rp145k / Rp165k / Rp195k notes without current mapping.",
+      "reasonClass": "timeless",
+      "reason": "A package choice is useful, but unsupported price and inclusion details would undermine trust.",
+      "cost": "Visitors cannot compare package value from this prototype.",
+      "mitigation": "State the limitation plainly and carry the selected interest into the local inquiry preview."
+    },
+    {
+      "decision": "Use four original conceptual illustrations as an art-directed gallery, clearly labelled as illustrations rather than customer work or proof of completed jobs.",
+      "rejectedAlternative": "Borrowed detailing photos or fabricated before/after imagery.",
+      "reasonClass": "original",
+      "reason": "Original art gives the page a visual language without misrepresenting another business's work as Zacks evidence.",
+      "cost": "Illustrations cannot demonstrate real finish quality, equipment, staff or outcomes.",
+      "mitigation": "Keep the gallery disclaimer adjacent to the artwork and record real-work photography as NOT VERIFIED."
+    },
+    {
+      "decision": "Build a guided inquiry preview that validates locally and never sends or stores data; use motion.mode none.",
+      "rejectedAlternative": "A fake WhatsApp/booking success state, a pretend availability calendar, or decorative scroll animation.",
+      "reasonClass": "timeless",
+      "reason": "No approved contact endpoint or operational booking source exists; motion does not improve this simple information and inquiry task.",
+      "cost": "The prototype does not generate a real business lead.",
+      "mitigation": "Make the local-only state explicit, keep the underlying content visible, and integrate a real destination only after operator approval."
+    }
+  ],
+  "antiDefault": {
+    "genericDefault": "A near-black automotive luxury page, gold accents, a glossy stock motorbike hero, glowing buttons, identical rounded package cards, and a fake WhatsApp booking CTA.",
+    "whatChanged": "An editorial technical field-manual: pale mineral field, oversized ink typography, cobalt gridwork, coral callouts, an acid action marker, custom motorcycle line art, unpriced honest package interests, and a local-only guided briefing."
+  },
+  "aestheticRisk": "The high-contrast technical drawing and acid signal could make the business feel cold or overly engineered; the risk is controlled through warm paper surfaces, direct Indonesian language, and a human-scale service task rather than technical jargon.",
+  "signatureElement": "Surface Trace: one large side-profile motorcycle illustration with crop-aware coral inspection callouts and acid registration marks, echoed by four non-documentary visual studies.",
+  "palette": {
+    "tokens": [
+      {
+        "name": "ink",
+        "hex": "#101820",
+        "role": "Primary deep background field and main text on light surfaces."
+      },
+      {
+        "name": "paper",
+        "hex": "#F2F0E9",
+        "role": "Warm mineral background field and text on dark surfaces."
+      },
+      {
+        "name": "mist",
+        "hex": "#DCE4E9",
+        "role": "Cool secondary background surface for technical panels."
+      },
+      {
+        "name": "cobalt",
+        "hex": "#3455F3",
+        "role": "Brand colour for gridwork, rules and restrained graphic emphasis."
+      },
+      {
+        "name": "coral",
+        "hex": "#FF704F",
+        "role": "Brand highlight and editorial callout colour; not the primary action."
+      },
+      {
+        "name": "steel",
+        "hex": "#53616B",
+        "role": "Secondary body text on pale paper and mist surfaces."
+      },
+      {
+        "name": "action",
+        "hex": "#C7EC69",
+        "role": "Primary action signal colour for the main inquiry button; ink text only."
+      }
+    ],
+    "contrast": [
+      {
+        "text": "#F2F0E9",
+        "background": "#101820",
+        "backgroundAsRendered": "#101820 solid ink field",
+        "ratio": 15.69,
+        "size": "normal text",
+        "pass": true
+      },
+      {
+        "text": "#101820",
+        "background": "#F2F0E9",
+        "backgroundAsRendered": "#F2F0E9 solid paper field",
+        "ratio": 15.69,
+        "size": "normal text",
+        "pass": true
+      },
+      {
+        "text": "#53616B",
+        "background": "#F2F0E9",
+        "backgroundAsRendered": "#F2F0E9 solid paper field",
+        "ratio": 5.6,
+        "size": "normal text",
+        "pass": true
+      },
+      {
+        "text": "#3455F3",
+        "background": "#F2F0E9",
+        "backgroundAsRendered": "#F2F0E9 solid paper field",
+        "ratio": 4.92,
+        "size": "normal text",
+        "pass": true
+      },
+      {
+        "text": "#FF704F",
+        "background": "#101820",
+        "backgroundAsRendered": "#101820 solid ink field",
+        "ratio": 6.55,
+        "size": "normal text",
+        "pass": true
+      },
+      {
+        "text": "#C7EC69",
+        "background": "#101820",
+        "backgroundAsRendered": "#101820 solid ink field",
+        "ratio": 13.32,
+        "size": "normal text",
+        "pass": true
+      },
+      {
+        "text": "#101820",
+        "background": "#C7EC69",
+        "backgroundAsRendered": "#C7EC69 solid action button",
+        "ratio": 13.32,
+        "size": "normal text",
+        "pass": true
+      },
+      {
+        "text": "#101820",
+        "background": "#FF704F",
+        "backgroundAsRendered": "#FF704F solid coral panel",
+        "ratio": 6.55,
+        "size": "normal text",
+        "pass": true
+      },
+      {
+        "text": "#F2F0E9",
+        "background": "#3455F3",
+        "backgroundAsRendered": "#3455F3 solid cobalt panel",
+        "ratio": 4.92,
+        "size": "normal text",
+        "pass": true
+      },
+      {
+        "text": "#101820",
+        "background": "#DCE4E9",
+        "backgroundAsRendered": "#DCE4E9 solid mist panel",
+        "ratio": 13.9,
+        "size": "normal text",
+        "pass": true
+      },
+      {
+        "text": "#53616B",
+        "background": "#DCE4E9",
+        "backgroundAsRendered": "#DCE4E9 solid mist panel",
+        "ratio": 4.96,
+        "size": "normal text",
+        "pass": true
+      }
+    ],
+    "contrastNote": "Ratios were calculated from the declared hex colours using WCAG relative luminance. Use steel only on paper or mist; use coral as text only on ink; use ink text on coral or acid fills. Recalculate any overlay, transparency or gradient against its actual rendered background before release."
+  },
+  "colorRoles": {
+    "roles": {
+      "ink": "background",
+      "paper": "background",
+      "mist": "background",
+      "cobalt": "brand",
+      "coral": "brand",
+      "steel": "text",
+      "action": "signal"
+    },
+    "signalHex": "#C7EC69",
+    "signalMaxElements": 4
+  },
+  "type": {
+    "families": [
+      "Arial, Helvetica, sans-serif"
+    ],
+    "scale": {
+      "basePx": 17,
+      "ratio": 1.22,
+      "display": "clamp(3rem, 5.5vw, 5.8rem)",
+      "h1": "clamp(3.25rem, 6.2vw, 6.9rem)",
+      "h2": "clamp(2.2rem, 4.3vw, 4rem)"
+    },
+    "bodyMinPx": 17,
+    "labelMinPx": 12,
+    "displayWeight": 900,
+    "label": {
+      "uppercase": true,
+      "letterSpacingEm": 0.16
+    }
+  },
+  "hero": {
+    "framing": "editorial-asymmetric",
+    "desktopComposition": "Editorial-asymmetric 56/44 field-manual composition. The left 56% is a warm paper copy field with a compact service-area line, two-line H1, one short explanation and a high-visibility action. The right 44% is a full-height dark technical plate carrying the original side-profile motorcycle illustration, cobalt measurement grid, coral callouts anchored to visible illustrated details, and a quiet caption that says the artwork is conceptual. The H1 remains the only loud typographic element.",
+    "mobileComposition": "Independent portrait poster, not a collapsed desktop split: a compact ink masthead sits above a dark, full-width motorcycle-art panel with a horizontal crop and one visible callout; the paper copy block follows with the two-line H1, concise home-service explanation and stacked primary/secondary actions. At 390×844 the area line, promise and primary action remain in the first viewport with 20px side gutters.",
+    "evidence": "Home detailing untuk Surabaya, Sidoarjo, dan Gresik.",
+    "visualSubject": "A stylised side-profile motorcycle with reflective surface bands and inspection callouts; original conceptual artwork, not a photograph of Zacks work or a claimed result.",
+    "maxElements": 14,
+    "visualAssetPath": "assets/zacks-motorcycle-blueprint.svg",
+    "visualAssetType": "Original SVG conceptual illustration",
+    "visualAssetPurpose": "Make the motorcycle itself the memorable hero subject while remaining honest about the absence of approved Zacks work photography.",
+    "primaryCTA": {
+      "label": "Mulai briefing",
+      "destination": "#briefing",
+      "expectedResult": "Moves to a local-only inquiry preview where the visitor can choose a package interest and describe the motorcycle; nothing is sent or stored.",
+      "placement": "In the hero action row immediately after the service-area evidence line."
+    },
+    "secondaryCTA": {
+      "label": "Lihat paket",
+      "destination": "#paket"
+    },
+    "h1Lines": [
+      "DETAILING MOTOR.",
+      "DI TEMPATMU."
+    ],
+    "highlightedLine": 1,
+    "highlightColor": "#FF704F",
+    "liveStatus": "HOME DETAILING · SURABAYA / SIDOARJO / GRESIK",
+    "actionColor": "#C7EC69",
+    "handoff": {
+      "kind": "static-proof"
+    },
+    "copy": {
+      "maxWordsPerLine": 3,
+      "promisesAttested": true
+    },
+    "focalPoint": {
+      "loudElement": "h1",
+      "maxLoudElements": 1
+    },
+    "photo": {
+      "photoType": "illustration",
+      "evidence": "The hero uses original technical vector artwork, not a real customer motorcycle or a photograph of Zacks staff, premises, process or results."
+    }
+  },
+  "sections": [
+    {
+      "name": "Hero",
+      "purpose": "Explain the home-detailing offer and make the next inquiry action unmistakable in the first viewport.",
+      "visualIdea": "A paper-and-ink split poster with one dominant promise H1 and an oversized technical motorcycle illustration carrying crop-aware coral annotations.",
+      "layoutPattern": "hero",
+      "kicker": "HOME DETAILING",
+      "sub": "Detailing motor di lokasi pilihanmu — area layanan yang diketahui tercantum jelas di sini.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 5,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Pilihan paket",
+      "purpose": "Let visitors carry one of the two known package names into the inquiry without inventing a feature or price comparison.",
+      "visualIdea": "A single wide package-selector rail with two large typographic options and a third 'belum yakin' path; the selection is prefilled into the briefing form and visibly remains selected.",
+      "layoutPattern": "option-widget",
+      "kicker": "PILIH MINAT",
+      "sub": "Motor Express dan Motor Signature tersedia sebagai pilihan minat; rincian paket dan harga belum dipublikasikan pada prototype ini.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Cara memulai",
+      "purpose": "Teach visitors what context helps form an initial inquiry without claiming a confirmed Zacks operating workflow.",
+      "visualIdea": "An editorial three-step field note: identify the motorcycle, name the city/area, and describe the desired attention; one continuous rule connects the steps rather than repeating service cards.",
+      "layoutPattern": "process",
+      "kicker": "SEBELUM BERTANYA",
+      "sub": "Siapkan konteks yang paling mudah kamu jelaskan; kamu tidak perlu menebak diagnosis teknis.",
+      "maxEmptyFieldRatio": 0.35,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Surface studies",
+      "purpose": "Give the page its visual signature with four original illustrations while making clear that they are not photos or proof of completed work.",
+      "visualIdea": "A four-panel asymmetrical gallery of conceptual studies—motorcycle contour, panel reflection, wheel geometry and light trace—each with an editorial caption and a persistent artwork disclaimer.",
+      "layoutPattern": "gallery",
+      "kicker": "SURFACE TRACE",
+      "sub": "Empat ilustrasi konsep orisinal. Bukan foto pelanggan, dokumentasi pekerjaan, atau klaim hasil detailing.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Area layanan",
+      "purpose": "Show the three user-provided service cities while avoiding an invented neighbourhood boundary, route radius or travel fee.",
+      "visualIdea": "A two-column editorial mapless location composition: three city names in a large typographic stack beside a precise note on unverified neighbourhood coverage and travel conditions.",
+      "layoutPattern": "editorial-split",
+      "kicker": "AREA LAYANAN",
+      "sub": "Surabaya, Sidoarjo, dan Gresik disebut dalam brief; detail cakupan per kecamatan masih perlu dikonfirmasi.",
+      "maxEmptyFieldRatio": 0.35,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Pertanyaan awal",
+      "purpose": "Answer genuine objections about package details, service area, inquiry preparation, and what this prototype does.",
+      "visualIdea": "A calm single-column question rail with native disclosure controls; answers stay short, direct and explicit about what is known versus not yet verified.",
+      "layoutPattern": "faq",
+      "kicker": "SEBELUM MULAI",
+      "sub": "Jawaban yang tersedia sekarang—tanpa mengarang harga, jadwal, atau kebijakan operasional.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Briefing awal",
+      "purpose": "Collect just enough context for a local preview, not personal data or a live reservation.",
+      "visualIdea": "A dark-ink briefing panel with a short form on paper and a derived preview on mist; the package choice made above arrives preselected, while the preview remains visibly marked 'belum terkirim'.",
+      "layoutPattern": "form",
+      "kicker": "BRIEFING LOKAL",
+      "sub": "Pilih minat paket, sebutkan jenis motor dan area, lalu lihat ringkasan lokal yang tidak dikirim ke mana pun.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 5,
+      "minColumnBalance": 0.45
+    }
+  ],
+  "rhythm": {
+    "jolt": {
+      "kind": "gallery",
+      "section": "Surface studies"
+    }
+  },
+  "spacing": {
+    "minSideGutterPx": 20,
+    "maxLineLengthChars": 68
+  },
+  "imagery": [
+    {
+      "role": "hero",
+      "kind": "svg",
+      "localFile": "assets/zacks-motorcycle-blueprint.svg",
+      "source": "Original SVG conceptual artwork created specifically for this Zacks Detailing prototype.",
+      "rights": "Original project artwork; no third-party photo, brand, or code is included. Not documentary evidence of Zacks work.",
+      "crop": "Wide side-profile crop on desktop; horizontal crop with focal silhouette preserved on portrait mobile.",
+      "loadEvidence": "Local SVG path declared in this contract; browser loading and crop are pending rendered QA.",
+      "assetType": "Original technical motorcycle illustration",
+      "subject": "A generic motorcycle silhouette with inspection callouts.",
+      "purpose": "Hero focal point and project-specific visual signature."
+    },
+    {
+      "role": "gallery",
+      "kind": "svg",
+      "localFile": "assets/panel-study.svg",
+      "source": "Original SVG conceptual artwork created specifically for this Zacks Detailing prototype.",
+      "rights": "Original project artwork; not a photograph or evidence of customer work.",
+      "crop": "Portrait panel study with an open central surface and border-safe details.",
+      "loadEvidence": "Local SVG path declared in this contract; browser loading is pending rendered QA.",
+      "assetType": "Original conceptual illustration",
+      "subject": "Abstract motorcycle body-panel planes and reflection lines.",
+      "purpose": "A captioned visual study, not a claim about a completed finish."
+    },
+    {
+      "role": "gallery",
+      "kind": "svg",
+      "localFile": "assets/wheel-study.svg",
+      "source": "Original SVG conceptual artwork created specifically for this Zacks Detailing prototype.",
+      "rights": "Original project artwork; not a photograph or evidence of customer work.",
+      "crop": "Portrait concentric-wheel geometry with a high-contrast off-centre composition.",
+      "loadEvidence": "Local SVG path declared in this contract; browser loading is pending rendered QA.",
+      "assetType": "Original conceptual illustration",
+      "subject": "A stylised wheel and circular geometry.",
+      "purpose": "A visual study of motorcycle form, not a before/after result."
+    },
+    {
+      "role": "gallery",
+      "kind": "svg",
+      "localFile": "assets/light-study.svg",
+      "source": "Original SVG conceptual artwork created specifically for this Zacks Detailing prototype.",
+      "rights": "Original project artwork; not a photograph or evidence of customer work.",
+      "crop": "Portrait reflective-light study with controlled edge spacing.",
+      "loadEvidence": "Local SVG path declared in this contract; browser loading is pending rendered QA.",
+      "assetType": "Original conceptual illustration",
+      "subject": "Abstract reflected-light bands across a curved surface.",
+      "purpose": "Support the page's surface-reflection visual language without claiming a specific service outcome."
+    },
+    {
+      "role": "gallery",
+      "kind": "svg",
+      "localFile": "assets/detail-study.svg",
+      "source": "Original SVG conceptual artwork created specifically for this Zacks Detailing prototype.",
+      "rights": "Original project artwork; not a photograph or evidence of customer work.",
+      "crop": "Portrait micro-detail study using linework and a single accent plane.",
+      "loadEvidence": "Local SVG path declared in this contract; browser loading is pending rendered QA.",
+      "assetType": "Original conceptual illustration",
+      "subject": "An abstract close-up of layered lines and a detailing cloth silhouette.",
+      "purpose": "Close the conceptual gallery with an original illustration, not product proof."
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Package interest preselection",
+      "purpose": "Carry the package the visitor selects in the package section into the briefing form, reducing duplicate work.",
+      "expectedBehaviour": "Motor Express, Motor Signature or Belum yakin can be selected. Selection updates a visible selected state and preselects the matching briefing field. The visitor can change it later; the selected value is included in the local preview. No prices or package inclusions are fabricated.",
+      "reducedMotion": "State changes are immediate; keyboard activation and visible focus work without animation."
+    },
+    {
+      "name": "Local inquiry preview",
+      "purpose": "Let visitors inspect the context they entered without implying that a real request has reached Zacks.",
+      "expectedBehaviour": "Required fields are package interest, motorcycle type/model and service city/area. The optional notes field accepts a short description. Empty/invalid submissions show visible field-level errors and move focus to the error summary. A valid submission creates an on-page preview explicitly labelled 'PREVIEW LOKAL — BELUM TERKIRIM'; the page does not send a network request, open WhatsApp, store the values, or claim booking confirmation.",
+      "reducedMotion": "No animated confirmation; validation feedback is announced and focus moves to the relevant error or preview heading."
+    }
+  ],
+  "banList": [
+    "Black-and-gold automotive luxury template, glossy stock motorcycle hero and repeated rounded service cards.",
+    "Any before/after image, customer photograph, staff portrait or finished-work claim not supplied and approved by Zacks.",
+    "Unverified prices, package inclusions, add-ons, vehicle eligibility, travel fee, neighbourhood coverage, hours, response times or guarantees.",
+    "Fake WhatsApp destinations, fake submission success, availability calendars, payment states or confirmed-booking language.",
+    "Invented testimonials, review scores, customer counts, named technicians, certificates or performance statistics.",
+    "Ticker, parallax, scroll reveal, pinned chapter, WebGL, animated hero handoff or any decorative motion.",
+    "Unlicensed copying of Pangkas Senja, Arunika, or any rendered reference's assets, identity, copy, code or palette."
+  ],
+  "text": {
+    "maxWordsPerSection": 135
+  },
+  "proof": {
+    "namedPeople": [],
+    "namedPeopleOmissionReason": "No individual is verified and approved for public identification in the current project brief; the prototype intentionally omits staff profiles rather than inventing a name or specialty.",
+    "galleryMin": 4,
+    "faqMin": 5,
+    "processSection": "Cara memulai"
+  },
+  "patterns": [
+    {
+      "pattern": "hero-evidence-strip",
+      "source": "Roda Pagi — verified local render at 1440px and 390px; adapted as a static factual service-area line, not a live availability pill."
+    },
+    {
+      "pattern": "section-head-h2-plus-sub",
+      "source": "Arunika Barbershop — verified local render; adapted as specific H2 + sub-section introductions."
+    },
+    {
+      "pattern": "no-two-sections-share-layout",
+      "source": "Arunika Barbershop — verified local render; adapted as task-led composition rhythm, not a quota for unique layouts."
+    }
+  ],
+  "external": {
+    "dependencies": []
+  },
+  "operatorApproval": {
+    "by": "Aman — explicit approval in conversation",
+    "date": "2026-12-05",
+    "version": "Visual Contract v2.7 — approved for implementation"
+  },
+  "motion": {
+    "library": "none",
+    "files": [],
+    "heroLoadInMs": 0,
+    "revealCount": 0,
+    "parallaxPct": 0,
+    "parallaxCentred": true,
+    "parallaxOversizePct": 0,
+    "reducedMotion": true,
+    "springEasing": [],
+    "patterns": [],
+    "budget": {
+      "maxPinnedSections": 0,
+      "maxWebGL": 0,
+      "maxHorizontalSections": 0,
+      "maxInteractionsPerSection": 0,
+      "maxSignatureElements": 0
+    },
+    "lenis": {
+      "enabled": false,
+      "disabledOnTouch": true,
+      "disabledOnReducedMotion": true
+    },
+    "webgl": {
+      "library": "none",
+      "fallback": "none"
+    },
+    "cssScrollDriven": false,
+    "vocabulary": [],
+    "interactions": [],
+    "signature": null,
+    "rejected": [
+      "Persistent motion: the visitor is comparing two known package names and preparing information; there is no moving story to explain.",
+      "Scroll reveals and parallax: factual service-area and inquiry content must be visible immediately and remain readable if JavaScript fails.",
+      "Pinning, horizontal scroll and WebGL: no sequential or spatial task requires them; they would add load and responsiveness risk."
+    ],
+    "mode": "none",
+    "rationale": "The task is to understand a local service, choose an inquiry interest and prepare context. Static content keeps each fact immediately readable; no motion improves that task."
+  },
+  "precommitmentPredictions": [
+    {
+      "dimension": "perception",
+      "claim": "At 1440px a first-time visitor can identify motorcycle detailing, the home-service model and the listed city coverage within five seconds.",
+      "viewport": "1440px desktop hero, first viewport",
+      "passSignal": "A moderated five-second test: participants correctly name the service category, at-home model and at least one listed city without scrolling. STATUS: NOT VERIFIED until strangers are tested."
+    },
+    {
+      "dimension": "responsive",
+      "claim": "At 390×844 the mobile hero reads as a portrait poster, not a collapsed two-column split, with the service-area line and primary action visible.",
+      "viewport": "390×844 mobile first viewport",
+      "passSignal": "Rendered Chromium capture shows the portrait re-composition and CTA above the fold; document scrollWidth equals innerWidth. STATUS: NOT VERIFIED until browser QA."
+    },
+    {
+      "dimension": "comprehension",
+      "claim": "A visitor can select Motor Express or Motor Signature in the package section and see the same interest preselected in the briefing form.",
+      "viewport": "Desktop and 390px package-to-briefing journey",
+      "passSignal": "Drive both package choices in Chromium, verify the matching form value and local preview, and confirm no network submission. STATUS: NOT VERIFIED until interaction QA."
+    }
+  ]
+}

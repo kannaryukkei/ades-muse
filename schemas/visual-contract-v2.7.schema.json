@@ -1400,7 +1400,7 @@
     },
     "proof": {
       "additionalProperties": false,
-      "description": "REQUIRED (v2.3): honest proof from the brief — named people, captioned gallery, FAQ as anticipated objections (not facts), a process section. Fills the proof vacuum without inventing anything. (v2.3, teardown §5)",
+      "description": "REQUIRED (v2.3): honest proof from the brief — named people when verified and approved for publication, a captioned gallery, FAQ as anticipated objections (not facts), and a process section. v2.7 may explicitly omit public profiles with a reason; frozen earlier versions retain their original named-person requirement. (v2.7 clarification)",
       "properties": {
         "faqMin": {
           "description": "Minimum number of FAQ entries (>= 4). FAQ answers real objections; it is not a fact claim. (v2.3, teardown §5)",
@@ -1413,7 +1413,7 @@
           "type": "integer"
         },
         "namedPeople": {
-          "description": "Named people (e.g. barbers) with their specialty. At least one. (v2.3, teardown §5)",
+          "description": "Named people with their specialty. v2.7 permits an empty list only when namedPeopleOmissionReason explains why no person is verified and approved for public identification; earlier versions retain the >= 1 rule.",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -1434,8 +1434,13 @@
             ],
             "type": "object"
           },
-          "minItems": 1,
+          "minItems": 0,
           "type": "array"
+        },
+        "namedPeopleOmissionReason": {
+          "description": "Required by the v2.7 validator only when namedPeople is empty. Explain why no real person is verified and approved for public identification; never invent a profile.",
+          "minLength": 20,
+          "type": "string"
         },
         "processSection": {
           "description": "The process section, by name. Must equal one sections[].name (validator-enforced). (v2.3, teardown §5)",
