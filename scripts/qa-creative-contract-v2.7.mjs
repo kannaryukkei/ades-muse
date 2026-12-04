@@ -646,7 +646,7 @@ function validateV2_2(c) {
   // dispatcher runs validateV2_2 + validateV2_3 + validateV2_4 +
   // validateV2_5 + validateV2_6 for schemaVersion 2.6), so it must accept
   // 2.6 here.
-  check('schemaVersion is 2.2, 2.3, 2.4, 2.5 or 2.6 (v2.6 runs on the v2.2 base layer)', c.schemaVersion === 2.2 || c.schemaVersion === 2.3 || c.schemaVersion === 2.4 || c.schemaVersion === 2.5 || c.schemaVersion === 2.6 || c.schemaVersion === 2.7, `schemaVersion=${c.schemaVersion}`);
+  check('schemaVersion is 2.2 through 2.7 (v2.7 runs on the v2.2 base layer)', c.schemaVersion === 2.2 || c.schemaVersion === 2.3 || c.schemaVersion === 2.4 || c.schemaVersion === 2.5 || c.schemaVersion === 2.6 || c.schemaVersion === 2.7, `schemaVersion=${c.schemaVersion}`);
   // The one relocation: a top-level cta is a v1.2 leftover and fails loudly,
   // so a half-migrated contract can never pass as v2.2.
   check('no top-level cta object (CTA lives at hero.primaryCTA in v2.2)',
@@ -1917,7 +1917,9 @@ function validateV2_6(c) {
   // I5 is only emitted when the signature is an object: when it is
   // missing, S0 is the one failure and there is no pair to compare.
   // (The same rule holds for the page checks P1/P2 below.)
-  if (c.schemaVersion === 2.7 && m.signature === null) {\n    check('v2.7 motion.signature is null when no signature is selected', true);\n  } else if (!isPlainObject(m.signature)) {
+  if (c.schemaVersion === 2.7 && m.signature === null) {
+    check('v2.7 motion.signature is null when no signature is selected', true);
+  } else if (!isPlainObject(m.signature)) {
     check('v2.6 motion.signature is an object', false,
       'motion.signature missing — v2.6: the build must declare its one signature element (DM-3: the one remembered thing) at build level, with section + effect + justification + webgl');
   } else {
@@ -2037,7 +2039,7 @@ function validateV2_7(c) {
     check('v2.7 none mode uses a static or absent hero handoff', handoff === 'none' || handoff === 'static-proof');
     const page = join(dirname(resolve(contractPath)), 'index.html');
     if (existsSync(page)) {
-      const html = readFileSync(page, 'utf8').replace(/<!--[\\s\\S]*?-->/g, '');
+      const html = readFileSync(page, 'utf8').replace(/<!--[^]*?-->/g, '');
       for (const marker of ['data-scrub', 'data-pin', 'data-horizontal', 'data-webgl', 'data-signature']) check('v2.7 none mode has no ' + marker + ' marker', !html.includes(marker));
     } else {
       check('v2.7 none mode marker audit has index.html to inspect', false, 'NOT VERIFIED');
@@ -2064,7 +2066,7 @@ if (c.schemaVersion===2.7){
   if(failedV27.length){console.error('\nCONTRACT v2.7 FAIL — '+failedV27.length+' check(s) failed.');exitAfterFlush(1);}
   else {console.log('\nCONTRACT v2.7 PASS — Visual Contract v2.7 is machine-checkable.');exitAfterFlush(0);}
 }
-if (c.schemaVersion===2.6){
+else if (c.schemaVersion===2.6){
   validateV2_2(c);
   validateV2_3(c);
   validateV2_4(c);
@@ -2073,7 +2075,7 @@ if (c.schemaVersion===2.6){
   const failedV26=checks.filter(x=>!x.ok);
   console.log('\n'+(checks.length-failedV26.length)+'/'+checks.length+' checks passed.');
   if(failedV26.length){console.error('\nCONTRACT v2.7 FAIL — '+failedV26.length+' check(s) failed.');exitAfterFlush(1);}
-  else {console.log('\nCONTRACT v2.7 PASS — Visual Contract v2.7 is machine-checkable.');exitAfterFlush(0);}
+  else {console.log('\nCONTRACT v2.6 PASS — Visual Contract v2.6 is machine-checkable.');exitAfterFlush(0);}
 }
 else if (c.schemaVersion===2.5){
   validateV2_2(c);
