@@ -117,6 +117,12 @@
     .btn-secondary:hover { background: var(--mist); }
     .btn-arrow { font-size: 20px; line-height: .8; }
     .hero-footnote { margin: 18px 0 0; color: var(--steel); font-size: 11px; letter-spacing: .04em; }
+    .hero-rule { width: 58px; margin: 21px 0 0; border: 0; border-top: 2px solid var(--coral); }
+    .package-badge, .process-badge, .area-badge { display: inline-flex; padding: 7px 10px; background: var(--ink); color: var(--paper); font-size: 10px; font-weight: 900; letter-spacing: .15em; }
+    .package-divider, .process-divider, .area-divider { width: 50px; margin: 17px 0; border: 0; border-top: 2px solid var(--cobalt); }
+    .process-footnote, .faq-footnote { margin: 27px 0 0; padding-top: 15px; border-top: 1px solid var(--line); color: var(--steel); font-size: 12px; }
+    .area-left { display: flex; flex-direction: column; align-items: flex-start; }
+    .area-cta { margin-top: 22px; }
     .hero-art {
       grid-column: 2; grid-row: 1; position: relative;
       min-width: 0; min-height: 680px; margin: 0;
@@ -421,7 +427,7 @@
         <a href="#paket">Pilihan paket</a>
         <a href="#surface">Surface studies</a>
         <a href="#area">Area layanan</a>
-        <a class="nav-cta" href="#briefing">Mulai briefing <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="#briefing">Briefing <span class="btn-arrow" aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -429,7 +435,7 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="hero-status"><span class="status-mark" aria-hidden="true"></span>HOME DETAILING · SURABAYA / SIDOARJO / GRESIK</p>
+        <p class="hero-status hero-kicker hero-badge"><span class="status-mark" aria-hidden="true"></span>HOME DETAILING · SURABAYA / SIDOARJO / GRESIK</p>
         <h1 id="hero-title"><span class="h1-line">DETAILING MOTOR.</span><span class="h1-line highlight">DI TEMPATMU.</span></h1>
         <p class="hero-description">Perawatan motor datang ke lokasi pilihanmu. Mulai dari mengenali pilihan paket sampai menyiapkan konteks motor dan area.</p>
         <p class="hero-evidence">Home detailing untuk Surabaya, Sidoarjo, dan Gresik.</p>
@@ -437,7 +443,7 @@
           <a class="btn btn-primary" href="#briefing">Mulai briefing <span class="btn-arrow" aria-hidden="true">↗</span></a>
           <a class="btn btn-secondary" href="#paket">Lihat paket</a>
         </div>
-        <p class="hero-footnote">Pilihan paket dan briefing awal — bukan konfirmasi layanan.</p>
+        <hr class="hero-rule"><p class="hero-footnote stat">Pilihan paket dan briefing awal — bukan konfirmasi layanan.</p>
       </div>
       <figure class="hero-art">
         <img src="assets/zacks-motorcycle-blueprint.svg" alt="Ilustrasi konsep motor tampak samping dengan grid teknis dan penanda inspeksi." width="1200" height="800">
@@ -460,6 +466,8 @@
         </div>
         <div class="package-layout">
           <div class="package-intro">
+            <span class="package-badge">PACKAGE INTEREST / 01—02</span>
+            <hr class="package-divider">
             <p class="package-note"><strong>Catatan transparansi.</strong> Halaman ini hanya membawa minat paket ke ringkasan lokal. Pilihan di sini belum menjadi pesanan atau jadwal layanan.</p>
           </div>
           <div>
@@ -486,11 +494,12 @@
       <div class="wrap">
         <div class="section-head">
           <p class="section-kicker">Sebelum bertanya / 02</p>
-          <h2 id="process-title">Mulai dari konteks yang jelas.</h2>
+          <h2 id="process-title">Cara memulai dengan konteks yang jelas.</h2>
           <p class="section-sub">Briefing awal akan lebih mudah dipahami saat informasi dasar motor dan area sudah siap.</p>
         </div>
         <div class="process-grid">
           <aside class="process-aside">
+            <span class="process-badge">FIELD NOTE / 01—03</span><hr class="process-divider">
             <strong>Bukan diagnosis teknis.</strong>
             <span>Kamu tidak perlu menebak nama treatment atau hasil yang akan didapat. Cukup ceritakan motor dan hal yang ingin ditanyakan.</span>
           </aside>
@@ -509,6 +518,7 @@
             </li>
           </ol>
         </div>
+        <p class="process-footnote">Briefing ini adalah cara merapikan pertanyaan awal, bukan urutan pekerjaan atau janji ketersediaan layanan.</p>
       </div>
     </section>
 
@@ -552,11 +562,15 @@
           <p class="section-sub">Tiga kota yang tercantum dalam brief layanan Zacks Detailing.</p>
         </div>
         <div class="area-layout">
-          <ul class="city-list" aria-label="Kota area layanan yang disebutkan">
+          <div class="area-left">
+            <span class="area-badge">SERVICE AREA / 03 CITIES</span><hr class="area-divider">
+            <ul class="city-list" aria-label="Kota area layanan yang disebutkan">
             <li><span>Surabaya</span><small>01 / CITY</small></li>
             <li><span>Sidoarjo</span><small>02 / CITY</small></li>
             <li><span>Gresik</span><small>03 / CITY</small></li>
-          </ul>
+            </ul>
+            <a class="btn btn-secondary area-cta" href="#briefing">Siapkan area pilihan <span aria-hidden="true">↗</span></a>
+          </div>
           <aside class="area-note">
             <p class="area-note-label">Perlu konfirmasi</p>
             <h3>Area detail tetap dibicarakan.</h3>
@@ -598,6 +612,7 @@
             </details>
           </div>
         </div>
+        <p class="faq-footnote">Informasi operasional yang belum tersedia tidak diasumsikan oleh halaman ini.</p>
       </div>
     </section>
 
