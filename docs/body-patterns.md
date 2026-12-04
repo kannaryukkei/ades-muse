@@ -512,6 +512,7 @@ giant closed-day statement jumping 64px).
   because a first-paint race or an observer failure could bring back the hidden-content
   bug the system had already caused once.
 - A section that flashes on entry fails QA. This rule is a QA gate, not a style note.
+- **Benchmark corroboration (Pangkas Senja v41, source-inspected):** v35 removes the full 18-element reveal system after scroll-trigger flashes; v39 removes late hero JS entrances after a visible-then-hidden first-paint glitch and moves the entrance to CSS. This reinforces the existing rule; it does not constitute independent rendered QA in this audit. See `docs/benchmarks/pangkas-senja-v41.md`.
 - **Playbook note:** the playbook §5.1 Layer 2 still lists "staggered scroll reveal
   per section" and its hard rule only forbids permanent `opacity: 0`. That text
   permits the deleted pattern. The playbook amendment is part of this integration

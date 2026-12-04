@@ -39,6 +39,8 @@ A URL is not render evidence. A reference you did not render is a reference you 
 
 From the references, write the **ban list**: the patterns this site will *not* use. Ban lists move the work; praise lists do not. The ban list goes into the Visual Contract.
 
+**Cross-cutting benchmark:** read [`docs/benchmarks/pangkas-senja-v41.md`](docs/benchmarks/pangkas-senja-v41.md) as a quality/judgement reference, not as one of the three category references and not as a design template. Extract only principles that fit this brief; record what is borrowed, avoided and banned. The benchmark is source-inspected, not render-verified, and its 9/10 is USER-PROVIDED. Its documented removals are particularly important: no blanket section reveals, no marquee by default, and no WebGL requirement. The benchmark also exposes limitations in the frozen v2.6 contract; do not bypass v2.6 gates or claim the benchmark is v2.6-compliant (see the benchmark's compatibility note).
+
 ## Step 3 — Write one direction
 
 Use the design-token frame (Step 4) and anti-slop vocabulary as prompts, not as a preset aesthetic. Tools such as UI UX Pro Max, TasteSkill, Impeccable, and hallmark are optional inputs; do not claim they ran unless they did. Write **one** coherent direction, not three. It has a thesis (one sentence), a visual identity, a composition (a named hero treatment, and one visual idea for each major section), an image approach, a responsive approach, and an interaction approach.
