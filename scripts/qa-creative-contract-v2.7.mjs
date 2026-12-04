@@ -1066,7 +1066,7 @@ function validateV2_2(c) {
 // base layer owns existence, so a missing parent there is skipped, not
 // re-failed; proof and rhythm are new top-level fields, so v2.3 owns
 // their existence and fails them itself.
-function validateV2_3(c) {
+function validateV2_3(c, { allowNamedPeopleOmission = false } = {}) {
   const LAYOUT_PATTERNS = ['price-board', 'card-grid', 'option-widget', 'steps', 'gallery', 'timetable', 'form', 'testimonials', 'faq', 'cta-band', 'marquee', 'reference-grid', 'editorial-split', 'single-column', 'process', 'hero'];
   const sectionNames = Array.isArray(c.sections)
     ? c.sections.map((s) => s?.name).filter((n) => typeof n === 'string')
@@ -1178,9 +1178,19 @@ function validateV2_3(c) {
       'proof missing — v2.3: honest proof (named people, gallery, FAQ, process) fills the proof vacuum without inventing anything (teardown §5)');
   } else {
     const p = c.proof;
-    check('v2.3 proof.namedPeople is an array of >= 1 named person',
-      Array.isArray(p.namedPeople) && p.namedPeople.length >= 1,
-      'proof.namedPeople missing or empty — v2.3: at least one named person with a specialty (teardown §5)');
+    const hasNamedPeople = Array.isArray(p.namedPeople) && p.namedPeople.length >= 1;
+    const reasonedOmission = allowNamedPeopleOmission
+      && Array.isArray(p.namedPeople) && p.namedPeople.length === 0
+      && nonEmptyString(p.namedPeopleOmissionReason, 20);
+    check('v2.3 proof.namedPeople is an array with a named person, or v2.7 has a reasoned public-profile omission',
+      hasNamedPeople || reasonedOmission,
+      allowNamedPeopleOmission
+        ? 'proof.namedPeople needs at least one named person, or an empty array plus namedPeopleOmissionReason (>= 20 chars); never invent a public profile'
+        : 'proof.namedPeople missing or empty — v2.3-v2.6: at least one named person with a specialty (teardown §5)');
+    if (allowNamedPeopleOmission && Array.isArray(p.namedPeople) && p.namedPeople.length === 0) {
+      check('v2.7 empty namedPeople list has a reasoned omission', reasonedOmission,
+        'namedPeopleOmissionReason must explain why no person is verified and approved for public identification (>= 20 chars)');
+    }
     if (Array.isArray(p.namedPeople)) {
       p.namedPeople.forEach((person, i) => check(`v2.3 proof.namedPeople[${i}] has a name and a specialty (>= 3 chars)`,
         isPlainObject(person) && nonEmptyString(person.name, 1) && nonEmptyString(person.specialty, 3),
@@ -2075,7 +2085,7 @@ function validateV2_7(c) {
 // v1.2 body after a 2.x verdict (8 extra checks) and print PASS after
 // FAIL. The v1.2 body runs only in the final else.
 if (c.schemaVersion===2.7){
-  validateV2_2(c); validateV2_3(c); validateV2_4(c); validateV2_5(c); validateV2_6(c); validateV2_7(c);
+  validateV2_2(c); validateV2_3(c, { allowNamedPeopleOmission: true }); validateV2_4(c); validateV2_5(c); validateV2_6(c); validateV2_7(c);
   const failedV27=checks.filter(x=>!x.ok);
   console.log('\n'+(checks.length-failedV27.length)+'/'+checks.length+' checks passed.');
   if(failedV27.length){console.error('\nCONTRACT v2.7 FAIL — '+failedV27.length+' check(s) failed.');exitAfterFlush(1);}
