@@ -71,3 +71,16 @@ An observation only becomes a reusable principle after:
 5. it is tested on at least one materially different client/brief before being called broadly validated.
 
 A high rating on one project is not sufficient proof of a universal rule.
+
+
+## Rendered capture of the 20-business reference set
+
+The page-level capture manifest is `business-site-render-manifest-2026-12-04.json`; the bounded runner is `scripts/capture-business-reference-set.mjs`. After installing the pinned lockfile dependencies, run:
+
+```sh
+node scripts/capture-business-reference-set.mjs
+```
+
+The runner processes the 20 public routes in groups of five using `scripts/reference-inspector.mjs --render`. It captures 1440×1000 and 390×844, screenshots, DOM-derived page facts and rule-based pattern observations. Output is under `artifacts/business-reference-render/2026-12-04/`.
+
+This snapshot does not submit forms, bookings, payments or checkouts; it does not test every route/state, establish rights to any media, or prove accessibility conformance. A challenge/interstitial, HTTP error or inaccessible route remains NOT VERIFIED. Before a site becomes a visual pattern source, a human must inspect the actual screenshots and relevant source/interaction evidence. The capture runner never auto-generates STEAL / AVOID / BAN or promotes patterns.

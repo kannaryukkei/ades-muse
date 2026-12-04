@@ -71,6 +71,8 @@ docs/reference-library.md              — original 20 business-site notes (2026
 docs/reference-intelligence/business-site-deep-audit-2026-12-04.md — current 20-site commercial/IA audit with corrections and explicit NOT VERIFIED boundaries
 docs/reference-intelligence/resource-catalogue.md + .json — all 80 original IN resource names audited and classified; reference catalogue, not 80 dependencies
 docs/reference-intelligence/operating-rules.md — evidence classes, Core promotion criteria and project-use rules
+docs/reference-intelligence/business-site-render-manifest-2026-12-04.json — 20 representative public routes for the 1440px/390px render pass
+scripts/capture-business-reference-set.mjs — runs the 20-site capture in bounded batches of five; output under `artifacts/business-reference-render/2026-12-04/`
 archive/reference-research/unverified-designer-resource-index-2026-12-02.md — original source index preserved for provenance
 docs/benchmarks/pangkas-senja-v41.md  — Tier 0 owner-rated benchmark: creative decisions, interaction, motion restraint and v2.6 compatibility limits (not a universal template)
 docs/sellable-bar.md                   — the sellable bar: 5 checks + the cap rule (owner verdict + 1)

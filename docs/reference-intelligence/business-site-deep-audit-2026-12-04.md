@@ -5,6 +5,8 @@
 **Current inspection:** official-domain page text, official menus/policy/product pages and indexed source pages rechecked on 2026-12-04 where accessible.  
 **Evidence boundary:** **TEXT / DOM-EXTRACTED ONLY.** No controlled Chromium screenshots, full responsive render, keyboard/assistive-technology run, checkout, booking or form submission is claimed in this audit. Search/index pages can surface page content that is not necessarily visible in the same way in the rendered viewport. The 20 records therefore become a **core commercial/content reference set**, not a measured visual-pattern library.
 
+**Render-capture follow-up:** `business-site-render-manifest-2026-12-04.json` and `scripts/capture-business-reference-set.mjs` now provide a reproducible 20-route desktop/mobile capture pass. The Studio PR workflow is running the first capture. Until its screenshots are inspected and per-site capture statuses are reconciled into this audit, the business findings below remain text/DOM evidence only; no visual pattern is promoted here.
+
 ## How to read this audit
 
 - **OBSERVED** means the current official text/page result exposes the stated content or control.
