@@ -6,6 +6,10 @@
 **Owner rating:** **9/10 — USER-PROVIDED**, not an independent ADES or browser score.  
 **Inspection status:** **SOURCE-INSPECTED**. Static HTML/CSS/JS structure and revision notes were examined. A local browser render could not be verified in this environment (`ERR_BLOCKED_BY_ADMINISTRATOR` on file and localhost navigation). Therefore visual, responsive, accessibility, performance, and interaction QA are **NOT VERIFIED** by this audit.
 
+## Paired benchmark
+
+Read this with [Arunika Barbershop](arunika-barbershop.md). Pangkas is the stronger cross-cutting creative/art-direction benchmark; Arunika is the complementary commercial interaction comparator. The pair is intentionally not a single template: choose hero composition and interactions from the approved brief, available media and visitor task.
+
 ## Why this benchmark matters
 
 Pangkas Senja is a rare ADES artifact that contains both a finished design and a legible history of design judgement. Its comments record choices that were tried, rejected, and simplified after operator feedback. ADES should learn from those decisions, not merely imitate the final screenshot.
@@ -102,3 +106,8 @@ Until a versioned schema and validator implement and test those choices, existin
 3. Compare quality by aspect—hero, information hierarchy, content rhythm, service/price clarity, booking, responsive behavior, interaction and restraint—not by copying the same section order.
 4. Keep benchmark-derived claims labelled SOURCE-INSPECTED until rendered evidence exists.
 5. Use the v2.6 schema honestly. If the best direction requires a rule that v2.6 cannot express, record the limitation; do not falsify the contract.
+
+
+## Paired owner benchmark — Arunika Barbershop
+
+Read [Arunika Barbershop](arunika-barbershop.md) beside this note. Pangkas v41 contributes the stronger immersive-photo art direction, expert second-reading annotations and deliberate editorial motion; Arunika contributes the complementary split-hero treatment, linked booking choices, live summary, preselection and bounded sticky context. Neither is a master template. The source fingerprints and inspection boundaries are recorded separately; principles may be used without copying either site's identity or assets.

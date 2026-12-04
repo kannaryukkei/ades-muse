@@ -212,6 +212,18 @@ does not catch the eye at a glance, the card reads as unfeatured.
 - NOT VERIFIED on a real render: whether the badge now catches the eye on the
   featured card, and whether it clears the price row above it.
 
+### B14. Coherence before novelty — variety is not randomness (OWNER FEEDBACK / PAIR BENCHMARK SYNTHESIS)
+
+A page can avoid monotony and still feel scattered. Making every section a different layout is not the goal; the goal is one coherent visual world that changes composition as the visitor's task changes.
+
+- Give every section one clear job in the visitor journey. Its heading, visual, interaction and CTA must serve that same job.
+- Keep a shared underlying grammar: consistent content edges/grid, type roles, colour meanings, control styles, image treatment and a small number of recurring graphic/material cues.
+- Vary section composition when the task changes (compare, browse, understand, book, visit); reuse a layout when repeated items genuinely belong to one family. Do not create novelty for novelty's sake.
+- Anchor intentional asymmetry to the same grid. A shifted block, image or oversized word must have a visible relationship to another edge or object; unrelated offsets read as accidental.
+- Treat whitespace as part of composition. Every large gap must have a reason—separation, pacing, focus or image breathing room. Empty height without a narrative or layout purpose is a defect, not “editorial air”.
+- Check the handoff between adjacent sections: the next section should answer, deepen or resolve something introduced immediately before it. A colour change alone is not a transition.
+- Review the full page at one zoom level before polishing individual components. If each section looks good alone but the full page feels like a collage of unrelated templates, fix the system-level relationships first.
+
 ## 2. One component family — harmonisation
 
 ### C1. One token per job (VERIFIED)
