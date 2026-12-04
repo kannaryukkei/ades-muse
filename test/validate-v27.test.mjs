@@ -71,3 +71,26 @@ test('v2.7 none mode rejects a motion pattern added to the declaration', async (
   assert.notEqual(result.code, 0, result.stdout);
   assert.match(result.stdout, /v2\.7 none mode has no patterns/);
 });
+
+
+test('v2.7 permits omitting public people only with an explicit reason; legacy proof remains unchanged', async (t) => {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'ades-v27-proof-'));
+  t.after(() => rmSync(tempRoot, { recursive: true, force: true }));
+  const siteDir = join(tempRoot, 'site');
+  cpSync(join(HERE, 'fixtures', 'v27-static-site'), siteDir, { recursive: true });
+  cpSync(join(HERE, 'fixtures', 'assets'), join(tempRoot, 'assets'), { recursive: true });
+  const contractPath = join(siteDir, 'visual-contract.json');
+  const contract = JSON.parse(readFileSync(contractPath, 'utf8'));
+  contract.proof.namedPeople = [];
+  contract.proof.namedPeopleOmissionReason = 'No individual is verified and approved for public identification in this project brief; the prototype intentionally omits staff profiles.';
+  writeFileSync(contractPath, JSON.stringify(contract, null, 2));
+  const accepted = await run(contractPath);
+  assert.equal(accepted.code, 0, accepted.stdout + '\\n' + accepted.stderr);
+  assert.match(accepted.stdout, /reasoned public-profile omission/);
+
+  delete contract.proof.namedPeopleOmissionReason;
+  writeFileSync(contractPath, JSON.stringify(contract, null, 2));
+  const rejected = await run(contractPath);
+  assert.notEqual(rejected.code, 0, rejected.stdout);
+  assert.match(rejected.stdout, /namedPeopleOmissionReason/);
+});
