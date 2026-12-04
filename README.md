@@ -119,3 +119,14 @@ Frozen history lives in `archive/` — do not edit it, do not build from it. The
 - **The pattern library is mined from local renders and recorded interaction only.** Its 28 records come from Arunika, Roda Pagi, the two benchmarks, and Senja round 2 (visual, rendered locally) plus the local v2.5 motion demo fixture (motion, measured by recorded interaction — not from a live reference site). The 20 reference-library sites were NOT rendered on this VM (its Chromium cannot reach the web), so none of them contributed a pattern. A pattern is only in the library if its source was actually rendered or measured.
 - **One build, one brief.** The evidence for this system is a handful of verified projects and one controlled benchmark. It has not been tested across models, across brief types, or at scale.
 - **Screen-reader behaviour, real-device rendering, and field performance data are checked where the QA scripts reach them, and otherwise recorded as NOT VERIFIED.** Lab results are lab results.
+
+
+## Latest validation evidence — 2026-12-04
+
+- ADES Core workflow [47302081540](https://github.com/kannaryukkei/ades-muse/actions/runs/47302081540): **201/201 tests passed**.
+- Visual Contract: **245/245 checks passed**.
+- Roda Pagi rendered QA: **PASS — 0 critical, 0 major, 0 minor**.
+- Commercial QA: **13/13 checks passed**.
+- This validation includes the 14-rule BIZ reference-integrity test and the reference-intelligence documentation/prompt wiring.
+
+The 20 external business sites remain first-viewport captures only (37/40 usable pages); no booking, payment, checkout or full accessibility conformance test is claimed.
