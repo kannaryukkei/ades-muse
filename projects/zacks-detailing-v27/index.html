@@ -190,6 +190,7 @@
     .package-choice[aria-pressed="true"] { background: var(--paper); padding-inline: 15px; border-left: 4px solid var(--coral); }
     .package-choice[aria-pressed="true"] .package-mark { background: var(--coral); border-color: var(--coral); color: var(--ink); }
     .package-unsure {
+      min-height: 44px; display: inline-flex; align-items: center;
       margin-top: 20px; padding: 0; border: 0; border-bottom: 1px solid var(--ink);
       background: transparent; color: var(--ink); font-size: 13px;
       font-weight: 800; cursor: pointer;
@@ -360,7 +361,7 @@
       .wrap { width: min(calc(100% - 40px), var(--max)); }
       .header-row { min-height: 66px; }
       .nav-links a:not(.nav-cta) { display: none; }
-      .nav-links .nav-cta { min-height: 42px; padding: 9px 12px; font-size: 12px; }
+      .nav-links .nav-cta { min-height: 44px; padding: 9px 12px; font-size: 12px; }
       .hero { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
       .hero-art { grid-column: 1; grid-row: 1; min-height: 0; height: clamp(205px, 58vw, 260px); }
       .hero-art img { min-height: 0; height: 100%; object-fit: cover; object-position: center 50%; }
