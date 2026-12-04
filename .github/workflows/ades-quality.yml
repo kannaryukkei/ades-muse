@@ -50,6 +50,15 @@ jobs:
         run: npm test
       - name: QA Roda Pagi (contract + rendered site + commercial)
         run: npm run qa:roda-pagi
+      - name: QA v2.7 static proof (contract + rendered site + commercial)
+        run: npm run qa:v27:static
+      - name: Upload v2.7 static QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v27-static-site-qa
+          path: test/fixtures/v27-static-site/qa/
+          if-no-files-found: warn
       - name: Upload Roda Pagi QA evidence
         if: always()
         uses: actions/upload-artifact@v4

@@ -23,7 +23,8 @@
     "refs": "node scripts/reference-inspector.mjs",
     "test": "node --test test/*.test.mjs",
     "qa:v27": "node scripts/qa-creative-contract-v2.7.mjs",
-    "qa:v27:fixture": "node scripts/qa-creative-contract-v2.7.mjs test/fixtures/v27-static-site/visual-contract.json"
+    "qa:v27:fixture": "node scripts/qa-creative-contract-v2.7.mjs test/fixtures/v27-static-site/visual-contract.json",
+    "qa:v27:static": "node scripts/qa-creative-contract-v2.7.mjs test/fixtures/v27-static-site/visual-contract.json && node scripts/qa-site.mjs test/fixtures/v27-static-site && node scripts/qa-commercial.mjs test/fixtures/v27-static-site"
   },
   "type": "module",
   "version": "2.7.0"

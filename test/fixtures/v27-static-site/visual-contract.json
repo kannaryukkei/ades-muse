@@ -40,10 +40,10 @@
       "destination": "#layanan",
       "label": "Lihat harga"
     },
-    "visualAssetPath": "../assets/hero.jpg",
-    "visualAssetPurpose": "The hero's proof: a real barber at work is the hero image — the work itself, not a stock smile.",
-    "visualAssetType": "licensed photograph",
-    "visualSubject": "Foto barbershop asli berlisensi, di-crop ulang: tangan barber di pelipis klien + kepala klien menjadi subjek — pekerjaannya kelihatan, bukan ilustrasi. Bukan foto Pangkas Senja; dikasih caption jujur di footer.",
+    "visualAssetPath": "assets/hero.svg",
+    "visualAssetPurpose": "The hero visual is an original illustration of a barber at work. It gives the page a recognisable craft image without pretending the fictional shop has documentary photography.",
+    "visualAssetType": "original SVG illustration",
+    "visualSubject": "Original vector illustration of a barber trimming a client's hair; illustrative artwork, not a photograph of Pangkas Senja.",
     "h1Lines": [
       "POTONG RAPI.",
       "TANPA ANTRE.",
@@ -51,7 +51,7 @@
     ],
     "highlightedLine": 2,
     "highlightColor": "#E07A4F",
-    "liveStatus": "Buka hari ini · 09.00–20.00",
+    "liveStatus": "Selasa–Minggu buka · 09.00–20.00 · Senin tutup",
     "actionColor": "#25D366",
     "handoff": {
       "kind": "none"
@@ -65,58 +65,94 @@
       "maxLoudElements": 1
     },
     "photo": {
-      "photoType": "humanMoment",
-      "evidence": "Barber's hand at the client's temple with scissors, client's head in profile, barber's bearded face above — a barber at work, not an empty room. Source: Wikimedia Commons, 'Barber shop from Iran' by Mostafameraji (CC BY-SA 4.0)."
+      "photoType": "illustration",
+      "evidence": "Original vector artwork of a barber at work. It is a visual metaphor for the service, not documentary evidence or a photograph of the fictional shop."
     }
   },
   "imagery": [
     {
-      "assetType": "licensed photograph (Wikimedia Commons)",
-      "crop": "Re-cropped 2026-12-02 (owner-authorised hero fix): landscape window on the master (x 25-75%, y 24-72%), web copy 1600x1023, 144 KB. The cut — barber's hand at the client's temple + client's head — is now the subject; the dark foreground mass and left plants are cropped out of the hero composition.",
-      "kind": "photo",
-      "loadEvidence": "qa-site 2026-12-02 (re-crop run): 4/4 images loaded, naturalWidth > 0 at 1440",
-      "localFile": "../assets/hero.jpg",
-      "purpose": "The hero image: the work itself is the offer.",
-      "rights": "CC BY-SA 4.0 — attribution in footer. Illustrative photo, NOT a photo of Pangkas Senja (fictional business has no photos). EXIF real shop name stripped from the web copy.",
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/hero.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/hero.svg",
+      "purpose": "Hero illustration of the barber's craft.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
       "role": "hero",
-      "source": "Wikimedia Commons — \"Barber shop from Iran\" by Mostafameraji",
-      "subject": "Barber's hand at the client's temple with scissors, client's head in profile, barber's bearded face above — the cut is the subject"
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "The barbershop craft: a barber trims a seated client's hair."
     },
     {
-      "assetType": "licensed photograph (Wikimedia Commons)",
-      "crop": "1200x800 web copy (master 5472x3648), left column of Cara Booking",
-      "kind": "photo",
-      "loadEvidence": "qa-site 2026-12-02 (re-crop run): 4/4 images loaded, naturalWidth > 0 at 1440",
-      "localFile": "../assets/tools.jpg",
-      "purpose": "Carries the Cara Booking section as its left column, so the steps are photo-led instead of a card grid.",
-      "rights": "CC BY 2.0 — attribution in footer. ANTIQUE manual tools in a museum display, NOT the shop's current kit; captioned as such on the page.",
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/tools.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/tools.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
       "role": "offer",
-      "source": "Wikimedia Commons — \"Antique barber's tools\" by Thomas Quine",
-      "subject": "Flat lay of vintage manual clippers, straight razors, thinning scissors and tonic bottles on a white counter"
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A set of barber tools arranged as an editorial still life."
     },
     {
-      "assetType": "licensed photograph (Wikimedia Commons)",
-      "crop": "1600x1066 web copy (master 5752x3835), first figure in Di Dalam Kursi",
-      "kind": "photo",
-      "loadEvidence": "qa-site 2026-12-02 (re-crop run): 4/4 images loaded, naturalWidth > 0 at 1440",
-      "localFile": "../assets/interior.jpg",
-      "purpose": "First corner of the shop in Di Dalam Kursi; proves the place is real.",
-      "rights": "CC BY-SA 4.0 — attribution in footer. Illustrative photo of a US shop (Meridian, Idaho); NOT Pangkas Senja.",
-      "role": "proof",
-      "source": "Wikimedia Commons — \"Caleb's Chop Shop\" by Tamanoeconomico",
-      "subject": "Wide barbershop interior — row of vintage chairs, mirrors, counters, chequered floor, barber attending a client in the background"
-    },
-    {
-      "assetType": "licensed photograph (Wikimedia Commons)",
-      "crop": "1200x900 web copy (master 3648x2736), second figure in Di Dalam Kursi",
-      "kind": "photo",
-      "loadEvidence": "qa-site 2026-12-02 (re-crop run): 4/4 images loaded, naturalWidth > 0 at 1440",
-      "localFile": "../assets/detail.jpg",
-      "purpose": "Second corner in Di Dalam Kursi; paired with interior.jpg so no photo repeats.",
-      "rights": "CC BY-SA 4.0 — attribution in footer. Illustrative photo, NOT a photo of Pangkas Senja.",
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/chair.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/chair.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
       "role": "supporting",
-      "source": "Wikimedia Commons — \"A Ghanaian Barber trims a beard\" by Gkbediako",
-      "subject": "Barber trimming a seated client's beard with a straight razor"
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A classic barber chair, drawn as an original vector illustration."
+    },
+    {
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/station.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/station.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
+      "role": "supporting",
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A mirror and barber station, drawn as an original vector illustration."
+    },
+    {
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/razor.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/razor.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
+      "role": "supporting",
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A straight razor and comb, drawn as an original vector illustration."
+    },
+    {
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/comb.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/comb.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
+      "role": "supporting",
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A comb and scissors, drawn as an original vector illustration."
+    },
+    {
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/finish.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/finish.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
+      "role": "supporting",
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A finished haircut silhouette, drawn as an original vector illustration."
     }
   ],
   "interactions": [
@@ -136,12 +172,12 @@
   "loadBearingIdea": "The real licensed barber-at-work photo IS the hero — in a terracotta-offset frame, with the headline breaking across the panel/photo seam. Remove the photo and the site collapses into another text-led template with a price list.",
   "majorDecisions": [
     {
-      "cost": "The whole first impression depends on one licensed photo that is not of this (fictional) shop.",
-      "decision": "Hero is editorial-asymmetric (ink panel 58% + photo 42% in a terracotta-offset frame), not a 50/50 text/photo split.",
-      "mitigation": "Honest captioning in the footer and section intro; the ink panel carries the text so the hero still reads if the photo fails to load.",
-      "reason": "The test must not copy Arunika's layout; the offset frame is the dusk signature.",
+      "decision": "The hero uses an original barber-at-work illustration in an editorial-asymmetric frame (ink panel 58% + illustration 42%), not a stock-photo card.",
+      "reason": "The business is fictional, so an illustration can communicate the craft without implying that a licensed photograph depicts this shop.",
       "reasonClass": "original",
-      "rejectedAlternative": "Two-column hero: headline left, barber photo in a rounded card right (Arunika's layout and the AI default)."
+      "cost": "An illustration cannot provide documentary proof of the actual premises or staff.",
+      "mitigation": "The page labels the artwork honestly and keeps verifiable demo facts, prices and operating rules in text.",
+      "rejectedAlternative": "A third-party barbershop photograph presented as if it showed Pangkas Senja."
     },
     {
       "cost": "Less room per service — no space for a paragraph of description.",
@@ -160,12 +196,12 @@
       "rejectedAlternative": "Charcoal + amber, Archivo (Arunika) or cream paper, Georgia serif (the default)."
     },
     {
-      "cost": "Motion can break layout: the parallax scale shipped a bright strip defect at 1920px in Roda Pagi before the fix.",
-      "decision": "GSAP + ScrollTrigger motion with centred parallax (drift -3% to +3%), 18 scroll reveals, 900ms hero load-in.",
-      "mitigation": "Parallax rules in the motion budget (centred drift, oversize >= drift, 1200ms load-in cap) plus a prefers-reduced-motion guard; reveal count checked against the render; hero photo overflow:hidden.",
-      "reason": "The owner's 7/10 verdict on Roda Pagi named motion as the deciding gap — a static site does not feel alive.",
-      "reasonClass": "trend",
-      "rejectedAlternative": "Static page, or CSS-only fade-and-slide on every section."
+      "decision": "Motion is intentionally absent: the visitor's job is to compare prices, check operating hours and complete a simple booking request.",
+      "reason": "No sequential story or state change benefits from animation; the static page keeps information immediate and predictable.",
+      "reasonClass": "timeless",
+      "cost": "The page has no ambient movement to attract attention or signal activity.",
+      "mitigation": "Distinctive contrast, an asymmetric hero illustration, a price-board composition, varied section surfaces and immediate form feedback provide visual character without motion.",
+      "rejectedAlternative": "GSAP, scroll reveals, parallax, persistent ticker, pinning and WebGL."
     }
   ],
   "motion": {
@@ -200,11 +236,12 @@
     "interactions": [],
     "signature": null,
     "rejected": [
-      "Scrub and pin — no sequential story benefits from them",
-      "Persistent ticker — factual proof reads better at the visitor's pace"
+      "Scroll reveals and parallax — they delay access to factual content without helping a booking decision.",
+      "Persistent ticker — price and opening-hour information should be read at the visitor's pace.",
+      "Pinning and WebGL — the page has no sequential story or spatial task that needs them."
     ],
     "mode": "none",
-    "rationale": "The visitor needs clear information and a direct enquiry path; static presentation is the least distracting choice."
+    "rationale": "Static presentation keeps prices, hours and the booking action immediately available; no visitor task benefits from motion."
   },
   "mustNotDo": "Never present the licensed photos as photos of Pangkas Senja; never invent testimonials, ratings, a WhatsApp number, or extra services; never copy Arunika's palette, type, prices, or copy.",
   "operatorApproval": {
@@ -357,7 +394,7 @@
     }
   ],
   "primaryAction": "Book a cut (demo form).",
-  "project": "Pangkas Senja — v2.4 fixture (Senja structure + v2.3 delta + v2.4 fields)",
+  "project": "Pangkas Senja — v2.7 static commercial proof",
   "schemaVersion": 2.7,
   "sections": [
     {
@@ -385,7 +422,7 @@
     {
       "name": "Cara Booking",
       "purpose": "Explain the same-day rule (before 10.00) and Monday closure in three steps, without a card grid.",
-      "visualIdea": "Photo-led steps: the tools photo is the section's left column (tall, full-height); the three steps run down the right as a numbered rule-strip (01–03) joined by one continuous terracotta rule.",
+      "visualIdea": "Illustration-led steps: an original barber-tools drawing anchors the left column; three practical steps run down the right as a numbered rule-strip joined by one terracotta rule.",
       "layoutPattern": "steps",
       "kicker": "CARA BOOKING",
       "sub": "Tiga langkah, dua menit — sebelum 10.00 untuk hari yang sama.",
@@ -396,10 +433,10 @@
     {
       "name": "Di Dalam Kursi",
       "purpose": "Show the place: two different corners of a barbershop, honestly captioned.",
-      "visualIdea": "Two captioned figures, no repeat: interior photo and detail photo side by side on bone, with short captions and one honest line (licensed photos, illustrative, not photos of Pangkas Senja).",
+      "visualIdea": "Six original vector illustrations show the chair, station, tools and finishing details as an editorial gallery. Each caption identifies the artwork as illustrative, not a photograph of the fictional shop.",
       "layoutPattern": "gallery",
       "kicker": "DI DALAM KURSI",
-      "sub": "Dua sudut kursi — foto berlisensi, dikasih caption jujur.",
+      "sub": "Enam ilustrasi orisinal — gambaran suasana, bukan foto lokasi.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 3,
       "minColumnBalance": 0.45
@@ -429,7 +466,7 @@
     {
       "name": "Footer",
       "purpose": "Close with the photo credits and the demo-only status, plainly stated.",
-      "visualIdea": "Dark ink footer; three short columns (identity, hours, short services) in bone; the photo credits and demo disclaimer in full.",
+      "visualIdea": "Dark ink footer; three short columns (identity, hours, services) in bone; the illustrative-art note and demo-only status are stated plainly.",
       "layoutPattern": "single-column",
       "kicker": "PANGKAS SENJA",
       "sub": "Kredit foto dan status demo, ditulis terang-terangan.",
