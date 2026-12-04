@@ -1108,7 +1108,9 @@ try {
     // scroll positions (verdict #14: a scrub that never moves is a static
     // element wearing a data-scrub marker — the contract declares motion,
     // the render must show it).
-    if (!v25ScrubDeclared) {
+    if (!v25ScrubDeclared && v27Active) {
+      v25Checks.push({ id: 17, name: 'scrub actually scrubs: a scrubbed element moves between two scroll positions', status: 'not_applicable', detail: 'no scrub pattern selected in Visual Contract v2.7' });
+    } else if (!v25ScrubDeclared) {
       v25check(17, 'scrub actually scrubs: a scrubbed element moves between two scroll positions', false,
         'contract does not declare a scrub motion pattern (motion.patterns needs a name containing "scrub")');
     } else if (!v25Motion) {
@@ -1127,7 +1129,9 @@ try {
     // that scrolls away with the page is not a pin — the gate measures
     // the behaviour, not the implementation, so position:sticky and GSAP
     // ScrollTrigger pin both pass the same way).
-    if (!v25PinDeclared) {
+    if (!v25PinDeclared && v27Active) {
+      v25Checks.push({ id: 18, name: 'pin actually pins: a pinned element holds its viewport position across its pin range', status: 'not_applicable', detail: 'no pin pattern selected in Visual Contract v2.7' });
+    } else if (!v25PinDeclared) {
       v25check(18, 'pin actually pins: a pinned element holds its viewport position across its pin range', false,
         'contract does not declare a pin motion pattern (motion.patterns needs a name containing "pin")');
     } else if (!v25Motion) {
@@ -1173,7 +1177,9 @@ try {
     // is recorded NOT_APPLICABLE as a whole and does not change the exit
     // code — the same rule as the inactive gates below.
     if (v26Active) {
-      if (!v25Motion) {
+      if (v27Active && !v25PinDeclared) {
+        v26Checks.push({ id: 20, name: "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit", status: 'not_applicable', detail: 'no pin selected in Visual Contract v2.7; there is no pin continuity behavior to measure' });
+      } else if (!v25Motion) {
         v26check(20, "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit", false,
           v25ScrollError ? `scroll pass failed: ${v25ScrollError.split('\n')[0]}` : 'no scroll pass was produced');
       } else if (!v25Motion.pinPresent) {
@@ -1237,9 +1243,9 @@ mkdirSync(qaDir, { recursive: true });
 const V23_CHECK_NAMES = {
   7: 'H1 benefit lines appear in the rendered H1',
   8: 'highlighted H1 line uses hero.highlightColor',
-  9: 'live status text + animated indicator in the hero',
+  9: v27Active ? 'live status text appears in the hero (motion optional)' : 'live status text + animated indicator in the hero',
   10: 'primary CTA background is hero.actionColor',
-  11: 'handoff (marquee/ticker) directly below the hero',
+  11: v27Active ? 'hero handoff matches the declared static/animated treatment' : 'handoff (marquee/ticker) directly below the hero',
   12: 'proof in the render (named people, gallery, FAQ, process)',
 };
 if (!v23Active) {
@@ -1308,7 +1314,7 @@ const result = {
   // v2.6 gates active: the run is stamped 2.6; v2.5 active: 2.5; v2.4
   // active: 2.4; v2.3 active: 2.3. Otherwise the stamp keeps the
   // contract's own version (1.2 for v1.2 contracts).
-  schemaVersion: v26Active ? '2.6' : v25Active ? '2.5' : v24Active ? '2.4' : v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
+  schemaVersion: v27Active ? '2.7' : v26Active ? '2.6' : v25Active ? '2.5' : v24Active ? '2.4' : v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
   ctaSource,
   rendered,
   renderError,
@@ -1407,7 +1413,7 @@ if (v24Active) console.log(`v2.4 gates: ${v24Passed}/${v24Checks.length} passed 
 else console.log(`v2.4 gates: NOT_APPLICABLE — ${v24Reason}.`);
 if (v25Active) console.log(`v2.5 gates: ${v25Passed}/${v25Checks.length} passed (${v25Reason}).`);
 else console.log(`v2.5 gates: NOT_APPLICABLE — ${v25Reason}.`);
-if (v26Active && v26Checks.some((c) => c.status === 'not_applicable' && c.detail.includes('no [data-pin] element has a measurable follower'))) console.log(`v2.6 gates: NOT_APPLICABLE — no [data-pin] element has a measurable follower.`);
+if (v26Active && v26Checks.some((x) => x.status === 'not_applicable' && (x.detail.includes('no [data-pin] element has a measurable follower') || x.detail.includes('no pin selected in Visual Contract v2.7')))) console.log(`pin continuity gate: NOT_APPLICABLE — no pin was selected or no pin follower is measurable.`);
 else if (v26Active) console.log(`v2.6 gates: ${v26Passed}/${v26Checks.length} passed (${v26Reason}).`);
 else console.log(`v2.6 gates: NOT_APPLICABLE — ${v26Reason}.`);
 if (!rendered || failed.length) {
