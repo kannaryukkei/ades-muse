@@ -1385,7 +1385,7 @@ function validateV2_4(c) {
     check('v2.4 pattern names are unique', new Set(names).size === names.length,
       'a pattern named twice is one pattern counted twice — v2.4: the patterns list is a set of distinct mined patterns');
     const lib = loadPatternLibrary();
-    if (c.schemaVersion === 2.7 && m.patterns.length === 0) {\n      check('v2.7 empty motion.patterns is valid without a motion library lookup', true, 'no pattern is selected for this build');\n    } else if (!lib.found || lib.names.size === 0) {
+    if (!lib.found || lib.names.size === 0) {
       check('v2.4 pattern library (data/patterns/) is present and non-empty', false,
         `library dir ${lib.dir} is missing or empty — NOT VERIFIED, never a silent pass: a contract cannot be certified against a library that is not there`);
     } else {

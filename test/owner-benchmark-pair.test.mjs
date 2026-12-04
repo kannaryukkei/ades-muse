@@ -19,14 +19,14 @@ test('Core workflow uses both benchmarks and flags the frozen motion-contract mi
   for (const text of [pack, core]) {
     assert.match(text, /pangkas-senja-v41\.md/);
     assert.match(text, /arunika-barbershop\.md/);
-    assert.match(text, /frozen v2\.6/i);
-    assert.match(text, /versioned-contract blocker/);
+    assert.match(text, /visual-contract-v2\.7\.schema\.json/);
+    assert.match(text, /motion\.mode/);
+    assert.match(text, /v2\.6.*frozen/i);
   }
   assert.doesNotMatch(pack, /Pick the motion patterns too — at least 2 named motion patterns/);
   assert.equal(pack.includes('A build that declares motion but scrubs nothing and pins nothing'), false);
   assert.equal(pack.includes('a hero that ends dead fails'), false);
-  assert.match(pack, /versioned-contract blocker/i);
-  assert.match(pack, /do not invent decorative behavior/i);
+  assert.match(pack, /do not fake compliance/i);
 });
 
 test('booking pattern teaches bounded sticky summaries and honest transaction boundaries', async () => {

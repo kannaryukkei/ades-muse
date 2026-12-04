@@ -15,7 +15,7 @@ function run(path) {
   return new Promise((resolve, reject) => {
     execFile(process.execPath, [VALIDATOR, path], {
       cwd: REPO,
-      env: { ...process.env, ADES_PATTERNS_DIR: join(HERE, 'fixtures', 'v25-patterns') },
+      env: { ...process.env, ADES_PATTERNS_DIR: join(REPO, 'data', 'patterns') },
       timeout: 30000,
     }, (error, stdout, stderr) => resolve({
       code: error?.code ?? 0,
