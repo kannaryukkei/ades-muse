@@ -264,3 +264,8 @@ Closed 2026-12-03: the motion-pattern gap — the 8 v2.5 motion patterns now exi
    the sandbox for some builds, so typography measurements are on fallback
    fonts where noted in the teardown; weight/caps/tracking — the things the
    patterns actually specify — survive the fallback.
+
+
+## Cross-cutting quality benchmark
+
+See `docs/benchmarks/pangkas-senja-v41.md`. Pangkas Senja v41 is an owner-rated, source-inspected benchmark, not a render-verified pattern. Use as a critical lens, not a template.

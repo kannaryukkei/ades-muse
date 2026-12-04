@@ -1,1 +1,30 @@
-{"measurements":{"faqItemCount":6,"sectionHeading":"Pertanyaan Umum","sectionHeightPx":687,"sectionSub":"Hal yang paling sering ditanyakan sebelum booking pertama.","status":"VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM"},"name":"faq-accordion-objections","prevents":"verdict #11 — proof vacuum: no testimonials, no names, no gallery, no FAQ (the honesty rule left Senja with nothing to answer objections)","renders":{"1440":"data/patterns/renders/faq-accordion-objections-1440.png","390":"data/patterns/renders/faq-accordion-objections-390.png"},"sourceSite":"Arunika Barbershop (comparator file, shown by Aman 2026-12-02)","sourceUrl":"local file: ~/workspace/user/files/Arunika_Barbershop.html","what":"Six FAQ accordions answer the objections a first-time visitor actually has before booking, under the sub 'Hal yang paling sering ditanyakan sebelum booking pertama.' An FAQ is not a fact to be sourced — it is an anticipated objection, so it can be written honestly from the brief without inventing testimonials, ratings, or claims. It fills the proof vacuum the honesty rule creates, with words instead of invented evidence.","whenNotToUse":"Do not invent answers that contradict the brief (hours, prices, closed days), and do not use the FAQ to repeat the price list.","whenToUse":"Every build. At least 4 FAQ items answering real objections from the brief: price, hours/closed day, how booking works, what happens on arrival."}
+{
+  "measurements": {
+    "faqItemCount": 6,
+    "sectionHeading": "Pertanyaan Umum",
+    "sectionHeightPx": 687,
+    "sectionSub": "Hal yang paling sering ditanyakan sebelum booking pertama.",
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM"
+  },
+  "name": "faq-accordion-objections",
+  "prevents": "verdict #11 — proof vacuum: no testimonials, no names, no gallery, no FAQ (the honesty rule left Senja with nothing to answer objections)",
+  "renders": {
+    "390": "data/patterns/renders/faq-accordion-objections-390.png",
+    "1440": "data/patterns/renders/faq-accordion-objections-1440.png"
+  },
+  "sourceSite": "Arunika Barbershop (comparator file, shown by Aman 2026-12-02)",
+  "sourceUrl": "local file: ~/workspace/user/files/Arunika_Barbershop.html",
+  "what": "Six FAQ accordions answer the objections a first-time visitor actually has before booking, under the sub 'Hal yang paling sering ditanyakan sebelum booking pertama.' An FAQ is not a fact to be sourced — it is an anticipated objection, so it can be written honestly from the brief without inventing testimonials, ratings, or claims. It fills the proof vacuum the honesty rule creates, with words instead of invented evidence. Pangkas Senja v41 uses three concise FAQ items. The count should follow the real first-visit objections, not a quota.",
+  "whenNotToUse": "Do not pad to reach a fixed count, repeat the price list, fabricate policy details, or hide important terms only inside an accordion.",
+  "whenToUse": "Include the questions needed to resolve genuine purchase/booking objections. Three specific answers may be enough; add more only when they address distinct concerns (price, hours/closed days, booking, arrival, payment, cancellation, etc.).",
+  "additionalEvidence": {
+    "sourceSite": "Pangkas Senja v41",
+    "evidenceStatus": "SOURCE-INSPECTED; accordion state code not browser-tested in this audit.",
+    "count": 3,
+    "topics": [
+      "booking required",
+      "payment",
+      "children's haircut"
+    ]
+  }
+}

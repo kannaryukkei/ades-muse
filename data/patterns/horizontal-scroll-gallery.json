@@ -1,1 +1,38 @@
-{"measurements":{"hOverflowPx":0,"horizontalDistancePx":2390,"panelCount":4,"panelSize":"78vw (max 900px) wide, 68vh tall, 4vw gap","status":"VERIFIED — rendered + driven locally in Chromium 2026-12-03 (Playwright, http://127.0.0.1), measured from the live DOM at pin start/mid/end; track translateX read from computed transform","trackScrollWidthPx":3830,"trackTranslateXPx":{"atScrollY5176PinStart":0,"atScrollY6371PinMid":-1192,"atScrollY7556PinEnd":-2379},"trackTranslateXTargetPx":{"end":-2390,"mid":-1195},"viewportWidthPx":1440},"name":"horizontal-scroll-gallery","prevents":"verdict #14 — 'site doesn't feel alive' and verdict #13 'too crowded': four panels in a vertical stack read as a list; the same four panels on a horizontal scrub read as a gallery you travel through","renders":{"1440":"data/patterns/renders/horizontal-scroll-gallery-1440.png","390":"data/patterns/renders/horizontal-scroll-gallery-390.png"},"sourceSite":"ADES-Muse v2.5 motion demo (local fixture)","sourceUrl":"local file: test/fixtures/v25-motion-demo/index.html (#gallery)","what":"A 100vh section pinned while its 3,830px track translates horizontally — vertical scroll becomes horizontal travel through 4 panels (Kursi / Gunting / Cermin / Senja), 2,390px of travel (track width minus viewport). Measured: track translateX 0 → −1,192 → −2,379 across the pin (targets 0 / −1,195 / −2,390; the 11px end gap is scrub:1 smoothing lag, 0.5%), and zero horizontal page overflow at every sampled scroll position, 1440 and 390. GSAP ScrollTrigger pin + scrub:1, zero new dependencies.","whenNotToUse":"Do not use for content that must be scannable at a glance (prices, booking) — horizontal scroll hides everything past panel 1. Do not exceed ~4 panels or ~2,500px of travel; do not use it on a page that already has a pinned chapter (one pin-driven section per build is the budget, two feels like a trap).","whenToUse":"One gallery per build, 3–4 panels, for the work itself (the room, the tools, the result, the light). Pin 100vh, end '+=' + (trackWidth − viewportWidth), scrub:1 so the travel has a little weight. QA must check document scrollWidth == innerWidth at every scroll position — a horizontal section that leaks page overflow fails the build."}
+{
+  "measurements": {
+    "hOverflowPx": 0,
+    "horizontalDistancePx": 2390,
+    "panelCount": 4,
+    "panelSize": "78vw (max 900px) wide, 68vh tall, 4vw gap",
+    "status": "VERIFIED — rendered + driven locally in Chromium 2026-12-03 (Playwright, http://127.0.0.1), measured from the live DOM at pin start/mid/end; track translateX read from computed transform",
+    "trackScrollWidthPx": 3830,
+    "trackTranslateXPx": {
+      "atScrollY5176PinStart": 0,
+      "atScrollY6371PinMid": -1192,
+      "atScrollY7556PinEnd": -2379
+    },
+    "trackTranslateXTargetPx": {
+      "end": -2390,
+      "mid": -1195
+    },
+    "viewportWidthPx": 1440
+  },
+  "name": "horizontal-scroll-gallery",
+  "prevents": "verdict #14 — 'site doesn't feel alive' and verdict #13 'too crowded': four panels in a vertical stack read as a list; the same four panels on a horizontal scrub read as a gallery you travel through",
+  "renders": {
+    "390": "data/patterns/renders/horizontal-scroll-gallery-390.png",
+    "1440": "data/patterns/renders/horizontal-scroll-gallery-1440.png"
+  },
+  "sourceSite": "ADES-Muse v2.5 local motion demo + Pangkas Senja v41 (desktop-only implementation and geometry correction)",
+  "sourceUrl": "local file: test/fixtures/v25-motion-demo/index.html (#gallery)",
+  "what": "A 100vh section pinned while its 3,830px track translates horizontally — vertical scroll becomes horizontal travel through 4 panels (Kursi / Gunting / Cermin / Senja), 2,390px of travel (track width minus viewport). Measured: track translateX 0 → −1,192 → −2,379 across the pin (targets 0 / −1,195 / −2,390; the 11px end gap is scrub:1 smoothing lag, 0.5%), and zero horizontal page overflow at every sampled scroll position, 1440 and 390. GSAP ScrollTrigger pin + scrub:1, zero new dependencies. Pangkas Senja v41 provides a second implementation lesson: enable the pinned horizontal treatment only at min-width 1021px and retain a conventional gallery for mobile/no-JS. Its travel calculation uses the last figure's live right edge, current transform, and the actual overflow-hidden pin container's right edge/padding; a prior scrollWidth/viewport calculation left the final figure partly clipped. It recalculates on refresh.",
+  "whenNotToUse": "Do not use for prices, booking, essential instructions or content that must be scanned at once. Do not assume scrollWidth - innerWidth describes visible travel inside a centered/clipped container. Avoid combining multiple pinned experiences unless the total scroll journey is explicitly justified and measured; keep existing v2.6 limits until a versioned validator changes them.",
+  "whenToUse": "One optional gallery per build for naturally browsable visual material (3–4 panels). On small/touch layouts or without JavaScript, use a readable static grid/stack. Compute travel against the actual clipping container and the last item's visible edge, recalculate on resize, and verify the final item fully fits with no document overflow.",
+  "additionalEvidence": {
+    "sourceSite": "Pangkas Senja v41",
+    "evidenceStatus": "SOURCE-INSPECTED; code comments include measured desktop geometry, but final browser render was not independently verified in this audit.",
+    "breakpoint": "min-width:1021px",
+    "mobileFallback": "static gallery grid",
+    "endpointRule": "last figure's right edge aligned to actual .gallery-pin right edge (minus live track padding), corrected for current GSAP x transform"
+  }
+}
