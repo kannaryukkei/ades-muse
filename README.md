@@ -4,7 +4,7 @@
 
 One AI, one brief, one direction, one build — with a machine-checkable contract between direction and build, and a rendered eye on the result. No API keys, no paid services, no orchestrator.
 
-v2.6 is canonical for new projects: the Visual Contract has 32 required fields plus the v2.6 motion fields inside `motion`, and the machine validator runs 429 checks (`schemas/visual-contract-v2.6.schema.json`, `npm.cmd run qa:v26`) — 429 is calculated from the counting rules, pending the `npm test` proof run. New in v2.6: the signature at build level — the G1 gate no longer counts the signature per section (`motion.signature`, marked `data-signature` in the page) — and the pin entry/exit continuity gate (commercial check (20), `--v26`), which catches the 975px pin teleport the v2.5 gates missed. The v2.5 motion layer stays: advanced GSAP ScrollTrigger (scrub, pin, horizontal, SplitText) + Lenis smooth scroll + CSS scroll-driven animations + one WebGL signature per build (OGL first, Three.js only for a real 3D scene) — with 8 motion patterns in the library measured by recorded interaction and render gates that prove the motion is real, not declared (`--v25`). The builder still assembles the site from named visual patterns mined from renders (`docs/pattern-library.md`, `data/patterns/` — 28 records). Three or more visual references must be rendered at desktop/mobile; the separate business-site audit supplies commercial/content/IA intelligence only, and the 80-resource catalogue helps select tools/assets by need. Text-only sources never count as visual pattern evidence.
+v2.6 is canonical for new projects: the Visual Contract has 32 required fields plus the v2.6 motion fields inside `motion`, and the machine validator runs 429 checks (`schemas/visual-contract-v2.6.schema.json`, `npm.cmd run qa:v26`) — 429 is calculated from the counting rules, proven by the 2026-12-04 `main` CI run (`npm test`, 201/201). New in v2.6: the signature at build level — the G1 gate no longer counts the signature per section (`motion.signature`, marked `data-signature` in the page) — and the pin entry/exit continuity gate (commercial check (20), `--v26`), which catches the 975px pin teleport the v2.5 gates missed. The v2.5 motion layer stays: advanced GSAP ScrollTrigger (scrub, pin, horizontal, SplitText) + Lenis smooth scroll + CSS scroll-driven animations + one WebGL signature per build (OGL first, Three.js only for a real 3D scene) — with 8 motion patterns in the library measured by recorded interaction and render gates that prove the motion is real, not declared (`--v25`). The builder still assembles the site from named visual patterns mined from renders (`docs/pattern-library.md`, `data/patterns/` — 28 records). Three or more visual references must be rendered at desktop/mobile; the separate business-site audit supplies commercial/content/IA intelligence only, and the 80-resource catalogue helps select tools/assets by need. Text-only sources never count as visual pattern evidence.
 
 ## Run it anywhere (no install)
 
@@ -32,9 +32,9 @@ v2.6 is canonical for new projects: the Visual Contract has 32 required fields p
 | 1 | Brief | `PROJECT_BRIEF.md`: business, audience, goals, primary task, sources, constraints, five-line summary | Operator approves the brief |
 | 2 | References | ≥3 live sites rendered in a real browser (1440 + 390) with `--render`, steal / avoid / ban, recorded with evidence; patterns picked from the library | Ban list goes into the contract; every section names its pattern + source |
 | 3 | Direction | One thesis, one aesthetic risk, one signature element, anti-default review | Direction written down |
-| 4 | Contract | One-page Visual Contract, v2.6 (32 fields + motion fields, 429 checks — calculated, pending npm test proof) | Operator approves the contract — the single pre-build gate |
+| 4 | Contract | One-page Visual Contract, v2.6 (32 fields + motion fields, 429 checks — verified by 2026-12-04 CI (429/429)) | Operator approves the contract — the single pre-build gate |
 | 5 | Build | One agent, one context, from the contract; single static HTML by default | Deviations noted in one line each |
-| 6 | Verify | Commercial gates first, then technical QA at 320–1920 with `--v25`, blocked-external render, fresh-context critique | Two consecutive clean sweeps; at most two correction rounds |
+| 6 | Verify | Commercial gates first, then technical QA at 320–1920 with applicable v2.6 gates (`--v26` for pin continuity), blocked-external render, fresh-context critique | Two consecutive clean sweeps; at most two correction rounds |
 | 7 | Handover | Source, asset rights, run instructions, verification results, NOT VERIFIED list | Operator scores the render /10 — release needs 7+ |
 
 ## Operator approvals
@@ -60,9 +60,9 @@ ADES.md                                — canonical operator workflow and appro
 PROJECT_BRIEF.md                       — brief + intake template
 CHANGELOG.md                           — version history
 LICENSE                                — MIT
-package.json                           — scripts: qa, qa:contract, qa:v23, qa:v24, qa:v25, qa:site, qa:commercial, refs, test (164 tests)
-.github/workflows/ades-quality.yml     — CI workflow (Node 24, npm ci, npm test, npm run qa:roda-pagi) — currently dormant, see below
-.github/workflows/arus-contract-qa.yml — CI workflow validating the ARUS v2 contract + rendered QA — also dormant
+package.json                           — scripts: qa, qa:contract, qa:v23, qa:v24, qa:v25, qa:v26, qa:site, qa:commercial, refs, test (201 tests)
+.github/workflows/ades-quality.yml     — CI workflow (Node 24, npm ci, npm test, npm run qa:roda-pagi) — active on relevant main pushes and pull requests
+.github/workflows/arus-contract-qa.yml — CI workflow validating the ARUS v2 contract + rendered QA — separate cross-repository workflow; requires ARUS repository access
 data/repo-library.json                 — curated machine-readable repo/tool library; select by need, verify before reuse
 data/verdicts.md                       — owner pairwise verdicts: 19 pairs + synthesis (taste data, not a jury)
 docs/pattern-library.md                — the pattern library: 28 records (16 visual patterns + 4 anti-patterns mined from renders, 8 motion patterns mined from recorded interaction), with the binding builder workflow
@@ -91,7 +91,7 @@ scripts/qa-creative-contract.mjs       — validates a contract JSON (v1.2 / v2 
 scripts/qa-creative-contract-v2.3.mjs  — v2.3 validator: 322 checks on a valid v2.3 contract (`npm.cmd run qa:v23`)
 scripts/qa-creative-contract-v2.4.mjs  — v2.4 validator: 361 checks on a valid v2.4 contract (`npm.cmd run qa:v24`)
 scripts/qa-creative-contract-v2.5.mjs  — v2.5 validator: 400 checks on a valid v2.5 contract (`npm.cmd run qa:v25`)
-scripts/qa-creative-contract-v2.6.mjs  — v2.6 validator: 429 checks on a valid v2.6 contract, calculated — pending npm test proof (`npm.cmd run qa:v26`)
+scripts/qa-creative-contract-v2.6.mjs  — v2.6 validator: 429/429 on the valid v2.6 fixture, proven by CI — pending npm test proof (`npm.cmd run qa:v26`)
 scripts/v23-measure.mjs                — 8 pure measurement helpers behind the v2.3 render gates
 scripts/v24-measure.mjs                — 12 pure measurement helpers behind the v2.4 render gates (loud proxy, signal count, column balance, visual lines, photo dominance, perceived elements)
 scripts/v25-measure.mjs                — pure measurement helpers behind the v2.5 render gates (scrub delta, pin hold, motion budget, Lenis-off-under-reduced-motion, WebGL fallback, scroll-pass CLS/overflow)
@@ -101,23 +101,23 @@ scripts/qa-commercial.mjs              — rendered commercial QA: hero evidence
 scripts/reference-inspector.mjs        — Playwright reference capture (bounded; `--render` mode captures screenshots + pattern observations per reference)
 scripts/reference-page-status.mjs      — reference page status checks
 scripts/image-quality.mjs              — image quality checks
-test/                                  — the full suite (164 tests): validators, render gates, fixtures
+test/                                  — the full suite (201 tests): validators, render gates, reference-intelligence integrity, fixtures
 ```
 
 ## Archive
 
 Frozen history lives in `archive/` — do not edit it, do not build from it. The live execution companion now lives at `docs/ades-playbook.md` (moved out of the archive 2026-12-03; its §8 lives only there). It holds: the frozen v1.2–v2.2 schemas; the v2.1/v2.2 validator-design docs and the v2.1 commercial-QA doc; the two 2026-12-02 decision records (CDN fallback, schema version); the Kedai Roti demo contract + QA (its site was deleted); the skipped A/B test and its blind-scoring kit; the demo's baseline re-score. See `archive/README.md` for the full moved-from table.
 
-## Continuous integration (currently dormant)
+## Continuous integration
 
-`.github/workflows/ades-quality.yml` runs `npm ci`, `npm test`, installs Chromium, and runs `npm run qa:roda-pagi` on push/PR to main. **It is currently dormant: the account's GitHub Actions billing is unpaid and the free minutes are exhausted, so runs fail on billing, not on code.** The workflow file stays as the record of what CI would run. Nothing in this repo promises a green Actions run. The canonical gate is local — run `npm.cmd test` (164/164) and `npm.cmd run qa:roda-pagi` on your own machine.
+`.github/workflows/ades-quality.yml` runs on relevant pushes and pull requests to `main`: Node 24, `npm ci`, Chromium installation, `npm test`, rendered Roda Pagi site QA, and commercial checks. Latest verified post-reference-intelligence run: [47305487815](https://github.com/kannaryukkei/ades-muse/actions/runs/47305487815) — **201/201 tests**, Visual Contract v2.6 **429/429** in the test suite, Roda Pagi site QA **PASS**, and commercial QA **13/13**. Recheck the latest run before relying on this status; CI is evidence, not a promise that every future run will pass.
 
 ## Honest limits
 
 - **No validated taste judge exists.** The contract, the rendered gates, and the fresh-context critique catch defects and generic choices; distinction and emotional impact are still judged by a human looking at the render. The operator's verdict is the only binding judgment. The system's rubric score is capped at the owner verdict + 1.
-- **A green v2.6 suite is necessary, not sufficient.** Pangkas Senja passed every v2.2 gate and scored 5/10 — and the v2.3 rematch passed all 369 contract checks and scored the same 5/10. The old gates measured absence of defects, the v2.3 gates presence of features, the v2.4 gates their force; none measures whether the site feels alive. A build that passes all 429 contract checks (calculated — pending the `npm test` proof run) can still be refused at release.
+- **A green v2.6 suite is necessary, not sufficient.** Pangkas Senja passed every v2.2 gate and scored 5/10 — and the v2.3 rematch passed all 369 contract checks and scored the same 5/10. The old gates measured absence of defects, the v2.3 gates presence of features, the v2.4 gates their force; none measures whether the site feels alive. A build that passes all 429 contract checks can still be refused at release.
 - **The pattern library is mined from local renders and recorded interaction only.** Its 28 records come from Arunika, Roda Pagi, the two benchmarks, and Senja round 2 (visual, rendered locally) plus the local v2.5 motion demo fixture (motion, measured by recorded interaction — not from a live reference site). The 20 reference-library sites were NOT rendered on this VM (its Chromium cannot reach the web), so none of them contributed a pattern. A pattern is only in the library if its source was actually rendered or measured.
-- **One build, one brief.** The evidence for this system is a handful of verified projects and one controlled benchmark. It has not been tested across models, across brief types, or at scale.
+- **One build, one brief.** The evidence base is a handful of owner-reviewed projects and benchmark builds. It has not been tested across multiple models, a broad range of briefs, or at scale.
 - **Screen-reader behaviour, real-device rendering, and field performance data are checked where the QA scripts reach them, and otherwise recorded as NOT VERIFIED.** Lab results are lab results.
 
 
