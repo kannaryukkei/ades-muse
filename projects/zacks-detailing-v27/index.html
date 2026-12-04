@@ -269,6 +269,10 @@
       gap: clamp(30px, 7vw, 100px); align-items: start;
     }
     .faq-side-note { padding-left: 18px; border-left: 3px solid var(--coral); color: var(--steel); font-size: 13px; }
+    .faq-side-note p { margin: 0 0 16px; }
+    .faq-side-note ul { margin: 0 0 20px; padding-left: 17px; }
+    .faq-side-note li { margin: 0 0 9px; }
+    .briefing-badge { color: var(--cobalt); font-size: 10px; font-weight: 900; letter-spacing: .1em; }
     .faq-list { border-top: 2px solid var(--ink); }
     .faq-item { border-bottom: 1px solid var(--line); }
     .faq-item summary {
@@ -469,6 +473,7 @@
           <div class="package-intro">
             <span class="package-badge">PACKAGE INTEREST / 01—02</span>
             <hr class="package-divider">
+            <p>Nama paket membantu mengarahkan pertanyaan awal. Kamu boleh memilih salah satu, atau menunda keputusan sampai rincian yang kamu perlukan sudah jelas.</p>
             <p class="package-note"><strong>Catatan transparansi.</strong> Halaman ini hanya membawa minat paket ke ringkasan lokal. Pilihan di sini belum menjadi pesanan atau jadwal layanan.</p>
           </div>
           <div>
@@ -589,7 +594,11 @@
           <p class="section-sub">Jawaban singkat berdasarkan informasi yang sudah tersedia, bukan kebijakan operasional yang belum dikonfirmasi.</p>
         </div>
         <div class="faq-layout">
-          <aside class="faq-side-note">Detail paket dan cakupan yang belum tersedia ditandai apa adanya. Jangan anggap halaman demo ini sebagai penawaran atau konfirmasi jadwal.</aside>
+          <aside class="faq-side-note">
+            <p>Detail paket dan cakupan yang belum tersedia ditandai apa adanya. Jangan anggap halaman demo ini sebagai penawaran atau konfirmasi jadwal.</p>
+            <ul><li>Nama paket: Motor Express / Motor Signature</li><li>Area dalam brief: Surabaya / Sidoarjo / Gresik</li><li>Harga, batas area, dan kanal kontak: belum diverifikasi</li></ul>
+            <a class="btn btn-secondary" href="#briefing">Siapkan pertanyaan <span aria-hidden="true">↗</span></a>
+          </aside>
           <div class="faq-list">
             <details class="faq-item">
               <summary>Apa yang dimaksud home detailing?</summary>
@@ -631,7 +640,7 @@
             <p class="honesty-note"><strong>Prototype lokal.</strong> Tidak ada endpoint kontak atau sistem booking yang terhubung. Jangan masukkan nomor telepon, alamat rumah, atau informasi pribadi sensitif.</p>
           </aside>
           <form class="briefing-form" id="briefing-form" novalidate>
-            <div class="form-topline"><strong>INITIAL BRIEF / ZD</strong><span>LOCAL ONLY · 01</span></div>
+            <div class="form-topline"><strong>INITIAL BRIEF / ZD</strong><span class="briefing-badge">LOCAL ONLY · 01</span></div>
             <div class="field-grid">
               <div class="field full">
                 <label for="package-choice">Minat paket</label>
