@@ -1285,8 +1285,30 @@ async function main() {
           'looked for .opt-grid / [data-service|barber|time], details / [aria-expanded], [role="tablist"] / [role="tab"]');
       }
       if (v27NoneMode) {
-        const runningAnimations = await page.evaluate(() => document.getAnimations().filter((animation) => animation.playState === 'running').length);
-        if (runningAnimations > 0) addFinding('MAJOR', 'v2.7', `motion.mode none has ${runningAnimations} running browser animation(s)`, 'document.getAnimations() at the settled 1440px render');
+        const motionAudit = await page.evaluate(() => {
+          const nodes = [...document.querySelectorAll('*')];
+          const animations = nodes.filter((el) => {
+            const cs = getComputedStyle(el);
+            return cs.animationName !== 'none' && cs.animationDuration.split(',').some((duration) => Number.parseFloat(duration) > 0);
+          });
+          const transitions = nodes.filter((el) => {
+            const cs = getComputedStyle(el);
+            return cs.transitionDuration.split(',').some((duration) => Number.parseFloat(duration) > 0);
+          });
+          const runningAnimations = document.getAnimations().filter((animation) => animation.playState === 'running').length;
+          return {
+            cssAnimations: animations.length,
+            cssTransitions: transitions.length,
+            runningAnimations,
+            scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+            animationExamples: animations.slice(0, 5).map((el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '')),
+            transitionExamples: transitions.slice(0, 5).map((el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '')),
+          };
+        });
+        const motionPresent = motionAudit.cssAnimations > 0 || motionAudit.cssTransitions > 0
+          || motionAudit.runningAnimations > 0 || motionAudit.scrollBehavior === 'smooth';
+        if (motionPresent) addFinding('MAJOR', 'v2.7', 'motion.mode none has computed CSS/browser motion',
+          JSON.stringify(motionAudit));
       }
       // (b) H1 display weight.
       if (v23r.h1Weight === null) {

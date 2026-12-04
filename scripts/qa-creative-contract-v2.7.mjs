@@ -2045,7 +2045,16 @@ function validateV2_7(c) {
       check('v2.7 none mode marker audit has index.html to inspect', false, 'NOT VERIFIED');
     }
   } else if (mode === 'selective') {
-    const anyDeclared = patterns.length > 0 || vocab.length > 0 || interactions.length > 0 || signature || persistent;
+    const anyDeclared = patterns.length > 0 || vocab.length > 0 || interactions.length > 0 || signature || persistent
+      || (Array.isArray(m?.springEasing) && m.springEasing.length > 0)
+      || (typeof m?.heroLoadInMs === 'number' && m.heroLoadInMs > 0)
+      || (typeof m?.revealCount === 'number' && m.revealCount > 0)
+      || (typeof m?.parallaxPct === 'number' && m.parallaxPct > 0)
+      || (m?.lenis?.enabled === true)
+      || (m?.webgl?.library && m.webgl.library !== 'none')
+      || (m?.cssScrollDriven === true)
+      || (typeof m?.minHoverRules === 'number' && m.minHoverRules > 0)
+      || (typeof m?.minTransitionRules === 'number' && m.minTransitionRules > 0);
     check('v2.7 selective mode declares at least one motion technique', anyDeclared);
     if (handoff === 'marquee' || handoff === 'ticker') check('v2.7 animated hero handoff has matching persistent motion', persistent && m.persistentMotion.kind === handoff);
     if (interactions.length > 0) check('v2.7 selective interactions have a vocabulary', vocab.length > 0);
