@@ -54,7 +54,7 @@
     "liveStatus": "Buka hari ini · 09.00–20.00",
     "actionColor": "#25D366",
     "handoff": {
-      "kind": "static-proof"
+      "kind": "none"
     },
     "copy": {
       "maxWordsPerLine": 3,

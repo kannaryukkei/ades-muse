@@ -1,3 +1,15 @@
+## v2.7.0 — 2026-12-05 (task-led motion contract candidate)
+
+**Why:** the owner-approved benchmark pair exposed that motion must be selected by visitor task, not by compulsory effect quotas. The frozen v2.6 contract requires a marquee/ticker, persistent motion, a stateful widget, hover/transition minimums, scrub + pin and a signature even when static reading would be clearer.
+
+**Contract:** add `schemas/visual-contract-v2.7.schema.json` and `scripts/qa-creative-contract-v2.7.mjs`. v2.7 keeps the 32 top-level fields and the established visual/content/contrast/image/proof/density gates, adds `motion.mode` (`none` or `selective`) and a rationale, permits zero selected motion patterns/interactions/signatures, and accepts `hero.handoff.kind` none/static-proof/marquee/ticker. A `none` contract declares no motion library, no reveals/parallax, zero budgets, disabled Lenis/WebGL/CSS scroll-driven motion, and no motion markers. Selected effects remain subject to real render measurement.
+
+**Rendered QA:** `qa-site.mjs` permits zero hover/transition floors unless declared, and validates persistent motion/spring/widget only when the v2.7 contract selects them. `qa-commercial.mjs` reports unselected scrub/pin/continuity as NOT_APPLICABLE; selected effects still need to work. Static status and static/no handoff are accepted under v2.7.
+
+**Compatibility:** v2.6 and earlier schemas and validators remain frozen. No old contract is migrated or reinterpreted implicitly.
+
+**Validation status:** candidate implementation in `feat/visual-contract-v2.7-task-led-motion`; CI and rendered fixture validation are pending. Do not treat this candidate as promoted until its test suite passes.
+
 # Changelog
 
 ## v2.6.0 — 2026-12-03
