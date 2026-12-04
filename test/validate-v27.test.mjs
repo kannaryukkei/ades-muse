@@ -1,0 +1,48 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const REPO = dirname(HERE);
+const VALIDATOR = join(REPO, 'scripts', 'qa-creative-contract-v2.7.mjs');
+const FIXTURE = join(HERE, 'fixtures', 'v27-static-site', 'visual-contract.json');
+
+function run(path) {
+  return new Promise((resolve, reject) => {
+    execFile(process.execPath, [VALIDATOR, path], {
+      cwd: REPO,
+      env: { ...process.env, ADES_PATTERNS_DIR: join(HERE, 'fixtures', 'v25-patterns') },
+      timeout: 30000,
+    }, (error, stdout, stderr) => resolve({
+      code: error?.code ?? 0,
+      stdout,
+      stderr,
+    }));
+  });
+}
+
+test('v2.7 static fixture passes without a motion pattern, pin, scrub, signature or ticker', async () => {
+  const result = await run(FIXTURE);
+  assert.equal(result.code, 0, result.stdout + '\n' + result.stderr);
+  assert.match(result.stdout, /CONTRACT v2\.7 PASS/);
+  assert.match(result.stdout, /v2\.7 none mode has no data-pin marker/);
+  assert.match(result.stdout, /v2\.7 none mode has no data-signature marker/);
+});
+
+test('v2.7 none mode rejects a motion pattern added to the declaration', async (t) => {
+  const temp = mkdtempSync(join(tmpdir(), 'ades-v27-'));
+  t.after(() => rmSync(temp, { recursive: true, force: true }));
+  cpSync(join(HERE, 'fixtures', 'v27-static-site'), temp, { recursive: true });
+  cpSync(join(HERE, 'fixtures', 'assets'), join(temp, '..', 'assets'), { recursive: true });
+  const contractPath = join(temp, 'visual-contract.json');
+  const contract = JSON.parse(readFileSync(contractPath, 'utf8'));
+  contract.motion.patterns = [{ pattern: 'pinned-hero-chapter', source: 'test fixture' }];
+  writeFileSync(contractPath, JSON.stringify(contract, null, 2));
+  const result = await run(contractPath);
+  assert.notEqual(result.code, 0, result.stdout);
+  assert.match(result.stdout, /v2\.7 none mode has no patterns/);
+});
