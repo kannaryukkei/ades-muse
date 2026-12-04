@@ -12,10 +12,10 @@
 - **Project entry:** `new_build`
 - **Website repository:** `kannaryukkei/ades-muse`, branch `experiment/zacks-detailing-v27`, project folder `projects/zacks-detailing-v27/`
 - **Existing website:** NOT VERIFIED / URL not supplied
-- **Current stage:** Step 1 — brief draft; Step 2 — reference selection draft
+- **Current stage:** Step 4 — Visual Contract v2.7 review; brief and reference selection are prepared; design contract is awaiting operator approval
 - **Overall status:** `REVIEW_REQUIRED`
 - **Last verified state:** PR #27 head `99cbad1`; Core quality workflow passed on 2026-12-04. ARUS integration itself was skipped because its credential was absent.
-- **Next action:** Operator reviews/approves this brief or corrects the facts. Then the builder prepares the v2.7 Visual Contract for approval. No build before that gate.
+- **Next action:** Operator approves/corrects the Visual Contract v2.7. No site build begins before that gate.
 
 ## 2. Business and audience
 
@@ -121,7 +121,8 @@
 
 | Date | Decision | By | Evidence |
 |---|---|---|---|
-| 2026-12-05 | Draft brief created on isolated v2.7 experiment branch | ADES builder | Based on existing operator-provided Zacks context and current Muse reference evidence |
+| 2026-12-05 | Zacks experiment and concept-prototype boundary approved | Operator | Explicit approval in conversation; no production booking system, deployment or public release authorized |
+| 2026-12-05 | Brief, reference decisions and Visual Contract v2.7 draft prepared | ADES builder | Links in the experiment branch; Visual Contract approval remains pending |
 | — | Brief approval | Pending | — |
 | — | Visual Contract v2.7 approval | Pending | — |
 | — | Release approval | Not requested | — |
