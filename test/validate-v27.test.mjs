@@ -73,7 +73,7 @@ test('v2.7 none mode rejects a motion pattern added to the declaration', async (
 });
 
 
-test('v2.7 permits omitting public people only with an explicit reason; legacy proof remains unchanged', async (t) => {
+test('v2.7 permits omitting public people only with an explicit reason; frozen legacy versions still require a named person', async (t) => {
   const tempRoot = mkdtempSync(join(tmpdir(), 'ades-v27-proof-'));
   t.after(() => rmSync(tempRoot, { recursive: true, force: true }));
   const siteDir = join(tempRoot, 'site');
@@ -93,4 +93,11 @@ test('v2.7 permits omitting public people only with an explicit reason; legacy p
   const rejected = await run(contractPath);
   assert.notEqual(rejected.code, 0, rejected.stdout);
   assert.match(rejected.stdout, /namedPeopleOmissionReason/);
+
+  contract.schemaVersion = 2.6;
+  contract.proof.namedPeopleOmissionReason = 'No individual is verified and approved for public identification in this project brief; the prototype intentionally omits staff profiles.';
+  writeFileSync(contractPath, JSON.stringify(contract, null, 2));
+  const legacy = await run(contractPath);
+  assert.notEqual(legacy.code, 0, legacy.stdout);
+  assert.match(legacy.stdout, /v2.3-v2.6: at least one named person/);
 });
