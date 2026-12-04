@@ -85,7 +85,7 @@ test('v2.7 permits omitting public people only with an explicit reason; frozen l
   contract.proof.namedPeopleOmissionReason = 'No individual is verified and approved for public identification in this project brief; the prototype intentionally omits staff profiles.';
   writeFileSync(contractPath, JSON.stringify(contract, null, 2));
   const accepted = await run(contractPath);
-  assert.equal(accepted.code, 0, accepted.stdout + '\\n' + accepted.stderr);
+  assert.equal(accepted.code, 0, accepted.stdout + '\n' + accepted.stderr);
   assert.match(accepted.stdout, /reasoned public-profile omission/);
 
   delete contract.proof.namedPeopleOmissionReason;
@@ -100,4 +100,11 @@ test('v2.7 permits omitting public people only with an explicit reason; frozen l
   const legacy = await run(contractPath);
   assert.notEqual(legacy.code, 0, legacy.stdout);
   assert.match(legacy.stdout, /v2.3-v2.6: at least one named person/);
+});
+
+
+test('v2.7 commercial QA permits an explicitly reasoned omission, not an unexplained empty people list', () => {
+  const commercialQA = readFileSync(join(REPO, 'scripts', 'qa-commercial.mjs'), 'utf8');
+  assert.match(commercialQA, /v27Active && omissionReason\.length >= 20/);
+  assert.match(commercialQA, /empty list is permitted only in v2\.7 with namedPeopleOmissionReason/);
 });
