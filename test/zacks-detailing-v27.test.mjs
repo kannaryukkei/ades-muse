@@ -69,8 +69,5 @@ test('Zacks v2.7 gallery, FAQ, navigation and motion declarations match the cont
   const motionDeclarations = [...HTML.matchAll(/\b(animation|transition)\s*:\s*([^;{}]+)/gi)];
   assert.ok(motionDeclarations.every(([, property, value]) => value.trim() === 'none' || value.trim() === 'none !important'),
     'unexpected motion declaration: ' + motionDeclarations.map(([, property, value]) => property + ': ' + value.trim()).join('; '));
-  const motionDeclarations = [...HTML.matchAll(/\\b(animation|transition)\\s*:\\s*([^;{}]+)/gi)];
-  assert.ok(motionDeclarations.every(([, property, value]) => value.trim() === 'none' || value.trim() === 'none !important'),
-    'unexpected motion declaration: ' + motionDeclarations.map(([, property, value]) => property + ': ' + value.trim()).join('; '));
   assert.match(HTML, /@media \(prefers-reduced-motion: reduce\)/);
 });
