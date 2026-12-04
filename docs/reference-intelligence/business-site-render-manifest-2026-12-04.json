@@ -1,0 +1,167 @@
+{
+  "manifest_version": "1.0.0",
+  "audit_date": "2026-12-04",
+  "title": "ADES — 20 Business Reference Render Capture",
+  "purpose": "One representative public route per business, captured at desktop and mobile widths. The manifest is a page-level visual evidence pass, not full-site QA.",
+  "method": {
+    "browser": "Playwright Chromium via scripts/reference-inspector.mjs",
+    "viewports": [
+      {
+        "name": "desktop",
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "per_site": "One route, two viewports, bounded scroll-to-bottom/back for lazy content.",
+    "maximum_urls_per_batch": 5,
+    "interaction_scope": "No form submission, booking, checkout, login, payment or external contact. No authentication, paywall, CAPTCHA or anti-bot bypass.",
+    "limitation": "A usable capture proves only this route at these viewports at capture time. It does not prove the whole site, transactions, accessibility conformance, business truth, rights, or every responsive state."
+  },
+  "sites": [
+    {
+      "id": "SITE-01",
+      "name": "Tartine Bakery",
+      "category": "artisan bakery/cafe",
+      "url": "https://tartinebakery.com/san-francisco/bakery",
+      "page_role": "bakery location/offer"
+    },
+    {
+      "id": "SITE-02",
+      "name": "Poilâne",
+      "category": "artisan bakery/cafe",
+      "url": "https://www.poilane.com/en/pages/home",
+      "page_role": "ecommerce homepage"
+    },
+    {
+      "id": "SITE-03",
+      "name": "Levain Bakery — NoHo",
+      "category": "artisan bakery/cafe",
+      "url": "https://levainbakery.com/pages/noho",
+      "page_role": "local store visit planner"
+    },
+    {
+      "id": "SITE-04",
+      "name": "Flour Bakery + Cafe",
+      "category": "artisan bakery/cafe",
+      "url": "https://www.flourbakery.com/menu",
+      "page_role": "product menu"
+    },
+    {
+      "id": "SITE-05",
+      "name": "Angry Catfish Bicycle Shop + Coffee Bar",
+      "category": "bike/repair/service",
+      "url": "https://www.angrycatfishbicycle.com/",
+      "page_role": "local service homepage"
+    },
+    {
+      "id": "SITE-06",
+      "name": "Campfire Cycling",
+      "category": "bike/repair/service",
+      "url": "https://www.campfirecycling.com/bicycle-repair-center",
+      "page_role": "repair service/pricing"
+    },
+    {
+      "id": "SITE-07",
+      "name": "Skip's Mobile Bike Repair",
+      "category": "bike/repair/service",
+      "url": "https://www.skipsbikecompany.com/book/",
+      "page_role": "mobile repair intake/booking"
+    },
+    {
+      "id": "SITE-08",
+      "name": "Spoke Project",
+      "category": "bike/repair/service",
+      "url": "https://spokeproject.org/",
+      "page_role": "onsite servicing homepage"
+    },
+    {
+      "id": "SITE-09",
+      "name": "The Sill",
+      "category": "boutique retail/plant shop",
+      "url": "https://www.thesill.com/collections/live-plants",
+      "page_role": "live plant catalogue"
+    },
+    {
+      "id": "SITE-10",
+      "name": "Bloomscape",
+      "category": "boutique retail/plant shop",
+      "url": "https://bloomscape.com/",
+      "page_role": "ecommerce homepage"
+    },
+    {
+      "id": "SITE-11",
+      "name": "Patch Plants",
+      "category": "boutique retail/plant shop",
+      "url": "https://www.patchplants.com/",
+      "page_role": "ecommerce homepage"
+    },
+    {
+      "id": "SITE-12",
+      "name": "Grace & Thorn",
+      "category": "boutique retail/plant shop",
+      "url": "https://graceandthorn.com/",
+      "page_role": "floral/plant shop homepage"
+    },
+    {
+      "id": "SITE-13",
+      "name": "Estéban Restaurant",
+      "category": "restaurant",
+      "url": "https://www.estebanrestaurant.com/menus/dinner-menu",
+      "page_role": "restaurant menu"
+    },
+    {
+      "id": "SITE-14",
+      "name": "Roots Steakhouse — Princeton",
+      "category": "restaurant",
+      "url": "https://rootssteakhouse.com/locations-hours/princeton/",
+      "page_role": "location/visit planner"
+    },
+    {
+      "id": "SITE-15",
+      "name": "Dellarocco's of Brooklyn",
+      "category": "restaurant",
+      "url": "https://www.dellaroccospizza.com/",
+      "page_role": "restaurant homepage"
+    },
+    {
+      "id": "SITE-16",
+      "name": "Dishoom Kensington",
+      "category": "restaurant",
+      "url": "https://www.dishoom.com/kensington/",
+      "page_role": "restaurant location/visit planner"
+    },
+    {
+      "id": "SITE-17",
+      "name": "Bohemia Experience",
+      "category": "hotel/retreat",
+      "url": "https://bohemiacr.com/",
+      "page_role": "hotel/retreat homepage"
+    },
+    {
+      "id": "SITE-18",
+      "name": "Oasi Eco Boutique Hotel",
+      "category": "hotel/retreat",
+      "url": "https://www.oasihotel.eu/rooms",
+      "page_role": "rooms/product selection"
+    },
+    {
+      "id": "SITE-19",
+      "name": "Château Le Tour",
+      "category": "hotel/retreat",
+      "url": "https://www.chateauletour.com/en/bed-and-breakfast/",
+      "page_role": "bed-and-breakfast offer"
+    },
+    {
+      "id": "SITE-20",
+      "name": "The Smithfield Inn",
+      "category": "hotel/retreat",
+      "url": "https://smithfieldinn.net/stay/",
+      "page_role": "accommodation/rates"
+    }
+  ]
+}
