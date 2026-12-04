@@ -246,7 +246,7 @@ const sameRgb = (a, b) => Array.isArray(a) && Array.isArray(b)
 const v27Active = String(contract.schemaVersion) === '2.7';
 const v26Active = v26Flag || String(contract.schemaVersion) === '2.6' || v27Active;
 const v26Reason = v27Active
-  ? 'v2.7 motion policy: pin continuity is measured only when a pin is selected'
+  ? 'v2.7 continuity gate applies only when a pin is selected'
   : v26Flag && String(contract.schemaVersion) !== '2.6'
     ? `--v26 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
     : String(contract.schemaVersion) === '2.6'
@@ -254,7 +254,7 @@ const v26Reason = v27Active
       : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v26 flag`;
 const v25Active = v25Flag || String(contract.schemaVersion) === '2.5' || v26Active;
 const v25Reason = v27Active
-  ? 'v2.7 policy: measure every selected scrub/pin and the motion budget; unselected effects are NOT_APPLICABLE'
+  ? 'v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE'
   : v25Flag && String(contract.schemaVersion) !== '2.5'
     ? `--v25 flag passed (contract schemaVersion ${contract.schemaVersion ?? 'unknown'})`
     : String(contract.schemaVersion) === '2.5'
@@ -487,7 +487,9 @@ try {
     // first child of the section following it (Arunika's amber marquee
     // is its own block right under the hero; Senja's hero just stops).
     let handoff = null;
+    let staticHandoff = null;
     const HANDOFF_SEL = '.marquee-track, [class*="marquee"], [class*="ticker"]';
+    const STATIC_HANDOFF_SEL = '[data-static-handoff], .hero-proof-strip, .hero-evidence-strip, .trust-strip';
     if (hero) {
       if (hero.nextElementSibling && hero.nextElementSibling.matches(HANDOFF_SEL)) {
         handoff = 'next sibling of the hero';
@@ -498,6 +500,13 @@ try {
         if (next && next.firstElementChild && next.firstElementChild.matches(HANDOFF_SEL)) {
           handoff = 'first child of the section following the hero';
         }
+      }
+      if (hero.nextElementSibling && hero.nextElementSibling.matches(STATIC_HANDOFF_SEL)) staticHandoff = 'next sibling of the hero';
+      else {
+        const heroSection = hero.closest('section') || hero;
+        const sections = [...document.querySelectorAll('section')];
+        const next = sections[sections.indexOf(heroSection) + 1];
+        if (next && (next.matches(STATIC_HANDOFF_SEL) || (next.firstElementChild && next.firstElementChild.matches(STATIC_HANDOFF_SEL)))) staticHandoff = 'first block following the hero';
       }
     }
     // Proof in the render: captioned gallery figures, FAQ items, and
@@ -634,7 +643,7 @@ try {
     return {
       heroText, heroElements, sections, hasVisual, revealCount, heroImgSrc,
       h1Text: h1 ? h1.innerText : '', h1Lines, h1Separable,
-      liveIndicator, primaryCtaBg, primaryCtaFound, handoff,
+      liveIndicator, primaryCtaBg, primaryCtaFound, handoff, staticHandoff,
       pageText: document.body.innerText || '',
       galleryFigures, faqCount, sectionIdentifiers,
       h1WrapLines, loudItems, perceivedList, signalItems, photoAreaFrac,
@@ -793,12 +802,11 @@ try {
         'contract does not declare hero.liveStatus');
     } else {
       const textFound = normalise(data.heroText).includes(normalise(liveStatus));
-      const indicatorRequired = !v27Active;
       v23check(9, v27Active ? 'live status text appears in the hero (motion optional)' : 'live status text + animated indicator in the hero',
-        textFound && (!indicatorRequired || !!data.liveIndicator),
+        textFound && (v27Active || !!data.liveIndicator),
         !textFound ? `"${liveStatus}" not found in the rendered hero`
-          : indicatorRequired && !data.liveIndicator ? `"${liveStatus}" is present but no animated indicator exists in the hero`
-            : `"${liveStatus}"${data.liveIndicator ? ' + ' + data.liveIndicator : ' (static status accepted by v2.7)'}`);
+          : !v27Active && !data.liveIndicator ? `"${liveStatus}" is present but no animated indicator exists in the hero`
+            : `"${liveStatus}"${data.liveIndicator ? ` + ${data.liveIndicator}` : ' (static indicator accepted by v2.7)'}`);
     }
 
     // 10. Action colour: the primary CTA's rendered background equals
@@ -834,10 +842,13 @@ try {
         'contract does not declare hero.handoff');
     } else {
       if (v27Active && handoff.kind === 'none') {
-        v23check(11, 'hero has no animated handoff in motion.mode none', !data.handoff,
-          data.handoff ? `unexpected animated handoff found at ${data.handoff}` : 'no marquee/ticker rendered; the static hero handoff is valid');
+        v23check(11, 'no animated or static handoff is rendered when handoff.kind is none', !data.handoff && !data.staticHandoff,
+          data.handoff ? `unexpected animated handoff found at ${data.handoff}` : data.staticHandoff ? `unexpected static proof handoff found at ${data.staticHandoff}` : 'no handoff element found; hero ends naturally');
+      } else if (v27Active && handoff.kind === 'static-proof') {
+        v23check(11, 'static proof handoff directly follows the hero', !!data.staticHandoff,
+          data.staticHandoff || 'no [data-static-handoff], .hero-proof-strip, .hero-evidence-strip or .trust-strip immediately follows the hero');
       } else {
-        v23check(11, v27Active ? 'hero handoff matches the declared static/animated treatment' : 'handoff (marquee/ticker) directly below the hero', !!data.handoff,
+        v23check(11, v27Active ? 'animated hero handoff matches the declared kind' : 'handoff (marquee/ticker) directly below the hero', !!data.handoff,
           data.handoff ? `${handoff.kind} found — ${data.handoff}` : `no marquee/ticker directly below the hero (declared kind: ${handoff.kind})`);
       }
     }
@@ -1097,9 +1108,7 @@ try {
     // scroll positions (verdict #14: a scrub that never moves is a static
     // element wearing a data-scrub marker — the contract declares motion,
     // the render must show it).
-    if (!v25ScrubDeclared && v27Active) {
-      v25Checks.push({ id: 17, name: 'scrub actually scrubs: a scrubbed element moves between two scroll positions', status: 'not_applicable', detail: 'no scrub pattern selected in Visual Contract v2.7' });
-    } else if (!v25ScrubDeclared) {
+    if (!v25ScrubDeclared) {
       v25check(17, 'scrub actually scrubs: a scrubbed element moves between two scroll positions', false,
         'contract does not declare a scrub motion pattern (motion.patterns needs a name containing "scrub")');
     } else if (!v25Motion) {
@@ -1118,9 +1127,7 @@ try {
     // that scrolls away with the page is not a pin — the gate measures
     // the behaviour, not the implementation, so position:sticky and GSAP
     // ScrollTrigger pin both pass the same way).
-    if (!v25PinDeclared && v27Active) {
-      v25Checks.push({ id: 18, name: 'pin actually pins: a pinned element holds its viewport position across its pin range', status: 'not_applicable', detail: 'no pin pattern selected in Visual Contract v2.7' });
-    } else if (!v25PinDeclared) {
+    if (!v25PinDeclared) {
       v25check(18, 'pin actually pins: a pinned element holds its viewport position across its pin range', false,
         'contract does not declare a pin motion pattern (motion.patterns needs a name containing "pin")');
     } else if (!v25Motion) {
@@ -1166,9 +1173,7 @@ try {
     // is recorded NOT_APPLICABLE as a whole and does not change the exit
     // code — the same rule as the inactive gates below.
     if (v26Active) {
-      if (v27Active && !v25PinDeclared) {
-        v26Checks.push({ id: 20, name: "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit", status: 'not_applicable', detail: 'no pin selected in Visual Contract v2.7; there is no pin continuity behavior to measure' });
-      } else if (!v25Motion) {
+      if (!v25Motion) {
         v26check(20, "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit", false,
           v25ScrollError ? `scroll pass failed: ${v25ScrollError.split('\n')[0]}` : 'no scroll pass was produced');
       } else if (!v25Motion.pinPresent) {
@@ -1232,9 +1237,9 @@ mkdirSync(qaDir, { recursive: true });
 const V23_CHECK_NAMES = {
   7: 'H1 benefit lines appear in the rendered H1',
   8: 'highlighted H1 line uses hero.highlightColor',
-  9: v27Active ? 'live status text appears in the hero (motion optional)' : 'live status text + animated indicator in the hero',
+  9: 'live status text + animated indicator in the hero',
   10: 'primary CTA background is hero.actionColor',
-  11: v27Active ? 'hero handoff matches declared static/animated treatment' : 'handoff (marquee/ticker) directly below the hero',
+  11: 'handoff (marquee/ticker) directly below the hero',
   12: 'proof in the render (named people, gallery, FAQ, process)',
 };
 if (!v23Active) {
@@ -1303,7 +1308,7 @@ const result = {
   // v2.6 gates active: the run is stamped 2.6; v2.5 active: 2.5; v2.4
   // active: 2.4; v2.3 active: 2.3. Otherwise the stamp keeps the
   // contract's own version (1.2 for v1.2 contracts).
-  schemaVersion: v27Active ? '2.7' : v26Active ? '2.6' : v25Active ? '2.5' : v24Active ? '2.4' : v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
+  schemaVersion: v26Active ? '2.6' : v25Active ? '2.5' : v24Active ? '2.4' : v23Active ? '2.3' : (contract.schemaVersion ?? 'unknown'),
   ctaSource,
   rendered,
   renderError,
