@@ -1178,9 +1178,32 @@ function validateV2_3(c) {
       'proof missing — v2.3: honest proof (named people, gallery, FAQ, process) fills the proof vacuum without inventing anything (teardown §5)');
   } else {
     const p = c.proof;
+    // v2.7 brief-driven exception (2026-12-05, ADES consolidation Phase 3):
+    // proof.namedPeople may be an empty array ONLY when the brief explicitly
+    // forbids staff identities. The waiver is labelled, never silent: it
+    // requires namedPeopleForbiddenByBrief === true AND a
+    // namedPeopleOmissionReason of >= 20 characters, and it is recorded in
+    // the check detail as WAIVED. v2.3–v2.6 retain the original >= 1
+    // requirement. This is NARROWER than the exception drafted in Muse
+    // PR #28 (which also waived when no real person was verified); that
+    // PR is unmerged and its broader waiver is NOT adopted here. A name
+    // must never be invented to satisfy this check.
+    const namedPeopleOmission = c.schemaVersion === 2.7
+      && Array.isArray(p.namedPeople) && p.namedPeople.length === 0
+      && p.namedPeopleForbiddenByBrief === true
+      && nonEmptyString(p.namedPeopleOmissionReason, 20);
     check('v2.3 proof.namedPeople is an array of >= 1 named person',
-      Array.isArray(p.namedPeople) && p.namedPeople.length >= 1,
-      'proof.namedPeople missing or empty — v2.3: at least one named person with a specialty (teardown §5)');
+      (Array.isArray(p.namedPeople) && p.namedPeople.length >= 1) || namedPeopleOmission,
+      namedPeopleOmission
+        ? `WAIVED — brief-driven exception: ${p.namedPeopleOmissionReason}`
+        : 'proof.namedPeople missing or empty — v2.3: at least one named person with a specialty (teardown §5)');
+    if (c.schemaVersion === 2.7) {
+      const omissionFieldsPresent = p.namedPeopleForbiddenByBrief !== undefined
+        || p.namedPeopleOmissionReason !== undefined;
+      check('v2.7 proof.namedPeople omission is labelled, not silent',
+        !omissionFieldsPresent || namedPeopleOmission,
+        'namedPeople omission fields present without a valid brief-driven exception — the waiver requires an empty namedPeople array AND namedPeopleForbiddenByBrief === true AND namedPeopleOmissionReason >= 20 chars; it never applies when named people are present');
+    }
     if (Array.isArray(p.namedPeople)) {
       p.namedPeople.forEach((person, i) => check(`v2.3 proof.namedPeople[${i}] has a name and a specialty (>= 3 chars)`,
         isPlainObject(person) && nonEmptyString(person.name, 1) && nonEmptyString(person.specialty, 3),

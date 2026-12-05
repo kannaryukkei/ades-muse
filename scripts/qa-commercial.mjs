@@ -867,7 +867,20 @@ try {
     } else {
       const subs = [];
       let ok = true;
-      if (!Array.isArray(proof.namedPeople) || !proof.namedPeople.length) {
+      // v2.7 brief-driven exception (2026-12-05, ADES consolidation Phase 3):
+      // when the brief explicitly forbids staff identities, an empty
+      // namedPeople array with namedPeopleForbiddenByBrief === true and a
+      // namedPeopleOmissionReason (>= 20 chars) is recorded as a labelled
+      // omission, not a failure. Narrower than Muse PR #28's draft waiver
+      // (unmerged, not adopted). Never invent a name to satisfy this check.
+      const namedPeopleOmission = contract.schemaVersion === 2.7
+        && Array.isArray(proof.namedPeople) && proof.namedPeople.length === 0
+        && proof.namedPeopleForbiddenByBrief === true
+        && typeof proof.namedPeopleOmissionReason === 'string'
+        && proof.namedPeopleOmissionReason.trim().length >= 20;
+      if (namedPeopleOmission) {
+        subs.push(`namedPeople omitted by brief (labelled exception): ${proof.namedPeopleOmissionReason}`);
+      } else if (!Array.isArray(proof.namedPeople) || !proof.namedPeople.length) {
         ok = false;
         subs.push('contract does not declare proof.namedPeople');
       } else {
