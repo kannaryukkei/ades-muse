@@ -27,13 +27,13 @@ If you cannot open/render a visual site, say so plainly and record visual inspec
 
 Do not copy either site's entire effect stack. Select interaction by visitor task: read at once, compare options, browse by swipe, follow a story through scroll, or complete linked booking choices with a live summary. Do not make visitors tap through switchers just to reveal information that belongs in the same narrative. Scroll-led sequences must be paced for reading; bounded sticky summaries must release with their section; touch and reduced-motion contexts need a usable alternative.
 
-**Frozen-contract warning:** current Visual Contract v2.6 still enforces a marquee/ticker handoff, one persistent motion element, one stateful widget, at least 10 hover rules, at least 10 transition rules, and at least two motion patterns including one scrub and one pin. This can conflict with a brief whose best experience needs little or no motion. Do not fake effects, label a static element as moving, or claim v2.6 compliance after bypassing its validator. Treat this as a versioned-contract blocker; v2.6 remains frozen and binding until a separately tested schema/validator revision exists.
+**Canonical contract: v2.7.** Use `schemas/visual-contract-v2.7.schema.json` and `npm.cmd run qa:v27 -- <contract.json>` for every new project. It requires `motion.mode` (`none` or `selective`) and a rationale. `none` is valid and removes compulsory marquee, persistent animation, spring, hover/transition counts, scrub, pin, WebGL signature and stateful widget quotas. `selective` declares only the techniques that serve the visitor's task. All visual, content, responsive, contrast and evidence gates remain active; selected effects still need render proof. v2.6 and earlier validators remain frozen and must continue validating their existing contracts unchanged.
 
 **Pick patterns from the library, with evidence and fit.** The pattern library is `docs/pattern-library.md` with machine-readable records in `data/patterns/` (28 records: 16 visual patterns + 4 anti-patterns + 8 motion patterns). Map each section to its visitor job and name the nearest relevant pattern/source where one genuinely fits. A pattern is a reference point, not permission to reproduce another brand's layout. Do not force-fit a pattern or invent a fake library name; explain a project-specific composition when no current record fits. Read the 4 anti-pattern records first. Judge the actual hero photograph from a screenshot, never from alt text or a caption.
 
 **Motion selection is task-led, not a quota.** Choose no motion, native transitions, a swipeable gallery, a live booking summary, a bounded sticky summary, or a scroll-led/pinned story according to the information and visitor effort. Tabs are for genuine mutually exclusive views, not for hiding sequential content that should read as one story. For a pin, record why the content benefits from sequencing, how much text must be read, intended scroll travel, hold/read opportunity and release point; drive the render at start/mid/end and confirm the visitor can actually read each state. Touch, reduced-motion and no-JavaScript contexts need a functional swipe/manual or static-flow alternative.
 
-**Do not fake v2.6 compliance.** The frozen v2.6 schema still requires two named motion patterns (one scrub + one pin), a persistent motion element and a stateful widget, plus minimum hover/transition counts. If the approved direction does not naturally justify these requirements, stop and report the schema mismatch; do not add a forced pin, decorative ticker or arbitrary switcher to satisfy a quota, and do not claim a v2.6 pass after omitting required fields. This is a versioned-contract improvement debt, not a prompt-level workaround.
+**Do not fake compliance at any version.** For a v2.7 `none` contract, set the motion library to `none`, files and motion arrays to empty, hero load-in/reveals/parallax to zero, Lenis/WebGL/CSS scroll-driven motion off, all motion budgets to zero, signature to `null`, and handoff to `none` or `static-proof`. For `selective`, declare and measure only actual effects. Existing v2.6 contracts keep their original mandatory schema; never alter them or claim a v2.6 pass after bypassing its validator.
 
 ## Step 2 — One direction, then the anti-default review
 
@@ -48,7 +48,8 @@ No direction, no build. If the direction is the default with a different adjecti
 
 Write the contract **before** any code. One page. Every line below is required. The operator (the human) approves this contract before you build — **stop and wait for approval**. Silence is not approval.
 
-Schema versions (2026-12-04): **v2.6 is canonical for new projects** (the 32 required fields plus the new v2.6 motion fields inside `motion`, listed below; the v2.5 motion fields still apply; the machine validator runs the versioned checks on a valid contract (v2.3: 322 checks, v2.4: 361, v2.5: 400, v2.6: 429 — `test/validate-v23.test.mjs`, `test/validate-v24.test.mjs`, `test/validate-v25.test.mjs` and `test/validate-v26.test.mjs` assert those valid-contract totals; the v2.3–v2.5 totals are confirmed by the 2026-12-03 `npm test` run (322/322, 361/361, 400/400), and the v2.6 valid-contract total (429/429) is verified by the 2026-12-04 `main` CI run (`npm test`, 201/201); version deltas 49 + 12 + 5 = 66 from v2.2, plus 29 for v2.6. The cross-version numbers 334 and 366 are something else: a valid v2.3 contract runs 334 checks through the v2.4 validator (322 + 12 delta) and a valid v2.4 contract runs 366 through the v2.5 validator (361 + 5 delta) — never quote them as the version totals. Totals are per-contract, not universal: they scale with section count, so the Senja v2.2 contract runs 309 checks under v2.3, 321 under v2.4 and 326 under v2.5 — confirm with `npm test`); rendered commercial QA runs the base checks plus the v2.3 checks 7–12, the v2.4 checks 13–16, plus the v2.5 checks 17–19, plus the v2.6 check (20), listed in Step 5). v2.5, v2.4, v2.3, v2.2, v2.1 and v1.2 stay supported/frozen — do not write a new v2.5, v2.4, v2.3, v2.2, v2.1 or v1.2 contract. v2 is draft/experimental — do not write a v2 contract. v2.5 exists because of verdict #14 (2026-12-03): the v2.4 Senja build scored 7.5/10 and PASSES the ≥7 release gate — structure, layout and section rhythm are now good — but the hero is still weak visually, business character is still absent, and the site does not feel alive. Motion fixes only the "alive" gap, not the hero or the character gap — those are photography/direction/proof problems. The research (Remotion + Higgsfield) found the alive feel comes from free open-source web tech, not from either of them: advanced GSAP ScrollTrigger first, then Lenis, then CSS scroll-driven animations, then one WebGL signature per build (OGL first, Three.js only for a real 3D scene). Do NOT use React, Framer Motion, React Three Fiber, Remotion, or Higgsfield — they fail the no-build / free / no-API-key constraints. The v2.4 fields below still apply — named patterns mined from renders, colour roles with a signal cap, H1 promises on one visual line each, exactly one loud element, a hero photo type — and a green v2.6 suite is necessary, not sufficient; the owner's verdict is still binding. The CTA's canonical location in v2.6 is `hero.primaryCTA` — see CTA below. There is no top-level `cta` object: a contract carrying one fails validation. **External dependencies (owner decision 2026-12-02, unchanged in v2.6): any CDN is allowed, but EVERY external dependency must be declared in the contract's `external.dependencies` with a fallback — see EXTERNAL below. A build that dies when its CDN dies fails.**
+Schema versions (2026-12-05): **v2.7 is canonical for new projects**. It retains the 32 top-level fields and adds `motion.mode` (`none` | `selective`) plus `motion.rationale` (>= 20 chars). The validator preserves the earlier visual/content/contrast/image/density gates and applies optional, task-led motion rules. Run `npm.cmd run qa:v27 -- <contract.json>`. v2.6 remains supported/frozen (429/429 previously verified); all earlier versions remain frozen for existing contracts. Do not create new contracts on v2.6 or below.
+
 
 ```
 THESIS:          (one sentence — Step 2)
@@ -95,10 +96,7 @@ sentence is not a benefit line. One line is highlighted: name its index
 and its colour (a palette token). The primary CTA gets its own colour —
 a palette token whose role contains "action", DIFFERENT from the
 highlight colour. Above the H1, a live-status line (e.g. "Buka hari ini ·
-10.00–21.00"). The frozen v2.6 schema requires a marquee or ticker
-handoff below the hero. This is a schema constraint, not a universal
-design principle: if it would distract from the brief, stop and report
-the contract mismatch instead of adding a forced moving element.
+10.00–21.00"). For v2.7, `hero.handoff.kind` is `none`, `static-proof`, `marquee`, or `ticker`; choose what fits the brief. An animated handoff is never a creative requirement. Frozen v2.6 contracts retain their legacy marquee/ticker requirement.
 HERO COPY (v2.4) — the H1 as customer promises. Each H1 line is at most
 maxWordsPerLine words (1–5) and must fit ONE visual line at the hero panel
 width — measured from the render, not assumed. Attest it:
@@ -122,15 +120,9 @@ render. An empty room as a photo-dominant hero fails.
 TEXT CAP — maximum visible words in any one section (20–300). Too
 much text makes visitors scroll mindlessly past crowded content.
 
-MOTION (v2.3) — declare the actual motion budget before code. Zero
-scroll reveals and zero parallax remain valid choices. However, the
-frozen v2.6 schema does not permit a fully motion-free contract: it
-still requires persistent motion, a stateful widget, measured hover
-and transition minimums, a scrub + pin pair, and a hero handoff.
-If the brief does not justify those requirements, flag a versioned-
-contract blocker. Do not invent decorative behavior or claim a v2.6
-pass. The detailed v2.3–v2.6 fields below describe these frozen
-schema constraints; they are not a creative effect checklist.
+MOTION (v2.7) — task-led policy. Choose `mode: none` when static reading and direct task completion are clearer. Choose `mode: selective` only when an effect helps the visitor compare, browse, understand a sequence or complete a task. Record `rationale` (>= 20 chars). No motion pattern, spring, hover quota, transition quota, persistent ticker, pin, scrub, WebGL or signature is compulsory. If an effect is selected, declare it in the existing `patterns`, `vocabulary`, `interactions` and/or `signature` fields; the render must prove it works. The v2.7 `none` validator also checks the page has no scrub/pin/horizontal/WebGL/signature markers and the settled browser has no running animations.
+
+The detailed v2.3–v2.6 motion requirements below are **legacy-only** and apply only when validating an existing contract on that exact frozen schema version. Never apply their minimums to a new v2.7 project.
 - REVEALS — body content is static/visible
 - REVEALS — body content is static/visible by default. Do not create a blanket per-section reveal system. Never use a scroll trigger that changes already-visible content to opacity 0 (including `from()` with `immediateRender: false`). An optional entrance must have a stable initial state before first paint and a visible no-JS/reduced-motion fallback. Zero reveals is a valid decision; use motion only when it earns attention or clarifies state. See the Pangkas Senja v41 benchmark for the v35/v39 removal history.
 - LIBRARY — one of: gsap (local files, or a CDN URL declared in
@@ -177,7 +169,7 @@ counting class="reveal", hover/transition counts from the CSS, spring
 easing from the easing tokens, persistent motion and stateful widget by
 using them.
 
-MOTION (v2.5) — the motion layer. The v2.3 motion budget above still
+LEGACY MOTION FIELDS (v2.5 — frozen contracts only). The v2.3 motion budget above still
 applies; these fields sit inside `motion` and declare the motion the
 build actually performs, so QA can measure it from the render instead
 of taking your word for it.
@@ -219,7 +211,7 @@ of taking your word for it.
   prefers-reduced-motion every animation and reveal is off and all
   content is visible; with JS off, everything still reads.
 
-MOTION (v2.6) — the signature at build level + pin continuity. The v2.5
+LEGACY MOTION FIELDS (v2.6 — frozen contracts only). The v2.5
 motion fields above still apply; these fields sit inside `motion` and fix
 the G1 finding from the first proof run (the signature counted per section)
 plus the pin defect the v2.5 gates could not catch. No new top-level field

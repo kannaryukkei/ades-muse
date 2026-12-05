@@ -1,0 +1,1846 @@
+{
+  "$id": "https://github.com/kannaryukkei/ades-muse/schemas/visual-contract-v2.7.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Task-led motion: motion is optional, but every selected technique is declared and measured. All prior visual-quality gates remain active.",
+  "properties": {
+    "aestheticRisk": {
+      "description": "One justified aesthetic risk. (v2.2)",
+      "minLength": 10,
+      "type": "string"
+    },
+    "antiDefault": {
+      "additionalProperties": false,
+      "properties": {
+        "genericDefault": {
+          "description": "What the model would have produced for a similar generic prompt. (v2.2)",
+          "minLength": 10,
+          "type": "string"
+        },
+        "whatChanged": {
+          "description": "What was revised, stated concretely. If nothing changed, the plan is the default and must say so. (v2.2)",
+          "minLength": 10,
+          "type": "string"
+        }
+      },
+      "required": [
+        "genericDefault",
+        "whatChanged"
+      ],
+      "type": "object"
+    },
+    "banList": {
+      "description": "Patterns this site will NOT use, derived from rendered references and the anti-default review. (v2.2)",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "brief": {
+      "description": "The approved brief this contract answers, in one or two lines. (v2.2)",
+      "minLength": 1,
+      "type": "string"
+    },
+    "external": {
+      "additionalProperties": false,
+      "description": "REQUIRED (v2.2): every external (CDN/hosted) dependency the build loads, each with a verifiable fallback. An empty dependencies array means a fully local build. The validator additionally enforces (not expressible here): no duplicate URLs, every external URL in the built page is declared, every declared URL actually appears in the built page, local-file fallbacks exist on disk and are loaded by the page, and the page CSS carries a generic fallback for a font dependency.",
+      "properties": {
+        "dependencies": {
+          "description": "External dependencies. May be empty (fully local build). (v2.2)",
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "fallback": {
+                      "properties": {
+                        "kind": {
+                          "const": "local-file"
+                        }
+                      },
+                      "required": [
+                        "kind"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fallback"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "fallback": {
+                      "required": [
+                        "kind",
+                        "detail",
+                        "localPath"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "js"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "fallback": {
+                      "properties": {
+                        "kind": {
+                          "const": "local-file"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "css"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "fallback": {
+                      "properties": {
+                        "kind": {
+                          "const": "local-file"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "image"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "fallback": {
+                      "properties": {
+                        "kind": {
+                          "const": "local-file"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "font"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "fallback": {
+                      "properties": {
+                        "kind": {
+                          "const": "system-font"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "other"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "fallback": {
+                      "properties": {
+                        "detail": {
+                          "minLength": 10
+                        },
+                        "kind": {
+                          "const": "degrades-gracefully"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "properties": {
+              "fallback": {
+                "additionalProperties": false,
+                "description": "The fallback that keeps the site working when this dependency dies. Which kind fits which dependency kind is fixed (validator-enforced): js/css/image -> local-file, font -> system-font, other -> degrades-gracefully. localPath is required when kind is local-file. For a font with a system-font fallback, detail must name a generic family (serif/sans-serif/monospace/system-ui/cursive/fantasy) — validator-enforced, case-insensitive (see M4). For kind other with degrades-gracefully, detail must explain the graceful degradation (>= 10 chars).",
+                "properties": {
+                  "detail": {
+                    "description": "What the fallback is, concretely. (v2.2)",
+                    "minLength": 3,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "description": "Fallback kind: local-file (a file shipped with the build), system-font (a generic font stack, fonts only), or degrades-gracefully (the feature degrades, other only). (v2.2)",
+                    "enum": [
+                      "local-file",
+                      "system-font",
+                      "degrades-gracefully"
+                    ],
+                    "type": "string"
+                  },
+                  "localPath": {
+                    "description": "Path to the local fallback file, relative to the contract directory. Required when fallback.kind is local-file. (v2.2)",
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "detail"
+                ],
+                "type": "object"
+              },
+              "kind": {
+                "description": "Dependency kind. (v2.2)",
+                "enum": [
+                  "js",
+                  "font",
+                  "css",
+                  "image",
+                  "other"
+                ],
+                "type": "string"
+              },
+              "purpose": {
+                "description": "Why this dependency is loaded. (v2.2)",
+                "minLength": 3,
+                "type": "string"
+              },
+              "url": {
+                "description": "The external URL, https:// or protocol-relative //. http:// is not allowed. (v2.2)",
+                "pattern": "^([Hh][Tt][Tt][Pp][Ss]://|//)",
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "kind",
+              "purpose",
+              "fallback"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "dependencies"
+      ],
+      "type": "object"
+    },
+    "feeling": {
+      "description": "How the site should make the visitor feel, in one line. (v2.2)",
+      "minLength": 3,
+      "type": "string"
+    },
+    "hardestConstraint": {
+      "description": "The hardest constraint on this project. (v2.2)",
+      "minLength": 3,
+      "type": "string"
+    },
+    "hero": {
+      "additionalProperties": false,
+      "properties": {
+        "actionColor": {
+          "description": "REQUIRED (v2.3): the primary CTA colour. Must be a palette token hex whose role contains \"action\" (case-insensitive), and must differ from hero.highlightColor (validator-enforced). The third colour — not the accent (teardown §1).",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$",
+          "type": "string"
+        },
+        "desktopComposition": {
+          "description": "Named desktop hero composition. (v2.2)",
+          "minLength": 10,
+          "type": "string"
+        },
+        "evidence": {
+          "description": "REQUIRED: short evidence text directly below the hero that makes the business feel real (hours, seats, address — facts from the brief, 10-140 chars). Owner verdict 8: short evidence text under the hero builds trust. (v2.2)",
+          "maxLength": 140,
+          "minLength": 10,
+          "type": "string"
+        },
+        "framing": {
+          "enum": [
+            "full-bleed-photo",
+            "immersive-image",
+            "editorial-asymmetric",
+            "text-led",
+            "interaction-led"
+          ],
+          "type": "string"
+        },
+        "h1Lines": {
+          "description": "REQUIRED (v2.3): the H1 as benefit lines (verb + outcome), one per line — e.g. \"POTONG RAPI.\" / \"TANPA ANTRE.\" / \"HARGA JELAS.\". A mood sentence is not a benefit line; the content rule is operator-judged, the shape (>= 2 lines, each >= 3 chars) is enforced here and by the validator. (v2.3, teardown §1)",
+          "items": {
+            "minLength": 3,
+            "type": "string"
+          },
+          "minItems": 2,
+          "type": "array"
+        },
+        "handoff": {
+          "additionalProperties": false,
+          "description": "Required handoff choice: none, static proof strip, marquee or ticker. An animated handoff is not required.",
+          "properties": {
+            "kind": {
+              "description": "Handoff kind: marquee or ticker. (v2.3)",
+              "enum": [
+                "none",
+                "static-proof",
+                "marquee",
+                "ticker"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "highlightColor": {
+          "description": "REQUIRED (v2.3): the colour of the highlighted H1 line. Must be a palette token hex (validator-enforced: matched against palette.tokens). (v2.3, teardown §1)",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$",
+          "type": "string"
+        },
+        "highlightedLine": {
+          "description": "REQUIRED (v2.3): index into hero.h1Lines of the highlighted line. Must satisfy 0 <= i < h1Lines.length (validator-enforced). (v2.3, teardown §1)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "liveStatus": {
+          "description": "REQUIRED (v2.3): the live-status element above the H1, e.g. \"Buka hari ini · 10.00–21.00\". (v2.3, teardown §1)",
+          "minLength": 3,
+          "type": "string"
+        },
+        "maxElements": {
+          "description": "Crowding budget — maximum number of PERCEIVED elements in the hero. v2.4 redefines the count: a perceived element is a visible element that carries direct text (counted once at the topmost text-bearing ancestor — the H1 counts as ONE, not once per line-span), or an img/video/input/select/textarea/button, or a standalone svg. The v2.3 count (wrap children) reported 2-3 for every hero and hid the crowding; perceived counts on the measured heroes are Arunika 14, rematch 17, R2 11. The ceiling is 20; the contract declares its own budget and qa-commercial --v24 checks the render against it. Owner verdicts 1-2: the hero must not be crowded. (v2.4)",
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mobileComposition": {
+          "description": "Independent mobile hero composition — a re-composition, not a stack of the desktop. Must differ from desktopComposition. (v2.2)",
+          "minLength": 10,
+          "type": "string"
+        },
+        "primaryCTA": {
+          "additionalProperties": false,
+          "description": "The canonical CTA (v2.2): label + destination + expectedResult + placement. An anchor destination (#id) must exist in the built page (validator-enforced); any other destination must be an anchor or URL. (v2.2)",
+          "properties": {
+            "destination": {
+              "description": "Where the CTA goes: an anchor (#id in the built page) or a URL. (v2.2)",
+              "minLength": 3,
+              "type": "string"
+            },
+            "expectedResult": {
+              "description": "What the visitor gets when they follow the CTA. (v2.2)",
+              "minLength": 3,
+              "type": "string"
+            },
+            "label": {
+              "description": "CTA text as rendered. (v2.2)",
+              "minLength": 3,
+              "type": "string"
+            },
+            "placement": {
+              "description": "Where the CTA sits, e.g. \"Hero, in the CTA row directly under the evidence line\". (v2.2)",
+              "minLength": 3,
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "destination",
+            "expectedResult",
+            "placement"
+          ],
+          "type": "object"
+        },
+        "secondaryCTA": {
+          "additionalProperties": false,
+          "description": "Optional secondary CTA. Only label + destination are enforced (validator); placement/expectedResult may be stated but are not required — the Senja ground-truth contract carries label + destination only. An anchor destination must exist in the built page (validator-enforced). (v2.2)",
+          "properties": {
+            "destination": {
+              "description": "Where the secondary CTA goes: an anchor (#id in the built page) or a URL. (v2.2)",
+              "minLength": 3,
+              "type": "string"
+            },
+            "expectedResult": {
+              "description": "What the visitor gets when they follow the secondary CTA, if stated. (v2.2)",
+              "minLength": 3,
+              "type": "string"
+            },
+            "label": {
+              "description": "Secondary CTA text as rendered. (v2.2)",
+              "minLength": 3,
+              "type": "string"
+            },
+            "placement": {
+              "description": "Where the secondary CTA sits, if stated. (v2.2)",
+              "minLength": 3,
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "destination"
+          ],
+          "type": "object"
+        },
+        "visualAssetPath": {
+          "description": "Hero visual asset: a local path relative to the contract directory (file existence is validator-enforced), or a CDN URL — allowed in v2.2 ONLY when declared in external.dependencies with kind image (validator-enforced). (v2.2)",
+          "minLength": 1,
+          "type": "string"
+        },
+        "visualAssetPurpose": {
+          "description": "Why this asset is the hero visual. (v2.2)",
+          "minLength": 3,
+          "type": "string"
+        },
+        "visualAssetType": {
+          "description": "What the hero asset is (e.g. \"licensed photograph\"). (v2.2)",
+          "minLength": 3,
+          "type": "string"
+        },
+        "visualSubject": {
+          "description": "What the hero visual depicts, in plain words. Forces the \"is the visual the product?\" question into writing; the operator judges the answer at contract approval. (v2.2)",
+          "minLength": 3,
+          "type": "string"
+        },
+        "copy": {
+          "additionalProperties": false,
+          "description": "REQUIRED (v2.4): the H1 as customer promises. The machine check is STRUCTURAL ONLY: each h1Lines entry has at most maxWordsPerLine words, and (measured from the render by qa-commercial --v24) each line fits ONE visual line at the hero panel width. Whether a line is fresh wording, a real promise rather than a slogan, or reads as a typo (R2: \"JAMMU SUDAH DITAHAN\" reads as a typo of jamu) is the fresh-context critic's job — the validator cannot judge wording and does not claim to. (v2.4)",
+          "properties": {
+            "maxWordsPerLine": {
+              "description": "Maximum words per H1 line, 1-5. Arunika's lines are 2 words each; R2's are 3. A line over 5 words is a sentence, not a promise-shaped line. (v2.4)",
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "promisesAttested": {
+              "const": true,
+              "description": "Builder attestation: every h1Lines entry is a customer promise (verb + outcome, e.g. \"POTONG RAPI.\"), not a slogan or mood line. An attestation, not a measurement — the critic checks it from the render. Must be exactly true. (v2.4)",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "maxWordsPerLine",
+            "promisesAttested"
+          ],
+          "type": "object"
+        },
+        "focalPoint": {
+          "additionalProperties": false,
+          "description": "REQUIRED (v2.4): exactly one loud element in the hero + the quiet/loud budget. loudElement names the one loud element (must be \"h1\" — the H1 is the loudest element on the page, v2.3 displayWeight >= 800). maxLoudElements is exactly 1. Measured from the render by qa-commercial --v24 with the LOUD PROXY: an element is loud if (font-weight >= 800 AND font-size >= 32px) OR (its background has HSL saturation >= 0.5 AND covers >= 5% of the hero area AND has HSL lightness <= 0.75 — a near-white field is quiet whatever its hue) — counted outermost-only, so the H1 counts once, not once per line-span. The proxy is a proxy: it does NOT count a chorus of medium-loud elements (R2's terracotta kicker + green CTAs + chip are individually quiet by this proxy — the verdict's \"nothing is quiet\" is the H1-wrap + signal-cap + photo gates' job, not this one's). Zero loud elements also fails (no focal point — the v2.2 Senja measures 0). (v2.4)",
+          "properties": {
+            "loudElement": {
+              "const": "h1",
+              "description": "The one loud element in the hero. Must be exactly \"h1\". (v2.4)",
+              "type": "string"
+            },
+            "maxLoudElements": {
+              "const": 1,
+              "description": "The quiet/loud budget: exactly 1 loud element in the hero. Must be exactly 1. (v2.4)",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "loudElement",
+            "maxLoudElements"
+          ],
+          "type": "object"
+        },
+        "photo": {
+          "additionalProperties": false,
+          "description": "REQUIRED (v2.4): the hero photo's type + evidence. photoType declares what the photo is; evidence says what it shows and where it came from. If photoType is not humanMoment, the hero must NOT be photo-dominant — measured from the render by qa-commercial --v24 (photo area < 50% of hero area; the type panel is dominant instead). The \"human moment\" judgment itself is HUMAN-ATTESTED: the builder attests it here and the fresh-context critic checks it from the render — there is no machine-vision check and none is claimed. A builder who declares humanMoment for an empty room is caught by the critic, not by this schema. (v2.4)",
+          "properties": {
+            "evidence": {
+              "description": "What the photo shows, concretely, and its source (e.g. \"Barber's hand at the client's temple with scissors, client's head in profile — a barber at work. Wikimedia Commons, CC BY-SA 4.0\"). >= 10 chars. (v2.4)",
+              "minLength": 10,
+              "type": "string"
+            },
+            "photoType": {
+              "description": "What the hero photo is: humanMoment (a person doing the service — a barber + client, faces, a human moment you feel) vs interior (an empty room), product (tools / objects), illustration, or other. Arunika's photo is a humanMoment; R2's is an interior (empty, cluttered, filtered room — no person, no character). (v2.4)",
+              "enum": [
+                "humanMoment",
+                "interior",
+                "product",
+                "illustration",
+                "other"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "photoType",
+            "evidence"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "framing",
+        "desktopComposition",
+        "mobileComposition",
+        "evidence",
+        "visualSubject",
+        "maxElements",
+        "visualAssetPath",
+        "visualAssetType",
+        "visualAssetPurpose",
+        "primaryCTA",
+        "h1Lines",
+        "highlightedLine",
+        "highlightColor",
+        "liveStatus",
+        "actionColor",
+        "handoff",
+        "copy",
+        "focalPoint",
+        "photo"
+      ],
+      "type": "object"
+    },
+    "imagery": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "assetType": {
+            "description": "What kind of asset this is (e.g. \"licensed photograph (Wikimedia Commons)\"). (v2.2)",
+            "minLength": 1,
+            "type": "string"
+          },
+          "crop": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "kind": {
+            "description": "What the image is — photo, illustration, or svg decoration. Owner verdicts 4-5: imagery is mandatory and no images is a minus; declaring the kind forces the gap into writing instead of hiding it. (v2.2)",
+            "enum": [
+              "photo",
+              "illustration",
+              "svg"
+            ],
+            "type": "string"
+          },
+          "loadEvidence": {
+            "description": "How the image was verified to load (e.g. 'qa-site: naturalWidth 480 > 0 at 1440'). 'NOT_VERIFIED' is acceptable as a value — it is not acceptable to claim a load that was not checked. (v2.2)",
+            "minLength": 1,
+            "type": "string"
+          },
+          "localFile": {
+            "description": "Local path relative to the contract directory. Must not be a URL (validator-enforced); the file must exist on disk and be non-empty for binary images (validator-enforced, or --assets-manifest evidence). (v2.2)",
+            "minLength": 1,
+            "pattern": "^(?!https?://|//).*$",
+            "type": "string"
+          },
+          "purpose": {
+            "description": "What this image is for in the build. (v2.2)",
+            "minLength": 1,
+            "type": "string"
+          },
+          "rights": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "role": {
+            "description": "The image's role in the build (e.g. \"hero\"). (v2.2)",
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "subject": {
+            "description": "What the image depicts, in plain words. (v2.2)",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "rights",
+          "crop",
+          "localFile",
+          "loadEvidence",
+          "role",
+          "assetType",
+          "subject",
+          "purpose",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "interactions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "expectedBehaviour": {
+            "minLength": 3,
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "purpose": {
+            "minLength": 3,
+            "type": "string"
+          },
+          "reducedMotion": {
+            "description": "What happens under prefers-reduced-motion (or 'none — no motion in this interaction'). (v2.2)",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "purpose",
+          "expectedBehaviour",
+          "reducedMotion"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "loadBearingIdea": {
+      "description": "The one idea the build stands or falls on — remove it and the site collapses into the default. (v2.2)",
+      "minLength": 10,
+      "type": "string"
+    },
+    "majorDecisions": {
+      "description": "3-5 major decisions, each with the rejected alternative, reason class, reason, cost, and mitigation. (v2.2)",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cost": {
+            "minLength": 5,
+            "type": "string"
+          },
+          "decision": {
+            "minLength": 5,
+            "type": "string"
+          },
+          "mitigation": {
+            "minLength": 5,
+            "type": "string"
+          },
+          "reason": {
+            "minLength": 5,
+            "type": "string"
+          },
+          "reasonClass": {
+            "description": "Why this decision is the right one: timeless, trend, original, or novel. (v2.2)",
+            "enum": [
+              "timeless",
+              "trend",
+              "original",
+              "novel"
+            ],
+            "type": "string"
+          },
+          "rejectedAlternative": {
+            "minLength": 5,
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision",
+          "rejectedAlternative",
+          "reasonClass",
+          "reason",
+          "cost",
+          "mitigation"
+        ],
+        "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 3,
+      "type": "array"
+    },
+    "motion": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "parallaxPct": {
+                "minimum": 1
+              }
+            },
+            "required": [
+              "parallaxPct"
+            ]
+          },
+          "then": {
+            "properties": {
+              "parallaxCentred": {
+                "const": true
+              }
+            },
+            "required": [
+              "parallaxCentred"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "library": {
+                "const": "none"
+              }
+            },
+            "required": [
+              "library"
+            ]
+          },
+          "then": {
+            "properties": {
+              "files": {
+                "maxItems": 0
+              },
+              "heroLoadInMs": {
+                "const": 0
+              },
+              "parallaxPct": {
+                "const": 0
+              },
+              "revealCount": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "webgl": {
+                "properties": {
+                  "library": {
+                    "const": "none"
+                  }
+                },
+                "required": [
+                  "library"
+                ]
+              }
+            },
+            "required": [
+              "webgl"
+            ]
+          },
+          "then": {
+            "properties": {
+              "webgl": {
+                "properties": {
+                  "fallback": {
+                    "const": "none"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "webgl": {
+                "properties": {
+                  "library": {
+                    "enum": [
+                      "ogl",
+                      "threejs"
+                    ]
+                  }
+                },
+                "required": [
+                  "library"
+                ]
+              }
+            },
+            "required": [
+              "webgl"
+            ]
+          },
+          "then": {
+            "properties": {
+              "webgl": {
+                "properties": {
+                  "fallback": {
+                    "const": "static-image"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "description": "v2.7 task-led motion policy. Use mode none when the visitor task does not benefit from motion; use selective only for purposeful declared effects.",
+      "properties": {
+        "files": {
+          "description": "Motion library files, as paths relative to the contract directory (e.g. \"vendor/gsap.min.js\"), or CDN URLs declared in external.dependencies with kind js (v2.2 — supersedes the v1.2 local-only rule). Empty when library is \"none\" or \"css-only\". (v2.2)",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "heroLoadInMs": {
+          "description": "Hero load-in duration in milliseconds (0 = no load-in). Capped at 1200: qa-site.mjs settles 1200ms before measuring, so a longer load-in would be measured mid-fade and fail contrast. (v2.2)",
+          "maximum": 1200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "library": {
+          "description": "Motion library: gsap (local GSAP + ScrollTrigger), css-only (CSS animations/transitions, no JS library), vanilla-js (hand-written JS, no library), or none (no motion at all). Library \"none\" must declare no motion at all (no files, heroLoadInMs 0, revealCount 0, parallaxPct 0 — validator-enforced). (v2.2)",
+          "enum": [
+            "gsap",
+            "css-only",
+            "vanilla-js",
+            "none"
+          ],
+          "type": "string"
+        },
+        "minHoverRules": {
+          "description": "Optional minimum count of hover rules; omit or set zero when not required by the task.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "minTransitionRules": {
+          "description": "Optional minimum count of transition rules; omit or set zero when not required by the task.",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "parallaxCentred": {
+          "description": "Whether a parallax drift is centred on the resting position (e.g. -3% to +3%). A one-way drift (0% to 6%) leaves a bare band at one edge at full scroll — the Roda Pagi strip defect. Must be true whenever parallaxPct > 0. (v2.2)",
+          "type": "boolean"
+        },
+        "parallaxOversizePct": {
+          "description": "How much larger than its container the parallaxed image is, in percent (scale 1.18 = 18). Must be >= parallaxPct (validator-enforced). (v2.2)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "parallaxPct": {
+          "description": "Total parallax drift in percent of the image height (0 = no parallax). Capped at 10 — a larger drift is a gimmick, not a product. (v2.2)",
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "persistentMotion": {
+          "additionalProperties": false,
+          "description": "REQUIRED (v2.3): the one persistent motion element. (v2.3, teardown §4)",
+          "properties": {
+            "kind": {
+              "description": "Persistent motion kind: marquee or ticker. (v2.3)",
+              "enum": [
+                "marquee",
+                "ticker"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "reducedMotion": {
+          "const": true,
+          "description": "Whether the build honours prefers-reduced-motion. Must be true. The validator also checks the built index.html contains a \"prefers-reduced-motion\" guard — a declaration without the guard fails. (v2.2)",
+          "type": "boolean"
+        },
+        "revealCount": {
+          "description": "Number of scroll-reveal elements (class \"reveal\") in the build. qa-commercial.mjs counts the render against this number — the contract must describe the build, not a wish. (v2.2)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "springEasing": {
+          "description": "Optional. A measured spring curve only when overshoot helps the chosen interaction.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "cubicBezier": {
+                "description": "Spring easing curve, e.g. \"cubic-bezier(0.34, 1.56, 0.64, 1)\". The 2nd value must be > 1 (overshoot — validator-enforced). (v2.3)",
+                "pattern": "^cubic-bezier\\([^)]*\\)$",
+                "type": "string"
+              },
+              "name": {
+                "description": "Spring token name. (v2.3)",
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "cubicBezier"
+            ],
+            "type": "object"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "statefulWidget": {
+          "additionalProperties": false,
+          "description": "REQUIRED (v2.3): the one stateful widget. A native <select> is not a widget. (v2.3, teardown §4)",
+          "properties": {
+            "kind": {
+              "description": "Stateful widget kind: option-grid, accordion, or tabs. (v2.3)",
+              "enum": [
+                "option-grid",
+                "accordion",
+                "tabs"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "patterns": {
+          "description": "Zero or more named motion patterns. Every selected pattern must exist in data/patterns; scrub and pin are not compulsory.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "pattern": {
+                "description": "Motion pattern name, kebab-case, existing in data/patterns/. (v2.5)",
+                "minLength": 1,
+                "type": "string"
+              },
+              "source": {
+                "description": "The site the pattern was mined from. (v2.5)",
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "pattern",
+              "source"
+            ],
+            "type": "object"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "budget": {
+          "additionalProperties": false,
+          "description": "REQUIRED (v2.5): the per-build motion budget — small, checkable caps, counted from the built page (validator counts data-pin / data-webgl / data-horizontal markers in index.html; qa-commercial --v25 counts them in the live DOM). (v2.5, verdict #14)",
+          "properties": {
+            "maxPinnedSections": {
+              "description": "Maximum pinned sections/elements in the build, 0-2. (v2.5)",
+              "maximum": 2,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxWebGL": {
+              "description": "Maximum WebGL canvases in the build, 0-1 — one signature moment, never the whole page. (v2.5)",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxHorizontalSections": {
+              "description": "Maximum horizontal-scroll sections in the build, 0-1. (v2.5)",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxInteractionsPerSection": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Maximum strong motion interactions per section (0 or 1)."
+            },
+            "maxSignatureElements": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Maximum signature elements per build (0 or 1)."
+            }
+          },
+          "required": [
+            "maxPinnedSections",
+            "maxWebGL",
+            "maxHorizontalSections",
+            "maxInteractionsPerSection",
+            "maxSignatureElements"
+          ],
+          "type": "object"
+        },
+        "lenis": {
+          "additionalProperties": false,
+          "description": "REQUIRED (v2.5): Lenis smooth scroll. MIT, ~3.6KB, vendored locally. enabled declares whether the build uses it; disabledOnTouch and disabledOnReducedMotion must both be exactly true — Lenis is never active on touch devices or under prefers-reduced-motion (validator-enforced; qa-site --v25 measures the reduced-motion case from the render). (v2.5, verdict #14)",
+          "properties": {
+            "enabled": {
+              "description": "Whether the build uses Lenis smooth scroll. (v2.5)",
+              "type": "boolean"
+            },
+            "disabledOnTouch": {
+              "const": true,
+              "description": "Lenis is disabled on touch devices. Must be exactly true. (v2.5)",
+              "type": "boolean"
+            },
+            "disabledOnReducedMotion": {
+              "const": true,
+              "description": "Lenis is disabled under prefers-reduced-motion. Must be exactly true. (v2.5)",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled",
+            "disabledOnTouch",
+            "disabledOnReducedMotion"
+          ],
+          "type": "object"
+        },
+        "webgl": {
+          "additionalProperties": false,
+          "description": "REQUIRED (v2.5): the one WebGL signature per build. library ogl (shader/distortion, ~25KB, first choice) or threejs (only when a real 3D scene is needed — ESM-only since r160, import map, needs HTTP(S) not file://) or none. fallback is \"static-image\" whenever library is not \"none\": the real <img> underneath must render when WebGL is off, checked over file:// by qa-site --v25. (v2.5, verdict #14)",
+          "properties": {
+            "library": {
+              "description": "WebGL library: ogl, threejs, or none. (v2.5)",
+              "enum": [
+                "ogl",
+                "threejs",
+                "none"
+              ],
+              "type": "string"
+            },
+            "fallback": {
+              "description": "Fallback when WebGL is unavailable: \"static-image\" (library ogl/threejs) or \"none\" (library none). (v2.5)",
+              "enum": [
+                "static-image",
+                "none"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "library",
+            "fallback"
+          ],
+          "type": "object"
+        },
+        "cssScrollDriven": {
+          "description": "REQUIRED (v2.5): whether the build uses CSS scroll-driven animations (animation-timeline: scroll()/view()) as progressive enhancement, guarded by @supports so old browsers get the finished static state. Declared-only: no render gate measures it. (v2.5, verdict #14)",
+          "type": "boolean"
+        },
+        "vocabulary": {
+          "description": "Zero or more effect names from the §8.4 vocabulary. Empty is valid for mode none.",
+          "items": {
+            "enum": [
+              "zoom-through",
+              "pop-in",
+              "liquid-transition",
+              "count-up",
+              "particles",
+              "mask-transition",
+              "kinetic-typography",
+              "shape-morph",
+              "shape-transition",
+              "typewriter",
+              "flip",
+              "liquid-motion",
+              "line-draw",
+              "overshoot-easing",
+              "light-sweep"
+            ],
+            "type": "string"
+          },
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "interactions": {
+          "description": "Zero or more strong motion interactions. Declared interactions retain all existing shape, vocabulary, and per-section checks.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "section": {
+                "description": "The section the interaction lives in. Must name a section in sections[]. (v2.6)",
+                "type": "string"
+              },
+              "effect": {
+                "description": "The effect, which must be in motion.vocabulary (validator-enforced). (v2.6)",
+                "type": "string"
+              },
+              "trigger": {
+                "description": "What starts the interaction. (v2.6)",
+                "enum": [
+                  "hover",
+                  "drag",
+                  "scroll",
+                  "click"
+                ],
+                "type": "string"
+              },
+              "purpose": {
+                "description": "What the interaction is for, in plain words (>= 10 chars). (v2.6)",
+                "minLength": 10,
+                "type": "string"
+              },
+              "fallback": {
+                "description": "What happens when the interaction cannot run. (v2.6)",
+                "enum": [
+                  "static",
+                  "tap",
+                  "scroll-reveal",
+                  "none-if-decorative"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "section",
+              "effect",
+              "trigger",
+              "purpose",
+              "fallback"
+            ],
+            "type": "object"
+          },
+          "minItems": 0,
+          "type": "array"
+        },
+        "signature": {
+          "additionalProperties": false,
+          "description": "A signature object when the build has a justified motion signature, otherwise null.",
+          "properties": {
+            "section": {
+              "description": "NEW in v2.6: the section the signature element lives in. Required so the G1 exclusion is unambiguous and machine-checkable. (v2.6)",
+              "type": "string"
+            },
+            "effect": {
+              "description": "The signature effect, which must be in motion.vocabulary (validator-enforced). (v2.6)",
+              "type": "string"
+            },
+            "justification": {
+              "description": "Why this is the one remembered thing (>= 20 chars). Without a justification the signature is not built. (v2.6)",
+              "minLength": 20,
+              "type": "string"
+            },
+            "webgl": {
+              "description": "true = uses the build's only WebGL slot (requires budget.maxWebGL 1 and a WebGL library). (v2.6)",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "section",
+            "effect",
+            "justification",
+            "webgl"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "rejected": {
+          "description": "REQUIRED (v2.6): effects considered then rejected + a one-line reason, as plain strings. Required (at least 1 entry). (v2.6)",
+          "items": {
+            "minLength": 3,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "none",
+            "selective"
+          ],
+          "description": "none = no non-essential motion; selective = one or more purpose-led effects are declared and measured."
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Why the chosen motion mode serves the visitor task (>= 20 chars)."
+        }
+      },
+      "required": [
+        "library",
+        "files",
+        "heroLoadInMs",
+        "revealCount",
+        "parallaxPct",
+        "parallaxCentred",
+        "parallaxOversizePct",
+        "reducedMotion",
+        "patterns",
+        "budget",
+        "lenis",
+        "webgl",
+        "cssScrollDriven",
+        "vocabulary",
+        "interactions",
+        "signature",
+        "rejected",
+        "mode",
+        "rationale"
+      ],
+      "type": "object"
+    },
+    "mustNotDo": {
+      "description": "The one thing the site must not do. (v2.2)",
+      "minLength": 3,
+      "type": "string"
+    },
+    "operatorApproval": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "date": {
+          "description": "Approval date, YYYY-MM-DD. (v2.2)",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "by",
+        "date",
+        "version"
+      ],
+      "type": "object"
+    },
+    "palette": {
+      "additionalProperties": false,
+      "properties": {
+        "contrast": {
+          "description": "Every text/background pair the site actually renders, with the ratio pre-computed and the background stated AS RENDERED. The validator RECOMPUTES every ratio from the hex values (WCAG relative luminance, unrounded for the threshold) and fails a claimed ratio that disagrees by more than 0.05, a pair below its size threshold (normal >= 4.5:1, large >= 3:1), or a pass flag that disagrees with the threshold. (v2.2)",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "background": {
+                "description": "Nominal token background. A bare hex, or a name plus hex (e.g. \"pine #123524\"). Carried for provenance; the v2.2 validator never reads it (see M1) — the ratio is recomputed from text on backgroundAsRendered. (v2.2)",
+                "pattern": "#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})",
+                "type": "string"
+              },
+              "backgroundAsRendered": {
+                "description": "REQUIRED: the background as actually rendered — darkest gradient stop, or panel + opacity over its underlying photo/solid. A hex, optionally followed by a short note, e.g. \"#2B1D12 (darkest stop of the hero gradient)\". (v2.2)",
+                "minLength": 1,
+                "pattern": "#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})",
+                "type": "string"
+              },
+              "pass": {
+                "description": "Claimed pass against the size threshold. Recomputed by the validator. (v2.2)",
+                "type": "boolean"
+              },
+              "ratio": {
+                "description": "Claimed WCAG contrast ratio (text on backgroundAsRendered). Recomputed by qa-creative-contract.mjs; the recomputed value is the authority. (v2.2)",
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "size": {
+                "description": "Starts with \"normal\" (<18pt regular or <14pt bold; threshold >= 4.5:1) or \"large\" (everything bigger/bolder; threshold >= 3:1, WCAG AA). A short note may follow, e.g. \"large (display headline)\". (v2.2)",
+                "pattern": "^(normal|large)",
+                "type": "string"
+              },
+              "text": {
+                "description": "Foreground (text) colour. A bare hex, or a name plus hex (e.g. \"paper #F6F1E7\"). The validator extracts the hex. (v2.2)",
+                "pattern": "#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})",
+                "type": "string"
+              }
+            },
+            "required": [
+              "text",
+              "backgroundAsRendered",
+              "ratio",
+              "size",
+              "pass"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "contrastNote": {
+          "description": "Optional note legitimising a contrast decision (e.g. a token that is graphic-only by design). If present it must be a non-empty string. (v2.2)",
+          "minLength": 1,
+          "type": "string"
+        },
+        "tokens": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "hex": {
+                "description": "Hex colour, #RRGGBB preferred. (v2.2)",
+                "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$",
+                "type": "string"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "role": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "hex",
+              "role"
+            ],
+            "type": "object"
+          },
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "tokens",
+        "contrast"
+      ],
+      "type": "object"
+    },
+    "precommitmentPredictions": {
+      "description": "2-3 pre-render predictions. Shape only is checked here and by the validator; the CLAIM is verified after the build (rendered QA / stranger tests), never by the contract validator. passSignal must STATE a verification status (VERIFIED / NOT VERIFIED). (v2.2)",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "minLength": 5,
+            "type": "string"
+          },
+          "dimension": {
+            "description": "Prediction dimension: perception, comprehension, or responsive. (v2.2)",
+            "enum": [
+              "perception",
+              "comprehension",
+              "responsive"
+            ],
+            "type": "string"
+          },
+          "passSignal": {
+            "description": "How the prediction will be verified, stating a verification status (VERIFIED / NOT VERIFIED, any case). (v2.2)",
+            "minLength": 5,
+            "pattern": "[Vv][Ee][Rr][Ii][Ff][Ii][Ee][Dd]",
+            "type": "string"
+          },
+          "viewport": {
+            "minLength": 5,
+            "type": "string"
+          }
+        },
+        "required": [
+          "dimension",
+          "claim",
+          "viewport",
+          "passSignal"
+        ],
+        "type": "object"
+      },
+      "maxItems": 3,
+      "minItems": 2,
+      "type": "array"
+    },
+    "primaryAction": {
+      "description": "The one action the site is built to drive. (v2.2)",
+      "minLength": 3,
+      "type": "string"
+    },
+    "project": {
+      "description": "Project name, free text. (v2.2)",
+      "minLength": 1,
+      "type": "string"
+    },
+    "proof": {
+      "additionalProperties": false,
+      "description": "REQUIRED (v2.3): honest proof from the brief — named people, captioned gallery, FAQ as anticipated objections (not facts), a process section. Fills the proof vacuum without inventing anything. (v2.3, teardown §5)",
+      "properties": {
+        "faqMin": {
+          "description": "Minimum number of FAQ entries (>= 4). FAQ answers real objections; it is not a fact claim. (v2.3, teardown §5)",
+          "minimum": 4,
+          "type": "integer"
+        },
+        "galleryMin": {
+          "description": "Minimum number of captioned gallery images (>= 4). (v2.3, teardown §5)",
+          "minimum": 4,
+          "type": "integer"
+        },
+        "namedPeople": {
+          "description": "Named people (e.g. barbers) with their specialty. At least one. (v2.3, teardown §5)",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "description": "The person's name. (v2.3)",
+                "minLength": 1,
+                "type": "string"
+              },
+              "specialty": {
+                "description": "What this person does best. (v2.3)",
+                "minLength": 3,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "specialty"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "processSection": {
+          "description": "The process section, by name. Must equal one sections[].name (validator-enforced). (v2.3, teardown §5)",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "namedPeople",
+        "galleryMin",
+        "faqMin",
+        "processSection"
+      ],
+      "type": "object"
+    },
+    "rhythm": {
+      "additionalProperties": false,
+      "description": "REQUIRED (v2.3): the mid-page jolt — one element that breaks the field rhythm (marquee, dark slab, or gallery), landing in the middle third of the sections. (v2.3, teardown §2)",
+      "properties": {
+        "jolt": {
+          "additionalProperties": false,
+          "description": "The jolt: its kind and the section it lives in. (v2.3, teardown §2)",
+          "properties": {
+            "kind": {
+              "description": "Jolt kind: marquee, dark-slab, or gallery. (v2.3)",
+              "enum": [
+                "marquee",
+                "dark-slab",
+                "gallery"
+              ],
+              "type": "string"
+            },
+            "section": {
+              "description": "The section the jolt lives in, by name. Must equal a sections[].name in the middle third of sections (indices floor(N/3) .. ceil(2N/3)-1 — validator-enforced). (v2.3, teardown §2)",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "section"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "jolt"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 2.7,
+      "description": "Contract schema version. Must be exactly 2.7.",
+      "type": "number"
+    },
+    "sections": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "kicker": {
+            "description": "REQUIRED (v2.3): the section kicker (uppercase label line, tracking >= .12em per type.label). \"No kicker\" is a FAIL, not a probe gap. (v2.3, teardown §2/§3)",
+            "minLength": 3,
+            "type": "string"
+          },
+          "layoutPattern": {
+            "description": "REQUIRED (v2.3): the section's declared layout pattern. No two adjacent sections may share a pattern (validator-enforced). (v2.3, teardown §2)",
+            "enum": [
+              "price-board",
+              "card-grid",
+              "option-widget",
+              "steps",
+              "gallery",
+              "timetable",
+              "form",
+              "testimonials",
+              "faq",
+              "cta-band",
+              "marquee",
+              "reference-grid",
+              "editorial-split",
+              "single-column",
+              "process",
+              "hero"
+            ],
+            "type": "string"
+          },
+          "maxEmptyFieldRatio": {
+            "description": "REQUIRED (v2.3): maximum empty-field ratio for the section (content height vs section height, 0–0.6). Declared here, measured from the render by qa-commercial. (v2.3, teardown §2)",
+            "maximum": 0.6,
+            "minimum": 0,
+            "type": "number"
+          },
+          "minComponents": {
+            "description": "REQUIRED (v2.3): minimum number of distinct components in the section (badge, divider, stat, floating card, ...). One idea per section, executed once, is AI slop. Declared here, counted from the render by qa-commercial. (v2.3, teardown §5)",
+            "minimum": 3,
+            "type": "integer"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "purpose": {
+            "minLength": 3,
+            "type": "string"
+          },
+          "sub": {
+            "description": "REQUIRED (v2.3): the sub-line under the section H2. Every section has kicker + H2 + sub. (v2.3, teardown §2)",
+            "minLength": 3,
+            "type": "string"
+          },
+          "visualIdea": {
+            "description": "REQUIRED: the section's one named visual idea. A section with no idea defaults to the card grid and is flagged by the validator. Every section's visualIdea must be distinct (no monotony — validator-enforced, not expressible in this schema). (v2.2)",
+            "minLength": 5,
+            "type": "string"
+          },
+          "minColumnBalance": {
+            "description": "REQUIRED (v2.4): minimum column balance for the section, 0.4-0.9. The v2.3 empty-field gate measured vertical span (content top/bottom vs section height) — it passes a section whose content spans the full height in ONE column while the other column is an empty void (R2 booking: the summary panel is much shorter than the form column, a large empty bone void to the right of the Jam/Nama steps — vertical span reads fine). v2.4 measures column balance from the render by qa-site --v24: for each row of side-by-side columns, balance = shortest column's content height / tallest column's content height (a column with no content at all counts as 0 — the empty navy circle in R2's CTA band). Calibrated: Arunika's worst real row is its sticky process pin at 0.51; R2 booking is 0.38, rematch booking 0.35. Default 0.45; below 0.4 is not a budget (it would pass R2's 0.38 void); above 0.9 demands near-identical columns no real row meets. Declared here, measured from the render by qa-site. (v2.4)",
+            "maximum": 0.9,
+            "minimum": 0.4,
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "visualIdea",
+          "purpose",
+          "layoutPattern",
+          "kicker",
+          "sub",
+          "maxEmptyFieldRatio",
+          "minComponents",
+          "minColumnBalance"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "signatureElement": {
+      "description": "One memorable signature element. (v2.2)",
+      "minLength": 5,
+      "type": "string"
+    },
+    "spacing": {
+      "additionalProperties": false,
+      "properties": {
+        "maxLineLengthChars": {
+          "description": "Maximum body line length in characters (qa-site checks approx. via px measure; 75ch is the working cap). (v2.2)",
+          "exclusiveMinimum": 0,
+          "maximum": 90,
+          "type": "number"
+        },
+        "minSideGutterPx": {
+          "description": "Minimum side gutter in px at viewport widths <= 390px. Contract floor is 16 (the 2026-12-01 benchmark proved a contract without this ships a 0px gutter). (v2.2)",
+          "minimum": 16,
+          "type": "number"
+        }
+      },
+      "required": [
+        "minSideGutterPx",
+        "maxLineLengthChars"
+      ],
+      "type": "object"
+    },
+    "stance": {
+      "additionalProperties": false,
+      "description": "The stance: what the site believes (sourceTruth), how that truth was established, and what it is for / against. sourceTruthEvidence INFERRED means the stance is a reconstruction; the operator confirms or replaces it at the next verdict. (v2.2)",
+      "properties": {
+        "against": {
+          "minLength": 5,
+          "type": "string"
+        },
+        "for": {
+          "minLength": 5,
+          "type": "string"
+        },
+        "sourceTruth": {
+          "description": "The source truth the stance rests on. (v2.2)",
+          "minLength": 10,
+          "type": "string"
+        },
+        "sourceTruthEvidence": {
+          "description": "How the source truth was established: USER-PROVIDED, VERIFIED, or INFERRED. (v2.2)",
+          "enum": [
+            "USER-PROVIDED",
+            "VERIFIED",
+            "INFERRED"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "sourceTruth",
+        "sourceTruthEvidence",
+        "for",
+        "against"
+      ],
+      "type": "object"
+    },
+    "text": {
+      "additionalProperties": false,
+      "description": "Text discipline. Owner verdict 9: too much text makes visitors scroll mindlessly past crowded content without ever getting to know the site. (v2.2)",
+      "properties": {
+        "maxWordsPerSection": {
+          "description": "Maximum visible words in any one section. qa-commercial.mjs counts the render against this number. (v2.2)",
+          "maximum": 300,
+          "minimum": 20,
+          "type": "number"
+        }
+      },
+      "required": [
+        "maxWordsPerSection"
+      ],
+      "type": "object"
+    },
+    "thesis": {
+      "description": "The creative thesis in one sentence. (v2.2)",
+      "minLength": 10,
+      "type": "string"
+    },
+    "type": {
+      "additionalProperties": false,
+      "properties": {
+        "bodyMinPx": {
+          "description": "Minimum body text size in px. Contract floor is 15. (v2.2)",
+          "minimum": 15,
+          "type": "number"
+        },
+        "displayWeight": {
+          "description": "REQUIRED (v2.3): display type weight. Must be >= 800 — the H1 is the loudest element on the page. (v2.3, teardown §3)",
+          "minimum": 800,
+          "type": "integer"
+        },
+        "families": {
+          "description": "At most two type families. (v2.2)",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array"
+        },
+        "label": {
+          "additionalProperties": false,
+          "description": "REQUIRED (v2.3): the label gear of the 3-gear type system (display / label / body). Labels are uppercase with wide tracking, in every section. (v2.3, teardown §3)",
+          "properties": {
+            "letterSpacingEm": {
+              "description": "Label tracking in em. Must be >= 0.12. (v2.3, teardown §3)",
+              "minimum": 0.12,
+              "type": "number"
+            },
+            "uppercase": {
+              "const": true,
+              "description": "Labels are uppercase. Must be exactly true. (v2.3, teardown §3)",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "uppercase",
+            "letterSpacingEm"
+          ],
+          "type": "object"
+        },
+        "labelMinPx": {
+          "description": "Minimum informative-label size in px. Contract floor is 11. (v2.2)",
+          "minimum": 11,
+          "type": "number"
+        },
+        "scale": {
+          "additionalProperties": {
+            "description": "Extra type-scale steps as clamp() strings (e.g. \"display\": \"clamp(56px, 10vw, 120px)\") or numbers. Ground truth (Senja, Roda Pagi, Arunika) carries display/h1/h2 clamp strings — see M2. (v2.2)",
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "properties": {
+            "basePx": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            "ratio": {
+              "exclusiveMinimum": 1,
+              "type": "number"
+            }
+          },
+          "required": [
+            "basePx",
+            "ratio"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "families",
+        "scale",
+        "bodyMinPx",
+        "labelMinPx",
+        "displayWeight",
+        "label"
+      ],
+      "type": "object"
+    },
+    "visitorJob": {
+      "description": "The visitor's primary job on this site. (v2.2)",
+      "minLength": 3,
+      "type": "string"
+    },
+    "patterns": {
+      "description": "REQUIRED (v2.4): the named patterns this build assembles, mined from real sites with renders — the method fix. Each entry names one pattern from the pattern library (data/patterns/) and the site it was mined from. The validator FAILS a contract that references a pattern name that does not exist in data/patterns/. At least 3: a build that mines one pattern is still inventing. The reference step that only reads page text and the builder that invents each section from the model's prior are what v2.4 replaces — the patterns are the build's method, not decoration. (v2.4)",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "pattern": {
+            "description": "Kebab-case pattern name from the pattern library, e.g. \"hero-promise-h1\". Must exist in data/patterns/. (v2.4)",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "source": {
+            "description": "The site the pattern was mined from, e.g. \"Arunika Barbershop\". (v2.4)",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "pattern",
+          "source"
+        ],
+        "type": "object"
+      },
+      "minItems": 3,
+      "type": "array"
+    },
+    "colorRoles": {
+      "additionalProperties": false,
+      "description": "REQUIRED (v2.4): every palette colour's role + the cap on signal-colour usage — the green fix. roles maps every palette token NAME to exactly one role: brand (the brand voice, e.g. terracotta/amber), signal (the one action/live colour, e.g. WhatsApp green), background (a field colour), or text (a text colour). At most 2 tokens may be signal. signalHex is the signal colour as rendered (must equal the hex of a token whose role is \"signal\"); signalMaxElements is the declared budget for how many visible elements may carry that colour (background or text), 1-6 — the SYSTEM CAP is 6 (see the calibration in this schema's top description: Arunika 4, rematch 8, R2 9). qa-commercial --v24 counts signal-coloured elements from computed styles and fails the render over the declared budget. KNOWN LIMIT: the cap counts the ONE declared signalHex only — a second signal colour's uses are not counted; the critic checks the render for a second loud colour. (v2.4)",
+      "properties": {
+        "roles": {
+          "additionalProperties": {
+            "enum": [
+              "brand",
+              "signal",
+              "background",
+              "text"
+            ],
+            "type": "string"
+          },
+          "description": "One role per palette token, keyed by token name. Every palette token must appear exactly once. (v2.4)",
+          "type": "object"
+        },
+        "signalHex": {
+          "description": "The signal colour as rendered, e.g. \"#25D366\". Must equal the hex of a palette token whose role is \"signal\" (validator-enforced). (v2.4)",
+          "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$",
+          "type": "string"
+        },
+        "signalMaxElements": {
+          "description": "Declared budget: maximum visible elements carrying the signal colour, 1-6. The system cap is 6 — a contract declaring more fails. (v2.4)",
+          "maximum": 6,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "roles",
+        "signalHex",
+        "signalMaxElements"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "thesis",
+    "feeling",
+    "visitorJob",
+    "primaryAction",
+    "mustNotDo",
+    "hardestConstraint",
+    "palette",
+    "type",
+    "hero",
+    "sections",
+    "spacing",
+    "imagery",
+    "interactions",
+    "banList",
+    "antiDefault",
+    "aestheticRisk",
+    "signatureElement",
+    "operatorApproval",
+    "text",
+    "motion",
+    "schemaVersion",
+    "project",
+    "brief",
+    "stance",
+    "loadBearingIdea",
+    "majorDecisions",
+    "precommitmentPredictions",
+    "external",
+    "proof",
+    "rhythm",
+    "patterns",
+    "colorRoles"
+  ],
+  "title": "ADES-Muse Visual Contract v2.7",
+  "type": "object"
+}

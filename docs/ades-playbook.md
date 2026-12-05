@@ -13,7 +13,7 @@ ADES-Muse has 7 mandatory components. This Playbook maps onto them; nothing here
 | ADES-Muse component | Where it lives in the repo | What this Playbook adds |
 |---|---|---|
 | 1. Brief + intake | `PROJECT_BRIEF.md` | §1 — a copy-ready brief template (five-line summary, fact table, evidence labels) |
-| 2. Visual Contract | `schemas/visual-contract-v2.6.schema.json` (v2.6, current); v2.5 stays in `schemas/` as frozen; v2.4/v2.3 in `schemas/`, v1.2–v2.2 in `archive/schemas/`; per-project `visual-contract.json` | §2 — design tokens, source truth, stance, consequential decisions, predictions, ban list, and motion discipline |
+| 2. Visual Contract | `schemas/visual-contract-v2.7.schema.json` (v2.7, canonical); v2.6/v2.5/v2.4/v2.3 are supported/frozen; v1.2–v2.2 in `archive/schemas/`; per-project `visual-contract.json` | §2 — design tokens, source truth, stance, consequential decisions, predictions, ban list, and task-led motion policy |
 | 3. One builder | The operator's AI of choice | §3 — the repo library: what the builder may draw on, and the licence rule before reuse |
 | 4. Reference inspector | `scripts/reference-inspector.mjs` | §4 — how to use references: what to steal, avoid, and ban |
 | 5. Rendered QA | `scripts/qa-site.mjs`, `scripts/qa-commercial.mjs`, `scripts/qa-creative-contract.mjs` | §5 — the QA checklist in Playwright terms, plus the two-round correction limit |
@@ -113,7 +113,7 @@ A URL is not render evidence. A reference that was not rendered is a reference t
 
 Helpers from the library: Firecrawl extracts reference content to clean markdown for analysis (never to copy it); screenshot-to-code reads a reference's visual structure as a starting point for analysis — with the binding copyright warning never to copy the reference's identity or design. The ban list comes out of this step and goes into the Visual Contract.
 
-Then write **one** direction (Step 3): a thesis in one sentence, visual identity, composition (a named hero treatment and one visual idea per major section), image approach, responsive approach, and interaction approach. Run the **anti-default review** on the draft: what would the model produce for a similar generic prompt? If the draft overlaps with that generic answer, revise it and write down what changed. Name **one justified aesthetic risk** and **one signature element** — one of each, both in the contract. Inputs for direction: UI UX Pro Max (tokens), Impeccable (design vocabulary), TasteSkill (art direction from reference images). Hero-first: build and judge the hero before the rest of the page — the hero patterns, photo-treatment checklist, and composition decision tree live in `docs/hero-patterns.md`, with the hero QA gate in §5.2. The HERO FORCE gate (five yes/no checks, `docs/hero-patterns.md` §3) runs with it — it measures hero strength, not just absence of defects. The contract is written in `visual-contract.json` against the schema matching its `schemaVersion`: v2.6 (current) uses `schemas/visual-contract-v2.6.schema.json`; v2.5 stays in `schemas/` as frozen; v2.4 and v2.3 stay in `schemas/` as supported/frozen; v1.2–v2.2 live in `archive/schemas/`. `scripts/qa-creative-contract.mjs` dispatches by version and `npm run qa:contract` checks either format before anyone builds from it.
+Then write **one** direction (Step 3): a thesis in one sentence, visual identity, composition (a named hero treatment and one visual idea per major section), image approach, responsive approach, and interaction approach. Run the **anti-default review** on the draft: what would the model produce for a similar generic prompt? If the draft overlaps with that generic answer, revise it and write down what changed. Name **one justified aesthetic risk** and **one signature element** — one of each, both in the contract. Inputs for direction: UI UX Pro Max (tokens), Impeccable (design vocabulary), TasteSkill (art direction from reference images). Hero-first: build and judge the hero before the rest of the page — the hero patterns, photo-treatment checklist, and composition decision tree live in `docs/hero-patterns.md`, with the hero QA gate in §5.2. The HERO FORCE gate (five yes/no checks, `docs/hero-patterns.md` §3) runs with it — it measures hero strength, not just absence of defects. The contract is written in `visual-contract.json` against the schema matching its `schemaVersion`: v2.7 is canonical (`schemas/visual-contract-v2.7.schema.json`); v2.6 and earlier remain supported/frozen. Use `npm.cmd run qa:v27` for new contracts. `scripts/qa-creative-contract.mjs` dispatches by version and `npm run qa:contract` checks either format before anyone builds from it.
 
 ## 5. Motion catalogue and QA (ADES-Muse Steps 5–6)
 
@@ -241,7 +241,7 @@ The brief and the contract name effects exactly, never "cool animation" or "wow 
 
 Line draw (#17) is the annotation effect: guide lines are drawn smoothly when active (never appearing suddenly), in a token colour (never a contrasting foreign colour), and labels are contrast-tested at the **brightest point of the photo** — not the average (gate G8, §8.6).
 
-### 8.5 Schema v2.6 (built — v2.5 stays frozen)
+### 8.5 Schema v2.6 (legacy frozen contract — preserved unchanged)
 
 Schema v2.5 is **frozen**. Schema v2.6 is **built** (2026-12-03): it fixes the G1 finding from the first proof run (see §8.6 and `docs/body-patterns.md` §7) and adds the pin entry/exit continuity gate. New fields, all under `motion` — v2.6 adds no top-level field, so the contract still has 32 required top-level fields:
 
@@ -287,7 +287,7 @@ Schema v2.5 is **frozen**. Schema v2.6 is **built** (2026-12-03): it fixes the G
 
 The v2.6 validator (`scripts/qa-creative-contract-v2.6.mjs`, `npm run qa:v26`) dispatches to v2.5 + this delta (the same pattern as v2.5 dispatching to v2.2–v2.4). New validation rules: (a) every `interactions[].effect` is in the vocabulary enum; (b) at most 1 interaction per section, not counting the signature (declared once per build in `motion.signature`, never listed in `motion.interactions[]`); (c) `signature.webgl: true` at most once and only with `budget.maxWebGL: 1` and only when `motion.webgl.library` is not `"none"`; (d) `rejected` must be non-empty; (e) `signature.justification` is required (minLength 20) — without it, the signature is not built (DM-3).
 
-### 8.6 Gates G1–G8 — G1 (contract side) and pin built in v2.6; G2–G8 stay candidates (first proof run: see `docs/body-patterns.md` §7)
+### 8.6 Gates G1–G8 — legacy v2.6 proof gates (first proof run: see `docs/body-patterns.md` §7)
 
 All gates below are **render gates** (run on the render, like §5.2), not code checks. **Honest status: first proof run done on a finished build (see `docs/body-patterns.md` §7) — G1 FAILED on that run (the gate, not the page), G2/G3 and pin entry/exit continuity needed render evidence at the time, G4–G7 passed on code, G8 passed on contrast (5-second test still owed). G1 (contract side) and pin entry/exit continuity are built in v2.6; G2–G8 stay candidates.**
 
@@ -339,3 +339,21 @@ The value of this set for a finished project is mostly **language and filters** 
 ---
 
 *Portable Playbook — pure version: only variables that directly change output quality. Library data: `data/repo-library.json` (23 Core entries), stars verified 2026-12-02 (unslop and Ponytail 2026-12-03). Re-verify the library periodically: stars, maintenance status, and licences change.*
+
+
+### 8.9 Schema v2.7 — task-led motion (canonical for new projects)
+
+Visual Contract v2.7 preserves the existing 32 top-level fields and the v2.2–v2.6 visual, content, contrast, imagery, proof, density and responsive gates. It does **not** weaken the visual-quality standard. It corrects the motion policy: a build is no longer required to animate.
+
+New required motion fields:
+
+- `motion.mode`: exactly `none` or `selective`.
+- `motion.rationale`: at least 20 characters explaining why that amount of motion serves the visitor's task.
+
+The existing motion object remains the declaration surface. Its patterns, vocabulary and interactions arrays may be empty. Spring easing, persistent motion, stateful widget and hover/transition minima are optional; if a threshold is explicitly declared, QA measures it. The signature is `null` when none is selected. The signature and interaction budgets accept zero or one.
+
+**Mode none.** Use `library: "none"`, `files: []`, zero hero load-in, reveals and parallax, empty motion patterns/vocabulary/interactions, an empty spring array, `signature: null`, no persistent motion declaration, zero motion budgets, Lenis disabled, WebGL `none`, and CSS scroll-driven motion disabled. `hero.handoff.kind` is `none` or `static-proof`. The contract validator checks that the page has no scrub/pin/horizontal/WebGL/signature markers; rendered site QA also checks the settled browser has no running animations.
+
+**Mode selective.** Declare only effects that reduce visitor effort or clarify a real sequence/state. Every selected motion pattern must exist in `data/patterns/`; every selected scrub or pin is measured from the render. Unselected scrub, pin and pin-continuity checks are recorded **NOT_APPLICABLE**, not counted as failures. If a pin is selected, the existing v2.6 continuity measurement remains in force. A marquee/ticker requires a matching persistent-motion declaration; a static proof handoff is checked as a static element.
+
+Run the contract gate with `npm.cmd run qa:v27 -- <path/to/visual-contract.json>`; `npm.cmd run qa:v27:fixture` checks the canonical no-motion fixture. Run `qa-site.mjs` and `qa-commercial.mjs` on the rendered site; use `npm.cmd run qa:v26` only for existing v2.6 contracts. v2.6 and earlier validators remain frozen and unchanged.

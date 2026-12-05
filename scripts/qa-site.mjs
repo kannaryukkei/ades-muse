@@ -150,6 +150,7 @@ import {
   normaliseText,
 } from './v23-measure.mjs';
 import { columnBalance } from './v24-measure.mjs';
+import { auditV27NoneMode } from './v27-motion-policy.mjs';
 import {
   lenisOffUnderReducedMotion,
   webglFallbackVisible,
@@ -776,8 +777,10 @@ if (existsSync(v23ContractPath)) {
     v23Contract = null;
   }
 }
+const v27Active = String(v23Contract?.schemaVersion) === '2.7';
+const v27NoneMode = v27Active && v23Contract?.motion?.mode === 'none';
 const v25Active = v25Flag || !v23ContractPresent
-  || String(v23Contract?.schemaVersion) === '2.5';
+  || String(v23Contract?.schemaVersion) === '2.5' || v27Active;
 const v25Reason = !v23ContractPresent
   ? 'no visual-contract.json — v2.5 defaults apply'
   : v23ContractUnreadable
@@ -819,6 +822,10 @@ const v23Reason = !v23ContractPresent
 // (maxEmptyFieldRatio, minComponents) resolve per section by contract
 // name match, falling back to the first declared value in the contract.
 function v23GlobalThreshold(field) {
+  if (v27Active && (field === 'minHoverRules' || field === 'minTransitionRules')) {
+    const declaredValue = v23Contract?.motion?.[field];
+    return { value: typeof declaredValue === 'number' ? declaredValue : 0, declared: true };
+  }
   if (!v23ContractPresent || v23ContractUnreadable) return { value: V23_DEFAULTS[field], declared: true };
   const holder = field === 'minHoverRules' || field === 'minTransitionRules'
     ? v23Contract.motion : field === 'displayWeight' ? v23Contract.type : null;
@@ -1266,17 +1273,22 @@ async function main() {
         addFinding('MAJOR', 'v2.3', `v2.3 micro-interaction: ${v23r.cssCounts.transition} transition rules < min ${v23Thresholds.minTransitionRules.value} (teardown §4: Arunika 34, Senja 1)`,
           'counted from the rendered stylesheets, not claimed');
       }
-      if (!v23r.springEasing) {
+      if ((!v27Active || (Array.isArray(v23Contract?.motion?.springEasing) && v23Contract.motion.springEasing.length > 0)) && !v23r.springEasing) {
         addFinding('MAJOR', 'v2.3', 'v2.3 micro-interaction: no spring easing token in the site CSS (teardown §4: Arunika declares 3 spring curves)',
           'no cubic-bezier(...) with a 2nd control value > 1 (overshoot)');
       }
-      if (!v23r.persistentMotion) {
+      if ((!v27Active || v23Contract?.motion?.persistentMotion !== undefined) && !v23r.persistentMotion) {
         addFinding('MAJOR', 'v2.3', 'v2.3 motion: no persistent-motion element — no marquee/ticker with a running CSS animation (teardown §4: Arunika has a marquee that stops on hover; Senja has none)',
           'looked for .marquee-track / [class*="marquee"] / [class*="ticker"] with animation-name != none');
       }
-      if (!v23r.statefulWidget) {
+      if ((!v27Active || v23Contract?.motion?.statefulWidget !== undefined) && !v23r.statefulWidget) {
         addFinding('MAJOR', 'v2.3', 'v2.3 motion: no stateful widget — no option-grid, accordion, or tabs (teardown §4: Arunika has booking option grids + a 6-item FAQ accordion; Senja has a native <select>)',
           'looked for .opt-grid / [data-service|barber|time], details / [aria-expanded], [role="tablist"] / [role="tab"]');
+      }
+      if (v27NoneMode) {
+        const motionAudit = await auditV27NoneMode(page);
+        if (!motionAudit.pass) addFinding('MAJOR', 'v2.7', 'motion.mode none has computed CSS/browser motion',
+          JSON.stringify(motionAudit));
       }
       // (b) H1 display weight.
       if (v23r.h1Weight === null) {

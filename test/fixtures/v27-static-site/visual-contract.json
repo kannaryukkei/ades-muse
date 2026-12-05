@@ -1,0 +1,549 @@
+{
+  "aestheticRisk": "A dusk palette (navy + terracotta) for a barbershop. The risk is that dark fields and terracotta can collapse into one muddy voice; mitigated by separating ink/navy fields, light terracotta text, deep terracotta graphics/action, bone surfaces, and pre-computed contrast pairs. The hero illustration is explicitly illustrative, never documentary proof.",
+  "antiDefault": {
+    "genericDefault": "Cream paper page, Georgia serif headline with an italic accent word, two-column hero with text on the left and a small barber photo in a rounded card on the right, services in a card grid with icons, charcoal + amber accents, numbered 01–04 steps.",
+    "whatChanged": "Navy ink is the dominant field with bone surfaces and restrained terracotta; system-ui type is shaped through weight, scale and tracking; the hero is an editorial-asymmetric 58/42 composition with original barber artwork and an offset terracotta frame; services are a price board rather than a card grid; the gallery uses original illustrations rather than third-party shop photos; motion is explicitly absent."
+  },
+  "banList": [
+    "Cream-paper dominant page field",
+    "Georgia or any serif display type",
+    "Charcoal + amber palette (Arunika's identity — this test must not copy it)",
+    "Archivo typeface (Arunika's typeface)",
+    "Symmetric 50/50 hero with a detached decorative image card",
+    "Card grids for services, steps, or hours",
+    "Dotted-leader price ledger",
+    "Generic AI-default fingerprints: all-caps eyebrow + middle-dot meta line, numbered 01/02/03 markers on non-sequences, fade-and-slide on every section, italic accent word in the headline",
+    "Any invented commercial fact (testimonials, ratings, WhatsApp number, extra services, scarcity claims without a source)",
+    "Presenting an illustration as a photograph, real staff, real premises or documentary proof",
+    "Long paragraphs: no section over 160 visible words",
+    "Copying Arunika's prices (Rp55.000 / Rp85.000 / Rp120.000), address, or copy"
+  ],
+  "brief": "Fictional barbershop, Yogyakarta. Jl. Prawirotaman No. 14. Tue–Sun 09.00–20.00, closed Monday. Services: Potong Reguler Rp45.000; Potong + Cuci Rp65.000; Cukur Jenggot Rp30.000; Paket Senja Rp95.000; Potong Anak Rp35.000. 4 chairs, 3 barbers (Bimo, Arka, Dimas). Demo booking form, no data sent, no WhatsApp number. Same-day only if booked before 10.00.",
+  "external": {
+    "dependencies": []
+  },
+  "feeling": "Hangat dan tenang seperti sore di Jogja — rapi tanpa ribet.",
+  "hardestConstraint": "Create a distinctive Yogyakarta dusk identity with a compact, high-clarity hero and useful price-led sections, using original illustrations because the business is fictional; avoid unsupported claims, false documentary proof and motion that does not help a visitor task.",
+  "hero": {
+    "desktopComposition": "Editorial-asymmetric: a navy ink copy field at roughly 58% width and an original barber-at-work SVG illustration at roughly 42%, separated by a deep-terracotta offset frame. The H1 carries three short customer promises on one visual line each, using a 58px maximum display size; a static weekly-hours line, three checkable facts, two direct CTAs and a restrained from-price complete the first impression. The illustration is explicitly not documentary photography.",
+    "evidence": "Sejak 2019 · 4 kursi · 3 barber",
+    "framing": "editorial-asymmetric",
+    "maxElements": 14,
+    "mobileComposition": "Independent mobile composition: the original illustration becomes a shallow full-width top band (about 22vh), followed by the ink copy field with the three-line H1, weekly-hours line, evidence line and stacked CTAs. At 390×844 the evidence and primary CTA remain visible without horizontal overflow; 20px side gutters.",
+    "primaryCTA": {
+      "destination": "#pesan",
+      "expectedResult": "Jumps to the booking form (#pesan); the visitor picks a service and sees its live price before committing.",
+      "label": "Booking potong",
+      "placement": "Hero, in the CTA row directly under the evidence line"
+    },
+    "secondaryCTA": {
+      "destination": "#layanan",
+      "label": "Lihat harga"
+    },
+    "visualAssetPath": "assets/hero.svg",
+    "visualAssetPurpose": "The hero's original vector artwork communicates the barber's craft without implying that the fictional business has real documentary photography.",
+    "visualAssetType": "original SVG illustration",
+    "visualSubject": "Original vector illustration of a barber trimming a client's hair; illustrative artwork, not a photograph of Pangkas Senja.",
+    "h1Lines": [
+      "POTONG RAPI.",
+      "TANPA ANTRE.",
+      "HARGA JELAS."
+    ],
+    "highlightedLine": 2,
+    "highlightColor": "#E07A4F",
+    "liveStatus": "Selasa–Minggu buka · 09.00–20.00 · Senin tutup",
+    "actionColor": "#A94426",
+    "handoff": {
+      "kind": "none"
+    },
+    "copy": {
+      "maxWordsPerLine": 3,
+      "promisesAttested": true
+    },
+    "focalPoint": {
+      "loudElement": "h1",
+      "maxLoudElements": 1
+    },
+    "photo": {
+      "photoType": "illustration",
+      "evidence": "Original vector artwork of a barber trimming a seated client's hair. The image is an illustrative metaphor for the service, not a photograph of the shop or its staff."
+    }
+  },
+  "imagery": [
+    {
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/hero.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/hero.svg",
+      "purpose": "Hero illustration of the barber's craft.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
+      "role": "hero",
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "The barbershop craft: a barber trims a seated client's hair."
+    },
+    {
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/tools.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/tools.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
+      "role": "offer",
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A set of barber tools arranged as an editorial still life."
+    },
+    {
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/chair.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/chair.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
+      "role": "supporting",
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A classic barber chair, drawn as an original vector illustration."
+    },
+    {
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/station.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/station.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
+      "role": "supporting",
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A mirror and barber station, drawn as an original vector illustration."
+    },
+    {
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/razor.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/razor.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
+      "role": "supporting",
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A straight razor and comb, drawn as an original vector illustration."
+    },
+    {
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/comb.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/comb.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
+      "role": "supporting",
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A comb and scissors, drawn as an original vector illustration."
+    },
+    {
+      "assetType": "original SVG illustration",
+      "crop": "Original 800×1000 vector artwork; rendered without external image requests.",
+      "kind": "svg",
+      "loadEvidence": "Local SVG at assets/finish.svg; loaded by Chromium from the fixture directory.",
+      "localFile": "assets/finish.svg",
+      "purpose": "Editorial supporting artwork for the illustrative gallery.",
+      "rights": "Original vector artwork created for this fixture; not a photograph of Pangkas Senja or evidence of a real venue.",
+      "role": "supporting",
+      "source": "Original artwork created for the ADES v2.7 static proof fixture.",
+      "subject": "A finished haircut silhouette, drawn as an original vector illustration."
+    }
+  ],
+  "interactions": [
+    {
+      "expectedBehaviour": "The service select (five services) updates the live #hargaLive value and the booking recap with the exact listed price. The barber select offers Bimo, Arka, Dimas or Siapa saja. Name and date are required. A Monday date is rejected with a visible message. The weekly-hours line states Selasa–Minggu 09.00–20.00 and Senin tutup; the form enforces Monday closure. A same-day request after 10.00 is moved to the next open day and explained in the confirmation. Empty submit lists every missing field. Valid submit shows a demo-only confirmation with service, barber, price and date, stating that no data is sent or stored.",
+      "name": "Booking form",
+      "purpose": "Primary conversion: book one service for a day and show its price before the visitor commits.",
+      "reducedMotion": "No motion in the form. Focus moves to the error panel on failed submit; focus moves to the confirmation on success."
+    },
+    {
+      "expectedBehaviour": "Skip link 'Lewati ke konten utama' moves keyboard focus to <main id='utama' tabindex='-1'>. Visible 3px terra focus outline on all focusable elements. No trap; tab order follows the visual order.",
+      "name": "Skip link + anchor navigation",
+      "purpose": "Keyboard access to the main content and sections.",
+      "reducedMotion": "Anchor jumps are instant (scroll-behavior: auto under reduced motion)."
+    }
+  ],
+  "loadBearingIdea": "The three-line promise H1 and the asymmetric barber-at-work illustration form one compact hero; the price board then makes every service and price scannable without a card grid. Remove either the promise or the illustrative craft image and the first impression loses its defining composition.",
+  "majorDecisions": [
+    {
+      "decision": "The hero pairs a three-line promise H1 with an original barber-at-work illustration in an editorial-asymmetric 58/42 composition.",
+      "reason": "The project is fictional; original illustration communicates the service without implying that a borrowed photograph shows this shop or its staff.",
+      "reasonClass": "original",
+      "cost": "Illustration cannot prove the actual premises, equipment or staff.",
+      "mitigation": "The page labels all artwork honestly and keeps prices, named barbers, operating hours and demo rules explicit.",
+      "rejectedAlternative": "A third-party barbershop photograph presented as documentary proof of Pangkas Senja."
+    },
+    {
+      "cost": "Less room per service — no space for a paragraph of description.",
+      "decision": "Services are presented as a five-row price board, framed by a small craft illustration and a separate full-width booking handoff strip—not service cards or a repeated price marquee.",
+      "mitigation": "A short third-row handoff links price comparison to the booking form; the five service prices remain aligned and visible at a glance.",
+      "reason": "The visitor's first job is price; a board makes every price scannable in one glance.",
+      "reasonClass": "original",
+      "rejectedAlternative": "Card grid with icons, one card per service."
+    },
+    {
+      "cost": "Dark fields demand perfect contrast; terracotta is easy to get wrong.",
+      "decision": "Navy ink is the dominant field with light terracotta as the accent; no cream paper, no serif, no charcoal + amber.",
+      "mitigation": "All contrast pairs pre-computed from hex (7 pairs); deep terracotta is graphic-only, light terracotta is the only text terracotta.",
+      "reason": "Arunika already owns charcoal + amber in this test; navy + terracotta is the dusk identity the name promises.",
+      "reasonClass": "trend",
+      "rejectedAlternative": "Charcoal + amber, Archivo (Arunika) or cream paper, Georgia serif (the default)."
+    },
+    {
+      "decision": "Motion is intentionally absent: the visitor compares prices, checks operating hours and completes a simple booking simulation.",
+      "reason": "No sequential story or state transition benefits from animation; static presentation keeps information immediate and predictable.",
+      "reasonClass": "timeless",
+      "cost": "The page has no ambient movement to create artificial activity.",
+      "mitigation": "The asymmetric hero, strong H1, original artwork, distinct section compositions, price board and immediate form feedback carry visual character without motion.",
+      "rejectedAlternative": "GSAP, scroll reveals, parallax, persistent ticker, pinning and WebGL."
+    }
+  ],
+  "motion": {
+    "library": "none",
+    "files": [],
+    "heroLoadInMs": 0,
+    "revealCount": 0,
+    "parallaxPct": 0,
+    "parallaxCentred": true,
+    "parallaxOversizePct": 0,
+    "reducedMotion": true,
+    "springEasing": [],
+    "patterns": [],
+    "budget": {
+      "maxPinnedSections": 0,
+      "maxWebGL": 0,
+      "maxHorizontalSections": 0,
+      "maxInteractionsPerSection": 0,
+      "maxSignatureElements": 0
+    },
+    "lenis": {
+      "enabled": false,
+      "disabledOnTouch": true,
+      "disabledOnReducedMotion": true
+    },
+    "webgl": {
+      "library": "none",
+      "fallback": "none"
+    },
+    "cssScrollDriven": false,
+    "vocabulary": [],
+    "interactions": [],
+    "signature": null,
+    "rejected": [
+      "Scroll reveals and parallax — they delay access to factual content without helping a booking decision.",
+      "Persistent ticker — price and opening-hour information should be read at the visitor's pace.",
+      "Pinning and WebGL — the page has no sequential story or spatial task that needs them."
+    ],
+    "mode": "none",
+    "rationale": "Static presentation keeps prices, hours and the booking action immediately available; no visitor task benefits from motion."
+  },
+  "mustNotDo": "Never present original illustrations as photographs or evidence of Pangkas Senja's premises or staff; never invent testimonials, ratings, a WhatsApp number, extra services or unsupported booking promises; never copy Arunika's palette, type, prices or copy.",
+  "operatorApproval": {
+    "by": "ADES-Muse v2.4 fixture",
+    "date": "2026-12-02",
+    "version": "2.5"
+  },
+  "palette": {
+    "contrast": [
+      {
+        "background": "ink #16283D",
+        "backgroundAsRendered": "#16283D solid (hero panel darkest stop)",
+        "pass": true,
+        "ratio": 13.08,
+        "size": "normal",
+        "text": "bone #F6EFE3"
+      },
+      {
+        "background": "ink #16283D",
+        "backgroundAsRendered": "#16283D solid",
+        "pass": true,
+        "ratio": 5.03,
+        "size": "normal",
+        "text": "terra #E07A4F"
+      },
+      {
+        "background": "navy #22385C",
+        "backgroundAsRendered": "#22385C solid",
+        "pass": true,
+        "ratio": 10.28,
+        "size": "normal",
+        "text": "bone #F6EFE3"
+      },
+      {
+        "background": "bone #F6EFE3",
+        "backgroundAsRendered": "#F6EFE3 solid",
+        "pass": true,
+        "ratio": 13.08,
+        "size": "normal",
+        "text": "ink #16283D"
+      },
+      {
+        "background": "bone #F6EFE3",
+        "backgroundAsRendered": "#F6EFE3 solid",
+        "pass": true,
+        "ratio": 4.78,
+        "size": "normal",
+        "text": "slateText #5A6B7F"
+      },
+      {
+        "text": "terraLight #F09A6B",
+        "background": "navy #22385C",
+        "backgroundAsRendered": "#22385C solid (hours band)",
+        "ratio": 5.33,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "bone #F6EFE3",
+        "background": "action #A94426",
+        "backgroundAsRendered": "#A94426 solid (primary booking button)",
+        "ratio": 5.19,
+        "size": "normal",
+        "pass": true
+      }
+    ],
+    "contrastNote": "All ratios computed with the WCAG relative-luminance formula (script, not estimated). Deep terracotta #C75B39 (3.55:1 on ink) is graphic-only by design; the text/CTA terracotta is the lighter #E07A4F (5.03:1 both ways). SlateText is bone-only; terra is never small text on bone (2.60:1). TerraLight #F09A6B was added after QA round 1: terra #E07A4F on navy is 3.95:1 (fail); terraLight on navy is 5.33:1 (pass).",
+    "tokens": [
+      {
+        "hex": "#16283D",
+        "name": "ink",
+        "role": "Dominant field — navy ink, hero panel, dark bands, footer. Not charcoal, not black."
+      },
+      {
+        "hex": "#22385C",
+        "name": "navy",
+        "role": "Secondary dark field — hours band, form side column."
+      },
+      {
+        "hex": "#F6EFE3",
+        "name": "bone",
+        "role": "Light field — services and form bands; text on dark fields."
+      },
+      {
+        "hex": "#E07A4F",
+        "name": "terra",
+        "role": "Light terracotta highlight — H1 promise line and selected small accents; 5.03:1 on ink."
+      },
+      {
+        "hex": "#C75B39",
+        "name": "terraDeep",
+        "role": "Deep terracotta — illustration framing, rules and graphic fills only; not small text."
+      },
+      {
+        "hex": "#5A6B7F",
+        "name": "slateText",
+        "role": "Secondary text on bone only (notes, captions). Never on ink."
+      },
+      {
+        "hex": "#F09A6B",
+        "name": "terraLight",
+        "role": "Light terracotta text on dark ink/navy fields — eyebrow, step numbers, operating-hours note and footer note; 6.79:1 on ink and 5.33:1 on navy. Never use on bone."
+      },
+      {
+        "name": "action",
+        "hex": "#A94426",
+        "role": "Primary booking action signal — deep terracotta with bone text (5.19:1); not a WhatsApp or external-contact claim."
+      }
+    ]
+  },
+  "precommitmentPredictions": [
+    {
+      "claim": "A first-time visitor at 1440px can state the offer — a barbershop that opens at 09.00 — within 5 seconds of the hero, without scrolling.",
+      "dimension": "perception",
+      "passSignal": "Stranger 5-second test: the visitor names 'barbershop' and 'buka 09.00'. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested.",
+      "viewport": "1440px desktop hero, first viewport"
+    },
+    {
+      "claim": "At 390px the hero re-composes (original illustration top band, ink copy panel below) with zero horizontal overflow and the evidence line plus primary CTA inside the first viewport.",
+      "dimension": "responsive",
+      "passSignal": "STATUS: NOT VERIFIED — pending the rendered 390×844 browser QA; pass when scrollWidth equals innerWidth and the evidence line plus primary CTA are visible above the fold.",
+      "viewport": "390x844 mobile hero"
+    },
+    {
+      "claim": "A visitor can find the Potong Reguler price (Rp45.000) in the price board without touching the form.",
+      "dimension": "comprehension",
+      "passSignal": "Stranger task test: the visitor reads 'Potong Reguler Rp45.000' from the price board. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested.",
+      "viewport": "1440px Layanan & Harga section"
+    }
+  ],
+  "primaryAction": "Book a cut (demo form).",
+  "project": "ADES v2.7 — static commercial proof (fictional Yogyakarta barbershop)",
+  "schemaVersion": 2.7,
+  "sections": [
+    {
+      "name": "Hero",
+      "purpose": "State the offer in one glance: a barbershop, opens 09.00, booking starts here.",
+      "visualIdea": "Editorial-asymmetric hero: a navy ink copy field at 58%, original barber-at-work vector illustration at 42% with a terracotta-offset frame, and a three-line promise H1.",
+      "layoutPattern": "hero",
+      "kicker": "PANGKAS SENJA",
+      "sub": "Potong rapi, pulang senja — buka 09.00, tutup Senin.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 5,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Layanan & Harga",
+      "purpose": "Every price scannable at a glance; the visitor's first job is price.",
+      "visualIdea": "A three-part price section: asymmetric editorial introduction and from-price with small razor illustration, the five-row price board, then a full-width booking handoff strip. The strip gives the section a distinct structural signature and closes the visitor's compare-to-book decision.",
+      "layoutPattern": "price-board",
+      "kicker": "LAYANAN & HARGA",
+      "sub": "Semua harga di satu papan — tanpa antre, tanpa tebak-tebakan.",
+      "maxEmptyFieldRatio": 0.4,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Cara Booking",
+      "purpose": "Explain the same-day rule (before 10.00) and Monday closure in three steps, without a card grid.",
+      "visualIdea": "Illustration-led steps: an original barber-tools drawing anchors the left column; three practical steps run down the right as a numbered rule-strip joined by one terracotta rule.",
+      "layoutPattern": "steps",
+      "kicker": "CARA BOOKING",
+      "sub": "Tiga langkah, harga jelas — sebelum 10.00 untuk hari yang sama.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Di Dalam Kursi",
+      "purpose": "Show the craft atmosphere through six original illustrations, clearly labelled as artwork rather than photos of a real shop.",
+      "visualIdea": "Six original vector artworks are presented as one asymmetric, captioned gallery; the section introduction states plainly that they are illustrations, not venue photographs.",
+      "layoutPattern": "gallery",
+      "kicker": "DI DALAM KURSI",
+      "sub": "Enam ilustrasi orisinal — bukan foto lokasi usaha nyata.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Jam & Lokasi",
+      "purpose": "Answer opening days and location clearly, then reinforce the fictional shop's capacity facts and offer a direct route to the booking simulation.",
+      "visualIdea": "A balanced two-column navy section: the timetable column carries a short strip of three grounded operating facts beneath the hours table; the address column uses an original barber-chair illustration, address block and a direct booking link.",
+      "layoutPattern": "timetable",
+      "kicker": "JAM & LOKASI",
+      "sub": "Selasa–Minggu 09.00–20.00, Senin tutup.",
+      "maxEmptyFieldRatio": 0.4,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Booking (form)",
+      "purpose": "The primary conversion action: book one service for a day, with the Monday rule enforced.",
+      "visualIdea": "Editorial two-column form on a bone band: left column is the rules in plain language (demo-only, no data sent, before 10.00 for same-day, pay at the shop) plus a compact hours timetable; right column is the booking — service select with live price, barber select, name, date, ink submit button. Errors appear as a visible list above the form, never silently.",
+      "layoutPattern": "form",
+      "kicker": "BOOKING",
+      "sub": "Pilih layanan, pilih barber — harga langsung kelihatan.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 5,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Footer",
+      "purpose": "Close with the business-demo identity, opening hours, service list, original-art note and demo-only status.",
+      "visualIdea": "Dark ink footer; three short columns (identity, hours, services) in bone; the illustrative-art note and demo-only status are stated plainly.",
+      "layoutPattern": "single-column",
+      "kicker": "PANGKAS SENJA",
+      "sub": "Identitas demo, status fiktif dan keterangan ilustrasi ditulis terang-terangan.",
+      "maxEmptyFieldRatio": 0.2,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    }
+  ],
+  "signatureElement": "The dusk hero composition: a deep navy copy field paired with an original barber illustration in a terracotta-offset frame, anchored by the three-line promise H1.",
+  "spacing": {
+    "maxLineLengthChars": 68,
+    "minSideGutterPx": 20
+  },
+  "stance": {
+    "against": "Generic promises, invented testimonials and ratings, and stock-photo polish that makes every barbershop look the same.",
+    "for": "Showing the service clearly through honest illustration, visible prices, named barbers and exact operating rules—without pretending a fictional business has documentary evidence.",
+    "sourceTruth": "For this visitor task, trust comes from a clear offer, visible prices, named service choices and accurate operating rules—not unsupported claims or borrowed photographs.",
+    "sourceTruthEvidence": "INFERRED"
+  },
+  "text": {
+    "maxWordsPerSection": 160
+  },
+  "thesis": "Potong sore yang rapi tanpa ribet — senja di Jogja, pulang langsung rapi. The dusk light does the talking; the prices do the selling.",
+  "type": {
+    "bodyMinPx": 17,
+    "families": [
+      "system-ui"
+    ],
+    "labelMinPx": 12,
+    "scale": {
+      "basePx": 17,
+      "display": "clamp(38px, 4.1vw, 58px)",
+      "h1": "clamp(38px, 4.1vw, 58px)",
+      "h2": "clamp(34px, 5vw, 58px)",
+      "ratio": 1.25
+    },
+    "displayWeight": 900,
+    "label": {
+      "uppercase": true,
+      "letterSpacingEm": 0.2
+    }
+  },
+  "visitorJob": "See prices, check hours and location, and book a cut.",
+  "proof": {
+    "namedPeople": [
+      {
+        "name": "Bimo",
+        "specialty": "Potong klasik"
+      },
+      {
+        "name": "Arka",
+        "specialty": "Fade modern"
+      },
+      {
+        "name": "Dimas",
+        "specialty": "Cukur jenggot"
+      }
+    ],
+    "galleryMin": 6,
+    "faqMin": 6,
+    "processSection": "Cara Booking"
+  },
+  "rhythm": {
+    "jolt": {
+      "kind": "gallery",
+      "section": "Di Dalam Kursi"
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "hero-promise-h1",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "section-head-h2-plus-sub",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "no-two-sections-share-layout",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "faq-accordion-objections",
+      "source": "Arunika Barbershop + Pangkas Senja v41"
+    }
+  ],
+  "colorRoles": {
+    "roles": {
+      "ink": "background",
+      "navy": "background",
+      "bone": "background",
+      "terra": "brand",
+      "terraDeep": "brand",
+      "slateText": "text",
+      "terraLight": "text",
+      "action": "signal"
+    },
+    "signalHex": "#A94426",
+    "signalMaxElements": 4
+  }
+}

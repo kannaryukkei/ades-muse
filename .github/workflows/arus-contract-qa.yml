@@ -14,7 +14,35 @@ permissions:
   contents: read
 
 jobs:
+  arus-token-check:
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.detect.outputs.configured }}
+    steps:
+      - name: Detect optional ARUS repository credential
+        id: detect
+        env:
+          ARUS_REPO_TOKEN: ${{ secrets.ARUS_REPO_TOKEN }}
+        run: |
+          if [ -n "$ARUS_REPO_TOKEN" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  arus-token-not-configured:
+    needs: arus-token-check
+    if: needs.arus-token-check.outputs.configured != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report that ARUS QA was not run
+        run: |
+          echo "### ARUS v2 QA: NOT RUN" >> "$GITHUB_STEP_SUMMARY"
+          echo "The optional ARUS source repository was not checked out because ARUS_REPO_TOKEN is not configured. Core ADES quality tests run independently. Configure the repository credential to enable this external contract/render check." >> "$GITHUB_STEP_SUMMARY"
+
   arus-v2:
+    needs: arus-token-check
+    if: needs.arus-token-check.outputs.configured == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Check out ADES-Muse validator
