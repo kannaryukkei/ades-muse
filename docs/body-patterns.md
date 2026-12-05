@@ -789,3 +789,130 @@ build. No new component was built.
   yet confirmed on a real browser render — whether the wordmark reads clearly
   at scroll 0 on desktop and phone while staying translucent, and whether the
   badge catches the eye without colliding with the row above it.
+
+---
+
+## 9. Room-fit / discovery-by-need (Phase 4, rank 5)
+
+**Status:** SOURCE-LEVEL — added 2026-12-05 (ADES consolidation Phase 4,
+rank 5, ledger B7 + B10). The implementation below was read via GitHub MCP
+at the named SHA; it was not rendered or driven in a browser for this
+entry. A rendered check of the Sela fixture at 1440/390 and a Phase 4 site
+for a comparable service brief using the pattern are both owed.
+
+**Provenance:** `sela-botanika-website` @ `93a80f2a` (`index.html` +
+`assets/js/main.js` + `assets/css/styles.css`). What was taken is the
+pattern — the room reader, the token set, the motion rule — not the site.
+See `reference/sela-botanika/PROVENANCE.md`. Status labels travel with it:
+source-level only, GSAP runtime NOT_VERIFIED, legacy criteria post-ADES
+2.0.
+
+### What it is
+
+Discovery organized by the visitor's need and room condition — light,
+space, care time, home vs business — instead of a product grid. A
+catalogue-grid site forces the visitor to translate their own situation
+into product taxonomy; a room-fit site asks about the situation first and
+answers with a direction. It is the most distinctive domain interaction in
+Group 4 and the reusable form for any service/site where the visitor's
+situation, not the catalogue, is the entry point.
+
+### Implementation sketch — the Sela room reader (`baca-ruang`)
+
+Section `#baca-ruang` ("Pembaca ruang"), form `#roomForm`, result panel
+`#roomResult` (`aria-live="polite"`, `aria-atomic="true"`). Three radio
+groups, three choices each — nothing more:
+
+1. **Cahaya di titik pot** (`light`): Naungan / Cahaya lembut / Terang
+   tersaring — light at the pot spot, not light in the room generally.
+2. **Waktu rawat yang realistis** (`care`): Sesekali / Teratur / Suka
+   terlibat — the care time the visitor actually has, not the ideal
+   routine.
+3. **Skala ruang** (`space`): Sudut kecil / Ruang bersama / Ruang usaha —
+   the scale and use of the room.
+
+On `change`, `main.js` updates the result panel in place: a starting
+direction ("ARAH AWAL"), a short copy, and the three chosen conditions
+echoed back. The result is framed as a direction to consider, never a
+diagnosis — the section copy says so plainly ("Hasilnya adalah arah awal
+untuk direnungkan — bukan diagnosis botanis atau jaminan kecocokan"), and
+the result carries a caveat that it judges no species, plant condition, or
+pet safety. All processing is client-side; the form footnote says no data
+is sent or stored ("Pilihan diproses di perangkat ini saja. Tidak ada data
+yang dikirim atau disimpan.").
+
+**Correction to the ledger's shorthand (found on re-verification):** no
+element literally named "light-map" or "finder" exists at `93a80f2a` — the
+hero visual is a photograph, not an SVG light-map, and the "3-input
+finder" is the room-reader form itself. The light dimension is fieldset 01
+of the reader. Describe it as the room reader with three inputs, not as a
+light-map.
+
+**Reference lessons recorded with the pattern (ledger B7, from
+`ADES_SHARED_REFERENCE_LEARNING.md` — not re-read for this entry):**
+discovery by need (Léon & George: "easy care / low light / gifts /
+offices"); care knowledge as a structured library (Bloomscape); workshops
+as a distinct lane with formats + outcomes and no forced calendar (Foliage
+Living, The Sill).
+
+### When to use it / when not to
+
+- **Use it** when the visitor's situation varies more than the catalogue
+  does — plants, furniture, services, care — and the wrong choice is a
+  real cost (a plant that dies, furniture that does not fit). Three inputs
+  is the shape: one about the environment, one about the visitor's time or
+  habits, one about the scale or use.
+- **Do not use it** as a quiz for its own sake. If the inputs do not
+  change the answer, cut the reader and show the answer. If the answer is
+  a product list, the reader has failed — it must return a direction
+  ("start with one easy-to-watch point"), not a grid.
+- **Never let the reader diagnose.** A room reader gives directional
+  guidance only. Any claim of a diagnosis, a guarantee of fit, or a safety
+  judgment is a fabrication — the result must carry the caveat in the
+  open, as Sela does.
+
+### Token set (B10 — Sela `:root`, read verbatim)
+
+Deep-green / cream / clay / lime on warm paper; system serif + Inter;
+mono metadata. Full `:root` as re-read at `93a80f2a`
+(`assets/css/styles.css`) — the ledger's B10 list was abbreviated and
+omitted `--white`, `--muted`, `--max`, and `--ease`:
+
+```css
+:root{
+  --paper:#f4f0e6; --paper-2:#ebe5d8; --white:#fbf9f3; --ink:#1d2922; --muted:#667067;
+  --green:#344f3d; --green-2:#526d56; --clay:#b86f4e; --lime:#d7ed83; --line:#d1c9ba;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,"Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"SFMono-Regular",Consolas,monospace;
+  --max:1240px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+```
+
+Take the token discipline, not the palette: a complete nature-studio
+palette in named tokens, type roles declared as tokens, layout and easing
+declared as tokens. A palette that is vibes rather than tokens is not a
+system.
+
+### Motion note — one purposeful GSAP behaviour + reduced-motion fallback
+
+`assets/js/main.js` uses GSAP 3.12.5 + ScrollTrigger for one purposeful
+behaviour set only: a scroll-progress bar (scrub `0.35`) plus `.reveal`
+entrances (`y:22`, once) and a hero-copy stagger intro. All of it is
+guarded twice — by `reduceMotion`
+(`matchMedia("(prefers-reduced-motion: reduce)")`) and by
+`window.gsap && window.ScrollTrigger` presence — and the site remains
+readable and interactive without GSAP. The rule this records:
+
+> **One purposeful GSAP behaviour + reduced-motion fallback.** Motion is
+> one behaviour that serves the visitor (here: progress + reveal), never
+> motion everywhere. It must be dead under `prefers-reduced-motion` and
+> the page must read and work with the motion library absent. GSAP
+> runtime behaviour is NOT_VERIFIED in a browser for this source — the
+> guard is source-level evidence only.
+
+**How this enters the workflow:** a Direction input (Step 3) for
+service/site briefs where the visitor's situation is the entry point, and
+a motion discipline note for any build using GSAP. The gallery figure
+legibility check that pairs with this section's gallery rules lives in
+`docs/pattern-library.md` (Phase 4 source-level patterns).
