@@ -47,21 +47,39 @@ A URL is not render evidence. A reference you did not render is a reference you 
 
 From the references, write the **ban list**: the patterns this site will *not* use. Ban lists move the work; praise lists do not. The ban list goes into the Visual Contract.
 
+**Reference-pack format.** Record the Step 2 research as a benchmark pack in the format in `docs/creative-governance/benchmark-pack-method.md`: directly inspected references kept separate from search-only leads, a confidence level on every reference, and an explicit do-not-copy rule attached to every reference. Freeze the pack before Step 3 — nothing is added to it after the direction is written without a new dated version. A reference that was not rendered is search-only evidence for visual claims, however thoroughly its text was read; say so in the pack. The worked reference list is `reference/nusa-forma/benchmark-pack.md`.
+
 **Paired owner benchmarks:** read [Pangkas Senja v41](docs/benchmarks/pangkas-senja-v41.md) and [Arunika Barbershop](docs/benchmarks/arunika-barbershop.md). Pangkas is the stronger art-direction benchmark (full-bleed photo, wordmark, expert annotations, crop-aware image treatment and selective narrative motion); Arunika is the complementary commercial-flow benchmark (integrated split photo, service options, live booking summary, cross-section preselection and bounded sticky summary). Use them as two complementary lenses, not as competing templates or replacements for the three category references. Their embedded assets, fonts, code and vendor payloads are not granted for reuse by inspection.
 
 ## Step 3 — Write one direction
 
 Use the design-token frame (Step 4) and anti-slop vocabulary as prompts, not as a preset aesthetic. Tools such as UI UX Pro Max, TasteSkill, Impeccable, and hallmark are optional inputs; do not claim they ran unless they did. Write **one** coherent direction, not three. It has a thesis (one sentence), a visual identity, a composition (a named hero treatment, and one visual idea for each major section), an image approach, a responsive approach, and an interaction approach.
 
+The direction spec is REQUIRED and follows `docs/direction-spec-template.md` (concept sentence + keywords + avoid-list + identity rule + contrast table + type scale + layout + component inventory); the worked example is `reference/laundry-ceria/fresh-and-orderly.md`. The direction-spec template pairs with the Visual Contract (Step 4) as its human-readable front end.
+
 Then run the **anti-default review** on your own draft. Ask: what would I produce for a similar generic prompt? If the draft overlaps with that generic answer — the familiar cream background, the high-contrast serif headline, the two-column hero, the card grid, the all-caps eyebrow — revise it, and write down what changed. A direction that cannot pass this review is a direction that has not been decided yet.
 
 Name **one justified aesthetic risk** and **one signature element**. One of each. The risk is a choice that could fail and is worth trying; the signature is the one thing a visitor will remember. Both go into the contract by name.
+
+**Direction record.** Write the direction as an art-direction contract in the 8-slot format in `docs/creative-governance/art-direction-contract.md` — intent / composition / type / palette / media / motion / interaction / responsive, in that order, each slot specific enough to build from and to check against the render. When the direction synthesizes more than one explored concept, record a kept/rejected synthesis audit with it: for each concept, what was kept and why, and what was rejected and why. The contract is the Direction record for this step; Step 4 translates it into the machine-checkable Visual Contract.
 
 Then **map the build to relevant patterns** from `docs/pattern-library.md` and `data/patterns/` (28 records: 16 visual patterns + 4 anti-patterns + 8 measured motion patterns). Name the layout role and nearest relevant pattern/source for each section; a pattern is a reference point, not a mandate to copy it. Do not force-fit a pattern that does not match the brief. Record the render path inspected for each selected pattern. Read the 4 anti-pattern records before the first draft. Do not promote a new pattern into the canonical library until the source or build has been rendered/driven at 1440 and 390 and evidence has been recorded.
 
 **Select interactions by visitor task.** Available models include static reading, option grids with live summaries, cross-section preselection, swipe-plus-arrow browsing, bounded sticky summaries and scroll-led chapters. Do not use tabs to hide information that should be read sequentially; do not pin a section just to make a page feel interactive. If a pin is justified, calculate enough travel for the actual copy to be read, hold each state long enough and test start/mid/end. Use static/mobile/reduced-motion fallbacks.
 
 **v2.7 task-led motion:** new projects use `motion.mode: none` or `selective`, with a 20-character rationale. `none` is a valid design decision; `selective` declares only effects that help the visitor. Scrub, pin, ticker, persistent motion, spring, stateful widget and signature are not compulsory. Any effect actually selected is still validated and measured. v2.6 remains frozen for existing contracts; its old quotas are preserved and are not a reason to add pointless motion to a v2.7 site.
+
+**Optional divergent-exploration mode:** instead of writing one direction straight away, the agent may generate 2–3 materially distinct directions under the divergence test and synthesise one integrated direction from them — see `docs/creative-governance/multi-model-exploration.md`. This mode is optional, never mandatory, and the single direction above remains the default.
+
+**Template-likeness gate — refuse before Step 4.** Before any contract is written, run the direction against the five template-likeness markers from the ADES marketing-site rejection (ades-marketing-web-2 §10, 2026-11-25 — the operator rejected all three R1 concepts and the R2 synthesis candidate as visually poor, "jelek semua"). A direction exhibiting **any one** marker must be refused and reworked; no contract is written from it:
+
+1. Predictable centered cards.
+2. Soft gradients.
+3. Generic service-agency section sequencing.
+4. CSS placeholder illustrations instead of a coherent art direction.
+5. Identity reduced to palette/serif choice.
+
+The corrective order is premise → type system → grid → imagery → rhythm → sections, decided in that order before sections are chosen — and editorial identity comes from the grid and information architecture, with type roles (display / reading / metadata), not from a beige background and a serif font. The corrective premise itself is **UNAPPROVED** — the operator has not approved it, so never present it as approved direction. Full record: `docs/creative-governance/rejection-and-corrective-research.md`.
 
 ## Step 4 — Write the Visual Contract
 
@@ -113,7 +131,7 @@ Translate only project-relevant choices into the contract; do not inherit a gene
 
 Check it before anyone builds from it: `npm.cmd run qa:v27 -- <path/to/visual-contract.json>` for a v2.7 contract (`npm.cmd run qa:v26` remains the frozen v2.6 validator; `npm.cmd run qa:v25` certifies v2.5; `npm.cmd run qa:v24` certifies v2.4; `npm.cmd run qa:contract` still certifies the v2.2 Roda Pagi example). It validates the schema, the contrast ratios, the type scale, the minimum sizes, and the two-family limit. It exits non-zero on any failure.
 
-**Approval.** The operator approves the contract. This is the direction approval, and it is the single pre-build gate. Record it in the decision log.
+**Approval.** The operator approves the contract. This is the direction approval, and it is the single pre-build gate. No contract is written until the direction has passed the template-likeness gate at the end of Step 3. Record it in the decision log.
 
 ## Step 5 — Build
 

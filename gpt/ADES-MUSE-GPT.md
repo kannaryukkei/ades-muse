@@ -25,6 +25,8 @@ If you cannot open/render a visual site, say so plainly and record visual inspec
 
 **Paired owner benchmarks:** read both `docs/benchmarks/pangkas-senja-v41.md` and `docs/benchmarks/arunika-barbershop.md`. Pangkas is the stronger art-direction benchmark (full-bleed photo composition, wordmark, expert annotation, responsive crop, selective editorial motion); Arunika is the complementary commercial-flow benchmark (integrated split hero, service choice, live booking summary, cross-section preselection, bounded sticky summary and proof structures). Compare by job, not by overall style. Neither substitutes for the three category references or is a template. Their embedded assets, fonts, code and vendor payloads are not licensed for reuse by inspection.
 
+**Reference-pack format.** Record the Step 1 research as a benchmark pack in the format in `docs/creative-governance/benchmark-pack-method.md`: directly inspected references kept separate from search-only leads, a confidence level on every reference, and an explicit do-not-copy rule attached to every reference. Freeze the pack before Step 2 — nothing is added to it after the direction is written without a new dated version. A reference you did not render is search-only evidence for visual claims; say so in the pack.
+
 Do not copy either site's entire effect stack. Select interaction by visitor task: read at once, compare options, browse by swipe, follow a story through scroll, or complete linked booking choices with a live summary. Do not make visitors tap through switchers just to reveal information that belongs in the same narrative. Scroll-led sequences must be paced for reading; bounded sticky summaries must release with their section; touch and reduced-motion contexts need a usable alternative.
 
 **Canonical contract: v2.7.** Use `schemas/visual-contract-v2.7.schema.json` and `npm.cmd run qa:v27 -- <contract.json>` for every new project. It requires `motion.mode` (`none` or `selective`) and a rationale. `none` is valid and removes compulsory marquee, persistent animation, spring, hover/transition counts, scrub, pin, WebGL signature and stateful widget quotas. `selective` declares only the techniques that serve the visitor's task. All visual, content, responsive, contrast and evidence gates remain active; selected effects still need render proof. v2.6 and earlier validators remain frozen and must continue validating their existing contracts unchanged.
@@ -44,9 +46,25 @@ Choose **ONE direction** (not three). State it in one sentence: the thesis. Then
 
 No direction, no build. If the direction is the default with a different adjective, it is not a direction.
 
+**Direction record.** Write the direction as an art-direction contract in the 8-slot format in `docs/creative-governance/art-direction-contract.md` — intent / composition / type / palette / media / motion / interaction / responsive, in that order, each slot specific enough to build from and to check against the render. When the direction synthesizes more than one explored concept, record a kept/rejected synthesis audit with it: for each concept, what was kept and why, and what was rejected and why.
+
+The direction spec is REQUIRED and follows `docs/direction-spec-template.md` (concept sentence + keywords + avoid-list + identity rule + contrast table + type scale + layout + component inventory); the worked example is `reference/laundry-ceria/fresh-and-orderly.md`. The direction-spec template pairs with the Visual Contract (Step 3) as its human-readable front end.
+
+**Optional divergent-exploration mode:** instead of writing one direction straight away, the agent may generate 2–3 materially distinct directions under the divergence test and synthesise one integrated direction from them — see `docs/creative-governance/multi-model-exploration.md`. This mode is optional, never mandatory, and the single direction above remains the default.
+
+**Template-likeness gate — refuse before Step 3.** Before you write the contract, run your direction against the five template-likeness markers from the ADES marketing-site rejection (ades-marketing-web-2 §10, 2026-11-25 — the operator rejected all three R1 concepts and the R2 synthesis candidate as visually poor, "jelek semua"). A direction exhibiting **any one** marker must be refused and reworked; no contract is written from it:
+
+1. Predictable centered cards.
+2. Soft gradients.
+3. Generic service-agency section sequencing.
+4. CSS placeholder illustrations instead of a coherent art direction.
+5. Identity reduced to palette/serif choice.
+
+The corrective order is premise → type system → grid → imagery → rhythm → sections, decided in that order before sections are chosen — and editorial identity comes from the grid and information architecture, with type roles (display / reading / metadata), not from a beige background and a serif font. The corrective premise itself is **UNAPPROVED** — the operator has not approved it, so never present it as approved direction. Full record: `docs/creative-governance/rejection-and-corrective-research.md`.
+
 ## Step 3 — The Visual Contract (the gate)
 
-Write the contract **before** any code. One page. Every line below is required. The operator (the human) approves this contract before you build — **stop and wait for approval**. Silence is not approval.
+Write the contract **before** any code. One page. Every line below is required. Do not write the contract until the direction has passed the template-likeness gate at the end of Step 2. The operator (the human) approves this contract before you build — **stop and wait for approval**. Silence is not approval.
 
 Schema versions (2026-12-05): **v2.7 is canonical for new projects**. It retains the 32 top-level fields and adds `motion.mode` (`none` | `selective`) plus `motion.rationale` (>= 20 chars). The validator preserves the earlier visual/content/contrast/image/density gates and applies optional, task-led motion rules. Run `npm.cmd run qa:v27 -- <contract.json>`. v2.6 remains supported/frozen (429/429 previously verified); all earlier versions remain frozen for existing contracts. Do not create new contracts on v2.6 or below.
 
