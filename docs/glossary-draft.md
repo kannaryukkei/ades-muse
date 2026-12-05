@@ -6,11 +6,11 @@
 > sengaja dibiarkan terbuka: draf ini mendokumentasikan tabrakan pemakaian yang
 > terbukti di repo, bukan menyelesaikannya dengan mengarang.
 >
-> **Dasar:** main `29b1a4a6` (PR #16 playbook-move-docs merged 2026-12-03T09:24:31Z).
-> Semua kutipan `file:baris` dibaca langsung dari main `29b1a4a6` lewat GitHub
+> **Dasar:** main `a9667663` (PR #21 schema-v26 merged 2026-12-03T10:39:40Z).
+> Semua kutipan `file:baris` dibaca langsung dari main `a9667663` lewat GitHub
 > connector pada 2026-12-03; nomor baris berlaku untuk SHA itu. Bila file berubah,
-> nomor baris harus dicek ulang. Kutipan playbook + file yang disentuh PR #16
-> di-rebase dari base `2bc26ac9` dan diverifikasi ulang lawan main baru; file lain
+> nomor baris harus dicek ulang. Kutipan playbook + file yang disentuh PR #21
+> di-rebase dari base `29b1a4a6` dan diverifikasi ulang lawan main baru; file lain
 > byte-identik antara kedua SHA.
 >
 > **Metode:** definisi HANYA dari cara istilah itu dipakai di repo. Bila satu istilah
@@ -33,7 +33,7 @@
 
 Setiap entri berisi: **Arti yang terbukti** (satu per pemakaian, masing-masing
 dengan kutipan), **Tabrakan**, **Status**, dan bila perlu **Pertanyaan untuk owner**.
-Kutipan ditulis sebagai `path:baris` (repo-relative, main `29b1a4a6`).
+Kutipan ditulis sebagai `path:baris` (repo-relative, main `a9667663`).
 
 ---
 
@@ -59,11 +59,11 @@ Dipakai sebagai SATU-SATUNYA sumber aturan penulisan per proyek, tidak bersama
 sumber lain (`docs/ades-playbook.md:211`: "Pick Cursor unslop (33
 stably-numbered rules, so QA findings can cite rule numbers) OR Humanizer/blader
 (26 patterns …), never both"), dan dicatat sebagai sumber yang dipakai pada proof
-run (`docs/ades-playbook.md:321`: "applied as the one writing-rules source").
+run (`docs/ades-playbook.md:328`: "applied as the one writing-rules source").
 
 **C — Nama generik pustaka.** Kata "unslop" lowercase dipakai begitu saja untuk
 entri pustaka (`docs/ades-playbook.md:80`: "unslop and Ponytail verified
-2026-12-03"; `:334`: "stars verified 2026-12-02 (unslop and Ponytail 2026-12-03)").
+2026-12-03"; `:341`: "stars verified 2026-12-02 (unslop and Ponytail 2026-12-03)").
 
 ### Tabrakan
 
@@ -73,7 +73,7 @@ tanpa kualifikasi di banyak tempat. Pemisahnya eksplisit hanya di satu kalimat:
 "`heydamir/unslop` stays the design method, not the writing rules"
 (`docs/ades-playbook.md:211`). Kebingungan ketiga: Anti-Slop
 (`cc-polymath`, `detect_slop.py`, skor 0–100) adalah alat KE-TIGA yang berbeda
-lagi (`docs/ades-playbook.md:211`, `:320`) — namanya mirip, fungsinya
+lagi (`docs/ades-playbook.md:211`, `:327`) — namanya mirip, fungsinya
 deteksi otomatis, bukan redline dan bukan aturan penulisan.
 
 ### Status
@@ -100,8 +100,8 @@ pemakaiannya yang terbukti; pemisahan ini BELUM diputuskan owner.
 **gate — (a) pengukuran lolos/gagal pada render.** "All gates below are **render
 gates** (run on the render, like §5.2), not code checks"
 (`docs/ades-playbook.md:285`, §8.6). Contoh: commercial gates
-(`ADES.md:115`: hero evidence, hero element count, word cap, CTA, hero visual —
-"gagal = tidak lanjut ke form QA"); v2.3/v2.4/v2.5 gates (`ADES.md:117-128`);
+(`ADES.md:123`: hero evidence, hero element count, word cap, CTA, hero visual —
+"gagal = tidak lanjut ke form QA"); v2.3/v2.4/v2.5 gates (`ADES.md:125-136`);
 hero gate (`docs/hero-patterns.md:206-217`, §3: "Fail one item = the hero has not
 passed; the QA run fails, it is not a note"); HERO FORCE gate
 (`docs/hero-patterns.md:219-222`: lima yes/no, "Pass = F1 mandatory YES + total
@@ -109,16 +109,16 @@ passed; the QA run fails, it is not a note"); HERO FORCE gate
 
 **gate — (b) approval gate (keputusan manusia, bukan pengukuran).** "The operator
 approves the contract. This is the direction approval, and it is the single
-pre-build gate" (`ADES.md:94`). Juga §1.3 playbook: "Brief approval, contract
+pre-build gate" (`ADES.md:102`). Juga §1.3 playbook: "Brief approval, contract
 approval, and release approval (scored 7+) are required on every project"
 (`docs/ades-playbook.md:55-57`). Ini bukan render gate — tidak ada
 yang diukur dari render.
 
 **check — (a) satu butir bernomor di dalam script QA.** `qa-commercial.mjs`
-memiliki checks (17)–(19) untuk v2.5 (`ADES.md:127`); `qa-site.mjs` memiliki
-(a)–(c) untuk v2.5 (`ADES.md:128`); validator menjalankan "versioned checks"
+memiliki checks (17)–(19) untuk v2.5 (`ADES.md:135`); `qa-site.mjs` memiliki
+(a)–(c) untuk v2.5 (`ADES.md:136`); validator menjalankan "versioned checks"
 (`gpt/ADES-MUSE-GPT.md:39`). Satu check yang gagal dicatat di "check detail"
-(`ADES.md:131`).
+(`ADES.md:139`).
 
 **check — (b) satu butir yes/no di HERO FORCE.** "The HERO FORCE gate — five
 yes/no checks" (`docs/hero-patterns.md:219`); tabelnya berkolom "Check"
@@ -185,7 +185,7 @@ content waiting for scroll." Detail teknis di `docs/body-patterns.md:498-527`
 scroll-reveal elements the page has (elements with class `reveal`)"
 (`gpt/ADES-MUSE-GPT.md:125-126`); "`revealCount`: number of scroll-reveal
 elements (class `reveal`). Checked against the render by `qa-commercial.mjs`
-(new check 6)" (`CHANGELOG.md:136`). Di sini "reveal" adalah sesuatu yang
+(new check 6)" (`CHANGELOG.md:158`). Di sini "reveal" adalah sesuatu yang
 dihitung, bukan sesuatu yang dirasakan.
 
 **C — Nama komponen portofolio.** "**dot matrix reveal** (a dot grid that
@@ -317,13 +317,13 @@ count the hovers, count the reveals (VERIFIED). … A body with 36 hover rules
 and 26 identical reveals has one idea used 62 times. … The working budget
 is ~11 [hover rules], each one explaining a status or an action"
 (`docs/body-patterns.md:92-103`). Di §8: "the contract declares the motion
-budget (number of hover rules)" (`docs/body-patterns.md:746`).
+budget (number of hover rules)" (`docs/body-patterns.md:748`).
 
 **D — "Budget" generik = batas angka apa pun.** `hero.maxElements` "is now
 a budget of 1–20 on the **perceived**-element scale" (`ADES.md:81`);
 "the column-balance budget per section" (`ADES.md:80`); "the focal-point
 budget — exactly `maxLoudElements` loud elements in the hero"
-(`ADES.md:122`). Di sini "budget" bukan soal gerak sama sekali.
+(`ADES.md:130`). Di sini "budget" bukan soal gerak sama sekali.
 
 ### Tabrakan
 
@@ -365,7 +365,7 @@ mixed in one site"). Ini soal APA yang diinstal.
 sections (radius, border weight, hover style, type scale, image treatment),
 screenshots side by side. | All sections use the same tokens (§2, one
 component system, one icon set); deviations are recorded with a reason"
-(`docs/ades-playbook.md:295`). Dijabarkan sebagai harmonisasi di
+(`docs/ades-playbook.md:302`). Dijabarkan sebagai harmonisasi di
 `docs/body-patterns.md:215` (§2 "One component family — harmonisation").
 Ini soal APAKAH tampilannya menyatu — diukur, bukan diinstal.
 
@@ -373,7 +373,7 @@ Ini soal APAKAH tampilannya menyatu — diukur, bukan diinstal.
 set per project" (`docs/ades-playbook.md:67`;
 `data/repo-library.json:49`: "One icon set per project"). Gate G7 sendiri
 menyebut ketiganya sekaligus ("one component system, one icon set" di dalam
-gate family — `docs/ades-playbook.md:295`).
+gate family — `docs/ades-playbook.md:302`).
 
 ### Tabrakan
 
@@ -480,8 +480,8 @@ Identity of the video's repo **NOT VERIFIED** — strongest candidate
 "The repo was never captured from the source videos; no URL was legible.
 Strongest candidate found by GitHub search… **Release condition: the
 owner supplies the exact link.** Until then, cite no repo as the video's
-Humanizer repo" (`docs/ades-playbook.md:306`). Di §8.8:
-"Humanizer stays a candidate" (`docs/ades-playbook.md:322`).
+Humanizer repo" (`docs/ades-playbook.md:313`). Di §8.8:
+"Humanizer stays a candidate" (`docs/ades-playbook.md:329`).
 
 **B — Versi skema yang diusulkan, belum dibangun/disahkan.** "### 8.5
 Schema v2.6 candidate — do NOT change v2.5. Schema v2.5 is **frozen**.
@@ -508,11 +508,11 @@ enter the pattern library (none built or verified yet…)"
 **E — Temuan keamanan yang belum dikonfirmasi.** Metodologi audit memakai
 "verdicts `confirmed` / `needs_validation` / `rejected`"
 (`docs/ades-playbook.md:213`); proof run mencatat "7 candidates
-checked and rejected" (`docs/ades-playbook.md:324`). Di sini
+checked and rejected" (`docs/ades-playbook.md:331`). Di sini
 "candidate" = temuan yang menunggu verifikasi, bukan status pustaka.
 
 **F — Pemakaian generik.** "consult `data/repo-library.json` for candidate
-bases and components" (`ADES.md:98`) — "candidate" = calon pilihan biasa.
+bases and components" (`ADES.md:106`) — "candidate" = calon pilihan biasa.
 
 ### Tabrakan
 
@@ -547,18 +547,18 @@ paling berbahaya: "Supporting (candidate)" (A) bisa dibaca sebagai
 business, one demo, or one agent"
 (`docs/ades-playbook.md:5`). Penutup file: "*Portable Playbook —
 pure version: only variables that directly change output quality*"
-(`docs/ades-playbook.md:334`). Hero-patterns memakai rumusan yang
+(`docs/ades-playbook.md:341`). Hero-patterns memakai rumusan yang
 sama: "**Status:** pure version, 2026-12-03. Only variables that directly
 change the quality of the hero. No business data, no project examples, no
 prices, names, addresses, hours, or photos in here — every rule is stated
 so it applies to the next project, not the last one"
 (`docs/hero-patterns.md:8-10`). Versi pustaka: `"version": "1.3-pure"`
 (`data/repo-library.json:287`); changelog: "playbook v1.4 pure: §8…"
-(`CHANGELOG.md:6`).
+(`CHANGELOG.md:28`).
 
 **B — "Pure" sebagai kode tanpa efek samping / tanpa pustaka.** "scripts/
 v23-measure.mjs — 8 pure measurement helpers behind the v2.3 render gates"
-(`README.md:83`; sama di `:84-85` untuk v2.4/v2.5). "Move the hero
+(`README.md:85`; sama di `README.md:86-87` untuk v2.4/v2.5). "Move the hero
 entrance to pure CSS" (`docs/body-patterns.md:545`; juga
 `docs/hero-patterns.md:359`, `docs/body-patterns.md:575`: "a pure CSS
 entrance"). Di sini "pure" = polos/murni CSS atau helper mandiri — bukan
@@ -571,9 +571,9 @@ ditunjuk playbook itu sendiri:
 
 - §8.8 mencatat proof run pertama pada satu build yang sudah jadi
   ("First proof run done 2026-12-03 — see `docs/body-patterns.md` §7 and
-  `data/verdicts.md` pair 19", `docs/ades-playbook.md:313`) dan
+  `data/verdicts.md` pair 19", `docs/ades-playbook.md:320`) dan
   tujuh baris tabelnya merujuk ke `docs/body-patterns.md` §6/§7
-  (`docs/ades-playbook.md:317-326`).
+  (`docs/ades-playbook.md:324-333`).
 - `docs/body-patterns.md` sendiri menyatakan statusnya: "covers the
   iteration arc from the body-character pass through the first proof run
   of the candidate gates (§8.6)" (`docs/body-patterns.md:4-5`) — yaitu
@@ -638,7 +638,7 @@ and Ponytail verified 2026-12-03" (`docs/ades-playbook.md:80`);
 "Ten skills were verified one by one via GitHub on that date (canonical
 repo, stars, licence)" (`docs/ades-playbook.md:174`); "Trail of
 Bits is CC BY-SA 4.0 — … verified from the `LICENSE` file"
-(`docs/ades-playbook.md:304`). Di sini "verified" = repo kanonik +
+(`docs/ades-playbook.md:311`). Di sini "verified" = repo kanonik +
 bintang + lisensi sudah diperiksa di GitHub — bukan render.
 
 **D — "Verified" untuk rekaman pola.** "The 20 v2.4 records are `VERIFIED —
@@ -656,7 +656,7 @@ yang dituntut B.
 ("Identity of the video's repo **NOT VERIFIED**",
 `docs/ades-playbook.md:179`); klaim yang bukan fakta
 ("never quote it in any handover until this system measures it itself",
-`docs/ades-playbook.md:308`).
+`docs/ades-playbook.md:315`).
 
 ### Tabrakan
 
@@ -721,7 +721,7 @@ research performed" (`docs/ades-playbook.md:112`;
 **D — Verdict audit keamanan.** Metodologi audit memakai verdicts
 "`confirmed` / `needs_validation` / `rejected`"
 (`docs/ades-playbook.md:213`); proof run: "7 candidates checked
-and rejected" (`docs/ades-playbook.md:324`).
+and rejected" (`docs/ades-playbook.md:331`).
 
 **E — Ditolak owner.** "statement-first rejected" (arah yang ditolak —
 `data/verdicts.md:158`); "the owner rejected it as too [template]"
@@ -746,7 +746,7 @@ default") atau tidak (karena dipakai)? Repo tidak menjawab. F secara
 eksplisit menyamakan disiplinnya dengan "recording rejected effects (§8.5)"
 — tetapi §8.5 adalah enum skema, bukan daftar efek; rujukan yang benar
 adalah §8.4 (audit sudah memperbaiki satu rujukan serupa di
-`docs/body-patterns.md:736`, "No rejected effect (§8.4)"). D memakai kata
+`docs/body-patterns.md:738`, "No rejected effect (§8.4)"). D memakai kata
 yang sama untuk skala verdict keamanan yang tidak ada hubungannya dengan
 efek gerak.
 
@@ -786,7 +786,7 @@ glitch, motion-trail, decorative parallax, decorative burst, impact-shake.
 annotation leaders; pop-in #2 = the dot and the slot pop;
 kinetic-typography #7 = the pin-shrink + the closing-band stagger;
 overshoot-easing #18 = the hover spring"
-(`docs/body-patterns.md:732-735`). Dan satu rujukan silang: "Line draw
+(`docs/body-patterns.md:734-737`). Dan satu rujukan silang: "Line draw
 (#17) is the annotation effect" (`docs/ades-playbook.md:242`).
 
 **"Effect" tanpa nomor** dipakai untuk: field skema
@@ -794,7 +794,7 @@ overshoot-easing #18 = the hover spring"
 `signature.effect` (`:267-271`); "one strong interaction per section"
 vs "never stack two 'wow' effects in one section"
 (`docs/ades-playbook.md:225`, DM-1); "No rejected effect (§8.4)
-is in the build" (`docs/body-patterns.md:736`).
+is in the build" (`docs/body-patterns.md:738`).
 
 ### Tabrakan
 
@@ -842,24 +842,24 @@ visual-contract-v2.5.schema.json` (v2.5, current, frozen); v2.4/v2.3 in
 `schemas/`, v1.2–v2.2 in `archive/schemas/`"
 (`docs/ades-playbook.md:16`); "Schema v2.5 is **frozen**"
 (`docs/ades-playbook.md:246`); "v2.4 (supported/frozen; do not
-write a new v2.4 contract)" (`README.md:77-78`).
+write a new v2.4 contract)" (`README.md:78-79`).
 
 **B — Arsip frozen (jangan diedit, jangan dibangun darinya).** "Frozen
 history lives in `archive/` — do not edit it, do not build from it — with
 one exception: `archive/docs/ades-playbook.md` is the live execution
-companion" (`README.md:96`). Pengecualian yang sama di
+companion" (`README.md:99`). Pengecualian yang sama di
 `archive/README.md` (audit fix #45). Artinya: "frozen" di `archive/`
 berarti larangan edit — KECUALI satu file yang justru hidup di dalamnya.
 
 > **HISTORIS — berlaku sampai PR #16 (2026-12-03).** Playbook sudah pindah
 > ke `docs/ades-playbook.md`; kalimat pengecualian dihapus dari
-> `README.md:96`, `ADES.md:5`, dan `archive/README.md`. Makna B di atas
+> `README.md:99`, `ADES.md:5`, dan `archive/README.md`. Makna B di atas
 > mendokumentasikan keadaan sebelum PR #16 — tabrakan di bawah ini sudah
 > terselesaikan oleh pemindahan itu, bukan keadaan sekarang.
 
 **C — Validator frozen.** "the validators (`qa-creative-contract-
 v2.2/2.3/2.4/2.5.mjs`, frozen except the current one)"
-(`HANDOVER.md:85`); "v2.2 stays supported/frozen" (`HANDOVER.md:48`).
+(`HANDOVER.md:86`); "v2.2 stays supported/frozen" (`HANDOVER.md:49`).
 
 ### Tabrakan
 
@@ -890,20 +890,20 @@ antaranya satu keluarga, satu tidak.*
 **A — Owner pairwise verdict (taste data).** "The owner's pairwise
 verdicts (`data/verdicts.md`) are taste data, not a jury: nineteen
 recorded comparisons, each with a winner and one sentence of reason, that
-teach the system what the owner prefers" (`ADES.md:160`). Mengikat:
+teach the system what the owner prefers" (`ADES.md:168`). Mengikat:
 "the owner verdict is binding; self-scores don't count"
 (`docs/body-patterns.md:665-671`, P4); "When a gate and the owner disagree,
 the gate is revised, not the score inflated"
 (`docs/hero-patterns.md:239-243`, revisi F1).
 
 **B — "Verdict #N" sebagai rekaman bernomor.** Pasangan 1–19 di
-`data/verdicts.md`; "every gate traces to a verdict" (`ADES.md:160`);
-"Verdict #14 decided v2.4 works" (`ADES.md:164`); "Verdict #15 recorded
-7.8" (`ADES.md:166`). Di sini "verdict" = rekaman perbandingan + skor.
+`data/verdicts.md`; "every gate traces to a verdict" (`ADES.md:168`);
+"Verdict #14 decided v2.4 works" (`ADES.md:172`); "Verdict #15 recorded
+7.8" (`ADES.md:174`). Di sini "verdict" = rekaman perbandingan + skor.
 
 **C — Skor rilis.** "Release needs the operator's scored verdict of **7
 or higher**" (`docs/ades-playbook.md:23`); "the ≥7 release gate"
-(`ADES.md:164`).
+(`ADES.md:172`).
 
 **D — Verdict audit keamanan (KELUARGA BERBEDA).** "a 6-phase audit —
 … verdicts `confirmed` / `needs_validation` / `rejected`"
@@ -1057,6 +1057,19 @@ dua populasi berbeda dengan label yang sama. "Already Core" vs "new Core"
   berubah karena PR #16 menghapus pengecualian playbook. Diselesaikan di PR ini
   (keputusan parent): makna B ditandai HISTORIS sampai PR #16, bukan dihapus —
   owner boleh menghapusnya bila lebih suka begitu.
+- [x] Rebase 2026-12-03: main `a9667663`, merge PR #21 2026-12-03T10:39:40Z
+  (schema v2.6: G1 signature di level build + pin entry/exit continuity
+  gate check (20)). Semua kutipan yang nomornya bergeser di-rebase dan
+  diverifikasi ulang lawan main baru (playbook, ADES, README, body-patterns,
+  CHANGELOG, HANDOVER); file lain byte-identik antara `29b1a4a6` dan
+  `a9667663`, kutipannya tidak berubah. Daftar file di atas adalah keadaan
+  saat draf ditulis (base `2bc26ac9`): playbook kini `docs/ades-playbook.md`
+  (341 baris), CHANGELOG kini 191 baris. Pengecualian yang masih terbuka
+  (butuh kata owner, dirinci di REBASE-NOTES): fragmen yang isinya berubah
+  oleh PR #21 atau basi sejak rebase lalu — antara lain klaim "G1 FAILED"
+  (kini PASSED pada kontrak v2.6), "v2.6 candidate, not built" (kini BUILT),
+  angka GPT baris 39 (334/366 dikoreksi), dan catatan BUTUH KONFIRMASI yang
+  premisnya kini terjawab oleh run `npm test`.
 - [x] Setiap definisi punya kutipan file + baris dari pembacaan langsung itu
   (bukan dari ingatan atau dari laporan audit saja).
 - [x] Label DRAF ada di atas file.
