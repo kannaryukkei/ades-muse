@@ -57,6 +57,7 @@ Three approvals are required on every project: brief, contract, release (scored 
 ```
 README.md                              — this file
 ADES.md                                — canonical operator workflow and approval authority (start here)
+docs/operating-guide.md                — the operating guide: architecture, GPT pack, contracts, pattern library, creative governance, QA gates, evaluation trial modes (one authoritative guide for the consolidated system)
 PROJECT_BRIEF.md                       — brief + intake template
 CHANGELOG.md                           — version history
 LICENSE                                — MIT

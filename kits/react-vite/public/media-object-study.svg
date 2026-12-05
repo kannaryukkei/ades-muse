@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Object study 002</title>
+  <desc id="desc">A sculptural walnut side table with a pale stone top, set against a warm studio backdrop.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9c8ae"/><stop offset="1" stop-color="#a8a18e"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e5637"/><stop offset=".48" stop-color="#4c3027"/><stop offset="1" stop-color="#241e1a"/></linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3eadb"/><stop offset="1" stop-color="#c6b9a4"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#wall)"/>
+  <path d="M0 590H1200V800H0Z" fill="#807967" opacity=".22"/>
+  <circle cx="910" cy="150" r="230" fill="#f5e8cf" opacity=".22"/>
+  <ellipse cx="625" cy="666" rx="280" ry="48" fill="#33251d" opacity=".28" filter="url(#shadow)"/>
+  <path d="M444 384C448 336 490 304 548 306L741 314C787 316 816 345 808 379L794 426C785 453 755 470 718 466L515 445C466 440 438 420 444 384Z" fill="url(#stone)"/>
+  <path d="M455 383C524 397 697 421 800 393" fill="none" stroke="#fff8eb" stroke-width="5" opacity=".6"/>
+  <path d="M490 427C500 487 512 565 531 632C539 661 570 672 597 658C622 645 633 618 627 591L594 448Z" fill="url(#wood)"/>
+  <path d="M722 438C713 498 699 566 675 635C665 664 635 674 610 658C588 644 584 615 596 590L642 452Z" fill="url(#wood)"/>
+  <path d="M532 629C559 646 593 650 624 635" fill="none" stroke="#b47b53" stroke-width="7" opacity=".55"/>
+  <path d="M512 462C543 492 569 526 583 565" fill="none" stroke="#c28b5f" stroke-width="4" opacity=".35"/>
+  <path d="M686 468C664 508 646 550 637 590" fill="none" stroke="#c28b5f" stroke-width="4" opacity=".32"/>
+  <text x="76" y="88" fill="#302b24" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">OBJECT STUDY / 002</text>
+  <text x="76" y="720" fill="#302b24" font-family="Georgia,serif" font-size="30" font-style="italic">Form, material, proportion.</text>
+  <text x="1122" y="720" fill="#302b24" font-family="Arial,sans-serif" font-size="14" text-anchor="end" letter-spacing="3">ADES / DEMO</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Object study 002 — mobile composition</title>
+  <desc id="desc">A close, centered composition of a sculptural walnut side table with a pale stone top.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4d5c0"/><stop offset="1" stop-color="#b6ad9a"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b6240"/><stop offset=".5" stop-color="#513329"/><stop offset="1" stop-color="#241e1a"/></linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5e6"/><stop offset="1" stop-color="#c9bba5"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#wall)"/>
+  <circle cx="600" cy="300" r="340" fill="#f5e8cf" opacity=".28"/>
+  <ellipse cx="600" cy="690" rx="330" ry="52" fill="#33251d" opacity=".25" filter="url(#shadow)"/>
+  <path d="M270 330C280 270 330 230 410 235L790 250C865 253 920 295 910 350L892 415C880 460 825 485 755 478L395 450C310 443 255 395 270 330Z" fill="url(#stone)"/>
+  <path d="M292 332C430 365 710 392 895 348" fill="none" stroke="#fff8eb" stroke-width="7" opacity=".65"/>
+  <path d="M360 430C375 505 398 600 425 680C440 720 500 730 545 705C590 680 605 635 590 595L520 455Z" fill="url(#wood)"/>
+  <path d="M840 440C820 520 790 610 750 685C730 725 675 730 635 700C600 674 600 630 625 590L700 455Z" fill="url(#wood)"/>
+  <path d="M430 680C490 710 560 710 625 675" fill="none" stroke="#c18a60" stroke-width="9" opacity=".55"/>
+  <path d="M410 480C470 525 520 580 550 630" fill="none" stroke="#c28b5f" stroke-width="5" opacity=".35"/>
+  <path d="M785 485C740 535 700 590 675 640" fill="none" stroke="#c28b5f" stroke-width="5" opacity=".32"/>
+  <text x="600" y="92" fill="#302b24" font-family="Arial,sans-serif" font-size="18" text-anchor="middle" letter-spacing="5">OBJECT STUDY / 002</text>
+  <text x="600" y="765" fill="#302b24" font-family="Georgia,serif" font-size="28" font-style="italic" text-anchor="middle">Form, material, proportion.</text>
+</svg>

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "projectId": "replace-with-project-id",
+  "prdVersion": "1.0",
+  "approvedDirection": "Exact operator-approved R2 direction",
+  "approvalReference": "Exact Brief approval id/date",
+  "primaryVisitorTask": "One observable visitor task",
+  "route": "/",
+  "viewports": [
+    {
+      "role": "large",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "role": "medium",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "role": "small",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "direction": {
+    "counterfactualVerdict": "NOT_VERIFIED",
+    "visualFingerprint": "",
+    "counterfactualEvidence": "",
+    "r2Decisions": [
+      {
+        "id": "hero-art",
+        "visualIntent": "What R2 approved and why it matters to the visitor",
+        "selector": "[data-creative='hero']",
+        "r2EvidenceReference": "path/to/r2-reference#hero"
+      }
+    ],
+    "deviations": []
+  },
+  "content": [
+    {
+      "id": "lead-content",
+      "selector": "[data-content='lead']",
+      "minimumWords": 500,
+      "readingTime": {
+        "selector": "[data-reading-time='lead']",
+        "wordsPerMinute": 180
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "hero-asset",
+      "role": "hero",
+      "selector": "[data-asset='hero']",
+      "expectedSrc": "/assets/hero.webp",
+      "minimumWidthPx": 1200,
+      "minimumHeightPx": 600,
+      "minimumIntrinsicScale": 1.5,
+      "provenance": {
+        "sourceType": "generated",
+        "description": "Describe source and creation",
+        "rightsBasis": "Record rights/permission basis"
+      }
+    }
+  ],
+  "primaryCtas": [
+    {
+      "id": "primary-task",
+      "selector": "[data-primary-cta='main']",
+      "expectedHref": "#next-step",
+      "purpose": "Describe actual promised visitor outcome"
+    }
+  ],
+  "visualReview": {
+    "status": "NOT_REVIEWED",
+    "reviewerMode": "lead_self_review",
+    "reviewer": "",
+    "reviewedAt": "",
+    "counterfactualVerdict": "NOT_VERIFIED",
+    "dimensions": {},
+    "screenshotEvidence": []
+  },
+  "criticalGates": [
+    {
+      "gate": "truth_and_claims",
+      "status": "NOT_VERIFIED",
+      "rationale": "Truth and claim review has not yet been performed for this project.",
+      "evidence": []
+    },
+    {
+      "gate": "primary_task",
+      "status": "NOT_VERIFIED",
+      "rationale": "End-to-end primary visitor task has not yet been tested.",
+      "evidence": []
+    },
+    {
+      "gate": "responsive",
+      "status": "NOT_VERIFIED",
+      "rationale": "Critical responsive behaviour has not yet been inspected at the required viewports.",
+      "evidence": []
+    },
+    {
+      "gate": "accessibility",
+      "status": "NOT_VERIFIED",
+      "rationale": "Critical accessibility blockers have not yet been assessed.",
+      "evidence": []
+    },
+    {
+      "gate": "security_privacy",
+      "status": "NOT_VERIFIED",
+      "rationale": "Security and privacy constraints have not yet been independently reviewed.",
+      "evidence": []
+    },
+    {
+      "gate": "rights",
+      "status": "NOT_VERIFIED",
+      "rationale": "Asset and code rights have not yet received a verified disposition.",
+      "evidence": []
+    }
+  ]
+}

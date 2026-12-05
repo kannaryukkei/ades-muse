@@ -14,7 +14,7 @@
  *   a script that hard-codes Monday fails a correct Sunday-closing site
  *   (caught live 2026-12-01 on a Roda Pagi fixture).
  *
- * What it checks (all at widths 320 / 390 / 768 / 1024 / 1280 / 1440 / 1920):
+ * What it checks (all at widths 320 / 360 / 390 / 640 / 768 / 900 / 1024 / 1280 / 1440 / 1920):
  *   - horizontal overflow (innerWidth vs scrollWidth), console errors,
  *     failed requests, external requests (anything not the local file).
  *     External requests are RECORDED, not findings: since v2.2 (owner
@@ -58,6 +58,24 @@
  *
  * Exit 1 if any CRITICAL or MAJOR finding; 0 otherwise (MINOR findings
  * alone do not fail the build — they are listed for the owner).
+ *
+ * Rendered-audit gates (--rendered-audit, ACFIX A3/A5 — see
+ * docs/qa/rendered-audit.md): at every width, exactly one H1 and the
+ * section count; computed type floors by role (body >= 15px, control /
+ * navigation >= 13px, compact metadata >= 11px, disclosures >= 13px —
+ * the shared gate's classifier, with the data-qa-role override and
+ * Muse's label-style rule for uppercase tracked kickers); contrast
+ * re-measured at every width with a minimum of 20 measurable samples
+ * per width and zero skipped; focused-control contrast at 390 / 768 /
+ * 1440; and the mobile-navigation interaction (open / focus first link /
+ * Escape / close by link) at 390px when a menu toggle exists. When the
+ * flag is on, the per-width contrast pass supersedes the single 1440px
+ * contrast check below (same measurement, wider coverage — the 1440px
+ * result is reported once, not twice). Without the flag, none of these
+ * gates run and the script behaves exactly as before: the existing
+ * fixtures predate the floors and would fail them, so the gates are
+ * opt-in until the fixtures are brought up to the floors (owner
+ * decision — do not weaken the floors to fit the fixtures).
  *
  * Graceful degradation: if Chromium cannot launch (missing browser binary,
  * no display in a headless environment, sandbox failure), the script does
@@ -176,7 +194,13 @@ function exitAfterFlush(code) {
 // 1920 added 2026-12-01: the owner's monitor is 1920 wide, and a hero defect
 // (photo overflowing its figure) was only visible at 1920 — the sweep must
 // cover the screen the verdict is given on.
-const WIDTHS = [320, 390, 768, 1024, 1280, 1440, 1920];
+// 360 / 640 / 900 added 2026-12-05 (rank 6, ACFIX A3): the shared gate's
+// 9-width matrix is 320–1440 in nine steps; Muse keeps 1920 (owner's
+// monitor — a hero defect was only visible at 1920, 2026-12-01), so the
+// sweep is ten widths. Every existing sweep check (overflow, console,
+// requests) now runs at the ACFIX widths too — the matrix is the sweep,
+// not a second pass.
+const WIDTHS = [320, 360, 390, 640, 768, 900, 1024, 1280, 1440, 1920];
 const GUTTER_MIN_PX = 16;
 const TOUCH_MIN_PX = 44;
 const LINE_LENGTH_MAX_CH = 75;
@@ -396,6 +420,145 @@ const MEASURE_LAYOUT = `(() => {
     }
   }
   return { touch, lines };
+})()`;
+
+/** Rendered-audit type floors (ACFIX A3, shared gate lib.mjs
+ * classifyTypographyRole + TYPOGRAPHY_FLOORS, ported). One Muse
+ * adaptation: a BODY-tag element that is label-styled (uppercase +
+ * letter-spacing >= 0.12em — Muse's own kicker label spec, v2.3) is
+ * METADATA, not BODY. The shared gate has no such rule and would flag
+ * every 12px kicker as a body violation; ACFIX's own audit avoided the
+ * same trap with site-specific selectors. Builders can also mark any
+ * element explicitly with data-qa-role="body|control|metadata|
+ * disclosure". Headings carry no role — display type is fluid, and the
+ * v2.3 H1-weight gate covers the H1. Returns the H1 count, the section
+ * count, per-role sample counts, and every sub-floor instance. */
+const MEASURE_TYPE_FLOORS = `(() => {
+  const FLOORS = { BODY: 15, CONTROL: 13, METADATA: 11, DISCLOSURE: 13 };
+  const classify = (tag, attrs, cs) => {
+    const override = String(attrs['data-qa-role'] || '').toLowerCase();
+    if (override === 'body') return 'BODY';
+    if (override === 'control') return 'CONTROL';
+    if (override === 'metadata' || override === 'compact-metadata') return 'METADATA';
+    if (override === 'disclosure') return 'DISCLOSURE';
+    if (['summary', 'details'].includes(tag)) return 'DISCLOSURE';
+    if (['button', 'input', 'select', 'textarea'].includes(tag) || ['button', 'menuitem', 'tab'].includes(attrs.role)) return 'CONTROL';
+    if (tag === 'a' && attrs.inNavigation) return 'CONTROL';
+    if (['small', 'time', 'figcaption'].includes(tag)) return 'METADATA';
+    if (['p', 'li', 'label', 'blockquote', 'dt', 'dd'].includes(tag)) {
+      const fs = parseFloat(cs.fontSize) || 0;
+      if (cs.textTransform === 'uppercase' && fs > 0 && (parseFloat(cs.letterSpacing) || 0) >= 0.12 * fs) return 'METADATA';
+      return 'BODY';
+    }
+    return null;
+  };
+  const counts = {};
+  const violations = [];
+  let total = 0;
+  for (const el of document.body.querySelectorAll('*')) {
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) <= 0 || r.width <= 0 || r.height <= 0) continue;
+    const tag = el.tagName.toLowerCase();
+    const attrs = {
+      'data-qa-role': el.getAttribute('data-qa-role'),
+      role: el.getAttribute('role'),
+      inNavigation: Boolean(el.closest('nav,[role="navigation"]')),
+    };
+    const role = classify(tag, attrs, cs);
+    if (!role) continue;
+    const text = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join(' ').replace(/\\s+/g, ' ').trim()
+      || (['input', 'textarea'].includes(tag) ? el.getAttribute('aria-label') || el.placeholder || el.value : el.getAttribute('aria-label') || '');
+    if (!text) continue;
+    const fontSize = Number.parseFloat(cs.fontSize);
+    counts[role] = (counts[role] || 0) + 1;
+    total++;
+    if (fontSize < FLOORS[role]) {
+      violations.push({ role, fontSize, required: FLOORS[role], tag, text: text.slice(0, 80) });
+    }
+  }
+  return {
+    h1Count: document.querySelectorAll('h1').length,
+    sectionCount: document.querySelectorAll('section').length,
+    counts, total, violations,
+  };
+})()`;
+
+/** Focused-element contrast (shared gate runner.mjs focused-control
+ * pass, narrowed): the shared gate re-samples the whole page per
+ * focused control; this measures only the element that actually changed
+ * state — the focused element itself — against its effective background
+ * (same compositing rules as MEASURE_CONTRAST: alpha layers composited,
+ * linear-gradient reduced to its darkest stop, a real image under the
+ * text marks the pair unverified). Returns null when nothing is focused
+ * or the focused element has no text. */
+const MEASURE_FOCUSED_CONTRAST = `(() => {
+  const el = document.activeElement;
+  if (!el || el === document.body) return null;
+  const parseRgb = (s) => {
+    const m = s.match(/rgba?\\(([^)]+)\\)/);
+    if (!m) return null;
+    const parts = m[1].split(',').map((x) => parseFloat(x));
+    return { rgb: parts.slice(0, 3), alpha: parts.length > 3 ? parts[3] : 1 };
+  };
+  const lum = ([r, g, b]) => {
+    const f = (c) => { const v = c / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const composite = (top, bottom) => {
+    const a = top.alpha;
+    return top.rgb.map((v, i) => Math.round(v * a + bottom[i] * (1 - a)));
+  };
+  const darkestStop = (gradient) => {
+    const stops = [];
+    const re = /(#[0-9a-fA-F]{3,6}|rgba?\\([^)]+\\))/g;
+    let m;
+    while ((m = re.exec(gradient))) {
+      if (m[1].startsWith('#')) {
+        const h = m[1].length === 4 ? '#' + [...m[1].slice(1)].map((c) => c + c).join('') : m[1];
+        stops.push([parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+      } else {
+        const p = parseRgb(m[1]);
+        if (p) stops.push(p.rgb);
+      }
+    }
+    if (!stops.length) return null;
+    return stops.reduce((a, b) => (lum(a) <= lum(b) ? a : b));
+  };
+  const effectiveBackground = (target) => {
+    let node = target;
+    let acc = null;
+    while (node && node !== document.documentElement) {
+      const cs = getComputedStyle(node);
+      const img = cs.backgroundImage || '';
+      if (/url\\(/.test(img)) return { rgb: acc ? acc.rgb : [255, 255, 255], image: true };
+      const grad = img.match(/linear-gradient\\([^)]*\\)/)?.[0];
+      if (grad) {
+        const dark = darkestStop(grad);
+        if (dark) return { rgb: acc ? composite(acc, dark) : dark, image: false };
+      }
+      const bg = parseRgb(cs.backgroundColor);
+      if (bg && bg.alpha > 0) {
+        if (bg.alpha >= 1) return { rgb: acc ? composite(acc, bg.rgb) : bg.rgb, image: false };
+        acc = acc ? { rgb: composite(acc, bg.rgb), alpha: 1 } : bg;
+      }
+      node = node.parentElement;
+    }
+    return { rgb: acc ? acc.rgb : [255, 255, 255], image: false };
+  };
+  const cs = getComputedStyle(el);
+  const color = parseRgb(cs.color);
+  if (!color) return null;
+  const text = (el.textContent || el.value || el.placeholder || el.getAttribute('aria-label') || '').trim().slice(0, 80);
+  if (!text) return null;
+  const fontSize = parseFloat(cs.fontSize);
+  const weight = parseInt(cs.fontWeight, 10) || 400;
+  const large = fontSize >= 24 || (fontSize >= 18.66 && weight >= 700);
+  const threshold = large ? 3 : 4.5;
+  const bg = effectiveBackground(el);
+  const l1 = lum(color.rgb), l2 = lum(bg.rgb);
+  const ratio = Math.round(((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)) * 100) / 100;
+  return { label: text, tag: el.tagName.toLowerCase(), fontSize, fontWeight: weight, ratio, threshold, pass: ratio >= threshold, verified: !bg.image };
 })()`;
 
 /** Gutter at a narrow width: header brand, kicker, H1 left edges. */
@@ -735,8 +898,11 @@ const CLOSED_DAY = CLOSED_DAYS[closedKey] || CLOSED_DAYS.senin;
 const v23Flag = args.includes('--v23');
 const v24Flag = args.includes('--v24');
 const v25Flag = args.includes('--v25');
+// Rendered-audit gates (ACFIX A3/A5): opt-in until the fixtures meet the
+// floors — see the header comment and docs/qa/rendered-audit.md.
+const renderedAuditFlag = args.includes('--rendered-audit');
 if (!siteDir || (urlIdx >= 0 && !urlOverride) || (closedIdx >= 0 && !CLOSED_DAYS[closedKey])) {
-  console.error('Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>] [--closed-day senin|selasa|rabu|kamis|jumat|sabtu|minggu] [--v23] [--v24] [--v25]');
+  console.error('Usage: node scripts/qa-site.mjs <site-dir> [--url <file path or URL override>] [--closed-day senin|selasa|rabu|kamis|jumat|sabtu|minggu] [--v23] [--v24] [--v25] [--rendered-audit]');
   // Raw process.exit, not exitAfterFlush: one usage line, and execution
   // MUST stop here — a deferred exit would fall through with siteDir
   // unset and crash in resolve().
@@ -977,6 +1143,16 @@ const report = {
     webglFallback: null, // { applicable, fallbackPresent, fallbackVisible, canvasPresent, canvasVisible, webglAvailable, jsErrors, pass, detail }
     scrollPass: null, // { cls, maxOverflowPx, overflowSteps, steps, pass, detail }
   },
+  renderedAudit: {
+    active: renderedAuditFlag,
+    reason: renderedAuditFlag
+      ? '--rendered-audit flag passed'
+      : 'rendered-audit gates need --rendered-audit (opt-in until fixtures meet the floors — see docs/qa/rendered-audit.md)',
+    widths: {}, // per width: { h1Count, sectionCount, roleCounts, roleSamples, violations, contrast: { measured, failures, excluded, total } }
+    contrastMinSamples: 20,
+    mobileNav: null, // { applicable, steps, pass, detail }
+    focusedContrast: [], // per width: { width, checked, failures: [{ label, ratio, threshold }] }
+  },
   findings: [],
   summary: {},
 };
@@ -1063,16 +1239,94 @@ async function main() {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(pageUrl, { waitUntil: 'load', timeout: 15000 });
       await page.waitForTimeout(400);
-      const dims = await page.evaluate(() => ({
-        innerWidth: window.innerWidth,
-        scrollWidth: document.documentElement.scrollWidth,
-      }));
+      const dims = await page.evaluate(() => {
+        const viewportWidth = window.innerWidth;
+        // Offenders (shared gate runner.mjs): the widest elements, so an
+        // overflow finding names what to fix instead of just a width.
+        const offenders = [...document.body.querySelectorAll('*')].map((node) => {
+          const rect = node.getBoundingClientRect();
+          return {
+            element: node.tagName.toLowerCase() + (node.id ? '#' + node.id : ''),
+            text: (node.innerText || node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 64),
+            right: Math.round(rect.right), scrollWidth: node.scrollWidth, clientWidth: node.clientWidth,
+          };
+        }).filter((item) => item.right > viewportWidth + 1 || item.scrollWidth > item.clientWidth + 1)
+          .sort((a, b) => b.right - a.right).slice(0, 12);
+        return {
+          innerWidth: viewportWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+          offenders,
+        };
+      });
       const overflow = dims.scrollWidth > dims.innerWidth;
       report.widths[width] = {
         innerWidth: dims.innerWidth, scrollWidth: dims.scrollWidth, overflow,
+        offenders: dims.offenders,
         consoleErrors, failedRequests, externalRequests,
       };
-      if (overflow) addFinding('CRITICAL', 'responsive', `horizontal overflow at ${width}px`, `inner ${dims.innerWidth} vs scroll ${dims.scrollWidth}`);
+      if (overflow) addFinding('CRITICAL', 'responsive', `horizontal overflow at ${width}px`, `inner ${dims.innerWidth} vs scroll ${dims.scrollWidth} — widest offenders: ${dims.offenders.slice(0, 3).map((o) => `${o.element} (right ${o.right}px)`).join(', ') || '(none identified)'}`);
+
+      // ---- rendered-audit per-width pass (ACFIX A3, --rendered-audit
+      // only): H1 / sections, type floors, contrast at every width.
+      // Runs inside the sweep so the page is already loaded at this
+      // width; the extra settle waits for load-in fades (a fading
+      // element's computed opacity blends into contrast — same reason as
+      // SETTLE_MS above). The contrast pairs measured here supersede the
+      // single 1440px contrast check below when the flag is on: same
+      // measurement, wider coverage, reported once per width.
+      if (renderedAuditFlag) {
+        await page.waitForTimeout(SETTLE_MS - 400);
+        const ra = await page.evaluate(MEASURE_TYPE_FLOORS);
+        const raPairs = await page.evaluate(MEASURE_CONTRAST);
+        const raMeasured = raPairs.filter((p) => p.verified);
+        const raExcluded = raPairs.filter((p) => !p.verified);
+        const raFails = raMeasured.filter((p) => !p.pass);
+        report.renderedAudit.widths[width] = {
+          h1Count: ra.h1Count,
+          sectionCount: ra.sectionCount,
+          roleCounts: ra.counts,
+          roleSamples: ra.total,
+          violations: ra.violations,
+          contrast: { measured: raMeasured.length, failures: raFails.length, excluded: raExcluded.length, total: raPairs.length },
+        };
+        // Aggregate into report.contrast so the summary line stays
+        // truthful when the legacy 1440px block below is skipped. Each
+        // pair carries its width — the same element at two widths is two
+        // measurements, not a duplicate.
+        for (const p of raPairs) report.contrast.pairs.push({ ...p, width });
+        report.contrast.fails += raFails.length;
+        report.contrast.unverifiedImageBackground += raExcluded.length;
+        if (ra.h1Count !== 1) {
+          addFinding('MAJOR', 'rendered-audit', `exactly one H1 required at ${width}px — found ${ra.h1Count}`, 'one H1 per page at every width (ACFIX rendered audit)');
+        }
+        // The shared gate requires a sample for BODY / CONTROL /
+        // METADATA at every width — a role with no sample cannot have
+        // its floor verified. DISCLOSURE carries no such requirement
+        // (a page with no disclosures has nothing to floor).
+        for (const role of ['BODY', 'CONTROL', 'METADATA']) {
+          if (!ra.counts[role]) {
+            addFinding('MAJOR', 'rendered-audit', `${width}px: no rendered samples for ${role} — the ${role} floor cannot be verified`, 'add visible text in that role, or mark an element with data-qa-role');
+          }
+        }
+        for (const v of ra.violations) {
+          addFinding('MAJOR', 'rendered-audit', `${width}px: ${v.role} text ${v.fontSize}px < ${v.required}px floor`, `<${v.tag}> "${v.text}"`);
+        }
+        for (const p of raFails) {
+          addFinding('MAJOR', 'rendered-audit', `${width}px contrast: "${p.text}" ${p.ratio}:1 < ${p.threshold}:1 (${p.size})`,
+            `${p.color} on rgb(${p.background.rgb.join(', ')}) — ${p.background.source}`);
+        }
+        // The shared gate requires at least 20 measurable samples per
+        // viewport — a page with three text nodes would otherwise pass
+        // contrast trivially. Image/gradient-backed pairs are excluded
+        // from the count (they cannot be measured from styles) and
+        // reported once per width, not once per pair.
+        if (raMeasured.length < report.renderedAudit.contrastMinSamples) {
+          addFinding('MAJOR', 'rendered-audit', `${width}px: only ${raMeasured.length} measurable contrast samples — at least ${report.renderedAudit.contrastMinSamples} required`, 'a near-empty page passes contrast trivially; add real text or accept the gate does not apply (do not pad the page to hit the number)');
+        }
+        if (raExcluded.length) {
+          addFinding('MINOR', 'rendered-audit', `${width}px: ${raExcluded.length} text pair(s) over image/gradient backgrounds — ratios NOT verified, look at the render`, 'image-backed surfaces need manual screenshot review (shared gate classifySurface)');
+        }
+      }
       for (const e of consoleErrors) addFinding('MAJOR', 'console', `console error at ${width}px`, e);
       for (const f of failedRequests) addFinding('MAJOR', 'requests', `failed request at ${width}px`, f);
       // External requests are RECORDED in report.widths[w].externalRequests
@@ -1189,18 +1443,24 @@ async function main() {
     }
 
     // ---- contrast (computed styles, background as rendered) ----
-    await page.waitForTimeout(SETTLE_MS);
-    const pairs = await page.evaluate(MEASURE_CONTRAST);
-    report.contrast.pairs = pairs;
-    report.contrast.fails = pairs.filter((p) => !p.pass).length;
-    report.contrast.unverifiedImageBackground = pairs.filter((p) => !p.verified).length;
-    for (const p of pairs.filter((x) => !x.pass)) {
-      addFinding('MAJOR', 'contrast', `"${p.text}" ${p.ratio}:1 < ${p.threshold}:1 (${p.size})`,
-        `${p.color} on rgb(${p.background.rgb.join(', ')}) — ${p.background.source}`);
-    }
-    for (const p of pairs.filter((x) => !x.verified)) {
-      addFinding('MINOR', 'contrast', `"${p.text}" sits over an image background — ratio ${p.ratio}:1 is NOT verified, look at the render`,
-        p.background.source);
+    // Skipped when --rendered-audit is on: the per-width pass in the
+    // sweep above already measured contrast at every width (including
+    // 1440px) and reported it once per width. Running this block too
+    // would report the same 1440px failures twice (E7 dedupe).
+    if (!renderedAuditFlag) {
+      await page.waitForTimeout(SETTLE_MS);
+      const pairs = await page.evaluate(MEASURE_CONTRAST);
+      report.contrast.pairs = pairs;
+      report.contrast.fails = pairs.filter((p) => !p.pass).length;
+      report.contrast.unverifiedImageBackground = pairs.filter((p) => !p.verified).length;
+      for (const p of pairs.filter((x) => !x.pass)) {
+        addFinding('MAJOR', 'contrast', `"${p.text}" ${p.ratio}:1 < ${p.threshold}:1 (${p.size})`,
+          `${p.color} on rgb(${p.background.rgb.join(', ')}) — ${p.background.source}`);
+      }
+      for (const p of pairs.filter((x) => !x.verified)) {
+        addFinding('MINOR', 'contrast', `"${p.text}" sits over an image background — ratio ${p.ratio}:1 is NOT verified, look at the render`,
+          p.background.source);
+      }
     }
 
     // ---- duplicate ids (a duplicate id silently breaks getElementById
@@ -1244,6 +1504,120 @@ async function main() {
     }
     for (const l of layout.lines) {
       addFinding('MINOR', 'layout', `line length ~${l.estChars}ch > ${LINE_LENGTH_MAX_CH}ch (estimate)`, `"${l.text}" at ${l.widthPx}px / ${l.fontPx}px`);
+    }
+
+    // ---- rendered-audit interactions (ACFIX A3, --rendered-audit only)
+    // Mobile navigation at 390px (ACFIX tests/rendered-audit.mjs,
+    // generalized — the ACFIX selectors .menu-toggle / #mobile-nav /
+    // link "Layanan" are that site's; Muse looks for any menu toggle)
+    // and focused-control contrast at 390 / 768 / 1440 (shared gate
+    // runner.mjs: focus each visible control and re-sample contrast).
+    if (renderedAuditFlag) {
+      const ra = report.renderedAudit;
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(pageUrl, { waitUntil: 'load' });
+      await page.waitForTimeout(SETTLE_MS);
+      const navProbe = await page.evaluate(() => {
+        const toggle = document.querySelector('button[aria-expanded][aria-controls]') || document.querySelector('.menu-toggle');
+        if (!toggle) return { applicable: false, detail: 'no menu toggle (button[aria-expanded][aria-controls] or .menu-toggle) in the render' };
+        const cs = getComputedStyle(toggle);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return { applicable: false, detail: 'menu toggle present but hidden at 390px — a desktop-nav pattern, not a mobile menu' };
+        const targetId = toggle.getAttribute('aria-controls');
+        const target = (targetId ? document.getElementById(targetId) : null) || document.querySelector('#mobile-nav');
+        if (!target) return { applicable: false, detail: 'menu toggle has no identifiable nav target (no aria-controls target, no #mobile-nav)' };
+        return { applicable: true, targetId: target.id || '#mobile-nav' };
+      });
+      if (!navProbe.applicable) {
+        ra.mobileNav = { applicable: false, steps: [], pass: null, detail: navProbe.detail };
+      } else {
+        // The four ACFIX steps, in order. Each step records pass/fail;
+        // a failed step is a MAJOR finding naming the step, and the
+        // remaining steps still run so one defect does not hide the next.
+        const steps = [];
+        const toggle = page.locator('button[aria-expanded][aria-controls], .menu-toggle').first();
+        const nav = page.locator(navProbe.targetId.startsWith('#') ? navProbe.targetId : `#${navProbe.targetId}`).first();
+        const step = async (name, fn) => {
+          try {
+            const ok = await fn();
+            steps.push({ step: name, pass: ok });
+            return ok;
+          } catch (err) {
+            steps.push({ step: name, pass: false, detail: err.message.split('\n')[0] });
+            return false;
+          }
+        };
+        await step('open: toggle sets aria-expanded=true and shows the nav', async () => {
+          // Open only if closed: a step that re-runs after an earlier
+          // failure must not toggle an already-open menu shut.
+          if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+          return (await toggle.getAttribute('aria-expanded')) === 'true' && (await nav.isVisible());
+        });
+        await step('focus: opening the menu focuses its first link', async () => {
+          const first = nav.locator('a').first();
+          return first.evaluate((node) => document.activeElement === node);
+        });
+        await step('Escape: closes the menu and returns focus to the toggle', async () => {
+          await page.keyboard.press('Escape');
+          const closed = (await toggle.getAttribute('aria-expanded')) === 'false' && !(await nav.isVisible());
+          const focusBack = await toggle.evaluate((node) => document.activeElement === node);
+          return closed && focusBack;
+        });
+        await step('close by link: selecting a menu link closes the menu', async () => {
+          // Open only if closed: when the Escape step failed, the menu
+          // is still open here, and clicking the toggle would shut it —
+          // leaving the link hidden and the click to time out.
+          if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+          const link = nav.locator('a[href^="#"]').first();
+          if (!(await link.count())) return false;
+          await link.click();
+          return (await toggle.getAttribute('aria-expanded')) === 'false';
+        });
+        const failed = steps.filter((s) => !s.pass);
+        ra.mobileNav = {
+          applicable: true, steps,
+          pass: failed.length === 0,
+          detail: failed.length
+            ? `failed steps: ${failed.map((s) => s.step).join('; ')}`
+            : 'open / focus first link / Escape / close by link all passed at 390px',
+        };
+        for (const s of failed) {
+          addFinding('MAJOR', 'rendered-audit', `mobile nav at 390px: ${s.step}`, s.detail ?? 'the interaction did not behave as the ACFIX rendered audit requires');
+        }
+      }
+
+      // Focused-control contrast: focus each visible control in turn and
+      // measure the FOCUSED element's own contrast. A focus style that
+      // drops contrast below the threshold fails — the same risk the
+      // shared gate's per-control re-sample catches, measured only where
+      // the state actually changed. Controls that cannot be focused are
+      // skipped, not failed; a control with no text has nothing to
+      // measure and is skipped too.
+      for (const width of [390, 768, 1440]) {
+        await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+        await page.goto(pageUrl, { waitUntil: 'load' });
+        await page.waitForTimeout(SETTLE_MS);
+        const controls = page.locator('button:visible, input:visible, select:visible, textarea:visible, a[href]:visible');
+        const count = await controls.count();
+        const failures = [];
+        let checked = 0;
+        for (let i = 0; i < count; i++) {
+          const control = controls.nth(i);
+          try {
+            if (!(await control.isEnabled().catch(() => false))) continue;
+            await control.focus().catch(() => {});
+            const result = await page.evaluate(MEASURE_FOCUSED_CONTRAST);
+            if (!result) continue;
+            checked++;
+            if (!result.pass) {
+              failures.push({ label: result.label, tag: result.tag, ratio: result.ratio, threshold: result.threshold });
+            }
+          } catch { /* an unfocusable control is skipped, not failed */ }
+        }
+        ra.focusedContrast.push({ width, checked, failures });
+        for (const f of failures) {
+          addFinding('MAJOR', 'rendered-audit', `focused control at ${width}px: "${f.label}" ${f.ratio}:1 < ${f.threshold}:1 — the focus style drops contrast below the threshold`, `<${f.tag}> while focused`);
+        }
+      }
     }
 
     // ---- v2.3 gates (teardown §6, proposals 1–6, RENDER side) ----
@@ -2055,6 +2429,7 @@ function finish(exitCode) {
     critical: bySev('CRITICAL'), major: bySev('MAJOR'), minor: bySev('MINOR'),
     contrastFails: report.contrast.fails,
     contrastUnverifiedImageBackground: report.contrast.unverifiedImageBackground,
+    renderedAudit: report.renderedAudit.active ? 'ACTIVE' : 'NOT_APPLICABLE',
     overflowWidths: Object.entries(report.widths).filter(([, w]) => w.overflow).map(([w]) => Number(w)),
     axeViolations: report.axe.violations.length,
     verdict: exitCode === 0 ? 'PASS' : 'FAIL',
@@ -2074,6 +2449,22 @@ function finish(exitCode) {
   }
   console.log(`  images: ${report.images.filter((i) => i.loaded).length}/${report.images.length} loaded`);
   console.log(`  contrast: ${report.contrast.pairs.length - report.contrast.fails}/${report.contrast.pairs.length} pass (${report.contrast.unverifiedImageBackground} over image backgrounds — NOT verified)`);
+  if (report.renderedAudit) {
+    const ra = report.renderedAudit;
+    if (!ra.active) {
+      console.log(`  rendered-audit gates: NOT_APPLICABLE — ${ra.reason}`);
+    } else {
+      console.log(`  rendered-audit gates: ACTIVE (${ra.reason})`);
+      for (const [w, d] of Object.entries(ra.widths)) {
+        console.log(`    ${w}px: H1 ${d.h1Count} · sections ${d.sectionCount} · roles ${JSON.stringify(d.roleCounts)} · floor violations ${d.violations.length} · contrast ${d.contrast.measured - d.contrast.failures}/${d.contrast.measured} pass (${d.contrast.excluded} over image/gradient — NOT verified)`);
+      }
+      const mn = ra.mobileNav;
+      console.log(`    mobile nav (390px): ${mn === null ? 'NOT MEASURED — no render' : !mn.applicable ? `NOT_APPLICABLE — ${mn.detail}` : mn.pass ? `PASS — ${mn.detail}` : `FAIL — ${mn.detail}`}`);
+      for (const fc of ra.focusedContrast) {
+        console.log(`    focused contrast ${fc.width}px: ${fc.checked} controls focused · ${fc.failures.length} below threshold${fc.failures.length ? ` — ${fc.failures.slice(0, 3).map((f) => `"${f.label}" ${f.ratio}:1 < ${f.threshold}:1`).join('; ')}` : ''}`);
+      }
+    }
+  }
   console.log(`  layout: overlaps ${report.layout.overlaps.length} · touch targets failing ${report.layout.touchTargets.filter((t) => !t.pass).length} · long lines ${report.layout.lineLength.length}`);
   console.log(`  axe violations: ${report.axe.violations.length} (${report.axe.violations.map((v) => `${v.id}:${v.impact}`).join(', ') || 'none'})`);
   for (const s of report.form.steps) console.log(`  form — ${s.step}: ${s.result} — ${s.output ?? s.detail ?? ''}`);

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bengkel Roda — Servis Sepeda, Bandung</title>
+<style>
+:root{--paper:#f4f2ec;--ink:#1a2b33;--muted:#4a5a61;--blue:#1d4fd7;--line:#c9cfc9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+p{max-width:62ch}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin-top:0}
+.skip-link{position:absolute;left:20px;top:-60px;z-index:20;padding:10px 14px;background:var(--ink);color:#fff}
+.skip-link:focus{top:12px}
+.site-header{border-bottom:1px solid var(--line)}
+.header-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:800;font-size:18px;letter-spacing:.08em;text-decoration:none;color:var(--ink);padding:13px 0}
+.desktop-nav{display:flex;gap:8px}
+.desktop-nav a{font-size:14px;text-decoration:none;padding:13px 10px}
+.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px;color:var(--ink)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#mobile-nav{display:none}
+.hero{padding:64px 0}
+.eyebrow{margin:0 0 20px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.05;margin-bottom:20px}
+.hero-lead{font-size:16px;color:var(--muted)}
+.hero-meta{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero-art{margin-top:28px;border:1px solid var(--line);background:#e9e7df}
+.hero-art svg{display:block;width:100%;height:auto}
+.section{padding:56px 0;border-top:1px solid var(--line)}
+.section h2{font-size:32px;margin-bottom:8px}
+.section-intro{font-size:16px;color:var(--muted)}
+.service{padding:20px 0;border-top:1px solid var(--line)}
+.service h3{font-size:24px;margin-bottom:6px}
+.service p{font-size:16px;margin:0 0 6px}
+.service .price{font-size:16px;font-weight:700}
+.service .disclosure{font-size:13px;color:var(--muted)}
+.price-note{font-size:13px;color:var(--muted)}
+.meta-note{font-size:11px;color:var(--muted);letter-spacing:.1em}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+details{padding:16px 0;border-top:1px solid var(--line)}
+/* Closed-details content keeps a layout box in Chromium (content-visibility)
+   that overlaps the next summary — hide it for real, or the overlap check
+   flags invisible text. */
+details:not([open]) > :not(summary){display:none}
+summary{cursor:pointer;font-size:15px}
+.faint{color:#8a8a8a}
+.wide{display:none}
+@media (min-width:400px){.wide{display:block;width:660px;background:#dfe4df;padding:12px}}
+.service .thin-body{font-size:14px}
+details p{font-size:16px;color:var(--muted);margin:12px 0 0}
+.btn{display:inline-block;min-height:44px;padding:12px 20px;background:var(--ink);color:#fff;font-size:15px;text-decoration:none}
+.site-footer{padding:32px 0;background:var(--ink);color:var(--paper)}
+.site-footer p{font-size:16px}
+.site-footer small{font-size:11px;color:#b9c4c7;letter-spacing:.1em}
+@media (max-width:640px){
+  .desktop-nav{display:none}
+  .menu-toggle{display:block}
+  #mobile-nav:not([hidden]){display:block;border-top:1px solid var(--line)}
+  #mobile-nav a{display:block;padding:13px 0;font-size:14px;text-decoration:none;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+    <a class="brand" href="#">RODA</a>
+    <nav class="desktop-nav" aria-label="Navigasi utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#harga">Harga</a>
+      <a href="#cara">Cara Booking</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><span class="visually-hidden">Menu</span><span aria-hidden="true">☰</span></button>
+  </div>
+  <nav id="mobile-nav" aria-label="Navigasi seluler" hidden>
+    <div class="wrap">
+      <a href="#layanan">Layanan</a>
+      <a href="#harga">Harga</a>
+      <a href="#cara">Cara Booking</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Bengkel sepeda · Bandung · Sejak 2019</p>
+      <h1>Sepeda sehat, <em>perjalanan tenang.</em></h1>
+      <p class="hero-lead">Servis dan perbaikan sepeda dengan harga yang ditulis jelas sebelum pengerjaan dimulai. Tidak ada biaya yang muncul belakangan.</p>
+      <p class="hero-meta">Buka Selasa–Minggu · 09.00–18.00</p>
+      <div class="wide">Pita pengumuman lebar yang hanya muncul di layar sedang.</div>
+      <div class="hero-art">
+        <svg viewBox="0 0 600 180" aria-hidden="true"><rect width="600" height="180" fill="#e9e7df"/><circle cx="150" cy="120" r="48" fill="none" stroke="#1a2b33" stroke-width="4"/><circle cx="450" cy="120" r="48" fill="none" stroke="#1a2b33" stroke-width="4"/><path d="M150 120 L260 60 L380 60 L450 120 M260 60 L300 120 L450 120" fill="none" stroke="#1d4fd7" stroke-width="4"/></svg>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="layanan">
+    <div class="wrap">
+      <h2>Layanan</h2>
+      <p class="section-intro">Tiga layanan utama. Setiap layanan dikerjakan di bengkel dan diperiksa sebelum sepeda diserahkan kembali.</p>
+      <article class="service">
+        <h3>Servis ringan</h3>
+        <p>Pembersihan, pelumasan rantai, dan penyetelan rem serta gir.</p>
+        <p class="price">Rp120.000</p>
+        <p class="disclosure" data-qa-role="disclosure">Harga jasa saja, belum termasuk suku cadang pengganti.</p>
+      </article>
+      <article class="service">
+        <h3>Servis lengkap</h3>
+        <p class="thin-body">Pembongkaran, pembersihan menyeluruh, dan penyetelan semua komponen.</p>
+        <p class="price">Rp350.000</p>
+        <p class="disclosure" data-qa-role="disclosure">Harga jasa saja, belum termasuk suku cadang pengganti.</p>
+      </article>
+      <article class="service">
+        <h3>Perbaikan ban dan roda</h3>
+        <p>Tambal ban, ganti ban dalam, dan pelurusan velg yang oleng.</p>
+        <p class="price">Mulai Rp60.000</p>
+        <p class="disclosure" data-qa-role="disclosure">Harga akhir mengikuti kondisi velg setelah diperiksa.</p>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="harga">
+    <div class="wrap">
+      <h1>Harga</h1>
+      <p>Harga di atas adalah harga jasa. Suku cadang dihitung terpisah dan disebutkan sebelum dipasang, tidak sesudah.</p>
+      <p class="price-note" data-qa-role="disclosure">Contoh: ban dalam standar Rp45.000, kampas rem Rp35.000 per pasang.</p>
+      <p class="meta-note" data-qa-role="metadata">HARGA BERLAKU SEJAK JANUARI 2026 · DAPAT BERUBAH</p>
+    </div>
+  </section>
+  <section class="section" id="cara">
+    <div class="wrap">
+      <h2>Cara booking</h2>
+      <ol class="steps">
+        <li><strong>Datang atau hubungi bengkel</strong> — sebutkan jenis sepeda dan keluhannya.</li>
+        <li><strong>Terima estimasi tertulis</strong> — harga jasa dan suku cadang ditulis sebelum pengerjaan.</li>
+        <li><strong>Ambil sepeda setelah diperiksa</strong> — setiap servis dicek ulang sebelum diserahkan.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Pertanyaan umum</h2>
+      <details>
+        <summary>Berapa lama servis ringan dikerjakan?</summary>
+        <p>Servis ringan selesai dalam satu hari kerja yang sama bila sepeda masuk sebelum pukul 12.00.</p>
+      </details>
+      <details>
+        <summary>Apakah perlu booking terlebih dahulu?</summary>
+        <p>Tidak wajib, tetapi booking memastikan ada mekanik yang siap saat sepeda tiba.</p>
+      </details>
+      <details>
+        <summary>Apakah suku cadang tersedia di bengkel?</summary>
+        <p>Suku cadang umum tersedia. Suku cadang khusus dipesan dan estimasi waktunya disebutkan di awal.</p>
+      </details>
+    </div>
+  </section>
+  <section class="section" id="kontak">
+    <div class="wrap">
+      <h2>Kontak</h2>
+      <p class="faint">Bengkel buka Selasa sampai Minggu, pukul 09.00 sampai 18.00. Hari Senin bengkel tutup.</p>
+      <p class="meta-note" data-qa-role="metadata">JL. CIHAMPELAS NO. 12 · BANDUNG</p>
+      <a class="btn" href="#cara">Lihat cara booking</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Bengkel Roda melayani servis sepeda sejak 2019. Halaman ini adalah demo — tidak ada pemesanan yang diproses di sini.</p>
+    <small>DEMO ONLY · BUKAN TOKO AKTIF · HARGA CONTOH</small>
+  </div>
+</footer>
+<script>
+(function () {
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.getElementById('mobile-nav');
+  if (!toggle || !nav) return;
+  var close = function () { nav.hidden = true; toggle.setAttribute('aria-expanded', 'false'); };
+  var open = function () {
+    nav.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    var first = nav.querySelector('a');
+    if (first) first.focus();
+  };
+  toggle.addEventListener('click', function () {
+    if (toggle.getAttribute('aria-expanded') === 'true') close(); else open();
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) close();
+  });
+})();
+</script>
+</body>
+</html>

@@ -138,6 +138,89 @@ pattern from it.
 | `ogl-shader-signature` | v2.5 motion demo | OGL 1.0.11 shader hero, webgl2 1440×900; WebGL-off, reduced-motion, and file:// fallbacks all show the `<img>`. |
 | `threejs-signature-scene` | v2.5 motion demo | Three.js 0.187.0 torus knot, angle +0.2765 rad / 600ms; file://, WebGL-off, and reduced-motion fallbacks all show the static image. |
 
+### Phase 4 source-level additions (rank 5 — NOT canonical records)
+
+| Pattern | Source | What it is, in one line |
+|---|---|---|
+| `room-first-hero-italic-resolution` | NARA Objects / Sela Botanika / ADES Marketing Web | H1 = plain statement + italic `<em>` resolution ("Ruangmu punya cerita. *Furnitur mengikuti.*"); room-first variant states a room truth first. Full entry: `docs/hero-patterns.md` §7. |
+| `room-fit-discovery-by-need` | Sela Botanika | 3-input room reader (light / care time / room scale) returning a starting direction, not a product grid. Full entry: `docs/body-patterns.md` §9. |
+
+## Phase 4 — source-level patterns (rank 5)
+
+**Added:** 2026-12-05 (ADES consolidation Phase 4, rank 5, ledger B5 / B7 /
+B10). **Status: SOURCE-LEVEL, not canonical records.** The sources below
+were read via GitHub MCP at the named SHAs and quoted verbatim; none was
+rendered in a browser for these entries, and no `data/patterns/*.json`
+record was created for either pattern. That is deliberate, not an
+oversight: this library's rule is that a pattern is in the canonical
+library only if its source was actually rendered, and `ADES.md` Step 3
+forbids promoting a new pattern into the canonical library until the
+source or build has been rendered/driven at 1440 and 390 with evidence
+recorded. Promotion of both patterns — renders at 1440 + 390, a
+machine-readable record, and a Phase 4 generation using them — is owed in
+the Phase 4 after-run. Until then these entries are documented patterns a
+Direction may draw on, not verified records a build may claim.
+
+**Provenance (both patterns):**
+
+- `room-first-hero-italic-resolution` — `NARA-OBJECTS-WEBSITE` @
+  `1d780131` (`index.html`: H1 "Ruangmu punya cerita. *Furnitur
+  mengikuti.*" + H2s in the same shape);
+  `sela-botanika-website` @ `93a80f2a` (`index.html`: H1 "Mulai dari ruang.
+  *Bukan dari nama.*" + H2s); `ades-marketing-web` @ `cdff0286856b`
+  (`site/index.html`: H1 "Buat *sinyal* bisnis Anda *berarti.*" + H2s).
+  Full entry: `docs/hero-patterns.md` §7.
+- `room-fit-discovery-by-need` — `sela-botanika-website` @ `93a80f2a`
+  (`index.html` `#baca-ruang` / `#roomForm` / `#roomResult` +
+  `assets/js/main.js` room reader + `assets/css/styles.css` `:root`
+  tokens). Full entry: `docs/body-patterns.md` §9, including the B10
+  token set and the "one purposeful GSAP behaviour + reduced-motion
+  fallback" motion note. Provenance notes only (no site copies):
+  `reference/nara-objects/PROVENANCE.md`,
+  `reference/sela-botanika/PROVENANCE.md`.
+
+**What was taken:** the patterns, not the sites. No site files were
+copied. Do not copy the NARA CSS cascade (stale FAQ selector families).
+The Sela source is source-level only, GSAP runtime NOT_VERIFIED, legacy
+criteria post-ADES 2.0.
+
+**When to use / when not to use:** see the full entries
+(`docs/hero-patterns.md` §7, `docs/body-patterns.md` §9). The short form:
+use the headline device when the brief has a statable value and the
+direction has already passed the premise-first (B1) test; use room-fit
+discovery when the visitor's situation varies more than the catalogue
+does and the wrong choice is a real cost. Do not use either to dress a
+direction that has no premise, and never let the room reader diagnose.
+
+**Note on Sela Botanika R2:** the "no pattern taken" line in § Sources
+rendered below refers to the Sela Botanika R2 benchmark build, which lost
+both its verdicts (0/2). The room-fit pattern above comes from the
+`sela-botanika-website` prototype (`@93a80f2a`), a different artefact that
+was never verdict-scored. The R2 verdict does not transfer to it — and
+neither does any verdict win: the prototype has no render or verdict
+evidence, which is why this entry stays source-level.
+
+### Rule — gallery figure legibility (NEW)
+
+**Exact wording:** "Every gallery figure must be identifiable without its
+caption, at desktop and at mobile widths. If a visitor cannot name what a
+figure shows without reading its caption, the figure fails — redraw it,
+replace it, or cut it. Check on the render, not the code."
+
+**Why this rule exists:** in the Phase 3 after-run the gallery was again
+the weakest area, and the brake-caliper figure (Piring 03) was the
+failure — at desktop it read as a small triangle above a large arc, at
+mobile as abstract marks; a visitor could not identify it without its
+caption (see `AFTER_RUN.md` / `INTEGRATION.md`, Phase 3 visual verdict).
+The baseline's weakest gallery area had the same failure class. A caption
+is not a rescue for an unreadable drawing.
+
+**Status of this rule:** NEW — recorded 2026-12-05. It has NOT been
+tested on a new generation. It is a check to be exercised in the Phase 4
+after-run, not a claim about any existing build. It also enters the
+workflow below as item 8: a gallery figure that needs its caption to be
+identified fails the render QA.
+
 ## Sources rendered (all local — see § Gaps for why)
 
 - Arunika Barbershop — `~/workspace/user/files/Arunika_Barbershop.html`
@@ -199,6 +282,13 @@ This is the binding part. Read it as instructions, not advice.
    "every section kicker+H2+sub" was wrong — Arunika has no kicker
    element. When a render contradicts a written claim, the render wins
    and the record is corrected (as `section-head-h2-plus-sub` does).
+8. **Gallery figure legibility (NEW, Phase 4 rank 5).** Every gallery
+   figure must be identifiable without its caption, at desktop and at
+   mobile widths. If a visitor cannot name what a figure shows without
+   reading its caption, the figure fails — redraw it, replace it, or cut
+   it. Check on the render, not the code. Status: NEW rule, not yet
+   exercised on a generation; to be exercised in the Phase 4 after-run
+   (see § Phase 4 — source-level patterns, rank 5).
 
 ## Running the inspector (render mode)
 
@@ -263,6 +353,12 @@ Closed 2026-12-03: the motion-pattern gap — the 8 v2.5 motion patterns now exi
    the sandbox for some builds, so typography measurements are on fallback
    fonts where noted in the teardown; weight/caps/tracking — the things the
    patterns actually specify — survive the fallback.
+5. **Phase 4 rank-5 patterns are source-level only.** `room-first-hero-italic-resolution`
+   and `room-fit-discovery-by-need` (§ Phase 4) were read via GitHub MCP
+   at named SHAs, not rendered; they have no `data/patterns/*.json`
+   records and no renders. Promotion to canonical records — renders at
+   1440 + 390 plus a Phase 4 generation using them — is owed in the
+   Phase 4 after-run.
 
 
 ## Cross-cutting quality benchmark
