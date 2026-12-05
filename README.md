@@ -117,7 +117,7 @@ Frozen history lives in `archive/` — do not edit it, do not build from it. The
 
 `.github/workflows/ades-quality.yml` runs on relevant pushes and pull requests to `main`: Node 24, `npm ci`, Chromium installation, `npm test`, rendered Roda Pagi site QA, and commercial checks. Latest verified post-reference-intelligence run: [47305487815](https://github.com/kannaryukkei/ades-muse/actions/runs/47305487815) — **201/201 tests**, Visual Contract v2.6 **429/429** in the test suite, Roda Pagi site QA **PASS**, and commercial QA **13/13**. Recheck the latest run before relying on this status; CI is evidence, not a promise that every future run will pass.
 
-Local verification 2026-12-05 on this rebased branch (main @ `a350b31`, after PR #27): `npm test` **211/211 pass**, `qa:v26` **429/429 PASS**, `qa:v27` **428/428 PASS**. The 199/199 figure from the original PR #22 title was the owner's 2026-12-03 local run on the pre-#26 base and is superseded; the cited 201/201 CI runs above are historical records of those runs and are left unchanged.
+Local verification 2026-12-05 on this rebased branch (main @ `962ce9bb`, after PR #30): `npm test` **214/214 pass**, `qa:v26` **429/429 PASS**, `qa:v27:fixture` **429/429 PASS**. (Bare `qa:v27` takes a contract path and prints usage with no checks; the fixture run is the measured v2.7 count.) The 199/199 figure from the original PR #22 title was the owner's 2026-12-03 local run on the pre-#26 base and is superseded; the cited 201/201 CI runs above are historical records of those runs and are left unchanged.
 
 ## Honest limits
 
