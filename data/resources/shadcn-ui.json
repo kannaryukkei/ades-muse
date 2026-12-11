@@ -40,5 +40,15 @@
   "lever": "komponen",
   "role": "player",
   "leverEvidence": "renderCardGrid() src/compiler/compile.mjs:1448 + renderForm() :1817; Pilot 1 index.html: class=\"card reveal\" x5, class=\"cards\" x2, form section.",
-  "roleReason": "Paling matang/aktif (130.498 bintang, rilis 4.24.1 4 Des); dibangun di atas Radix — Radix cadangan sebagai lapisan primitif; daisyui cadangan token; react-bits skor 3 + Commons Clause."
+  "roleReason": "Paling matang/aktif (130.498 bintang, rilis 4.24.1 4 Des); dibangun di atas Radix — Radix cadangan sebagai lapisan primitif; daisyui cadangan token; react-bits skor 3 + Commons Clause.",
+  "subLever": [
+    "komponen.cards",
+    "komponen.forms",
+    "komponen.cta"
+  ],
+  "subLeverReason": {
+    "komponen.cards": "PEMAIN — pola Button/Card/Form; renderCardGrid compile.mjs:1448 ter-render di Pilot 1.",
+    "komponen.forms": "PEMAIN — renderForm compile.mjs:1817; pola form dipakai pada panel ringkasan booking.",
+    "komponen.cta": "PEMAIN — pola Button shadcn-ui dipakai sebagai CTA/kontrol di kartu layanan dan panel booking."
+  }
 }
