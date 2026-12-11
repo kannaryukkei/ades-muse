@@ -1,0 +1,38 @@
+{
+  "name": "seo-audit",
+  "displayName": "SEO Audit",
+  "repo": "coreyhaines31/marketingskills",
+  "url": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo induk coreyhaines31/marketingskills (Fase 8 audit batch5, 2026-12-11); skill path skills/seo-audit/SKILL.md terkonfirmasi HTTP 200.",
+  "kind": "process-pattern",
+  "use": "Audit SEO teknis/on-page atas situs lalu menghasilkan daftar perbaikan terprioritas (meta, schema, crawlability); proses saja, tanpa runtime code. Checklist-nya memetakan ke pemeriksaan qa-site yang sudah ada.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill di repo induk coreyhaines31/marketingskills (path skills/seo-audit/SKILL.md). Repo induk aktif (komit + rilis v2.14.59, 2026-12-11); angka bintang adalah repo induk.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "planned",
+    "role": "Audit SEO teknis/on-page (juara kategori SEO).",
+    "contribution": "Checklist audit SEO (meta, schema, crawlability) atas render.",
+    "output": "Daftar perbaikan SEO terprioritas.",
+    "evidence": "Fase 8 audit batch5 (2026-12-11): skills/seo-audit/SKILL.md terkonfirmasi HTTP 200. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-11",
+    "stars": 65764,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE",
+    "verdictReason": "Active (commit and release v2.14.59 both 2026-12-11), MIT verified from LICENSE file, skill path skills/seo-audit/SKILL.md confirmed HTTP 200."
+  },
+  "category": "SEO",
+  "champion": true,
+  "championReason": "seo-audit = audit (pas dengan QA ADES); ai-seo cadangan (generasi, bukan audit) — satu juara, bukan dua"
+}
