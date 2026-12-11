@@ -16,6 +16,7 @@
 }
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="vendor/photoswipe.css">
 <style>
 :root{
   --ink:#1F2420;
@@ -83,14 +84,14 @@ header.site .cta{flex-shrink:0}
 .hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}
 .hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}
 .kicker{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark)}
-.hero h1{font-size:clamp(40px, 7vw, 84px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
+.hero h1{font-size:clamp(2rem, 9vw, 3.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
 .hero h1 .line{display:block}
 .hero h1 .hl{color:var(--c-signal-on-dark)}
 .hero h1 .lead{color:var(--white)}
 .hero h1 br{display:none}
 /* Monument wordmark (Pangkas Senja): the visible H1 is the giant outline
    wordmark; the text H1 is visually hidden. Size from type.scale.display. */
-.hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:clamp(72px, 21vw, 300px);font-weight:900;line-height:1.36;letter-spacing:.01em;color:rgba(255, 255, 255,.9);-webkit-text-fill-color:rgba(255, 255, 255,.22);-webkit-text-stroke:2.5px rgba(255, 255, 255,.9);will-change:transform}
+.hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:clamp(2rem, 9vw, 3.5rem);font-weight:900;line-height:1.36;letter-spacing:.01em;color:rgba(255, 255, 255,.9);-webkit-text-fill-color:rgba(255, 255, 255,.22);-webkit-text-stroke:2.5px rgba(255, 255, 255,.9);will-change:transform}
 /* Annotated hero photo (Pangkas Senja): expert dots + labels over the
    photo, toggled by the round eye button; off until the visitor opens it. */
 .eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
@@ -118,7 +119,7 @@ header.site .cta{flex-shrink:0}
 section{padding:72px 0}
 .section-head{margin-bottom:36px;max-width:60ch}
 .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.section-head h2{font-size:clamp(28px, 4vw, 40px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.section-head h2{font-size:clamp(1.5rem, 6vw, 2.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
 .section-head p{margin-top:10px;color:var(--c-muted)}
 .on-dark .section-head p{color:var(--c-on-dark)}
 hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
@@ -207,6 +208,35 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 @media (prefers-reduced-motion: reduce){.svc,.cta,.figures img{transition:none}}
 .figures figcaption{font-size:13px;color:var(--c-muted);padding:10px 2px 0}
 
+/* Device mockups (Fase 10) — Flowbite device-mockups.md, translated from
+   Tailwind utilities to vanilla CSS. The pattern is the frame, not the
+   classes: a laptop frame is an 8px ink border with a rounded top and a
+   base bar with a centred notch; a phone frame is a 14px ink border with
+   a large radius, a top notch bar, side buttons, and a shadow. The
+   screenshot fills the screen area (object-fit:cover) at its natural
+   aspect — desktop shots are 16:10, the mobile shot is 390:844.
+   The <a> wrapping the mockup is the PhotoSwipe trigger; the figcaption
+   stays outside the link. Higher-specificity img rules below beat the
+   generic .figures img height (280px / 220px) — the frame, not the grid,
+   decides the image box. */
+.figures{align-items:start}
+.figures .mockup{display:block;position:relative;background:var(--c-field);overflow:hidden}
+.figures .mockup-screen{display:block;overflow:hidden}
+.figures figure .mockup-screen img{width:100%;height:100%;object-fit:cover;display:block}
+.mockup-laptop{border:8px solid var(--c-text);border-radius:12px 12px 0 0}
+.mockup-laptop .mockup-screen{aspect-ratio:16/10}
+.mockup-base{position:relative;height:17px;max-width:116%;margin:0 -8%;background:var(--c-text);border-radius:0 0 12px 12px}
+.mockup-base .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:8px;background:var(--c-field);border-radius:0 0 8px 8px}
+.mockup-phone{max-width:260px;margin:0 auto;border:14px solid var(--c-text);border-radius:28px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.mockup-phone .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:14px;background:var(--c-text);border-radius:0 0 12px 12px;z-index:2}
+.mockup-phone .mockup-btn{position:absolute;width:3px;background:var(--c-text);border-radius:2px;z-index:2}
+.mockup-phone .mockup-btn.left1{left:-17px;top:72px;height:32px}
+.mockup-phone .mockup-btn.left2{left:-17px;top:124px;height:46px}
+.mockup-phone .mockup-btn.right{right:-17px;top:142px;height:64px}
+.mockup-phone .mockup-screen{aspect-ratio:390/844}
+.figures a.pswp-link{display:block;text-decoration:none}
+.figures a.pswp-link:focus-visible{outline-offset:4px}
+
 /* testimonials (Fase 6B) */
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 .quote{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px;margin:0}
@@ -248,6 +278,11 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
    nothing (content-visibility:hidden), but the box is real. Hide it so
    the layout matches what is painted. */
 .faq details:not([open]) p{display:none}
+.faq-cta{margin-top:28px}
+/* The FAQ CTA label is long; .btn is white-space:nowrap, so at 390px
+   it would overflow the viewport (measured 435px scrollWidth). Let the
+   label wrap to two lines instead of widening the page. */
+.faq-cta .btn{white-space:normal;text-align:center;line-height:1.35}
 
 /* hours */
 .hours{background:var(--c-surface);color:var(--c-on-dark);padding:56px 0}
@@ -383,7 +418,12 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   .hero-cta{margin-top:16px;gap:10px}
   .hero-cta .cta{padding:8px 18px}
   .strip{padding:4px 16px;font-size:12px}
-  .hero h1{font-size:clamp(34px,9vw,52px)}
+  /* Fase 10: the mobile H1 follows the same type scale as desktop
+     (type.scale.h1 — Open Props fluid-3 in v5), not a second hardcoded
+     clamp. At 390px fluid-3 computes to 35.1px, the same value the old
+     clamp(34px,9vw,52px) produced there; the difference shows at
+     600–640px, where the scale — not the breakpoint — decides. */
+  .hero h1{font-size:clamp(2rem, 9vw, 3.5rem)}
   footer .cols{grid-template-columns:1fr}
   form.booking{padding:20px}
 }
@@ -399,11 +439,11 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="#utama">ADES</a>
     <nav class="main" aria-label="Navigasi utama">
-      <a href="#layanan-harga">Layanan</a>
-      <a href="#cara-kerja">Cara Kerja</a>
-      <a href="#contoh-nyata">Contoh Nyata</a>
-      <a href="#kenapa-ades">Kenapa ADES</a>
       <a href="#dibangun-dengan">Dibangun Dengan</a>
+      <a href="#kenapa-ades">Kenapa ADES</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#layanan-harga">Layanan &amp; Harga</a>
+      <a href="#contoh-nyata">Contoh Nyata</a>
       <a href="#jam-lokasi">Jam &amp; Lokasi</a>
     </nav>
     <a class="cta" href="https://wa.me/6281246027946">Pesan paket starter</a>
@@ -439,23 +479,146 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     <div class="marquee-track"><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span></div>
   </div>
 
-  <!-- LAYANAN & HARGA: service cards -->
-  <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
+  <!-- DIBANGUN DENGAN: reference wall -->
+  <section class="references" id="dibangun-dengan" aria-labelledby="dibangun-dengan-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
-        <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
-        <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
+        <p class="kicker kicker-dark">DIBANGUN DENGAN</p>
+        <h2 id="dibangun-dengan-title">Empat belas pemain.</h2>
+        <p>Runtime, pola, dan QA.</p>
+      </div>
+      <div class="refs">
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="zap" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+          <h3>GSAP</h3>
+          <p class="ref-component">Motion — load-in, reveal, parallax foto hero</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="layers" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+          <h3>ScrollTrigger</h3>
+          <p class="ref-component">Scrub parallax foto hero (tanpa pin)</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="move" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg></span>
+          <h3>Lenis</h3>
+          <p class="ref-component">Smooth scroll seluruh halaman</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener">https://github.com/darkroomengineering/lenis</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span>
+          <h3>Lucide</h3>
+          <p class="ref-component">Ikon SVG inline di kartu ini</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener">https://github.com/lucide-icons/lucide</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="type" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
+          <h3>Google Fonts</h3>
+          <p class="ref-component">Tipografi — Space Grotesk + Inter</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/google/fonts" target="_blank" rel="noopener">https://github.com/google/fonts</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="layout-grid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+          <h3>shadcn-ui</h3>
+          <p class="ref-component">Pola kartu layanan + kartu aturan</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">https://github.com/shadcn-ui/ui</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="sparkles" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+          <h3>magic-ui</h3>
+          <p class="ref-component">Efek — marquee band di bawah hero</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/magicuidesign/magicui" target="_blank" rel="noopener">https://github.com/magicuidesign/magicui</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <h3>three.js</h3>
+          <p class="ref-component">Adegan 3D — torus knot + fallback</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">https://github.com/mrdoob/three.js</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <h3>HyperUI</h3>
+          <p class="ref-component">Pola urutan section template SaaS</p>
+          <p class="ref-state">pola diterjemahkan</p>
+          <a href="https://github.com/markmead/hyperui" target="_blank" rel="noopener">https://github.com/markmead/hyperui</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="image" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span>
+          <h3>Flowbite</h3>
+          <p class="ref-component">Pola mockup laptop/phone + jumbotron</p>
+          <p class="ref-state">pola diterjemahkan</p>
+          <a href="https://github.com/themesberg/flowbite" target="_blank" rel="noopener">https://github.com/themesberg/flowbite</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="eye" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+          <h3>PhotoSwipe</h3>
+          <p class="ref-component">Lightbox galeri — klik, gambar penuh</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/dimsemenov/photoswipe" target="_blank" rel="noopener">https://github.com/dimsemenov/photoswipe</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="scale" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
+          <h3>Open Props</h3>
+          <p class="ref-component">Skala tipe fluid — H1/H2</p>
+          <p class="ref-state">token disalin</p>
+          <a href="https://github.com/argyleink/open-props" target="_blank" rel="noopener">https://github.com/argyleink/open-props</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="gauge" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15l3.5-3.5"/><path d="M20.2 15a8.5 8.5 0 1 0-16.4 0"/></svg></span>
+          <h3>web-vitals</h3>
+          <p class="ref-component">QA performa — LCP/CLS/INP build nyata</p>
+          <p class="ref-state">QA saja</p>
+          <a href="https://github.com/GoogleChrome/web-vitals" target="_blank" rel="noopener">https://github.com/GoogleChrome/web-vitals</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="shield-check" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Playwright</h3>
+          <p class="ref-component">QA rendered — klik, overflow, screenshot</p>
+          <p class="ref-state">QA saja</p>
+          <a href="https://github.com/microsoft/playwright" target="_blank" rel="noopener">https://github.com/microsoft/playwright</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KENAPA ADES: rule cards -->
+  <section class="rules-grid" id="kenapa-ades" aria-labelledby="kenapa-ades-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">KENAPA ADES</p>
+        <h2 id="kenapa-ades-title">Kenapa ADES, bukan template?</h2>
+        <p>Empat alasan yang bisa dicek, bukan janji.</p>
       </div>
       <hr class="divider" aria-hidden="true">
       <div class="cards">
+        <article class="card lead reveal">
+          <h3>Harga tetap, tanpa kejutan</h3>
+          <p>Satu harga tetap untuk satu landing page. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan — tidak ada biaya diam-diam.</p>
+          <p class="stat">Rp1.500.000 — harga tetap Paket Starter</p>
+        </article>
         <article class="card reveal">
-          <h3>Paket Starter — Landing page satu halaman</h3>
-          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
+          <h3>Bukti dulu, janji belakangan</h3>
+          <p>Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bisa dibuka, diklik, dan dicek sekarang, bukan janji di brosur.</p>
           
-          <p class="price">Rp1.500.000</p>
+        </article>
+        <article class="card reveal">
+          <h3>Kontrak dulu, baru build</h3>
+          <p>Brief diubah jadi kontrak desain yang kamu setujui dulu. Harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.</p>
           
-          <a class="pick btn" href="https://wa.me/6281246027946" data-pick-service="Paket Starter — Landing page satu halaman">Pilih layanan ini</a>
+        </article>
+        <article class="card reveal">
+          <h3>Konsultasi 24 jam</h3>
+          <p>Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, setiap hari, tanpa hari tutup.</p>
+          
         </article>
       </div>
     </div>
@@ -496,10 +659,32 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </div>
   </section>
 
+  <!-- LAYANAN & HARGA: service cards -->
+  <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
+        <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
+        <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <div class="cards">
+        <article class="card">
+          <h3>Paket Starter — Landing page satu halaman</h3>
+          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
+          
+          <p class="price">Rp1.500.000</p>
+          
+          <a class="pick btn" href="https://wa.me/6281246027946" data-pick-service="Paket Starter — Landing page satu halaman">Pilih layanan ini</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ADEGAN 3D: threejs-signature-scene -->
   <section class="webgl" id="adegan-3d" aria-labelledby="adegan-3d-title">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <p class="kicker kicker-dark">THREE.JS — SATU ADEGAN 3D</p>
         <h2 id="adegan-3d-title">Satu adegan 3D di tengah halaman.</h2>
         <p>Torus knot berputar pelan. Bila WebGL mati, fallback statis yang tampil.</p>
@@ -512,32 +697,47 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </div>
   </section>
 
-  <!-- CONTOH NYATA: two captioned figures + FAQ -->
+  <!-- CONTOH NYATA: proof gallery — PhotoSwipe lightbox + Flowbite device mockups -->
   <section class="workshop" id="contoh-nyata" aria-labelledby="contoh-nyata-title">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <p class="kicker kicker-dark">CONTOH NYATA</p>
         <h2 id="contoh-nyata-title">Buktinya, bukan janjinya.</h2>
       </div>
       <hr class="divider" aria-hidden="true">
       <p>Roda Pagi dibangun dengan ADES, live di GitHub Pages — satu contoh internal, bukan portofolio, bukan klien.</p>
       <div class="figures">
-        <figure class="reveal">
-          <img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900" loading="lazy">
+        <figure>
+          <a class="pswp-link" href="assets/roda-pagi-desktop.png" data-pswp-width="1440" data-pswp-height="900" aria-label="Buka ukuran penuh: Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000">
+            <span class="mockup mockup-laptop"><span class="mockup-screen"><img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900" loading="lazy"></span></span><span class="mockup-base" aria-hidden="true"><span class="mockup-notch"></span></span>
+          </a>
           <figcaption>Foto: Roda Pagi di desktop — contoh internal, live.</figcaption>
         </figure>
-        <figure class="reveal">
-          <img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844" loading="lazy">
+        <figure>
+          <a class="pswp-link" href="assets/roda-pagi-mobile.png" data-pswp-width="390" data-pswp-height="844" aria-label="Buka ukuran penuh: Roda Pagi di HP: foto di atas, panel gelap di bawah">
+            <span class="mockup mockup-phone"><span class="mockup-notch" aria-hidden="true"></span><span class="mockup-btn left1" aria-hidden="true"></span><span class="mockup-btn left2" aria-hidden="true"></span><span class="mockup-btn right" aria-hidden="true"></span><span class="mockup-screen"><img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844" loading="lazy"></span></span>
+          </a>
           <figcaption>Foto: Roda Pagi di HP — contoh internal, live.</figcaption>
         </figure>
-        <figure class="reveal">
-          <img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900" loading="lazy">
+        <figure>
+          <a class="pswp-link" href="assets/roda-pagi-harga.png" data-pswp-width="1440" data-pswp-height="900" aria-label="Buka ukuran penuh: Papan harga Roda Pagi: Tune-up dasar Rp150.000">
+            <span class="mockup mockup-laptop"><span class="mockup-screen"><img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900" loading="lazy"></span></span><span class="mockup-base" aria-hidden="true"><span class="mockup-notch"></span></span>
+          </a>
           <figcaption>Foto: Papan harga Roda Pagi.</figcaption>
         </figure>
       </div>
-      <div class="faq" id="faq">
-        <h3>Yang perlu kamu tahu.</h3>
-        <p class="lede">Jawaban singkat tentang harga dan cara pesan.</p>
+    </div>
+  </section>
+
+  <!-- FAQ: FAQ accordion -->
+  <section class="faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker kicker-dark">PERTANYAAN UMUM</p>
+        <h2 id="faq-title">Yang perlu kamu tahu.</h2>
+        <p>Jawaban singkat tentang harga dan cara pesan.</p>
+      </div>
+      <div class="faq">
         <details>
           <summary>Apa itu ADES?</summary>
           <p>ADES adalah sistem pembuat landing page satu halaman: brief kamu diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 — pemeriksaan otomatis atas harga, fakta, dan link — sebelum diserahkan.</p>
@@ -555,109 +755,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
           <p>Konsultasi 24 jam via WhatsApp. Layanan ini online — brief, revisi, dan serah terima lewat chat.</p>
         </details>
       </div>
-    </div>
-  </section>
-
-  <!-- KENAPA ADES: rule cards -->
-  <section class="rules-grid" id="kenapa-ades" aria-labelledby="kenapa-ades-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker kicker-dark">KENAPA ADES</p>
-        <h2 id="kenapa-ades-title">Kenapa ADES, bukan template?</h2>
-        <p>Empat alasan yang bisa dicek, bukan janji.</p>
-      </div>
-      <hr class="divider" aria-hidden="true">
-      <div class="cards">
-        <article class="card lead reveal">
-          <h3>Harga tetap, tanpa kejutan</h3>
-          <p>Satu harga tetap untuk satu landing page. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan — tidak ada biaya diam-diam.</p>
-          <p class="stat">Rp1.500.000 — harga tetap Paket Starter</p>
-        </article>
-        <article class="card reveal">
-          <h3>Bukti dulu, janji belakangan</h3>
-          <p>Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bisa dibuka, diklik, dan dicek sekarang, bukan janji di brosur.</p>
-          
-        </article>
-        <article class="card reveal">
-          <h3>Kontrak dulu, baru build</h3>
-          <p>Brief diubah jadi kontrak desain yang kamu setujui dulu. Harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.</p>
-          
-        </article>
-        <article class="card reveal">
-          <h3>Konsultasi 24 jam</h3>
-          <p>Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, setiap hari, tanpa hari tutup.</p>
-          
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- DIBANGUN DENGAN: reference wall -->
-  <section class="references" id="dibangun-dengan" aria-labelledby="dibangun-dengan-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker kicker-dark">DIBANGUN DENGAN</p>
-        <h2 id="dibangun-dengan-title">Delapan pemain, semuanya jalan di halaman ini.</h2>
-        <p>Delapan pemain — alat yang benar-benar jalan di halaman ini.</p>
-      </div>
-      <div class="refs">
-        <article class="ref-card reveal">
-          <span class="ref-icon"><svg data-lucide="zap" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-          <h3>GSAP</h3>
-          <p class="ref-component">Motion — load-in, reveals, scrub parallax foto hero</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
-        </article>
-        <article class="ref-card reveal">
-          <span class="ref-icon"><svg data-lucide="layers" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
-          <h3>ScrollTrigger</h3>
-          <p class="ref-component">Scrub parallax, sinkron dengan Lenis (tanpa pin di v4)</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
-        </article>
-        <article class="ref-card reveal">
-          <span class="ref-icon"><svg data-lucide="move" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg></span>
-          <h3>Lenis</h3>
-          <p class="ref-component">Smooth scroll seluruh halaman</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener">https://github.com/darkroomengineering/lenis</a>
-        </article>
-        <article class="ref-card reveal">
-          <span class="ref-icon"><svg data-lucide="pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span>
-          <h3>Lucide</h3>
-          <p class="ref-component">Ikon — delapan ikon SVG inline di kartu ini</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener">https://github.com/lucide-icons/lucide</a>
-        </article>
-        <article class="ref-card reveal">
-          <span class="ref-icon"><svg data-lucide="type" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
-          <h3>Google Fonts</h3>
-          <p class="ref-component">Tipografi — Space Grotesk (display) + Inter (body)</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/google/fonts" target="_blank" rel="noopener">https://github.com/google/fonts</a>
-        </article>
-        <article class="ref-card reveal">
-          <span class="ref-icon"><svg data-lucide="layout-grid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-          <h3>shadcn-ui</h3>
-          <p class="ref-component">Pola komponen — kartu layanan + kartu aturan</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">https://github.com/shadcn-ui/ui</a>
-        </article>
-        <article class="ref-card reveal">
-          <span class="ref-icon"><svg data-lucide="sparkles" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
-          <h3>magic-ui</h3>
-          <p class="ref-component">Efek — marquee band harga/janji di bawah hero</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/magicuidesign/magicui" target="_blank" rel="noopener">https://github.com/magicuidesign/magicui</a>
-        </article>
-        <article class="ref-card reveal">
-          <span class="ref-icon"><svg data-lucide="globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-          <h3>three.js</h3>
-          <p class="ref-component">Adegan 3D — satu torus knot berputar + fallback statis</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">https://github.com/mrdoob/three.js</a>
-        </article>
-      </div>
+      <p class="faq-cta"><a class="btn" href="https://wa.me/6281246027946" target="_blank" rel="noopener">Masih ada pertanyaan? Chat WhatsApp</a></p>
     </div>
   </section>
 
@@ -725,8 +823,8 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       </div>
       </div>
       <div class="credits">
-        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai delapan pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, dan three.js. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>
-        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — Motion halaman ini — GSAP 3.12.5 dari file vendor lokal: hero load-in, scroll reveals, dan scrub parallax foto hero.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 dari file vendor lokal: scrub parallax foto hero, sinkron dengan Lenis via GSAP ticker. Tanpa pin di v4.; Lenis (MIT) — Lenis 1.1.18 (vendored) — smooth scroll seluruh halaman, di-wire ke GSAP ticker; mati di touch + reduced motion.; Lucide (ISC) — Ikon halaman ini — delapan ikon SVG inline gaya Lucide 24×24 di kartu &quot;Dibangun Dengan&quot; (iconSvg compiler, Fase 8). Baru di v4; v3 tidak memakai ikon.; Google Fonts (OFL-1.1 (per font family)) — Tipografi halaman ini — Space Grotesk (display, OFL-1.1, terverifikasi 2026-12-11) + Inter (body, OFL-1.1) via Google Fonts CDN, dengan fallback system-ui.; shadcn/ui (MIT) — Pola komponen halaman ini — kartu layanan + kartu aturan mengikuti pola shadcn-ui (renderCardGrid compiler); form tidak ada di halaman ini (konversi = chat WA).; Magic UI (MIT) — Efek halaman ini — marquee band harga/janji di bawah hero (renderMarquee compiler, CSS murni). Baru di v4 sebagai pemain efek yang dideklarasikan; polanya sama dengan v3.; Three.js (MIT) — Adegan 3D halaman ini — Three.js 0.187.0 dari file vendor lokal (three.module.js, dynamic import): satu torus knot berputar + fallback statis. Baru di v4; v3 menolaknya karena renderer belum ada.; Playwright (Apache-2.0) — QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, ukur hero mobile 390px, dan screenshot perbandingan v4 vs v3 vs Senja/Arunika..</p>
+        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai empat belas pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, dan web-vitals. HyperUI/Flowbite/Open Props dipakai sebagai pola yang diterjemahkan ke CSS vanilla (bukan runtime); web-vitals + Playwright hanya jalan saat QA, bukan di halaman. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>
+        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — Motion halaman ini — GSAP 3.12.5 dari file vendor lokal: hero load-in, scroll reveals, dan scrub parallax foto hero.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 dari file vendor lokal: scrub parallax foto hero, sinkron dengan Lenis via GSAP ticker. Tanpa pin di v4.; Lenis (MIT) — Lenis 1.1.18 (vendored) — smooth scroll seluruh halaman, di-wire ke GSAP ticker; mati di touch + reduced motion.; Lucide (ISC) — Ikon halaman ini — delapan ikon SVG inline gaya Lucide 24×24 di kartu &quot;Dibangun Dengan&quot; (iconSvg compiler, Fase 8). Baru di v4; v3 tidak memakai ikon.; Google Fonts (OFL-1.1 (per font family)) — Tipografi halaman ini — Space Grotesk (display, OFL-1.1, terverifikasi 2026-12-11) + Inter (body, OFL-1.1) via Google Fonts CDN, dengan fallback system-ui.; shadcn/ui (MIT) — Pola komponen halaman ini — kartu layanan + kartu aturan mengikuti pola shadcn-ui (renderCardGrid compiler); form tidak ada di halaman ini (konversi = chat WA).; Magic UI (MIT) — Efek halaman ini — marquee band harga/janji di bawah hero (renderMarquee compiler, CSS murni). Baru di v4 sebagai pemain efek yang dideklarasikan; polanya sama dengan v3.; Three.js (MIT) — Adegan 3D halaman ini — Three.js 0.187.0 dari file vendor lokal (three.module.js, dynamic import): satu torus knot berputar + fallback statis. Baru di v4; v3 menolaknya karena renderer belum ada.; Playwright (Apache-2.0) — QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, ukur hero mobile 390px, dan screenshot perbandingan v4 vs v3 vs Senja/Arunika.; HyperUI (MIT) — Pola urutan + komposisi section halaman ini — template SaaS HyperUI diterjemahkan ke CSS vanilla compiler (bukan class Tailwind).; Flowbite (MIT) — Pola galeri bukti halaman ini — device-mockup laptop/phone Flowbite diterjemahkan ke CSS vanilla; hero mengikuti pola jumbotron.; PhotoSwipe (MIT) — Lightbox galeri bukti halaman ini — PhotoSwipe 5.4.4 dari file vendor lokal (ESM + CSS).; Open Props (MIT) — Skala tipografi halaman ini — token fluid Open Props (H1 fluid-3, H2 fluid-2) disalin ke type.scale kontrak.; web-vitals (Apache-2.0) — QA performa halaman ini — LCP/CLS/INP build nyata diukur dengan web-vitals saat QA; bukan runtime halaman..</p>
       </div>
     </div>
   </footer>
@@ -1009,6 +1107,42 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     });
   }, { rootMargin: "600px 0px" });
   io.observe(canvas.parentElement);
+})();
+</script>
+<script type="module">
+(function () {
+  "use strict";
+  window.__adesGallery = { ready: false, reason: null };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    import("./vendor/photoswipe-lightbox.esm.min.js").then(function (mod) {
+      var PhotoSwipeLightbox = mod.default;
+      var lightbox = new PhotoSwipeLightbox({
+        gallery: ".workshop .figures",
+        children: "a.pswp-link",
+        pswpModule: function () { return import("./vendor/photoswipe.esm.min.js"); },
+        showHideAnimationType: reduced ? "none" : "zoom",
+        zoom: !reduced
+      });
+      lightbox.init();
+      window.__adesGallery.ready = true;
+    }).catch(function (err) {
+      window.__adesGallery.reason = "lightbox import failed: " + (err && err.message);
+    });
+  }
+  var gallery = document.querySelector(".workshop .figures");
+  if (!gallery) { window.__adesGallery.reason = "no gallery on page"; return; }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
+    }, { rootMargin: "600px" });
+    io.observe(gallery);
+  } else {
+    start();
+  }
 })();
 </script>
 </body>
