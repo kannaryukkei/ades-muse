@@ -12,19 +12,19 @@
   "nav": [
     {
       "label": "Layanan",
-      "href": "#layanan"
+      "href": "#layanan-harga"
     },
     {
       "label": "Cara Kerja",
-      "href": "#cara"
+      "href": "#cara-kerja"
     },
     {
       "label": "Contoh Nyata",
-      "href": "#contoh"
+      "href": "#contoh-nyata"
     },
     {
       "label": "Jam & Lokasi",
-      "href": "#jam"
+      "href": "#jam-lokasi"
     }
   ],
   "heroSub": "ADES membangun landing page dari brief → kontrak → build, lalu dicek QA gate v2.7 sebelum diserahkan. Halaman yang sedang kamu baca ini pun dibangun dengan ADES. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.",
