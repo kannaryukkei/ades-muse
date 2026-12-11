@@ -37,5 +37,7 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Pending: lisensi NOASSERTION (klaim Apache-2.0 pihak ketiga saja).",
-  "roleReason": "Pending — belum boleh dipakai; tanpa tuas."
+  "roleReason": "Pending — belum boleh dipakai; tanpa tuas.",
+  "subLever": [],
+  "subLeverReason": {}
 }
