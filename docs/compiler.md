@@ -114,6 +114,34 @@ external-URL gate). Declared resources add footer words, which count toward
 `text.maxWordsPerSection` for the Footer section. Full format, license
 rule, and the verified table: `docs/resource-registry.md`.
 
+**Fase 7A — the registry as a design engine.** Declaring resources is no
+longer the only path: every pattern record in `data/patterns/` now carries
+`requiresResources` (the registry slugs that pattern NEEDS at runtime; `[]`
+for the 42 patterns that render as pure HTML/CSS/vanilla JS), and the
+compiler collects the union of what the contract's patterns need, what its
+motion settings imply (library `gsap` → `gsap` + `scrolltrigger`;
+`lenis.enabled` → `lenis`), what it declares explicitly, and what its font
+dependencies imply (`google-fonts`). Every required slug is validated
+against the registry — unknown or not `verified` FAILS the build (the
+compiler throws; `ades build` prints the reason and writes nothing).
+Runtime resources carry `artifacts` in their record, and the compiler
+emits their `<script src>` tags from there: the declared CDN URL when the
+contract declares it in `external.dependencies` (Arunika), otherwise the
+local vendor copy `vendor/<file>` — but only when that file exists in the
+repo (a missing vendor file is warned about, never emitted). `ades build`
+copies the resolved vendor files into `<output>/vendor/` before
+`--validate` runs. The footer credit stays explicit-only: pattern-derived
+resources are validated + vendored + reported (`report.resourcesRequired`,
+`report.resourcesAutoVendored`, `report.vendorFiles`), not silently
+credited. `ades brief` maps brief intents to patterns + resources
+(scrollytelling → sticky process, smooth scroll → Lenis, pin → pinned
+hero chapter, parallax → scrub parallax, marquee → marquee handoff +
+persistent motion, ikon → Lucide) — see `docs/resource-registry.md` for
+the table. The workflow map itself (which repo serves which ADES step,
+and how it is integrated — runtime / build-time / pattern / process /
+standard / planned / pending) lives in every record's `workflow` field
+and on the front page of `docs/resource-registry.md`.
+
 ## Known honest limits
 
 - **The Roda Pagi contract passes `--validate` since Fase 4A** (2026-12-11):
@@ -127,12 +155,13 @@ rule, and the verified table: `docs/resource-registry.md`.
   is gone because the gate itself was changed explicitly (schema v2.7 +
   repo validator + compiler gate), not because anything was attested
   falsely. A draft still cannot pass the copy gate: it declares no kind.
-  One staging caveat remains: `ades build` does not copy `vendor/` or the
-  photos into the output dir, so `--validate` on a fresh dir fails the
-  generated-site repo validator on `motion.files` / imagery existence
-  (the Fase 3C artefact). Stage `vendor/` + `assets/` into the output dir
-  first — or build into the example dir — and `--validate` exits 0
-  (structural 142/142, repo validator 394/394). Fase 4A also fixed a
+  One staging caveat remains: `ades build` copies `vendor/` into the
+  output dir since Fase 7A (auto-vendor from the registry), but it does
+  NOT copy the photos — stage `assets/` into the output dir first, or
+  `--validate` on a fresh dir fails the generated-site repo validator on
+  imagery existence (the Fase 3C artefact, photo half only). Build into
+  the example dir, or stage both, and `--validate` exits 0 (Roda Pagi,
+  Fase 7A: structural 147/147, repo validator 395/395). Fase 4A also fixed a
   dormant CLI bug on that path: `REPO_ROOT_HINT` in `bin/ades.mjs` pointed
   one level above the repo root, so the repo validator could not be found
   for contracts outside the repo tree (in-tree builds never hit the
@@ -429,3 +458,115 @@ Known unverified: the stranger test was never run; the mobile CTA was
 measured in headless Chromium, not on the owner's phone (the phone
 check remains the arbiter for feel); the ghost link sits 18px below the
 mobile fold (see above).
+
+## Fase 7A (2026-12-11): registry as a design engine — workflow map + auto-vendor
+
+The user correction for Fase 7: the registry must show HOW each repo is
+integrated into the ADES workflow that already exists — each repo has its
+slot in one workflow stage, not just a catalogue entry. The work:
+
+- **Workflow map** (`data/resources/<slug>.json`, new `workflow` field on
+  all 40 records; front page of `docs/resource-registry.md`): one primary
+  step per repo, contribution at that step, concrete output, integration
+  (`runtime` / `build-time` / `pattern` / `process` / `standard` /
+  `planned` / `pending`), and evidence (file:line or doc section).
+  Distribution: Step 1: 1, Step 2: 2, Step 3: 3, Step 5: 20, Step 6: 12,
+  Step 7: 1, Held: 1. Integration: runtime 4, build-time 2, pattern 13,
+  process 15, standard 1, planned 3, pending 2.
+- **15 new registry records** (all licenses verified from source
+  2026-12-11 — LICENSE file, `package.json` license field, or the GitHub
+  API `/license` endpoint; see each record's `licenseVerifiedVia`):
+  `scrolltrigger` + `lenis` (runtime, needed by the patterns),
+  `threejs` + `ogl` (the WebGL libs the signature patterns need),
+  `axe-core` (MPL-2.0, build-time QA), `ponytail`, `unslop` (CC BY 4.0),
+  `cc-polymath`, `grill-me`, `superpowers`, `trailofbits-skills`
+  (CC BY-SA 4.0), `cloudflare-security-audit-skill`, `browser-use`
+  (planned), `humanizer` + `caveman` (both `pending` — identity not
+  verified / Held — and MUST NOT be used). Registry total: 40 records
+  (38 verified, 2 pending).
+- **Playwright record corrected** (the Fase 6C "registry sync" flag):
+  it IS executed — `qa-site`, `qa-commercial`, `reference-inspector`,
+  `measure-motion-patterns` all launch Chromium through it. The
+  "planned, not run" text was stale since Fase 6B.
+- **Pattern bindings** (`requiresResources` on all 50 pattern records;
+  8 non-empty, 42 `[]`): pin/scrub → gsap + scrolltrigger; Lenis →
+  lenis; WebGL signatures → threejs / ogl; type system → google-fonts.
+  Deliberate non-binding: `sticky-scrollytelling-process` is vanilla
+  (no GSAP/Lenis forced despite the brief's example), and NO pattern
+  binds `lucide` (the compiler emits no Lucide icon — gap, documented).
+- **Compiler auto-vendor** (`src/compiler/compile.mjs`,
+  `collectRequiredResources`): required set = pattern bindings + motion
+  implications + explicit declarations + font dependencies; unknown or
+  unverified required resource THROWS (build fails); runtime files emit
+  from the registry `artifacts` (CDN URL when the contract declares it,
+  else local `vendor/<file>` only when the file exists in the repo).
+  `ades build` copies the vendor files into `<output>/vendor/` before
+  `--validate`. Structural validator (`validate-contract.mjs`) gained the
+  same required-resource checks (only when both dirs are supplied).
+  `ades brief` gained the intent map (see `docs/resource-registry.md`).
+- **Tests:** full suite run twice (pristine head `6451976b` vs this
+  branch): identical results — 244 tests, 237 pass, the same 7
+  pre-existing failures and nothing else (6 in
+  `test/qa-creative-contract.test.mjs`, v2.1/v2.2 branches, plus 1
+  integration test on v2.3 gates, all failing at head before any Fase
+  7A change). The compiler tests that touch the new code all pass
+  (`test/compiler.test.mjs`, `test/validate-v27.test.mjs`,
+  `test/v27-static-page.test.mjs`, `test/v27-motion-policy.test.mjs`).
+
+Proof (local clone of `main` @ `6451976b`, all builds in-tree so
+`findUp` resolves `data/patterns/` + `data/resources/`):
+
+- **Derivation proof (Pangkas Senja, `motion.files` emptied):** the
+  contract with `motion.files: []` still builds with all three vendor
+  tags (`vendor/gsap.min.js`, `vendor/ScrollTrigger.min.js`,
+  `vendor/lenis.min.js`), the three files copied into `out/vendor/`
+  byte-identical to the repo copies (sha256 `28033e44…`, `ad33c2df…`,
+  `0bf174d3…`), report "resources required: 3 (gsap, scrolltrigger,
+  lenis) — auto-vendored: gsap, scrolltrigger, lenis", and HTML
+  byte-identical to the build with `motion.files` intact. Nothing was
+  copied by hand for the output — the tags + files came from the
+  registry. (A build staged OUTSIDE the repo tree resolves no registry:
+  it warns twice and emits no derived tags — the `findUp` rule from
+  Fase 6C, unchanged.)
+- **Senja as committed, `ades build --validate`:** structural **173/173**,
+  repo validator **461/461** (dummy photos staged; Senja has no photos
+  in the example dir). The structural count grew by 6 vs the pristine
+  validator on the same contract (156 → 162 without a contract dir) —
+  exactly the new required-resource checks (3 slugs × 2).
+- **Roda Pagi as committed, `ades build --validate`:** structural
+  **147/147**, repo validator **395/395** (real photos staged in the
+  output dir; vendor files auto-copied). qa-site **QA PASS — 0/0/0**,
+  qa-commercial **25/25** — including the scrub check, which measures
+  the hero photo actually moving (−20.3 → +20.3) on the auto-vendored
+  GSAP. Roda structural count grew 137 → 141 without a contract dir
+  (+4: gsap + scrolltrigger × 2); Arunika 178 → 184 (+6).
+- **Negative proof:** a contract declaring unknown resource `no-such-lib`
+  fails with "is not in data/resources/ — add a verified record first";
+  declaring pending `humanizer` fails with "has status pending (license
+  not verified)". Both throw before anything is written.
+- **Intent proof (`ades brief` on a synthetic brief):** direction text
+  naming scrollytelling + smooth scroll + pinned chapter + parallax +
+  marquee + ikon produced sticky-scrollytelling-process +
+  price-marquee-handoff patterns, lenis-smooth-scroll +
+  pinned-hero-chapter + scrub-parallax-multi-speed motion patterns,
+  resources `lenis` + `lucide`, `motion.lenis.enabled: true`,
+  `hero.handoff.kind: marquee` + `persistentMotion`, and marquee items
+  derived from the brief's services. The draft validates 147/155
+  structural with zero Fase 7A failures (the rest are the expected draft
+  gaps: undeclared H1 kind, no built page, no assets).
+
+Known gaps (stated, not hidden): threejs/ogl have records + pattern
+bindings but NO compiler renderer (a contract using those patterns builds
+— the resources validate — but renders a generic shell, not a WebGL
+scene); `horizontal-scroll-gallery` and `splittext-character-reveal`
+likewise have bindings but no dedicated renderer, and SplitText needs
+GSAP ≥ 3.13 while the vendored GSAP is 3.12.5 (also: the vendored Lenis
+is 1.1.18 while the pattern text names 1.3.30); the compiler has no icon
+component, so no Lucide icon reaches compiler output; `lighthouse` is a
+referenced standard, never executed in the repo; `browser-use` is
+planned, not installed; `firecrawl` / `screenshot-to-code` are optional
+aids, not executed (the executed Step 2 tool is the reference inspector);
+`grill-me`, `superpowers` (plan/TDD), and `trailofbits-skills` are
+planned, not run; `humanizer` + `caveman` are pending and must not be
+used. Pilot 1 v3 (Part B, separate agent) is the proof that this
+workflow works on a fresh build.
