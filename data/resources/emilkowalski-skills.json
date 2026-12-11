@@ -1,0 +1,18 @@
+{
+  "name": "emilkowalski-skills",
+  "displayName": "skills — Emil Kowalski",
+  "repo": "emilkowalski/skills",
+  "url": "https://github.com/emilkowalski/skills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/emilkowalski/skills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "pattern",
+  "use": "Micro-interaction Principles — merapikan sistem gerak halaman mengikuti prinsip animasi UI dari repo ini: hanya transform & opacity yang dianimasikan, durasi interaksi di bawah 300ms, easing ease-out/spring, dan stagger antar-kartu diperhalus menjadi 80ms agar terasa ringan, bukan ramai. Pola prinsip, dijalankan via CSS + IntersectionObserver yang sudah ada.",
+  "arunikaState": "pola dipakai",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": ""
+}
