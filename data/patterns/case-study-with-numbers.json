@@ -1,0 +1,14 @@
+{
+  "name": "case-study-with-numbers",
+  "what": "Studi kasus/showcase dengan angka hasil per pelanggan, bukan sekadar logo.",
+  "sourceSite": "Stripe (stripe.com), Vercel (vercel.com), Framer (framer.com: 'Shipped with Framer', nol testimoni kutipan), Webflow (webflow.com) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Stripe: Hertz 160 negara/11K+ lokasi, URBN 700+ toko. Vercel: klaim pelanggan per blok fitur. Framer: showcase situs nyata dengan nama (Maggie, Midlife Engineering) menggantikan testimoni kutipan. Webflow: 6+ case study berangka di carousel.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat bukti yang ada berupa karya/situs nyata, bukan kutipan — tampilkan karyanya dengan nama + angka hasilnya.",
+  "whenNotToUse": "Jangan menampilkan karya tanpa nama/angka sebagai 'studi kasus' — itu hanya galeri.",
+  "requiresResources": []
+}
