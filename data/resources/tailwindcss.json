@@ -22,5 +22,18 @@
     "contribution": "Token warna/spacing/radius yang dipakai semua komponen halaman.",
     "output": "Token di CSS compiler (cssFor), bukan Tailwind runtime.",
     "evidence": "src/compiler/compile.mjs cssFor(); pola ini tidak memuat kode Tailwind."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-09",
+    "lastRelease": "2026-11-06",
+    "stars": 99241,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE",
+    "verdictReason": "Active (v4.3.5 on 2026-11-06), MIT verified, mature; pattern-only use is honest and documented."
+  },
+  "category": null,
+  "champion": false
 }
