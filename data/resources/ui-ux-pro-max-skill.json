@@ -36,5 +36,9 @@
   },
   "category": "Pola & token UX",
   "champion": true,
-  "championReason": "satu-satunya sumber pola/token UX (meter kelengkapan, target sentuh 44px); sudah dipakai di Arunika"
+  "championReason": "satu-satunya sumber pola/token UX (meter kelengkapan, target sentuh 44px); sudah dipakai di Arunika",
+  "lever": "komponen",
+  "role": "advisor",
+  "leverEvidence": "Workflow Step 3 process: pola/token UX (meter kelengkapan, target sentuh 44px) dipakai di Arunika via direction/kontrak; tidak ada kode yang di-emit compiler.",
+  "roleReason": "Satu-satunya sumber pola/token UX; menasihati komponen lewat kontrak, bukan me-render komponen (itu shadcn-ui)."
 }
