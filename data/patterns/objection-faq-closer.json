@@ -1,0 +1,14 @@
+{
+  "name": "objection-faq-closer",
+  "what": "FAQ panjang sebagai penutup objection-handling untuk keberatan operasional.",
+  "sourceSite": "Kit (kit.com: 8 pertanyaan), Duolingo (duolingo.com/business: 16 pertanyaan), Niagahoster (niagahoster.co.id: 14+ pertanyaan) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "FAQ menjawab keberatan operasional nyata: migrasi, penagihan, privasi AI, ganti akun, wire transfer, auto-renew. Bukan tempelan — FAQ adalah 'halaman kedua' (Niagahoster: hampir semua keberatan dijawab di FAQ, bukan di section fitur).",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat keberatannya operasional dan spesifik — kumpulkan di FAQ panjang sebelum CTA penutup, dengan jawaban yang memakai fakta halaman.",
+  "whenNotToUse": "Jangan memakai FAQ untuk keberatan utama (mahal? ribet? bisa dipercaya?) — itu dijawab di dalam copy (lihat objection-in-copy).",
+  "requiresResources": []
+}
