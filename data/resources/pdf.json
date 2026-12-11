@@ -38,5 +38,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Pemrosesan dokumen; Supporting, planned. Peran pendukung, bukan render.",
-  "roleReason": "Skill resmi Anthropic (document-skills); peran pendukung."
+  "roleReason": "Skill resmi Anthropic (document-skills); peran pendukung.",
+  "subLever": [
+    "other.docs"
+  ],
+  "subLeverReason": {
+    "other.docs": "PENASIHAT — membaca/mengekstrak teks dan tabel PDF, menggabung/memilah/membuat PDF; relevansi ADES: membaca brief klien PDF."
+  }
 }
