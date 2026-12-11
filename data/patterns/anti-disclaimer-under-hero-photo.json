@@ -1,1 +1,22 @@
-{"measurements":{"captionPosition":"directly under the hero photo, inside the hero","captionText":"Empat kursi, cermin, lantai kotak-kotak — foto berlisensi (ilustrasi), bukan foto Pangkas Senja.","heroHeightPx":877,"heroPhotoAlt":"(see site; photo is a licensed barbershop interior)","heroPhotoSubject":"empty cluttered interior — chairs, checkered floor, mirrors, shelves; NO person visible (judged from the render)","status":"VERIFIED — rendered locally in Chromium 2026-12-02, seen in the screenshots"},"name":"anti-disclaimer-under-hero-photo","prevents":"verdict #13 points 1 and 8 — hero photo is an empty room (no person, no character) and the caption under it confesses it is a licensed illustration, not the shop, which punctures the hero","renders":{"1440":"data/patterns/renders/anti-disclaimer-under-hero-photo-1440.png","390":"data/patterns/renders/anti-disclaimer-under-hero-photo-390.png"},"sourceSite":"Pangkas Senja v2.3 round 2 (owner verdict #13, ≤5/10) — ANTI-pattern","sourceUrl":"local file: ~/workspace/goals/ades-muse-10-10-system-build/files/barbershop-rematch-v23-r2/site/index.html","what":"ANTI-PATTERN. Directly under the hero photo, inside the hero, a caption reads: 'Empat kursi, cermin, lantai kotak-kotak — foto berlisensi (ilustrasi), bukan foto Pangkas Senja.' The honesty is correct; the placement is the defect. It tells the visitor, at the moment of first impression, that the image is not the shop — and the photo itself is an empty, cluttered interior with no person in it, so there is nothing for the visitor to feel instead. Honesty belongs in the footer credits, not as a confession under the hero photo. Compare Roda Pagi (licensed-photo-hero): licensed photos, credited in the footer, and the hero photo shows the real work.","whenNotToUse":"Never put a licensing disclaimer inside the hero. Never use an empty room as the hero photo.","whenToUse":"Never. This record exists so the builder checks: is there a disclaimer in the hero, and does the hero photo show a person? Both must be no."}
+{
+  "measurements": {
+    "captionPosition": "directly under the hero photo, inside the hero",
+    "captionText": "Empat kursi, cermin, lantai kotak-kotak — foto berlisensi (ilustrasi), bukan foto Pangkas Senja.",
+    "heroHeightPx": 877,
+    "heroPhotoAlt": "(see site; photo is a licensed barbershop interior)",
+    "heroPhotoSubject": "empty cluttered interior — chairs, checkered floor, mirrors, shelves; NO person visible (judged from the render)",
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, seen in the screenshots"
+  },
+  "name": "anti-disclaimer-under-hero-photo",
+  "prevents": "verdict #13 points 1 and 8 — hero photo is an empty room (no person, no character) and the caption under it confesses it is a licensed illustration, not the shop, which punctures the hero",
+  "renders": {
+    "1440": "data/patterns/renders/anti-disclaimer-under-hero-photo-1440.png",
+    "390": "data/patterns/renders/anti-disclaimer-under-hero-photo-390.png"
+  },
+  "sourceSite": "Pangkas Senja v2.3 round 2 (owner verdict #13, ≤5/10) — ANTI-pattern",
+  "sourceUrl": "local file: ~/workspace/goals/ades-muse-10-10-system-build/files/barbershop-rematch-v23-r2/site/index.html",
+  "what": "ANTI-PATTERN. Directly under the hero photo, inside the hero, a caption reads: 'Empat kursi, cermin, lantai kotak-kotak — foto berlisensi (ilustrasi), bukan foto Pangkas Senja.' The honesty is correct; the placement is the defect. It tells the visitor, at the moment of first impression, that the image is not the shop — and the photo itself is an empty, cluttered interior with no person in it, so there is nothing for the visitor to feel instead. Honesty belongs in the footer credits, not as a confession under the hero photo. Compare Roda Pagi (licensed-photo-hero): licensed photos, credited in the footer, and the hero photo shows the real work.",
+  "whenNotToUse": "Never put a licensing disclaimer inside the hero. Never use an empty room as the hero photo.",
+  "whenToUse": "Never. This record exists so the builder checks: is there a disclaimer in the hero, and does the hero photo show a person? Both must be no.",
+  "requiresResources": []
+}

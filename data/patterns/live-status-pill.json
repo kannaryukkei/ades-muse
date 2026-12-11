@@ -1,1 +1,23 @@
-{"measurements":{"dotAnimation":"pulsing (dotPulse)","dotColor":"rgb(34, 192, 100)","greenElementsOnPage":4,"heroHeightPx":761,"pillPosition":"directly above the H1, first element of the hero copy column","pillText":"BUKA HARI INI · 10.00–21.00 WIB","status":"VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots"},"name":"live-status-pill","prevents":"verdict #11 — no live status above the H1 (Senja v2.2 had only a static status line below the CTAs)","renders":{"1440":"data/patterns/renders/live-status-pill-1440.png","390":"data/patterns/renders/live-status-pill-390.png"},"sourceSite":"Arunika Barbershop (comparator file, shown by Aman 2026-12-02)","sourceUrl":"local file: ~/workspace/user/files/Arunika_Barbershop.html","what":"A pill directly above the H1 states the live status in one line: a pulsing green dot + 'BUKA HARI INI · 10.00–21.00 WIB'. It answers 'is it open now?' before the visitor reads anything else, and the green dot is the same green as the WhatsApp CTA, so 'live' and 'book now' read as one idea. The pill is the first element in the hero copy column; there is no kicker above it and no decoration competing with it.","whenNotToUse":"Do not put a static hours line below the CTAs instead, and do not use the live dot color for anything except live status and the booking action.","whenToUse":"Every hero for a business with hours. State open-now + today's hours, with a live dot, above the H1. If closed, state when it opens next (see Roda Pagi 'TUTUP — BUKA BESOK 08.00')."}
+{
+  "measurements": {
+    "dotAnimation": "pulsing (dotPulse)",
+    "dotColor": "rgb(34, 192, 100)",
+    "greenElementsOnPage": 4,
+    "heroHeightPx": 761,
+    "pillPosition": "directly above the H1, first element of the hero copy column",
+    "pillText": "BUKA HARI INI · 10.00–21.00 WIB",
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots"
+  },
+  "name": "live-status-pill",
+  "prevents": "verdict #11 — no live status above the H1 (Senja v2.2 had only a static status line below the CTAs)",
+  "renders": {
+    "1440": "data/patterns/renders/live-status-pill-1440.png",
+    "390": "data/patterns/renders/live-status-pill-390.png"
+  },
+  "sourceSite": "Arunika Barbershop (comparator file, shown by Aman 2026-12-02)",
+  "sourceUrl": "local file: ~/workspace/user/files/Arunika_Barbershop.html",
+  "what": "A pill directly above the H1 states the live status in one line: a pulsing green dot + 'BUKA HARI INI · 10.00–21.00 WIB'. It answers 'is it open now?' before the visitor reads anything else, and the green dot is the same green as the WhatsApp CTA, so 'live' and 'book now' read as one idea. The pill is the first element in the hero copy column; there is no kicker above it and no decoration competing with it.",
+  "whenNotToUse": "Do not put a static hours line below the CTAs instead, and do not use the live dot color for anything except live status and the booking action.",
+  "whenToUse": "Every hero for a business with hours. State open-now + today's hours, with a live dot, above the H1. If closed, state when it opens next (see Roda Pagi 'TUTUP — BUKA BESOK 08.00').",
+  "requiresResources": []
+}

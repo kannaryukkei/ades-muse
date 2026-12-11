@@ -1,1 +1,54 @@
-{"measurements":{"heroHeightPx":{"1440":900,"390":844},"overflowPx":{"1440":0,"390":0},"pinScaleDrive1440":[{"rectPx":"1153x374","scale":1.0,"scrollY":0},{"rectPx":"652x212","scale":0.5657,"scrollY":400},{"rectPx":"346x112","scale":0.3,"scrollY":800}],"pinScaleDrive390":"transform none at scrollY 0 / 400 / 800 — no pin-scale on mobile; the wordmark only rises with scroll (top 359 → -41 → -441)","status":"VERIFIED — rendered 1440 + 390 and pin-scale DRIVEN, 11 Des 2026 (Fase 5 render run, render5.json; screenshots in workspace/ades-phase5/renders/ — binary upload to data/patterns/renders/ pending)","verifiedViewport":"1440 + 390 widths, Playwright/Chromium 11 Des 2026 (render5, 19:01 WIB); screenshots pangkas-senja-1440.png / pangkas-senja-390.png","wordmark":{"color":"gold fill rgba(233,163,25,.22) + 2.5px stroke rgba(233,163,25,.90)","font":"Fraunces 900","fontSizePx":{"1440":374.4,"390":101.4},"sizeRule":"clamp(180px, 26vw, 400px) desktop; clamp(96px, 26vw, 220px) mobile","widthShare":"~90vw at 1440 (~85vw at 390)"}},"name":"monument-wordmark-hero","prevents":"verdict #13 (Senja v2.3 round 2 ≤5/10: 'no character, same or worse, too crowded and messy') — one monument replaces many competing elements; and the v23 pin failure (word pinned + moved down sticks to the bottom on short viewports).","renders":{"1440":"data/patterns/renders/monument-wordmark-hero-1440.png — captured 11 Des 2026 (Playwright/Chromium render5, workspace/ades-phase5/renders/); binary upload pending","390":"data/patterns/renders/monument-wordmark-hero-390.png — captured 11 Des 2026 (Playwright/Chromium render5, workspace/ades-phase5/renders/); binary upload pending"},"sourceSite":"Pangkas Senja v41 — barbershop demo, Yogyakarta (operator-uploaded local HTML)","sourceUrl":"Local file: workspace/user/files/Pangkas_Senja_Hero_v41.html — SHA-256 c7663dd379174198eedc8ae1f58f1c5998919535caf6e9d995db989fac38a7cb (no live URL)","what":"The hero is a monument, not a headline: one giant display word (~90vw, Fraunces 900, 26vw, gold fill 22% + 2.5px gold stroke 90%) pinned over a full-bleed photo darkened to near-black. On scroll the word SHRINKS (scale, centred) instead of moving down; after the pin it leaves with the hero. Supporting cast is minimal: 1 subline, 1 button, 1 proof strip. No marquee, no second button, no underline on the text.","whenNotToUse":"Do not use for a business whose name is long or whose offer needs explaining in the hero; do not pin + move down (v23 lesson: the word sticks to the bottom on short viewports); do not shrink the word so far it becomes unreadable before the pin releases.","whenToUse":"When the business has one word worth remembering and one photo that can carry it. The word must be short (5 letters here) and the photo must survive being darkened to near-black."}
+{
+  "measurements": {
+    "heroHeightPx": {
+      "1440": 900,
+      "390": 844
+    },
+    "overflowPx": {
+      "1440": 0,
+      "390": 0
+    },
+    "pinScaleDrive1440": [
+      {
+        "rectPx": "1153x374",
+        "scale": 1.0,
+        "scrollY": 0
+      },
+      {
+        "rectPx": "652x212",
+        "scale": 0.5657,
+        "scrollY": 400
+      },
+      {
+        "rectPx": "346x112",
+        "scale": 0.3,
+        "scrollY": 800
+      }
+    ],
+    "pinScaleDrive390": "transform none at scrollY 0 / 400 / 800 — no pin-scale on mobile; the wordmark only rises with scroll (top 359 → -41 → -441)",
+    "status": "VERIFIED — rendered 1440 + 390 and pin-scale DRIVEN, 11 Des 2026 (Fase 5 render run, render5.json; screenshots in workspace/ades-phase5/renders/ — binary upload to data/patterns/renders/ pending)",
+    "verifiedViewport": "1440 + 390 widths, Playwright/Chromium 11 Des 2026 (render5, 19:01 WIB); screenshots pangkas-senja-1440.png / pangkas-senja-390.png",
+    "wordmark": {
+      "color": "gold fill rgba(233,163,25,.22) + 2.5px stroke rgba(233,163,25,.90)",
+      "font": "Fraunces 900",
+      "fontSizePx": {
+        "1440": 374.4,
+        "390": 101.4
+      },
+      "sizeRule": "clamp(180px, 26vw, 400px) desktop; clamp(96px, 26vw, 220px) mobile",
+      "widthShare": "~90vw at 1440 (~85vw at 390)"
+    }
+  },
+  "name": "monument-wordmark-hero",
+  "prevents": "verdict #13 (Senja v2.3 round 2 ≤5/10: 'no character, same or worse, too crowded and messy') — one monument replaces many competing elements; and the v23 pin failure (word pinned + moved down sticks to the bottom on short viewports).",
+  "renders": {
+    "1440": "data/patterns/renders/monument-wordmark-hero-1440.png — captured 11 Des 2026 (Playwright/Chromium render5, workspace/ades-phase5/renders/); binary upload pending",
+    "390": "data/patterns/renders/monument-wordmark-hero-390.png — captured 11 Des 2026 (Playwright/Chromium render5, workspace/ades-phase5/renders/); binary upload pending"
+  },
+  "sourceSite": "Pangkas Senja v41 — barbershop demo, Yogyakarta (operator-uploaded local HTML)",
+  "sourceUrl": "Local file: workspace/user/files/Pangkas_Senja_Hero_v41.html — SHA-256 c7663dd379174198eedc8ae1f58f1c5998919535caf6e9d995db989fac38a7cb (no live URL)",
+  "what": "The hero is a monument, not a headline: one giant display word (~90vw, Fraunces 900, 26vw, gold fill 22% + 2.5px gold stroke 90%) pinned over a full-bleed photo darkened to near-black. On scroll the word SHRINKS (scale, centred) instead of moving down; after the pin it leaves with the hero. Supporting cast is minimal: 1 subline, 1 button, 1 proof strip. No marquee, no second button, no underline on the text.",
+  "whenNotToUse": "Do not use for a business whose name is long or whose offer needs explaining in the hero; do not pin + move down (v23 lesson: the word sticks to the bottom on short viewports); do not shrink the word so far it becomes unreadable before the pin releases.",
+  "whenToUse": "When the business has one word worth remembering and one photo that can carry it. The word must be short (5 letters here) and the photo must survive being darkened to near-black.",
+  "requiresResources": []
+}

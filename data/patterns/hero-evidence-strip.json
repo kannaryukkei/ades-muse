@@ -1,1 +1,27 @@
-{"measurements":{"evidenceStrip":"Buka Senin–Sabtu, 08.00–17.00 · Minggu tutup · 6 kursi tunggu · Kopi Rp15.000","evidenceStripPosition":"directly below the hero sub, above the CTAs","h1Lines":2,"h1Text":"SEPEDA KEMBALI JALAN HARI INI. / 08.00 WIB · BUKA SENIN–SABTU","h1VisualLinesRangeConfirmed":2,"heroHeightPx":702,"inspectorRenderModeFinding":"focal point is the '08.00' span at 96px/900 (larger than the 72px H1) and 13 loud elements above the fold at 1440 — the hero is loud-heavy, which is consistent with 7/10 (passes) rather than 8/10. The time supports the promise but it is also the biggest thing on the page; a builder copying this pattern should keep the time smaller than the H1.","kicker":"BENGKEL SEPEDA — CIHAMPELAS, BANDUNG","livePill":"TUTUP — BUKA BESOK 08.00 (orange pill)","ownerScore":"7/10 — first ADES build to pass the ≥7 release gate","status":"VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots"},"name":"hero-evidence-strip","prevents":"verdict #8 — no short evidence text below the hero (the trust builder the owner named); verdict #11 — one evidence line with a claim about the form and no names","renders":{"1440":"data/patterns/renders/hero-evidence-strip-1440.png","390":"data/patterns/renders/hero-evidence-strip-390.png"},"sourceSite":"Roda Pagi (ADES-Muse v1.1/1.2 example, owner score 7/10)","sourceUrl":"repo file: examples/roda-pagi/index.html","what":"The hero H1 is a promise in two lines ('SEPEDA KEMBALI JALAN HARI INI.') and the opening time is part of it, not the whole of it: orange '08.00 WIB · BUKA SENIN–SABTU' is the second half of the promise, and it is answered immediately below the sub by a four-fact evidence strip — 'Buka Senin–Sabtu, 08.00–17.00 · Minggu tutup · 6 kursi tunggu · Kopi Rp15.000' — plus a live pill stating the closed state honestly ('TUTUP — BUKA BESOK 08.00'). This is the correct use of a time in the hero: the time supports a promise, it does not replace one. Contrast Senja v2.2, whose biggest hero element was the time '09.00' with no promise attached.","whenNotToUse":"Do not make the time the biggest element in the hero, and do not put a claim about the form where evidence belongs.","whenToUse":"Every hero. A short evidence strip of 3–4 checkable facts directly below the hero sub, plus a live open/closed pill that states the true state."}
+{
+  "measurements": {
+    "evidenceStrip": "Buka Senin–Sabtu, 08.00–17.00 · Minggu tutup · 6 kursi tunggu · Kopi Rp15.000",
+    "evidenceStripPosition": "directly below the hero sub, above the CTAs",
+    "h1Lines": 2,
+    "h1Text": "SEPEDA KEMBALI JALAN HARI INI. / 08.00 WIB · BUKA SENIN–SABTU",
+    "h1VisualLinesRangeConfirmed": 2,
+    "heroHeightPx": 702,
+    "inspectorRenderModeFinding": "focal point is the '08.00' span at 96px/900 (larger than the 72px H1) and 13 loud elements above the fold at 1440 — the hero is loud-heavy, which is consistent with 7/10 (passes) rather than 8/10. The time supports the promise but it is also the biggest thing on the page; a builder copying this pattern should keep the time smaller than the H1.",
+    "kicker": "BENGKEL SEPEDA — CIHAMPELAS, BANDUNG",
+    "livePill": "TUTUP — BUKA BESOK 08.00 (orange pill)",
+    "ownerScore": "7/10 — first ADES build to pass the ≥7 release gate",
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots"
+  },
+  "name": "hero-evidence-strip",
+  "prevents": "verdict #8 — no short evidence text below the hero (the trust builder the owner named); verdict #11 — one evidence line with a claim about the form and no names",
+  "renders": {
+    "1440": "data/patterns/renders/hero-evidence-strip-1440.png",
+    "390": "data/patterns/renders/hero-evidence-strip-390.png"
+  },
+  "sourceSite": "Roda Pagi (ADES-Muse v1.1/1.2 example, owner score 7/10)",
+  "sourceUrl": "repo file: examples/roda-pagi/index.html",
+  "what": "The hero H1 is a promise in two lines ('SEPEDA KEMBALI JALAN HARI INI.') and the opening time is part of it, not the whole of it: orange '08.00 WIB · BUKA SENIN–SABTU' is the second half of the promise, and it is answered immediately below the sub by a four-fact evidence strip — 'Buka Senin–Sabtu, 08.00–17.00 · Minggu tutup · 6 kursi tunggu · Kopi Rp15.000' — plus a live pill stating the closed state honestly ('TUTUP — BUKA BESOK 08.00'). This is the correct use of a time in the hero: the time supports a promise, it does not replace one. Contrast Senja v2.2, whose biggest hero element was the time '09.00' with no promise attached.",
+  "whenNotToUse": "Do not make the time the biggest element in the hero, and do not put a claim about the form where evidence belongs.",
+  "whenToUse": "Every hero. A short evidence strip of 3–4 checkable facts directly below the hero sub, plus a live open/closed pill that states the true state.",
+  "requiresResources": []
+}

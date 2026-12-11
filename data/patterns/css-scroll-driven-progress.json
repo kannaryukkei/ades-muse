@@ -1,1 +1,24 @@
-{"measurements":{"atMaxScroll":"scaleX 1.0 (scrollY 9208/9208)","atScroll0":"scaleX 0","atScroll50pct":"scaleX 0.5 (scrollY 4604/9208)","bar":"6px, fixed top, transform-origin 0 50%, terracotta","cssSupportsAnimationTimelineScroll":true,"jsBytes":0,"reducedMotion":"display:none (measured under prefers-reduced-motion: reduce)","status":"VERIFIED — rendered + driven locally in Chromium 2026-12-03 (Playwright, http://127.0.0.1), measured from the live DOM: computed transform scaleX read at scroll 0 / 50% / max; CSS.supports('animation-timeline: scroll()') true in this Chromium"},"name":"css-scroll-driven-progress","prevents":"verdict #14 — 'site doesn't feel alive': a page with no scroll feedback feels static even when its sections move; the progress bar is the zero-JS proof that the page knows where you are","renders":{"1440":"data/patterns/renders/css-scroll-driven-progress-1440.png","390":"data/patterns/renders/css-scroll-driven-progress-390.png"},"sourceSite":"ADES-Muse v2.5 motion demo (local fixture)","sourceUrl":"local file: test/fixtures/v25-motion-demo/index.html (#progress)","what":"A 6px progress bar fixed to the top of the viewport, driven entirely by CSS scroll-driven animations — `animation: progress-grow linear both; animation-timeline: scroll(root)` — zero bytes of JavaScript. Measured: scaleX 0 at scroll 0, 0.5 at half the page (4,604/9,208px), 1.0 at the bottom. Wrapped in `@supports (animation-timeline: scroll())` so old browsers get no bar rather than a broken one, and hidden under prefers-reduced-motion (measured: display none).","whenNotToUse":"Do not use it as the only scroll feedback on a page (it is a garnish, not a pattern on its own), and do not animate anything else with scroll() on the same page unless the budget allows — one CSS scroll-driven effect per build keeps the layer honest. In browsers without support it silently does nothing, which is the correct fallback.","whenToUse":"Every build, as the progressive-enhancement layer under GSAP: one fixed bar, animation-timeline scroll(root), @supports guard, hidden under reduced motion. QA check is the scaleX triple (0 / ~0.5 / 1.0) — if scaleX stays 0, the timeline is not attached."}
+{
+  "measurements": {
+    "atMaxScroll": "scaleX 1.0 (scrollY 9208/9208)",
+    "atScroll0": "scaleX 0",
+    "atScroll50pct": "scaleX 0.5 (scrollY 4604/9208)",
+    "bar": "6px, fixed top, transform-origin 0 50%, terracotta",
+    "cssSupportsAnimationTimelineScroll": true,
+    "jsBytes": 0,
+    "reducedMotion": "display:none (measured under prefers-reduced-motion: reduce)",
+    "status": "VERIFIED — rendered + driven locally in Chromium 2026-12-03 (Playwright, http://127.0.0.1), measured from the live DOM: computed transform scaleX read at scroll 0 / 50% / max; CSS.supports('animation-timeline: scroll()') true in this Chromium"
+  },
+  "name": "css-scroll-driven-progress",
+  "prevents": "verdict #14 — 'site doesn't feel alive': a page with no scroll feedback feels static even when its sections move; the progress bar is the zero-JS proof that the page knows where you are",
+  "renders": {
+    "1440": "data/patterns/renders/css-scroll-driven-progress-1440.png",
+    "390": "data/patterns/renders/css-scroll-driven-progress-390.png"
+  },
+  "sourceSite": "ADES-Muse v2.5 motion demo (local fixture)",
+  "sourceUrl": "local file: test/fixtures/v25-motion-demo/index.html (#progress)",
+  "what": "A 6px progress bar fixed to the top of the viewport, driven entirely by CSS scroll-driven animations — `animation: progress-grow linear both; animation-timeline: scroll(root)` — zero bytes of JavaScript. Measured: scaleX 0 at scroll 0, 0.5 at half the page (4,604/9,208px), 1.0 at the bottom. Wrapped in `@supports (animation-timeline: scroll())` so old browsers get no bar rather than a broken one, and hidden under prefers-reduced-motion (measured: display none).",
+  "whenNotToUse": "Do not use it as the only scroll feedback on a page (it is a garnish, not a pattern on its own), and do not animate anything else with scroll() on the same page unless the budget allows — one CSS scroll-driven effect per build keeps the layer honest. In browsers without support it silently does nothing, which is the correct fallback.",
+  "whenToUse": "Every build, as the progressive-enhancement layer under GSAP: one fixed bar, animation-timeline scroll(root), @supports guard, hidden under reduced motion. QA check is the scaleX triple (0 / ~0.5 / 1.0) — if scaleX stays 0, the timeline is not attached.",
+  "requiresResources": []
+}

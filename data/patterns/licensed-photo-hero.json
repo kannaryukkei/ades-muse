@@ -1,1 +1,23 @@
-{"measurements":{"heroPhotoAlt":"Bengkel sepeda: sepeda di stand perbaikan, dinding penuh sepeda di belakangnya","heroPhotoSubject":"real workshop — bikes on a repair stand and on the wall, tools, work in progress; NO person visible in the hero frame (judged from the render)","imageCount":4,"imagesLoaded":"4/4","licence":"Wikimedia Commons, CC BY / CC BY-SA (credited in the footer; per the Roda Pagi build record)","ownerScore":"7/10 — first ADES build to pass the ≥7 release gate","status":"VERIFIED — rendered locally in Chromium 2026-12-02; licence from the build record, not re-verified here"},"name":"licensed-photo-hero","prevents":"verdict #1/#2 — no images is a minus; demo 3/10 — SVG-only, no real photography; verdict #11 — the proof vacuum (no real photos of the work)","renders":{"1440":"data/patterns/renders/licensed-photo-hero-1440.png","390":"data/patterns/renders/licensed-photo-hero-390.png"},"sourceSite":"Roda Pagi (ADES-Muse v1.1/1.2 example, owner score 7/10)","sourceUrl":"repo file: examples/roda-pagi/index.html","what":"The hero uses a licensed real photograph of the actual work — a bike on a repair stand in a real workshop, wall full of bikes behind it — not an SVG illustration and not a stock-looking empty room. Four licensed photos are used across the page, all loaded, all credited. Honest limit, stated plainly: the hero frame itself shows the workshop and the equipment, no person — the human moment is Arunika's pattern (hero-photo-human-moment), not this one. This pattern proves the floor: real photography of the real work beats illustration. It does not prove the ceiling.","whenNotToUse":"Never present a licensed photo as a photo of the business itself, and never use an SVG illustration as the hero when a real photo of the work exists.","whenToUse":"Every build. Hero photo must be a real, licensed photograph of the work being done, credited, with alt text naming what it shows. If no photo shows a person, say so in the contract — do not claim a human moment you do not have."}
+{
+  "measurements": {
+    "heroPhotoAlt": "Bengkel sepeda: sepeda di stand perbaikan, dinding penuh sepeda di belakangnya",
+    "heroPhotoSubject": "real workshop — bikes on a repair stand and on the wall, tools, work in progress; NO person visible in the hero frame (judged from the render)",
+    "imageCount": 4,
+    "imagesLoaded": "4/4",
+    "licence": "Wikimedia Commons, CC BY / CC BY-SA (credited in the footer; per the Roda Pagi build record)",
+    "ownerScore": "7/10 — first ADES build to pass the ≥7 release gate",
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02; licence from the build record, not re-verified here"
+  },
+  "name": "licensed-photo-hero",
+  "prevents": "verdict #1/#2 — no images is a minus; demo 3/10 — SVG-only, no real photography; verdict #11 — the proof vacuum (no real photos of the work)",
+  "renders": {
+    "1440": "data/patterns/renders/licensed-photo-hero-1440.png",
+    "390": "data/patterns/renders/licensed-photo-hero-390.png"
+  },
+  "sourceSite": "Roda Pagi (ADES-Muse v1.1/1.2 example, owner score 7/10)",
+  "sourceUrl": "repo file: examples/roda-pagi/index.html",
+  "what": "The hero uses a licensed real photograph of the actual work — a bike on a repair stand in a real workshop, wall full of bikes behind it — not an SVG illustration and not a stock-looking empty room. Four licensed photos are used across the page, all loaded, all credited. Honest limit, stated plainly: the hero frame itself shows the workshop and the equipment, no person — the human moment is Arunika's pattern (hero-photo-human-moment), not this one. This pattern proves the floor: real photography of the real work beats illustration. It does not prove the ceiling.",
+  "whenNotToUse": "Never present a licensed photo as a photo of the business itself, and never use an SVG illustration as the hero when a real photo of the work exists.",
+  "whenToUse": "Every build. Hero photo must be a real, licensed photograph of the work being done, credited, with alt text naming what it shows. If no photo shows a person, say so in the contract — do not claim a human moment you do not have.",
+  "requiresResources": []
+}

@@ -1,1 +1,25 @@
-{"measurements": {"consoleErrors": "17 at 1440, 19 at 390 — noted", "hasMenu": true, "heroH1": "Dellarocco's", "images": 31, "imagesLoaded": 31, "navItems": 4, "overflowNote": "Horizontal overflow 590px at 390 (0 at 1440) — anomaly, needs re-check; NOT claimed as a broken site", "status": "VERIFIED — rendered 1440 + 390, 11 Des 2026", "verifiedViewport": "1440 + 390 widths, Playwright/Chromium 11 Des 2026 (rerun6, 15:50 WIB); screenshots in workspace/ades-phase4b3/renders6/ — binary upload to data/patterns/renders/ pending"}, "name": "brooklyn-neapolitan-pizza-hero", "prevents": "A pizza-place page that never says where it is or what style it cooks — the visitor cannot tell it from any other pizza page.", "renders": {"1440": "data/patterns/renders/dellaroccos-pizza-1440.png — captured 11 Des 2026 (Playwright/Chromium rerun6, workspace/ades-phase4b3/renders6/); binary upload pending", "390": "data/patterns/renders/dellaroccos-pizza-390.png — captured 11 Des 2026 (Playwright/Chromium rerun6, workspace/ades-phase4b3/renders6/); binary upload pending"}, "sourceSite": "Dellarocco's of Brooklyn — Brooklyn Heights, New York, USA", "sourceUrl": "https://dellaroccospizza.com/", "what": "A Neapolitan pizza place in Brooklyn Heights whose homepage leads with the name and the origin (Brooklyn, Neapolitan) and a menu door; 31 images, all loaded at both widths.", "whenNotToUse": "Do not claim a style or a neighbourhood the kitchen does not own — the pattern is the origin claim, and it must be true.", "whenToUse": "A pizza/food place with a real origin claim: lead with the name, the place and the style, then the menu — the visitor decides by origin first."}
+{
+  "measurements": {
+    "consoleErrors": "17 at 1440, 19 at 390 — noted",
+    "hasMenu": true,
+    "heroH1": "Dellarocco's",
+    "images": 31,
+    "imagesLoaded": 31,
+    "navItems": 4,
+    "overflowNote": "Horizontal overflow 590px at 390 (0 at 1440) — anomaly, needs re-check; NOT claimed as a broken site",
+    "status": "VERIFIED — rendered 1440 + 390, 11 Des 2026",
+    "verifiedViewport": "1440 + 390 widths, Playwright/Chromium 11 Des 2026 (rerun6, 15:50 WIB); screenshots in workspace/ades-phase4b3/renders6/ — binary upload to data/patterns/renders/ pending"
+  },
+  "name": "brooklyn-neapolitan-pizza-hero",
+  "prevents": "A pizza-place page that never says where it is or what style it cooks — the visitor cannot tell it from any other pizza page.",
+  "renders": {
+    "1440": "data/patterns/renders/dellaroccos-pizza-1440.png — captured 11 Des 2026 (Playwright/Chromium rerun6, workspace/ades-phase4b3/renders6/); binary upload pending",
+    "390": "data/patterns/renders/dellaroccos-pizza-390.png — captured 11 Des 2026 (Playwright/Chromium rerun6, workspace/ades-phase4b3/renders6/); binary upload pending"
+  },
+  "sourceSite": "Dellarocco's of Brooklyn — Brooklyn Heights, New York, USA",
+  "sourceUrl": "https://dellaroccospizza.com/",
+  "what": "A Neapolitan pizza place in Brooklyn Heights whose homepage leads with the name and the origin (Brooklyn, Neapolitan) and a menu door; 31 images, all loaded at both widths.",
+  "whenNotToUse": "Do not claim a style or a neighbourhood the kitchen does not own — the pattern is the origin claim, and it must be true.",
+  "whenToUse": "A pizza/food place with a real origin claim: lead with the name, the place and the style, then the menu — the visitor decides by origin first.",
+  "requiresResources": []
+}

@@ -1,1 +1,39 @@
-{"measurements":{"box1440":{"hPx":23,"wPx":1180,"xPx":130,"yPx":1069},"box390":{"hPx":23,"wPx":350,"xPx":20,"yPx":1420},"endpoints":["Rp35.000 · Beard Trim (cheapest)","Full Package · Rp120.000 (most complete)"],"midLabel":"Rentang harga layanan","status":"VERIFIED — rendered 1440 + 390, 11 Des 2026 (Fase 5 render run, render5.json + probe5d; screenshots in workspace/ades-phase5/renders/ — binary upload to data/patterns/renders/ pending)","trackWidthPx":{"1440":788,"390":171},"verifiedViewport":"1440 + 390 widths, Playwright/Chromium 11 Des 2026 (render5, 19:01 WIB + probe5d); screenshots arunika-1440.png / arunika-390.png"},"name":"dimensional-price-range-annotation","prevents":"Price-range blindness — a visitor who sees four cards cannot tell the cheapest from the most complete without reading every price; the dimension line gives the whole range in one glance, before the cards.","renders":{"1440":"data/patterns/renders/dimensional-price-range-annotation-1440.png — captured 11 Des 2026 (Playwright/Chromium render5, workspace/ades-phase5/renders/); binary upload pending","390":"data/patterns/renders/dimensional-price-range-annotation-390.png — captured 11 Des 2026 (Playwright/Chromium render5, workspace/ades-phase5/renders/); binary upload pending"},"sourceSite":"Arunika Barbershop — barbershop demo, Surabaya (operator-uploaded local HTML)","sourceUrl":"Local file: workspace/user/files/Arunika_Barbershop.html — SHA-256 40e6ff4b6ef01a61616e43505c35d9d6b679dd9ee308c50e32de05a0e592dd6c (no live URL)","what":"One dimension line, drawn like a technical drawing, spanning the price range in the services section: a horizontal track with upright ticks at both ends, 'Rp35.000 · Beard Trim' on the left and 'Full Package · Rp120.000' on the right, 'Rentang harga layanan' at the middle. The whole range in one glance — the cheapest and the most complete, with everything between implied. Exactly one element, CSS only, aria-hidden (the prices are real content elsewhere, in the cards). On mobile the service names hide and only the prices + mid label show.","whenNotToUse":"Do not use when the range is meaningless (one service, or prices that depend on inspection); do not draw more than one dimension line per page — a second one is decoration, not orientation; do not put facts only in the annotation (it is aria-hidden).","whenToUse":"When a service list has a meaningful price range (cheapest → most complete) and the visitor benefits from seeing the span before reading the cards. One line, two endpoints, one mid label — nothing more."}
+{
+  "measurements": {
+    "box1440": {
+      "hPx": 23,
+      "wPx": 1180,
+      "xPx": 130,
+      "yPx": 1069
+    },
+    "box390": {
+      "hPx": 23,
+      "wPx": 350,
+      "xPx": 20,
+      "yPx": 1420
+    },
+    "endpoints": [
+      "Rp35.000 · Beard Trim (cheapest)",
+      "Full Package · Rp120.000 (most complete)"
+    ],
+    "midLabel": "Rentang harga layanan",
+    "status": "VERIFIED — rendered 1440 + 390, 11 Des 2026 (Fase 5 render run, render5.json + probe5d; screenshots in workspace/ades-phase5/renders/ — binary upload to data/patterns/renders/ pending)",
+    "trackWidthPx": {
+      "1440": 788,
+      "390": 171
+    },
+    "verifiedViewport": "1440 + 390 widths, Playwright/Chromium 11 Des 2026 (render5, 19:01 WIB + probe5d); screenshots arunika-1440.png / arunika-390.png"
+  },
+  "name": "dimensional-price-range-annotation",
+  "prevents": "Price-range blindness — a visitor who sees four cards cannot tell the cheapest from the most complete without reading every price; the dimension line gives the whole range in one glance, before the cards.",
+  "renders": {
+    "1440": "data/patterns/renders/dimensional-price-range-annotation-1440.png — captured 11 Des 2026 (Playwright/Chromium render5, workspace/ades-phase5/renders/); binary upload pending",
+    "390": "data/patterns/renders/dimensional-price-range-annotation-390.png — captured 11 Des 2026 (Playwright/Chromium render5, workspace/ades-phase5/renders/); binary upload pending"
+  },
+  "sourceSite": "Arunika Barbershop — barbershop demo, Surabaya (operator-uploaded local HTML)",
+  "sourceUrl": "Local file: workspace/user/files/Arunika_Barbershop.html — SHA-256 40e6ff4b6ef01a61616e43505c35d9d6b679dd9ee308c50e32de05a0e592dd6c (no live URL)",
+  "what": "One dimension line, drawn like a technical drawing, spanning the price range in the services section: a horizontal track with upright ticks at both ends, 'Rp35.000 · Beard Trim' on the left and 'Full Package · Rp120.000' on the right, 'Rentang harga layanan' at the middle. The whole range in one glance — the cheapest and the most complete, with everything between implied. Exactly one element, CSS only, aria-hidden (the prices are real content elsewhere, in the cards). On mobile the service names hide and only the prices + mid label show.",
+  "whenNotToUse": "Do not use when the range is meaningless (one service, or prices that depend on inspection); do not draw more than one dimension line per page — a second one is decoration, not orientation; do not put facts only in the annotation (it is aria-hidden).",
+  "whenToUse": "When a service list has a meaningful price range (cheapest → most complete) and the visitor benefits from seeing the span before reading the cards. One line, two endpoints, one mid label — nothing more.",
+  "requiresResources": []
+}

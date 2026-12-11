@@ -1,1 +1,28 @@
-{"measurements":{"h1FontSizePx1440":68.8,"h1FontWeight":900,"h1HeightPx":211,"h1LetterSpacingPx":-1.03,"h1LineHeightPx":70.18,"h1LinesRangeConfirmed":true,"h1Text":"POTONG RAPI. / TANPA ANTRE. / HARGA JELAS.","h1TextTransform":"uppercase","h1VisualLines":3,"heroHeightPx":761,"highlight":"third line amber + amber underline","status":"VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots"},"name":"hero-promise-h1","prevents":"verdict #11 — an H1 that is bigger in pixels but quieter (Senja v2.2: 84px/700 sentence-case mood line 'Potong rapi, pulang senja.' lost to Arunika's 68.8px/900 promises); verdict #13 — H1 wrapping to 6 lines","renders":{"1440":"data/patterns/renders/hero-promise-h1-1440.png","390":"data/patterns/renders/hero-promise-h1-390.png"},"sourceSite":"Arunika Barbershop (comparator file, shown by Aman 2026-12-02)","sourceUrl":"local file: ~/workspace/user/files/Arunika_Barbershop.html","what":"The H1 is three promises, one per visual line, each a verb + a result: 'POTONG RAPI. / TANPA ANTRE. / HARGA JELAS.' The third line is amber with an amber underline, so the eye lands on the promise that removes the last objection (price). The hero is built around the H1: the pill sits above it, the sub explains it, the CTAs act on it, the stats prove it. Nothing in the hero is bigger than the H1 except the photo, and the photo shows the work the H1 promises.","whenNotToUse":"Do not use a mood line, a slogan, or a time as the H1. Do not let the H1 wrap past 3 visual lines at 1440, or past 4 at 390.","whenToUse":"Every hero. The H1 must be promises a visitor can check (rapi / tanpa antre / harga jelas), one per line, maximum 3 lines, weight 800+."}
+{
+  "measurements": {
+    "h1FontSizePx1440": 68.8,
+    "h1FontWeight": 900,
+    "h1HeightPx": 211,
+    "h1LetterSpacingPx": -1.03,
+    "h1LineHeightPx": 70.18,
+    "h1LinesRangeConfirmed": true,
+    "h1Text": "POTONG RAPI. / TANPA ANTRE. / HARGA JELAS.",
+    "h1TextTransform": "uppercase",
+    "h1VisualLines": 3,
+    "heroHeightPx": 761,
+    "highlight": "third line amber + amber underline",
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots"
+  },
+  "name": "hero-promise-h1",
+  "prevents": "verdict #11 — an H1 that is bigger in pixels but quieter (Senja v2.2: 84px/700 sentence-case mood line 'Potong rapi, pulang senja.' lost to Arunika's 68.8px/900 promises); verdict #13 — H1 wrapping to 6 lines",
+  "renders": {
+    "1440": "data/patterns/renders/hero-promise-h1-1440.png",
+    "390": "data/patterns/renders/hero-promise-h1-390.png"
+  },
+  "sourceSite": "Arunika Barbershop (comparator file, shown by Aman 2026-12-02)",
+  "sourceUrl": "local file: ~/workspace/user/files/Arunika_Barbershop.html",
+  "what": "The H1 is three promises, one per visual line, each a verb + a result: 'POTONG RAPI. / TANPA ANTRE. / HARGA JELAS.' The third line is amber with an amber underline, so the eye lands on the promise that removes the last objection (price). The hero is built around the H1: the pill sits above it, the sub explains it, the CTAs act on it, the stats prove it. Nothing in the hero is bigger than the H1 except the photo, and the photo shows the work the H1 promises.",
+  "whenNotToUse": "Do not use a mood line, a slogan, or a time as the H1. Do not let the H1 wrap past 3 visual lines at 1440, or past 4 at 390.",
+  "whenToUse": "Every hero. The H1 must be promises a visitor can check (rapi / tanpa antre / harga jelas), one per line, maximum 3 lines, weight 800+.",
+  "requiresResources": []
+}

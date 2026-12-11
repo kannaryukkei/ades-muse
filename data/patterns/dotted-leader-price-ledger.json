@@ -1,1 +1,30 @@
-{"measurements":{"columns":["Roti (dipanggang pagi)","Kopi (diseduh di toko)"],"dottedLeaderRows":12,"dottedLeaderRowsMethod":"elements with border-bottom dotted/dashed, width > 50px, counted from the live DOM","heroEtalasePricesMatchLedger":true,"priceExamples":["Sourdough — fermentasi alami, kulit renyah, isi lembut ...... Rp45.000 /loaf","Croissant mentega — berlapis, renyah di luar, lembut di dalam ...... Rp22.000","Kopi tubruk — kopi hitam pekat cara lama ...... Rp15.000"],"rowStructure":"name (bold) + one-line description, dotted leader, price (bold, right)","status":"VERIFIED — rendered locally in Chromium 2026-12-02, rows counted from the live DOM and seen in the screenshots"},"name":"dotted-leader-price-ledger","prevents":"verdict #6 — section headers and section rhythm lose to the benchmark (Simplified won on copywriting, headers, layout and rhythm); verdict #11 — price board with a large empty field between rows (Senja v2.2 services section 1,021px for 5 price rows)","renders":{"1440":"data/patterns/renders/dotted-leader-price-ledger-1440.png","390":"data/patterns/renders/dotted-leader-price-ledger-390.png"},"sourceSite":"Simplified benchmark build, Kedai Roti Arunika (ades-three-repo-audit)","sourceUrl":"local file: ~/workspace/ades-three-repo-audit/benchmark/simplified/index.html","what":"The price list is a ledger, not a board: 12 rows in two columns (Roti / Kopi), each row a name in bold, a one-line sensory description, a dotted leader, and the price in bold on the right — 'Sourdough — fermentasi alami, kulit renyah, isi lembut ...... Rp45.000 /loaf'. The dotted leader is the visual device: it ties name to price across the gap so the eye reads price-with-name, and the prices in the ledger match the prices on the hero etalase cards exactly. The section head is numbered ('01 Papan harga hari ini'), which is part of the rhythm the owner praised in verdict #6.","whenNotToUse":"Do not use a price board with big empty gaps between rows, and do not let hero prices and ledger prices disagree.","whenToUse":"Any price list with 4+ items. Dotted leaders, one-line descriptions per item, two columns max, hero prices identical to ledger prices."}
+{
+  "measurements": {
+    "columns": [
+      "Roti (dipanggang pagi)",
+      "Kopi (diseduh di toko)"
+    ],
+    "dottedLeaderRows": 12,
+    "dottedLeaderRowsMethod": "elements with border-bottom dotted/dashed, width > 50px, counted from the live DOM",
+    "heroEtalasePricesMatchLedger": true,
+    "priceExamples": [
+      "Sourdough — fermentasi alami, kulit renyah, isi lembut ...... Rp45.000 /loaf",
+      "Croissant mentega — berlapis, renyah di luar, lembut di dalam ...... Rp22.000",
+      "Kopi tubruk — kopi hitam pekat cara lama ...... Rp15.000"
+    ],
+    "rowStructure": "name (bold) + one-line description, dotted leader, price (bold, right)",
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, rows counted from the live DOM and seen in the screenshots"
+  },
+  "name": "dotted-leader-price-ledger",
+  "prevents": "verdict #6 — section headers and section rhythm lose to the benchmark (Simplified won on copywriting, headers, layout and rhythm); verdict #11 — price board with a large empty field between rows (Senja v2.2 services section 1,021px for 5 price rows)",
+  "renders": {
+    "1440": "data/patterns/renders/dotted-leader-price-ledger-1440.png",
+    "390": "data/patterns/renders/dotted-leader-price-ledger-390.png"
+  },
+  "sourceSite": "Simplified benchmark build, Kedai Roti Arunika (ades-three-repo-audit)",
+  "sourceUrl": "local file: ~/workspace/ades-three-repo-audit/benchmark/simplified/index.html",
+  "what": "The price list is a ledger, not a board: 12 rows in two columns (Roti / Kopi), each row a name in bold, a one-line sensory description, a dotted leader, and the price in bold on the right — 'Sourdough — fermentasi alami, kulit renyah, isi lembut ...... Rp45.000 /loaf'. The dotted leader is the visual device: it ties name to price across the gap so the eye reads price-with-name, and the prices in the ledger match the prices on the hero etalase cards exactly. The section head is numbered ('01 Papan harga hari ini'), which is part of the rhythm the owner praised in verdict #6.",
+  "whenNotToUse": "Do not use a price board with big empty gaps between rows, and do not let hero prices and ledger prices disagree.",
+  "whenToUse": "Any price list with 4+ items. Dotted leaders, one-line descriptions per item, two columns max, hero prices identical to ledger prices.",
+  "requiresResources": []
+}

@@ -1,1 +1,33 @@
-{"measurements": {"address": "Unit 1, 5 Mentmore Terrace, London E8 3PN", "deliveryBoxes": 3, "deliveryPrice": "£10–£20 by postcode", "hours": "Mon–Fri 9am–5pm, Sat 9am–1pm", "images": 4, "namedBouquets": 9, "phone": "+44 (0) 207 739 1521", "sizeTiers": {"deluxe": "£221", "large": "£156", "medium": "£126", "small": "£96"}, "soldOutBouquets": 1, "status": "VERIFIED — rendered desktop 1920px, 11 Des 2026; mobile 390 pending", "testimonials": 6, "verifiedViewport": "desktop 1920x959, live browser 11 Des 2026; mobile 390 pending"}, "name": "delivery-promise-trio-plus-size-ladder", "prevents": "A delivery page that says 'fast delivery' with no cut-off, no coverage and no price — the buyer cannot tell whether their postcode, their day, their budget are covered.", "renders": {"1440": "data/patterns/renders/delivery-promise-trio-plus-size-ladder-1920.png — OWED, screenshot captured desktop 1920px 11 Des 2026 (browser-task snapshot e096f905 look.0.jpg; binary upload pending)", "390": "NOT CAPTURED — mobile 390 render pending"}, "sourceSite": "Grace & Thorn — London, UK", "sourceUrl": "https://graceandthorn.com/", "what": "Same-day delivery explained as three boxes — Cut-off (order by cut-off for same-day dispatch), Coverage (which Central London postcodes), Method (courier + partners, £10–£20 by postcode) — above a size ladder for the same bouquet (Small £96 / Medium £126 / Large £156 / Deluxe £221) and six testimonials, including one long-form wedding story that names exactly what was ordered and how it arrived.", "whenNotToUse": "Do not promise same-day delivery without a visible cut-off time, and do not list postcodes you do not cover — the trio only works if all three boxes are true.", "whenToUse": "A delivery business where speed and coverage are the objection: state cut-off, coverage and method in three boxes before the catalogue, and sell the same product in named sizes so the buyer chooses a size, not a product."}
+{
+  "measurements": {
+    "address": "Unit 1, 5 Mentmore Terrace, London E8 3PN",
+    "deliveryBoxes": 3,
+    "deliveryPrice": "£10–£20 by postcode",
+    "hours": "Mon–Fri 9am–5pm, Sat 9am–1pm",
+    "images": 4,
+    "namedBouquets": 9,
+    "phone": "+44 (0) 207 739 1521",
+    "sizeTiers": {
+      "deluxe": "£221",
+      "large": "£156",
+      "medium": "£126",
+      "small": "£96"
+    },
+    "soldOutBouquets": 1,
+    "status": "VERIFIED — rendered desktop 1920px, 11 Des 2026; mobile 390 pending",
+    "testimonials": 6,
+    "verifiedViewport": "desktop 1920x959, live browser 11 Des 2026; mobile 390 pending"
+  },
+  "name": "delivery-promise-trio-plus-size-ladder",
+  "prevents": "A delivery page that says 'fast delivery' with no cut-off, no coverage and no price — the buyer cannot tell whether their postcode, their day, their budget are covered.",
+  "renders": {
+    "1440": "data/patterns/renders/delivery-promise-trio-plus-size-ladder-1920.png — OWED, screenshot captured desktop 1920px 11 Des 2026 (browser-task snapshot e096f905 look.0.jpg; binary upload pending)",
+    "390": "NOT CAPTURED — mobile 390 render pending"
+  },
+  "sourceSite": "Grace & Thorn — London, UK",
+  "sourceUrl": "https://graceandthorn.com/",
+  "what": "Same-day delivery explained as three boxes — Cut-off (order by cut-off for same-day dispatch), Coverage (which Central London postcodes), Method (courier + partners, £10–£20 by postcode) — above a size ladder for the same bouquet (Small £96 / Medium £126 / Large £156 / Deluxe £221) and six testimonials, including one long-form wedding story that names exactly what was ordered and how it arrived.",
+  "whenNotToUse": "Do not promise same-day delivery without a visible cut-off time, and do not list postcodes you do not cover — the trio only works if all three boxes are true.",
+  "whenToUse": "A delivery business where speed and coverage are the objection: state cut-off, coverage and method in three boxes before the catalogue, and sell the same product in named sizes so the buyer chooses a size, not a product.",
+  "requiresResources": []
+}

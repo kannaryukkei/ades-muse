@@ -1,1 +1,27 @@
-{"measurements": {"address": "8 Rue du Cherche-Midi, Paris 6th", "founded": 1932, "heroVideo": 1, "images": 16, "instagramImages": 6, "openDiscrepancy": "1440+390 run counted 35 <img> tags vs record images 16 — counting method differs (all <img> tags vs product images); unresolved, do not treat 35 as the record value", "pricesShown": 4, "productsInRow": 5, "soldOutLabelsInRow": 3, "status": "VERIFIED — rendered desktop 1920px + 1440/390, 11 Des 2026; fully-verified status HELD — open count discrepancy, see measurements.openDiscrepancy", "verifiedViewport": "desktop 1920x959 live browser + 1440/390 Playwright/Chromium, 11 Des 2026; screenshots in workspace/ades-phase4b3/renders/ — binary upload to data/patterns/renders/ pending"}, "name": "heritage-story-plus-live-stock-row", "prevents": "A shop that hides unavailable products and a heritage business that never says how old it is — the visitor gets neither the proof of demand nor the proof of endurance.", "renders": {"1440": "data/patterns/renders/heritage-story-plus-live-stock-row-1440.png — captured 11 Des 2026 (Playwright/Chromium, workspace/ades-phase4b3/renders/); binary upload pending", "390": "data/patterns/renders/heritage-story-plus-live-stock-row-390.png — captured 11 Des 2026 (Playwright/Chromium, workspace/ades-phase4b3/renders/); binary upload pending"}, "sourceSite": "Poilâne — Paris, France", "sourceUrl": "https://www.poilane.com/en/pages/home", "what": "A homepage that pairs a heritage story ('A FAMILY BUSINESS SINCE 1932', founded by Pierre Poilâne, third generation Apollonia) and a craft section (savoir-faire, the hand gestures, one machine only) with an 'OUT OF THE OVEN' product row that shows real availability — prices next to 'Sold out' labels instead of hiding unavailable products. A book ('Nourrir' by Apollonia Poilâne) and a newsletter close the page.", "whenNotToUse": "Do not show 'Sold out' on everything — if most of the row is unavailable, the page advertises absence. Do not claim a founding year or a generation you cannot source.", "whenToUse": "A heritage food/craft business: lead with the founding year and the craft, then show the current products with honest stock states — sold-out labels are proof of demand, not a defect to hide."}
+{
+  "measurements": {
+    "address": "8 Rue du Cherche-Midi, Paris 6th",
+    "founded": 1932,
+    "heroVideo": 1,
+    "images": 16,
+    "instagramImages": 6,
+    "openDiscrepancy": "1440+390 run counted 35 <img> tags vs record images 16 — counting method differs (all <img> tags vs product images); unresolved, do not treat 35 as the record value",
+    "pricesShown": 4,
+    "productsInRow": 5,
+    "soldOutLabelsInRow": 3,
+    "status": "VERIFIED — rendered desktop 1920px + 1440/390, 11 Des 2026; fully-verified status HELD — open count discrepancy, see measurements.openDiscrepancy",
+    "verifiedViewport": "desktop 1920x959 live browser + 1440/390 Playwright/Chromium, 11 Des 2026; screenshots in workspace/ades-phase4b3/renders/ — binary upload to data/patterns/renders/ pending"
+  },
+  "name": "heritage-story-plus-live-stock-row",
+  "prevents": "A shop that hides unavailable products and a heritage business that never says how old it is — the visitor gets neither the proof of demand nor the proof of endurance.",
+  "renders": {
+    "1440": "data/patterns/renders/heritage-story-plus-live-stock-row-1440.png — captured 11 Des 2026 (Playwright/Chromium, workspace/ades-phase4b3/renders/); binary upload pending",
+    "390": "data/patterns/renders/heritage-story-plus-live-stock-row-390.png — captured 11 Des 2026 (Playwright/Chromium, workspace/ades-phase4b3/renders/); binary upload pending"
+  },
+  "sourceSite": "Poilâne — Paris, France",
+  "sourceUrl": "https://www.poilane.com/en/pages/home",
+  "what": "A homepage that pairs a heritage story ('A FAMILY BUSINESS SINCE 1932', founded by Pierre Poilâne, third generation Apollonia) and a craft section (savoir-faire, the hand gestures, one machine only) with an 'OUT OF THE OVEN' product row that shows real availability — prices next to 'Sold out' labels instead of hiding unavailable products. A book ('Nourrir' by Apollonia Poilâne) and a newsletter close the page.",
+  "whenNotToUse": "Do not show 'Sold out' on everything — if most of the row is unavailable, the page advertises absence. Do not claim a founding year or a generation you cannot source.",
+  "whenToUse": "A heritage food/craft business: lead with the founding year and the craft, then show the current products with honest stock states — sold-out labels are proof of demand, not a defect to hide.",
+  "requiresResources": []
+}

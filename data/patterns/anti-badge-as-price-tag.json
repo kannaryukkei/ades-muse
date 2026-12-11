@@ -1,1 +1,21 @@
-{"measurements":{"badgePosition":"chip in the hero panel, below the hero CTAs","badgeText":"PAKET SENJA · Rp95.000 — potong + cuci + cukur + styling · 60 menit","heroHeightPx":877,"priceRepeatedElsewhere":"the same Rp95.000 price is on the price board and in the marquee","status":"VERIFIED — rendered locally in Chromium 2026-12-02, seen in the screenshots"},"name":"anti-badge-as-price-tag","prevents":"verdict #13 point 5 — badge is a price tag in the panel, it repeats the price instead of adding proof","renders":{"1440":"data/patterns/renders/anti-badge-as-price-tag-1440.png","390":"data/patterns/renders/anti-badge-as-price-tag-390.png"},"sourceSite":"Pangkas Senja v2.3 round 2 (owner verdict #13, ≤5/10) — ANTI-pattern","sourceUrl":"local file: ~/workspace/goals/ades-muse-10-10-system-build/files/barbershop-rematch-v23-r2/site/index.html","what":"ANTI-PATTERN. The hero badge chip reads 'PAKET SENJA · Rp95.000 — potong + cuci + cukur + styling · 60 menit'. It repeats a price the visitor already sees on the price board and in the marquee, and adds no proof. A badge on the hero must add something the page does not already say — a guarantee, a readiness state, a named fact. Compare Arunika: its floating badge sits on the photo and says 'Kursi selalu siap di jam booking / Tidak perlu menunggu giliran walk-in' — proof, not price.","whenNotToUse":"Never put a price in the hero badge. Never repeat in the badge what the price board already states.","whenToUse":"Never. This record exists so the builder checks: does the badge say something new and checkable? If it restates a price, delete it."}
+{
+  "measurements": {
+    "badgePosition": "chip in the hero panel, below the hero CTAs",
+    "badgeText": "PAKET SENJA · Rp95.000 — potong + cuci + cukur + styling · 60 menit",
+    "heroHeightPx": 877,
+    "priceRepeatedElsewhere": "the same Rp95.000 price is on the price board and in the marquee",
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, seen in the screenshots"
+  },
+  "name": "anti-badge-as-price-tag",
+  "prevents": "verdict #13 point 5 — badge is a price tag in the panel, it repeats the price instead of adding proof",
+  "renders": {
+    "1440": "data/patterns/renders/anti-badge-as-price-tag-1440.png",
+    "390": "data/patterns/renders/anti-badge-as-price-tag-390.png"
+  },
+  "sourceSite": "Pangkas Senja v2.3 round 2 (owner verdict #13, ≤5/10) — ANTI-pattern",
+  "sourceUrl": "local file: ~/workspace/goals/ades-muse-10-10-system-build/files/barbershop-rematch-v23-r2/site/index.html",
+  "what": "ANTI-PATTERN. The hero badge chip reads 'PAKET SENJA · Rp95.000 — potong + cuci + cukur + styling · 60 menit'. It repeats a price the visitor already sees on the price board and in the marquee, and adds no proof. A badge on the hero must add something the page does not already say — a guarantee, a readiness state, a named fact. Compare Arunika: its floating badge sits on the photo and says 'Kursi selalu siap di jam booking / Tidak perlu menunggu giliran walk-in' — proof, not price.",
+  "whenNotToUse": "Never put a price in the hero badge. Never repeat in the badge what the price board already states.",
+  "whenToUse": "Never. This record exists so the builder checks: does the badge say something new and checkable? If it restates a price, delete it.",
+  "requiresResources": []
+}

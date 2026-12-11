@@ -41,5 +41,8 @@
   "sourceUrl": "local file: test/fixtures/v25-motion-demo/index.html (whole page); Pangkas Senja v41: operator-supplied local HTML (2026-12-04; source-inspected, not render-verified)",
   "what": "Lenis 1.3.30 smooth scroll over the whole page, wired into GSAP's ticker so ScrollTrigger stays in sync (one rAF loop, no second clock). Measured: an animated scrollTo(600, 1.0s) produces 10 distinct scrollY steps in 100ms sampling (0 → 317 → 460 → … → 600), monotonic, landing exactly on 600; a 50ms-sampled scrollTo(800, 1.2s) gives 7 distinct steps (0 → 349 → 546 → 655 → 689 → 758 → 800). That ramp — not a jump — is the pattern. Disabled under prefers-reduced-motion (measured) and on touch (code path, not verified on a real device). Pangkas Senja v41 retains Lenis and wires it into the GSAP ticker, while routing in-page anchors through Lenis. This is one integrated use case, not a reason to require Lenis in every desktop build; source inspection only in this audit.",
   "whenNotToUse": "Do not use on touch/coarse-pointer devices or under prefers-reduced-motion; do not replace ScrollTrigger scrub with Lenis; ensure anchor links and focus navigation remain correct. If the design does not benefit materially, keep native scrolling and avoid the dependency.",
-  "whenToUse": "Conditional desktop enhancement when a project has scroll choreography that materially benefits from interpolation and anchor-link behavior is integrated correctly. Native browser scroll is the default. Do not add Lenis solely to make a page feel premium."
+  "whenToUse": "Conditional desktop enhancement when a project has scroll choreography that materially benefits from interpolation and anchor-link behavior is integrated correctly. Native browser scroll is the default. Do not add Lenis solely to make a page feel premium.",
+  "requiresResources": [
+    "lenis"
+  ]
 }

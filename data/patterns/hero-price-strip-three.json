@@ -1,1 +1,29 @@
-{"measurements":{"h1FontSizePx1440":57.6,"h1Lines":2,"h1Text":"Roti segar keluar dari oven setiap pagi.","h1Weight":700,"heroIllustrationCaption":"Ilustrasi (SVG): matahari pagi di atas kedai Arunika, Jl. Braga. Bukan foto asli.","livePill":"Buka sekarang — tutup 18.00 (green pill)","priceStripItems":["Rp45.000 /loaf — Sourdough","Rp22.000 — Croissant mentega","Rp20.000 — Kopi susu"],"priceStripPosition":"directly under the H1 sub, between two ruled lines","status":"VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots"},"name":"hero-price-strip-three","prevents":"verdict #9 — a weak hero loses even to a contradictory form (Advanced beat Core on the hero); verdict #5 — hero, layout, palette, illustration and overall experience win by far","renders":{"1440":"data/patterns/renders/hero-price-strip-three-1440.png","390":"data/patterns/renders/hero-price-strip-three-390.png"},"sourceSite":"Advanced benchmark build, Kedai Roti Arunika (ades-three-repo-audit)","sourceUrl":"local file: ~/workspace/ades-three-repo-audit/benchmark/advanced/index.html","what":"Three prices with names sit directly under the H1 sub, between two ruled lines: 'Rp45.000 /loaf — Sourdough / Rp22.000 — Croissant mentega / Rp20.000 — Kopi susu', followed by a green live pill ('Buka sekarang — tutup 18.00') and the CTAs. The visitor learns the price of the three things that matter before scrolling. The hero illustration is an SVG sunrise shopfront — and it is captioned honestly as an illustration ('Ilustrasi (SVG): matahari pagi di atas kedai Arunika, Jl. Braga. Bukan foto asli.'), so the honest caption is part of the pattern too. This is the strongest hero of the three benchmarks (verdicts #5 and #9), and its strength is the price strip, not the illustration.","whenNotToUse":"Do not put prices only in a ledger below the fold, and do not caption an illustration as if it were a photo.","whenToUse":"Any hero where the visitor's first question is price. Three named prices with the H1, ruled off above and below, plus a live open/closed pill."}
+{
+  "measurements": {
+    "h1FontSizePx1440": 57.6,
+    "h1Lines": 2,
+    "h1Text": "Roti segar keluar dari oven setiap pagi.",
+    "h1Weight": 700,
+    "heroIllustrationCaption": "Ilustrasi (SVG): matahari pagi di atas kedai Arunika, Jl. Braga. Bukan foto asli.",
+    "livePill": "Buka sekarang — tutup 18.00 (green pill)",
+    "priceStripItems": [
+      "Rp45.000 /loaf — Sourdough",
+      "Rp22.000 — Croissant mentega",
+      "Rp20.000 — Kopi susu"
+    ],
+    "priceStripPosition": "directly under the H1 sub, between two ruled lines",
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots"
+  },
+  "name": "hero-price-strip-three",
+  "prevents": "verdict #9 — a weak hero loses even to a contradictory form (Advanced beat Core on the hero); verdict #5 — hero, layout, palette, illustration and overall experience win by far",
+  "renders": {
+    "1440": "data/patterns/renders/hero-price-strip-three-1440.png",
+    "390": "data/patterns/renders/hero-price-strip-three-390.png"
+  },
+  "sourceSite": "Advanced benchmark build, Kedai Roti Arunika (ades-three-repo-audit)",
+  "sourceUrl": "local file: ~/workspace/ades-three-repo-audit/benchmark/advanced/index.html",
+  "what": "Three prices with names sit directly under the H1 sub, between two ruled lines: 'Rp45.000 /loaf — Sourdough / Rp22.000 — Croissant mentega / Rp20.000 — Kopi susu', followed by a green live pill ('Buka sekarang — tutup 18.00') and the CTAs. The visitor learns the price of the three things that matter before scrolling. The hero illustration is an SVG sunrise shopfront — and it is captioned honestly as an illustration ('Ilustrasi (SVG): matahari pagi di atas kedai Arunika, Jl. Braga. Bukan foto asli.'), so the honest caption is part of the pattern too. This is the strongest hero of the three benchmarks (verdicts #5 and #9), and its strength is the price strip, not the illustration.",
+  "whenNotToUse": "Do not put prices only in a ledger below the fold, and do not caption an illustration as if it were a photo.",
+  "whenToUse": "Any hero where the visitor's first question is price. Three named prices with the H1, ruled off above and below, plus a live open/closed pill.",
+  "requiresResources": []
+}
