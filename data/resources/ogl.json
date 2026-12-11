@@ -38,5 +38,11 @@
   "lever": "3d",
   "role": "reserve",
   "leverEvidence": "Pola shader plane di data/patterns/ogl-shader-signature.json (membutuhkan ogl-shader-signature); TIDAK ADA renderer OGL di compiler (grep ogl di compile.mjs hanya komentar).",
-  "roleReason": "Kalah dari threejs: nyaris mati suri (komit terakhir Apr 2025, skor 3), tanpa renderer; cadangan bila threejs diganti DAN renderer ditulis."
+  "roleReason": "Kalah dari threejs: nyaris mati suri (komit terakhir Apr 2025, skor 3), tanpa renderer; cadangan bila threejs diganti DAN renderer ditulis.",
+  "subLever": [
+    "motion.scene-3d"
+  ],
+  "subLeverReason": {
+    "motion.scene-3d": "CADANGAN — pola ogl-shader-signature ada di data/patterns, tapi compiler tak punya renderer OGL dan OGL tak di-vendor; repo nyaris mati suri (komit terakhir 2025-04-13)."
+  }
 }
