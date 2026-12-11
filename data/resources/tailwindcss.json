@@ -1,0 +1,18 @@
+{
+  "name": "tailwindcss",
+  "displayName": "Tailwind CSS",
+  "repo": "tailwindlabs/tailwindcss",
+  "url": "https://github.com/tailwindlabs/tailwindcss",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "pattern",
+  "use": "Design Tokens — pola styling utility-first: token warna, spacing, dan radius yang konsisten di semua komponen halaman.",
+  "arunikaState": "pola dipakai",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": ""
+}
