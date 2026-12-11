@@ -23,5 +23,19 @@
     "contribution": "Tipografi display + body sesuai kontrak (type.families).",
     "output": "<link> fonts.googleapis di <head>, dari external.dependencies kontrak.",
     "evidence": "src/compiler/compile.mjs externalDepsHead() — URL di-emit apa adanya, wajib dideklarasi di kontrak."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-11",
+    "lastRelease": null,
+    "stars": 20886,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/google/fonts/blob/main/ofl/archivo/OFL.txt",
+    "verdictReason": "Repo aktif dan OFL-1.1 per keluarga terverifikasi untuk Archivo; lisensi repo-level memang tidak ada menurut desain Google Fonts."
+  },
+  "category": "Font",
+  "champion": true,
+  "championReason": "skor 5, OFL-1.1 per keluarga; satu-satunya sumber font"
 }
