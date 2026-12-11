@@ -1,0 +1,18 @@
+{
+  "name": "motion",
+  "displayName": "Motion",
+  "repo": "motiondivision/motion",
+  "url": "https://github.com/motiondivision/motion",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/motiondivision/motion/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "pattern",
+  "use": "Spring Reveal & Stagger — easing gaya spring dan stagger reveal antar-kartu yang terasa pada kartu dan section (langkah stagger-nya kini diperhalus jadi 80ms mengikuti pola emilkowalski/skills di batch §13). Ini POLA Motion, bukan library Motion yang diimpor — implementasi yang benar-benar jalan tetap CSS + IntersectionObserver, dengan easing GSAP sebagai acuan.",
+  "arunikaState": "pola dipakai",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": ""
+}
