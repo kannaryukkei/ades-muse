@@ -49,11 +49,12 @@ node bin/ades.mjs validate <contract.json>
 The compiler never invents copy: anything the contract + content pack do not
 specify renders as a visible `TODO:` placeholder. The output is a scaffold
 starter, not a verified site — rendered QA (`qa-site`, `qa-commercial`) and a
-stranger test are still required before release. Known honest limit: the Roda
-Pagi contract itself does not pass `--validate` (one structural failure
-remains: the extra `colorRoles.signalElements` key — see `docs/compiler.md`).
-Its H1 is a declared mood line (`hero.copy.kind: "mood"` + `moodNote`,
-Fase 3C), not a false attestation.
+stranger test are still required before release. The Roda Pagi contract itself
+passes `--validate` since Fase 4A (the stray `colorRoles.signalElements` key
+was removed — see `docs/compiler.md`); note `ades build` does not copy
+`vendor/` or photos into the output dir, so a fresh-dir `--validate` run needs
+those staged first. Its H1 is a declared mood line (`hero.copy.kind: "mood"` +
+`moodNote`, Fase 3C), not a false attestation.
 
 ## The 7 steps
 

@@ -92,18 +92,27 @@ Exit code is 1 in both cases.
 
 ## Known honest limits
 
-- **The Roda Pagi contract does not pass `--validate`.** It fails on exactly
-  one structural check (the extra `colorRoles.signalElements` key). The
-  `hero.copy` gate is resolved since Fase 3C (2026-12-11): the H1 is a
-  DECLARED mood line (`hero.copy.kind: "mood"`, `promisesAttested: false` as
-  an explicit declaration, plus a `moodNote` saying why it is not a promise
+- **The Roda Pagi contract passes `--validate` since Fase 4A** (2026-12-11):
+  the last structural failure — the extra `colorRoles.signalElements` key —
+  was removed from the contract (schema hygiene; the key was never read by
+  the compiler, which hardcodes the six signal placements). The
+  `hero.copy` gate was already resolved in Fase 3C: the H1 is a DECLARED
+  mood line (`hero.copy.kind: "mood"`, `promisesAttested: false` as an
+  explicit declaration, plus a `moodNote` saying why it is not a promise
   and where the checkable claims live) — the old deliberate Fase 1 failure
   is gone because the gate itself was changed explicitly (schema v2.7 +
   repo validator + compiler gate), not because anything was attested
   falsely. A draft still cannot pass the copy gate: it declares no kind.
-  Removing the stray `signalElements` key is schema hygiene for Fase 3,
-  not a judgement call — it is left in place here so this document keeps
-  describing the golden contract as it actually is.
+  One staging caveat remains: `ades build` does not copy `vendor/` or the
+  photos into the output dir, so `--validate` on a fresh dir fails the
+  generated-site repo validator on `motion.files` / imagery existence
+  (the Fase 3C artefact). Stage `vendor/` + `assets/` into the output dir
+  first — or build into the example dir — and `--validate` exits 0
+  (structural 142/142, repo validator 394/394). Fase 4A also fixed a
+  dormant CLI bug on that path: `REPO_ROOT_HINT` in `bin/ades.mjs` pointed
+  one level above the repo root, so the repo validator could not be found
+  for contracts outside the repo tree (in-tree builds never hit the
+  fallback); it now points at the repo root.
 - **The contract under-specifies commercial copy.** Services, prices, hours,
   steps, FAQ and headlines live in the content pack, not in contract v2.7.
   Folding those fields into the contract schema (a v2.8 decision) is Fase 3
