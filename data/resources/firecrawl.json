@@ -1,0 +1,18 @@
+{
+  "name": "firecrawl",
+  "displayName": "Firecrawl",
+  "repo": "firecrawl/firecrawl",
+  "url": "https://github.com/firecrawl/firecrawl",
+  "license": "AGPL-3.0",
+  "licenseUrl": "https://github.com/firecrawl/firecrawl/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license di lokasi baru (firecrawl/firecrawl) — lokasi lama mendableai/firecrawl mengembalikan 301 Moved Permanently.",
+  "kind": "process-pattern",
+  "use": "Research Pattern — pola riset Playbook: situs referensi dibaca sebagai markdown bersih sebelum arah desain dipilih — dijalankan bersama pola inspect live Browser-Use saat QA. Core Firecrawl berlisensi AGPL-3.0, jadi yang dipakai metodenya saja, bukan kodenya.",
+  "arunikaState": "pola proses",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": "Repo PINDAH dari mendableai/firecrawl ke firecrawl/firecrawl — URL lama jangan dipakai lagi. AGPL-3.0: JANGAN salin kode core ke proyek klien; pakai metodenya atau API/MCP resminya saja."
+}
