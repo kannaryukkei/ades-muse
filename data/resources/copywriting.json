@@ -38,5 +38,15 @@
   "lever": "copy",
   "role": "advisor",
   "leverEvidence": "Skill coreyhaines31/marketingskills, Step 3 planned; kata-kata halaman berasal dari content/kontrak, skill hanya memandu penulisan — tidak ada fungsi emit copy.",
-  "roleReason": "Satu-satunya skill copywriting bernama persis; memandu kata, bukan me-render kata."
+  "roleReason": "Satu-satunya skill copywriting bernama persis; memandu kata, bukan me-render kata.",
+  "subLever": [
+    "copy.headline",
+    "copy.sub-copy",
+    "copy.cta-copy"
+  ],
+  "subLeverReason": {
+    "copy.headline": "PENASIHAT — conversion copywriting memandu penulisan headline; kata halaman berasal dari content/kontrak, tanpa emit copy.",
+    "copy.sub-copy": "PENASIHAT — skill yang sama memandu draf copy section halaman.",
+    "copy.cta-copy": "PENASIHAT — skill yang sama memandu draf copy CTA."
+  }
 }
