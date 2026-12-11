@@ -14,7 +14,7 @@
       },
       {
         "q": "Apakah semua 37 juara terbukti?",
-        "a": "Tidak semuanya — dan itulah gunanya halaman ini. Juara yang runtime-nya jalan atau prosesnya meninggalkan artefak tercatat TERBUKTI; yang tidak bisa dibuktikan tercatat GAGAL HARMONIS di PROOF_REPORT.md beserta alasannya."
+        "a": "Tidak semuanya — dan itulah gunanya halaman ini. Juara yang runtime-nya jalan atau prosesnya meninggalkan artefak tercatat TERBUKTI; yang tidak bisa dibuktikan tercatat GAGAL HARMONIS di halaman ini beserta alasannya."
       },
       {
         "q": "Kenapa ada juara yang gagal?",
@@ -22,7 +22,7 @@
       },
       {
         "q": "Di mana laporan lengkapnya?",
-        "a": "Di PROOF_REPORT.md (lokal, ~/workspace/ades-phase8/): tabel per juara dengan bukti, konflik dan resolusi, angka QA persis, dan screenshot. Laporan itu belum live dan belum di-push."
+        "a": "Tidak ada laporan terpisah yang diterbitkan — buktinya ada di halaman ini: dinding referensi tiap section dengan lisensi dan skor audit tiap juara, dan yang belum terbukti dicatat di 'Kenapa Ada Batas'."
       }
     ],
     "galleryIntro": "Tiga screenshot build ini sendiri — diambil Playwright 12 Des 2026 dari output build lokal, bukan dari situs lain.",
@@ -78,7 +78,7 @@
     "aestheticRisk": "Halaman yang membuktikan registry berisiko terasa seperti katalog — 37 kartu bisa terbaca sebagai daftar, bukan bukti. Mitigasi: kartu dikelompokkan dalam empat wall bertema (runtime, arah & kata, pemeriksa, proses), tiap kartu membawa bukti (lisensi + skor audit + tautan repo), dan section \"Batas Bukti\" menulis apa yang TIDAK terbukti. Risiko kedua: wordmark 300px bisa mendorong CTA mobile ke bawah fold — mitigasi: display min 72px dihitung agar CTA tetap dalam viewport 390x844, dan diukur (bukan diasumsikan) setelah build. Risiko ketiga: Space Grotesk wght maksimal 700 sementara gate menuntut displayWeight >= 800 — browser merender 700; dicatat jujur, bukan disembunyikan.",
     "feeling": "Tegas, jujur, bisa dicek — tidak ada janji yang tidak bisa dibuktikan. Monumental di hero (wordmark 300px), tenang dan berirama setelahnya karena Lenis.",
     "hardestConstraint": "Membuktikan 37 juara tanpa mengarang bukti apa pun: tiap juara harus berkontribusi nyata (runtime di halaman atau artefak proses di proof/) atau dicatat GAGAL HARMONIS. Plus: wordmark 300px tidak boleh mendorong CTA hero mobile keluar viewport pertama 390x844, dan footer 37 kredit harus muat di batas kata.",
-    "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari kontrak yang mendeklarasikan semua 37 juara. Empat wall menunjukkan juaranya; adegan 3D menunjukkan Three.js hidup; laporan PROOF_REPORT.md menunjukkan angka QA-nya.",
+    "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari kontrak yang mendeklarasikan semua 37 juara. Empat wall menunjukkan juaranya; adegan 3D menunjukkan Three.js hidup; yang belum terbukti ditulis di bagian \"Kenapa Ada Batas\".",
     "mustNotDo": "Jangan pernah menampilkan contoh internal sebagai klien berbayar atau testimoni; jangan mengarang harga, alamat, jam layanan, atau klaim tier business; jangan mendeklarasikan record pending (caveman, humanizer, dan 6 lainnya) atau yang ditolak (uiverse-galaxy); kategori Minimalisme tetap kosong — jangan paksakan juara.",
     "primaryAction": "Lihat 37 juara di bawah — tiap kartu menyebut kategori, lisensi, dan skor auditnya.",
     "signatureElement": "Bukti langsung: wordmark ADES 300px Space Grotesk + Lenis smooth scroll + empat wall \"Dibangun Dengan\" (37 juara, tiap kartu berikon Lucide) + adegan 3D Three.js live + screenshot build ini sendiri + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
@@ -170,7 +170,7 @@
     },
     {
       "title": "Yang gagal dicatat gagal",
-      "body": "Juara yang kontribusinya tidak bisa dibuktikan di build ini — misalnya video Hyperframes yang tooling-nya tidak jalan — tercatat GAGAL HARMONIS di PROOF_REPORT.md, bukan disembunyikan."
+      "body": "Juara yang kontribusinya tidak bisa dibuktikan di build ini — misalnya video Hyperframes yang tooling-nya tidak jalan — tercatat GAGAL HARMONIS di halaman ini, bukan disembunyikan."
     },
     {
       "title": "Satu set ikon, satu slot WebGL",
