@@ -34,5 +34,9 @@
   },
   "category": "Keamanan",
   "champion": false,
-  "backupFor": "Keamanan"
+  "backupFor": "Keamanan",
+  "lever": null,
+  "role": "reserve",
+  "leverEvidence": "Panduan tulis aman Step 5 planned; cadangan keamanan dengan peran berbeda (pandu tulis, bukan audit).",
+  "roleReason": "Kalah dari cloudflare-security-audit-skill; cadangan peran berbeda."
 }
