@@ -1,0 +1,169 @@
+{
+  "_meta": "Content pack v1 — reviewed 2026-12-11 (Pilot 1): form section removed (conversion is WA chat), gallery = 3 Roda Pagi screenshots, hours 24h closedDayIndex -1, headlines reconciled to contract section names. Facts only from the brief; nothing invented. FAQ dipangkas 8 -> 4 di review ronde 2 (cap kata seksi 160): fakta yang keluar dipertahankan di tempat lain di halaman (timeline di jawaban harga, definisi QA gate di jawaban ADES, kejujuran Roda Pagi di caption + credits, tier business di footer).",
+  "business": {
+    "name": "ADES",
+    "shortName": "ADES",
+    "kind": "Jasa pembuatan landing page",
+    "city": "Online",
+    "address": "Online — seluruh Indonesia"
+  },
+  "title": "ADES — Jasa pembuatan landing page, Online",
+  "metaDescription": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Contoh nyata: Roda Pagi.",
+  "nav": [
+    {
+      "label": "Layanan",
+      "href": "#layanan"
+    },
+    {
+      "label": "Cara Kerja",
+      "href": "#cara"
+    },
+    {
+      "label": "Contoh Nyata",
+      "href": "#contoh"
+    },
+    {
+      "label": "Jam & Lokasi",
+      "href": "#jam"
+    }
+  ],
+  "heroSub": "ADES membangun landing page dari brief → kontrak → build, lalu dicek QA gate v2.7 sebelum diserahkan. Halaman yang sedang kamu baca ini pun dibangun dengan ADES. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.",
+  "heroFacts": [
+    "Paket starter <b>Rp1.500.000</b>",
+    "Lolos <b>QA gate v2.7</b> sebelum live",
+    "Konsultasi <b>24 jam</b> via WhatsApp"
+  ],
+  "heroAlt": "Laptop dengan kode di layarnya di atas meja kerja putih yang terang, monitor di belakang menampilkan halaman web",
+  "heroPhotoCaption": "Foto ilustrasi berlisensi — bukan foto ADES.",
+  "statusPillInitial": "Konsultasi 24 jam via WhatsApp",
+  "headlines": {
+    "Layanan & Harga": "Harga jelas sebelum mulai.",
+    "Cara Kerja": "Cara kerja: tiga langkah, situs beres.",
+    "Contoh Nyata": "Buktinya, bukan janjinya.",
+    "Jam & Lokasi": "Konsultasi 24 jam, setiap hari."
+  },
+  "services": {
+    "groups": [
+      {
+        "title": "Paket",
+        "items": [
+          {
+            "name": "Paket Starter — Landing page satu halaman",
+            "desc": "Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages.",
+            "price": "Rp1.500.000",
+            "note": "Termasuk <b>2 putaran revisi</b>, selesai <b>7–14 hari kerja</b>.",
+            "priceSuffix": ""
+          }
+        ]
+      }
+    ],
+    "flat": [
+      {
+        "name": "Paket Starter — Landing page satu halaman",
+        "price": "Rp1.500.000",
+        "priceSuffix": ""
+      }
+    ]
+  },
+  "steps": {
+    "photoAlt": "Meja kerja dengan laptop berkode — tempat landing page dibangun",
+    "photoCaption": "Foto ilustrasi berlisensi — meja kerja, bukan foto ADES.",
+    "items": [
+      {
+        "body": "Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman. Semua fakta dicatat apa adanya — tidak ada yang dikarang.",
+        "title": "Ceritakan bisnismu"
+      },
+      {
+        "body": "Brief diubah jadi kontrak desain yang kamu setujui dulu — harga, copy, dan susunannya kelihatan sebelum ada yang di-build.",
+        "title": "Setujui kontraknya"
+      },
+      {
+        "body": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deploy. Bukti QA diserahkan bersama halamannya.",
+        "title": "Build, QA, lalu live"
+      }
+    ]
+  },
+  "gallery": {
+    "intro": "Roda Pagi dibangun dengan ADES, live di GitHub Pages.",
+    "title": "Yang perlu kamu tahu.",
+    "lede": "Jawaban singkat tentang harga dan cara pesan.",
+    "figures": [
+      "assets/roda-pagi-desktop.png",
+      "assets/roda-pagi-mobile.png",
+      "assets/roda-pagi-harga.png"
+    ],
+    "captions": {
+      "assets/roda-pagi-desktop.png": {
+        "alt": "Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000",
+        "caption": "Foto: Roda Pagi di desktop — contoh internal, live."
+      },
+      "assets/roda-pagi-mobile.png": {
+        "alt": "Roda Pagi di HP: foto di atas, panel gelap di bawah",
+        "caption": "Foto: Roda Pagi di HP — contoh internal, live."
+      },
+      "assets/roda-pagi-harga.png": {
+        "alt": "Papan harga Roda Pagi: Tune-up dasar Rp150.000",
+        "caption": "Foto: Papan harga Roda Pagi."
+      }
+    }
+  },
+  "faq": [
+    {
+      "q": "Apa itu ADES?",
+      "a": "ADES adalah sistem pembuat landing page satu halaman: brief kamu diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 — pemeriksaan otomatis atas harga, fakta, dan link — sebelum diserahkan."
+    },
+    {
+      "q": "Berapa harganya?",
+      "a": "Paket starter Rp1.500.000 untuk satu landing page. Termasuk 2 putaran revisi, selesai 7–14 hari kerja."
+    },
+    {
+      "q": "Bagaimana cara memesan?",
+      "a": "Chat WhatsApp ke +62 812-4602-7946. Ceritakan bisnismu, lalu brief diubah jadi kontrak desain yang kamu setujui dulu sebelum di-build."
+    },
+    {
+      "q": "Kapan bisa konsultasi?",
+      "a": "Konsultasi 24 jam via WhatsApp. Layanan ini online — brief, revisi, dan serah terima lewat chat."
+    }
+  ],
+  "hours": {
+    "openHour": 0,
+    "closeHour": 24,
+    "closedDayIndex": -1,
+    "rows": [
+      {
+        "day": "Senin – Minggu",
+        "time": "24 jam — konsultasi via WhatsApp"
+      }
+    ],
+    "address": {
+      "label": "Layanan",
+      "big": "Online — seluruh Indonesia",
+      "note": "Layanan online — brief, revisi, dan serah terima lewat chat."
+    }
+  },
+  "footer": {
+    "cols": [
+      {
+        "title": "ADES",
+        "html": "<p>ADES — jasa pembuatan landing page satu halaman, dibangun dari brief → kontrak → build → QA. Chat WhatsApp +62 812-4602-7946.</p>"
+      },
+      {
+        "title": "Konsultasi",
+        "items": [
+          "Setiap hari: 24 jam via WhatsApp",
+          "Tidak ada hari tutup"
+        ]
+      },
+      {
+        "title": "Layanan",
+        "items": [
+          "Paket Starter — Landing page satu halaman — Rp1.500.000",
+          "Tier business belum dijual."
+        ]
+      }
+    ],
+    "credits": "<p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7). Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>"
+  },
+  "timezone": "Asia/Jakarta",
+  "strip": "Dibangun dengan ADES — brief → kontrak → build → QA"
+}
