@@ -1,0 +1,38 @@
+{
+  "name": "agent-browser",
+  "displayName": "Agent Browser",
+  "repo": "vercel-labs/agent-browser",
+  "url": "https://github.com/vercel-labs/agent-browser",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/vercel-labs/agent-browser/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo vercel-labs/agent-browser (Fase 8 audit batch6, 2026-12-11).",
+  "kind": "tool",
+  "use": "CLI browser native (Rust) untuk AI agents: membuka halaman, membacanya sebagai accessibility tree, dan beraksi per elemen lewat satu perintah shell; mendukung Chrome dan Firefox (WebDriver BiDi). Driver QA keempat yang tumpang tindih — butuh satu juara, bukan empat.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Dari Vercel Labs; sangat aktif (komit 2026-12-11, rilis v0.45.0 2026-11-25). Bukan kode halaman; CLI Rust + Chrome untuk otomasi/QA, tidak di-bundle ke situs statis. Cadangan playwright (satu juara driver, bukan empat).",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "planned",
+    "role": "Driver QA browser alternatif (cadangan playwright).",
+    "contribution": "Otomasi browser QA via CLI (accessibility tree, aksi per elemen).",
+    "output": "Hasil run QA browser.",
+    "evidence": "Fase 8 audit batch6 (2026-12-11): komit 2026-12-11, rilis v0.45.0. Planned — belum pernah dijalankan di ADES; Playwright adalah driver yang dieksekusi."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-11-25",
+    "stars": 56110,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/vercel-labs/agent-browser/blob/main/LICENSE",
+    "verdictReason": "Repo sangat aktif (komit 2026-12-11, rilis v0.45.0 2026-11-25), lisensi Apache-2.0 terverifikasi dari file LICENSE, dari Vercel Labs; tapi ini driver QA keempat yang tumpang tindih — butuh satu juara, bukan empat."
+  },
+  "category": "Review browser E2E",
+  "champion": false,
+  "backupFor": "Review browser E2E"
+}
