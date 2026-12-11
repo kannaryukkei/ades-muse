@@ -1,0 +1,14 @@
+{
+  "name": "contract-first-risk-reversal",
+  "what": "Risk reversal berupa urutan proses: konsultasi gratis, kontrak disetujui dulu baru di-build, revisi termasuk — ditulis eksplisit dan diulang.",
+  "sourceSite": "Kit (kit.com: migrasi gratis, 'tim kami yang mengerjakan, bagian Anda sekitar satu jam'), Niagahoster (niagahoster.co.id: garansi 30 hari uang kembali di hero), Mailchimp (mailchimp.com: 'Cancel or downgrade at any time' ×2) — dicek 12 Des 2026. Instans ADES: konsultasi gratis 24 jam + kontrak disetujui dulu baru di-build + 2 revisi termasuk (fakta paket final).",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Situs referensi membalik risiko dengan janji operasional spesifik, bukan slogan. ADES tidak punya money-back guarantee (jangan dikarang) — risk reversal-nya adalah prosesnya: tidak ada yang dikerjakan sebelum kontrak disetujui; tanya dulu gratis; revisi termasuk.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat halaman menjual jasa tanpa garansi uang kembali — pakai urutan proses sebagai risk reversal, dan tulis di harga + penutup.",
+  "whenNotToUse": "Jangan mengarang garansi uang kembali, DP, atau syarat pembayaran yang tidak ada; jangan menulis 'tanpa risiko' bila risikonya nyata.",
+  "requiresResources": []
+}
