@@ -57,7 +57,7 @@ const SECTION_REQUIRED = [
 const LAYOUT_PATTERNS = new Set([
   'price-board', 'card-grid', 'option-widget', 'steps', 'gallery', 'timetable',
   'form', 'testimonials', 'faq', 'cta-band', 'marquee', 'reference-grid',
-  'editorial-split', 'single-column', 'process', 'hero',
+  'editorial-split', 'single-column', 'process', 'hero', 'proof-strip',
 ]);
 
 const MOTION_VOCABULARY = new Set([
