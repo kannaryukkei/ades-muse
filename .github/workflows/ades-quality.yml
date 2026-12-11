@@ -16,6 +16,7 @@ on:
       - 'package-lock.json'
       - 'test/**'
       - '.github/workflows/ades-quality.yml'
+      - 'kits/**'
   pull_request:
     branches: [main]
     paths:
@@ -26,6 +27,7 @@ on:
       - 'package-lock.json'
       - 'test/**'
       - '.github/workflows/ades-quality.yml'
+      - 'kits/**'
   workflow_dispatch:
 
 permissions:
@@ -65,4 +67,31 @@ jobs:
         with:
           name: roda-pagi-qa
           path: examples/roda-pagi/qa/
+          if-no-files-found: warn
+
+  kit-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install kit dependencies
+        working-directory: kits/react-vite
+        run: npm ci
+      - name: Install Chromium
+        working-directory: kits/react-vite
+        run: npx playwright install --with-deps chromium
+      - name: Run kit browser QA (e2e + starter)
+        working-directory: kits/react-vite
+        run: npm run test:e2e && npm run test:starter
+      - name: Upload kit QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kit-quality
+          path: kits/react-vite/test-results/
           if-no-files-found: warn
