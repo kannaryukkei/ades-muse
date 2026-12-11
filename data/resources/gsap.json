@@ -33,5 +33,19 @@
       "cdn": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js",
       "repoPath": "examples/roda-pagi/vendor/gsap.min.js"
     }
-  ]
+  ],
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-11-04",
+    "lastRelease": "2026-11-04",
+    "stars": 32134,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/greensock/GSAP/blob/master/package.json",
+    "verdictReason": "Repo aktif dan matang; lisensi custom terkonfirmasi dari package.json + README (tanpa file LICENSE, API /license 404)."
+  },
+  "category": "Animasi runtime",
+  "champion": true,
+  "championReason": "gsap satu-satunya runtime animasi yang benar-benar di-vendor; motion hanya pola React"
 }
