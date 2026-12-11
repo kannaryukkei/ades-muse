@@ -1,0 +1,14 @@
+{
+  "name": "proof-attached-to-claim",
+  "what": "Tiap blok fitur langsung diikuti bukti berangka yang menempel pada klaimnya.",
+  "sourceSite": "Webflow (webflow.com), Vercel (vercel.com), Shopify (shopify.com), Calendly (calendly.com), Attio (attio.com) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Webflow: tiap blok fitur diikuti case study berangka (mis. Copy.ai $4M+ pipeline). Vercel: satu klaim pelanggan menutup tiap blok fitur. Shopify: klaim checkout +50% menempel pada 250M shoppers. Calendly: skenario klien sampai deposit $150 di dalam workflow. Attio: angka operasional 30M MCP calls/bulan menempel pada klaim skala.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat satu kartu/blok membuat klaim yang bisa diragukan — tempelkan angka/bukti di kartu yang sama, bukan di section testimoni terpisah.",
+  "whenNotToUse": "Jangan menempelkan bukti yang tidak berhubungan dengan klaim di sebelahnya; jangan mengulang angka yang sama di tiap kartu.",
+  "requiresResources": []
+}
