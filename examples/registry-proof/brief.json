@@ -1,0 +1,301 @@
+{
+  "business": {
+    "name": "ADES — Bukti Registry",
+    "shortName": "ADES",
+    "kind": "Situs pembuktian internal — bukan layanan klien",
+    "city": "Online — internal",
+    "address": "Tidak ada alamat — situs pembuktian, bukan bisnis"
+  },
+  "content": {
+    "faq": [
+      {
+        "q": "Apa situs ini?",
+        "a": "Situs pembuktian internal ADES Fase 8: satu halaman yang membuktikan 37 juara registry bisa dipakai bersama secara harmonis. Bukan layanan klien, bukan portofolio — tidak ada harga, testimoni, atau klien di sini."
+      },
+      {
+        "q": "Apakah semua 37 juara terbukti?",
+        "a": "Tidak semuanya — dan itulah gunanya halaman ini. Juara yang runtime-nya jalan atau prosesnya meninggalkan artefak tercatat TERBUKTI; yang tidak bisa dibuktikan tercatat GAGAL HARMONIS di PROOF_REPORT.md beserta alasannya."
+      },
+      {
+        "q": "Kenapa ada juara yang gagal?",
+        "a": "Karena bukti menuntut kontribusi nyata, bukan sekadar nama di daftar. Contoh: video Hyperframes butuh tooling Puppeteer+FFmpeg yang tidak jalan di build ini, dan Three.js tadinya tanpa renderer compiler — yang terakhir diperbaiki dengan renderer kecil di Fase 8."
+      },
+      {
+        "q": "Di mana laporan lengkapnya?",
+        "a": "Di PROOF_REPORT.md (lokal, ~/workspace/ades-phase8/): tabel per juara dengan bukti, konflik dan resolusi, angka QA persis, dan screenshot. Laporan itu belum live dan belum di-push."
+      }
+    ],
+    "galleryIntro": "Tiga screenshot build ini sendiri — diambil Playwright 12 Des 2026 dari output build lokal, bukan dari situs lain.",
+    "h1Lines": [
+      "37 juara.",
+      "Satu halaman.",
+      "Tanpa klaim kosong."
+    ],
+    "headlines": {
+      "Cara Kerja": "Cara kerja: lima langkah, tiap langkah ada juaranya.",
+      "Runtime": "Yang jalan di halaman — sembilan juara.",
+      "Adegan 3D": "Satu simpul, berputar pelan.",
+      "Arah & Kata": "Arah dan kata — sepuluh juara.",
+      "Bukti & FAQ": "Buktinya, bukan janjinya.",
+      "Pemeriksa": "Yang memeriksa — tujuh juara.",
+      "Kenapa Ada Batas": "Yang tidak terbukti, ditulis.",
+      "Proses & Pendukung": "Proses dan pendukung — sebelas juara.",
+      "Penutup": "Laporan lengkapnya di mana?",
+      "Footer": "ADES — bukti registry Fase 8."
+    },
+    "heroFacts": [
+      "<b>37 juara</b> dari 38 kategori",
+      "<b>68 record</b> registry Fase 8",
+      "<b>0 klaim</b> tanpa bukti"
+    ],
+    "heroSub": "Halaman ini dibangun dengan ADES, dari kontrak yang mendeklarasikan semua 37 juara registry Fase 8. Yang runtime jalan di halaman; yang proses meninggalkan artefak di proof/.",
+    "primaryCtaLabel": "Lihat 37 juara",
+    "secondaryCtaLabel": "Lihat bukti & FAQ",
+    "steps": [
+      {
+        "title": "Brief & referensi",
+        "body": "Brief ditulis; grill-me menginterogasi yang samar. Referensi dibedah strukturnya (screenshot-to-code); konten diekstrak markdown (firecrawl)."
+      },
+      {
+        "title": "Satu arah",
+        "body": "taste-skill: arah anti-template. ui-ux-pro-max: token UX. penpot: token warna."
+      },
+      {
+        "title": "Kontrak visual",
+        "body": "Brief jadi kontrak v2.7 — 37 juara dideklarasikan dulu (superpowers), baru build."
+      },
+      {
+        "title": "Build",
+        "body": "Compiler merender: GSAP + ScrollTrigger + Lenis, ikon Lucide, 3D Three.js."
+      },
+      {
+        "title": "Verifikasi & serah terima",
+        "body": "Playwright merender; axe-core, lighthouse, redline impeccable + unslop memeriksa. Review pra-merge, katalog komponen (storybook), pipeline ship (gstack), laporan diserahkan."
+      }
+    ]
+  },
+  "direction": {
+    "aestheticRisk": "Halaman yang membuktikan registry berisiko terasa seperti katalog — 37 kartu bisa terbaca sebagai daftar, bukan bukti. Mitigasi: kartu dikelompokkan dalam empat wall bertema (runtime, arah & kata, pemeriksa, proses), tiap kartu membawa bukti (lisensi + skor audit + tautan repo), dan section \"Batas Bukti\" menulis apa yang TIDAK terbukti. Risiko kedua: wordmark 300px bisa mendorong CTA mobile ke bawah fold — mitigasi: display min 72px dihitung agar CTA tetap dalam viewport 390x844, dan diukur (bukan diasumsikan) setelah build. Risiko ketiga: Space Grotesk wght maksimal 700 sementara gate menuntut displayWeight >= 800 — browser merender 700; dicatat jujur, bukan disembunyikan.",
+    "feeling": "Tegas, jujur, bisa dicek — tidak ada janji yang tidak bisa dibuktikan. Monumental di hero (wordmark 300px), tenang dan berirama setelahnya karena Lenis.",
+    "hardestConstraint": "Membuktikan 37 juara tanpa mengarang bukti apa pun: tiap juara harus berkontribusi nyata (runtime di halaman atau artefak proses di proof/) atau dicatat GAGAL HARMONIS. Plus: wordmark 300px tidak boleh mendorong CTA hero mobile keluar viewport pertama 390x844, dan footer 37 kredit harus muat di batas kata.",
+    "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari kontrak yang mendeklarasikan semua 37 juara. Empat wall menunjukkan juaranya; adegan 3D menunjukkan Three.js hidup; laporan PROOF_REPORT.md menunjukkan angka QA-nya.",
+    "mustNotDo": "Jangan pernah menampilkan contoh internal sebagai klien berbayar atau testimoni; jangan mengarang harga, alamat, jam layanan, atau klaim tier business; jangan mendeklarasikan record pending (caveman, humanizer, dan 6 lainnya) atau yang ditolak (uiverse-galaxy); kategori Minimalisme tetap kosong — jangan paksakan juara.",
+    "primaryAction": "Lihat 37 juara di bawah — tiap kartu menyebut kategori, lisensi, dan skor auditnya.",
+    "signatureElement": "Bukti langsung: wordmark ADES 300px Space Grotesk + Lenis smooth scroll + empat wall \"Dibangun Dengan\" (37 juara, tiap kartu berikon Lucide) + adegan 3D Three.js live + screenshot build ini sendiri + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
+    "sourceTruth": "Satu-satunya bukti yang sah adalah output build + log QA di proof/ — bukan klaim di halaman ini.",
+    "sourceTruthEvidence": "VERIFIED",
+    "stanceAgainst": "Klaim harmonis tanpa bukti, testimoni karangan, dan daftar juara yang tidak dipakai.",
+    "stanceFor": "Menunjukkan tiap juara dan buktinya yang bisa dicek: runtime di halaman, artefak proses di proof/, kegagalan dicatat gagal.",
+    "thesis": "Registry yang membuktikan dirinya sendiri: satu halaman yang memuat semua 37 juara — yang runtime jalan di halaman, yang proses meninggalkan artefak di proof/, yang gagal dicatat gagal — tanpa satu pun klaim yang tidak bisa dicek.",
+    "visitorJob": "Paham apa yang dibuktikan registry ini, lihat tiap juara dan buktinya, lalu baca laporan lengkapnya."
+  },
+  "hours": {
+    "closeHour": 24,
+    "closedDayIndex": -1,
+    "openHour": 0,
+    "rows": [
+      {
+        "day": "Senin – Minggu",
+        "time": "Situs pembuktian — tanpa jam layanan"
+      }
+    ]
+  },
+  "imagery": [
+    {
+      "source": "Unsplash — photo-1498050108023-c5249f4df085",
+      "rights": "Unsplash License — free for commercial use, no attribution required. Illustrative photo, NOT a photo of ADES.",
+      "kind": "photo",
+      "crop": "1400x932 landscape, used right 48% (desktop) / top band (mobile)",
+      "localFile": "assets/hero.jpg",
+      "loadEvidence": "Disalin dari examples/ades-landing-page/assets/hero.jpg (file yang sama, 160 KB); dimuat di build ini — dicek Playwright 12 Des 2026.",
+      "role": "hero",
+      "assetType": "licensed photograph (Unsplash)",
+      "subject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it",
+      "purpose": "The hero ground: the bright workspace photo under the giant ADES wordmark — the photo is the ground, the wordmark is the hero."
+    },
+    {
+      "source": "Screenshot build lokal ini — Playwright, Chromium, 1440x900, 12 Des 2026",
+      "rights": "Screenshot situs internal ADES — bukan foto klien, bukan testimoni.",
+      "kind": "photo",
+      "crop": "1440x900 desktop viewport",
+      "localFile": "assets/proof-desktop-hero.png",
+      "loadEvidence": "Playwright 2026-12-12: naturalWidth 1440 > 0 di build ini.",
+      "role": "proof",
+      "assetType": "screenshot of this build",
+      "subject": "Registry-proof hero on desktop: wordmark ADES 300px dengan foto workspace",
+      "purpose": "Proof figure: hero build ini di desktop."
+    },
+    {
+      "source": "Screenshot build lokal ini — Playwright, Chromium, 390x844, 12 Des 2026",
+      "rights": "Screenshot situs internal ADES — bukan foto klien, bukan testimoni.",
+      "kind": "photo",
+      "crop": "390x844 mobile viewport",
+      "localFile": "assets/proof-mobile-hero.png",
+      "loadEvidence": "Playwright 2026-12-12: naturalWidth 390 > 0 di build ini.",
+      "role": "proof",
+      "assetType": "screenshot of this build",
+      "subject": "Registry-proof hero on mobile: foto di atas, panel gelap di bawah",
+      "purpose": "Proof figure: hero build ini di HP."
+    },
+    {
+      "source": "Screenshot build lokal ini — Playwright, Chromium, 1440x900, 12 Des 2026",
+      "rights": "Screenshot situs internal ADES — bukan foto klien, bukan testimoni.",
+      "kind": "photo",
+      "crop": "1440x900 desktop viewport",
+      "localFile": "assets/proof-desktop-3d.png",
+      "loadEvidence": "Playwright 2026-12-12: naturalWidth 1440 > 0 di build ini; window.__ades3d.ready true.",
+      "role": "proof",
+      "assetType": "screenshot of this build",
+      "subject": "Registry-proof 3D section on desktop: torus knot Three.js berputar",
+      "purpose": "Proof figure: adegan 3D build ini di desktop."
+    },
+    {
+      "source": "Screenshot build lokal ini — Playwright, Chromium, 390x844, 12 Des 2026",
+      "rights": "Screenshot situs internal ADES — bukan foto klien, bukan testimoni.",
+      "kind": "photo",
+      "crop": "390x844 mobile viewport",
+      "localFile": "assets/proof-mobile-3d.png",
+      "loadEvidence": "Playwright 2026-12-12: naturalWidth 390 > 0 di build ini; window.__ades3d.ready true.",
+      "role": "proof",
+      "assetType": "screenshot of this build",
+      "subject": "Registry-proof 3D section on mobile: torus knot Three.js berputar",
+      "purpose": "Proof figure: adegan 3D build ini di HP."
+    }
+  ],
+  "kenapa": [
+    {
+      "title": "37 juara · 1 kategori kosong",
+      "stat": "37 juara dari 38 kategori — Minimalisme kosong",
+      "body": "Caveman tetap pending (HELD): klaim hemat token-nya tak terukur. Kategori Minimalisme tidak dipaksakan juaranya — kosong adalah jawaban yang jujur."
+    },
+    {
+      "title": "Yang gagal dicatat gagal",
+      "body": "Juara yang kontribusinya tidak bisa dibuktikan di build ini — misalnya video Hyperframes yang tooling-nya tidak jalan — tercatat GAGAL HARMONIS di PROOF_REPORT.md, bukan disembunyikan."
+    },
+    {
+      "title": "Satu set ikon, satu slot WebGL",
+      "body": "Tabler Icons cadangan tidak dipakai (satu set ikon per proyek) dan OGL cadangan tidak dipakai (satu slot WebGL, dipakai Three.js). Cadangan tetap cadangan."
+    },
+    {
+      "title": "Stranger test belum jalan",
+      "body": "Tidak ada orang luar yang menilai halaman ini. Persepsi 5 detik dan keterbacaan lisensi masih berstatus NOT VERIFIED — feel akhir butuh verdict manusia."
+    }
+  ],
+  "marquee": [
+    "37 juara terverifikasi",
+    "68 record registry",
+    "1 kategori kosong: Minimalisme",
+    "0 testimoni — situs pembuktian"
+  ],
+  "palette": {
+    "tokens": [
+      {
+        "name": "ink",
+        "hex": "#1F2420",
+        "role": "Brand field — deep green-charcoal the visitor remembers; hero scrim, dark bands, footer. Dark green-charcoal, not black, not Roda Pagi slate."
+      },
+      {
+        "name": "slate",
+        "hex": "#2A332D",
+        "role": "Secondary dark field — hours band, form side column."
+      },
+      {
+        "name": "paper",
+        "hex": "#F6F4EE",
+        "role": "Light field — services and form bands; text on dark fields."
+      },
+      {
+        "name": "orange",
+        "hex": "#7FB069",
+        "role": "Leaf-green action accent — CTA + submit background (ink text on it), H1 second line. Green = chat WhatsApp. Never paper text on green; never green as small text on paper."
+      },
+      {
+        "name": "steel",
+        "hex": "#5A655E",
+        "role": "Secondary text on paper only (notes, captions). Never on ink."
+      },
+      {
+        "name": "white",
+        "hex": "#FFFFFF",
+        "role": "Light field — booking form and field backgrounds; ink text on white. Also the H1 lead line text on ink."
+      }
+    ],
+    "contrast": [
+      {
+        "text": "paper #F6F4EE",
+        "background": "ink #1F2420",
+        "backgroundAsRendered": "#1F2420 solid",
+        "ratio": 14.34,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "orange #7FB069",
+        "background": "ink #1F2420",
+        "backgroundAsRendered": "#1F2420 solid",
+        "ratio": 6.25,
+        "size": "large",
+        "pass": true
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "ink #1F2420",
+        "backgroundAsRendered": "#1F2420 solid",
+        "ratio": 15.77,
+        "size": "large",
+        "pass": true
+      },
+      {
+        "text": "orange #7FB069",
+        "background": "slate #2A332D",
+        "backgroundAsRendered": "#2A332D solid",
+        "ratio": 5.17,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "paper #F6F4EE",
+        "background": "slate #2A332D",
+        "backgroundAsRendered": "#2A332D solid",
+        "ratio": 11.86,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "ink #1F2420",
+        "background": "paper #F6F4EE",
+        "backgroundAsRendered": "#F6F4EE solid",
+        "ratio": 14.34,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "steel #5A655E",
+        "background": "paper #F6F4EE",
+        "backgroundAsRendered": "#F6F4EE solid",
+        "ratio": 5.52,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "ink #1F2420",
+        "background": "orange #7FB069",
+        "backgroundAsRendered": "#7FB069 solid",
+        "ratio": 6.25,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "ink #1F2420",
+        "background": "white #FFFFFF",
+        "backgroundAsRendered": "#FFFFFF solid",
+        "ratio": 15.77,
+        "size": "normal",
+        "pass": true
+      }
+    ]
+  },
+  "services": [],
+  "staff": [],
+  "timezone": "Asia/Jakarta"
+}

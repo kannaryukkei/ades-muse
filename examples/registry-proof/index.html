@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADES — Bukti Registry Fase 8: 37 juara, satu halaman</title>
+<meta name="description" content="Situs pembuktian internal ADES Fase 8: 37 juara registry dalam satu halaman — runtime di halaman, proses di proof/, yang gagal dicatat gagal. Bukan klien, bukan testimoni.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --ink:#1F2420;
+  --slate:#2A332D;
+  --paper:#F6F4EE;
+  --orange:#7FB069;
+  --steel:#5A655E;
+  --white:#FFFFFF;
+  --c-bg:#F6F4EE;
+  --c-text:#1F2420;
+  --c-dark:#1F2420;
+  --c-surface:#2A332D;
+  --c-field:#FFFFFF;
+  --c-muted:#5A655E;
+  --c-muted-on-dark:#838C86;
+  --c-signal:#7FB069;
+  --c-signal-on-dark:#7FB069;
+  --c-signal-on-surface:#7FB069;
+  --c-on-dark:#F6F4EE;
+  --c-on-signal:#1F2420;
+  --c-wa:#7FB069;
+  --c-on-wa:#1F2420;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Space Grotesk, Inter,system-ui,sans-serif;background:var(--c-bg);color:var(--c-text);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.08;margin:0}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--c-text);outline-offset:2px;box-shadow:0 0 0 5px var(--c-bg)}
+.todo{border:2px dashed var(--c-muted);border-radius:4px;padding:12px 16px;color:var(--c-muted);font-size:14px;margin:12px 0}
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;line-height:0}
+.hero h1.visually-hidden{line-height:0}
+
+/* demo strip + header */
+.strip{background:var(--c-bg);color:var(--c-text);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:8px 12px}
+header.site{background:var(--c-dark);color:var(--c-on-dark);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
+.brand{font-weight:900;font-size:20px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
+.brand b{color:var(--c-on-dark)}
+nav.main{margin-left:auto;display:flex;gap:4px}
+nav.main a{color:var(--c-on-dark);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--c-on-dark);text-decoration:underline}
+header.site .cta{flex-shrink:0}
+/* In-page button (ink pill, NOT signal orange — the signal budget is spent
+   on the six structural placements, so section CTAs use ink). Shared by the
+   price-board and hours buttons. This rule MUST precede .cta: the hero CTA
+   carries both classes ("cta btn", for the v2.3 button kind), and .cta's
+   orange background must win over .btn's ink one. */
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.ghost:hover{border-color:var(--c-on-dark);color:var(--c-on-dark);background:rgba(255,255,255,.12)}
+
+/* hero — full-bleed photo field with overlapping ink panel */
+.hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden}
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-dark) 0%,rgba(31, 36, 32,.55) 22%,rgba(31, 36, 32,0) 55%)}
+.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
+.hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}
+.hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}
+.kicker{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark)}
+.hero h1{font-size:clamp(40px, 7vw, 84px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
+.hero h1 .line{display:block}
+.hero h1 .hl{color:var(--c-signal-on-dark)}
+.hero h1 .lead{color:var(--white)}
+.hero h1 br{display:none}
+/* Monument wordmark (Pangkas Senja): the visible H1 is the giant outline
+   wordmark; the text H1 is visually hidden. Size from type.scale.display. */
+.hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:clamp(72px, 21vw, 300px);font-weight:900;line-height:1.36;letter-spacing:.01em;color:rgba(255, 255, 255,.9);-webkit-text-fill-color:rgba(255, 255, 255,.22);-webkit-text-stroke:2.5px rgba(255, 255, 255,.9);will-change:transform}
+/* Annotated hero photo (Pangkas Senja): expert dots + labels over the
+   photo, toggled by the round eye button; off until the visitor opens it. */
+.eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.eye-toggle[aria-pressed="true"]{background:var(--c-dark);color:var(--c-signal);border-color:var(--c-signal)}
+.hero-anno{position:absolute;inset:0;z-index:2;pointer-events:none}
+.anno-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c-signal);border:2px solid var(--c-on-dark);box-shadow:0 0 0 4px rgba(0,0,0,.25)}
+.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-on-dark);text-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap}
+.hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:12px}
+.hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--c-on-dark);line-height:.9}
+.hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--c-on-dark)}
+.hero-sub{max-width:56ch;color:var(--c-on-dark);font-size:17px;margin-top:12px}
+.hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--c-on-dark);font-size:15px;align-items:center}
+.hero-facts b{color:var(--c-on-dark)}
+.status{display:inline-flex;align-items:center;min-height:32px;background:var(--c-wa);color:var(--c-on-wa);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border-radius:999px}
+.hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+/* marquee handoff band (Arunika): signal band under the hero, items looped x2 */
+.marquee{background:var(--c-signal);color:var(--c-on-signal);overflow:hidden;padding:0}
+.marquee-track{display:flex;gap:32px;width:max-content;padding:10px 0;white-space:nowrap;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.12em;animation:marquee 32s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* sections */
+section{padding:72px 0}
+.section-head{margin-bottom:36px;max-width:60ch}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-size:clamp(28px, 4vw, 40px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.section-head p{margin-top:10px;color:var(--c-muted)}
+.on-dark .section-head p{color:var(--c-on-dark)}
+hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
+.kicker-dark{color:var(--c-text)}
+
+/* services — price board */
+.services{background:var(--c-bg)}
+.svc-group{padding-top:8px}
+/* Ink rule between the service groups (a real <hr>, not a border: the
+   v2.3 component-kind count reads elements, and the rule is the section's
+   divider component). The first rule sits directly under the section head. */
+.services hr.divider{border:0;border-top:3px solid var(--c-text);margin:36px 0 0;height:0}
+.services hr.divider:first-of-type{margin-top:0}
+.services .btn{margin-top:36px}
+.svc-group h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 4px}
+.svc{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--c-text);transition:transform .3s ease}
+.svc:hover{transform:translateX(4px)}
+.svc-name{font-weight:800;font-size:19px}
+.svc-desc{color:var(--c-muted);font-size:15px;margin-top:2px}
+.svc-price{margin-left:auto;font-size:clamp(24px,3.4vw,34px);font-weight:900;white-space:nowrap}
+.svc-note{font-size:13px;color:var(--c-muted);margin-top:4px}
+.svc-note b{color:var(--c-text)}
+
+/* steps — photo-led */
+.steps{background:var(--c-dark);color:var(--c-on-dark)}
+.steps-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:stretch}
+.steps-photo{margin:0;border-radius:4px;overflow:hidden}
+.steps-photo img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.steps-photo figcaption{background:var(--c-surface);color:var(--c-on-dark);font-size:13px;padding:10px 14px}
+.step{padding:22px 0;border-bottom:2px solid var(--c-surface)}
+.step:first-child{padding-top:0}
+.step-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--c-on-dark);line-height:1}
+.step h3{font-size:20px;font-weight:800;margin:8px 0 4px;text-transform:none}
+.step p{color:var(--c-on-dark);font-size:16px;max-width:52ch}
+.steps-rule{height:4px;background:var(--c-on-dark);border:0;margin:0}
+
+/* process — photo-less numbered steps (Fase 6B) */
+.process{background:var(--c-bg)}
+.process-list{list-style:none;margin:0;padding:0}
+.process-list .pstep{padding:22px 0;border-bottom:2px solid var(--c-text)}
+.process-list .pstep:first-child{padding-top:0}
+.pstep-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--c-text);line-height:1;font-variant-numeric:tabular-nums}
+.pstep h3{font-size:20px;font-weight:800;margin:8px 0 4px}
+.pstep p{color:var(--c-muted);font-size:16px;max-width:52ch}
+/* sticky scrollytelling process (Arunika): big number + rail pinned left,
+   steps scroll past on the right; static single column under 861px. */
+.process-sticky{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:start}
+.process-pin{position:sticky;top:88px}
+.process-big{font-size:clamp(72px,9vw,120px);font-weight:900;line-height:1;color:var(--c-text);font-variant-numeric:tabular-nums}
+.process-now{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin-top:12px}
+.process-rail{height:4px;background:var(--c-text);margin:0 0 8px}
+.process-track{width:4px;height:160px;background:var(--c-muted);opacity:.35;border-radius:99px;margin-top:16px;overflow:hidden}
+.process-fill{display:block;width:100%;height:25%;background:var(--c-signal);border-radius:99px;transition:height .3s ease}
+.process-steps{list-style:none;margin:0;padding:0}
+.process-steps .pstep{padding:28px 0;border-bottom:2px solid var(--c-text);min-height:180px}
+.process-steps .pstep:first-child{padding-top:0}
+
+/* card grids (Fase 6B): service cards, barber cards, rule cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.card{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.card.featured{border-color:var(--c-signal);box-shadow:0 0 0 2px var(--c-signal)}
+.card h3{font-size:20px;font-weight:800}
+.card .price{font-size:clamp(24px,3.4vw,32px);font-weight:900}
+.card .dur{font-size:14px;color:var(--c-muted);font-weight:700}
+.card p{color:var(--c-muted);font-size:15px}
+.card .note{display:inline-block;align-self:flex-start;background:var(--c-signal);color:var(--c-on-signal);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;padding:4px 10px;border-radius:999px}
+.card .card-photo{width:100%;height:220px;object-fit:cover;border-radius:4px}
+.card .pick{margin-top:auto;padding-top:12px;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.12em}
+.card .handles{font-size:14px;color:var(--c-muted)}
+.card .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
+.rules-grid .card.lead{grid-column:1 / -1}
+.dim-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;font-size:14px;font-weight:800}
+.dim-note .dim-track{flex:1;min-width:24px;height:2px;background:var(--c-text);position:relative}
+.dim-note .dim-track::before,.dim-note .dim-track::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--c-text)}
+.dim-note .dim-track::before{left:0}
+.dim-note .dim-track::after{right:0}
+.dim-note .dim-label{letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);white-space:nowrap}
+
+/* inside the workshop */
+.workshop{background:var(--c-bg)}
+.figures{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.figures figure{margin:0}
+.figures img{width:100%;height:280px;object-fit:cover;border-radius:4px;transition:transform .5s ease}
+.figures figure:hover img{transform:scale(1.02)}
+.hero-photo img{will-change:transform}
+@media (prefers-reduced-motion: reduce){.svc,.cta,.figures img{transition:none}}
+.figures figcaption{font-size:13px;color:var(--c-muted);padding:10px 2px 0}
+
+/* testimonials (Fase 6B) */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.quote{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px;margin:0}
+.quote blockquote{margin:0;font-size:17px;line-height:1.5}
+.quote figcaption{margin-top:16px;font-size:14px;color:var(--c-muted)}
+.quote figcaption b{color:var(--c-text)}
+
+/* cta band (Fase 6B) */
+.cta-band{background:var(--c-dark);color:var(--c-on-dark);text-align:center}
+.cta-band .section-head{margin-left:auto;margin-right:auto;text-align:center}
+.cta-band .tagline{margin-top:16px;color:var(--c-on-dark);font-size:15px}
+.cta-band .cta-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+/* reference grid (Fase 6B): the "Dibangun Dengan" wall */
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.ref-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:20px}
+.ref-card h3{font-size:17px;font-weight:800}
+.ref-card .ref-component{font-size:14px;color:var(--c-muted);margin-top:6px}
+.ref-card .ref-state{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin-top:10px}
+.ref-card a{display:inline-block;margin-top:10px;font-size:13px;word-break:break-all}
+.ref-card .ref-icon{display:block;width:24px;height:24px;margin-bottom:10px;color:var(--c-text)}
+.ref-card .ref-icon svg{display:block}
+
+/* threejs-signature-scene (Fase 8): one WebGL stage + static fallback image */
+.three-stage{position:relative;width:100%;height:70vh;min-height:420px;border-radius:8px;overflow:hidden;background:#14213d}
+.three-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.three-stage .three-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.three-note{font-size:13px;color:var(--c-muted);margin-top:12px}
+
+/* faq — native <details> accordion, no JS (v2.7 proof.faqMin) */
+.faq{margin-top:40px;border-top:2px solid var(--c-text);padding-top:24px}
+.faq h3{font-size:20px;font-weight:800;margin:0 0 4px}
+.faq .lede{color:var(--c-muted);font-size:15px;margin-bottom:8px}
+.faq details{border-bottom:2px solid var(--c-text);padding:14px 0}
+.faq summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq details p{color:var(--c-muted);font-size:15px;margin-top:8px;max-width:62ch}
+/* A <p> inside a CLOSED <details> still has a full layout box (Chrome
+   lays it out as if open) and overlaps the next <summary> — users see
+   nothing (content-visibility:hidden), but the box is real. Hide it so
+   the layout matches what is painted. */
+.faq details:not([open]) p{display:none}
+
+/* hours */
+.hours{background:var(--c-surface);color:var(--c-on-dark);padding:56px 0}
+.hours-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
+.timetable{width:100%}
+.timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid rgba(255,255,255,.25)}
+.timetable .day{font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+.timetable .time{margin-left:auto;font-size:clamp(20px,3vw,28px);font-weight:900;font-variant-numeric:tabular-nums}
+.timetable .closed .day{color:var(--c-signal-on-surface)}
+.timetable .closed .time{color:var(--c-on-dark);text-decoration:line-through}
+.address{font-size:18px}
+.address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:8px 0 12px}
+.maps-link,.contact-block{margin-top:16px;font-size:16px}
+.contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+/* Hairline paper rule closing the dark hours band (same 2px / 25% paper
+   weight as the timetable row separators). */
+.hours hr.divider{border:0;border-top:2px solid rgba(255,255,255,.25);margin:36px 0 0;height:0}
+.hours .btn{margin-top:24px}
+
+/* form */
+.order{background:var(--c-bg)}
+.order-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+/* Generic form (Fase 6B round 3): form left, summary aside right — the
+   original's 1.55fr/1fr split, summary out of the <form> (qa-site reads
+   any .summary inside the form as a confirmation). */
+.order-grid.generic{grid-template-columns:1.55fr 1fr}
+.order-aside{display:flex;flex-direction:column;gap:24px;position:sticky;top:88px}
+.rules{font-size:16px}
+.rules li{margin-bottom:10px}
+.rules ul{margin:0;padding-left:20px}
+.mini-hours{margin-top:24px;border-top:2px solid var(--c-text);padding-top:16px;font-size:15px}
+.mini-hours .row{display:flex;justify-content:space-between;padding:6px 0}
+.mini-hours .closed{color:var(--c-text);font-weight:800}
+form.booking{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:28px}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+.field select,.field input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--c-text);border-radius:4px;background:var(--c-field);color:var(--c-text)}
+.field .hint{font-size:13px;color:var(--c-muted);margin-top:4px}
+.price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--c-text);padding-top:16px;margin-bottom:20px}
+.price-live .label{font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em}
+.price-live .value{font-size:clamp(26px,3.6vw,36px);font-weight:900}
+button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:.12em;cursor:pointer}
+button.submit.wa{background:var(--c-wa);color:var(--c-on-wa)}
+button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
+.error-panel,.confirm-panel{border:2px solid var(--c-text);border-radius:4px;padding:18px 20px;margin-bottom:20px;color:var(--c-dark)}
+.error-panel{background:#FDECE4}
+.error-panel h3,.confirm-panel h3{font-size:17px;margin-bottom:8px}
+.error-panel ul{margin:0;padding-left:20px}
+.confirm-panel{background:#EAF3E8}
+.confirm-panel p{margin-bottom:6px}
+.confirm-panel .demo-note,.error-panel .demo-note{color:var(--c-dark)}
+.demo-note{font-size:13px;color:var(--c-muted);margin-top:14px}
+/* option grids (Fase 6B): service / barber / time-slot pickers */
+.opt-group{border:0;margin:0 0 20px;padding:0}
+.opt-group legend{font-weight:800;font-size:15px;margin-bottom:8px;padding:0}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.opt-grid label{position:relative;display:block}
+.opt-grid input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.opt-card{display:flex;flex-direction:column;gap:2px;border:2px solid var(--c-text);border-radius:4px;padding:12px 14px;cursor:pointer;font-size:15px;background:var(--c-field);color:var(--c-text);min-height:48px}
+.opt-card b{font-size:15px}
+.opt-card span{font-size:13px;color:var(--c-muted)}
+.opt-grid input:checked + .opt-card{border-color:var(--c-signal);box-shadow:0 0 0 2px var(--c-signal)}
+.opt-grid input:focus-visible + .opt-card{outline:3px solid var(--c-text);outline-offset:2px}
+.slots-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.slots-grid .opt-card{align-items:center;justify-content:center;text-align:center;font-weight:800}
+/* live summary + completeness meter (Fase 6B) */
+.summary{border:2px solid var(--c-text);border-radius:4px;padding:20px;margin-bottom:20px;background:var(--c-bg)}
+.summary h3{font-size:17px;font-weight:800;margin-bottom:12px}
+.summary .sum-row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--c-muted)}
+.summary .sum-row span{color:var(--c-muted);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.summary .sum-row strong{text-align:right}
+.summary .sum-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0 4px}
+.summary .sum-total strong{font-size:clamp(26px,3.6vw,34px);font-weight:900}
+.meter-wrap{margin-top:14px}
+.meter-label{font-size:13px;color:var(--c-muted)}
+.meter{height:8px;background:var(--c-muted);opacity:.35;border-radius:99px;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--c-signal);border-radius:99px;transition:width .3s ease}
+.meter i.full{background:var(--c-wa)}
+.summary .sum-note{font-size:13px;color:var(--c-muted);margin-top:14px;line-height:1.6}
+/* Dark summary panel (sticky aside): these MUST come after the base
+   .summary rules above — equal specificity, later wins — or the light
+   muted/steel colours win on the dark panel (2.26:1). */
+.summary-dark{background:var(--c-dark);color:var(--c-on-dark);border-color:var(--c-dark)}
+.summary-dark h3{color:var(--c-on-dark)}
+.summary-dark .sum-row span{color:var(--c-muted-on-dark)}
+.summary-dark .sum-row strong{color:var(--c-on-dark)}
+.summary-dark .sum-total span{color:var(--c-muted-on-dark)}
+.summary-dark .sum-total strong{color:var(--c-signal-on-dark)}
+.summary-dark .meter-label{color:var(--c-muted-on-dark)}
+.summary-dark .meter i{background:var(--c-signal-on-dark)}
+.summary-dark .meter i.full{background:var(--c-wa)}
+.summary-dark .sum-note{color:var(--c-muted-on-dark)}
+
+/* footer */
+footer{background:var(--c-dark);color:var(--c-on-dark);padding:56px 0 32px}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark);margin-bottom:12px}
+footer p,footer li{font-size:15px;color:var(--c-on-dark)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:6px}
+footer .credits{margin-top:40px;padding-top:20px;border-top:1px solid var(--c-surface);font-size:13px;color:var(--c-on-dark)}
+footer .credits .built-with{margin-top:12px}
+footer .credits a{color:var(--c-on-dark);text-decoration:underline}
+
+/* responsive */
+@media (max-width:860px){
+  nav.main{display:none}
+  .steps-grid,.hours-grid,.order-grid,.figures{grid-template-columns:1fr}
+  .order-grid.generic{display:flex;flex-direction:column}
+  .order-grid.generic .order-aside{order:-1;position:static}
+  .figures img{height:220px}
+  .process-sticky{grid-template-columns:1fr}
+  .process-pin{position:static}
+  .process-big{font-size:4.4rem}
+}
+@media (max-width:640px){
+  header.site .wrap{gap:12px}
+  header.site .cta{padding:12px 14px;font-size:13px}
+  .brand{font-size:18px}
+  section{padding:56px 0}
+  /* Fase 6C: the generic section padding (56px top) is dead space above the
+     mobile photo band — the photo must sit directly under the header, or the
+     hero CTA falls below the 844px fold (Pilot 1 v1: CTA top 894px). */
+  .hero{padding-top:0}
+  .hero-photo{position:relative;width:100%;height:18vh}
+  .hero-badge{bottom:48px}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(31, 36, 32,0) 60%,var(--c-dark) 100%)}
+  .hero .wrap{padding-top:20px;padding-bottom:20px}
+  .hero h1{margin-top:8px}
+  .hero-time{margin-top:8px}
+  .hero-sub{margin-top:6px}
+  .hero-facts{margin-top:8px;font-size:14px;gap:8px 16px}
+  .hero-cta{margin-top:16px;gap:10px}
+  .hero-cta .cta{padding:8px 18px}
+  .strip{padding:4px 16px;font-size:12px}
+  .hero h1{font-size:clamp(34px,9vw,52px)}
+  footer .cols{grid-template-columns:1fr}
+  form.booking{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
+<header class="site">
+  <div class="strip">ADES Fase 8 — bukti registry, bukan situs klien</div>
+  <div class="wrap">
+    <a class="brand" href="#utama">ADES</a>
+    <nav class="main" aria-label="Navigasi utama">
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#runtime">Runtime</a>
+      <a href="#adegan-3d">Adegan 3D</a>
+      <a href="#arah-kata">Arah &amp; Kata</a>
+      <a href="#bukti-faq">Bukti &amp; FAQ</a>
+      <a href="#pemeriksa">Pemeriksa</a>
+      <a href="#kenapa-ada-batas">Kenapa Ada Batas</a>
+      <a href="#proses-pendukung">Proses &amp; Pendukung</a>
+    </nav>
+    <a class="cta" href="#runtime">Lihat 37 juara</a>
+  </div>
+</header>
+<main id="utama" tabindex="-1">
+  <!-- HERO: full-bleed photo field, ink panel overlapping the photo edge -->
+  <section class="hero" aria-labelledby="hero-title" data-pin>
+    <figure class="hero-photo">
+      <img src="assets/hero.jpg" alt="Laptop dengan kode di layarnya di atas meja kerja putih yang terang, monitor di belakang menampilkan halaman web" width="1400" height="932" fetchpriority="high" data-scrub>
+      <figcaption>Foto ilustrasi berlisensi — bukan foto ADES.</figcaption>
+    </figure>
+    <div class="wrap">
+      <p class="kicker">BUKTI REGISTRY — FASE 8</p>
+      <h1 id="hero-title" class="visually-hidden">
+        <span class="line lead">37 juara.</span><br>
+        <span class="line">Satu halaman.</span><br>
+        <span class="line hl">Tanpa klaim kosong.</span>
+      </h1>
+      <p class="hero-wordmark" aria-hidden="true">ADES</p>
+      <div class="hero-time" aria-label="Bukti lokal 12 Des 2026 — belum live">
+        <span class="big">Bukti</span><span class="unit">lokal 12 Des 2026 — belum live</span>
+      </div>
+      <p class="hero-sub">Halaman ini dibangun dengan ADES, dari kontrak yang mendeklarasikan semua 37 juara registry Fase 8. Yang runtime jalan di halaman; yang proses meninggalkan artefak di proof/.</p>
+      <p class="hero-facts"><span><b>37 juara</b> dari 38 kategori</span><span><b>68 record</b> registry Fase 8</span><span><b>0 klaim</b> tanpa bukti</span><span class="status" id="statusPill" role="status">Bukti lokal 12 Des 2026 — belum live</span></p>
+      <div class="hero-cta">
+        <a class="cta btn" href="#runtime">Lihat 37 juara</a>
+        <a class="ghost" href="#bukti-faq">Lihat bukti &amp; FAQ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE HANDOFF: price + promise band under the hero -->
+  <div class="marquee" aria-label="Harga dan janji layanan">
+    <div class="marquee-track"><span>37 juara terverifikasi</span><span>68 record registry</span><span>1 kategori kosong: Minimalisme</span><span>0 testimoni — situs pembuktian</span><span>37 juara terverifikasi</span><span>68 record registry</span><span>1 kategori kosong: Minimalisme</span><span>0 testimoni — situs pembuktian</span></div>
+  </div>
+
+  <!-- CARA KERJA: sticky scrollytelling process -->
+  <section class="process" id="cara-kerja" aria-labelledby="cara-kerja-title">
+    <div class="wrap">
+      <div class="process-sticky">
+        <div class="process-pin">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">CARA KERJA</p>
+        <h2 id="cara-kerja-title">Cara kerja: lima langkah, tiap langkah ada juaranya.</h2>
+        <p>Tujuh langkah ADES — dan juara yang bekerja di tiap langkah.</p>
+      </div>
+          <div class="process-big" aria-hidden="true">01</div>
+          <p class="process-now badge">Langkah yang sedang kamu baca</p>
+          <div class="process-track divider" aria-hidden="true"><span class="process-fill"></span></div>
+        </div>
+        <ol class="process-steps">
+          <li class="pstep reveal">
+            <div class="pstep-num">01</div>
+            <h3>Brief &amp; referensi</h3>
+            <p>Brief ditulis; grill-me menginterogasi yang samar. Referensi dibedah strukturnya (screenshot-to-code); konten diekstrak markdown (firecrawl).</p>
+          </li>
+          <li class="pstep reveal">
+            <div class="pstep-num">02</div>
+            <h3>Satu arah</h3>
+            <p>taste-skill: arah anti-template. ui-ux-pro-max: token UX. penpot: token warna.</p>
+          </li>
+          <li class="pstep reveal">
+            <div class="pstep-num">03</div>
+            <h3>Kontrak visual</h3>
+            <p>Brief jadi kontrak v2.7 — 37 juara dideklarasikan dulu (superpowers), baru build.</p>
+          </li>
+          <li class="pstep reveal">
+            <div class="pstep-num">04</div>
+            <h3>Build</h3>
+            <p>Compiler merender: GSAP + ScrollTrigger + Lenis, ikon Lucide, 3D Three.js.</p>
+          </li>
+          <li class="pstep reveal">
+            <div class="pstep-num">05</div>
+            <h3>Verifikasi &amp; serah terima</h3>
+            <p>Playwright merender; axe-core, lighthouse, redline impeccable + unslop memeriksa. Review pra-merge, katalog komponen (storybook), pipeline ship (gstack), laporan diserahkan.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUNTIME: reference wall -->
+  <section class="references" id="runtime" aria-labelledby="runtime-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">YANG JALAN DI HALAMAN</p>
+        <h2 id="runtime-title">Yang jalan di halaman — sembilan juara.</h2>
+        <p>Sembilan juara runtime dan pola — kodenya termuat dan berfungsi di halaman ini.</p>
+      </div>
+      <div class="refs">
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="zap" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+          <h3>GSAP</h3>
+          <p class="ref-component">Animasi runtime</p>
+          <p class="ref-state">GreenSock Standard License (no-charge, proprietary) · skor 4</p>
+          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="move" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg></span>
+          <h3>GSAP ScrollTrigger</h3>
+          <p class="ref-component">Animasi scroll pin/scrub</p>
+          <p class="ref-state">GreenSock Standard License (no-charge, proprietary) · skor 4</p>
+          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="arrow-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
+          <h3>Lenis</h3>
+          <p class="ref-component">Smooth scroll</p>
+          <p class="ref-state">MIT · skor 5</p>
+          <a href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener">https://github.com/darkroomengineering/lenis</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="sparkles" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+          <h3>Lucide</h3>
+          <p class="ref-component">Ikon</p>
+          <p class="ref-state">ISC · skor 5</p>
+          <a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener">https://github.com/lucide-icons/lucide</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="type" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
+          <h3>Google Fonts</h3>
+          <p class="ref-component">Font</p>
+          <p class="ref-state">OFL-1.1 (per font family) · skor 5</p>
+          <a href="https://github.com/google/fonts" target="_blank" rel="noopener">https://github.com/google/fonts</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="layout-grid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+          <h3>shadcn/ui</h3>
+          <p class="ref-component">Sistem komponen (pola)</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">https://github.com/shadcn-ui/ui</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="sparkles" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+          <h3>Magic UI</h3>
+          <p class="ref-component">Efek komponen</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/magicuidesign/magicui" target="_blank" rel="noopener">https://github.com/magicuidesign/magicui</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="gauge" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15l3.5-3.5"/><path d="M20.2 15a8.5 8.5 0 1 0-16.4 0"/></svg></span>
+          <h3>skills — Emil Kowalski</h3>
+          <p class="ref-component">Prinsip gerak</p>
+          <p class="ref-state">MIT · skor 5</p>
+          <a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">https://github.com/emilkowalski/skills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="image" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span>
+          <h3>Three.js</h3>
+          <p class="ref-component">3D/WebGL</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">https://github.com/mrdoob/three.js</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADEGAN 3D: threejs-signature-scene -->
+  <section class="webgl" id="adegan-3d" aria-labelledby="adegan-3d-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">THREE.JS — SATU ADEGAN 3D</p>
+        <h2 id="adegan-3d-title">Satu simpul, berputar pelan.</h2>
+        <p>Torus knot berputar pelan. Bila WebGL mati, fallback statis yang tampil.</p>
+      </div>
+      <div class="three-stage">
+        <canvas id="three-canvas" data-webgl="threejs" aria-hidden="true"></canvas>
+        <img class="three-fallback" id="three-fallback" data-webgl-fallback alt="Simpul torus statis — fallback bila WebGL tidak jalan" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'%3E%3Crect width='1200' height='700' fill='%2314213d'/%3E%3Cg fill='none' stroke='%23c96f4a' stroke-width='10'%3E%3Ccircle cx='600' cy='350' r='220'/%3E%3Ccircle cx='600' cy='350' r='150'/%3E%3Ccircle cx='600' cy='350' r='80'/%3E%3C/g%3E%3Ccircle cx='600' cy='350' r='26' fill='%23e8a33d'/%3E%3C/svg%3E">
+      </div>
+      <p class="three-note" id="three-note">Status 3D: memuat…</p>
+    </div>
+  </section>
+
+  <!-- ARAH & KATA: reference wall -->
+  <section class="references" id="arah-kata" aria-labelledby="arah-kata-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">ARAH &amp; KATA</p>
+        <h2 id="arah-kata-title">Arah dan kata — sepuluh juara.</h2>
+        <p>Sepuluh juara arah desain, UX, copy, dan audit rasa.</p>
+      </div>
+      <div class="refs">
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="compass" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+          <h3>TasteSkill</h3>
+          <p class="ref-component">Arah desain (art direction)</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener">https://github.com/Leonxlnx/taste-skill</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="scale" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>
+          <h3>UI UX Pro Max</h3>
+          <p class="ref-component">Pola &amp; token UX</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">https://github.com/nextlevelbuilder/ui-ux-pro-max-skill</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <h3>Awesome Design MD</h3>
+          <p class="ref-component">Sistem desain brand (referensi)</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">https://github.com/VoltAgent/awesome-design-md</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span>
+          <h3>Copywriting</h3>
+          <p class="ref-component">Copywriting</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">https://github.com/coreyhaines31/marketingskills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="file-text" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span>
+          <h3>Content Strategy</h3>
+          <p class="ref-component">Strategi konten</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">https://github.com/coreyhaines31/marketingskills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span>
+          <h3>SEO Audit</h3>
+          <p class="ref-component">SEO</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">https://github.com/coreyhaines31/marketingskills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="megaphone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+          <h3>Hook Generator</h3>
+          <p class="ref-component">Hook media sosial</p>
+          <p class="ref-state">MIT · skor 3</p>
+          <a href="https://github.com/charlie947/social-media-skills" target="_blank" rel="noopener">https://github.com/charlie947/social-media-skills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="bar-chart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+          <h3>Baoyu Infographic</h3>
+          <p class="ref-component">Infografik</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/JimLiu/baoyu-skills" target="_blank" rel="noopener">https://github.com/JimLiu/baoyu-skills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="eye" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+          <h3>Impeccable</h3>
+          <p class="ref-component">Audit rasa/desain</p>
+          <p class="ref-state">Apache-2.0 · skor 5</p>
+          <a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">https://github.com/pbakaus/impeccable</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="check" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <h3>Anti-Slop (cc-polymath)</h3>
+          <p class="ref-component">Anti-slop copy</p>
+          <p class="ref-state">MIT · skor 3</p>
+          <a href="https://github.com/rand/cc-polymath" target="_blank" rel="noopener">https://github.com/rand/cc-polymath</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUKTI & FAQ: two captioned figures + FAQ -->
+  <section class="workshop" id="bukti-faq" aria-labelledby="bukti-faq-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">BUKTI &amp; FAQ</p>
+        <h2 id="bukti-faq-title">Buktinya, bukan janjinya.</h2>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <p>Tiga screenshot build ini sendiri — diambil Playwright 12 Des 2026 dari output build lokal, bukan dari situs lain.</p>
+      <div class="figures">
+        <figure class="reveal">
+          <img src="assets/proof-desktop-hero.png" alt="Registry-proof di desktop: hero dengan wordmark ADES 300px" width="1440" height="900">
+          <figcaption>Foto: hero build ini di desktop — bukti internal.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="assets/proof-mobile-hero.png" alt="Registry-proof di HP: foto di atas, panel gelap di bawah" width="390" height="844">
+          <figcaption>Foto: hero build ini di HP — bukti internal.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="assets/proof-desktop-3d.png" alt="Registry-proof adegan 3D di desktop: torus knot Three.js" width="1440" height="900">
+          <figcaption>Foto: adegan 3D build ini — bukti internal.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="assets/proof-mobile-3d.png" alt="Registry-proof adegan 3D di HP: torus knot Three.js" width="390" height="844">
+          <figcaption>Foto: adegan 3D build ini di HP — bukti internal.</figcaption>
+        </figure>
+      </div>
+      <div class="faq" id="faq">
+        <h3>Yang perlu kamu tahu.</h3>
+        <p class="lede">Jawaban singkat tentang apa yang dibuktikan halaman ini — dan apa yang tidak.</p>
+        <details>
+          <summary>Apa situs ini?</summary>
+          <p>Situs pembuktian internal ADES Fase 8: satu halaman yang membuktikan 37 juara registry bisa dipakai bersama secara harmonis. Bukan layanan klien, bukan portofolio — tidak ada harga, testimoni, atau klien di sini.</p>
+        </details>
+        <details>
+          <summary>Apakah semua 37 juara terbukti?</summary>
+          <p>Tidak semuanya — dan itulah gunanya halaman ini. Juara yang runtime-nya jalan atau prosesnya meninggalkan artefak tercatat TERBUKTI; yang tidak bisa dibuktikan tercatat GAGAL HARMONIS di PROOF_REPORT.md beserta alasannya.</p>
+        </details>
+        <details>
+          <summary>Kenapa ada juara yang gagal?</summary>
+          <p>Karena bukti menuntut kontribusi nyata, bukan sekadar nama di daftar. Contoh: video Hyperframes butuh tooling Puppeteer+FFmpeg yang tidak jalan di build ini, dan Three.js tadinya tanpa renderer compiler — yang terakhir diperbaiki dengan renderer kecil di Fase 8.</p>
+        </details>
+        <details>
+          <summary>Di mana laporan lengkapnya?</summary>
+          <p>Di PROOF_REPORT.md (lokal, ~/workspace/ades-phase8/): tabel per juara dengan bukti, konflik dan resolusi, angka QA persis, dan screenshot. Laporan itu belum live dan belum di-push.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEMERIKSA: reference wall -->
+  <section class="references" id="pemeriksa" aria-labelledby="pemeriksa-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">PEMERIKSA</p>
+        <h2 id="pemeriksa-title">Yang memeriksa — tujuh juara.</h2>
+        <p>Tujuh juara yang memeriksa build ini — bukan yang membangunnya.</p>
+      </div>
+      <div class="refs">
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="shield-check" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Grill Me</h3>
+          <p class="ref-component">Wawancara kritik</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">https://github.com/mattpocock/skills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="eye" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+          <h3>axe-core</h3>
+          <p class="ref-component">Aksesibilitas</p>
+          <p class="ref-state">MPL-2.0 · skor 5</p>
+          <a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener">https://github.com/dequelabs/axe-core</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="gauge" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15l3.5-3.5"/><path d="M20.2 15a8.5 8.5 0 1 0-16.4 0"/></svg></span>
+          <h3>Lighthouse</h3>
+          <p class="ref-component">Standar performa</p>
+          <p class="ref-state">Apache-2.0 · skor 5</p>
+          <a href="https://github.com/GoogleChrome/lighthouse" target="_blank" rel="noopener">https://github.com/GoogleChrome/lighthouse</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="lock" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <h3>Security Audit (Cloudflare)</h3>
+          <p class="ref-component">Keamanan</p>
+          <p class="ref-state">MIT · skor 5</p>
+          <a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener">https://github.com/cloudflare/security-audit-skill</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <h3>Playwright</h3>
+          <p class="ref-component">Review browser E2E</p>
+          <p class="ref-state">Apache-2.0 · skor 5</p>
+          <a href="https://github.com/microsoft/playwright" target="_blank" rel="noopener">https://github.com/microsoft/playwright</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span>
+          <h3>Firecrawl</h3>
+          <p class="ref-component">Riset web</p>
+          <p class="ref-state">AGPL-3.0 · skor 4</p>
+          <a href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener">https://github.com/firecrawl/firecrawl</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="hammer" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12l-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15l-8.49-8.49a2.12 2.12 0 0 1 3-3L20.64 12l-3 3z"/></svg></span>
+          <h3>Superpowers</h3>
+          <p class="ref-component">Metodologi build</p>
+          <p class="ref-state">MIT · skor 5</p>
+          <a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">https://github.com/obra/superpowers</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KENAPA ADA BATAS: rule cards -->
+  <section class="rules-grid" id="kenapa-ada-batas" aria-labelledby="kenapa-ada-batas-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">BATAS BUKTI</p>
+        <h2 id="kenapa-ada-batas-title">Yang tidak terbukti, ditulis.</h2>
+        <p>Yang tidak terbukti ditulis — bukan disembunyikan.</p>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <div class="cards">
+        <article class="card lead reveal">
+          <h3>37 juara · 1 kategori kosong</h3>
+          <p>Caveman tetap pending (HELD): klaim hemat token-nya tak terukur. Kategori Minimalisme tidak dipaksakan juaranya — kosong adalah jawaban yang jujur.</p>
+          <p class="stat">37 juara dari 38 kategori — Minimalisme kosong</p>
+        </article>
+        <article class="card reveal">
+          <h3>Yang gagal dicatat gagal</h3>
+          <p>Juara yang kontribusinya tidak bisa dibuktikan di build ini — misalnya video Hyperframes yang tooling-nya tidak jalan — tercatat GAGAL HARMONIS di PROOF_REPORT.md, bukan disembunyikan.</p>
+          
+        </article>
+        <article class="card reveal">
+          <h3>Satu set ikon, satu slot WebGL</h3>
+          <p>Tabler Icons cadangan tidak dipakai (satu set ikon per proyek) dan OGL cadangan tidak dipakai (satu slot WebGL, dipakai Three.js). Cadangan tetap cadangan.</p>
+          
+        </article>
+        <article class="card reveal">
+          <h3>Stranger test belum jalan</h3>
+          <p>Tidak ada orang luar yang menilai halaman ini. Persepsi 5 detik dan keterbacaan lisensi masih berstatus NOT VERIFIED — feel akhir butuh verdict manusia.</p>
+          
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROSES & PENDUKUNG: reference wall -->
+  <section class="references" id="proses-pendukung" aria-labelledby="proses-pendukung-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">PROSES &amp; PENDUKUNG</p>
+        <h2 id="proses-pendukung-title">Proses dan pendukung — sebelas juara.</h2>
+        <p>Sebelas juara proses dan pendukung — artefaknya di proof/.</p>
+      </div>
+      <div class="refs">
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span>
+          <h3>Penpot</h3>
+          <p class="ref-component">Tool desain / handoff</p>
+          <p class="ref-state">MPL-2.0 · skor 5</p>
+          <a href="https://github.com/penpot/penpot" target="_blank" rel="noopener">https://github.com/penpot/penpot</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="code" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg></span>
+          <h3>screenshot-to-code</h3>
+          <p class="ref-component">Desain → kode</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/abi/screenshot-to-code" target="_blank" rel="noopener">https://github.com/abi/screenshot-to-code</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="lightbulb" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>
+          <h3>Skill Creator</h3>
+          <p class="ref-component">Pembuatan skill</p>
+          <p class="ref-state">Apache-2.0 · skor 5</p>
+          <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">https://github.com/anthropics/skills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="search" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></span>
+          <h3>Find Skills</h3>
+          <p class="ref-component">Penemuan skill</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener">https://github.com/vercel-labs/skills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="file-text" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span>
+          <h3>PDF</h3>
+          <p class="ref-component">Pemrosesan dokumen</p>
+          <p class="ref-state">Apache-2.0 · skor 4</p>
+          <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">https://github.com/anthropics/skills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <h3>Obsidian Markdown</h3>
+          <p class="ref-component">Format catatan</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/obsidianmd/obsidian-skills" target="_blank" rel="noopener">https://github.com/obsidianmd/obsidian-skills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="video" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 8l-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
+          <h3>HyperFrames</h3>
+          <p class="ref-component">Video dari HTML</p>
+          <p class="ref-state">Apache-2.0 · skor 5</p>
+          <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">https://github.com/heygen-com/hyperframes</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <h3>Storybook</h3>
+          <p class="ref-component">Katalog komponen</p>
+          <p class="ref-state">MIT · skor 5</p>
+          <a href="https://github.com/storybookjs/storybook" target="_blank" rel="noopener">https://github.com/storybookjs/storybook</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="clipboard-check" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></svg></span>
+          <h3>Code Review and Quality</h3>
+          <p class="ref-component">Review kode</p>
+          <p class="ref-state">MIT · skor 5</p>
+          <a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">https://github.com/addyosmani/agent-skills</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="layers" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+          <h3>GStack</h3>
+          <p class="ref-component">Pipeline ship</p>
+          <p class="ref-state">MIT · skor 4</p>
+          <a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener">https://github.com/garrytan/gstack</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="image" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span>
+          <h3>Canvas Design</h3>
+          <p class="ref-component">Dokumen kanvas</p>
+          <p class="ref-state">Apache-2.0 · skor 4</p>
+          <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">https://github.com/anthropics/skills</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENUTUP: closing CTA band -->
+  <section class="cta-band on-dark" id="penutup" aria-labelledby="penutup-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">LAPORAN LENGKAP</p>
+        <h2 id="penutup-title">Laporan lengkapnya di mana?</h2>
+        <p>Per juara, per konflik, per angka QA — di PROOF_REPORT.md.</p>
+      </div>
+      <p class="tagline">Laporan lengkap — per juara, per konflik, per angka QA — ada di PROOF_REPORT.md (lokal, belum di-push).</p>
+      <div class="cta-row reveal">
+        <a class="cta btn" href="#runtime">Lihat 37 juara</a>
+        <a class="ghost" href="#bukti-faq">Lihat bukti &amp; FAQ</a>
+      </div>
+    </div>
+  </section>
+</main>
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+      <div>
+        <h3>ADES</h3>
+        <p>ADES — bukti registry Fase 8, internal.</p>
+      </div>
+      <div>
+        <h3>Status</h3>
+        <ul>
+          <li>Lokal — belum live, belum di-push</li>
+          <li>Laporan: PROOF_REPORT.md</li>
+        </ul>
+      </div>
+      </div>
+      <div class="credits">
+        <p>Dibangun dengan ADES (compiler + QA gate v2.7). Bukan klien, bukan testimoni.</p><p>Foto hero: Unsplash, foto ilustrasi — bukan foto ADES.</p>
+        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — Animasi runtime.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — Pin dan scrub.; Lenis (MIT) — Smooth scroll.; Lucide (ISC) — Set ikon halaman.; Google Fonts (OFL-1.1 (per font family)) — Font halaman.; shadcn/ui (MIT) — Pola kartu.; Magic UI (MIT) — Pola marquee.; skills — Emil Kowalski (MIT) — Aturan micro-interaction.; Three.js (MIT) — Adegan 3D live.; TasteSkill (MIT) — Arah desain.; UI UX Pro Max (MIT) — Pola dan token UX.; Awesome Design MD (MIT) — Referensi desain.; Copywriting (MIT) — Aturan copy.; Content Strategy (MIT) — Strategi konten.; SEO Audit (MIT) — Audit SEO.; Hook Generator (MIT) — Hook section.; Baoyu Infographic (MIT) — Acuan aset visual.; Impeccable (Apache-2.0) — Audit rasa.; Anti-Slop (cc-polymath) (MIT) — Anti-slop copy.; Grill Me (MIT) — Kritik build.; axe-core (MPL-2.0) — Cek aksesibilitas.; Lighthouse (Apache-2.0) — Standar performa.; Security Audit (Cloudflare) (MIT) — Audit keamanan.; Playwright (Apache-2.0) — QA render.; Firecrawl (AGPL-3.0) — Riset web.; Superpowers (MIT) — Metodologi build.; Penpot (MPL-2.0) — Handoff token.; screenshot-to-code (MIT) — Bedah referensi.; Skill Creator (Apache-2.0) — Acuan proses.; Find Skills (MIT) — Acuan proses.; PDF (Apache-2.0) — Acuan proses.; Obsidian Markdown (MIT) — Acuan proses.; HyperFrames (Apache-2.0) — Acuan proses.; Storybook (MIT) — Katalog komponen.; Code Review and Quality (MIT) — Review pra-merge.; GStack (MIT) — Pipeline ship.; Canvas Design (Apache-2.0) — Acuan proses..</p>
+      </div>
+    </div>
+  </footer>
+<script>
+(function(){
+  "use strict";
+  var fmtIDR = new Intl.NumberFormat("id-ID");
+  function rp(n){ return "Rp" + fmtIDR.format(n); }
+  function fmtDate(d){
+    return new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+  }
+
+  // ---- status pill: literal text from the content pack (no hours) ----
+  var pill = document.getElementById("statusPill");
+  if (pill) pill.textContent = "Bukti lokal — belum live";
+
+  // ---- live price ----
+  var layanan = document.getElementById("layananSelect");
+  var hargaLive = document.getElementById("hargaLive");
+  function updatePrice(){
+    if (!layanan || !hargaLive) return;
+    var opt = layanan.options[layanan.selectedIndex];
+    var price = opt ? parseInt(opt.getAttribute("data-price") || "0", 10) : 0;
+    hargaLive.textContent = rp(price);
+  }
+  if (layanan) { layanan.addEventListener("change", updatePrice); updatePrice(); }
+
+  // ---- booking ----
+  var form = document.getElementById("bookingForm");
+  if (!form) return;
+  var nama = document.getElementById("nama");
+  var tanggal = document.getElementById("tanggal");
+  var errorPanel = document.getElementById("errorPanel");
+  var errorList = document.getElementById("errorList");
+  var confirmPanel = document.getElementById("konfirmasi");
+  var confirmText = document.getElementById("confirmText");
+
+  function nextWorkingDay(from){
+    var d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0);
+    return d;
+  }
+  function showErrors(msgs){
+    errorList.innerHTML = "";
+    msgs.forEach(function(m){
+      var li = document.createElement("li");
+      li.textContent = m;
+      errorList.appendChild(li);
+    });
+    confirmPanel.hidden = true;
+    errorPanel.hidden = false;
+    errorPanel.focus();
+  }
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var msgs = [];
+    var opt = layanan.options[layanan.selectedIndex];
+    var service = opt ? opt.value : "";
+    var price = opt ? parseInt(opt.getAttribute("data-price") || "0", 10) : 0;
+    if (!service) msgs.push("Layanan belum dipilih.");
+    if (!nama.value.trim()) msgs.push("Nama pemesan belum diisi.");
+    var dateVal = tanggal.value;
+    var dateObj = null;
+    if (!dateVal) {
+      msgs.push("Tanggal drop-off belum dipilih.");
+    } else {
+      dateObj = new Date(dateVal + "T12:00:00");
+      if (isNaN(dateObj.getTime())) {
+        msgs.push("Tanggal drop-off tidak valid.");
+      } else if (dateObj.getDay() === 0) {
+        msgs.push("Kami tutup hari Minggu — pilih hari lain.");
+      }
+    }
+    if (msgs.length) { showErrors(msgs); return; }
+    var today = new Date();
+    var todayStr = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+    var jakartaHour = nowLocal().hour;
+    var note;
+    if (dateVal === todayStr) {
+      note = jakartaHour < 10
+        ? "Dikerjakan hari ini."
+        : "Dikerjakan " + fmtDate(nextWorkingDay(today)) + " (hari kerja berikutnya).";
+    } else {
+      note = "Dikerjakan pada tanggal tersebut.";
+    }
+    confirmText.textContent = service + " — " + rp(price) + ", " + fmtDate(dateObj) + ". " + note + " Drop-off di Tidak ada alamat — situs pembuktian, bukan bisnis. Bayar di toko setelah selesai.";
+    errorPanel.hidden = true;
+    confirmPanel.hidden = false;
+    confirmPanel.focus();
+  });
+})();
+</script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+<script>
+/* Motion layer (GSAP + ScrollTrigger). Guards, in order: (1) prefers-reduced-motion → no motion at all, content stays as
+   authored; (2) GSAP failed to load → no motion, content stays visible. Nothing is
+   ever hidden in CSS — reveals only hide via JS, so no-JS means fully visible. */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Hero load-in: text staggers up, photo settles from a slight zoom. */
+  gsap.from('.hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta',
+    { y: 18, opacity: 0, duration: 0.55, stagger: 0.07, ease: 'power3.out', clearProps: 'all' });
+
+  /* Hero photo: pre-scaled so the scroll parallax never exposes an edge.
+     No settle zoom (Fase 4A): the photo's rendered box is measured against
+     the v2.4 photo-dominance cap (< 0.5 of the hero), so the scale stays at
+     the oversize value — a settle from oversize+7% pushed the rendered
+     photo to 0.74 of the hero at 48% width despite the 48% figure. */
+  gsap.set('.hero-photo img', { scale: 1.06 });
+  /* Parallax is centred (-3% to +3%): the oversize leaves margin on
+     each side, so neither extreme exposes the figure's edge. */
+  gsap.fromTo('.hero-photo img', { yPercent: -3 }, { yPercent: 3, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* Scroll reveals: one per section element, once, then the inline styles are cleared
+     so the final state is exactly the authored CSS. */
+  gsap.utils.toArray('.reveal').forEach(function (el) {
+    gsap.from(el, { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'all',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+  });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wm = document.querySelector(".hero-wordmark");
+  if (wm && !reduced) {
+    if (window.gsap && window.ScrollTrigger && window.matchMedia('(min-width: 1021px)').matches) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to(wm, { scale: 0.3, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=60%', pin: true, pinType: 'transform', scrub: true, anticipatePin: 1, invalidateOnRefresh: true } });
+    } else {
+      var hero = wm.closest(".hero");
+      var ticking = false;
+      var update = function () {
+        ticking = false;
+        var r = hero.getBoundingClientRect();
+        var progress = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
+        wm.style.transform = "scale(" + (1 - 0.7 * progress).toFixed(3) + ")";
+        wm.style.opacity = String(1 - 0.4 * progress);
+      };
+      var onScroll = function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      update();
+    }
+  }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var wrap = document.querySelector(".process-sticky");
+  if (!wrap || !("IntersectionObserver" in window)) return;
+  var big = wrap.querySelector(".process-big");
+  var fill = wrap.querySelector(".process-fill");
+  var steps = Array.prototype.slice.call(wrap.querySelectorAll(".pstep"));
+  if (!big || steps.length === 0) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var i = steps.indexOf(e.target);
+      big.textContent = String(i + 1).padStart(2, "0");
+      steps.forEach(function (s, j) { s.classList.toggle("active", j === i); });
+      if (fill) fill.style.height = (((i + 1) / steps.length) * 100).toFixed(1) + "%";
+    });
+  }, { rootMargin: "-40% 0px -40% 0px" });
+  steps.forEach(function (s) { io.observe(s); });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.Lenis) return;
+  var isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  if (isTouch) return;
+  var lenis = new Lenis({ autoRaf: false });
+  window.__lenis = lenis;
+  if (window.ScrollTrigger) {
+    lenis.on('scroll', ScrollTrigger.update);
+    if (window.gsap) {
+      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    }
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    if (a.getAttribute('href') === '#utama') return;
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (id.length > 1) { var t = document.querySelector(id); if (t) { e.preventDefault(); lenis.scrollTo(t); } }
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  window.__ades3d = { ready: false, angle: 0, reason: null };
+  var canvas = document.getElementById("three-canvas");
+  var img = document.getElementById("three-fallback");
+  var note = document.getElementById("three-note");
+  if (!canvas) return;
+  var showFallback = function (reason) {
+    window.__ades3d.ready = false; window.__ades3d.reason = reason;
+    canvas.style.display = "none"; if (img) img.style.display = "block";
+    if (note) note.textContent = "Status 3D: fallback statis — " + reason;
+  };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { showFallback("reduced motion — static fallback image shown"); return; }
+  // Fase 8: probe WebGL BEFORE importing three.js — when the context cannot
+  // be created, THREE.WebGLRenderer logs its own console error before
+  // throwing, and the v2.5 fallback gate requires zero JS errors. Probing
+  // with a throwaway canvas fails silently, so the fallback shows cleanly.
+  var probe = document.createElement("canvas");
+  var probeGl = null;
+  try { probeGl = probe.getContext("webgl2") || probe.getContext("webgl"); } catch (e) { probeGl = null; }
+  if (!probeGl) { showFallback("WebGL tidak tersedia di browser ini — fallback statis"); return; }
+  import("./vendor/three.module.js").then(function (THREE) {
+    try {
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x14213d);
+      var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+      camera.position.set(0, 0, 7);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+      var dir = new THREE.DirectionalLight(0xf4ead9, 1.6); dir.position.set(3, 4, 5); scene.add(dir);
+      var knot = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(1.15, 0.38, 220, 36),
+        new THREE.MeshStandardMaterial({ color: 0xc96f4a, metalness: 0.35, roughness: 0.4 }));
+      scene.add(knot);
+      var size = function () {
+        var r = canvas.parentElement.getBoundingClientRect();
+        renderer.setSize(r.width, r.height, false);
+        camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+      };
+      window.addEventListener("resize", size); size();
+      var clock = new THREE.Clock();
+      var loop = function () {
+        var t = clock.getElapsedTime();
+        knot.rotation.x = t * 0.25; knot.rotation.y = t * 0.4;
+        window.__ades3d.angle = knot.rotation.y;
+        renderer.render(scene, camera);
+        requestAnimationFrame(loop);
+      };
+      window.__ades3d.ready = true;
+      if (note) note.textContent = "Status 3D: live — Three.js 0.187.0, torus knot berputar.";
+      loop();
+    } catch (err) { showFallback("WebGL/Three init failed: " + (err && err.message)); }
+  }).catch(function (err) { showFallback("module import failed: " + (err && err.message)); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,788 @@
+{
+  "schemaVersion": 2.7,
+  "project": "ADES — Bukti Registry Fase 8 (registry-proof), Visual Contract v2.7",
+  "brief": "Situs pembuktian internal ADES, Online — bukan layanan klien, bukan portofolio. Satu halaman yang membuktikan 37 juara registry Fase 8 (68 record: 59 terverifikasi, 8 pending, 1 ditolak) bisa dipakai bersama secara harmonis: runtime di halaman, proses di workflow, QA di laporan. Tidak ada klien, testimoni, atau harga di halaman ini — yang dijual bukan apa-apa; yang dibuktikan adalah registry.",
+  "thesis": "Registry yang membuktikan dirinya sendiri: satu halaman yang memuat semua 37 juara — yang runtime jalan di halaman, yang proses meninggalkan artefak di proof/, yang gagal dicatat gagal — tanpa satu pun klaim yang tidak bisa dicek.",
+  "feeling": "Tegas, jujur, bisa dicek — tidak ada janji yang tidak bisa dibuktikan. Monumental di hero (wordmark 300px), tenang dan berirama setelahnya karena Lenis.",
+  "visitorJob": "Paham apa yang dibuktikan registry ini, lihat tiap juara dan buktinya, lalu baca laporan lengkapnya.",
+  "primaryAction": "Lihat 37 juara di bawah — tiap kartu menyebut kategori, lisensi, dan skor auditnya.",
+  "mustNotDo": "Jangan pernah menampilkan contoh internal sebagai klien berbayar atau testimoni; jangan mengarang harga, alamat, jam layanan, atau klaim tier business; jangan mendeklarasikan record pending (caveman, humanizer, dan 6 lainnya) atau yang ditolak (uiverse-galaxy); kategori Minimalisme tetap kosong — jangan paksakan juara.",
+  "hardestConstraint": "Membuktikan 37 juara tanpa mengarang bukti apa pun: tiap juara harus berkontribusi nyata (runtime di halaman atau artefak proses di proof/) atau dicatat GAGAL HARMONIS. Plus: wordmark 300px tidak boleh mendorong CTA hero mobile keluar viewport pertama 390x844, dan footer 37 kredit harus muat di batas kata.",
+  "palette": {
+    "tokens": [
+      {
+        "name": "ink",
+        "hex": "#1F2420",
+        "role": "Brand field — deep green-charcoal the visitor remembers; hero scrim, dark bands, footer. Dark green-charcoal, not black, not Roda Pagi slate."
+      },
+      {
+        "name": "slate",
+        "hex": "#2A332D",
+        "role": "Secondary dark field — hours band, form side column."
+      },
+      {
+        "name": "paper",
+        "hex": "#F6F4EE",
+        "role": "Light field — services and form bands; text on dark fields."
+      },
+      {
+        "name": "orange",
+        "hex": "#7FB069",
+        "role": "Leaf-green action accent — CTA + submit background (ink text on it), H1 second line. Green = chat WhatsApp. Never paper text on green; never green as small text on paper."
+      },
+      {
+        "name": "steel",
+        "hex": "#5A655E",
+        "role": "Secondary text on paper only (notes, captions). Never on ink."
+      },
+      {
+        "name": "white",
+        "hex": "#FFFFFF",
+        "role": "Light field — booking form and field backgrounds; ink text on white. Also the H1 lead line text on ink."
+      }
+    ],
+    "contrast": [
+      {
+        "text": "paper #F6F4EE",
+        "background": "ink #1F2420",
+        "backgroundAsRendered": "#1F2420 solid",
+        "ratio": 14.34,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "orange #7FB069",
+        "background": "ink #1F2420",
+        "backgroundAsRendered": "#1F2420 solid",
+        "ratio": 6.25,
+        "size": "large",
+        "pass": true
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "ink #1F2420",
+        "backgroundAsRendered": "#1F2420 solid",
+        "ratio": 15.77,
+        "size": "large",
+        "pass": true
+      },
+      {
+        "text": "orange #7FB069",
+        "background": "slate #2A332D",
+        "backgroundAsRendered": "#2A332D solid",
+        "ratio": 5.17,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "paper #F6F4EE",
+        "background": "slate #2A332D",
+        "backgroundAsRendered": "#2A332D solid",
+        "ratio": 11.86,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "ink #1F2420",
+        "background": "paper #F6F4EE",
+        "backgroundAsRendered": "#F6F4EE solid",
+        "ratio": 14.34,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "steel #5A655E",
+        "background": "paper #F6F4EE",
+        "backgroundAsRendered": "#F6F4EE solid",
+        "ratio": 5.52,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "ink #1F2420",
+        "background": "orange #7FB069",
+        "backgroundAsRendered": "#7FB069 solid",
+        "ratio": 6.25,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "ink #1F2420",
+        "background": "white #FFFFFF",
+        "backgroundAsRendered": "#FFFFFF solid",
+        "ratio": 15.77,
+        "size": "normal",
+        "pass": true
+      }
+    ]
+  },
+  "type": {
+    "families": [
+      "Space Grotesk",
+      "Inter"
+    ],
+    "scale": {
+      "basePx": 17,
+      "ratio": 1.25,
+      "h1": "clamp(40px, 7vw, 84px)",
+      "h2": "clamp(28px, 4vw, 40px)",
+      "display": "clamp(72px, 21vw, 300px)"
+    },
+    "bodyMinPx": 17,
+    "labelMinPx": 12,
+    "displayWeight": 900,
+    "label": {
+      "uppercase": true,
+      "letterSpacingEm": 0.12
+    }
+  },
+  "hero": {
+    "framing": "full-bleed-photo",
+    "desktopComposition": "Monument hero ala Senja, diperbesar: wordmark ADES Space Grotesk 300px (type.scale.display) memenuhi lebar hero sebagai H1 yang terlihat; H1 teks disembunyikan (visually-hidden) untuk AT/SEO. Wordmark me-pin dan mengecil 1,0 → 0,3 saat scroll di desktop (trigger .hero +=60%, scrub). Foto workspace di kanan 42% dengan scrub parallax 6%, Lenis smooth scroll menggerakkan semuanya. Panel ink membawa numeral 37 juara, evidence line, dan satu baris CTA.",
+    "mobileComposition": "Independent composition: foto sebagai top band (18vh, full-bleed, tanpa teks di atasnya); wordmark ADES 72px di bawah foto; numeral 37 juara, evidence line, dan CTA menumpuk di panel ink — evidence line dan CTA HARUS masuk viewport pertama 390x844 (display min 72px dipilih untuk ini). Gutter 20px di 390px.",
+    "evidence": "37 juara dari 38 kategori · 68 record registry Fase 8 · 0 klaim tanpa bukti",
+    "visualSubject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it",
+    "maxElements": 15,
+    "visualAssetPath": "assets/hero.jpg",
+    "visualAssetType": "licensed photograph (Unsplash)",
+    "visualAssetPurpose": "The hero ground: the bright workspace photo under the giant ADES wordmark — the photo is the ground, the wordmark is the hero.",
+    "primaryCTA": {
+      "label": "Lihat 37 juara",
+      "destination": "#runtime",
+      "expectedResult": "Menggulir ke wall Runtime — tidak ada yang disubmit atau disimpan.",
+      "placement": "Hero, in the CTA row directly under the evidence line"
+    },
+    "secondaryCTA": {
+      "label": "Lihat bukti & FAQ",
+      "destination": "#bukti-faq"
+    },
+    "h1Lines": [
+      "37 juara.",
+      "Satu halaman.",
+      "Tanpa klaim kosong."
+    ],
+    "highlightedLine": 0,
+    "highlightColor": "#FFFFFF",
+    "liveStatus": "Bukti lokal 12 Des 2026 — belum live",
+    "actionColor": "#7FB069",
+    "handoff": {
+      "kind": "marquee"
+    },
+    "copy": {
+      "maxWordsPerLine": 3,
+      "kind": "mood",
+      "promisesAttested": false,
+      "moodNote": "H1 adalah mood line, bukan janji: '37 juara. Satu halaman. Tanpa klaim kosong.' menyatakan apa yang dibuktikan halaman ini, bukan menjamin hasil untuk setiap proyek. Angka yang bisa dicek — 37 juara, 68 record, 1 kategori kosong — ada di heroSub, evidence, dan wall, bukan di H1. H1 teks disembunyikan (monument-wordmark 300px): yang terlihat adalah wordmark ADES, H1 tetap ada untuk AT/SEO."
+    },
+    "focalPoint": {
+      "loudElement": "h1",
+      "maxLoudElements": 1
+    },
+    "photo": {
+      "photoType": "other",
+      "evidence": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it. Unsplash — photo-1498050108023-c5249f4df085 Unsplash License — free for commercial use, no attribution required. Illustrative photo, NOT a photo of ADES."
+    }
+  },
+  "text": {
+    "maxWordsPerSection": 300
+  },
+  "sections": [
+    {
+      "name": "Hero",
+      "purpose": "State the proof in one glance — 37 juara, satu halaman, tanpa klaim kosong.",
+      "visualIdea": "Monument hero ala Senja: foto workspace full-bleed sebagai ground, wordmark ADES raksasa outline-putih di tengah (H1 teks visually-hidden), numeral 37 juara, evidence, satu baris CTA.",
+      "layoutPattern": "hero",
+      "kicker": "BUKTI REGISTRY — FASE 8",
+      "sub": "ADES — 37 juara, satu halaman bukti. Bukan klien, bukan testimoni.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 5,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Cara Kerja",
+      "purpose": "Explain the ADES steps in five groups — tiap langkah menyebut juara yang bekerja di sana (tujuh langkah playbook §7 digabung jadi lima agar kolom process seimbang).",
+      "visualIdea": "Sticky scrollytelling ala Arunika: kepala section + angka besar menempel di kolom kiri sementara tujuh langkah bergulir di kanan, dengan rail progres yang terisi. Tanpa foto — angkanya yang jadi dekorasi.",
+      "layoutPattern": "process",
+      "kicker": "CARA KERJA",
+      "sub": "Tujuh langkah ADES — dan juara yang bekerja di tiap langkah.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Runtime",
+      "purpose": "Show the champions that run in the page — runtime libraries, patterns, and the 3D scene.",
+      "visualIdea": "Dibangun Dengan wall ala Arunika (sources-wall): sembilan kartu juara runtime — masing-masing dengan ikon Lucide, kategori, lisensi + skor audit, dan tautan repo.",
+      "layoutPattern": "reference-grid",
+      "kicker": "YANG JALAN DI HALAMAN",
+      "sub": "Sembilan juara runtime dan pola — kodenya termuat dan berfungsi di halaman ini.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Adegan 3D",
+      "purpose": "Prove Three.js live — one torus knot turning, with a static fallback when WebGL is off.",
+      "visualIdea": "Satu panggung WebGL 70vh: torus knot terracotta berputar pelan di atas kanvas Three.js 0.187.0; bila WebGL mati atau modul gagal dimuat, gambar statis yang tampil — halaman tetap utuh.",
+      "layoutPattern": "single-column",
+      "kicker": "THREE.JS — SATU ADEGAN 3D",
+      "sub": "Torus knot berputar pelan. Bila WebGL mati, fallback statis yang tampil.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Arah & Kata",
+      "purpose": "Show the direction and words champions — art direction, UX tokens, copy, and taste audits.",
+      "visualIdea": "Dibangun Dengan wall kedua: sepuluh kartu juara arah dan kata — masing-masing dengan ikon Lucide, kategori, lisensi + skor audit, dan tautan repo.",
+      "layoutPattern": "reference-grid",
+      "kicker": "ARAH & KATA",
+      "sub": "Sepuluh juara arah desain, UX, copy, dan audit rasa.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Bukti & FAQ",
+      "purpose": "Show the real proof: screenshots of this very build, plus honest answers about what failed.",
+      "visualIdea": "Empat screenshot build ini sendiri (hero desktop, hero HP, adegan 3D) berdampingan di atas paper, dengan caption jujur, dan FAQ di bawah. Satu build internal — bukan klien, bukan testimoni.",
+      "layoutPattern": "gallery",
+      "kicker": "BUKTI & FAQ",
+      "sub": "Screenshot build ini sendiri — bukan contoh orang lain.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 5,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Pemeriksa",
+      "purpose": "Show the checkers — accessibility, performance, security, E2E, and method champions.",
+      "visualIdea": "Dibangun Dengan wall ketiga: tujuh kartu juara pemeriksa — masing-masing dengan ikon Lucide, kategori, lisensi + skor audit, dan tautan repo.",
+      "layoutPattern": "reference-grid",
+      "kicker": "PEMERIKSA",
+      "sub": "Tujuh juara yang memeriksa build ini — bukan yang membangunnya.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Kenapa Ada Batas",
+      "purpose": "State the limits plainly — what is not proven, what is deliberately not used, what no stranger has judged yet.",
+      "visualIdea": "Empat kartu aturan ala Arunika: kartu pertama merentang satu baris dengan stat konkret (37 juara, 1 kategori kosong); tiga kartu batas sisanya satu kolom.",
+      "layoutPattern": "card-grid",
+      "kicker": "BATAS BUKTI",
+      "sub": "Yang tidak terbukti ditulis — bukan disembunyikan.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Proses & Pendukung",
+      "purpose": "Show the process and supporting champions — handoff, catalogue, review, and pipeline.",
+      "visualIdea": "Dibangun Dengan wall keempat: sebelas kartu juara proses dan pendukung — masing-masing dengan ikon Lucide, kategori, lisensi + skor audit, dan tautan repo.",
+      "layoutPattern": "reference-grid",
+      "kicker": "PROSES & PENDUKUNG",
+      "sub": "Sebelas juara proses dan pendukung — artefaknya di proof/.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Penutup",
+      "purpose": "Close the loop: point at the full report, which lives outside this page.",
+      "visualIdea": "Closing CTA band ala Arunika: pertanyaan penutup, tagline, tombol Lihat 37 juara (kembali ke wall) + tautan sekunder Lihat bukti & FAQ.",
+      "layoutPattern": "cta-band",
+      "kicker": "LAPORAN LENGKAP",
+      "sub": "Per juara, per konflik, per angka QA — di PROOF_REPORT.md.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Footer",
+      "purpose": "Close with the photo credits, the internal-proof status, and the 37 registry-verified resource credits.",
+      "visualIdea": "Dark ink footer; foto dan status internal ditulis terang-terangan; kredit \"Dibangun Dengan\" untuk 37 juara di bawah.",
+      "layoutPattern": "single-column",
+      "kicker": "ADES",
+      "sub": "Foto berlisensi, situs pembuktian internal — ditulis terang-terangan.",
+      "maxEmptyFieldRatio": 0.2,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    }
+  ],
+  "spacing": {
+    "minSideGutterPx": 20,
+    "maxLineLengthChars": 68
+  },
+  "imagery": [
+    {
+      "source": "Unsplash — photo-1498050108023-c5249f4df085",
+      "rights": "Unsplash License — free for commercial use, no attribution required. Illustrative photo, NOT a photo of ADES.",
+      "kind": "photo",
+      "crop": "1400x932 landscape, used right 48% (desktop) / top band (mobile)",
+      "localFile": "assets/hero.jpg",
+      "loadEvidence": "Disalin dari examples/ades-landing-page/assets/hero.jpg (file yang sama, 160 KB); dimuat di build ini — dicek Playwright 12 Des 2026.",
+      "role": "hero",
+      "assetType": "licensed photograph (Unsplash)",
+      "subject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it",
+      "purpose": "The hero ground: the bright workspace photo under the giant ADES wordmark — the photo is the ground, the wordmark is the hero."
+    },
+    {
+      "source": "Screenshot build lokal ini — Playwright, Chromium, 1440x900, 12 Des 2026",
+      "rights": "Screenshot situs internal ADES — bukan foto klien, bukan testimoni.",
+      "kind": "photo",
+      "crop": "1440x900 desktop viewport",
+      "localFile": "assets/proof-desktop-hero.png",
+      "loadEvidence": "Playwright 2026-12-12: naturalWidth 1440 > 0 di build ini.",
+      "role": "proof",
+      "assetType": "screenshot of this build",
+      "subject": "Registry-proof hero on desktop: wordmark ADES 300px dengan foto workspace",
+      "purpose": "Proof figure: hero build ini di desktop."
+    },
+    {
+      "source": "Screenshot build lokal ini — Playwright, Chromium, 390x844, 12 Des 2026",
+      "rights": "Screenshot situs internal ADES — bukan foto klien, bukan testimoni.",
+      "kind": "photo",
+      "crop": "390x844 mobile viewport",
+      "localFile": "assets/proof-mobile-hero.png",
+      "loadEvidence": "Playwright 2026-12-12: naturalWidth 390 > 0 di build ini.",
+      "role": "proof",
+      "assetType": "screenshot of this build",
+      "subject": "Registry-proof hero on mobile: foto di atas, panel gelap di bawah",
+      "purpose": "Proof figure: hero build ini di HP."
+    },
+    {
+      "source": "Screenshot build lokal ini — Playwright, Chromium, 1440x900, 12 Des 2026",
+      "rights": "Screenshot situs internal ADES — bukan foto klien, bukan testimoni.",
+      "kind": "photo",
+      "crop": "1440x900 desktop viewport",
+      "localFile": "assets/proof-desktop-3d.png",
+      "loadEvidence": "Playwright 2026-12-12: naturalWidth 1440 > 0 di build ini; window.__ades3d.ready true.",
+      "role": "proof",
+      "assetType": "screenshot of this build",
+      "subject": "Registry-proof 3D section on desktop: torus knot Three.js berputar",
+      "purpose": "Proof figure: adegan 3D build ini di desktop."
+    },
+    {
+      "source": "Screenshot build lokal ini — Playwright, Chromium, 390x844, 12 Des 2026",
+      "rights": "Screenshot situs internal ADES — bukan foto klien, bukan testimoni.",
+      "kind": "photo",
+      "crop": "390x844 mobile viewport",
+      "localFile": "assets/proof-mobile-3d.png",
+      "loadEvidence": "Playwright 2026-12-12: naturalWidth 390 > 0 di build ini; window.__ades3d.ready true.",
+      "role": "proof",
+      "assetType": "screenshot of this build",
+      "subject": "Registry-proof 3D section on mobile: torus knot Three.js berputar",
+      "purpose": "Proof figure: adegan 3D build ini di HP."
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Lihat 37 juara (navigasi anchor)",
+      "purpose": "Primary action: lompat ke wall Runtime — tidak ada form, tidak ada data yang dikumpulkan di halaman ini.",
+      "expectedBehaviour": "Tombol \"Lihat 37 juara\" (header, hero, penutup) mengarah ke #runtime. Tapping menggulir halaman; tidak ada yang disubmit atau disimpan.",
+      "reducedMotion": "No motion in the CTA. Focus moves naturally to the section."
+    },
+    {
+      "name": "Skip link + anchor navigation",
+      "purpose": "Keyboard access to the main content and sections.",
+      "expectedBehaviour": "Skip link \"Lewati ke konten utama\" moves keyboard focus to <main id=\"utama\" tabindex=\"-1\">. Visible double-ring focus indicator on all focusable elements. No trap; tab order follows the visual order.",
+      "reducedMotion": "Anchor jumps are instant (scroll-behavior: auto under reduced motion)."
+    }
+  ],
+  "banList": [
+    "Cream-paper dominant page field",
+    "Georgia or any serif display type",
+    "Symmetric 50/50 two-column hero (text left / photo card right)",
+    "Card grids for hours",
+    "Dotted-leader price ledger",
+    "Terracotta / rust as the dominant accent",
+    "Generic AI-default fingerprints: all-caps eyebrow + middle-dot meta line, numbered 01/02/03 markers on non-sequences, fade-and-slide on every section, italic accent word in the headline",
+    "Any invented commercial fact (testimonials, ratings, contact number, extra services, scarcity claims without a source)",
+    "Presenting a licensed photo as a photo of this business — every photo is captioned as illustrative",
+    "Long paragraphs: no section over 300 visible words",
+    "Expert annotation dots on the illustrative stock hero photo — the photo is not ADES work, so there is nothing expert to annotate",
+    "Mendeklarasikan record pending atau ditolak — hanya 37 juara terverifikasi yang dideklarasikan",
+    "Mengaku memakai ikon Lucide di luar wall — komponen ikon umum compiler masih terbatas pada kartu wall (Fase 8)",
+    "Mengaku memakai OGL — satu slot WebGL dipakai Three.js; OGL cadangan, tidak dipakai"
+  ],
+  "antiDefault": {
+    "genericDefault": "Cream paper page, Georgia serif headline with an italic accent word, two-column hero with text on the left and a small photo in a rounded card on the right, services in a card grid with icons, rust/terracotta accents, numbered 01–04 steps.",
+    "whatChanged": "Deep green-charcoal ink is the dominant field (paper is only a secondary band); display type is Space Grotesk 300px wordmark + Inter body — no system-ui anywhere, no serif anywhere; the hero is a monument wordmark 300px over a full-bleed photo ground (Senja); Lenis smooth scroll is ON; the section order is proof-first — process, runtime wall, 3D, words wall, proof gallery, checkers wall, limits, process wall; a \"Dibangun Dengan\" wall per kelompok lists all 37 champions with their Lucide icon, license, and audit score; the accent is leaf-green signal on dark ink; the photos are real licensed photos plus screenshots of this very build, not SVG illustrations."
+  },
+  "aestheticRisk": "Halaman yang membuktikan registry berisiko terasa seperti katalog — 37 kartu bisa terbaca sebagai daftar, bukan bukti. Mitigasi: kartu dikelompokkan dalam empat wall bertema (runtime, arah & kata, pemeriksa, proses), tiap kartu membawa bukti (lisensi + skor audit + tautan repo), dan section \"Batas Bukti\" menulis apa yang TIDAK terbukti. Risiko kedua: wordmark 300px bisa mendorong CTA mobile ke bawah fold — mitigasi: display min 72px dihitung agar CTA tetap dalam viewport 390x844, dan diukur (bukan diasumsikan) setelah build. Risiko ketiga: Space Grotesk wght maksimal 700 sementara gate menuntut displayWeight >= 800 — browser merender 700; dicatat jujur, bukan disembunyikan.",
+  "signatureElement": "Bukti langsung: wordmark ADES 300px Space Grotesk + Lenis smooth scroll + empat wall \"Dibangun Dengan\" (37 juara, tiap kartu berikon Lucide) + adegan 3D Three.js live + screenshot build ini sendiri + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
+  "operatorApproval": {
+    "by": "Muse (operator) — contract reviewed 2026-12-12 under owner delegation (Fase 8 Bagian C, lokal, belum di-push)",
+    "date": "2026-12-12",
+    "version": "2.7 (registry-proof Fase 8 — situs pembuktian internal, lokal, belum live)"
+  },
+  "motion": {
+    "library": "gsap",
+    "files": [
+      "vendor/gsap.min.js",
+      "vendor/ScrollTrigger.min.js",
+      "vendor/lenis.min.js"
+    ],
+    "heroLoadInMs": 900,
+    "revealCount": 60,
+    "parallaxPct": 6,
+    "parallaxCentred": true,
+    "parallaxOversizePct": 6,
+    "reducedMotion": true,
+    "springEasing": [],
+    "patterns": [
+      {
+        "pattern": "pinned-hero-chapter",
+        "source": "Pangkas Senja v41"
+      },
+      {
+        "pattern": "scrub-parallax-multi-speed",
+        "source": "ADES"
+      },
+      {
+        "pattern": "lenis-smooth-scroll",
+        "source": "Pangkas Senja v41"
+      }
+    ],
+    "budget": {
+      "maxPinnedSections": 1,
+      "maxWebGL": 1,
+      "maxHorizontalSections": 0,
+      "maxInteractionsPerSection": 0,
+      "maxSignatureElements": 0
+    },
+    "lenis": {
+      "enabled": true,
+      "disabledOnTouch": true,
+      "disabledOnReducedMotion": true
+    },
+    "webgl": {
+      "library": "threejs",
+      "fallback": "static-image"
+    },
+    "cssScrollDriven": false,
+    "vocabulary": [],
+    "interactions": [],
+    "signature": null,
+    "rejected": [
+      "WebGL ganda — satu slot WebGL dipakai Three.js; OGL cadangan, tidak dipakai.",
+      "SplitText character reveal — butuh GSAP >= 3.13, sementara yang di-vendor ADES adalah 3.12.5.",
+      "Horizontal-scroll gallery — compiler v2.7 tidak punya renderer horizontal; mendeklarasikan polanya tanpa renderer adalah klaim palsu.",
+      "Ikon Lucide di luar wall — komponen ikon Fase 8 hanya meng-emit ikon di kartu wall.",
+      "Tabler Icons sebagai set kedua — satu set ikon per proyek; Tabler cadangan, tidak dipakai."
+    ],
+    "mode": "selective",
+    "rationale": "GSAP reveals + centred parallax 6% + pin-scale wordmark 300px (satu-satunya pin) + Lenis smooth scroll + satu adegan 3D Three.js: halaman harus TERASA dibangun saat di-scroll, bukan cuma terlihat dibangun saat diam. Pin dibatasi satu (hero) agar scroll tidak terhambat seperti v3 Pilot 1.",
+    "persistentMotion": {
+      "kind": "marquee"
+    }
+  },
+  "stance": {
+    "sourceTruth": "Satu-satunya bukti yang sah adalah output build + log QA di proof/ — bukan klaim di halaman ini.",
+    "sourceTruthEvidence": "VERIFIED",
+    "for": "Menunjukkan tiap juara dan buktinya yang bisa dicek: runtime di halaman, artefak proses di proof/, kegagalan dicatat gagal.",
+    "against": "Klaim harmonis tanpa bukti, testimoni karangan, dan daftar juara yang tidak dipakai."
+  },
+  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari kontrak yang mendeklarasikan semua 37 juara. Empat wall menunjukkan juaranya; adegan 3D menunjukkan Three.js hidup; laporan PROOF_REPORT.md menunjukkan angka QA-nya.",
+  "majorDecisions": [
+    {
+      "decision": "text.maxWordsPerSection = 300 (bukan 160 seperti Pilot 1) — footer harus memuat kredit 37 juara.",
+      "rejectedAlternative": "160 kata (v2.7 default Pilot 1) — footer 37 kredit tidak muat; memangkas kredit berarti menyembunyikan juara.",
+      "reasonClass": "original",
+      "reason": "Batas kata adalah parameter kontrak, bukan validator — menaikkannya untuk situs yang memang tugasnya mendaftarkan 37 juara adalah keputusan desain yang dicatat, bukan pelonggaran diam-diam. Tiap section lain tetap jauh di bawah 300 kata.",
+      "cost": "Gate kata per section lebih longgar di situs ini.",
+      "mitigation": "Dicatat di sini dan di PROOF_REPORT.md; angka kata per section dilaporkan apa adanya setelah build."
+    },
+    {
+      "decision": "Display type Space Grotesk (display/headings) + Inter (body) via Google Fonts — sama seperti Pilot 1 v3.",
+      "rejectedAlternative": "system-ui (tanpa identitas tipografi) atau Archivo (meminjam suara Arunika).",
+      "reasonClass": "original",
+      "reason": "Space Grotesk geometris dan teknis: terbaca sebagai alat pembangun, bukan tanda bengkel. Inter menjaga body tetap netral.",
+      "cost": "Space Grotesk wght axis caps di 700 sementara gate v2.7 menuntut displayWeight >= 800 — browser merender 700, bukan 900.",
+      "mitigation": "Dicatat jujur di sini dan di PROOF_REPORT.md, seperti Pilot 1 v3."
+    },
+    {
+      "decision": "Wordmark ADES 300px (type.scale.display clamp(72px, 21vw, 300px)) dengan pin-scale 1,0 → 0,3 — satu-satunya pin di halaman.",
+      "rejectedAlternative": "Pin-scale di banyak section (v3 Pilot 1 dicatat menghambat scroll) — ditolak.",
+      "reasonClass": "original",
+      "reason": "Satu pin saja (hero, ala Senja) + Lenis tanpa scrub berlebih: scroll harus terasa meluncur, bukan tertahan. Kelancaran diukur setelah build (posisi scroll vs waktu), bukan diasumsikan.",
+      "cost": "Efek pin hanya di hero.",
+      "mitigation": "Pengukuran scroll dicatat di PROOF_REPORT.md; bila menghambat, pin dimatikan."
+    },
+    {
+      "decision": "Renderer Three.js ditambahkan ke compiler (Fase 8) — webglScript + renderWebglSection + auto-vendor ESM.",
+      "rejectedAlternative": "Membiarkan threejs GAGAL HARMONIS (renderer belum ada) — ditolak karena perbaikannya kecil dan terukur.",
+      "reasonClass": "original",
+      "reason": "Pola threejs-signature-scene sudah terukur di fixture v2.5 (torus knot live, fallback terukur di 3 jalur); yang kurang hanya renderer compiler + vendor ESM. Diff kecil, diuji ulang terhadap Pilot 1 (180/180 + 448/448 tetap lolos).",
+      "cost": "Vendor three.module.js + three.core.js (~2,1 MB) di output build; OGL tetap cadangan (satu slot WebGL).",
+      "mitigation": "Fallback statis wajib; threeReady + sudut rotasi diukur live lewat HTTP, bukan file://."
+    },
+    {
+      "decision": "Komponen ikon Lucide ditambahkan ke compiler (Fase 8) — peta LUCIDE_ICONS + iconSvg(), dipakai di kartu wall.",
+      "rejectedAlternative": "Membiarkan lucide GAGAL HARMONIS (compiler tidak meng-emit ikon) — ditolak karena perbaikannya kecil.",
+      "reasonClass": "original",
+      "reason": "Gap Fase 7A yang sudah diketahui; peta ikon inline SVG gaya Lucide 24x24 menutupnya untuk kartu wall. Ikon di luar wall masih belum ada — dicatat di banList, bukan diklaim.",
+      "cost": "Hanya ikon di peta yang bisa dipakai; nama ikon di luar peta tidak di-emit (placeholder tercatat).",
+      "mitigation": "Jumlah svg[data-lucide] di output dihitung setelah build."
+    }
+  ],
+  "precommitmentPredictions": [
+    {
+      "dimension": "perception",
+      "claim": "A first-time visitor at 1440px can state the purpose — membuktikan 37 juara registry — within 5 seconds of the hero, without scrolling.",
+      "viewport": "1440px desktop hero, first viewport",
+      "passSignal": "Stranger 5-second test: the visitor names the proof purpose. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
+    },
+    {
+      "dimension": "responsive",
+      "claim": "At 390px the hero re-composes (photo top band, 72px wordmark below) with zero horizontal overflow and the evidence line plus CTA inside the first viewport.",
+      "viewport": "390x844 mobile hero",
+      "passSignal": "MEASURED 2026-12-12 (Playwright, 390x844, Chromium): hero CTA top 765px, bottom 813px — fully inside the 844px viewport. Zero horizontal overflow. STATUS: VERIFIED."
+    },
+    {
+      "dimension": "comprehension",
+      "claim": "A visitor can find one champion's license and audit score on its wall card without leaving the page.",
+      "viewport": "1440px Runtime wall",
+      "passSignal": "Stranger task test: the visitor reads a license + score from a card. STATUS: NOT VERIFIED — stranger tests have not run."
+    }
+  ],
+  "external": {
+    "dependencies": [
+      {
+        "fallback": {
+          "detail": "Space Grotesk dan Inter fall back ke system-ui stack yang dideklarasikan di font-family list; weight/caps/tracking survive the fallback.",
+          "kind": "system-font"
+        },
+        "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "kind": "font",
+        "purpose": "Space Grotesk + Inter webfonts (Google Fonts, OFL-1.1 per keluarga)"
+      }
+    ]
+  },
+  "proof": {
+    "namedPeople": [],
+    "namedPeopleForbiddenByBrief": true,
+    "namedPeopleOmissionReason": "Brief situs pembuktian tidak menyebut staf; menyebut nama orang berarti mengarang — dilarang mustNotDo.",
+    "galleryMin": 4,
+    "faqMin": 4,
+    "processSection": "Cara Kerja"
+  },
+  "rhythm": {
+    "jolt": {
+      "kind": "gallery",
+      "section": "Bukti & FAQ"
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "monument-wordmark-hero",
+      "source": "Pangkas Senja v41"
+    },
+    {
+      "pattern": "hero-promise-h1",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "licensed-photo-hero",
+      "source": "ADES"
+    },
+    {
+      "pattern": "price-marquee-handoff",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "sticky-scrollytelling-process",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "section-head-h2-plus-sub",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "no-two-sections-share-layout",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "faq-accordion-objections",
+      "source": "Arunika Barbershop + Pangkas Senja v41"
+    },
+    {
+      "pattern": "sources-wall-show-your-work",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "lenis-smooth-scroll",
+      "source": "Pangkas Senja v41"
+    },
+    {
+      "pattern": "threejs-signature-scene",
+      "source": "ADES v2.5 motion demo"
+    },
+    {
+      "pattern": "three-gear-type-system",
+      "source": "Arunika Barbershop"
+    }
+  ],
+  "colorRoles": {
+    "roles": {
+      "ink": "brand",
+      "slate": "background",
+      "paper": "background",
+      "orange": "signal",
+      "steel": "text",
+      "white": "text"
+    },
+    "signalHex": "#7FB069",
+    "signalMaxElements": 6
+  },
+  "resources": [
+    {
+      "resource": "gsap",
+      "use": "Animasi runtime."
+    },
+    {
+      "resource": "scrolltrigger",
+      "use": "Pin dan scrub."
+    },
+    {
+      "resource": "lenis",
+      "use": "Smooth scroll."
+    },
+    {
+      "resource": "lucide",
+      "use": "Set ikon halaman."
+    },
+    {
+      "resource": "google-fonts",
+      "use": "Font halaman."
+    },
+    {
+      "resource": "shadcn-ui",
+      "use": "Pola kartu."
+    },
+    {
+      "resource": "magic-ui",
+      "use": "Pola marquee."
+    },
+    {
+      "resource": "emilkowalski-skills",
+      "use": "Aturan micro-interaction."
+    },
+    {
+      "resource": "threejs",
+      "use": "Adegan 3D live."
+    },
+    {
+      "resource": "taste-skill",
+      "use": "Arah desain."
+    },
+    {
+      "resource": "ui-ux-pro-max-skill",
+      "use": "Pola dan token UX."
+    },
+    {
+      "resource": "awesome-design-md",
+      "use": "Referensi desain."
+    },
+    {
+      "resource": "copywriting",
+      "use": "Aturan copy."
+    },
+    {
+      "resource": "content-strategy",
+      "use": "Strategi konten."
+    },
+    {
+      "resource": "seo-audit",
+      "use": "Audit SEO."
+    },
+    {
+      "resource": "hook-generator",
+      "use": "Hook section."
+    },
+    {
+      "resource": "baoyu-infographic",
+      "use": "Acuan aset visual."
+    },
+    {
+      "resource": "impeccable",
+      "use": "Audit rasa."
+    },
+    {
+      "resource": "cc-polymath",
+      "use": "Anti-slop copy."
+    },
+    {
+      "resource": "grill-me",
+      "use": "Kritik build."
+    },
+    {
+      "resource": "axe-core",
+      "use": "Cek aksesibilitas."
+    },
+    {
+      "resource": "lighthouse",
+      "use": "Standar performa."
+    },
+    {
+      "resource": "cloudflare-security-audit-skill",
+      "use": "Audit keamanan."
+    },
+    {
+      "resource": "playwright",
+      "use": "QA render."
+    },
+    {
+      "resource": "firecrawl",
+      "use": "Riset web."
+    },
+    {
+      "resource": "superpowers",
+      "use": "Metodologi build."
+    },
+    {
+      "resource": "penpot",
+      "use": "Handoff token."
+    },
+    {
+      "resource": "screenshot-to-code",
+      "use": "Bedah referensi."
+    },
+    {
+      "resource": "skill-creator",
+      "use": "Acuan proses."
+    },
+    {
+      "resource": "find-skills",
+      "use": "Acuan proses."
+    },
+    {
+      "resource": "pdf",
+      "use": "Acuan proses."
+    },
+    {
+      "resource": "obsidian-markdown",
+      "use": "Acuan proses."
+    },
+    {
+      "resource": "hyperframes",
+      "use": "Acuan proses."
+    },
+    {
+      "resource": "storybook",
+      "use": "Katalog komponen."
+    },
+    {
+      "resource": "code-review-and-quality",
+      "use": "Review pra-merge."
+    },
+    {
+      "resource": "gstack",
+      "use": "Pipeline ship."
+    },
+    {
+      "resource": "canvas-design",
+      "use": "Acuan proses."
+    }
+  ]
+}

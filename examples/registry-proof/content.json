@@ -1,0 +1,495 @@
+{
+  "_meta": "Content pack registry-proof Fase 8 — 2026-12-12 (lokal, belum live): 37 juara dari champions.json + data/resources/; tidak ada klien/testimoni/harga yang dikarang.",
+  "business": {
+    "name": "ADES — Bukti Registry",
+    "shortName": "ADES",
+    "kind": "Situs pembuktian internal — bukan layanan klien",
+    "city": "Online — internal",
+    "address": "Tidak ada alamat — situs pembuktian, bukan bisnis"
+  },
+  "title": "ADES — Bukti Registry Fase 8: 37 juara, satu halaman",
+  "metaDescription": "Situs pembuktian internal ADES Fase 8: 37 juara registry dalam satu halaman — runtime di halaman, proses di proof/, yang gagal dicatat gagal. Bukan klien, bukan testimoni.",
+  "nav": [
+    {
+      "label": "Cara Kerja",
+      "href": "#cara-kerja"
+    },
+    {
+      "label": "Runtime",
+      "href": "#runtime"
+    },
+    {
+      "label": "Adegan 3D",
+      "href": "#adegan-3d"
+    },
+    {
+      "label": "Arah & Kata",
+      "href": "#arah-kata"
+    },
+    {
+      "label": "Bukti & FAQ",
+      "href": "#bukti-faq"
+    },
+    {
+      "label": "Pemeriksa",
+      "href": "#pemeriksa"
+    },
+    {
+      "label": "Kenapa Ada Batas",
+      "href": "#kenapa-ada-batas"
+    },
+    {
+      "label": "Proses & Pendukung",
+      "href": "#proses-pendukung"
+    }
+  ],
+  "heroSub": "Halaman ini dibangun dengan ADES, dari kontrak yang mendeklarasikan semua 37 juara registry Fase 8. Yang runtime jalan di halaman; yang proses meninggalkan artefak di proof/.",
+  "heroFacts": [
+    "<b>37 juara</b> dari 38 kategori",
+    "<b>68 record</b> registry Fase 8",
+    "<b>0 klaim</b> tanpa bukti"
+  ],
+  "heroAlt": "Laptop dengan kode di layarnya di atas meja kerja putih yang terang, monitor di belakang menampilkan halaman web",
+  "heroPhotoCaption": "Foto ilustrasi berlisensi — bukan foto ADES.",
+  "statusPillInitial": "Bukti lokal 12 Des 2026 — belum live",
+  "headlines": {
+    "Cara Kerja": "Cara kerja: lima langkah, tiap langkah ada juaranya.",
+    "Runtime": "Yang jalan di halaman — sembilan juara.",
+    "Adegan 3D": "Satu simpul, berputar pelan.",
+    "Arah & Kata": "Arah dan kata — sepuluh juara.",
+    "Bukti & FAQ": "Buktinya, bukan janjinya.",
+    "Pemeriksa": "Yang memeriksa — tujuh juara.",
+    "Kenapa Ada Batas": "Yang tidak terbukti, ditulis.",
+    "Proses & Pendukung": "Proses dan pendukung — sebelas juara.",
+    "Penutup": "Laporan lengkapnya di mana?",
+    "Footer": "ADES — bukti registry Fase 8."
+  },
+  "marquee": [
+    "37 juara terverifikasi",
+    "68 record registry",
+    "1 kategori kosong: Minimalisme",
+    "0 testimoni — situs pembuktian"
+  ],
+  "steps": {
+    "photoAlt": "",
+    "photoCaption": "",
+    "items": [
+      {
+        "title": "Brief & referensi",
+        "body": "Brief ditulis; grill-me menginterogasi yang samar. Referensi dibedah strukturnya (screenshot-to-code); konten diekstrak markdown (firecrawl)."
+      },
+      {
+        "title": "Satu arah",
+        "body": "taste-skill: arah anti-template. ui-ux-pro-max: token UX. penpot: token warna."
+      },
+      {
+        "title": "Kontrak visual",
+        "body": "Brief jadi kontrak v2.7 — 37 juara dideklarasikan dulu (superpowers), baru build."
+      },
+      {
+        "title": "Build",
+        "body": "Compiler merender: GSAP + ScrollTrigger + Lenis, ikon Lucide, 3D Three.js."
+      },
+      {
+        "title": "Verifikasi & serah terima",
+        "body": "Playwright merender; axe-core, lighthouse, redline impeccable + unslop memeriksa. Review pra-merge, katalog komponen (storybook), pipeline ship (gstack), laporan diserahkan."
+      }
+    ]
+  },
+  "kenapa": [
+    {
+      "title": "37 juara · 1 kategori kosong",
+      "stat": "37 juara dari 38 kategori — Minimalisme kosong",
+      "body": "Caveman tetap pending (HELD): klaim hemat token-nya tak terukur. Kategori Minimalisme tidak dipaksakan juaranya — kosong adalah jawaban yang jujur."
+    },
+    {
+      "title": "Yang gagal dicatat gagal",
+      "body": "Juara yang kontribusinya tidak bisa dibuktikan di build ini — misalnya video Hyperframes yang tooling-nya tidak jalan — tercatat GAGAL HARMONIS di PROOF_REPORT.md, bukan disembunyikan."
+    },
+    {
+      "title": "Satu set ikon, satu slot WebGL",
+      "body": "Tabler Icons cadangan tidak dipakai (satu set ikon per proyek) dan OGL cadangan tidak dipakai (satu slot WebGL, dipakai Three.js). Cadangan tetap cadangan."
+    },
+    {
+      "title": "Stranger test belum jalan",
+      "body": "Tidak ada orang luar yang menilai halaman ini. Persepsi 5 detik dan keterbacaan lisensi masih berstatus NOT VERIFIED — feel akhir butuh verdict manusia."
+    }
+  ],
+  "gallery": {
+    "intro": "Tiga screenshot build ini sendiri — diambil Playwright 12 Des 2026 dari output build lokal, bukan dari situs lain.",
+    "title": "Yang perlu kamu tahu.",
+    "lede": "Jawaban singkat tentang apa yang dibuktikan halaman ini — dan apa yang tidak.",
+    "figures": [
+      "assets/proof-desktop-hero.png",
+      "assets/proof-mobile-hero.png",
+      "assets/proof-desktop-3d.png",
+      "assets/proof-mobile-3d.png"
+    ],
+    "captions": {
+      "assets/proof-desktop-hero.png": {
+        "alt": "Registry-proof di desktop: hero dengan wordmark ADES 300px",
+        "caption": "Foto: hero build ini di desktop — bukti internal."
+      },
+      "assets/proof-mobile-hero.png": {
+        "alt": "Registry-proof di HP: foto di atas, panel gelap di bawah",
+        "caption": "Foto: hero build ini di HP — bukti internal."
+      },
+      "assets/proof-desktop-3d.png": {
+        "alt": "Registry-proof adegan 3D di desktop: torus knot Three.js",
+        "caption": "Foto: adegan 3D build ini — bukti internal."
+      },
+      "assets/proof-mobile-3d.png": {
+        "alt": "Registry-proof adegan 3D di HP: torus knot Three.js",
+        "caption": "Foto: adegan 3D build ini di HP — bukti internal."
+      }
+    }
+  },
+  "faq": [
+    {
+      "q": "Apa situs ini?",
+      "a": "Situs pembuktian internal ADES Fase 8: satu halaman yang membuktikan 37 juara registry bisa dipakai bersama secara harmonis. Bukan layanan klien, bukan portofolio — tidak ada harga, testimoni, atau klien di sini."
+    },
+    {
+      "q": "Apakah semua 37 juara terbukti?",
+      "a": "Tidak semuanya — dan itulah gunanya halaman ini. Juara yang runtime-nya jalan atau prosesnya meninggalkan artefak tercatat TERBUKTI; yang tidak bisa dibuktikan tercatat GAGAL HARMONIS di PROOF_REPORT.md beserta alasannya."
+    },
+    {
+      "q": "Kenapa ada juara yang gagal?",
+      "a": "Karena bukti menuntut kontribusi nyata, bukan sekadar nama di daftar. Contoh: video Hyperframes butuh tooling Puppeteer+FFmpeg yang tidak jalan di build ini, dan Three.js tadinya tanpa renderer compiler — yang terakhir diperbaiki dengan renderer kecil di Fase 8."
+    },
+    {
+      "q": "Di mana laporan lengkapnya?",
+      "a": "Di PROOF_REPORT.md (lokal, ~/workspace/ades-phase8/): tabel per juara dengan bukti, konflik dan resolusi, angka QA persis, dan screenshot. Laporan itu belum live dan belum di-push."
+    }
+  ],
+  "ctaBand": {
+    "primaryLabel": "Lihat 37 juara",
+    "secondaryLabel": "Lihat bukti & FAQ",
+    "secondaryHref": "#bukti-faq",
+    "tagline": "Laporan lengkap — per juara, per konflik, per angka QA — ada di PROOF_REPORT.md (lokal, belum di-push)."
+  },
+  "hours": {
+    "pillText": "Bukti lokal — belum live",
+    "rows": [
+      {
+        "day": "Senin – Minggu",
+        "time": "Situs pembuktian — tanpa jam layanan"
+      }
+    ]
+  },
+  "footer": {
+    "cols": [
+      {
+        "title": "ADES",
+        "html": "<p>ADES — bukti registry Fase 8, internal.</p>"
+      },
+      {
+        "title": "Status",
+        "items": [
+          "Lokal — belum live, belum di-push",
+          "Laporan: PROOF_REPORT.md"
+        ]
+      }
+    ],
+    "credits": "<p>Dibangun dengan ADES (compiler + QA gate v2.7). Bukan klien, bukan testimoni.</p><p>Foto hero: Unsplash, foto ilustrasi — bukan foto ADES.</p>"
+  },
+  "strip": "ADES Fase 8 — bukti registry, bukan situs klien",
+  "referenceRepos": [
+    {
+      "name": "GSAP",
+      "component": "Animasi runtime",
+      "state": "GreenSock Standard License (no-charge, proprietary) · skor 4",
+      "url": "https://github.com/greensock/GSAP",
+      "section": "Runtime",
+      "icon": "zap"
+    },
+    {
+      "name": "GSAP ScrollTrigger",
+      "component": "Animasi scroll pin/scrub",
+      "state": "GreenSock Standard License (no-charge, proprietary) · skor 4",
+      "url": "https://github.com/greensock/GSAP",
+      "section": "Runtime",
+      "icon": "move"
+    },
+    {
+      "name": "Lenis",
+      "component": "Smooth scroll",
+      "state": "MIT · skor 5",
+      "url": "https://github.com/darkroomengineering/lenis",
+      "section": "Runtime",
+      "icon": "arrow-right"
+    },
+    {
+      "name": "Lucide",
+      "component": "Ikon",
+      "state": "ISC · skor 5",
+      "url": "https://github.com/lucide-icons/lucide",
+      "section": "Runtime",
+      "icon": "sparkles"
+    },
+    {
+      "name": "Google Fonts",
+      "component": "Font",
+      "state": "OFL-1.1 (per font family) · skor 5",
+      "url": "https://github.com/google/fonts",
+      "section": "Runtime",
+      "icon": "type"
+    },
+    {
+      "name": "shadcn/ui",
+      "component": "Sistem komponen (pola)",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/shadcn-ui/ui",
+      "section": "Runtime",
+      "icon": "layout-grid"
+    },
+    {
+      "name": "Magic UI",
+      "component": "Efek komponen",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/magicuidesign/magicui",
+      "section": "Runtime",
+      "icon": "sparkles"
+    },
+    {
+      "name": "skills — Emil Kowalski",
+      "component": "Prinsip gerak",
+      "state": "MIT · skor 5",
+      "url": "https://github.com/emilkowalski/skills",
+      "section": "Runtime",
+      "icon": "gauge"
+    },
+    {
+      "name": "Three.js",
+      "component": "3D/WebGL",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/mrdoob/three.js",
+      "section": "Runtime",
+      "icon": "image"
+    },
+    {
+      "name": "TasteSkill",
+      "component": "Arah desain (art direction)",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "section": "Arah & Kata",
+      "icon": "compass"
+    },
+    {
+      "name": "UI UX Pro Max",
+      "component": "Pola & token UX",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "section": "Arah & Kata",
+      "icon": "scale"
+    },
+    {
+      "name": "Awesome Design MD",
+      "component": "Sistem desain brand (referensi)",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "section": "Arah & Kata",
+      "icon": "book-open"
+    },
+    {
+      "name": "Copywriting",
+      "component": "Copywriting",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "section": "Arah & Kata",
+      "icon": "pen"
+    },
+    {
+      "name": "Content Strategy",
+      "component": "Strategi konten",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "section": "Arah & Kata",
+      "icon": "file-text"
+    },
+    {
+      "name": "SEO Audit",
+      "component": "SEO",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "section": "Arah & Kata",
+      "icon": "search"
+    },
+    {
+      "name": "Hook Generator",
+      "component": "Hook media sosial",
+      "state": "MIT · skor 3",
+      "url": "https://github.com/charlie947/social-media-skills",
+      "section": "Arah & Kata",
+      "icon": "megaphone"
+    },
+    {
+      "name": "Baoyu Infographic",
+      "component": "Infografik",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/JimLiu/baoyu-skills",
+      "section": "Arah & Kata",
+      "icon": "bar-chart"
+    },
+    {
+      "name": "Impeccable",
+      "component": "Audit rasa/desain",
+      "state": "Apache-2.0 · skor 5",
+      "url": "https://github.com/pbakaus/impeccable",
+      "section": "Arah & Kata",
+      "icon": "eye"
+    },
+    {
+      "name": "Anti-Slop (cc-polymath)",
+      "component": "Anti-slop copy",
+      "state": "MIT · skor 3",
+      "url": "https://github.com/rand/cc-polymath",
+      "section": "Arah & Kata",
+      "icon": "check"
+    },
+    {
+      "name": "Grill Me",
+      "component": "Wawancara kritik",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/mattpocock/skills",
+      "section": "Pemeriksa",
+      "icon": "shield-check"
+    },
+    {
+      "name": "axe-core",
+      "component": "Aksesibilitas",
+      "state": "MPL-2.0 · skor 5",
+      "url": "https://github.com/dequelabs/axe-core",
+      "section": "Pemeriksa",
+      "icon": "eye"
+    },
+    {
+      "name": "Lighthouse",
+      "component": "Standar performa",
+      "state": "Apache-2.0 · skor 5",
+      "url": "https://github.com/GoogleChrome/lighthouse",
+      "section": "Pemeriksa",
+      "icon": "gauge"
+    },
+    {
+      "name": "Security Audit (Cloudflare)",
+      "component": "Keamanan",
+      "state": "MIT · skor 5",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "section": "Pemeriksa",
+      "icon": "lock"
+    },
+    {
+      "name": "Playwright",
+      "component": "Review browser E2E",
+      "state": "Apache-2.0 · skor 5",
+      "url": "https://github.com/microsoft/playwright",
+      "section": "Pemeriksa",
+      "icon": "globe"
+    },
+    {
+      "name": "Firecrawl",
+      "component": "Riset web",
+      "state": "AGPL-3.0 · skor 4",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "section": "Pemeriksa",
+      "icon": "search"
+    },
+    {
+      "name": "Superpowers",
+      "component": "Metodologi build",
+      "state": "MIT · skor 5",
+      "url": "https://github.com/obra/superpowers",
+      "section": "Pemeriksa",
+      "icon": "hammer"
+    },
+    {
+      "name": "Penpot",
+      "component": "Tool desain / handoff",
+      "state": "MPL-2.0 · skor 5",
+      "url": "https://github.com/penpot/penpot",
+      "section": "Proses & Pendukung",
+      "icon": "pen"
+    },
+    {
+      "name": "screenshot-to-code",
+      "component": "Desain → kode",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/abi/screenshot-to-code",
+      "section": "Proses & Pendukung",
+      "icon": "code"
+    },
+    {
+      "name": "Skill Creator",
+      "component": "Pembuatan skill",
+      "state": "Apache-2.0 · skor 5",
+      "url": "https://github.com/anthropics/skills",
+      "section": "Proses & Pendukung",
+      "icon": "lightbulb"
+    },
+    {
+      "name": "Find Skills",
+      "component": "Penemuan skill",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/vercel-labs/skills",
+      "section": "Proses & Pendukung",
+      "icon": "search"
+    },
+    {
+      "name": "PDF",
+      "component": "Pemrosesan dokumen",
+      "state": "Apache-2.0 · skor 4",
+      "url": "https://github.com/anthropics/skills",
+      "section": "Proses & Pendukung",
+      "icon": "file-text"
+    },
+    {
+      "name": "Obsidian Markdown",
+      "component": "Format catatan",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/obsidianmd/obsidian-skills",
+      "section": "Proses & Pendukung",
+      "icon": "book-open"
+    },
+    {
+      "name": "HyperFrames",
+      "component": "Video dari HTML",
+      "state": "Apache-2.0 · skor 5",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "section": "Proses & Pendukung",
+      "icon": "video"
+    },
+    {
+      "name": "Storybook",
+      "component": "Katalog komponen",
+      "state": "MIT · skor 5",
+      "url": "https://github.com/storybookjs/storybook",
+      "section": "Proses & Pendukung",
+      "icon": "book-open"
+    },
+    {
+      "name": "Code Review and Quality",
+      "component": "Review kode",
+      "state": "MIT · skor 5",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "section": "Proses & Pendukung",
+      "icon": "clipboard-check"
+    },
+    {
+      "name": "GStack",
+      "component": "Pipeline ship",
+      "state": "MIT · skor 4",
+      "url": "https://github.com/garrytan/gstack",
+      "section": "Proses & Pendukung",
+      "icon": "layers"
+    },
+    {
+      "name": "Canvas Design",
+      "component": "Dokumen kanvas",
+      "state": "Apache-2.0 · skor 4",
+      "url": "https://github.com/anthropics/skills",
+      "section": "Proses & Pendukung",
+      "icon": "image"
+    }
+  ]
+}
