@@ -22,5 +22,19 @@
     "contribution": "Cara meninjau perubahan visual sebelum rilis.",
     "output": "Review visual pra-rilis.",
     "evidence": "TIDAK dieksekusi di repo — pola proses saja."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-11-19",
+    "stars": 28270,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/onlook-dev/onlook/blob/main/LICENSE",
+    "verdictReason": "Aktif (komit 2026-12-11, rilis v2.0.2 2026-11-19), lisensi Apache-2.0 terverifikasi, matang - sebagai pola proses."
+  },
+  "category": "Desain → kode",
+  "champion": false,
+  "backupFor": "Desain → kode"
 }
