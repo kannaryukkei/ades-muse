@@ -1,0 +1,37 @@
+{
+  "name": "design-md",
+  "displayName": "Design MD",
+  "repo": "arumwu/design-md-skill",
+  "url": "https://github.com/arumwu/design-md-skill",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/arumwu/design-md-skill/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo arumwu/design-md-skill (head: 'MIT License', Copyright (c) 2026 arumwu) — dibaca Fase 8 audit batch7, 2026-12-11. Lisensi terverifikasi; yang membuatnya pending adalah repo tanpa aktivitas + konten milik upstream.",
+  "kind": "process-pattern",
+  "use": "Skill agen yang mengubah 74 sistem desain brand nyata menjadi pustaka referensi pick-and-build: indeks ringkas per brand (warna primer + karakter) lalu memuat DESIGN.md lengkap dari voltagent/awesome-design-md agar agen membangun dari sistem desain koheren, bukan mengarang palet. Hanya indeks, bukan runtime.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "pending",
+  "notes": "PENDING: repo tanpa aktivitas sejak hari dibuat (2026-07-12), komunitas nyaris nol (72 bintang, 0 fork), dan konten nyatanya (74 DESIGN.md + preview) milik upstream voltagent/awesome-design-md yang belum diverifikasi di batch ini. Nilai bergantung pada ketersediaan repo upstream. SKILL.md ada di repo.",
+  "workflow": {
+    "step": "Step 3 — Write one direction",
+    "integration": "pending",
+    "role": "Pustaka referensi sistem desain 74 brand (indeks).",
+    "contribution": "Referensi token/sistem desain brand nyata sebagai arah.",
+    "output": "Referensi palet/tipe dari sistem desain brand pilihan.",
+    "evidence": "PENDING: repo sunyi sejak 2026-07-12 + konten milik upstream (Fase 8 audit batch7). SKILL.md ada di repo."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "pending",
+    "credibilityScore": 2,
+    "lastCommit": "2026-07-12",
+    "lastRelease": null,
+    "stars": 72,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/arumwu/design-md-skill/blob/main/LICENSE",
+    "verdictReason": "MIT terverifikasi (LICENSE head: 'MIT License', Copyright (c) 2026 arumwu) dan SKILL.md ada, tapi repo tanpa aktivitas sejak hari dibuat, komunitas nyaris nol, dan konten nyatanya milik upstream yang belum diverifikasi di batch ini. Kandidat ditolak: gaspanik/create-design-md-skill dan ibelick/skills create-design-md (nama skill 'create-design-md', generator DESIGN.md — bukan 'design-md'); Owl-Listener/designpowers (skill design-md di dalam bundle 36 skill, bukan repo mandiri bernama design-md)."
+  },
+  "category": null,
+  "champion": false
+}
