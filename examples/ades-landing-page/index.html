@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADES — Jasa pembuatan landing page, Online</title>
-<meta name="description" content="ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Contoh nyata: Roda Pagi.">
+<meta name="description" content="ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Angka bisa dicek. Contoh nyata: Roda Pagi.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "ADES",
-  "description": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Contoh nyata: Roda Pagi.",
+  "description": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Angka bisa dicek. Contoh nyata: Roda Pagi.",
   "address": "Online — seluruh Indonesia, Online",
   "priceRange": "Rp1500000"
 }
@@ -191,6 +191,12 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .card .handles{font-size:14px;color:var(--c-muted)}
 .card .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
 .rules-grid .card.lead{grid-column:1 / -1}
+/* proof strip (Fase 11, C1): a horizontal stat strip, not a card grid —
+   flex row with a signal rule per stat; wraps on narrow screens */
+.proof-strip .strip{display:flex;flex-wrap:wrap;gap:32px;margin-top:8px}
+.proof-strip .proof-stat{flex:1 1 200px;min-width:200px;border-left:3px solid var(--c-signal);padding-left:20px}
+.proof-strip .proof-stat .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
+.proof-strip .proof-stat p{color:var(--c-muted);font-size:15px}
 .dim-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;font-size:14px;font-weight:800}
 .dim-note .dim-track{flex:1;min-width:24px;height:2px;background:var(--c-text);position:relative}
 .dim-note .dim-track::before,.dim-note .dim-track::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--c-text)}
@@ -439,9 +445,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="#utama">ADES</a>
     <nav class="main" aria-label="Navigasi utama">
-      <a href="#dibangun-dengan">Dibangun Dengan</a>
+      <a href="#bukti-angka">Bukti Angka</a>
       <a href="#kenapa-ades">Kenapa ADES</a>
       <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#dibangun-dengan">Dibangun Dengan</a>
       <a href="#layanan-harga">Layanan &amp; Harga</a>
       <a href="#contoh-nyata">Contoh Nyata</a>
       <a href="#jam-lokasi">Jam &amp; Lokasi</a>
@@ -478,6 +485,105 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <div class="marquee" aria-label="Harga dan janji layanan">
     <div class="marquee-track"><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span></div>
   </div>
+
+  <!-- BUKTI ANGKA: proof strip -->
+  <section class="proof-strip" id="bukti-angka" aria-labelledby="bukti-angka-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">BUKTI ANGKA</p>
+        <h2 id="bukti-angka-title">Angka yang bisa dicek.</h2>
+        <p>Angka yang bisa dicek, bukan klaim.</p>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <div class="strip">
+        <div class="proof-stat reveal">
+          <p class="stat">Rp1.500.000</p>
+          <p>Harga tetap Paket Starter — tanpa biaya diam-diam.</p>
+        </div>
+        <div class="proof-stat reveal">
+          <p class="stat">467/467</p>
+          <p>Validator repo atas build v5 — lolos penuh (Fase 10).</p>
+        </div>
+        <div class="proof-stat reveal">
+          <p class="stat">LCP 256 ms</p>
+          <p>CLS 0 · INP 48 ms — semua good (web-vitals build v5).</p>
+        </div>
+        <div class="proof-stat reveal">
+          <p class="stat">24 jam</p>
+          <p>Konsultasi via WhatsApp, setiap hari, tanpa hari tutup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KENAPA ADES: rule cards -->
+  <section class="rules-grid" id="kenapa-ades" aria-labelledby="kenapa-ades-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">KENAPA ADES</p>
+        <h2 id="kenapa-ades-title">Kenapa ADES, bukan template?</h2>
+        <p>Empat alasan yang bisa dicek, bukan janji.</p>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <div class="cards">
+        <article class="card lead reveal">
+          <h3>Harga tetap, tanpa kejutan</h3>
+          <p>Satu harga tetap untuk satu landing page. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan — tidak ada biaya diam-diam.</p>
+          <p class="stat">Rp1.500.000 — harga tetap Paket Starter</p>
+        </article>
+        <article class="card reveal">
+          <h3>Bukti dulu, janji belakangan</h3>
+          <p>Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bisa dibuka, diklik, dan dicek sekarang, bukan janji di brosur.</p>
+          <p class="stat">467/467 validator · 223/223 struktural (build v5)</p>
+        </article>
+        <article class="card reveal">
+          <h3>Kontrak dulu, baru build</h3>
+          <p>Brief diubah jadi kontrak desain yang kamu setujui dulu. Harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.</p>
+          <p class="stat">2 revisi termasuk · 7–14 hari kerja</p>
+        </article>
+        <article class="card reveal">
+          <h3>Konsultasi 24 jam</h3>
+          <p>Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, setiap hari, tanpa hari tutup.</p>
+          <p class="stat">24 jam · setiap hari · via WhatsApp</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA: sticky scrollytelling process -->
+  <section class="process" id="cara-kerja" aria-labelledby="cara-kerja-title">
+    <div class="wrap">
+      <div class="process-sticky">
+        <div class="process-pin">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">CARA KERJA</p>
+        <h2 id="cara-kerja-title">Cara kerja: tiga langkah, situs beres.</h2>
+        <p>Ceritakan bisnismu, setujui kontraknya, situs live.</p>
+      </div>
+          <div class="process-big" aria-hidden="true">01</div>
+          <p class="process-now badge">Langkah yang sedang kamu baca</p>
+          <div class="process-track divider" aria-hidden="true"><span class="process-fill"></span></div>
+        </div>
+        <ol class="process-steps">
+          <li class="pstep reveal">
+            <div class="pstep-num">01</div>
+            <h3>Ceritakan bisnismu</h3>
+            <p>Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman. Semua fakta dicatat apa adanya — tidak ada yang dikarang.</p>
+          </li>
+          <li class="pstep reveal">
+            <div class="pstep-num">02</div>
+            <h3>Setujui kontraknya</h3>
+            <p>Brief diubah jadi kontrak desain yang kamu setujui dulu — harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.</p>
+          </li>
+          <li class="pstep reveal">
+            <div class="pstep-num">03</div>
+            <h3>Build, QA, lalu live</h3>
+            <p>Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deploy. Bukti QA diserahkan bersama halamannya.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
   <!-- DIBANGUN DENGAN: reference wall -->
   <section class="references" id="dibangun-dengan" aria-labelledby="dibangun-dengan-title">
@@ -547,7 +653,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
         <article class="ref-card reveal">
           <span class="ref-icon"><svg data-lucide="book-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
           <h3>HyperUI</h3>
-          <p class="ref-component">Pola urutan section template SaaS</p>
+          <p class="ref-component">Pola urutan + komposisi section halaman ini</p>
           <p class="ref-state">pola diterjemahkan</p>
           <a href="https://github.com/markmead/hyperui" target="_blank" rel="noopener">https://github.com/markmead/hyperui</a>
         </article>
@@ -590,88 +696,19 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </div>
   </section>
 
-  <!-- KENAPA ADES: rule cards -->
-  <section class="rules-grid" id="kenapa-ades" aria-labelledby="kenapa-ades-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker kicker-dark">KENAPA ADES</p>
-        <h2 id="kenapa-ades-title">Kenapa ADES, bukan template?</h2>
-        <p>Empat alasan yang bisa dicek, bukan janji.</p>
-      </div>
-      <hr class="divider" aria-hidden="true">
-      <div class="cards">
-        <article class="card lead reveal">
-          <h3>Harga tetap, tanpa kejutan</h3>
-          <p>Satu harga tetap untuk satu landing page. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan — tidak ada biaya diam-diam.</p>
-          <p class="stat">Rp1.500.000 — harga tetap Paket Starter</p>
-        </article>
-        <article class="card reveal">
-          <h3>Bukti dulu, janji belakangan</h3>
-          <p>Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bisa dibuka, diklik, dan dicek sekarang, bukan janji di brosur.</p>
-          
-        </article>
-        <article class="card reveal">
-          <h3>Kontrak dulu, baru build</h3>
-          <p>Brief diubah jadi kontrak desain yang kamu setujui dulu. Harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.</p>
-          
-        </article>
-        <article class="card reveal">
-          <h3>Konsultasi 24 jam</h3>
-          <p>Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, setiap hari, tanpa hari tutup.</p>
-          
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CARA KERJA: sticky scrollytelling process -->
-  <section class="process" id="cara-kerja" aria-labelledby="cara-kerja-title">
-    <div class="wrap">
-      <div class="process-sticky">
-        <div class="process-pin">
-      <div class="section-head reveal">
-        <p class="kicker kicker-dark">CARA KERJA</p>
-        <h2 id="cara-kerja-title">Cara kerja: tiga langkah, situs beres.</h2>
-        <p>Ceritakan bisnismu, setujui kontraknya, situs live.</p>
-      </div>
-          <div class="process-big" aria-hidden="true">01</div>
-          <p class="process-now badge">Langkah yang sedang kamu baca</p>
-          <div class="process-track divider" aria-hidden="true"><span class="process-fill"></span></div>
-        </div>
-        <ol class="process-steps">
-          <li class="pstep reveal">
-            <div class="pstep-num">01</div>
-            <h3>Ceritakan bisnismu</h3>
-            <p>Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman. Semua fakta dicatat apa adanya — tidak ada yang dikarang.</p>
-          </li>
-          <li class="pstep reveal">
-            <div class="pstep-num">02</div>
-            <h3>Setujui kontraknya</h3>
-            <p>Brief diubah jadi kontrak desain yang kamu setujui dulu — harga, copy, dan susunannya kelihatan sebelum ada yang di-build.</p>
-          </li>
-          <li class="pstep reveal">
-            <div class="pstep-num">03</div>
-            <h3>Build, QA, lalu live</h3>
-            <p>Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deploy. Bukti QA diserahkan bersama halamannya.</p>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
   <!-- LAYANAN & HARGA: service cards -->
   <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
         <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
         <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
       </div>
       <hr class="divider" aria-hidden="true">
       <div class="cards">
-        <article class="card">
+        <article class="card reveal">
           <h3>Paket Starter — Landing page satu halaman</h3>
-          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
+          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja. Konsultasi gratis 24 jam; kontrak disetujui dulu, baru di-build.</p>
           
           <p class="price">Rp1.500.000</p>
           
@@ -684,7 +721,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- ADEGAN 3D: threejs-signature-scene -->
   <section class="webgl" id="adegan-3d" aria-labelledby="adegan-3d-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker kicker-dark">THREE.JS — SATU ADEGAN 3D</p>
         <h2 id="adegan-3d-title">Satu adegan 3D di tengah halaman.</h2>
         <p>Torus knot berputar pelan. Bila WebGL mati, fallback statis yang tampil.</p>
@@ -700,26 +737,26 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- CONTOH NYATA: proof gallery — PhotoSwipe lightbox + Flowbite device mockups -->
   <section class="workshop" id="contoh-nyata" aria-labelledby="contoh-nyata-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker kicker-dark">CONTOH NYATA</p>
         <h2 id="contoh-nyata-title">Buktinya, bukan janjinya.</h2>
       </div>
       <hr class="divider" aria-hidden="true">
       <p>Roda Pagi dibangun dengan ADES, live di GitHub Pages — satu contoh internal, bukan portofolio, bukan klien.</p>
       <div class="figures">
-        <figure>
+        <figure class="reveal">
           <a class="pswp-link" href="assets/roda-pagi-desktop.png" data-pswp-width="1440" data-pswp-height="900" aria-label="Buka ukuran penuh: Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000">
             <span class="mockup mockup-laptop"><span class="mockup-screen"><img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900" loading="lazy"></span></span><span class="mockup-base" aria-hidden="true"><span class="mockup-notch"></span></span>
           </a>
           <figcaption>Foto: Roda Pagi di desktop — contoh internal, live.</figcaption>
         </figure>
-        <figure>
+        <figure class="reveal">
           <a class="pswp-link" href="assets/roda-pagi-mobile.png" data-pswp-width="390" data-pswp-height="844" aria-label="Buka ukuran penuh: Roda Pagi di HP: foto di atas, panel gelap di bawah">
             <span class="mockup mockup-phone"><span class="mockup-notch" aria-hidden="true"></span><span class="mockup-btn left1" aria-hidden="true"></span><span class="mockup-btn left2" aria-hidden="true"></span><span class="mockup-btn right" aria-hidden="true"></span><span class="mockup-screen"><img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844" loading="lazy"></span></span>
           </a>
           <figcaption>Foto: Roda Pagi di HP — contoh internal, live.</figcaption>
         </figure>
-        <figure>
+        <figure class="reveal">
           <a class="pswp-link" href="assets/roda-pagi-harga.png" data-pswp-width="1440" data-pswp-height="900" aria-label="Buka ukuran penuh: Papan harga Roda Pagi: Tune-up dasar Rp150.000">
             <span class="mockup mockup-laptop"><span class="mockup-screen"><img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900" loading="lazy"></span></span><span class="mockup-base" aria-hidden="true"><span class="mockup-notch"></span></span>
           </a>
@@ -732,10 +769,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- FAQ: FAQ accordion -->
   <section class="faq-section" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker kicker-dark">PERTANYAAN UMUM</p>
         <h2 id="faq-title">Yang perlu kamu tahu.</h2>
-        <p>Jawaban singkat tentang harga dan cara pesan.</p>
+        <p>Jawaban singkat tentang harga, cara pesan, dan garansi.</p>
       </div>
       <div class="faq">
         <details>
@@ -754,6 +791,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
           <summary>Kapan bisa konsultasi?</summary>
           <p>Konsultasi 24 jam via WhatsApp. Layanan ini online — brief, revisi, dan serah terima lewat chat.</p>
         </details>
+        <details>
+          <summary>Apakah ada garansi uang kembali?</summary>
+          <p>Tidak ada garansi uang kembali. Yang ada: konsultasi gratis 24 jam, kontrak disetujui dulu baru di-build, dan 2 revisi termasuk — risikonya dibalik lewat proses, bukan janji uang kembali.</p>
+        </details>
       </div>
       <p class="faq-cta"><a class="btn" href="https://wa.me/6281246027946" target="_blank" rel="noopener">Masih ada pertanyaan? Chat WhatsApp</a></p>
     </div>
@@ -762,7 +803,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- JAM & LOKASI -->
   <section class="hours on-dark" id="jam-lokasi" aria-labelledby="jam-lokasi-title">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head center reveal">
         <p class="kicker">JAM &amp; LOKASI</p>
         <h2 id="jam-lokasi-title">Konsultasi 24 jam, setiap hari.</h2>
         <p>Konsultasi 24 jam, setiap hari — layanan online.</p>
@@ -770,10 +811,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       <div class="hours-grid">
         <div class="timetable-wrap">
           <div class="timetable" role="table" aria-label="Jam buka ADES">
-          <div class="row" role="row"><span class="day" role="cell">Senin – Minggu</span><span class="time" role="cell">24 jam — konsultasi via WhatsApp</span></div>
+          <div class="row" role="row"><span class="day" role="cell">Senin – Minggu</span><span class="time reveal" role="cell">24 jam — konsultasi via WhatsApp</span></div>
           </div>
         </div>
-        <div class="address">
+        <div class="address reveal">
           <p>Layanan</p>
           <p class="big">Online — seluruh Indonesia</p>
           <p>Layanan online — brief, revisi, dan serah terima lewat chat.</p>
@@ -787,13 +828,13 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- SIAP PESAN?: closing CTA band -->
   <section class="cta-band on-dark" id="siap-pesan" aria-labelledby="siap-pesan-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="kicker kicker-dark">PESAN PAKET STARTER</p>
         <h2 id="siap-pesan-title">Siap pesan paket starter?</h2>
         <p>Chat WhatsApp — ceritakan bisnismu, kontrak disetujui dulu, baru di-build.</p>
       </div>
-      <p class="tagline">Chat WhatsApp — ceritakan bisnismu, kontrak disetujui dulu, baru di-build.</p>
-      <div class="cta-row">
+      <p class="tagline">Ceritakan bisnismu → setujui kontraknya → live dalam 7–14 hari kerja. Chat WhatsApp — kontrak disetujui dulu, baru di-build.</p>
+      <div class="cta-row reveal">
         <a class="cta btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
         <a class="ghost" href="#contoh-nyata">Lihat contohnya</a>
       </div>
@@ -823,7 +864,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       </div>
       </div>
       <div class="credits">
-        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai empat belas pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, dan web-vitals. HyperUI/Flowbite/Open Props dipakai sebagai pola yang diterjemahkan ke CSS vanilla (bukan runtime); web-vitals + Playwright hanya jalan saat QA, bukan di halaman. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>
+        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai empat belas pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, dan web-vitals. HyperUI/Flowbite/Open Props dipakai sebagai pola yang diterjemahkan ke CSS vanilla (bukan runtime); web-vitals + Playwright hanya jalan saat QA, bukan di halaman. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Belum ada testimoni klien — ADES belum punya klien berbayar; yang ada contoh internal Roda Pagi dan angka QA di atas. Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>
         <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — Motion halaman ini — GSAP 3.12.5 dari file vendor lokal: hero load-in, scroll reveals, dan scrub parallax foto hero.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 dari file vendor lokal: scrub parallax foto hero, sinkron dengan Lenis via GSAP ticker. Tanpa pin di v4.; Lenis (MIT) — Lenis 1.1.18 (vendored) — smooth scroll seluruh halaman, di-wire ke GSAP ticker; mati di touch + reduced motion.; Lucide (ISC) — Ikon halaman ini — delapan ikon SVG inline gaya Lucide 24×24 di kartu &quot;Dibangun Dengan&quot; (iconSvg compiler, Fase 8). Baru di v4; v3 tidak memakai ikon.; Google Fonts (OFL-1.1 (per font family)) — Tipografi halaman ini — Space Grotesk (display, OFL-1.1, terverifikasi 2026-12-11) + Inter (body, OFL-1.1) via Google Fonts CDN, dengan fallback system-ui.; shadcn/ui (MIT) — Pola komponen halaman ini — kartu layanan + kartu aturan mengikuti pola shadcn-ui (renderCardGrid compiler); form tidak ada di halaman ini (konversi = chat WA).; Magic UI (MIT) — Efek halaman ini — marquee band harga/janji di bawah hero (renderMarquee compiler, CSS murni). Baru di v4 sebagai pemain efek yang dideklarasikan; polanya sama dengan v3.; Three.js (MIT) — Adegan 3D halaman ini — Three.js 0.187.0 dari file vendor lokal (three.module.js, dynamic import): satu torus knot berputar + fallback statis. Baru di v4; v3 menolaknya karena renderer belum ada.; Playwright (Apache-2.0) — QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, ukur hero mobile 390px, dan screenshot perbandingan v4 vs v3 vs Senja/Arunika.; HyperUI (MIT) — Pola urutan + komposisi section halaman ini — template SaaS HyperUI diterjemahkan ke CSS vanilla compiler (bukan class Tailwind).; Flowbite (MIT) — Pola galeri bukti halaman ini — device-mockup laptop/phone Flowbite diterjemahkan ke CSS vanilla; hero mengikuti pola jumbotron.; PhotoSwipe (MIT) — Lightbox galeri bukti halaman ini — PhotoSwipe 5.4.4 dari file vendor lokal (ESM + CSS).; Open Props (MIT) — Skala tipografi halaman ini — token fluid Open Props (H1 fluid-3, H2 fluid-2) disalin ke type.scale kontrak.; web-vitals (Apache-2.0) — QA performa halaman ini — LCP/CLS/INP build nyata diukur dengan web-vitals saat QA; bukan runtime halaman..</p>
       </div>
     </div>
@@ -1045,6 +1086,16 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   // instead of THREE.Clock, so pausing cannot make the torus jump on resume.
   var renderer = null, scene = null, camera = null, knot = null;
   var started = false, stopped = false, visible = false, rafId = 0;
+  // Fase 11: probe WebGL availability EAGERLY at load (cheap throwaway
+  // canvas, no import, no render loop) — a browser without WebGL must see
+  // the static fallback immediately, not only after scrolling to the stage
+  // (the v2.5 gate checks the fallback with WebGL disabled at load, and
+  // the lazy observer below never fires without a scroll). Scene init
+  // itself stays lazy; only the availability decision moves to load time.
+  var earlyProbe = document.createElement("canvas");
+  var earlyGl = null;
+  try { earlyGl = earlyProbe.getContext("webgl2") || earlyProbe.getContext("webgl"); } catch (e) { earlyGl = null; }
+  if (!earlyGl) { stopped = true; showFallback("WebGL tidak tersedia di browser ini — fallback statis"); return; }
   var simTime = 0, lastNow = 0;
   var loop = function (now) {
     rafId = 0;
