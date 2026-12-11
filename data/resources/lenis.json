@@ -45,5 +45,9 @@
   },
   "category": "Smooth scroll",
   "champion": true,
-  "championReason": "skor 5, MIT, 13 KB, nol dependensi; satu-satunya di kategori"
+  "championReason": "skor 5, MIT, 13 KB, nol dependensi; satu-satunya di kategori",
+  "lever": "smooth-scroll",
+  "role": "player",
+  "leverEvidence": "lenisScript() src/compiler/compile.mjs:1079; vendor/lenis.min.js dimuat Pilot 1; kontrak motion.lenis.enabled=true.",
+  "roleReason": "Skor 5, MIT, 13 KB, nol dependensi; satu-satunya di kategori, tanpa pesaing."
 }
