@@ -1,0 +1,23 @@
+{
+  "measurements": {
+    "status": "MEASURED — Pilot 1 v5, 12 Des 2026",
+    "lightboxOpens": "ya — klik figure pertama: .pswp--open, img roda-pagi-desktop.png naturalWidth 1440 (Playwright, http://localhost:8130)",
+    "lightboxClosesEsc": "ya — Esc menutup (elemen .pswp dihapus dari DOM; ~2 dtk di headless karena rAF lambat, ~333 ms di browser nyata)",
+    "lightboxLazyInit": "ya — import ESM dimulai saat galeri masuk viewport (IntersectionObserver rootMargin 600px); __adesGallery.ready=true setelah init",
+    "mockups": "laptop x2 (1440x900) + phone x1 (390x844); border 8px + base bernotch (laptop), border 14px + notch + tombol samping (phone)",
+    "captionedFigures": 4,
+    "galleryMin": 4,
+    "noCaptionPlugin": "benar — PhotoSwipe v5 tidak punya elemen caption bawaan; caption tetap di halaman di bawah tiap figure",
+    "source": "test-v5-functional.mjs + shot-lightbox.mjs + screenshot v5-lightbox-1440.png"
+  },
+  "name": "photoswipe-lightbox-gallery",
+  "requiresResources": [
+    "photoswipe",
+    "flowbite"
+  ],
+  "sourceSite": "PhotoSwipe 5.4.4 (dimsemenov/photoswipe, MIT) + Flowbite device-mockups.md (themesberg/flowbite, MIT, gratis — bukan Blocks Pro)",
+  "sourceUrl": "https://github.com/dimsemenov/photoswipe (dist/photoswipe.esm.min.js, dist/photoswipe-lightbox.esm.min.js, dist/photoswipe.css) ; https://github.com/themesberg/flowbite/blob/main/content/components/device-mockups.md (SHA 669ed755fbbb20acfb55c42eeb481449c3d60f45).",
+  "what": "Galeri bukti berupa screenshot situs yang sudah live, masing-masing dibingkai device-mockup Flowbite (laptop untuk screenshot desktop, phone untuk screenshot mobile) dan bisa diklik membuka lightbox PhotoSwipe 5.4.4 (vendored ESM + CSS) dengan gambar ukuran penuh, caption, navigasi prev/next, dan Esc untuk menutup. Tanpa JS pun galeri tetap terbaca sebagai figure ber-caption (lightbox adalah progressive enhancement).",
+  "whenNotToUse": "Jangan memakai mockup untuk foto yang bukan screenshot (foto ilustrasi, foto orang) — bingkai perangkat hanya jujur untuk tampilan layar. Jangan mengarang screenshot; hanya figure yang benar-benar ada di imagery kontrak.",
+  "whenToUse": "Saat halaman perlu membuktikan sesuatu dengan screenshot asli (contoh internal yang live) — bingkai perangkat memberi konteks ukuran, lightbox memberi bukti ukuran penuh."
+}
