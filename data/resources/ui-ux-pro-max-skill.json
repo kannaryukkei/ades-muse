@@ -1,0 +1,18 @@
+{
+  "name": "ui-ux-pro-max-skill",
+  "displayName": "UI UX Pro Max",
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "pattern",
+  "use": "Booking Meter / UX Pattern — inteligensi UX dari katalog pola: meter kelengkapan di ringkasan booking, status langkah yang selalu terlihat, dan target sentuh minimal 44px di semua kontrol halaman.",
+  "arunikaState": "pola dipakai",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": ""
+}
