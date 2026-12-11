@@ -1,0 +1,43 @@
+{
+  "name": "photoswipe",
+  "displayName": "PhotoSwipe",
+  "repo": "dimsemenov/photoswipe",
+  "url": "https://github.com/dimsemenov/photoswipe",
+  "license": "MIT",
+  "licenseVerifiedVia": "GitHub API /repos -> license.spdx_id MIT (outside-search.json).",
+  "status": "verified",
+  "stars": 25318,
+  "lastActivity": "2025-12-04 (pushed_at); rilis terakhir v5.4.4 (2024-05-24) (outside-search.json)",
+  "source": "outside-search.json (champion-candidate)",
+  "notes": "JavaScript image gallery for mobile and desktop, modular, framework independent (deskripsi repo). Satu-satunya runtime galeri matang + framework-independent + MIT; mengisi komponen.gallery yang kosong (klaim gallery shadcn-ui ditolak batchA4). Catatan: bila galeri ADES tetap statis tanpa lightbox, ia boleh turun jadi reserve dan markup Flowbite yang dipakai. DIPAKAI Fase 10 (Pilot 1 v5): galeri bukti Roda Pagi memakai lightbox PhotoSwipe 5.4.4 (vendored, ESM) + CSS-nya; artifacts di bawah ini di-vendor compiler (kind esm tidak di-emit sebagai <script> klasik — galleryScript mengimpornya dinamis, seperti three.module.js; kind css di-emit sebagai <link>).",
+  "artifacts": [
+    {
+      "kind": "esm",
+      "file": "photoswipe.esm.min.js",
+      "version": "5.4.4",
+      "cdn": "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js",
+      "repoPath": "examples/ades-landing-page/vendor/photoswipe.esm.min.js"
+    },
+    {
+      "kind": "esm",
+      "file": "photoswipe-lightbox.esm.min.js",
+      "version": "5.4.4",
+      "cdn": "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js",
+      "repoPath": "examples/ades-landing-page/vendor/photoswipe-lightbox.esm.min.js"
+    },
+    {
+      "kind": "css",
+      "file": "photoswipe.css",
+      "version": "5.4.4",
+      "cdn": "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css",
+      "repoPath": "examples/ades-landing-page/vendor/photoswipe.css"
+    }
+  ],
+  "role": "player",
+  "subLever": [
+    "komponen.gallery"
+  ],
+  "subLeverReason": {
+    "komponen.gallery": "PEMAIN — galeri lightbox JS modular, framework-independent (tanpa React/Vue), touch + zoom + swipe; bisa di-vendor sebagai satu file JS seperti GSAP/Lenis."
+  }
+}
