@@ -38,5 +38,11 @@
   "lever": null,
   "role": "reserve",
   "leverEvidence": "Driver QA Vercel Labs Step 6 planned; cadangan driver QA keempat.",
-  "roleReason": "Kalah dari playwright; cadangan."
+  "roleReason": "Kalah dari playwright; cadangan.",
+  "subLever": [
+    "qa.browser-review"
+  ],
+  "subLeverReason": {
+    "qa.browser-review": "CADANGAN — CLI browser native (Rust) + accessibility tree; planned, belum dijalankan; kalah dari playwright."
+  }
 }
