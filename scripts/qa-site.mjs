@@ -2204,21 +2204,41 @@ async function driveForm(page) {
   if (emptyConfirm) addFinding('MAJOR', 'form', 'empty submit produced a confirmation', emptyConfirm.slice(0, 120));
 
   // 2. Invalid input — name filled, no items chosen (or quantity 0).
-  await page.evaluate(() => {
+  // Only meaningful when the form starts with NOTHING selected. A form
+  // that pre-selects its options (Arunika: the original pre-fills 4 of 5
+  // fields and the meter says so) already has items chosen — "name only"
+  // is a complete order there, and confirming it matches the original.
+  const hasDefaults = await page.evaluate(() => {
     const form = document.querySelector('form');
-    const name = form.querySelector('input[name*="nama"], input[name*="name"], input[type="text"]');
-    if (name) { name.value = 'Ratna'; name.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (!form) return false;
+    if (form.querySelector('input[type="radio"]:checked, input[type="checkbox"]:checked')) return true;
+    const sel = form.querySelector('select');
+    return !!(sel && sel.value);
   });
-  await clickSubmit();
-  const invalidError = await visibleError();
-  const invalidConfirm = await confirmationText();
-  report.form.steps.push({
-    step: 'invalid input (name only, no items)', input: 'name=Ratna, no items',
-    output: invalidError ?? invalidConfirm ?? '(nothing happened)',
-    result: invalidError ? 'pass' : (invalidConfirm ? 'fail' : 'fail'),
-  });
-  if (!invalidError && invalidConfirm) addFinding('MAJOR', 'form', 'form confirmed an order with no items selected', invalidConfirm.slice(0, 120));
-  if (!invalidError && !invalidConfirm) addFinding('MINOR', 'form', 'name-only submit: no visible error and no confirmation', 'silent block — keyboard/screen-reader users get no explanation');
+  if (hasDefaults) {
+    report.form.steps.push({
+      step: 'invalid input (name only, no items)', input: 'name=Ratna, no items',
+      output: 'form pre-selects its options by default — "no items" does not apply',
+      result: 'not_applicable',
+      detail: 'defaults pre-checked (radio/select); the empty-submit step above already covers the no-input case',
+    });
+  } else {
+    await page.evaluate(() => {
+      const form = document.querySelector('form');
+      const name = form.querySelector('input[name*="nama"], input[name*="name"], input[type="text"]');
+      if (name) { name.value = 'Ratna'; name.dispatchEvent(new Event('input', { bubbles: true })); }
+    });
+    await clickSubmit();
+    const invalidError = await visibleError();
+    const invalidConfirm = await confirmationText();
+    report.form.steps.push({
+      step: 'invalid input (name only, no items)', input: 'name=Ratna, no items',
+      output: invalidError ?? invalidConfirm ?? '(nothing happened)',
+      result: invalidError ? 'pass' : (invalidConfirm ? 'fail' : 'fail'),
+    });
+    if (!invalidError && invalidConfirm) addFinding('MAJOR', 'form', 'form confirmed an order with no items selected', invalidConfirm.slice(0, 120));
+    if (!invalidError && !invalidConfirm) addFinding('MINOR', 'form', 'name-only submit: no visible error and no confirmation', 'silent block — keyboard/screen-reader users get no explanation');
+  }
 
   // 3. Closed-day — only if a date field exists. The day comes from
   // --closed-day (default Monday); the driver finds the NEXT occurrence of
@@ -2265,26 +2285,43 @@ async function driveForm(page) {
   }, CLOSED_DAY.index);
 
   if (formInfo.hasDate) {
-    const closedDate = await nextWeekday(CLOSED_DAY.index);
-    await fillMinimal(closedDate);
-    await clickSubmit();
-    const closedError = await visibleError();
-    const closedConfirm = await confirmationText();
-    // The hero is the oracle: does the page say the shop is closed that day?
+    // The page is the oracle: does it say the shop is closed that day?
+    // Element-scoped (a short element holding both the day name and
+    // "tutup", e.g. the timetable row "Senin / Tutup") — a whole-body
+    // match would misfire on "Senin–Jumat … tutup 20.00" (closing TIME,
+    // not a closed day). A shop that never closes gets not_applicable
+    // here; confirming a Monday booking is then correct, not a failure.
     const heroSaysClosed = await page.evaluate((dayName) => {
       const re = new RegExp(dayName, 'i');
-      return re.test(document.body.textContent) && /tutup/i.test(document.body.textContent);
+      for (const el of document.querySelectorAll('body *')) {
+        const t = el.textContent || '';
+        if (t.length < 200 && re.test(t) && /tutup/i.test(t)) return true;
+      }
+      return false;
     }, CLOSED_DAY.name);
-    report.form.steps.push({
-      step: `closed-day (${CLOSED_DAY.name})`, input: `date=${closedDate} (${CLOSED_DAY.name})`, output: closedError ?? closedConfirm ?? '(nothing happened)',
-      result: closedError ? 'pass' : (closedConfirm ? 'fail' : 'fail'),
-      detail: `hero mentions ${CLOSED_DAY.name}-closed: ${heroSaysClosed}`,
-    });
-    if (closedConfirm) {
-      addFinding('CRITICAL', 'form', `form confirms a ${CLOSED_DAY.name} booking (${closedDate}) while the page says the shop is closed on ${CLOSED_DAY.name}`,
-        closedConfirm.slice(0, 150));
-    } else if (!closedError) {
-      addFinding('MAJOR', 'form', `${CLOSED_DAY.name} date neither rejected with a visible message nor confirmed — silent behaviour`, `date=${closedDate}`);
+    if (!heroSaysClosed) {
+      report.form.steps.push({
+        step: `closed-day (${CLOSED_DAY.name})`, input: `date=(not submitted)`, output: `page does not say the shop is closed on ${CLOSED_DAY.name} — closed-day test not applicable`,
+        result: 'not_applicable',
+        detail: `hero mentions ${CLOSED_DAY.name}-closed: false`,
+      });
+    } else {
+      const closedDate = await nextWeekday(CLOSED_DAY.index);
+      await fillMinimal(closedDate);
+      await clickSubmit();
+      const closedError = await visibleError();
+      const closedConfirm = await confirmationText();
+      report.form.steps.push({
+        step: `closed-day (${CLOSED_DAY.name})`, input: `date=${closedDate} (${CLOSED_DAY.name})`, output: closedError ?? closedConfirm ?? '(nothing happened)',
+        result: closedError ? 'pass' : (closedConfirm ? 'fail' : 'fail'),
+        detail: `hero mentions ${CLOSED_DAY.name}-closed: ${heroSaysClosed}`,
+      });
+      if (closedConfirm) {
+        addFinding('CRITICAL', 'form', `form confirms a ${CLOSED_DAY.name} booking (${closedDate}) while the page says the shop is closed on ${CLOSED_DAY.name}`,
+          closedConfirm.slice(0, 150));
+      } else if (!closedError) {
+        addFinding('MAJOR', 'form', `${CLOSED_DAY.name} date neither rejected with a visible message nor confirmed — silent behaviour`, `date=${closedDate}`);
+      }
     }
 
     // 3b. Open-day positive control — a working day MUST confirm. Without
