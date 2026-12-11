@@ -34,5 +34,9 @@
   },
   "category": "SEO",
   "champion": false,
-  "backupFor": "SEO"
+  "backupFor": "SEO",
+  "lever": null,
+  "role": "reserve",
+  "leverEvidence": "Skill generasi SEO (repo sama dengan seo-audit), Step 6 planned; cadangan seo-audit.",
+  "roleReason": "Kalah dari seo-audit: audit pas dengan QA ADES, ai-seo generasi bukan audit. Cadangan, bukan juara kedua."
 }
