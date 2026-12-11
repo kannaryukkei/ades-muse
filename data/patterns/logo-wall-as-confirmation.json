@@ -1,0 +1,14 @@
+{
+  "name": "logo-wall-as-confirmation",
+  "what": "Logo/dinding kredibilitas ditaruh SETELAH klaim sebagai konfirmasi, bukan sebagai pembuka.",
+  "sourceSite": "Webflow (webflow.com: logo wall 16 merek setelah semua fitur), Figma (figma.com: logo-strip di bawah hero — pengecualian karena merek sudah kuat), Niagahoster (niagahoster.co.id: logo 6 media langsung di bawah hero — brand lokal harus meyakinkan cepat) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Webflow menaruh logo wall di tengah-bawah: logo memvalidasi klaim yang sudah dibaca. Niagahoster menaruhnya langsung di bawah hero karena brand-nya belum dikenal audiensnya.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Default: konfirmasi setelah klaim. Pengecualian: brand belum dikenal → bukti dini di bawah hero.",
+  "whenNotToUse": "Jangan memakai logo klien yang tidak ada; pengganti yang jujur adalah dinding alat/bukti yang benar-benar dipakai.",
+  "requiresResources": []
+}
