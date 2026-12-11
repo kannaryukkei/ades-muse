@@ -38,5 +38,11 @@
   "lever": null,
   "role": "reserve",
   "leverEvidence": "CLI agen resmi Microsoft (repo mandiri), Step 6 planned; cadangan driver QA.",
-  "roleReason": "Kalah dari playwright (skor 5, SUDAH dieksekusi nyata); satu juara driver, bukan empat."
+  "roleReason": "Kalah dari playwright (skor 5, SUDAH dieksekusi nyata); satu juara driver, bukan empat.",
+  "subLever": [
+    "qa.browser-review"
+  ],
+  "subLeverReason": {
+    "qa.browser-review": "CADANGAN — CLI resmi Playwright untuk coding agents; kalah dari playwright yang sudah dieksekusi; masih v0.1.x."
+  }
 }
