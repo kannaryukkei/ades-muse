@@ -1,0 +1,24 @@
+{
+  "name": "grill-me",
+  "displayName": "Grill Me",
+  "repo": "mattpocock/skills",
+  "url": "https://github.com/mattpocock/skills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/mattpocock/skills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: \"MIT License\", Copyright (c) 2026 Matt Pocock) — dibaca via connector 2026-12-11. Skill-nya di docs/productivity/grill-me.md di repo itu.",
+  "kind": "process-pattern",
+  "use": "Wawancara perjelas ide kabur sebelum brief ditulis: ronde per ronde, satu pertanyaan per satu, maks 3 ronde, sisanya jadi placeholder bermarkah.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Repo-nya adalah koleksi skill; yang dipakai hanya doc grill-me.md sebagai metode wawancara.",
+  "workflow": {
+    "step": "Step 1 — Brief",
+    "integration": "process",
+    "role": "Perjelas ide kabur sebelum brief ditulis.",
+    "contribution": "Brief yang spesifik sebelum template §1 diisi.",
+    "output": "Jawaban ronde wawancara + brief terisi (atau placeholder bermarkah).",
+    "evidence": "docs/ades-playbook.md §8.2. Planned — not run (§8.8)."
+  }
+}

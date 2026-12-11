@@ -1,0 +1,24 @@
+{
+  "name": "unslop",
+  "displayName": "Unslop",
+  "repo": "heydamir/unslop",
+  "url": "https://github.com/heydamir/unslop",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://github.com/heydamir/unslop/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: \"Attribution 4.0 International\") — dibaca via connector 2026-12-11. Catatan playbook §8.7 soal \"MIT by README, no LICENSE file\" berlaku untuk cursor/plugins, BUKAN repo ini; repo kanonik heydamir/unslop punya LICENSE CC BY 4.0. Kredit: Damir Sokolovsky (@heydamir) + link back di adaptasi.",
+  "kind": "process-pattern",
+  "use": "9-pass redline atas render (audit → five-line direction → spacing, color, icons, copy, type, layout, details, visuals, motion → checklist + template check) + satu sumber writing-rules: 33 aturan bernomor.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "CC BY 4.0 — kredit Damir Sokolovsky (@heydamir) + link back di adaptasi. Satu sumber writing-rules per proyek: Unslop ATAU Humanizer, tidak pernah keduanya.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "process",
+    "role": "Fresh-context critique: 9-pass redline + writing-rules source.",
+    "contribution": "Temuan redline atas render dengan nomor aturan yang dikutip.",
+    "output": "Checklist + template check; temuan per ronde koreksi.",
+    "evidence": "docs/ades-playbook.md §5 (redline dijalankan dulu, baru Impeccable → hallmark). Run 2026-12-03 sebagai satu-satunya writing-rules source."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "lenis",
+  "displayName": "Lenis",
+  "repo": "darkroomengineering/lenis",
+  "url": "https://github.com/darkroomengineering/lenis",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/darkroomengineering/lenis/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: \"The MIT License\", Copyright (c) 2024 darkroom.engineering) — dibaca via connector 2026-12-11. package.json: license MIT, version 1.3.30 (head saat ini); yang di-vendor ADES adalah 1.1.18.",
+  "kind": "library",
+  "use": "Smooth scroll seluruh halaman, di-wire ke GSAP ticker agar ScrollTrigger tetap sinkron (satu rAF loop). Mati di touch + reduced motion, seperti kebijakan sumber.",
+  "arunikaState": "",
+  "usedBy": [
+    "pangkas-senja"
+  ],
+  "status": "verified",
+  "notes": "Versi: yang di-vendor ADES 1.1.18 (examples/pangkas-senja/vendor/lenis.min.js); head repo saat ini 1.3.30; pola lenis-smooth-scroll menyebut 1.3.30. Selisih versi ini dicatat, bukan disembunyikan — naik versi butuh vendor ulang (file biner, upload via GitHub web) + ukur ulang.",
+  "artifacts": [
+    {
+      "kind": "js",
+      "file": "lenis.min.js",
+      "version": "1.1.18",
+      "cdn": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js",
+      "repoPath": "examples/pangkas-senja/vendor/lenis.min.js"
+    }
+  ],
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "runtime",
+    "role": "Smooth-scroll runtime (opsional, hanya bila motion.lenis.enabled).",
+    "contribution": "Scroll halus + anchor scroll via Lenis, sinkron dengan ScrollTrigger.",
+    "output": "vendor/lenis.min.js + lenisScript (mati di touch + reduced motion).",
+    "evidence": "src/compiler/compile.mjs lenisScript(); file vendor di artifacts record ini."
+  }
+}

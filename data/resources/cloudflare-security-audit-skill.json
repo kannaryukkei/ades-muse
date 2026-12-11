@@ -1,0 +1,24 @@
+{
+  "name": "cloudflare-security-audit-skill",
+  "displayName": "Security Audit (Cloudflare)",
+  "repo": "cloudflare/security-audit-skill",
+  "url": "https://github.com/cloudflare/security-audit-skill",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: \"MIT License\", Copyright (c) 2025-2026 Cloudflare, Inc.) — dibaca via connector 2026-12-11.",
+  "kind": "process-pattern",
+  "use": "Security audit 6 fase (bentuk ringan: fase 1–4 atas dependensi + form + link eksternal): reconnaissance, coverage-led hunting, candidate validation, structured output, record verification, target-neutral reporting.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Repo terverifikasi; yang TIDAK TERVERIFIKASI hanya identitasnya sebagai repo video (playbook §8.7) — jangan kutip repo ini sebagai \"Security Audit video repo\" sampai owner memberi link persisnya. Dipromosikan dari kandidat ke Supporting atas keputusan owner 2026-12-03.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "process",
+    "role": "Security audit 6 fase, bentuk ringan (dependensi + form + link eksternal).",
+    "contribution": "Kandidat temuan yang diuji sanggah oleh verifier segar.",
+    "output": "findings.json + verdict confirmed / needs_validation / rejected.",
+    "evidence": "docs/ades-playbook.md §8.2. Run 2026-12-03: contoh worked (perbaikan esc(); 7 kandidat diperiksa dan ditolak)."
+  }
+}

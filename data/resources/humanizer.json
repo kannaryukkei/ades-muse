@@ -1,0 +1,24 @@
+{
+  "name": "humanizer",
+  "displayName": "Humanizer (candidate)",
+  "repo": "blader/humanizer",
+  "url": "https://github.com/blader/humanizer",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/blader/humanizer/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo KANDIDAT (head: \"MIT License\", Copyright (c) 2025 Siqi Chen) — dibaca via connector 2026-12-11. Lisensi kandidat ini terverifikasi; yang TIDAK TERVERIFIKASI adalah identitasnya sebagai repo video (playbook §8.7: repo tidak pernah tertangkap dari video sumber; tidak ada URL yang terbaca).",
+  "kind": "process-pattern",
+  "use": "KANDIDAT sumber writing-rules: 26 pola berbasis \"Signs of AI writing\" Wikipedia untuk voice-check copy. BUKAN sumber yang dipilih — Unslop adalah satu-satunya sumber writing-rules; Humanizer hanya dipakai bila dipilih SEBAGAI PENGGANTI Unslop, tidak pernah bersamaan.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "pending",
+  "notes": "PENDING: identitas sebagai repo video TIDAK TERVERIFIKASI — release condition: owner memberi link persisnya. Sampai saat itu, jangan kutip repo ini sebagai \"Humanizer video repo\". Klaim README (\"judges preferred 16/16\") adalah klaim repo, bukan verifikasi.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "pending",
+    "role": "Kandidat sumber writing-rules (voice-check copy) — TIDAK dipilih.",
+    "contribution": "Tidak ada (Unslop adalah satu-satunya sumber).",
+    "output": "Tidak ada.",
+    "evidence": "PENDING: identitas repo video tidak terverifikasi (playbook §8.7). Not run (§8.8)."
+  }
+}

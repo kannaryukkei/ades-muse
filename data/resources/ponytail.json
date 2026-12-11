@@ -1,0 +1,24 @@
+{
+  "name": "ponytail",
+  "displayName": "Ponytail",
+  "repo": "DietrichGebert/ponytail",
+  "url": "https://github.com/DietrichGebert/ponytail",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/DietrichGebert/ponytail/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: \"MIT License\", Copyright (c) 2026 DietrichGebert) — dibaca via connector 2026-12-11.",
+  "kind": "process-pattern",
+  "use": "Minimal-code ladder (7 rung) sebelum menulis kode, menambah dependensi, komponen, atau section baru — berhenti di rung pertama yang bisa memikul beban.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Angka benchmark README (\"-53% code\" dst) adalah klaim repo dari benchmark internalnya (39 tugas) — BUKAN fakta terverifikasi; jangan dipakai sebagai target.",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "process",
+    "role": "Disiplin minimal-code: ladder 7 rung sebelum menulis kode baru.",
+    "contribution": "Setiap komponen/interaksi baru lolos saringan \"apakah ini perlu ada\".",
+    "output": "Rung yang dipakai tercatat di project notes; audit komponen existing.",
+    "evidence": "docs/ades-playbook.md §8.1. Run 2026-12-03: audit atas finished build (body-patterns §7)."
+  }
+}

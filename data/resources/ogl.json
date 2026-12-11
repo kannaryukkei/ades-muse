@@ -1,0 +1,24 @@
+{
+  "name": "ogl",
+  "displayName": "OGL",
+  "repo": "oframe/ogl",
+  "url": "https://github.com/oframe/ogl",
+  "license": "Unlicense",
+  "licenseUrl": "https://github.com/oframe/ogl/blob/master/package.json",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "package.json license field = \"Unlicense\" — dibaca via connector 2026-12-11. Repo TIDAK punya file LICENSE di root (get_file_contents mengembalikan error path tidak ada); lisensi dinyatakan di package.json.",
+  "kind": "library",
+  "use": "Satu WebGL signature per build, OGL dulu (pola ogl-shader-signature): fullscreen shader plane di belakang hero — gradasi mengalir + glow amber.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "BELUM TERINTEGRASI: pola ogl-shader-signature ada di data/patterns/, tetapi compiler TIDAK punya renderer untuknya dan tidak men-vendor OGL. Satu slot WebGL per build (playbook §8.3) — direction memilih SATU antara threejs/ogl, yang kalah tidak dibangun.",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "planned",
+    "role": "WebGL shader signature (satu slot WebGL per build).",
+    "contribution": "Shader plane khas di belakang hero sebagai signature element.",
+    "output": "BELUM ADA — tidak ada renderer di compiler.",
+    "evidence": "GAP (Fase 7A): pola ada, renderer + auto-vendor belum ada. Jangan klaim terintegrasi."
+  }
+}

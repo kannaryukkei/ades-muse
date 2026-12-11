@@ -1,0 +1,24 @@
+{
+  "name": "superpowers",
+  "displayName": "Superpowers",
+  "repo": "obra/superpowers",
+  "url": "https://github.com/obra/superpowers",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/obra/superpowers/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: \"MIT License\", Copyright (c) 2025 Jesse Vincent) — dibaca via connector 2026-12-11.",
+  "kind": "process-pattern",
+  "use": "Contract-first + TDD + hypothesis-driven debug: kontrak ditulis dan divalidasi SEBELUM build; test ditulis dulu sebagai kontrak + target QA; tiap ronde koreksi mencatat hipotesis → bukti render → hasil.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Metodologi penuhnya TIDAK diadopsi — workflow §7 tetap kanonik, dan eksekusi berbasis subagent-nya tidak diadopsi apa adanya.",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "process",
+    "role": "Contract-first + TDD + hypothesis-driven debug.",
+    "contribution": "QA berubah dari inspeksi akhir menjadi spesifikasi awal.",
+    "output": "Implementation plan + target QA; ronde koreksi dengan hipotesis tertulis.",
+    "evidence": "docs/ades-playbook.md §8.2. Peran sekunder: Step 1 — brainstorming. Planned — not run (§8.8)."
+  }
+}

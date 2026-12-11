@@ -1,0 +1,24 @@
+{
+  "name": "trailofbits-skills",
+  "displayName": "Trail of Bits skills",
+  "repo": "trailofbits/skills",
+  "url": "https://github.com/trailofbits/skills",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://github.com/trailofbits/skills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: \"Attribution-ShareAlike 4.0 International\") — dibaca via connector 2026-12-11. Sama seperti playbook §8.7.",
+  "kind": "process-pattern",
+  "use": "Security audit selektif (bentuk ringan): supply-chain-risk-auditor atas dependensi CDN/npm yang dimuat + pola static-analysis untuk hygiene kode.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "CC BY-SA 4.0 — SATU-SATUNYA lisensi non-permisif di set ini. Adaptasi teks skill butuh atribusi + share-alike; pakai sebagai pola/referensi dengan atribusi tercatat di project notes adalah rute aman. Jangan salin verbatim tanpa catatan share-alike.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "process",
+    "role": "Security audit selektif: supply-chain + static-analysis (bentuk ringan).",
+    "contribution": "Temuan risiko rantai pasok atas dependensi yang dimuat halaman.",
+    "output": "Temuan supply-chain (hanya bila proyek punya surface yang layak diaudit).",
+    "evidence": "docs/ades-playbook.md §8.2. Planned — not run (§8.8)."
+  }
+}

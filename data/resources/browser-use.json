@@ -1,0 +1,24 @@
+{
+  "name": "browser-use",
+  "displayName": "Browser-Use",
+  "repo": "browser-use/browser-use",
+  "url": "https://github.com/browser-use/browser-use",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/browser-use/browser-use/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: \"MIT License\", Copyright (c) 2024 Gregor Zunic) — dibaca via connector 2026-12-11.",
+  "kind": "tool",
+  "use": "QA berbantuan tool: klik alur utama end-to-end di preview proyek sendiri; Firecrawl meng-scrape halaman render dan teks/prices/kontak hasil render harus cocok dengan brief yang disetujui.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "DITAMBAH Fase 7A — membalik keputusan Fase 6A yang sengaja tidak menambahkannya (waktu itu hanya disebut di dalam teks kartu Firecrawl). Alasan pembalikan: peta workflow Step 6 butuh slot QA end-to-end ini. BELUM TERINTEGRASI: tool tidak terpasang/dijalankan di lingkungan ini — driver yang dieksekusi adalah Playwright. Bila tool tidak tersedia, cek itu DITANDAI NOT VERIFIED, tidak pernah diklaim lolos.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "planned",
+    "role": "Klik alur utama end-to-end di preview (QA berbantuan tool).",
+    "contribution": "Bukti alur utama benar-benar bisa diklik sampai selesai.",
+    "output": "BELUM ADA — tool tidak terpasang di lingkungan ini.",
+    "evidence": "GAP (Fase 7A): Playwright adalah driver yang dieksekusi; Browser-Use direncanakan. docs/ades-playbook.md §5 (Tool-assisted QA)."
+  }
+}

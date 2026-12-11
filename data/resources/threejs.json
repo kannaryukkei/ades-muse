@@ -1,0 +1,24 @@
+{
+  "name": "threejs",
+  "displayName": "Three.js",
+  "repo": "mrdoob/three.js",
+  "url": "https://github.com/mrdoob/three.js",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/mrdoob/three.js/blob/dev/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: \"The MIT License\", Copyright © 2010-2026 three.js authors) — dibaca via connector 2026-12-11.",
+  "kind": "library",
+  "use": "Satu 3D signature scene per build (pola threejs-signature-scene): torus knot terracotta berputar pelan — hanya bila build benar-benar butuh objek 3D.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "BELUM TERINTEGRASI: pola threejs-signature-scene ada di data/patterns/, tetapi compiler TIDAK punya renderer untuknya dan tidak men-vendor three.js. Record ini ada agar pola itu bisa menuntut resource yang terverifikasi — build yang memakai pola ini tetap butuh renderer dulu. Satu slot WebGL per build (playbook §8.3).",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "planned",
+    "role": "WebGL signature scene (satu slot WebGL per build).",
+    "contribution": "Scene 3D khas sebagai signature element.",
+    "output": "BELUM ADA — tidak ada renderer di compiler.",
+    "evidence": "GAP (Fase 7A): pola ada, renderer + auto-vendor belum ada. Jangan klaim terintegrasi."
+  }
+}

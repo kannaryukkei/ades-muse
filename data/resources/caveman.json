@@ -1,0 +1,24 @@
+{
+  "name": "caveman",
+  "displayName": "Caveman (held)",
+  "repo": "JuliusBrussee/caveman",
+  "url": "https://github.com/JuliusBrussee/caveman",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/JuliusBrussee/caveman/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: \"Apache License, Version 2.0\") — dibaca via connector 2026-12-11. Lisensi terverifikasi; yang membuatnya pending adalah status HELD di playbook, bukan lisensi.",
+  "kind": "process-pattern",
+  "use": "HELD — tidak dipakai. Nilainya ada di local proxy/CLI yang membungkus CLI lain; tidak ada CLI untuk di-wrap di sini, dan instalasi npx + akun adalah beban operasional di luar alur §7. Bagian portable-nya (\"say less\") bentrok dengan bukti QA yang diminta §5.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "pending",
+  "notes": "PENDING/HELD (playbook §8.2): jangan install atau kutip dulu; alasan tercatat. Release condition: sistem ini berjalan di atas CLI yang bisa di-wrap, atau pengukurannya sendiri membuktikan nilai \"say less\" tanpa merusak bukti QA. Angka \"~65% token savings\" adalah klaim video sumber, BUKAN fakta — jangan dikutip di handover.",
+  "workflow": {
+    "step": "Held — no step",
+    "integration": "pending",
+    "role": "HELD — tidak dipakai di workflow mana pun.",
+    "contribution": "Tidak ada.",
+    "output": "Tidak ada.",
+    "evidence": "PENDING/HELD: playbook §8.2 + §8.8 (Not applied)."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "scrolltrigger",
+  "displayName": "GSAP ScrollTrigger",
+  "repo": "greensock/GSAP",
+  "url": "https://github.com/greensock/GSAP",
+  "license": "GreenSock Standard License (no-charge, proprietary)",
+  "licenseUrl": "https://gsap.com/standard-license",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "Plugin ScrollTrigger adalah bagian dari repo GSAP yang sama (package.json gsap: \"The ScrollTrigger plugin lets you create jaw-dropping scroll-based animations\"; file dist/ScrollTrigger.min.js). Lisensi = lisensi GSAP: package.json license field = \"Standard 'no charge' license: https://gsap.com/standard-license\" (v3.15.1, dibaca via connector 2026-12-11). Repo TIDAK punya file LICENSE (GitHub API /license 404) — sama seperti gsap.",
+  "kind": "library",
+  "use": "Scroll runtime: pin + scrub — wordmark pin-scale Senja, parallax foto hero, scroll reveals. Tanpa ScrollTrigger, motion GSAP tidak punya trigger scroll.",
+  "arunikaState": "dipakai langsung (Arunika: CDN jsdelivr + fallback lokal)",
+  "usedBy": [
+    "roda-pagi",
+    "ades-landing-page",
+    "arunika",
+    "pangkas-senja"
+  ],
+  "status": "verified",
+  "notes": "Lisensi custom GreenSock (bukan OSI) — sama seperti gsap. File vendor sudah ada: examples/roda-pagi/vendor/ScrollTrigger.min.js (3.12.5).",
+  "artifacts": [
+    {
+      "kind": "js",
+      "file": "ScrollTrigger.min.js",
+      "version": "3.12.5",
+      "cdn": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js",
+      "repoPath": "examples/roda-pagi/vendor/ScrollTrigger.min.js"
+    }
+  ],
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "runtime",
+    "role": "Scroll runtime: pin + scrub untuk semua motion berbasis scroll.",
+    "contribution": "Pin hero/wordmark, scrub parallax, scroll-triggered reveals.",
+    "output": "vendor/ScrollTrigger.min.js + gsap.registerPlugin(ScrollTrigger) di motion layer.",
+    "evidence": "src/compiler/compile.mjs motionScript() + heroScript() (pin branch); file vendor di artifacts record ini."
+  }
+}

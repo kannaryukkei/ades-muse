@@ -1,0 +1,24 @@
+{
+  "name": "cc-polymath",
+  "displayName": "Anti-Slop (cc-polymath)",
+  "repo": "rand/cc-polymath",
+  "url": "https://github.com/rand/cc-polymath",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/rand/cc-polymath/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: \"MIT License\", Copyright (c) 2025 rand) — dibaca via connector 2026-12-11.",
+  "kind": "tool",
+  "use": "Anti-slop executable, lapis ketiga: detect_slop.py memberi skor slop 0–100 + temuan spesifik atas copy final (headline, section, FAQ).",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Hanya skill anti-slop yang dipakai (SKILL.md, detect_slop.py, clean_slop.py) — bukan seluruh 410+ koleksi skill repo itu.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "process",
+    "role": "Slop detection executable atas copy final (lapis ketiga, setelah Impeccable → hallmark).",
+    "contribution": "Skor slop + temuan spesifik, bukan kesan.",
+    "output": "Skor 0–100 + temuan (detect_slop.py, read-only).",
+    "evidence": "docs/ades-playbook.md §5 + §8.2. Run 2026-12-03: 0/100 atas build, kontrol 100/100."
+  }
+}
