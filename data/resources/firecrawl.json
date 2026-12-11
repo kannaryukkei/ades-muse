@@ -36,5 +36,9 @@
   },
   "category": "Riset web",
   "champion": true,
-  "championReason": "satu-satunya scraper; AGPL-3.0 — pemakaian metode/API saja, JANGAN salin kode; browser-use cadangan (planned-only)"
+  "championReason": "satu-satunya scraper; AGPL-3.0 — pemakaian metode/API saja, JANGAN salin kode; browser-use cadangan (planned-only)",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Riset Step 2 process; AGPL-3.0 metode/API saja; TIDAK dieksekusi di repo (alat yang dieksekusi adalah reference-inspector.mjs).",
+  "roleReason": "Satu-satunya scraper; riset referensi, bukan render."
 }
