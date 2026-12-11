@@ -40,5 +40,11 @@
   "lever": "arah-desain",
   "role": "advisor",
   "leverEvidence": "Workflow Step 3 process: direction spec + art-direction contract (8 slot); tidak ada emit ke HTML (grep: tidak ada fungsi render yang memakainya).",
-  "roleReason": "Satu-satunya yang benar-benar dipakai sebagai input art-direction ADES; memandu arah visual lewat kontrak, bukan kode render."
+  "roleReason": "Satu-satunya yang benar-benar dipakai sebagai input art-direction ADES; memandu arah visual lewat kontrak, bukan kode render.",
+  "subLever": [
+    "qa.taste-design"
+  ],
+  "subLeverReason": {
+    "qa.taste-design": "PENASIHAT — satu-satunya input art-direction yang benar-benar dipakai (direction spec Step 3 + art-direction contract 8 slot)."
+  }
 }
