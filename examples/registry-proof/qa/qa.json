@@ -1,6 +1,6 @@
 {
   "site": "/home/hatch/workspace/ades-phase8/repo/examples/registry-proof",
-  "date": "2026-12-11T18:36:57.037Z",
+  "date": "2026-12-11T19:15:20.338Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -94,13 +94,10 @@
         }
       ],
       "consoleErrors": [
-        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
-        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
@@ -114,56 +111,56 @@
         {
           "element": "div",
           "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
-          "right": 2343,
+          "right": 2344,
           "scrollWidth": 2359,
           "clientWidth": 2359
         },
         {
           "element": "span",
           "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
-          "right": 2343,
+          "right": 2344,
           "scrollWidth": 323,
           "clientWidth": 323
         },
         {
           "element": "span",
           "text": "1 KATEGORI KOSONG: MINIMALISME",
-          "right": 1988,
+          "right": 1989,
           "scrollWidth": 330,
           "clientWidth": 330
         },
         {
           "element": "span",
           "text": "68 RECORD REGISTRY",
-          "right": 1626,
+          "right": 1627,
           "scrollWidth": 191,
           "clientWidth": 191
         },
         {
           "element": "span",
           "text": "37 JUARA TERVERIFIKASI",
-          "right": 1403,
+          "right": 1405,
           "scrollWidth": 224,
           "clientWidth": 224
         },
         {
           "element": "span",
           "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
-          "right": 1148,
+          "right": 1149,
           "scrollWidth": 323,
           "clientWidth": 323
         },
         {
           "element": "span",
           "text": "1 KATEGORI KOSONG: MINIMALISME",
-          "right": 792,
+          "right": 793,
           "scrollWidth": 330,
           "clientWidth": 330
         },
         {
           "element": "span",
           "text": "68 RECORD REGISTRY",
-          "right": 430,
+          "right": 432,
           "scrollWidth": 191,
           "clientWidth": 191
         },
@@ -197,13 +194,10 @@
         }
       ],
       "consoleErrors": [
-        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
-        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
@@ -217,14 +211,14 @@
         {
           "element": "div",
           "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
-          "right": 2343,
+          "right": 2344,
           "scrollWidth": 2359,
           "clientWidth": 2359
         },
         {
           "element": "span",
           "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
-          "right": 2343,
+          "right": 2344,
           "scrollWidth": 323,
           "clientWidth": 323
         },
@@ -238,14 +232,14 @@
         {
           "element": "span",
           "text": "68 RECORD REGISTRY",
-          "right": 1626,
+          "right": 1627,
           "scrollWidth": 191,
           "clientWidth": 191
         },
         {
           "element": "span",
           "text": "37 JUARA TERVERIFIKASI",
-          "right": 1403,
+          "right": 1404,
           "scrollWidth": 224,
           "clientWidth": 224
         },
@@ -259,14 +253,14 @@
         {
           "element": "span",
           "text": "1 KATEGORI KOSONG: MINIMALISME",
-          "right": 792,
+          "right": 793,
           "scrollWidth": 330,
           "clientWidth": 330
         },
         {
           "element": "span",
           "text": "68 RECORD REGISTRY",
-          "right": 430,
+          "right": 431,
           "scrollWidth": 191,
           "clientWidth": 191
         },
@@ -300,13 +294,10 @@
         }
       ],
       "consoleErrors": [
-        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
-        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
@@ -403,13 +394,10 @@
         }
       ],
       "consoleErrors": [
-        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
-        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
@@ -506,13 +494,10 @@
         }
       ],
       "consoleErrors": [
-        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
-        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
@@ -609,13 +594,10 @@
         }
       ],
       "consoleErrors": [
-        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
-        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
@@ -629,42 +611,42 @@
         {
           "element": "div",
           "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
-          "right": 2342,
+          "right": 2343,
           "scrollWidth": 2359,
           "clientWidth": 2359
         },
         {
           "element": "span",
           "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
-          "right": 2342,
+          "right": 2343,
           "scrollWidth": 323,
           "clientWidth": 323
         },
         {
           "element": "span",
           "text": "1 KATEGORI KOSONG: MINIMALISME",
-          "right": 1987,
+          "right": 1988,
           "scrollWidth": 330,
           "clientWidth": 330
         },
         {
           "element": "span",
           "text": "68 RECORD REGISTRY",
-          "right": 1625,
+          "right": 1626,
           "scrollWidth": 191,
           "clientWidth": 191
         },
         {
           "element": "span",
           "text": "37 JUARA TERVERIFIKASI",
-          "right": 1402,
+          "right": 1403,
           "scrollWidth": 224,
           "clientWidth": 224
         },
         {
           "element": "span",
           "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
-          "right": 1146,
+          "right": 1148,
           "scrollWidth": 323,
           "clientWidth": 323
         },
@@ -712,13 +694,10 @@
         }
       ],
       "consoleErrors": [
-        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
-        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
@@ -732,35 +711,35 @@
         {
           "element": "div",
           "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
-          "right": 2342,
+          "right": 2345,
           "scrollWidth": 2359,
           "clientWidth": 2359
         },
         {
           "element": "span",
           "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
-          "right": 2342,
+          "right": 2345,
           "scrollWidth": 323,
           "clientWidth": 323
         },
         {
           "element": "span",
           "text": "1 KATEGORI KOSONG: MINIMALISME",
-          "right": 1987,
+          "right": 1990,
           "scrollWidth": 330,
           "clientWidth": 330
         },
         {
           "element": "span",
           "text": "68 RECORD REGISTRY",
-          "right": 1625,
+          "right": 1628,
           "scrollWidth": 191,
           "clientWidth": 191
         },
         {
           "element": "span",
           "text": "37 JUARA TERVERIFIKASI",
-          "right": 1402,
+          "right": 1405,
           "scrollWidth": 224,
           "clientWidth": 224
         },
@@ -815,13 +794,10 @@
         }
       ],
       "consoleErrors": [
-        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
-        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
@@ -849,14 +825,14 @@
         {
           "element": "span",
           "text": "1 KATEGORI KOSONG: MINIMALISME",
-          "right": 1987,
+          "right": 1988,
           "scrollWidth": 330,
           "clientWidth": 330
         },
         {
           "element": "span",
           "text": "68 RECORD REGISTRY",
-          "right": 1625,
+          "right": 1626,
           "scrollWidth": 191,
           "clientWidth": 191
         },
@@ -918,13 +894,10 @@
         }
       ],
       "consoleErrors": [
-        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
-        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
@@ -938,21 +911,21 @@
         {
           "element": "div",
           "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
-          "right": 2342,
+          "right": 2343,
           "scrollWidth": 2359,
           "clientWidth": 2359
         },
         {
           "element": "span",
           "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
-          "right": 2342,
+          "right": 2343,
           "scrollWidth": 323,
           "clientWidth": 323
         },
         {
           "element": "span",
           "text": "1 KATEGORI KOSONG: MINIMALISME",
-          "right": 1987,
+          "right": 1988,
           "scrollWidth": 330,
           "clientWidth": 330
         },
@@ -1014,13 +987,10 @@
         }
       ],
       "consoleErrors": [
-        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
-        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
@@ -1610,7 +1580,7 @@
         "verified": true
       },
       {
-        "text": "lokal 12 Des 2026 — belum live",
+        "text": "registry Fase 8 — live 12 Des 2026",
         "color": "rgb(246, 244, 238)",
         "fontSizePx": 26,
         "fontWeight": 900,
@@ -1770,7 +1740,7 @@
         "verified": true
       },
       {
-        "text": "Bukti lokal — belum live",
+        "text": "Bukti registry — Fase 8 · live",
         "color": "rgb(31, 36, 32)",
         "fontSizePx": 13,
         "fontWeight": 800,
@@ -3230,7 +3200,7 @@
         "verified": true
       },
       {
-        "text": "Status 3D: fallback statis — module import failed: Failed to",
+        "text": "Status 3D: memuat…",
         "color": "rgb(90, 101, 94)",
         "fontSizePx": 13,
         "fontWeight": 400,
@@ -6210,7 +6180,7 @@
         "verified": true
       },
       {
-        "text": "Per juara, per konflik, per angka QA — di PROOF_REPORT.md.",
+        "text": "Per juara, per konflik, per angka QA — di halaman ini.",
         "color": "rgb(246, 244, 238)",
         "fontSizePx": 17,
         "fontWeight": 400,
@@ -6230,7 +6200,7 @@
         "verified": true
       },
       {
-        "text": "Laporan lengkap — per juara, per konflik, per angka QA — ada",
+        "text": "Bukti per juara ada di dinding referensi tiap section; yang ",
         "color": "rgb(246, 244, 238)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -6350,7 +6320,7 @@
         "verified": true
       },
       {
-        "text": "Lokal — belum live, belum di-push",
+        "text": "Live — 12 Des 2026",
         "color": "rgb(246, 244, 238)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -6370,7 +6340,7 @@
         "verified": true
       },
       {
-        "text": "Laporan: PROOF_REPORT.md",
+        "text": "Situs pembuktian internal",
         "color": "rgb(246, 244, 238)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -6521,9 +6491,7 @@
         "innerWidth": 390,
         "scrollWidth": 390,
         "overflow": false,
-        "consoleErrors": [
-          "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-        ],
+        "consoleErrors": [],
         "pageErrors": [],
         "heroVisible": true,
         "formPresent": false,
@@ -6536,17 +6504,14 @@
           "proof-mobile-3d.png",
           "gsap.min.js",
           "ScrollTrigger.min.js",
-          "lenis.min.js",
-          "three.module.js"
+          "lenis.min.js"
         ]
       },
       "1440": {
         "innerWidth": 1440,
         "scrollWidth": 1440,
         "overflow": false,
-        "consoleErrors": [
-          "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-        ],
+        "consoleErrors": [],
         "pageErrors": [],
         "heroVisible": true,
         "formPresent": false,
@@ -6559,8 +6524,7 @@
           "proof-mobile-3d.png",
           "gsap.min.js",
           "ScrollTrigger.min.js",
-          "lenis.min.js",
-          "three.module.js"
+          "lenis.min.js"
         ]
       }
     },
@@ -6573,8 +6537,7 @@
       "proof-mobile-3d.png",
       "gsap.min.js",
       "ScrollTrigger.min.js",
-      "lenis.min.js",
-      "three.module.js"
+      "lenis.min.js"
     ]
   },
   "v23": {
@@ -6670,16 +6633,15 @@
           "fontSizePx": 14,
           "meetsLabelSpec": true
         },
-        "signature": "children:3|grid:0|img:1|list:0|form:0|first:block",
+        "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
         "emptyFieldRatio": 0.18,
         "maxEmptyFieldRatio": 0.3,
         "componentKinds": [
           "kicker",
           "heading",
-          "badge",
-          "image"
+          "badge"
         ],
-        "componentCount": 4,
+        "componentCount": 3,
         "minComponents": 3
       },
       {
@@ -7050,24 +7012,24 @@
     "webglFallback": {
       "applicable": true,
       "fallbackPresent": true,
-      "fallbackVisible": true,
+      "fallbackVisible": false,
       "canvasPresent": true,
-      "canvasVisible": false,
+      "canvasVisible": true,
       "webglAvailable": false,
       "jsErrors": [
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "pass": false,
-      "detail": "1 JS error(s) with WebGL disabled: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+      "detail": "fallback image present but not visible with WebGL disabled (not loaded, hidden, or zero-size)"
     },
     "scrollPass": {
       "cls": 0,
       "clsMeasured": true,
       "maxOverflowPx": 0,
       "overflowSteps": [],
-      "steps": 27,
+      "steps": 26,
       "pass": true,
-      "detail": "CLS 0 over 27 scroll steps (must be < 0.1); max horizontal overflow 0px"
+      "detail": "CLS 0 over 26 scroll steps (must be < 0.1); max horizontal overflow 0px"
     }
   },
   "renderedAudit": {
@@ -7087,45 +7049,15 @@
     },
     {
       "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 320px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 320px",
-      "evidence": "Failed to load resource: net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
       "area": "requests",
       "message": "failed request at 320px",
       "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MAJOR",
-      "area": "requests",
-      "message": "failed request at 320px",
-      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
       "area": "console",
       "message": "console error at 360px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 360px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 360px",
-      "evidence": "Failed to load resource: net::ERR_FAILED"
     },
     {
       "severity": "MAJOR",
@@ -7135,27 +7067,9 @@
     },
     {
       "severity": "MAJOR",
-      "area": "requests",
-      "message": "failed request at 360px",
-      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
       "area": "console",
       "message": "console error at 390px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 390px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 390px",
-      "evidence": "Failed to load resource: net::ERR_FAILED"
     },
     {
       "severity": "MAJOR",
@@ -7165,27 +7079,9 @@
     },
     {
       "severity": "MAJOR",
-      "area": "requests",
-      "message": "failed request at 390px",
-      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
       "area": "console",
       "message": "console error at 640px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 640px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 640px",
-      "evidence": "Failed to load resource: net::ERR_FAILED"
     },
     {
       "severity": "MAJOR",
@@ -7195,27 +7091,9 @@
     },
     {
       "severity": "MAJOR",
-      "area": "requests",
-      "message": "failed request at 640px",
-      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
       "area": "console",
       "message": "console error at 768px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 768px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 768px",
-      "evidence": "Failed to load resource: net::ERR_FAILED"
     },
     {
       "severity": "MAJOR",
@@ -7225,27 +7103,9 @@
     },
     {
       "severity": "MAJOR",
-      "area": "requests",
-      "message": "failed request at 768px",
-      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
       "area": "console",
       "message": "console error at 900px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 900px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 900px",
-      "evidence": "Failed to load resource: net::ERR_FAILED"
     },
     {
       "severity": "MAJOR",
@@ -7255,27 +7115,9 @@
     },
     {
       "severity": "MAJOR",
-      "area": "requests",
-      "message": "failed request at 900px",
-      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
       "area": "console",
       "message": "console error at 1024px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 1024px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 1024px",
-      "evidence": "Failed to load resource: net::ERR_FAILED"
     },
     {
       "severity": "MAJOR",
@@ -7285,27 +7127,9 @@
     },
     {
       "severity": "MAJOR",
-      "area": "requests",
-      "message": "failed request at 1024px",
-      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
       "area": "console",
       "message": "console error at 1280px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 1280px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 1280px",
-      "evidence": "Failed to load resource: net::ERR_FAILED"
     },
     {
       "severity": "MAJOR",
@@ -7315,27 +7139,9 @@
     },
     {
       "severity": "MAJOR",
-      "area": "requests",
-      "message": "failed request at 1280px",
-      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
       "area": "console",
       "message": "console error at 1440px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 1440px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 1440px",
-      "evidence": "Failed to load resource: net::ERR_FAILED"
     },
     {
       "severity": "MAJOR",
@@ -7345,63 +7151,27 @@
     },
     {
       "severity": "MAJOR",
-      "area": "requests",
-      "message": "failed request at 1440px",
-      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
       "area": "console",
       "message": "console error at 1920px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 1920px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 1920px",
-      "evidence": "Failed to load resource: net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
       "area": "requests",
       "message": "failed request at 1920px",
       "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "requests",
-      "message": "failed request at 1920px",
-      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "blocked-external",
-      "message": "console error with externals blocked at 1440px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
-    },
-    {
-      "severity": "MAJOR",
-      "area": "blocked-external",
-      "message": "console error with externals blocked at 390px",
-      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
     },
     {
       "severity": "MAJOR",
       "area": "v2.5",
       "message": "v2.5 WebGL fallback does not render with WebGL disabled — the static image must show, with zero JS errors (verdict #14: the fallback is the contract)",
-      "evidence": "1 JS error(s) with WebGL disabled: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+      "evidence": "fallback image present but not visible with WebGL disabled (not loaded, hidden, or zero-size)"
     }
   ],
   "summary": {
     "rendered": true,
     "critical": 0,
-    "major": 53,
+    "major": 21,
     "minor": 0,
     "contrastFails": 0,
     "contrastUnverifiedImageBackground": 0,
