@@ -20,5 +20,19 @@
     "contribution": "Tidak ada (Unslop adalah satu-satunya sumber).",
     "output": "Tidak ada.",
     "evidence": "PENDING: identitas repo video tidak terverifikasi (playbook §8.7). Not run (§8.8)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "pending",
+    "credibilityScore": 4,
+    "lastCommit": "2026-11-19",
+    "lastRelease": "2026-11-10",
+    "stars": 79492,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/blader/humanizer/blob/main/LICENSE",
+    "verdictReason": "Repo sendiri aktif dan MIT, dan isinya cocok dengan klaim, tapi identitas sebagai repo video tetap belum dibuktikan owner."
+  },
+  "category": "Anti-slop copy",
+  "champion": false,
+  "backupFor": "Anti-slop copy"
 }
