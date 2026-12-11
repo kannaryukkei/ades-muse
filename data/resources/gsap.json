@@ -1,0 +1,20 @@
+{
+  "name": "gsap",
+  "displayName": "GSAP",
+  "repo": "greensock/GSAP",
+  "url": "https://github.com/greensock/GSAP",
+  "license": "GreenSock Standard License (no-charge, proprietary)",
+  "licenseUrl": "https://gsap.com/standard-license",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "package.json + README di repo (master): package.json license = \"Standard 'no charge' license: https://gsap.com/standard-license\"; README §License menunjuk URL yang sama. Repo TIDAK punya file LICENSE (GitHub API /license mengembalikan 404).",
+  "kind": "library",
+  "use": "Motion Timing — kurva easing dan pola timing GSAP menjadi acuan sistem motion halaman ini — hero entrance, scroll-reveal, parallax, dan micro-interaction yang dijalankan via CSS + IntersectionObserver, tetap hormat pada preferensi reduced-motion.",
+  "arunikaState": "acuan saja",
+  "usedBy": [
+    "roda-pagi",
+    "ades-landing-page",
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": "Lisensi custom GreenSock (bukan OSI) — gratis untuk pemakaian standar, tetapi baca syaratnya di gsap.com/standard-license sebelum redistribusi komersial file vendor. File vendor sudah ada di repo: examples/roda-pagi/vendor/ dan examples/ades-landing-page/vendor/ (gsap.min.js + ScrollTrigger.min.js). Arunika memuatnya via CDN jsdelivr (dideklarasikan di external.dependencies kontraknya); Roda Pagi dan Pilot 1 memuat file lokal."
+}
