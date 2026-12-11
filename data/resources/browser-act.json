@@ -38,5 +38,11 @@
   "lever": null,
   "role": "reserve",
   "leverEvidence": "Skill driver QA Step 6 planned, skor 3, vendor muda; cadangan driver QA.",
-  "roleReason": "Kalah dari playwright; cadangan."
+  "roleReason": "Kalah dari playwright; cadangan.",
+  "subLever": [
+    "qa.browser-review"
+  ],
+  "subLeverReason": {
+    "qa.browser-review": "CADANGAN — CLI + skill otomasi browser (stealth, isolasi fingerprint/proxy); planned; skor 3, vendor muda."
+  }
 }
