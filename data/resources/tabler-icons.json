@@ -1,0 +1,16 @@
+{
+  "name": "tabler-icons",
+  "displayName": "Tabler Icons",
+  "repo": "tabler/tabler-icons",
+  "url": "https://github.com/tabler/tabler-icons",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "icon-set",
+  "use": "Icon Set (alternatif) — cadangan set ikon bila suatu proyek butuh ikon yang tidak ada di Lucide. Sengaja TIDAK dipakai di UI halaman ini — Arunika tetap satu set ikon saja, yaitu Lucide, agar gaya ikon tidak campur.",
+  "arunikaState": "alternatif, tidak dipakai",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Tercatat agar alternatifnya terdokumentasi; lisensi MIT terverifikasi, tetapi arunikaState menegaskan TIDAK dipakai. Kontrak yang mendeklarasikannya wajib menyatakan use yang jujur (cadangan, bukan dipakai) — compiler hanya merender use dari kontrak, bukan dari registry."
+}
