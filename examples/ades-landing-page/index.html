@@ -350,6 +350,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   header.site .cta{padding:12px 14px;font-size:13px}
   .brand{font-size:18px}
   section{padding:56px 0}
+  /* Fase 6C: the generic section padding (56px top) is dead space above the
+     mobile photo band — the photo must sit directly under the header, or the
+     hero CTA falls below the 844px fold (Pilot 1 v1: CTA top 894px). */
+  .hero{padding-top:0}
   .hero-photo{position:relative;width:100%;height:18vh}
   .hero-badge{bottom:48px}
   .hero-photo::after{background:linear-gradient(180deg,rgba(31, 36, 32,0) 60%,var(--c-dark) 100%)}
@@ -379,6 +383,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     <nav class="main" aria-label="Navigasi utama">
       <a href="#layanan-harga">Layanan</a>
       <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#kenapa-ades">Kenapa ADES</a>
       <a href="#contoh-nyata">Contoh Nyata</a>
       <a href="#jam-lokasi">Jam &amp; Lokasi</a>
     </nav>
@@ -387,22 +392,23 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 </header>
 <main id="utama" tabindex="-1">
   <!-- HERO: full-bleed photo field, ink panel overlapping the photo edge -->
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" aria-labelledby="hero-title" data-pin>
     <figure class="hero-photo">
       <img src="assets/hero.jpg" alt="Laptop dengan kode di layarnya di atas meja kerja putih yang terang, monitor di belakang menampilkan halaman web" width="1400" height="932" fetchpriority="high" data-scrub>
       <figcaption>Foto ilustrasi berlisensi — bukan foto ADES.</figcaption>
     </figure>
     <div class="wrap">
       <p class="kicker">JASA PEMBUATAN LANDING PAGE — ONLINE</p>
-      <h1 id="hero-title">
+      <h1 id="hero-title" class="visually-hidden">
         <span class="line lead">Satu halaman.</span><br>
         <span class="line">Lolos QA</span><br>
         <span class="line hl">sebelum live.</span>
       </h1>
+      <p class="hero-wordmark" aria-hidden="true">ADES</p>
       <div class="hero-time" aria-label="24 jam · konsultasi via WhatsApp">
         <span class="big">24</span><span class="unit">jam · konsultasi via WhatsApp</span>
       </div>
-      <p class="hero-sub">ADES membangun landing page dari brief → kontrak → build, lalu dicek QA gate v2.7 sebelum diserahkan. Halaman yang sedang kamu baca ini pun dibangun dengan ADES. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.</p>
+      <p class="hero-sub">Halaman ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.</p>
       <p class="hero-facts"><span>Paket starter <b>Rp1.500.000</b></span><span>Lolos <b>QA gate v2.7</b> sebelum live</span><span>Konsultasi <b>24 jam</b> via WhatsApp</span><span class="status" id="statusPill" role="status">Konsultasi 24 jam via WhatsApp</span></p>
       <div class="hero-cta">
         <a class="cta btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
@@ -411,8 +417,13 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </div>
   </section>
 
-  <!-- LAYANAN & HARGA: price board -->
-  <section class="services" id="layanan-harga" aria-labelledby="layanan-harga-title">
+  <!-- MARQUEE HANDOFF: price + promise band under the hero -->
+  <div class="marquee" aria-label="Harga dan janji layanan">
+    <div class="marquee-track"><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span></div>
+  </div>
+
+  <!-- LAYANAN & HARGA: service cards -->
+  <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
@@ -420,48 +431,84 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
         <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
       </div>
       <hr class="divider" aria-hidden="true">
-      <div class="svc-group">
-        <h3>Paket</h3>
-        <div class="svc reveal">
-          <div><div class="svc-name">Paket Starter — Landing page satu halaman</div><div class="svc-desc">Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages.</div><p class="svc-note">Termasuk <b>2 putaran revisi</b>, selesai <b>7–14 hari kerja</b>.</p></div>
-          <div class="svc-price">Rp1.500.000</div>
-        </div>
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Paket Starter — Landing page satu halaman</h3>
+          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
+          
+          <p class="price">Rp1.500.000</p>
+          
+          <a class="pick btn" href="https://wa.me/6281246027946" data-pick-service="Paket Starter — Landing page satu halaman">Pilih layanan ini</a>
+        </article>
       </div>
-      <a class="btn" href="#pesan">Pesan paket starter</a>
     </div>
   </section>
 
-  <!-- CARA KERJA: photo-led steps -->
-  <section class="steps on-dark" id="cara-kerja" aria-labelledby="cara-kerja-title">
+  <!-- CARA KERJA: sticky scrollytelling process -->
+  <section class="process" id="cara-kerja" aria-labelledby="cara-kerja-title">
     <div class="wrap">
+      <div class="process-sticky">
+        <div class="process-pin">
       <div class="section-head reveal">
-        <p class="kicker">CARA KERJA</p>
+        <p class="kicker kicker-dark">CARA KERJA</p>
         <h2 id="cara-kerja-title">Cara kerja: tiga langkah, situs beres.</h2>
         <p>Ceritakan bisnismu, setujui kontraknya, situs live.</p>
       </div>
-      <div class="steps-grid">
-        <figure class="steps-photo">
-          <img src="assets/hero.jpg" alt="Meja kerja dengan laptop berkode — tempat landing page dibangun" width="1400" height="932">
-          <figcaption>Foto ilustrasi berlisensi — meja kerja, bukan foto ADES.</figcaption>
-        </figure>
-        <div>
-          <hr class="steps-rule" aria-hidden="true">
-          <div class="step reveal">
-            <div class="step-num">01</div>
+          <div class="process-big" aria-hidden="true">01</div>
+          <p class="process-now badge">Langkah yang sedang kamu baca</p>
+          <div class="process-track divider" aria-hidden="true"><span class="process-fill"></span></div>
+        </div>
+        <ol class="process-steps">
+          <li class="pstep reveal">
+            <div class="pstep-num">01</div>
             <h3>Ceritakan bisnismu</h3>
             <p>Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman. Semua fakta dicatat apa adanya — tidak ada yang dikarang.</p>
-          </div>
-          <div class="step reveal">
-            <div class="step-num">02</div>
+          </li>
+          <li class="pstep reveal">
+            <div class="pstep-num">02</div>
             <h3>Setujui kontraknya</h3>
             <p>Brief diubah jadi kontrak desain yang kamu setujui dulu — harga, copy, dan susunannya kelihatan sebelum ada yang di-build.</p>
-          </div>
-          <div class="step reveal">
-            <div class="step-num">03</div>
+          </li>
+          <li class="pstep reveal">
+            <div class="pstep-num">03</div>
             <h3>Build, QA, lalu live</h3>
             <p>Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deploy. Bukti QA diserahkan bersama halamannya.</p>
-          </div>
-        </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- KENAPA ADES: rule cards -->
+  <section class="rules-grid" id="kenapa-ades" aria-labelledby="kenapa-ades-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">KENAPA ADES</p>
+        <h2 id="kenapa-ades-title">Kenapa ADES, bukan template?</h2>
+        <p>Empat alasan yang bisa dicek, bukan janji.</p>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <div class="cards">
+        <article class="card lead reveal">
+          <h3>Harga tetap, tanpa kejutan</h3>
+          <p>Satu harga tetap untuk satu landing page. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan — tidak ada biaya diam-diam.</p>
+          <p class="stat">Rp1.500.000 — harga tetap Paket Starter</p>
+        </article>
+        <article class="card reveal">
+          <h3>Bukti dulu, janji belakangan</h3>
+          <p>Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bisa dibuka, diklik, dan dicek sekarang, bukan janji di brosur.</p>
+          
+        </article>
+        <article class="card reveal">
+          <h3>Kontrak dulu, baru build</h3>
+          <p>Brief diubah jadi kontrak desain yang kamu setujui dulu. Harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.</p>
+          
+        </article>
+        <article class="card reveal">
+          <h3>Konsultasi 24 jam</h3>
+          <p>Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, setiap hari, tanpa hari tutup.</p>
+          
+        </article>
       </div>
     </div>
   </section>
@@ -469,7 +516,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- CONTOH NYATA: two captioned figures + FAQ -->
   <section class="workshop" id="contoh-nyata" aria-labelledby="contoh-nyata-title">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <p class="kicker kicker-dark">CONTOH NYATA</p>
         <h2 id="contoh-nyata-title">Buktinya, bukan janjinya.</h2>
       </div>
@@ -484,7 +531,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
           <img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844">
           <figcaption>Foto: Roda Pagi di HP — contoh internal, live.</figcaption>
         </figure>
-        <figure class="reveal">
+        <figure>
           <img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900">
           <figcaption>Foto: Papan harga Roda Pagi.</figcaption>
         </figure>
@@ -515,7 +562,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- JAM & LOKASI -->
   <section class="hours on-dark" id="jam-lokasi" aria-labelledby="jam-lokasi-title">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center">
         <p class="kicker">JAM &amp; LOKASI</p>
         <h2 id="jam-lokasi-title">Konsultasi 24 jam, setiap hari.</h2>
         <p>Konsultasi 24 jam, setiap hari — layanan online.</p>
@@ -523,17 +570,33 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       <div class="hours-grid">
         <div class="timetable-wrap">
           <div class="timetable" role="table" aria-label="Jam buka ADES">
-          <div class="row" role="row"><span class="day" role="cell">Senin – Minggu</span><span class="time reveal" role="cell">24 jam — konsultasi via WhatsApp</span></div>
+          <div class="row" role="row"><span class="day" role="cell">Senin – Minggu</span><span class="time" role="cell">24 jam — konsultasi via WhatsApp</span></div>
           </div>
         </div>
-        <div class="address reveal">
+        <div class="address">
           <p>Layanan</p>
           <p class="big">Online — seluruh Indonesia</p>
           <p>Layanan online — brief, revisi, dan serah terima lewat chat.</p>
         </div>
       </div>
       <hr class="divider" aria-hidden="true">
-      <a class="btn" href="#pesan">Pesan paket starter</a>
+      <a class="btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
+    </div>
+  </section>
+
+  <!-- SIAP PESAN?: closing CTA band -->
+  <section class="cta-band on-dark" id="siap-pesan" aria-labelledby="siap-pesan-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker kicker-dark">PESAN PAKET STARTER</p>
+        <h2 id="siap-pesan-title">Siap pesan paket starter?</h2>
+        <p>Chat WhatsApp — ceritakan bisnismu, kontrak disetujui dulu, baru di-build.</p>
+      </div>
+      <p class="tagline">Chat WhatsApp — ceritakan bisnismu, kontrak disetujui dulu, baru di-build.</p>
+      <div class="cta-row">
+        <a class="cta btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
+        <a class="ghost" href="#contoh-nyata">Lihat contohnya</a>
+      </div>
     </div>
   </section>
 </main>
@@ -561,7 +624,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       </div>
       <div class="credits">
         <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7). Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>
-
+        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — Motion halaman ini — GSAP + ScrollTrigger dari file vendor lokal: hero load-in, scroll reveals, parallax foto hero, dan pin-scale wordmark di desktop.; Playwright (Apache-2.0) — QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, dan ukur hero mobile 390px..</p>
       </div>
     </div>
   </footer>
@@ -707,8 +770,56 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   });
 })();
 </script>
-
-
+<script>
+(function () {
+  "use strict";
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wm = document.querySelector(".hero-wordmark");
+  if (wm && !reduced) {
+    if (window.gsap && window.ScrollTrigger && window.matchMedia('(min-width: 1021px)').matches) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to(wm, { scale: 0.3, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=60%', pin: true, pinType: 'transform', scrub: true, anticipatePin: 1, invalidateOnRefresh: true } });
+    } else {
+      var hero = wm.closest(".hero");
+      var ticking = false;
+      var update = function () {
+        ticking = false;
+        var r = hero.getBoundingClientRect();
+        var progress = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
+        wm.style.transform = "scale(" + (1 - 0.7 * progress).toFixed(3) + ")";
+        wm.style.opacity = String(1 - 0.4 * progress);
+      };
+      var onScroll = function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      update();
+    }
+  }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var wrap = document.querySelector(".process-sticky");
+  if (!wrap || !("IntersectionObserver" in window)) return;
+  var big = wrap.querySelector(".process-big");
+  var fill = wrap.querySelector(".process-fill");
+  var steps = Array.prototype.slice.call(wrap.querySelectorAll(".pstep"));
+  if (!big || steps.length === 0) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var i = steps.indexOf(e.target);
+      big.textContent = String(i + 1).padStart(2, "0");
+      steps.forEach(function (s, j) { s.classList.toggle("active", j === i); });
+      if (fill) fill.style.height = (((i + 1) / steps.length) * 100).toFixed(1) + "%";
+    });
+  }, { rootMargin: "-40% 0px -40% 0px" });
+  steps.forEach(function (s) { io.observe(s); });
+})();
+</script>
 
 </body>
 </html>
