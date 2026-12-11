@@ -33,5 +33,9 @@
     "verdictReason": "MIT terverifikasi (LICENSE head: 'MIT License', Copyright (c) 2026 arumwu) dan SKILL.md ada, tapi repo tanpa aktivitas sejak hari dibuat, komunitas nyaris nol, dan konten nyatanya milik upstream yang belum diverifikasi di batch ini. Kandidat ditolak: gaspanik/create-design-md-skill dan ibelick/skills create-design-md (nama skill 'create-design-md', generator DESIGN.md — bukan 'design-md'); Owl-Listener/designpowers (skill design-md di dalam bundle 36 skill, bukan repo mandiri bernama design-md)."
   },
   "category": null,
-  "champion": false
+  "champion": false,
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Pending: lisensi MIT terverifikasi tapi repo tanpa aktivitas sejak dibuat, komunitas nyaris nol.",
+  "roleReason": "Pending — belum boleh dipakai; tanpa tuas."
 }
