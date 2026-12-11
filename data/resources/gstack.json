@@ -34,5 +34,9 @@
   },
   "category": "Pipeline ship",
   "champion": true,
-  "championReason": "MIT, 143.564 bintang, aktif; review + browser-QA + ship — satu-satunya di kategori"
+  "championReason": "MIT, 143.564 bintang, aktif; review + browser-QA + ship — satu-satunya di kategori",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Pipeline review + browser-QA + ship Step 6 planned; mengatur pengiriman, bukan render.",
+  "roleReason": "MIT, 143.564 bintang, aktif; pipeline ship, bukan renderer."
 }
