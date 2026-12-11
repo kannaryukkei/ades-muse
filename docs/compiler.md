@@ -345,3 +345,87 @@ in the repo until the user uploads them via GitHub web (binary assets
 cannot be pushed via the connector); the pin uses GSAP 3.12.5 while the
 original's comment names 3.13; the reveal stagger/spring easing is the
 scaffold's approximation (the contract's `springEasing` is empty).
+
+## Fase 6C (2026-12-11): Pilot 1 v2 rebuild + form-less order CTAs + mobile hero fix
+
+Pilot 1 v1 was judged a total design failure by the owner (score 5 —
+"just a copy of Roda Pagi"). v2 is a REBUILD on the Fase 6B patterns,
+not a patch: a Senja monument-wordmark hero (giant outline ADES wordmark,
+text H1 visually hidden), an Arunika marquee handoff under the hero, an
+Arunika sticky-scrollytelling process, an Arunika four-rule Kenapa grid,
+and an Arunika closing CTA band. The single service is one large card
+(`card-grid`), not a price board; the form is gone — conversion is
+WhatsApp chat. Facts are unchanged (WA +62 812-4602-7946, 24-hour
+consultation, Starter Rp1.500.000, 2 revisions, 7–14 working days, Roda
+Pagi as the internal example, no business tier). Proof of difference vs
+Roda Pagi (`workspace/ades-phase6/diff_sim.py`): visible-text similarity
+**3.0%**, 0/6 Roda headings present in v2; section/pattern table —
+Hero hero (wordmark vs photo-field H1), Layanan card-grid (vs
+price-board), Cara Kerja process sticky (vs steps), Kenapa ADES card-grid
+(new), Contoh Nyata gallery (same), Jam & Lokasi timetable (same), Siap
+Pesan? cta-band (new), Footer single-column (same); the form section is
+removed and a marquee handoff is added. v1 vs v2 similarity is 69.7%
+(same facts, new structure), token recall 98.8%.
+
+Two compiler fixes (`src/compiler/compile.mjs`, both covered by new
+tests, 25/25):
+
+- **Form-less order CTAs (dead `#pesan` fix).** v1 shipped two "Pesan
+  paket starter" buttons pointing at `href="#pesan"` — an id that does
+  not exist. `compileContract` now computes `ctx.orderHref`: the form
+  anchor when a form section exists (unchanged for Roda/Senja/Arunika),
+  otherwise the hero primary CTA destination (WhatsApp for Pilot 1).
+  All five `href="#${ctx.formId}"` sites (price-board, barber/service
+  pick links, CTA band, timetable button) use it. The v2 build has
+  zero `#pesan` links and five `wa.me/6281246027946` order links.
+- **Mobile hero dead padding.** The generic `section{padding:56px 0}`
+  put 56px of dead space above the mobile photo band and pushed the
+  Pilot 1 hero CTA below the 844px fold (v1: CTA top 894px). The
+  `<=640px` query now zeroes the hero's top padding
+  (`.hero{padding-top:0}`); the photo band sits directly under the
+  header. Measured at 390x844 (Playwright): hero CTA top **755px**,
+  bottom **803px** — fully inside the viewport, evidence bottom 739px,
+  zero horizontal overflow. The secondary ghost link still wraps to a
+  second row (bottom 862px, 18px below the fold) — reported, not fixed
+  by shortening labels.
+
+Resources (Fase 6A) verified live in this phase: the v2 contract
+declares `gsap` + `playwright` (both `verified` in `data/resources/`);
+the build reports "resources declared: 2, credited: 2" and the footer
+carries "Dibangun dengan: GSAP (...) — ...; Playwright (Apache-2.0) —
+...". Note the build only finds the registry when the contract lives
+under the repo tree (`findUp` from the contract dir); a contract staged
+outside the repo builds with "resource not in the registry" warnings and
+no credit. The `playwright` registry record still says QA is "planned,
+not run live" — stale since Fase 6B, which ran Playwright qa-site on all
+four sites; the v2 `use` string states the true current use (rendered QA
+via Playwright) and the record is flagged for a registry sync, not
+edited here.
+
+QA tooling fix, not a gate loosening (`scripts/qa-commercial.mjs`):
+the handoff detector read `hero.nextElementSibling`, which is `null`
+when GSAP pins the hero (the pin wraps it in a `.pin-spacer`); the
+marquee — verified present directly below the hero in the HTML — was
+missed, failing check 11. The detector now also checks the pin-spacer's
+next sibling. Drift check: Arunika 21/28 (unchanged), Senja 25/28
+(unchanged), Roda Pagi COMMERCIAL PASS (unchanged).
+
+v2 gates (2026-12-11, staging `examples/ades-landing-page-v2/`):
+`ades build --validate` structural **156/156**, repo validator
+**417/417**; reveals 13/13; compiler signal list 4/6; all section word
+counts <= 160. qa-site **QA PASS — 0/0/0** (CLS 0, overflow 0).
+qa-commercial **26/28** — the 2 FAILs are the known Senja-class
+residuals of the monument-wordmark pattern, reported not fixed: check
+14 (focal-point — hidden H1 + wordmark = 2 loud elements, exactly as
+Senja) and check 18 (pin — the check samples every 400px and cannot
+resolve the ~420px `+=60%` pin range; the pin demonstrably holds —
+hero top 0.1 at scroll 400 vs -307.9 unpinned — and qa-site CLS is 0).
+Roda Pagi regression: rebuilt with the new compiler, the pushed
+`index.html` differs by exactly 4 lines (the mobile hero CSS rule +
+comment); structural 143/143, repo validator 395/395, qa-site 0/0/0,
+qa-commercial PASS — Roda Pagi is not broken.
+
+Known unverified: the stranger test was never run; the mobile CTA was
+measured in headless Chromium, not on the owner's phone (the phone
+check remains the arbiter for feel); the ghost link sits 18px below the
+mobile fold (see above).
