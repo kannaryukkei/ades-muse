@@ -345,6 +345,15 @@ Dellarocco's and Bohemia snapshots captured the WRONG domains (a landscape-desig
 Middleboro, MA, and a bar in Kassel, Germany) and are NOT evidence for the intended sites —
 no records were created from them.
 
+## Fase 4B (bagian 3) — 1440 + 390 renders (11 Des 2026)
+
+Playwright/Chromium run at 1440 + 390 (`workspace/ades-phase4b3/logs/render-run.json`, 15:05 WIB): 9 of 14 sources rendered at both widths (Poilâne, Skip's, Spoke, Bloomscape, Patch, Dishoom, Oasi, Flour, Roots); Levain, The Sill, Grace & Thorn and Smithfield timed out at 60s on both widths (slow via the egress proxy, not proof the sites are down — all four rendered in the cloud-browser run); Tartine returned HTTP 403 on both widths (bot protection vs this egress IP). Rerun6 (`logs/rerun6.json`, 15:50 WIB) rendered 8 of 12: Campfire (200 both widths — the 12-vs-11 dispute is settled: 11 groups), Château Le Tour, Dellarocco's (`dellaroccospizza.com`) and Bohemia (`bohemiacr.com`) at both widths; Angry Catfish still unreachable (`ERR_EMPTY_RESPONSE`), Estéban still Cloudflare 403.
+
+Fully verified at 1440 + 390 in this run: `photo-first-quote-form`, `gift-finder-by-recipient`, `named-product-personas-plus-expert-consult`, `story-first-location-page-with-faq`. Held at desktop-1920 status with open discrepancies noted in the records: `heritage-story-plus-live-stock-row` (35 `<img>` tags counted vs record images 16), `three-tier-service-cards-plus-ala-carte` (20 `<tr>` vs 16 a-la-carte rows — header rows likely, unproven), `room-chooser-by-traveller-type` (horizontal overflow 1168px at 1440 / 2218px at 390 — anomaly, re-check owed; FAQ evaluator caught only 2 accordion headings, a method failure, not evidence against FAQ 13), `quote-statement-plus-category-tiles` (25 `<img>` vs record 18; 'Order now' absent at 390 — mobile nav hides it), `multi-location-row-plus-origin-story` (5 location names counted in text vs 6 named including Rumson coming soon).
+
+New records from rerun6: `service-price-ledger-by-system` (Campfire, 11 groups), `five-spacious-rooms-plus-starting-rate` (Château Le Tour), `brooklyn-neapolitan-pizza-hero` (Dellarocco's), `named-rooms-plus-glamping-stay` (Bohemia). Not claimed: Château table d'hôte €28 and 7 bedrooms (not found in live DOM); Dellarocco's 390 overflow 590px is an anomaly to re-check, not a broken-site claim; Campfire 43–46 console errors per width are noted, not proof of breakage; Bohemia 10–12 of 60 images loaded at measure time (likely lazy-load). Screenshots (`renders/` + `renders6/`) are PNG binaries pending upload to `data/patterns/renders/` by the owner via GitHub web.
+
+
 ## Gaps — what is NOT in this library (honest list)
 
 Closed 2026-12-03: the motion-pattern gap — the 8 v2.5 motion patterns now exist, each measured by recorded interaction (see § Motion measurement). What remains NOT VERIFIED in motion: Lenis on a real touch device (this VM has no touch input — the disable path is code-only), and any motion pattern mined from a live reference site (the demo is a fixture, not a reference site).
