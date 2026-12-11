@@ -38,5 +38,15 @@
   "lever": "copy",
   "role": "advisor",
   "leverEvidence": "detect_slop.py menilai copy final 0-100 (run 2026-12-03: 0/100 build, 100/100 kontrol); menilai kata, bukan menulis/meng-emit.",
-  "roleReason": "Satu-satunya verified di kategori; skor 3, sunyi sejak Feb 2026 — juara dengan catatan. Menilai copy, bukan me-render."
+  "roleReason": "Satu-satunya verified di kategori; skor 3, sunyi sejak Feb 2026 — juara dengan catatan. Menilai copy, bukan me-render.",
+  "subLever": [
+    "copy.headline",
+    "copy.sub-copy",
+    "copy.faq-objections"
+  ],
+  "subLeverReason": {
+    "copy.headline": "PENASIHAT — detect_slop.py menilai headline final (skor slop 0–100); mengukur kata, bukan menulis.",
+    "copy.sub-copy": "PENASIHAT — detect_slop.py menilai copy section halaman.",
+    "copy.faq-objections": "PENASIHAT — detect_slop.py menilai copy FAQ."
+  }
 }
