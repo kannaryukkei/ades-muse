@@ -12,19 +12,19 @@
   "nav": [
     {
       "label": "Layanan",
-      "href": "#layanan"
+      "href": "#layanan-harga"
     },
     {
       "label": "Cara Booking",
-      "href": "#cara"
+      "href": "#cara-booking"
     },
     {
       "label": "Bengkel",
-      "href": "#bengkel"
+      "href": "#di-dalam-bengkel"
     },
     {
       "label": "Jam & Lokasi",
-      "href": "#jam"
+      "href": "#jam-lokasi"
     }
   ],
   "heroSub": "Servis, ganti ban, setting rem & gigi — dikerjakan di bengkel. Pesan sebelum 10.00, bisa hari ini juga.",
