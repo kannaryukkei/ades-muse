@@ -1,8 +1,8 @@
 # ADES resource registry — `data/resources/` (Fase 6A + Fase 7A)
 
-**Built:** 2026-12-11 · **Updated (Fase 8):** 2026-12-11 · **Status:** 68 records — 59 `verified`, 8 `pending`, 1 `rejected`.
+**Built:** 2026-12-11 · **Updated (Fase 10):** 2026-12-12 · **Status:** 73 records — 64 `verified`, 8 `pending`, 1 `rejected`.
 
-**DRAF Fase 9 (filter tuas output, 12 Des 2026 — BELUM di-push):** tiap record kini membawa `lever` + `role` (`player` / `reserve` / `advisor`) + `leverEvidence` + `roleReason`. 8 pemain, 22 cadangan, 38 penasihat. Detail: `~/workspace/ades-phase9/filter/FILTER_REPORT.md` (lokal).
+**Fase 9–10:** tiap record kini membawa `lever` + `role` (`player` / `reserve` / `advisor`) + `leverEvidence` + `roleReason` (Fase 9) dan `subLever` + `subLeverReason` (Fase 10, 48 sub-tuas). 16 pemain, 30 cadangan, 27 penasihat. Detail lokal (tidak di-push): `~/workspace/ades-phase10/SUBLEVER_TABLE.md`, `~/workspace/ades-phase10/OPEN_REGISTRY_MECHANISM.md`.
 
 ## Fase 8 audit + champions (2026-12-11)
 
@@ -81,7 +81,7 @@ renderer; border-beam / dot-pattern magic-ui + spotlight react-bits TIDAK
 terbukti di compiler (grep 0 hit) — jangan diklaim ter-render. Detail penuh: `~/workspace/ades-phase8/AUDIT_REPORT.md`
 (lokal; tidak di-push) + `champions.json`.
 
-## Fase 9 — Filter per tuas output (12 Des 2026, DRAF — belum di-push)
+## Fase 9 — Filter per tuas output (12 Des 2026 — field `lever`/`role` ikut push Fase 10)
 
 Satu tuas = satu hal yang BERUBAH di hasil render halaman. Satu tuas punya
 tepat SATU pemain; yang berebut tuas yang sama jadi cadangan; yang tidak
@@ -158,6 +158,167 @@ yang sah, tapi bukan tuas.
 4. **Tidak terbukti ter-render — jangan diklaim:** border-beam /
    dot-pattern magic-ui dan spotlight react-bits (grep 0 hit di
    `compile.mjs`); hanya marquee magic-ui yang ter-render.
+
+## Fase 10 — Sub-tuas + registry terbuka (12 Des 2026)
+
+**Hitungan:** 48 sub-tuas (2 baru: `other.infographic-asset`, `qa.seo-audit`).
+29 ber-pemain, 19 kosong; 2 tanpa pemegang sama sekali (`trust.guarantee`,
+`other.design-to-code`). 16 pemain distinct, 30 cadangan, 27 penasihat.
+5 record baru — `hyperui`, `flowbite`, `photoswipe`, `open-props`,
+`web-vitals` — semuanya `verified`, semuanya pemain. Perubahan `role` vs
+Fase 9 (11 record): advisor → pemain: `axe-core`,
+`cloudflare-security-audit-skill`, `playwright`; advisor → cadangan:
+`awesome-design-md`, `canvas-design`, `code-review-and-quality`,
+`content-strategy`, `gstack`, `lighthouse`, `screenshot-to-code`,
+`tailwindcss`. Detail lengkap (lokal, tidak di-push):
+`~/workspace/ades-phase10/SUBLEVER_TABLE.md`.
+
+### Pemain per sub-tuas (29)
+
+| Sub-tuas | Pemain | Cadangan |
+|---|---|---|
+| motion.scroll-motion | gsap | — |
+| motion.pin-scrub | scrolltrigger | gsap, scroll-craft |
+| motion.parallax | scrolltrigger | gsap |
+| motion.reveal-entrance | gsap | motion, scrolltrigger |
+| motion.smooth-scroll | lenis | — |
+| motion.scene-3d | threejs | ogl |
+| struktur.section-composition | hyperui | awesome-design-md, screenshot-to-code |
+| struktur.section-order-rhythm | hyperui | content-strategy |
+| struktur.grid-spacing | open-props | tailwindcss, awesome-design-md |
+| struktur.hero-layout | flowbite | canvas-design |
+| struktur.nav-header | hyperui | flowbite |
+| trust.testimonials | hyperui | — |
+| trust.proof-screenshots | flowbite | — |
+| trust.credibility-affiliation | hyperui | — |
+| trust.contactable | hyperui | — |
+| tipografi.display-font | google-fonts | — |
+| tipografi.body-font | google-fonts | — |
+| tipografi.type-scale | open-props | awesome-design-md |
+| ikon.icon-set | lucide | tabler-icons |
+| ikon.icon-style | lucide | — |
+| komponen.cards | shadcn-ui | daisyui |
+| komponen.forms | shadcn-ui | radix-primitives |
+| komponen.cta | shadcn-ui | daisyui |
+| komponen.marquee | magic-ui | — |
+| komponen.gallery | photoswipe | — |
+| qa.a11y | axe-core | web-design-guidelines |
+| qa.performance | web-vitals | lighthouse |
+| qa.security | cloudflare-security-audit-skill | trailofbits-skills, security-and-hardening, code-review-and-quality |
+| qa.browser-review | playwright | playwright-cli, agent-browser, browser-act, browser-use, webapp-testing, onlook, gstack |
+
+**Tetap kosong (19, tanpa pemain):** motion.micro-interaction,
+struktur.hierarchy, trust.guarantee, copy.headline, copy.sub-copy,
+copy.cta-copy, copy.faq-objections, copy.seo-copy, qa.taste-design,
+qa.seo-audit, other.video, other.docs, other.skill-creation,
+other.workflow-method, other.design-handoff, other.design-to-code,
+other.research, other.component-catalog, other.infographic-asset. Dari
+19 ini, 17 punya penasihat/cadangan; kekosongan copy, taste, dan other
+adalah sifat tuasnya (kata, selera, proses dipegang agen + skill, bukan
+runtime), bukan kegagalan pencarian — kecuali `trust.guarantee` dan
+`other.design-to-code` yang memang belum punya sumber terverifikasi.
+
+### Registry terbuka: 73 record adalah titik awal, bukan batas
+
+Repo baru **boleh masuk kapan saja** bila memenuhi semua kriteria di bawah,
+diverifikasi lewat GitHub API + isi repo (bukan klaim pihak ketiga); repo
+yang sudah ada **boleh ditantang dan diganti** — tapi hanya lewat
+pertandingan per sub-tuas, bukan dengan menumpuk. Prinsip yang tidak
+berubah sejak Fase 8/9: satu sub-tuas, satu pemain; jangan longgarkan gate
+demi lolos; jangan mengarang/meng-attestasi fakta yang tidak ada; status
+`verified` / `pending` / `rejected` tidak diubah tanpa verifikasi ulang.
+
+1. **Repo terverifikasi.** Repo GitHub publik yang bisa dibuka dan dibaca
+   (bukan 404, bukan fork/klon tanpa repo asli).
+2. **Lisensi terverifikasi.** File `LICENSE` di root repo atau
+   `license.spdx_id` dari GitHub API yang menyatakan lisensi permissive
+   yang jelas (MIT, Apache-2.0, ISC, MPL-2.0, OFL, GreenSock Standard
+   untuk GSAP). `NOASSERTION` atau tanpa file `LICENSE` = pending, tidak
+   boleh masuk — berapa pun bintangnya.
+3. **Aktivitas.** Push/komit/rilis dalam 2 tahun terakhir. Dorman >2 tahun
+   ditolak sebagai juara (bar yang sama dengan penolakan `uiverse-galaxy`
+   di Fase 8).
+4. **Cocok dengan output statis satu halaman.** Runtime harus bisa
+   di-vendor sebagai file (seperti GSAP/Lenis) atau polanya bisa
+   diterjemahkan ke CSS vanilla compiler tanpa build step. React/Vue-only
+   dan framework penuh ditolak sebagai runtime/pemilik tuas. Pola dari
+   library Tailwind (HyperUI, Flowbite) diterima **sebagai pola yang
+   diterjemahkan**, bukan class Tailwind mentah.
+5. **Mengisi atau memenangkan satu sub-tuas.** Repo harus mengisi sub-tuas
+   kosong, atau jelas lebih kompeten dari juara/cadangan saat ini **pada
+   sub-tuas itu** (bukan "secara umum bagus").
+
+**Cara menantang juara:** tantangan diajukan per sub-tuas, bukan per repo,
+dengan bukti file-per-file (file/dokumen di repo, atau fungsi render di
+compiler — bukan deskripsi repo atau klaim bintang). Bila menang, juara
+lama **turun jadi cadangan** (tidak dihapus — kecuali statusnya
+`rejected`/`pending` karena lisensi/dormansi). Bila kalah, dicatat sebagai
+cadangan, referensi pola, atau ditolak — **agar tidak dicari ulang** — dan
+tidak ditambahkan sebagai pemain kedua. **Keputusan dicatat dengan
+konfliknya:** bila keputusan final bertentangan dengan rekomendasi audit,
+konflik itu ditulis di sini, bukan disembunyikan.
+
+### Tiga konflik Fase 10 + resolusi
+
+1. **HyperUI pemain 6 sub-tuas vs batchA3 "cadangan saja"** (pola Tailwind
+   v4 harus diterjemahkan; jalur terjemahan belum terbukti). DITERIMA
+   sebagai pemain setelah verifikasi template repo `markmead/hyperui`
+   head `01d8d6d95` (`saas-landing-page.mdx`, `pricing-page.mdx`,
+   `testimonials.mdx`, `logo-clouds.mdx`, `headers.mdx`, `faqs.mdx`,
+   `contact-forms.mdx`) dan jalur terjemahan dibuktikan di Pilot 1 v5:
+   urutan template → urutan section kontrak; logo-clouds/faqs → CSS
+   vanilla compiler; tanpa class Tailwind mentah.
+2. **Flowbite pemain vs batchA3 "verified — TAPI tidak direkomendasikan"**
+   (Flowbite Blocks Pro berbayar/EULA terpisah). DITERIMA sebagai pemain:
+   `jumbotron.md` (SHA `45a17840`, 6 contoh gratis; satu-satunya sebutan
+   'Blocks' adalah pranala "More examples", bukan paywall) dan
+   `device-mockups.md` (SHA `669ed755`, 7 contoh gratis, 0 sebutan
+   Blocks/Pro) — pola yang dipakai seluruhnya dari bagian gratis/MIT.
+3. **web-vitals pemain tanpa syarat vs outside-search** (pemain bila
+   mengukur build nyata). DITERIMA sebagai pemain dengan syarat dipenuhi:
+   `scripts/measure-web-vitals.mjs` mengukur build nyata; Pilot 1 v5:
+   LCP 256 ms (good), CLS 0 (good), INP 48 ms (good).
+
+### Implementasi di Pilot 1 v5 (bukti render)
+
+- **struktur.section-composition + section-order-rhythm (HyperUI):**
+  urutan 11 section baru — hero → Dibangun Dengan → Kenapa ADES → Cara
+  Kerja → Layanan & Harga → Adegan 3D → Contoh Nyata → FAQ → Jam &
+  Lokasi → Siap Pesan? → footer. Slot testimoni DILEWATI (Pilot 1 tidak
+  punya testimoni; mengarang testimoni dilarang). Slot social proof diisi
+  dinding "Dibangun Dengan" (14 pemain nyata).
+- **komponen.gallery + trust.proof-screenshots (PhotoSwipe + Flowbite):**
+  3 figure ber-caption (4 bersama hero figure, ≥ galleryMin 4); mockup
+  laptop ×2 + phone ×1; lightbox berfungsi (klik → `.pswp--open`, Esc
+  menutup); lazy-init saat galeri masuk viewport.
+- **tipografi.type-scale (Open Props):** H1 fluid-3 (84→56 px @1440,
+  40→35,1 px @390), H2 fluid-2 (40→40 px @1440, 28→24 px @390), body
+  17 px tetap.
+- **QA v5:** build 223/223 + validator 467/467; qa-commercial 28/29
+  (satu fail yang sama dengan v4: signal cap 7 vs 6 — baris H1 hijau
+  disengaja, diterima, gate tidak dilonggarkan); qa-site 0 CRIT /
+  24 MAJOR (20 font CDN sandbox + 3 lazy-image artifact + 1 WebGL
+  fallback pre-existing).
+
+### Penantang yang dinilai (tidak ganti juara)
+
+- `juliangarnier/anime` (MIT, 75.656 bintang) — reserve; tidak ganti gsap
+  (tanpa pin/scrub; dua runtime animasi = bloat).
+- `fontsource/fontsource` (MIT) — reserve; self-host font tanpa CDN, tapi
+  butuh file font biner (woff2) yang tidak bisa di-push via connector.
+- `twbs/bootstrap` (MIT, 175.187 bintang) — referensi pola saja (grid
+  12-kolom + navbar); framework penuh bentrok dengan CSS vanilla.
+
+### Yang ditolak (19 repo — alasan: lisensi, dormansi, React-only, duplikat, NOT FOUND)
+
+`BlackrockDigital/startbootstrap`, `remotion-dev/remotion`,
+`GoogleChrome/web.dev`, `5t3ph/smolcss`, `una/1linelayouts`,
+`cruip/open-react-template`, `IanLunn/Hover`, `cwsdigital/tailwind-utopia`,
+`cferdinandi/smooth-scroll`, `tailwindlabs/headlessui`, `picocss/pico`,
+`jgthms/bulma`, `michalsnik/aos`, `bristweb/cred`, `html5up`,
+`rachelandrew/gridbyexample`, `trys/utopia`, `every-layout.dev`,
+`trys/utopia-core`. Detail per repo di
+`~/workspace/ades-phase10/OPEN_REGISTRY_MECHANISM.md` (lokal).
 
 ## Why this registry exists
 
