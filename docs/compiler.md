@@ -504,6 +504,22 @@ slot in one workflow stage, not just a catalogue entry. The work:
   `--validate`. Structural validator (`validate-contract.mjs`) gained the
   same required-resource checks (only when both dirs are supplied).
   `ades brief` gained the intent map (see `docs/resource-registry.md`).
+- **Fase 10 extensions (2026-12-12):** `collectRequiredResources` also
+  handles artifacts kind `'css'` — the stylesheet is emitted as a
+  `<link>` in `<head>` (after the font links) and the file is copied to
+  `<output>/vendor/` like the JS artifacts; kind `'esm'` files are
+  vendored but never emitted as classic `<script>` tags (ESM-only libs
+  such as PhotoSwipe are dynamic-imported by the page's own module
+  script, lazily — see `galleryScript()`). New `layoutPattern: 'faq'`
+  (`renderFaq`, native `<details>` accordion + optional WhatsApp CTA
+  button from `content.faqCta`); `renderGallery` now wraps figures in
+  Flowbite-style device mockups (laptop/phone, translated to vanilla
+  CSS) and `<a class="pswp-link">` PhotoSwipe triggers, and keeps a
+  legacy FAQ fallback for contracts without an `'faq'` section (shared
+  `faqDetailsHtml` helper — the Roda Pagi golden contract's FAQ still
+  renders inside the gallery; dropping it broke the golden-structure
+  test, caught by the full suite, fixed before push). Type scale
+  defaults to the Open Props fluid tokens (H1 fluid-3, H2 fluid-2).
 - **Tests:** full suite run twice (pristine head `6451976b` vs this
   branch): identical results — 244 tests, 237 pass, the same 7
   pre-existing failures and nothing else (6 in
