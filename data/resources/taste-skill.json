@@ -22,5 +22,19 @@
     "contribution": "Satu-dua momen khas per halaman yang diambil dari subjeknya (bukan dekorasi generik).",
     "output": "Direction spec + art-direction contract 8 slot.",
     "evidence": "docs/ades-playbook.md §4 (Inputs for direction); docs/creative-governance/art-direction-contract.md."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-11-26",
+    "lastRelease": "2026-11-07",
+    "stars": 128251,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/Leonxlnx/taste-skill/blob/main/LICENSE",
+    "verdictReason": "Active, MIT verified, genuinely used as ADES art-direction input; young single-maintainer repo keeps it from a 5."
+  },
+  "category": "Arah desain (art direction)",
+  "champion": true,
+  "championReason": "satu-satunya yang benar-benar dipakai sebagai input art-direction ADES; frontend-design (Anthropic) + web-design-guidelines (Vercel) cadangan resmi"
 }
