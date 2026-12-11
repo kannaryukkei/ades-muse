@@ -216,3 +216,132 @@ before → after the patch, same procedure both sides:
 - Rendered QA (`qa-site` / `qa-commercial`, Playwright): **NOT RUN in this
   environment for the generated site** — same as Fase 2; run
   `npm run qa:roda-pagi` in a checkout with Chromium before relying on it.
+
+## Fase 6B (2026-12-11): Senja + Arunika patterns
+
+The compiler could only build Roda Pagi shapes (renderer, layout and
+section names hardcoded to it). Pangkas Senja (owner score 9) and Arunika
+(8.5) entered the repo as contracts in Fase 5, but 6/9 Senja sections and
+5/11 Arunika sections had no dedicated renderer. Fase 6B teaches the
+compiler those patterns, proven by regenerating both originals and
+diffing — no pattern is claimed usable until its regeneration proves it.
+
+New renderers (`src/compiler/compile.mjs`): `renderCardGrid` (service
+cards with a computed dimensional price-range annotation, barber cards
+with photos + pick links, rule cards), `renderProcess` (photo-less
+numbered steps; sticky scrollytelling variant with an IntersectionObserver
+big number + rail), `renderTestimonials`, `renderCtaBand`,
+`renderReferenceGrid`, `renderMarquee` (hero handoff kind `marquee`,
+items looped x2, CSS animation, pause on hover). Hero patterns:
+`monument-wordmark-hero` (text H1 visually hidden, giant outline wordmark
+from the last word of `shortName`, size from `type.scale.display`, fill
+22% / stroke 2.5px 90% of `highlightColor`) and `annotated-hero-photo`
+(eye-toggle button + dots/labels from `content.heroAnnotations`).
+
+Semantic theme (`themeFor()`): CSS reads `--c-*` vars derived from the
+contract's own tokens/roles — never hardcoded token names. `isDark` is
+the "ink" token's luminance > 0.5. Page bg is the brand token on dark
+contracts (Arunika bg #141311 exact), "paper" on light ones. Round 3
+adds on-dark variants: `--c-muted-on-dark` / `--c-signal-on-dark` /
+`--c-signal-on-surface` — the muted/signal token lightened toward white
+until it passes 4.5:1 on the dark surface, returned unchanged when it
+already passes (Roda/Arunika output identical for those vars; Senja
+steel #6E4B32 and ember #B23E0F were 2.26:1 / 2.98:1 on espresso).
+
+H1 rule: the highlighted line takes `highlightColor`; the LAST line takes
+`actionColor`; other lines are plain. No new contract field (schema v2.7
+forbids extra hero keys). This is exactly the Roda Pagi rule for a 2-line
+H1, and it matches Arunika (only line 3 amber).
+
+`sectionId()` is the full slug of the section name — no Roda Pagi
+mapping. Exceptions: a name containing "(form)" takes "pesan"; "Footer"
+takes "footer". A form section without the marker slugs from its name
+("Booking Kursi Kamu" -> "booking-kursi-kamu"). All nav hrefs and CTA
+destinations in the content packs and contracts were updated to the new
+slugs.
+
+Generic booking form: when `content.booking` exists, the form is option
+grids (service / barber / time-slot radios), a live summary + completeness
+meter, and a WhatsApp handoff when `booking.waNumber` is set (Arunika's
+verbatim message template); otherwise a demo confirm panel (Senja).
+Without `content.booking` the legacy Roda Pagi form is kept verbatim.
+Round 3: the summary lives OUTSIDE the `<form>` in a sticky dark aside
+(form left 1.55fr, aside right 1fr — the original's split; qa-site reads
+any `.summary` inside the form as a confirmation), and card pick links
+(`data-pick-service` / `data-pick-barber`) preselect the matching radio
+via a document-level handler that does not preventDefault.
+
+Motion is real, not decorative: the scaffold vendors and runs the
+originals' own motion — Senja GSAP 3.12.5 + ScrollTrigger + Lenis 1.1.18
+(the v41 file carries only guarded custom code; the scaffold vendors the
+libs) with the source's own pin (scale 1.0 -> 0.3, trigger `.hero`,
+`+=60%`, scrub, desktop >= 1021px only, `pinType: 'transform'`) and its
+Lenis policy (off on touch + reduced motion). Arunika loads GSAP 3.12.5
+from the jsdelivr CDN declared in its `external.dependencies`, with
+vendored copies as `onerror` fallback. `motion.files` entries are emitted
+verbatim as `<script src>`; font/css deps become `<link>`s with the URL
+emitted raw (the repo validator matches the declared URL verbatim).
+
+Regeneration (method: `workspace/ades-phase6/diff_sim.py` — visible text
+is script/style/tags stripped, entities unescaped, whitespace collapsed,
+lowercased; similarity is `difflib.SequenceMatcher` ratio, token recall
+is the fraction of the original's deduped word tokens, len >= 3, present
+in the generated text):
+
+- Senja: similarity **7.0% -> 18.0%**, token recall **70.1% -> 84.2%**,
+  headings 9/10 -> 10/10. Structural **161/161**, repo validator
+  **460/460**. qa-site **0 CRITICAL, 1 MAJOR, 1 MINOR** (was 3/16/21):
+  the MAJOR is an axe color-contrast node on the wordmark — axe rates the
+  22% fill (1.55:1) and does not model the 2.5px 90%-gold stroke that
+  carries the legibility; the fill is the original's own value, so it is
+  kept and reported, not changed to pass. The MINOR is the totals check,
+  which cannot apply to this form shape (no quantities).
+- Arunika: similarity **5.4% -> 16.7%** (round 2: 17.1%; the 0.4pp drop
+  is DOM order only — the summary and the Kunjungi blocks moved, no
+  visible text changed), token recall **31.1% -> 60.4%**, headings 10/11
+  -> 11/11. Structural **173/173**, repo validator **511/511**. qa-site
+  **0 CRITICAL, 60 MAJOR, 1 MINOR** — all 60 MAJORs are the sandbox proxy
+  blocking Chromium's network for the 3 declared CDN URLs (Google Fonts
+  + 2x GSAP jsdelivr, 3 URLs x 10 widths x console+request); the URLs
+  verify with curl and the vendored fallback loads. The MINOR is the
+  totals check, same as Senja.
+- Roda Pagi: structural **137/137**, repo validator **394/394**; qa-site
+  **QA PASS — 0/0/0** (baseline 0/3/0; the FAQ overlaps are fixed by the
+  closed-details rule). Pilot 1: structural **134/134**, repo validator
+  **399/399** (its H1 line 1 is now plain ink instead of green — the new
+  H1 rule; v1 was already judged a design failure and v2 is Fase 6C).
+- CLS: Senja pin 0.4735 -> **0.0000** (`pinType: 'transform'`); the hero
+  top holds at 0 across scroll 100-600, then releases.
+- `node --test test/compiler.test.mjs`: **23/23 pass** (was 19/19; +4
+  round-3 tests: barber photos + pick links, summary outside the form,
+  on-dark contrast vars, layout fixes).
+
+Word-count overages are reported, NOT fixed by trimming: the faithful
+forms and the reference wall exceed `text.maxWordsPerSection=160`
+(Senja form 191 vs the original's ~175; Arunika form 169 vs the
+original's 162; Arunika reference wall 222 vs the original's 1298).
+qa-commercial check 3 flags them; the gate stands. Other qa-commercial
+residuals: Senja check 14 (focal-point — the visible H1 is a `<p>`
+wordmark, the real `<h1>` is visually hidden, so the check's "the loud
+element must be the H1" premise cannot hold for this pattern) and check
+18 (pin — the check samples every 400px and cannot resolve the
+original's own 524px `+=60%` pin range; the pin demonstrably holds, see
+the CLS probe); Arunika checks 8 (highlight = ink by the contract's own
+declaration, matching the original), 15 (signal count 9 vs cap 6 — the
+rendered count includes the original's amber marquee, badges, meter and
+rail fill), hero evidence text and hero element count (pre-existing Fase
+6B gaps, not round-3 regressions).
+
+Rebase note (2026-12-11): this work was rebased onto `main` @ `e0776ec1`
+(Phase 6A, landed while Fase 6B was in progress). Phase 6A touched
+`src/compiler/compile.mjs` (resources footer credit), `src/compiler/
+validate-contract.mjs` (optional-resources check) and this doc; the 6B
+changes were re-applied on top, and the structural counts moved by the
+one 6A resources check (golden contract 142 -> 143). The regeneration
+and QA numbers above were re-verified after the rebase.
+
+Known unverified: the stranger test was never run; barber photos are not
+in the repo until the user uploads them via GitHub web (binary assets
+cannot be pushed via the connector); the pin uses GSAP 3.12.5 while the
+original's comment names 3.13; the reveal stagger/spring easing is the
+scaffold's approximation (the contract's `springEasing` is empty).
