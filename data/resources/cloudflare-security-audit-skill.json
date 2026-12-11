@@ -34,5 +34,9 @@
   },
   "category": "Keamanan",
   "champion": true,
-  "championReason": "skor 5, repo resmi Cloudflare; trailofbits (CC BY-SA, atribusi) + security-and-hardening (pandu tulis aman) cadangan dengan peran berbeda"
+  "championReason": "skor 5, repo resmi Cloudflare; trailofbits (CC BY-SA, atribusi) + security-and-hardening (pandu tulis aman) cadangan dengan peran berbeda",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Audit keamanan 6 fase Step 6 process (run 2026-12-03, contoh esc() fix); mengaudit, bukan me-render.",
+  "roleReason": "Skor 5, repo resmi Cloudflare; audit keamanan, bukan tuas render."
 }
