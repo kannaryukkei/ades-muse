@@ -51,5 +51,17 @@
   "lever": "motion",
   "role": "player",
   "leverEvidence": "motionScript() src/compiler/compile.mjs:959 (m.library==='gsap'); vendor/gsap.min.js di 4 contoh; usedBy roda-pagi, arunika, ades-landing-page; Pilot 1 index.html memuat vendor/gsap.min.js.",
-  "roleReason": "Satu-satunya runtime animasi yang benar-benar di-vendor dan dieksekusi; motion hanya pola React, emilkowalski hanya prinsip tanpa runtime."
+  "roleReason": "Satu-satunya runtime animasi yang benar-benar di-vendor dan dieksekusi; motion hanya pola React, emilkowalski hanya prinsip tanpa runtime.",
+  "subLever": [
+    "motion.scroll-motion",
+    "motion.pin-scrub",
+    "motion.parallax",
+    "motion.reveal-entrance"
+  ],
+  "subLeverReason": {
+    "motion.scroll-motion": "PEMAIN — keputusan final: GSAP memegang gerak umum berbasis scroll di compiler (motionScript); catatan konflik: batch A2 tidak mengklaim sub-tuas ini secara terpisah untuk gsap.",
+    "motion.pin-scrub": "CADANGAN — pin/scrub dijalankan motionScript/heroScript via GSAP, tapi pemainnya ScrollTrigger (vendor ScrollTrigger.min.js).",
+    "motion.parallax": "CADANGAN — parallax tercantum sebagai peran runtime GSAP di record Fase 9, tapi pemainnya ScrollTrigger.",
+    "motion.reveal-entrance": "PEMAIN — hero load-in + scroll-reveal dijalankan via GSAP (motionScript compile.mjs:959); satu-satunya runtime animasi yang di-vendor."
+  }
 }
