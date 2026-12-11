@@ -426,3 +426,29 @@ test('compileContract round 3: layout fixes — FAQ box, pin type, process rail,
   assert.match(arunikaHtml, /id="confirmTitle"/);
   assert.match(arunikaHtml, /Booking siap — buka WhatsApp/);
 });
+
+test('compileContract: form-less site links order CTAs to the primary CTA, never a dead #pesan (Fase 6C)', () => {
+  // Pilot 1 v1 shipped two "Pesan paket starter" buttons pointing at a
+  // nonexistent #pesan anchor. A site with no form section must fall back
+  // to the hero primary CTA destination (WhatsApp for Pilot 1).
+  const noForm = JSON.parse(JSON.stringify(goldenContract));
+  noForm.sections = noForm.sections.filter((s) => s.layoutPattern !== 'form');
+  noForm.hero.primaryCTA = { label: 'Pesan paket starter', destination: 'https://wa.me/6281246027946', expectedResult: 'Opens WhatsApp chat', placement: 'Hero' };
+  const { html } = compileContract(noForm, goldenContent);
+  assert.doesNotMatch(html, /href="#pesan"/, 'no dead #pesan anchor on a form-less site');
+  assert.match(html, /href="https:\/\/wa\.me\/6281246027946">Pesan paket starter<\/a>/, 'price-board order CTA goes to WhatsApp');
+  assert.match(html, /<a class="btn" href="https:\/\/wa\.me\/6281246027946">Pesan paket starter<\/a>/, 'timetable order CTA goes to WhatsApp');
+  // A site WITH a form is unchanged: order CTAs keep the form anchor.
+  const { html: withForm } = compileContract(goldenContract, goldenContent);
+  assert.match(withForm, /href="#pesan"/, 'Roda Pagi keeps its form anchor');
+});
+
+test('compileContract: mobile hero has no dead padding above the photo band (Fase 6C)', () => {
+  // The generic section padding (56px top at <=640px) sat above the mobile
+  // photo band and pushed the Pilot 1 hero CTA below the 844px fold (top
+  // 894px in v1). The mobile query must zero the hero's top padding.
+  const { html } = compileContract(goldenContract, goldenContent);
+  const mobile = html.match(/@media \(max-width:640px\)\{([\s\S]*?)\n\}/);
+  assert.ok(mobile, 'mobile media query must exist');
+  assert.match(mobile[1], /\.hero\{padding-top:0\}/, 'hero top padding is zeroed on mobile');
+});
