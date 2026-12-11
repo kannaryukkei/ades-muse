@@ -1,0 +1,18 @@
+{
+  "name": "google-fonts",
+  "displayName": "Google Fonts",
+  "repo": "google/fonts",
+  "url": "https://github.com/google/fonts",
+  "license": "OFL-1.1 (per font family)",
+  "licenseUrl": "https://github.com/google/fonts/blob/main/ofl/archivo/OFL.txt",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "OFL.txt per keluarga font di repo (raw.githubusercontent, HTTP 200, head: 'This Font Software is licensed under the SIL Open Font License, Version 1.1.') — dicek untuk ofl/archivo, ofl/fraunces, dan ofl/inter. Repo google/fonts tidak punya satu file LICENSE di root (GitHub API /license mengembalikan 404), jadi verifikasi dilakukan per keluarga font, bukan per repo.",
+  "kind": "font",
+  "use": "Font families untuk situs ADES: Archivo + Archivo Narrow (Arunika, via Google Fonts CDN), Fraunces + Inter (Pangkas Senja, dinyatakan di type.families kontraknya). Tiap keluarga berlisensi SIL Open Font License 1.1.",
+  "arunikaState": "dipakai langsung (Arunika, via Google Fonts CDN — dideklarasikan di external.dependencies kontraknya)",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": "Pangkas Senja TIDAK dicantumkan di usedBy: kontraknya menyatakan Fraunces + Inter di type.families, tetapi file HTML v41-nya tidak memuat URL Google Fonts sama sekali (0 kecocokan fonts.googleapis) — jadi pemakaian font di Senja belum terverifikasi sebagai dependensi yang dimuat, hanya sebagai niat penamaan. Roda Pagi dan Pilot 1 memakai system-ui (tanpa font eksternal)."
+}
