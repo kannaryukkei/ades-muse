@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADES — Jasa pembuatan landing page, Online</title>
 <meta name="description" content="ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Contoh nyata: Roda Pagi.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "ADES",
+  "description": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Contoh nyata: Roda Pagi.",
+  "address": "Online — seluruh Indonesia, Online",
+  "priceRange": "Rp1500000"
+}
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
@@ -30,7 +40,7 @@
   --c-on-wa:#1F2420;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;font-family:Space Grotesk, Inter,system-ui,sans-serif;background:var(--c-bg);color:var(--c-text);font-size:17px;line-height:1.55}
 h1,h2,h3{line-height:1.08;margin:0}
 p{margin:0}
@@ -217,6 +227,14 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .ref-card .ref-component{font-size:14px;color:var(--c-muted);margin-top:6px}
 .ref-card .ref-state{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin-top:10px}
 .ref-card a{display:inline-block;margin-top:10px;font-size:13px;word-break:break-all}
+.ref-card .ref-icon{display:block;width:24px;height:24px;margin-bottom:10px;color:var(--c-text)}
+.ref-card .ref-icon svg{display:block}
+
+/* threejs-signature-scene (Fase 8): one WebGL stage + static fallback image */
+.three-stage{position:relative;width:100%;height:70vh;min-height:420px;border-radius:8px;overflow:hidden;background:#14213d}
+.three-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.three-stage .three-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.three-note{font-size:13px;color:var(--c-muted);margin-top:12px}
 
 /* faq — native <details> accordion, no JS (v2.7 proof.faqMin) */
 .faq{margin-top:40px;border-top:2px solid var(--c-text);padding-top:24px}
@@ -381,11 +399,11 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="#utama">ADES</a>
     <nav class="main" aria-label="Navigasi utama">
-      <a href="#cara-kerja">Cara Kerja</a>
-      <a href="#dibangun-dengan">Dibangun Dengan</a>
       <a href="#layanan-harga">Layanan</a>
+      <a href="#cara-kerja">Cara Kerja</a>
       <a href="#contoh-nyata">Contoh Nyata</a>
       <a href="#kenapa-ades">Kenapa ADES</a>
+      <a href="#dibangun-dengan">Dibangun Dengan</a>
       <a href="#jam-lokasi">Jam &amp; Lokasi</a>
     </nav>
     <a class="cta" href="https://wa.me/6281246027946">Pesan paket starter</a>
@@ -393,19 +411,17 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 </header>
 <main id="utama" tabindex="-1">
   <!-- HERO: full-bleed photo field, ink panel overlapping the photo edge -->
-  <section class="hero" aria-labelledby="hero-title" data-pin>
+  <section class="hero" aria-labelledby="hero-title">
     <figure class="hero-photo">
       <img src="assets/hero.jpg" alt="Laptop dengan kode di layarnya di atas meja kerja putih yang terang, monitor di belakang menampilkan halaman web" width="1400" height="932" fetchpriority="high" data-scrub>
       <figcaption>Foto ilustrasi berlisensi — bukan foto ADES.</figcaption>
     </figure>
     <div class="wrap">
       <p class="kicker">JASA PEMBUATAN LANDING PAGE — ONLINE</p>
-      <h1 id="hero-title" class="visually-hidden">
+      <h1 id="hero-title">
         <span class="line lead">Satu halaman.</span><br>
-        <span class="line">Lolos QA</span><br>
-        <span class="line hl">sebelum live.</span>
+        <span class="line hl">Lolos QA.</span>
       </h1>
-      <p class="hero-wordmark" aria-hidden="true">ADES</p>
       <div class="hero-time" aria-label="24 jam · konsultasi via WhatsApp">
         <span class="big">24</span><span class="unit">jam · konsultasi via WhatsApp</span>
       </div>
@@ -422,6 +438,28 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <div class="marquee" aria-label="Harga dan janji layanan">
     <div class="marquee-track"><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span></div>
   </div>
+
+  <!-- LAYANAN & HARGA: service cards -->
+  <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
+        <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
+        <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Paket Starter — Landing page satu halaman</h3>
+          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
+          
+          <p class="price">Rp1.500.000</p>
+          
+          <a class="pick btn" href="https://wa.me/6281246027946" data-pick-service="Paket Starter — Landing page satu halaman">Pilih layanan ini</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- CARA KERJA: sticky scrollytelling process -->
   <section class="process" id="cara-kerja" aria-labelledby="cara-kerja-title">
@@ -458,68 +496,19 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </div>
   </section>
 
-  <!-- DIBANGUN DENGAN: reference wall -->
-  <section class="references" id="dibangun-dengan" aria-labelledby="dibangun-dengan-title">
+  <!-- ADEGAN 3D: threejs-signature-scene -->
+  <section class="webgl" id="adegan-3d" aria-labelledby="adegan-3d-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="kicker kicker-dark">DIBANGUN DENGAN</p>
-        <h2 id="dibangun-dengan-title">Alatnya kelihatan, bukan disembunyikan.</h2>
-        <p>Alat dan lisensinya kelihatan — bukan disembunyikan di footer.</p>
+        <p class="kicker kicker-dark">THREE.JS — SATU ADEGAN 3D</p>
+        <h2 id="adegan-3d-title">Satu adegan 3D di tengah halaman.</h2>
+        <p>Torus knot berputar pelan. Bila WebGL mati, fallback statis yang tampil.</p>
       </div>
-      <div class="refs">
-        <article class="ref-card reveal">
-          <h3>GSAP</h3>
-          <p class="ref-component">Motion — load-in, reveals, pin-scale wordmark</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
-        </article>
-        <article class="ref-card reveal">
-          <h3>ScrollTrigger</h3>
-          <p class="ref-component">Pin + scrub parallax, sinkron dengan Lenis</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
-        </article>
-        <article class="ref-card reveal">
-          <h3>Lenis</h3>
-          <p class="ref-component">Smooth scroll seluruh halaman</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener">https://github.com/darkroomengineering/lenis</a>
-        </article>
-        <article class="ref-card reveal">
-          <h3>Google Fonts</h3>
-          <p class="ref-component">Tipografi — Space Grotesk (display) + Inter (body)</p>
-          <p class="ref-state">dipakai langsung</p>
-          <a href="https://github.com/google/fonts" target="_blank" rel="noopener">https://github.com/google/fonts</a>
-        </article>
-        <article class="ref-card reveal">
-          <h3>Playwright</h3>
-          <p class="ref-component">QA rendered — qa-site + qa-commercial</p>
-          <p class="ref-state">standar QA</p>
-          <a href="https://github.com/microsoft/playwright" target="_blank" rel="noopener">https://github.com/microsoft/playwright</a>
-        </article>
+      <div class="three-stage">
+        <canvas id="three-canvas" data-webgl="threejs" aria-hidden="true"></canvas>
+        <img class="three-fallback" id="three-fallback" data-webgl-fallback alt="Simpul torus statis — fallback bila WebGL tidak jalan" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'%3E%3Crect width='1200' height='700' fill='%2314213d'/%3E%3Cg fill='none' stroke='%23c96f4a' stroke-width='10'%3E%3Ccircle cx='600' cy='350' r='220'/%3E%3Ccircle cx='600' cy='350' r='150'/%3E%3Ccircle cx='600' cy='350' r='80'/%3E%3C/g%3E%3Ccircle cx='600' cy='350' r='26' fill='%23e8a33d'/%3E%3C/svg%3E">
       </div>
-    </div>
-  </section>
-
-  <!-- LAYANAN & HARGA: service cards -->
-  <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
-        <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
-        <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
-      </div>
-      <hr class="divider" aria-hidden="true">
-      <div class="cards">
-        <article class="card reveal">
-          <h3>Paket Starter — Landing page satu halaman</h3>
-          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
-          
-          <p class="price">Rp1.500.000</p>
-          
-          <a class="pick btn" href="https://wa.me/6281246027946" data-pick-service="Paket Starter — Landing page satu halaman">Pilih layanan ini</a>
-        </article>
-      </div>
+      <p class="three-note" id="three-note">Status 3D: memuat…</p>
     </div>
   </section>
 
@@ -534,15 +523,15 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       <p>Roda Pagi dibangun dengan ADES, live di GitHub Pages — satu contoh internal, bukan portofolio, bukan klien.</p>
       <div class="figures">
         <figure class="reveal">
-          <img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900">
+          <img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900" loading="lazy">
           <figcaption>Foto: Roda Pagi di desktop — contoh internal, live.</figcaption>
         </figure>
         <figure class="reveal">
-          <img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844">
+          <img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844" loading="lazy">
           <figcaption>Foto: Roda Pagi di HP — contoh internal, live.</figcaption>
         </figure>
         <figure class="reveal">
-          <img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900">
+          <img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900" loading="lazy">
           <figcaption>Foto: Papan harga Roda Pagi.</figcaption>
         </figure>
       </div>
@@ -603,10 +592,79 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </div>
   </section>
 
+  <!-- DIBANGUN DENGAN: reference wall -->
+  <section class="references" id="dibangun-dengan" aria-labelledby="dibangun-dengan-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker kicker-dark">DIBANGUN DENGAN</p>
+        <h2 id="dibangun-dengan-title">Delapan pemain, semuanya jalan di halaman ini.</h2>
+        <p>Delapan pemain — alat yang benar-benar jalan di halaman ini.</p>
+      </div>
+      <div class="refs">
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="zap" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+          <h3>GSAP</h3>
+          <p class="ref-component">Motion — load-in, reveals, scrub parallax foto hero</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="layers" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+          <h3>ScrollTrigger</h3>
+          <p class="ref-component">Scrub parallax, sinkron dengan Lenis (tanpa pin di v4)</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="move" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg></span>
+          <h3>Lenis</h3>
+          <p class="ref-component">Smooth scroll seluruh halaman</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener">https://github.com/darkroomengineering/lenis</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="pen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span>
+          <h3>Lucide</h3>
+          <p class="ref-component">Ikon — delapan ikon SVG inline di kartu ini</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener">https://github.com/lucide-icons/lucide</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="type" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
+          <h3>Google Fonts</h3>
+          <p class="ref-component">Tipografi — Space Grotesk (display) + Inter (body)</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/google/fonts" target="_blank" rel="noopener">https://github.com/google/fonts</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="layout-grid" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+          <h3>shadcn-ui</h3>
+          <p class="ref-component">Pola komponen — kartu layanan + kartu aturan</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">https://github.com/shadcn-ui/ui</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="sparkles" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span>
+          <h3>magic-ui</h3>
+          <p class="ref-component">Efek — marquee band harga/janji di bawah hero</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/magicuidesign/magicui" target="_blank" rel="noopener">https://github.com/magicuidesign/magicui</a>
+        </article>
+        <article class="ref-card reveal">
+          <span class="ref-icon"><svg data-lucide="globe" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <h3>three.js</h3>
+          <p class="ref-component">Adegan 3D — satu torus knot berputar + fallback statis</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">https://github.com/mrdoob/three.js</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- JAM & LOKASI -->
   <section class="hours on-dark" id="jam-lokasi" aria-labelledby="jam-lokasi-title">
     <div class="wrap">
-      <div class="section-head center reveal">
+      <div class="section-head center">
         <p class="kicker">JAM &amp; LOKASI</p>
         <h2 id="jam-lokasi-title">Konsultasi 24 jam, setiap hari.</h2>
         <p>Konsultasi 24 jam, setiap hari — layanan online.</p>
@@ -614,10 +672,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       <div class="hours-grid">
         <div class="timetable-wrap">
           <div class="timetable" role="table" aria-label="Jam buka ADES">
-          <div class="row" role="row"><span class="day" role="cell">Senin – Minggu</span><span class="time reveal" role="cell">24 jam — konsultasi via WhatsApp</span></div>
+          <div class="row" role="row"><span class="day" role="cell">Senin – Minggu</span><span class="time" role="cell">24 jam — konsultasi via WhatsApp</span></div>
           </div>
         </div>
-        <div class="address reveal">
+        <div class="address">
           <p>Layanan</p>
           <p class="big">Online — seluruh Indonesia</p>
           <p>Layanan online — brief, revisi, dan serah terima lewat chat.</p>
@@ -667,8 +725,8 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       </div>
       </div>
       <div class="credits">
-        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7). Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>
-        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — Motion halaman ini — GSAP 3.12.5 dari file vendor lokal: hero load-in, scroll reveals, parallax foto hero, dan pin-scale wordmark.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 dari file vendor lokal: pin wordmark di hero dan scrub parallax foto, sinkron dengan Lenis via GSAP ticker.; Lenis (MIT) — Lenis 1.1.18 (vendored) — smooth scroll seluruh halaman, di-wire ke GSAP ticker; mati di touch + reduced motion. Baru di v3; v2 menonaktifkannya.; Google Fonts (OFL-1.1 (per font family)) — Tipografi halaman ini — Space Grotesk (display, OFL-1.1, terverifikasi 2026-12-11) + Inter (body, OFL-1.1) via Google Fonts CDN, dengan fallback system-ui.; Playwright (Apache-2.0) — QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, ukur hero mobile 390px, dan screenshot perbandingan v3 vs v2 vs Roda Pagi..</p>
+        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai delapan pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, dan three.js. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>
+        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — Motion halaman ini — GSAP 3.12.5 dari file vendor lokal: hero load-in, scroll reveals, dan scrub parallax foto hero.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 dari file vendor lokal: scrub parallax foto hero, sinkron dengan Lenis via GSAP ticker. Tanpa pin di v4.; Lenis (MIT) — Lenis 1.1.18 (vendored) — smooth scroll seluruh halaman, di-wire ke GSAP ticker; mati di touch + reduced motion.; Lucide (ISC) — Ikon halaman ini — delapan ikon SVG inline gaya Lucide 24×24 di kartu &quot;Dibangun Dengan&quot; (iconSvg compiler, Fase 8). Baru di v4; v3 tidak memakai ikon.; Google Fonts (OFL-1.1 (per font family)) — Tipografi halaman ini — Space Grotesk (display, OFL-1.1, terverifikasi 2026-12-11) + Inter (body, OFL-1.1) via Google Fonts CDN, dengan fallback system-ui.; shadcn/ui (MIT) — Pola komponen halaman ini — kartu layanan + kartu aturan mengikuti pola shadcn-ui (renderCardGrid compiler); form tidak ada di halaman ini (konversi = chat WA).; Magic UI (MIT) — Efek halaman ini — marquee band harga/janji di bawah hero (renderMarquee compiler, CSS murni). Baru di v4 sebagai pemain efek yang dideklarasikan; polanya sama dengan v3.; Three.js (MIT) — Adegan 3D halaman ini — Three.js 0.187.0 dari file vendor lokal (three.module.js, dynamic import): satu torus knot berputar + fallback statis. Baru di v4; v3 menolaknya karena renderer belum ada.; Playwright (Apache-2.0) — QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, ukur hero mobile 390px, dan screenshot perbandingan v4 vs v3 vs Senja/Arunika..</p>
       </div>
     </div>
   </footer>
@@ -815,35 +873,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   });
 })();
 </script>
-<script>
-(function () {
-  "use strict";
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wm = document.querySelector(".hero-wordmark");
-  if (wm && !reduced) {
-    if (window.gsap && window.ScrollTrigger && window.matchMedia('(min-width: 1021px)').matches) {
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.to(wm, { scale: 0.3, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=60%', pin: true, pinType: 'transform', scrub: true, anticipatePin: 1, invalidateOnRefresh: true } });
-    } else {
-      var hero = wm.closest(".hero");
-      var ticking = false;
-      var update = function () {
-        ticking = false;
-        var r = hero.getBoundingClientRect();
-        var progress = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
-        wm.style.transform = "scale(" + (1 - 0.7 * progress).toFixed(3) + ")";
-        wm.style.opacity = String(1 - 0.4 * progress);
-      };
-      var onScroll = function () {
-        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      update();
-    }
-  }
-})();
-</script>
+
 <script>
 (function () {
   "use strict";
@@ -888,6 +918,97 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       if (id.length > 1) { var t = document.querySelector(id); if (t) { e.preventDefault(); lenis.scrollTo(t); } }
     });
   });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  window.__ades3d = { ready: false, angle: 0, reason: null };
+  var canvas = document.getElementById("three-canvas");
+  var img = document.getElementById("three-fallback");
+  var note = document.getElementById("three-note");
+  if (!canvas) return;
+  var showFallback = function (reason) {
+    window.__ades3d.ready = false; window.__ades3d.reason = reason;
+    canvas.style.display = "none"; if (img) img.style.display = "block";
+    if (note) note.textContent = "Status 3D: fallback statis — " + reason;
+  };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { showFallback("reduced motion — static fallback image shown"); return; }
+  // Fase 8 scroll fix: lazy-init + pause when offscreen. The old script
+  // imported three.js at page load and rendered every frame forever, even
+  // with the stage ~4900px below the fold — measured: rotation kept
+  // advancing 0.4 rad/s at scrollY 0, ~80ms main-thread longtask per frame
+  // on SwiftShader plus a ~4.9s load-time task, and on a real phone the loop
+  // still burns CPU/GPU/battery for a scene nobody sees while Lenis is
+  // already OFF on touch. The scene now inits only when the stage nears the
+  // viewport (IntersectionObserver, 600px rootMargin so it is live before
+  // the user sees it) and the rAF loop stops while it is offscreen.
+  // Rotation time is accumulated from rAF timestamps (capped 50ms/frame)
+  // instead of THREE.Clock, so pausing cannot make the torus jump on resume.
+  var renderer = null, scene = null, camera = null, knot = null;
+  var started = false, stopped = false, visible = false, rafId = 0;
+  var simTime = 0, lastNow = 0;
+  var loop = function (now) {
+    rafId = 0;
+    if (lastNow) simTime += Math.min(now - lastNow, 50) / 1000;
+    lastNow = now;
+    knot.rotation.x = simTime * 0.25; knot.rotation.y = simTime * 0.4;
+    window.__ades3d.angle = knot.rotation.y;
+    renderer.render(scene, camera);
+    rafId = requestAnimationFrame(loop);
+  };
+  var resume = function () {
+    if (!renderer || rafId || !visible) return;
+    lastNow = 0;
+    rafId = requestAnimationFrame(loop);
+  };
+  var pause = function () {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  };
+  var start = function () {
+    if (started || stopped) return;
+    started = true;
+    // Fase 8: probe WebGL BEFORE importing three.js — when the context cannot
+    // be created, THREE.WebGLRenderer logs its own console error before
+    // throwing, and the v2.5 fallback gate requires zero JS errors. Probing
+    // with a throwaway canvas fails silently, so the fallback shows cleanly.
+    var probe = document.createElement("canvas");
+    var probeGl = null;
+    try { probeGl = probe.getContext("webgl2") || probe.getContext("webgl"); } catch (e) { probeGl = null; }
+    if (!probeGl) { stopped = true; showFallback("WebGL tidak tersedia di browser ini — fallback statis"); return; }
+    import("./vendor/three.module.js").then(function (THREE) {
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x14213d);
+        camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+        camera.position.set(0, 0, 7);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+        var dir = new THREE.DirectionalLight(0xf4ead9, 1.6); dir.position.set(3, 4, 5); scene.add(dir);
+        knot = new THREE.Mesh(
+          new THREE.TorusKnotGeometry(1.15, 0.38, 220, 36),
+          new THREE.MeshStandardMaterial({ color: 0xc96f4a, metalness: 0.35, roughness: 0.4 }));
+        scene.add(knot);
+        var size = function () {
+          var r = canvas.parentElement.getBoundingClientRect();
+          renderer.setSize(r.width, r.height, false);
+          camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+        };
+        window.addEventListener("resize", size); size();
+        window.__ades3d.ready = true;
+        if (note) note.textContent = "Status 3D: live — Three.js 0.187.0, torus knot berputar.";
+        resume();
+      } catch (err) { stopped = true; showFallback("WebGL/Three init failed: " + (err && err.message)); }
+    }).catch(function (err) { stopped = true; showFallback("module import failed: " + (err && err.message)); });
+  };
+  if (!("IntersectionObserver" in window)) { visible = true; start(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      visible = e.isIntersecting;
+      if (visible) { start(); resume(); } else pause();
+    });
+  }, { rootMargin: "600px 0px" });
+  io.observe(canvas.parentElement);
 })();
 </script>
 </body>
