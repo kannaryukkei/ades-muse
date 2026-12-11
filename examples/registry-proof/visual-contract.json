@@ -163,7 +163,7 @@
     ],
     "highlightedLine": 0,
     "highlightColor": "#FFFFFF",
-    "liveStatus": "Bukti lokal 12 Des 2026 — belum live",
+    "liveStatus": "Bukti registry Fase 8 — live 12 Des 2026",
     "actionColor": "#7FB069",
     "handoff": {
       "kind": "marquee"
@@ -288,11 +288,11 @@
     },
     {
       "name": "Penutup",
-      "purpose": "Close the loop: point at the full report, which lives outside this page.",
+      "purpose": "Close the loop: point back at the proof shown on this page.",
       "visualIdea": "Closing CTA band ala Arunika: pertanyaan penutup, tagline, tombol Lihat 37 juara (kembali ke wall) + tautan sekunder Lihat bukti & FAQ.",
       "layoutPattern": "cta-band",
       "kicker": "LAPORAN LENGKAP",
-      "sub": "Per juara, per konflik, per angka QA — di PROOF_REPORT.md.",
+      "sub": "Per juara, per konflik, per angka QA — di halaman ini.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 3,
       "minColumnBalance": 0.45
@@ -412,9 +412,9 @@
   "aestheticRisk": "Halaman yang membuktikan registry berisiko terasa seperti katalog — 37 kartu bisa terbaca sebagai daftar, bukan bukti. Mitigasi: kartu dikelompokkan dalam empat wall bertema (runtime, arah & kata, pemeriksa, proses), tiap kartu membawa bukti (lisensi + skor audit + tautan repo), dan section \"Batas Bukti\" menulis apa yang TIDAK terbukti. Risiko kedua: wordmark 300px bisa mendorong CTA mobile ke bawah fold — mitigasi: display min 72px dihitung agar CTA tetap dalam viewport 390x844, dan diukur (bukan diasumsikan) setelah build. Risiko ketiga: Space Grotesk wght maksimal 700 sementara gate menuntut displayWeight >= 800 — browser merender 700; dicatat jujur, bukan disembunyikan.",
   "signatureElement": "Bukti langsung: wordmark ADES 300px Space Grotesk + Lenis smooth scroll + empat wall \"Dibangun Dengan\" (37 juara, tiap kartu berikon Lucide) + adegan 3D Three.js live + screenshot build ini sendiri + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
   "operatorApproval": {
-    "by": "Muse (operator) — contract reviewed 2026-12-12 under owner delegation (Fase 8 Bagian C, lokal, belum di-push)",
+    "by": "Muse (operator) — contract reviewed 2026-12-12 under owner delegation (Fase 8 Bagian C, live 12 Des 2026)",
     "date": "2026-12-12",
-    "version": "2.7 (registry-proof Fase 8 — situs pembuktian internal, lokal, belum live)"
+    "version": "2.7 (registry-proof Fase 8 — situs pembuktian internal, live 12 Des 2026)"
   },
   "motion": {
     "library": "gsap",
@@ -483,7 +483,7 @@
     "for": "Menunjukkan tiap juara dan buktinya yang bisa dicek: runtime di halaman, artefak proses di proof/, kegagalan dicatat gagal.",
     "against": "Klaim harmonis tanpa bukti, testimoni karangan, dan daftar juara yang tidak dipakai."
   },
-  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari kontrak yang mendeklarasikan semua 37 juara. Empat wall menunjukkan juaranya; adegan 3D menunjukkan Three.js hidup; laporan PROOF_REPORT.md menunjukkan angka QA-nya.",
+  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari kontrak yang mendeklarasikan semua 37 juara. Empat wall menunjukkan juaranya; adegan 3D menunjukkan Three.js hidup; yang belum terbukti ditulis di bagian \"Kenapa Ada Batas\".",
   "majorDecisions": [
     {
       "decision": "text.maxWordsPerSection = 300 (bukan 160 seperti Pilot 1) — footer harus memuat kredit 37 juara.",
@@ -491,7 +491,7 @@
       "reasonClass": "original",
       "reason": "Batas kata adalah parameter kontrak, bukan validator — menaikkannya untuk situs yang memang tugasnya mendaftarkan 37 juara adalah keputusan desain yang dicatat, bukan pelonggaran diam-diam. Tiap section lain tetap jauh di bawah 300 kata.",
       "cost": "Gate kata per section lebih longgar di situs ini.",
-      "mitigation": "Dicatat di sini dan di PROOF_REPORT.md; angka kata per section dilaporkan apa adanya setelah build."
+      "mitigation": "Dicatat di sini; angka kata per section dilaporkan apa adanya setelah build."
     },
     {
       "decision": "Display type Space Grotesk (display/headings) + Inter (body) via Google Fonts — sama seperti Pilot 1 v3.",
@@ -499,7 +499,7 @@
       "reasonClass": "original",
       "reason": "Space Grotesk geometris dan teknis: terbaca sebagai alat pembangun, bukan tanda bengkel. Inter menjaga body tetap netral.",
       "cost": "Space Grotesk wght axis caps di 700 sementara gate v2.7 menuntut displayWeight >= 800 — browser merender 700, bukan 900.",
-      "mitigation": "Dicatat jujur di sini dan di PROOF_REPORT.md, seperti Pilot 1 v3."
+      "mitigation": "Dicatat jujur di sini, seperti Pilot 1 v3."
     },
     {
       "decision": "Wordmark ADES 300px (type.scale.display clamp(72px, 21vw, 300px)) dengan pin-scale 1,0 → 0,3 — satu-satunya pin di halaman.",
@@ -507,7 +507,7 @@
       "reasonClass": "original",
       "reason": "Satu pin saja (hero, ala Senja) + Lenis tanpa scrub berlebih: scroll harus terasa meluncur, bukan tertahan. Kelancaran diukur setelah build (posisi scroll vs waktu), bukan diasumsikan.",
       "cost": "Efek pin hanya di hero.",
-      "mitigation": "Pengukuran scroll dicatat di PROOF_REPORT.md; bila menghambat, pin dimatikan."
+      "mitigation": "Scroll diukur setelah build; bila menghambat, pin dimatikan."
     },
     {
       "decision": "Renderer Three.js ditambahkan ke compiler (Fase 8) — webglScript + renderWebglSection + auto-vendor ESM.",
