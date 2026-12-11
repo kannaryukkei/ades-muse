@@ -1,0 +1,38 @@
+{
+  "name": "webapp-testing",
+  "displayName": "Webapp Testing",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/anthropics/skills/blob/main/skills/webapp-testing/LICENSE.txt",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE.txt di folder skill skills/webapp-testing/ di repo induk anthropics/skills (Fase 8 audit batch6, 2026-12-11); folder skills/webapp-testing ada di repo induk.",
+  "kind": "process-pattern",
+  "use": "Skill resmi Anthropic untuk menguji webapp lokal: agen menulis skrip Python Playwright native untuk memverifikasi frontend, debug UI, mengambil screenshot, dan membaca log browser; ada helper scripts/with_server.py untuk lifecycle server. Relevan untuk rendered QA ADES, bukan untuk halaman tamu.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill resmi Anthropic di repo induk anthropics/skills (path skills/webapp-testing/SKILL.md; lisensi Apache-2.0 per-skill via LICENSE.txt). Repo induk aktif (komit 2026-12-04, 207.033 bintang — angka repo induk). Cadangan playwright.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "planned",
+    "role": "Skill pengujian webapp lokal (cadangan playwright).",
+    "contribution": "Skrip Python Playwright + screenshot + log browser untuk verifikasi frontend.",
+    "output": "Skrip verifikasi QA + temuan (screenshot, log browser).",
+    "evidence": "Fase 8 audit batch6 (2026-12-11): skills/webapp-testing ada di anthropics/skills. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-04",
+    "lastRelease": null,
+    "stars": 207033,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/anthropics/skills/blob/main/skills/webapp-testing/LICENSE.txt",
+    "verdictReason": "Skill resmi Anthropic, folder skills/webapp-testing ada di anthropics/skills, lisensi Apache-2.0 terverifikasi dari LICENSE.txt di folder skill, repo induk aktif (komit 2026-12-04). Angka bintang/fork adalah repo induk."
+  },
+  "category": "Review browser E2E",
+  "champion": false,
+  "backupFor": "Review browser E2E"
+}
