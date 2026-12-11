@@ -2,6 +2,8 @@
 
 **Built:** 2026-12-11 · **Updated (Fase 8):** 2026-12-11 · **Status:** 68 records — 59 `verified`, 8 `pending`, 1 `rejected`.
 
+**DRAF Fase 9 (filter tuas output, 12 Des 2026 — BELUM di-push):** tiap record kini membawa `lever` + `role` (`player` / `reserve` / `advisor`) + `leverEvidence` + `roleReason`. 8 pemain, 22 cadangan, 38 penasihat. Detail: `~/workspace/ades-phase9/filter/FILTER_REPORT.md` (lokal).
+
 ## Fase 8 audit + champions (2026-12-11)
 
 Audit ulang menyeluruh 11 Des 2026 (8 batch, tiap record diverifikasi dari
@@ -27,32 +29,32 @@ komit/rilis terakhir, bintang, bukti lisensi, alasan verdict) + `category` +
 
 | # | Kategori | Juara | Cadangan | Alasan pemilihan |
 |---|---|---|---|---|
-| 1 | Animasi runtime | `gsap` | `onlook` | gsap satu-satunya runtime animasi yang benar-benar di-vendor; motion hanya pola React |
-| 2 | Animasi scroll pin/scrub | `scrolltrigger` | `onlook` | satu-satunya runtime pin/scrub situs statis (43.380 B); scroll-craft hanya pola |
+| 1 | Animasi runtime | `gsap` | `motion` | gsap satu-satunya runtime animasi yang benar-benar di-vendor; motion hanya pola React |
+| 2 | Animasi scroll pin/scrub | `scrolltrigger` | `scroll-craft` | satu-satunya runtime pin/scrub situs statis (43.380 B); scroll-craft hanya pola |
 | 3 | Smooth scroll | `lenis` | — | skor 5, MIT, 13 KB, nol dependensi; satu-satunya di kategori |
-| 4 | Ikon | `lucide` | `onlook` | skor 5, ISC terverifikasi dari file LICENSE, rilis 1.90.0 11 Des; Tabler cadangan (MIT, 6.500+ ikon, sama aktif) — satu set ikon per proyek |
+| 4 | Ikon | `lucide` | `tabler-icons` | skor 5, ISC terverifikasi dari file LICENSE, rilis 1.90.0 11 Des; Tabler cadangan (MIT, 6.500+ ikon, sama aktif) — satu set ikon per proyek |
 | 5 | Font | `google-fonts` | — | skor 5, OFL-1.1 per keluarga; satu-satunya sumber font |
-| 6 | Sistem komponen (pola) | `shadcn-ui` | `onlook` | paling matang/aktif (130.498 bintang, rilis 4.24.1 4 Des); dibangun di atas Radix — Radix cadangan sebagai lapisan primitif; daisyui cadangan token; react-bits skor 3 + Commons Clause (jangan salin verbatim) |
+| 6 | Sistem komponen (pola) | `shadcn-ui` | `radix-primitives, daisyui, react-bits` | paling matang/aktif (130.498 bintang, rilis 4.24.1 4 Des); dibangun di atas Radix — Radix cadangan sebagai lapisan primitif; daisyui cadangan token; react-bits skor 3 + Commons Clause (jangan salin verbatim) |
 | 7 | Efek komponen | `magic-ui` | — | pola marquee/border-beam sudah dirender compiler sebagai CSS murni; satu-satunya di kategori |
 | 8 | Prinsip gerak | `emilkowalski-skills` | — | skor 5, MIT, prinsip micro-interaction tanpa dependensi runtime; satu-satunya di kategori |
-| 9 | 3D/WebGL | `threejs` | `onlook` | aktif (r187 30 Okt 2026), 120.892 bintang, MIT; OGL cadangan tapi nyaris mati suri (komit terakhir Apr 2025, skor 3) — renderer compiler untuk keduanya BELUM ADA, ini gap |
-| 10 | Arah desain (art direction) | `taste-skill` | `onlook` | satu-satunya yang benar-benar dipakai sebagai input art-direction ADES; frontend-design (Anthropic) + web-design-guidelines (Vercel) cadangan resmi |
+| 9 | 3D/WebGL | `threejs` | `ogl` | aktif (r187 30 Okt 2026), 120.892 bintang, MIT; OGL cadangan tapi nyaris mati suri (komit terakhir Apr 2025, skor 3) — renderer threejs SUDAH ADA di head c410b859 (renderWebglSection + webglScript, terbukti di registry-proof); renderer OGL masih BELUM ADA |
+| 10 | Arah desain (art direction) | `taste-skill` | `frontend-design, web-design-guidelines` | satu-satunya yang benar-benar dipakai sebagai input art-direction ADES; frontend-design (Anthropic) + web-design-guidelines (Vercel) cadangan resmi |
 | 11 | Pola & token UX | `ui-ux-pro-max-skill` | — | satu-satunya sumber pola/token UX (meter kelengkapan, target sentuh 44px); sudah dipakai di Arunika |
 | 12 | Sistem desain brand (referensi) | `awesome-design-md` | — | 130+ DESIGN.md brand, MIT, aktif; satu-satunya di kategori |
 | 13 | Copywriting | `copywriting` | — | skill coreyhaines31/marketingskills, MIT, aktif; satu-satunya skill copywriting bernama persis |
 | 14 | Strategi konten | `content-strategy` | — | satu-satunya di kategori; repo sama dengan copywriting |
-| 15 | SEO | `seo-audit` | `onlook` | seo-audit = audit (pas dengan QA ADES); ai-seo cadangan (generasi, bukan audit) — satu juara, bukan dua |
+| 15 | SEO | `seo-audit` | `ai-seo` | seo-audit = audit (pas dengan QA ADES); ai-seo cadangan (generasi, bukan audit) — satu juara, bukan dua |
 | 16 | Hook media sosial | `hook-generator` | — | satu-satunya di kategori; skor 3 (repo kecil 4.919 bintang) — juara terlemah, pantau |
 | 17 | Infografik | `baoyu-infographic` | — | satu-satunya di kategori; staticSiteFit false (output raster) — dipakai sebagai proses aset, bukan runtime |
-| 18 | Audit rasa/desain | `impeccable` | `onlook` | skor 5, paling aktif (komit+rilis 11 Des), 125.342 bintang; hallmark = pass 2, unslop = redline pasca-render — keduanya cadangan, bukan juara kedua |
-| 19 | Anti-slop copy | `cc-polymath` | `onlook` | satu-satunya verified di kategori; skor 3, sunyi sejak Feb 2026 — juara dengan catatan, humanizer tetap pending (provenance video tak terbukti) |
+| 18 | Audit rasa/desain | `impeccable` | `hallmark, unslop` | skor 5, paling aktif (komit+rilis 11 Des), 125.342 bintang; hallmark = pass 2, unslop = redline pasca-render — keduanya cadangan, bukan juara kedua |
+| 19 | Anti-slop copy | `cc-polymath` | `humanizer (pending)` | satu-satunya verified di kategori; skor 3, sunyi sejak Feb 2026 — juara dengan catatan, humanizer tetap pending (provenance video tak terbukti) |
 | 20 | Wawancara kritik | `grill-me` | — | satu-satunya di kategori; planned/belum pernah jalan di ADES — juara yang belum dieksekusi |
 | 21 | Aksesibilitas | `axe-core` | — | skor 5, MPL-2.0, standar a11y; satu-satunya di kategori |
 | 22 | Standar performa | `lighthouse` | — | skor 5, repo Google, Apache-2.0; satu-satunya di kategori — BELUM pernah dieksekusi di repo, gap ADES |
-| 23 | Keamanan | `cloudflare-security-audit-skill` | `onlook` | skor 5, repo resmi Cloudflare; trailofbits (CC BY-SA, atribusi) + security-and-hardening (pandu tulis aman) cadangan dengan peran berbeda |
-| 24 | Review browser E2E | `playwright` | `onlook` | skor 5, Microsoft, SUDAH dieksekusi nyata di ADES; playwright-cli (CLI agen, repo mandiri) + agent-browser + webapp-testing + browser-act cadangan — satu juara driver, bukan empat |
-| 25 | Riset web | `firecrawl` | `onlook` | satu-satunya scraper; AGPL-3.0 — pemakaian metode/API saja, JANGAN salin kode; browser-use cadangan (planned-only) |
-| 26 | Metodologi build | `superpowers` | `onlook` | skor 5, 336.338 bintang, v7.0.2; ponytail cadangan (disiplin minimal-code, skor 3, repo 6 bulan) |
+| 23 | Keamanan | `cloudflare-security-audit-skill` | `trailofbits-skills, security-and-hardening` | skor 5, repo resmi Cloudflare; trailofbits (CC BY-SA, atribusi) + security-and-hardening (pandu tulis aman) cadangan dengan peran berbeda |
+| 24 | Review browser E2E | `playwright` | `playwright-cli, agent-browser, webapp-testing, browser-act` | skor 5, Microsoft, SUDAH dieksekusi nyata di ADES; playwright-cli (CLI agen, repo mandiri) + agent-browser + webapp-testing + browser-act cadangan — satu juara driver, bukan empat |
+| 25 | Riset web | `firecrawl` | `browser-use` | satu-satunya scraper; AGPL-3.0 — pemakaian metode/API saja, JANGAN salin kode; browser-use cadangan (planned-only) |
+| 26 | Metodologi build | `superpowers` | `ponytail` | skor 5, 336.338 bintang, v7.0.2; ponytail cadangan (disiplin minimal-code, skor 3, repo 6 bulan) |
 | 27 | Tool desain / handoff | `penpot` | — | skor 5, MPL-2.0, matang sejak 2015, rilis 2.20.0 9 Des; satu-satunya tool desain |
 | 28 | Desain → kode | `screenshot-to-code` | `onlook` | screenshot→kode via LLM (butuh API key); onlook cadangan (editor visual) |
 | 29 | Pembuatan skill | `skill-creator` | — | skill resmi Anthropic, Apache-2.0, 207.033 bintang; satu-satunya di kategori |
@@ -69,11 +71,93 @@ Kategori kosong: **Minimalisme** — caveman HELD (klaim token-saving tak
 terukur); kategori KOSONG, jangan paksakan juara.
 
 Juara terlemah: hook-generator (skor 3), cc-polymath (skor 3, sunyi 9,5
-bulan), grill-me (belum pernah dieksekusi). Gap integrasi yang masih terbuka:
-renderer compiler untuk threejs/ogl BELUM ADA; Lucide belum di-emit compiler;
+bulan), grill-me (belum pernah dieksekusi). Gap integrasi yang masih terbuka (diperbarui Fase 9, head `c410b859`):
+renderer OGL BELUM ADA (renderer threejs SUDAH ADA — renderWebglSection +
+webglScript, terbukti di registry-proof); Lucide SUDAH di-emit compiler
+(iconSvg, terbukti di registry-proof — tapi BELUM dipakai Pilot 1);
 Lighthouse belum pernah dieksekusi di repo; Lenis di-vendor v1.1.18 sementara
-head repo v1.3.30 (drift versi). Detail penuh: `~/workspace/ades-phase8/AUDIT_REPORT.md`
+head repo v1.3.30 (drift versi); galeri horizontal + SplitText masih tanpa
+renderer; border-beam / dot-pattern magic-ui + spotlight react-bits TIDAK
+terbukti di compiler (grep 0 hit) — jangan diklaim ter-render. Detail penuh: `~/workspace/ades-phase8/AUDIT_REPORT.md`
 (lokal; tidak di-push) + `champions.json`.
+
+## Fase 9 — Filter per tuas output (12 Des 2026, DRAF — belum di-push)
+
+Satu tuas = satu hal yang BERUBAH di hasil render halaman. Satu tuas punya
+tepat SATU pemain; yang berebut tuas yang sama jadi cadangan; yang tidak
+memegang tuas apa pun di output jadi penasihat (tetap di registry, tidak
+ikut build). 37 juara Fase 8 disaring ke 8 pemain + 29 penasihat; 22
+non-juara jadi cadangan tuas; 9 record lain (pending/rejected/tanpa
+kategori) penasihat tanpa tuas.
+
+### Tuas yang ada — pemainnya
+
+| Tuas | Pemain | Cadangan | Bukti render pemain |
+|---|---|---|---|
+| `motion` | `gsap` | `motion` | `motionScript()` compile.mjs:959; vendor/gsap.min.js di 4 contoh |
+| `scroll-motion` | `scrolltrigger` | `scroll-craft` | vendor/ScrollTrigger.min.js; heroScript pin branch compile.mjs:1025 |
+| `smooth-scroll` | `lenis` | — | `lenisScript()` compile.mjs:1079; vendor/lenis.min.js dimuat Pilot 1 |
+| `ikon` | `lucide` | `tabler-icons` | `iconSvg()` compile.mjs:1686, dipanggil :1704; SVG data-lucide di registry-proof |
+| `tipografi` | `google-fonts` | — | `<link>` fonts.googleapis di Pilot 1; compiler mengimplikasikan google-fonts compile.mjs:2077 |
+| `komponen` | `shadcn-ui` | `radix-primitives`, `daisyui`, `react-bits` | `renderCardGrid()` compile.mjs:1448 + `renderForm()` :1817 |
+| `efek` | `magic-ui` | — | `renderMarquee()` compile.mjs:1370 + CSS marquee :338-343; class="marquee" di Pilot 1 |
+| `3d` | `threejs` | `ogl` | `renderWebglSection()` compile.mjs:1169 + `webglScript()`; three-canvas di registry-proof |
+
+### Tuas yang hanya dipegang penasihat (tanpa pemain)
+
+| Tuas | Penasihat utama | Keterangan |
+|---|---|---|
+| `copy` | `copywriting` (+ `cc-polymath` menilai, `hook-generator` hook) | Kata-kata halaman dari content/kontrak; skill hanya memandu/menilai |
+| `arah-desain` | `taste-skill` (+ `awesome-design-md` referensi) | Arah visual lewat direction spec, bukan kode render |
+| `struktur` | `content-strategy`, `screenshot-to-code` | Menasihati pilihan section/layout; struktur milik compiler |
+
+### Tuas yang KOSONG (tidak ada juaranya)
+
+- **`struktur` (layout/komposisi section) — tanpa pemain.** Compiler + kontrak
+  yang menentukan section apa yang ada dan urutannya. Inilah penyebab
+  struktural output selalu mirip Roda Pagi: satu scaffold, tidak ada repo
+  yang memegang diversifikasi layout. Bagian B Fase 9 (fidelity Senja +
+  Arunika) harus mengisi ini — bukan dengan menambah juara, tapi dengan
+  renderer/pola layout baru.
+- **`trust` (bukti/kepercayaan: testimoni, bukti sosial) — tanpa pemain.**
+  Renderer `renderTestimonials()` ada di compiler (compile.mjs:1609) tapi
+  kontennya dari brief; tidak ada juara yang memegang bukti.
+
+### Penasihat tanpa tuas (41 record, `lever: null`)
+
+QA + proses + meta + pendukung: `playwright`, `axe-core`, `lighthouse`,
+`impeccable`, `hallmark`, `unslop`, `seo-audit`, `ai-seo`,
+`cloudflare-security-audit-skill`, `trailofbits-skills`,
+`security-and-hardening`, `code-review-and-quality`, `gstack`,
+`playwright-cli`, `agent-browser`, `webapp-testing`, `browser-act`,
+`browser-use`, `firecrawl`, `superpowers`, `ponytail`, `onlook`,
+`screenshot-to-code` (punya tuas `struktur` sebagai penasihat — lihat atas),
+`penpot`, `grill-me`, `baoyu-infographic`, `skill-creator`, `find-skills`,
+`pdf`, `obsidian-markdown`, `canvas-design`, `hyperframes`, `storybook`,
+`tailwindcss` (punya tuas `komponen` sebagai penasihat token), + 8 pending
+(`caveman`, `design-md`, `remotion-best-practices`,
+`security-best-practices`, `skill-scanner`, `vercel-react-best-practices`,
+`youtube-thumbnail`, `humanizer`) + 1 rejected (`uiverse-galaxy`).
+QA tidak mengubah render — ia mengukur dan menggagalkan build. Itu peran
+yang sah, tapi bukan tuas.
+
+### Koreksi atas dokumen ini yang ditemukan saat filter
+
+1. **Kolom `Cadangan` di tabel kategori di atas RUSAK di live head
+   `c410b859`:** 13 baris menampilkan `onlook` sebagai cadangan padahal
+   cadangan sebenarnya dari `champions.json` Fase 8 berbeda (mis. Animasi
+   runtime → `motion`, Ikon → `tabler-icons`, 3D → `ogl`). Hanya baris
+   Desain → kode yang benar (`onlook`). Draf ini memperbaikinya; perbaikan
+   ini WAJIB ikut push Fase 9 (bukan sekadar kosmetik — cadangan yang salah
+   menyesatkan build).
+2. **Renderer threejs SUDAH ADA** (bukan 'BELUM ADA' seperti kata audit
+   Fase 8) — ditambahkan pasca-audit di head `c410b859`.
+3. **Lucide SUDAH di-emit compiler** (`iconSvg`, Fase 8) — klaim Fase 7A
+   'compiler emits no Lucide icon' sudah kedaluwarsa; buktinya di
+   registry-proof (Pilot 1 sendiri belum memakai ikon).
+4. **Tidak terbukti ter-render — jangan diklaim:** border-beam /
+   dot-pattern magic-ui dan spotlight react-bits (grep 0 hit di
+   `compile.mjs`); hanya marquee magic-ui yang ter-render.
 
 ## Why this registry exists
 
@@ -230,6 +314,10 @@ Fase 7A's `workflow`, plus `artifacts` on runtime libraries):
 | `artifacts` (Fase 7A, runtime libraries only) | `[{ kind: "js", file, version, cdn, repoPath }]` — how the compiler auto-vendors it: the declared CDN URL when the contract declares it in `external.dependencies`, otherwise the local vendor copy at `repoPath` (the canonical copy already in the repo — binary files cannot be pushed via the connector, so the store is the existing `examples/*/vendor/` dir). |
 | `audit` (Fase 8) | `{ auditedAt, verdict, credibilityScore, lastCommit, lastRelease, stars, licenseVerified, licenseEvidenceUrl, verdictReason }` — hasil audit ulang 2026-12-11 dari sumber (GitHub API + file LICENSE mentah). `verdict` adalah `verified` / `pending` / `rejected` dan SELALU sama dengan `status`. |
 | `category` (Fase 8) | Kategori juara/cadangan dari peta Fase 8 (`null` bila tidak masuk kategori mana pun: `tailwindcss`, `uiverse-galaxy`; `caveman` = `Minimalisme`, kategorinya yang kosong). |
+| `lever` (Fase 9) | Tuas output yang dipegang record ini di hasil render (`motion`, `scroll-motion`, `smooth-scroll`, `ikon`, `tipografi`, `komponen`, `efek`, `3d`, `copy`, `arah-desain`, `struktur`, atau `null` bila tidak memegang tuas render apa pun). |
+| `role` (Fase 9) | `player` (memegang tuas — satu per tuas), `reserve` (cadangan tuas yang sama), atau `advisor` (menasihati, tidak me-render). |
+| `leverEvidence` (Fase 9) | Bukti konkret tuas di render (file:baris compiler / output build) atau 'tidak terbukti'. |
+| `roleReason` (Fase 9) | Alasan peran dari hasil audit Fase 8 (skor, aktivitas, lisensi, kematangan) + hasil filter. |
 | `champion` / `championReason` / `backupFor` (Fase 8) | `champion: true` + alasan bila record ini juara kategorinya; `backupFor: "<kategori>"` bila cadangan. Satu juara per kategori; cadangan boleh lebih dari satu. |
 
 ## The license rule (never loosened)
