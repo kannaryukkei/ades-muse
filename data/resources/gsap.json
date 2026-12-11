@@ -47,5 +47,9 @@
   },
   "category": "Animasi runtime",
   "champion": true,
-  "championReason": "gsap satu-satunya runtime animasi yang benar-benar di-vendor; motion hanya pola React"
+  "championReason": "gsap satu-satunya runtime animasi yang benar-benar di-vendor; motion hanya pola React",
+  "lever": "motion",
+  "role": "player",
+  "leverEvidence": "motionScript() src/compiler/compile.mjs:959 (m.library==='gsap'); vendor/gsap.min.js di 4 contoh; usedBy roda-pagi, arunika, ades-landing-page; Pilot 1 index.html memuat vendor/gsap.min.js.",
+  "roleReason": "Satu-satunya runtime animasi yang benar-benar di-vendor dan dieksekusi; motion hanya pola React, emilkowalski hanya prinsip tanpa runtime."
 }
