@@ -20,5 +20,19 @@
     "contribution": "Shader plane khas di belakang hero sebagai signature element.",
     "output": "BELUM ADA — tidak ada renderer di compiler.",
     "evidence": "GAP (Fase 7A): pola ada, renderer + auto-vendor belum ada. Jangan klaim terintegrasi."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 3,
+    "lastCommit": "2025-04-13",
+    "lastRelease": null,
+    "stars": 4782,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/oframe/ogl/blob/master/package.json",
+    "verdictReason": "Repo ada, tidak diarsip, lisensi Unlicense terkonfirmasi di package.json; tapi nyaris mati suri — skor kredibilitas rendah."
+  },
+  "category": "3D/WebGL",
+  "champion": false,
+  "backupFor": "3D/WebGL"
 }
