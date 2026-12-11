@@ -34,5 +34,9 @@
   },
   "category": "Arah desain (art direction)",
   "champion": false,
-  "backupFor": "Arah desain (art direction)"
+  "backupFor": "Arah desain (art direction)",
+  "lever": "arah-desain",
+  "role": "reserve",
+  "leverEvidence": "Skill resmi Vercel, Step 6 planned; cadangan resmi art-direction.",
+  "roleReason": "Kalah dari taste-skill; cadangan resmi."
 }
