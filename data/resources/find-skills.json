@@ -38,5 +38,7 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Meta: penemuan skill; Supporting, planned. Tidak ada kaitan dengan render halaman.",
-  "roleReason": "Skill resmi Vercel, MIT, aktif; peran pendukung ekosistem, bukan halaman."
+  "roleReason": "Skill resmi Vercel, MIT, aktif; peran pendukung ekosistem, bukan halaman.",
+  "subLever": [],
+  "subLeverReason": {}
 }
