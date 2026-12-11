@@ -34,5 +34,9 @@
   },
   "category": "Dokumen kanvas",
   "champion": true,
-  "championReason": "skill resmi Anthropic, Apache-2.0; satu-satunya di kategori — peran pendukung"
+  "championReason": "skill resmi Anthropic, Apache-2.0; satu-satunya di kategori — peran pendukung",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Dokumen kanvas; Supporting, planned. Peran pendukung, bukan render.",
+  "roleReason": "Skill resmi Anthropic, Apache-2.0; peran pendukung."
 }
