@@ -1,0 +1,18 @@
+{
+  "name": "screenshot-to-code",
+  "displayName": "screenshot-to-code",
+  "repo": "abi/screenshot-to-code",
+  "url": "https://github.com/abi/screenshot-to-code",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/abi/screenshot-to-code/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "process-pattern",
+  "use": "Reference Breakdown — acuan membedah screenshot referensi menjadi struktur layout, hierarki, dan komponen sebelum coding. Pola riset saja, bukan dijalankan live — tidak ada screenshot yang dikonversi otomatis di halaman ini.",
+  "arunikaState": "pola proses",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": ""
+}
