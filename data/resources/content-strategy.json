@@ -1,0 +1,38 @@
+{
+  "name": "content-strategy",
+  "displayName": "Content Strategy",
+  "repo": "coreyhaines31/marketingskills",
+  "url": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo induk coreyhaines31/marketingskills (Fase 8 audit batch5, 2026-12-11); skill path skills/content-strategy/SKILL.md terkonfirmasi HTTP 200.",
+  "kind": "process-pattern",
+  "use": "Perencanaan strategi konten — topik, pilar, kalender, dan prioritisasi; proses saja, tanpa runtime code. Pilar/struktur kontennya mengisi struktur satu halaman.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill di repo induk coreyhaines31/marketingskills (path skills/content-strategy/SKILL.md). Repo induk aktif (komit + rilis v2.14.59, 2026-12-11); angka bintang adalah repo induk.",
+  "workflow": {
+    "step": "Step 3 — Write one direction",
+    "integration": "planned",
+    "role": "Strategi konten: topik, pilar, kalender, prioritisasi.",
+    "contribution": "Pilar topik + kalender + prioritas konten situs.",
+    "output": "Struktur konten (pilar + prioritas) untuk satu halaman.",
+    "evidence": "Fase 8 audit batch5 (2026-12-11): skills/content-strategy/SKILL.md terkonfirmasi HTTP 200. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-11",
+    "stars": 65764,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE",
+    "verdictReason": "Active (commit and release v2.14.59 both 2026-12-11), MIT verified from LICENSE file, skill path skills/content-strategy/SKILL.md confirmed HTTP 200."
+  },
+  "category": "Strategi konten",
+  "champion": true,
+  "championReason": "satu-satunya di kategori; repo sama dengan copywriting"
+}
