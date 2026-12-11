@@ -1,0 +1,14 @@
+{
+  "name": "human-channel-trust",
+  "what": "Jalur manusia yang bisa dihubungi ditampilkan sebagai elemen trust (bukan hanya link).",
+  "sourceSite": "Basecamp (basecamp.com: staf dukungan bernama + berfoto, 24/7/365), Kit (kit.com: Growth Concierge), Mailchimp (mailchimp.com: nomor telepon demo), Apple (apple.com/iphone: 1-800-MY-APPLE di footer) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Produk self-serve tetap menunjukkan manusia di baliknya: nama + foto staf, nomor telepon, concierge. Untuk ADES: WA +62 812-4602-7946 sebagai 'chat dengan manusia, bukan form' — di hero, harga, FAQ, dan penutup.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat konversi utama adalah chat/telepon — tampilkan kanalnya sebagai manusia yang menjawab, bukan sebagai tombol anonim.",
+  "whenNotToUse": "Jangan mengarang nama staf atau jam respons yang tidak ada.",
+  "requiresResources": []
+}
