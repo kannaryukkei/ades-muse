@@ -37,5 +37,7 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Pending: lisensi tidak terverifikasi; repo bernama persis ketemu tapi tanpa bukti lisensi.",
-  "roleReason": "Pending — belum boleh dipakai; tanpa tuas."
+  "roleReason": "Pending — belum boleh dipakai; tanpa tuas.",
+  "subLever": [],
+  "subLeverReason": {}
 }
