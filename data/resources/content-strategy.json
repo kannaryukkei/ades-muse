@@ -36,7 +36,13 @@
   "champion": true,
   "championReason": "satu-satunya di kategori; repo sama dengan copywriting",
   "lever": "struktur",
-  "role": "advisor",
+  "role": "reserve",
   "leverEvidence": "Skill Step 3 planned; memandu pilihan section/konten lewat brief/kontrak; tidak ada emit struktur (struktur milik compiler).",
-  "roleReason": "Satu-satunya di kategori; menasihati struktur konten, bukan me-render struktur."
+  "roleReason": "Satu-satunya di kategori; menasihati struktur konten, bukan me-render struktur.",
+  "subLever": [
+    "struktur.section-order-rhythm"
+  ],
+  "subLeverReason": {
+    "struktur.section-order-rhythm": "CADANGAN — strategi konten (topik, pilar, prioritisasi) memandu pilihan section/konten dan urutannya lewat brief/kontrak; bukan emit struktur."
+  }
 }
