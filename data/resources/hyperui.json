@@ -1,0 +1,32 @@
+{
+  "name": "hyperui",
+  "displayName": "HyperUI",
+  "repo": "markmead/hyperui",
+  "url": "https://github.com/markmead/hyperui",
+  "license": "MIT",
+  "licenseVerifiedVia": "File LICENSE di root repo; GitHub page (crawl 2026-12-11 21:05 UTC) 'License: MIT License (MIT)'; README §License: MIT (batchA3). GitHub API /license -> spdx MIT, file LICENSE (outside-search.json).",
+  "status": "verified",
+  "stars": 12292,
+  "forks": 527,
+  "commits": 936,
+  "lastActivity": "2026-12-06 (pushed_at, outside-search); head terverifikasi 01d8d6d95 (27 Nov 2026, batchA3); dibuat 2021-11-12; tidak diarsip",
+  "source": "outside-search.json (champion-candidate) + batchA3.json outsideCandidates",
+  "notes": "226 komponen Tailwind CSS v4 (marketing, application, e-commerce) termasuk section marketing; copy-paste markup tanpa package; skill agen resmi + MCP server + llms.txt. Maintainer tunggal (Mark Mead); tanpa package npm. KONFLIK: batchA3 merekomendasikan CADANGAN/advisor-level saja (pola Tailwind v4 harus diterjemahkan, bukan diimpor) — keputusan final menaikkan jadi PEMAIN pada 6 sub-tuas. Klaim outside-search atas copy.faq-objections (faqs.mdx) dan komponen.cta (ctas.mdx) TIDAK masuk keputusan final, jadi tidak ada di subLever. DISELESAIKAN Fase 10: jalur terjemahan DIBUKTIKAN — template saas-landing-page.mdx (head 01d8d6d95: header, hero, customer logos, features, pricing, newsletter signup) + pricing-page.mdx (plans, comparison, customer quote, billing FAQs, trial CTA) diverifikasi dari repo; urutan section-nya diterjemahkan ke urutan section Pilot 1 v5 + pola logo-clouds/faqs diterjemahkan ke CSS vanilla compiler (lihat majorDecisions kontrak v5 + komentar compile.mjs). HyperUI TETAP pemain.",
+  "role": "player",
+  "subLever": [
+    "struktur.section-composition",
+    "struktur.section-order-rhythm",
+    "struktur.nav-header",
+    "trust.testimonials",
+    "trust.credibility-affiliation",
+    "trust.contactable"
+  ],
+  "subLeverReason": {
+    "struktur.section-composition": "PEMAIN — 226 komponen Tailwind CSS v4 termasuk section marketing; copy-paste markup, pola diterjemahkan ke CSS vanilla compiler (bukan class Tailwind mentah).",
+    "struktur.section-order-rhythm": "PEMAIN — templates saas-landing-page.mdx + pricing-page.mdx (urutan section kanonis) di src/content/collection/templates/.",
+    "struktur.nav-header": "PEMAIN — headers.mdx ('navigation, branding, and call-to-action layouts').",
+    "trust.testimonials": "PEMAIN — testimonials.mdx ('Pull quotes, quote grids, and star-rated reviews').",
+    "trust.credibility-affiliation": "PEMAIN — logo-clouds.mdx ('Display client, partner, and brand logos').",
+    "trust.contactable": "PEMAIN — contact-forms.mdx."
+  }
+}
