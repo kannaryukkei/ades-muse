@@ -37,7 +37,13 @@
   "category": null,
   "champion": false,
   "lever": "komponen",
-  "role": "advisor",
+  "role": "reserve",
   "leverEvidence": "Token utility-first (warna, spacing, radius) di compiler CSS (cssFor), BUKAN Tailwind runtime; tidak masuk kategori Fase 8.",
-  "roleReason": "Bukan juara/cadangan Fase 8 (tanpa kategori); pola token yang menasihati CSS compiler, bukan pemain komponen (itu shadcn-ui)."
+  "roleReason": "Bukan juara/cadangan Fase 8 (tanpa kategori); pola token yang menasihati CSS compiler, bukan pemain komponen (itu shadcn-ui).",
+  "subLever": [
+    "struktur.grid-spacing"
+  ],
+  "subLeverReason": {
+    "struktur.grid-spacing": "CADANGAN — token utility-first (spacing) diimplementasikan ulang di CSS compiler (cssFor), bukan Tailwind runtime; menasihati token, bukan pemain layout."
+  }
 }
