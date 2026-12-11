@@ -1,0 +1,38 @@
+{
+  "name": "hook-generator",
+  "displayName": "Hook Generator",
+  "repo": "charlie947/social-media-skills",
+  "url": "https://github.com/charlie947/social-media-skills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/charlie947/social-media-skills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo induk charlie947/social-media-skills (Fase 8 audit batch5, 2026-12-11); skill path skills/hook-generator/SKILL.md terkonfirmasi HTTP 200.",
+  "kind": "process-pattern",
+  "use": "Menghasilkan 6 variasi hook gaya clickbait per topik dengan formula dua baris (pembuka 40 karakter + baris kontras tebal); proses saja, tanpa runtime code. Formulanya dialihkan ke pembuka H1/CTA hero — meski aslinya disetel untuk LinkedIn, bukan landing page.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill di repo induk charlie947/social-media-skills (path skills/hook-generator/SKILL.md). Repo kecil (4.919 bintang) — juara terlemah di Fase 8, pantau. Kandidat ditolak: alebgl77/claude-inc hook-generator (23 bintang, kecil); alirezarezvani hook-factory adalah lifecycle hooks Claude Code — arti 'hook' yang berbeda.",
+  "workflow": {
+    "step": "Step 3 — Write one direction",
+    "integration": "planned",
+    "role": "Formula hook untuk pembuka H1/CTA hero.",
+    "contribution": "6 variasi hook per topik (formula dua baris).",
+    "output": "Variasi hook untuk H1/CTA hero.",
+    "evidence": "Fase 8 audit batch5 (2026-12-11): skills/hook-generator/SKILL.md terkonfirmasi HTTP 200. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 3,
+    "lastCommit": "2026-10-18",
+    "lastRelease": null,
+    "stars": 4919,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/charlie947/social-media-skills/blob/main/LICENSE",
+    "verdictReason": "MIT verified from LICENSE file, skill path skills/hook-generator/SKILL.md confirmed HTTP 200, 4919 stars. Rejected candidates: alebgl77/claude-inc hook-generator (23 stars, tiny); alirezarezvani hook-factory is Claude Code lifecycle hooks — a different meaning of 'hook'."
+  },
+  "category": "Hook media sosial",
+  "champion": true,
+  "championReason": "satu-satunya di kategori; skor 3 (repo kecil 4.919 bintang) — juara terlemah, pantau"
+}
