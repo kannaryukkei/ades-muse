@@ -1,0 +1,38 @@
+{
+  "name": "web-design-guidelines",
+  "displayName": "Web Design Guidelines",
+  "repo": "vercel-labs/agent-skills",
+  "url": "https://github.com/vercel-labs/agent-skills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/vercel-labs/agent-skills",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "MIT dinyatakan di bagian License README repo vercel-labs/agent-skills (Fase 8 audit batch6, 2026-12-11) — TIDAK ada file LICENSE di root repo, jadi bukti lisensi lebih lemah daripada file LICENSE. Folder skills/web-design-guidelines ada di repo.",
+  "kind": "process-pattern",
+  "use": "Skill resmi Vercel yang mengaudit file UI terhadap snapshot Web Interface Guidelines (100+ aturan: a11y, fokus, form, animasi, tipografi, gambar, performa, dark mode, dsb.) dan melaporkan pelanggaran format file:line. Artefak proses QA; tidak ada yang di-bundle ke halaman.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill resmi Vercel di repo induk vercel-labs/agent-skills (path skills/web-design-guidelines/SKILL.md). Aturan berasal dari snapshot Web Interface Guidelines yang di-pin ke komit 434b7f91364665f2f733b310ec54809bf8f37937 (5 Okt 2026) — bisa basi bila upstream bergerak dan snapshot tidak di-regenerate. Salinan skill yang sama beredar di vercel-labs/agent-eval dan sickn33/agentic-awesome-skills (mirror/koleksi). Cadangan taste-skill untuk arah desain.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "planned",
+    "role": "Auditor UI terhadap 100+ aturan Web Interface Guidelines.",
+    "contribution": "Audit file UI; laporan pelanggaran format file:line.",
+    "output": "Daftar pelanggaran UI (file:line).",
+    "evidence": "Fase 8 audit batch6 (2026-12-11): skills/web-design-guidelines ada di vercel-labs/agent-skills. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": null,
+    "stars": 35815,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/vercel-labs/agent-skills",
+    "verdictReason": "Skill resmi Vercel, folder skills/web-design-guidelines ada di vercel-labs/agent-skills, repo sangat aktif (komit 2026-12-11), MIT dinyatakan di README; lisensi tanpa file LICENSE menahan skor ke 4."
+  },
+  "category": "Arah desain (art direction)",
+  "champion": false,
+  "backupFor": "Arah desain (art direction)"
+}
