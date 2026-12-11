@@ -54,5 +54,11 @@
   "lever": "3d",
   "role": "player",
   "leverEvidence": "renderWebglSection() src/compiler/compile.mjs:1169 + webglScript() (lazy-init IntersectionObserver, pause offscreen); vendor/three.module.js di examples/registry-proof/vendor/; id=\"three-canvas\" 2 hit di registry-proof/index.html. KOREKSI atas audit Fase 8 ('renderer BELUM ADA'): renderer SUDAH ADA di head c410b859 (kerja Fase 8 pasca-audit). Pilot 1 sendiri webgl: none.",
-  "roleReason": "Aktif (r187 30 Okt 2026), 120.892 bintang, MIT; OGL cadangan nyaris mati suri (komit terakhir Apr 2025, skor 3) dan TANPA renderer di compiler (grep ogl di compile.mjs hanya komentar)."
+  "roleReason": "Aktif (r187 30 Okt 2026), 120.892 bintang, MIT; OGL cadangan nyaris mati suri (komit terakhir Apr 2025, skor 3) dan TANPA renderer di compiler (grep ogl di compile.mjs hanya komentar).",
+  "subLever": [
+    "motion.scene-3d"
+  ],
+  "subLeverReason": {
+    "motion.scene-3d": "PEMAIN — renderWebglSection compile.mjs:1169 + webglScript; satu scene 3D signature per build; MIT, aktif r187."
+  }
 }
