@@ -36,7 +36,13 @@
   "champion": true,
   "championReason": "skor 5, MIT, 124.163 bintang, rilis 0.6.19 3 Des; gate review pra-merge — satu-satunya di kategori",
   "lever": null,
-  "role": "advisor",
+  "role": "reserve",
   "leverEvidence": "Gate review pra-merge Step 6 planned; menilai kode, bukan render.",
-  "roleReason": "Skor 5, MIT, 124.163 bintang, rilis 0.6.19 3 Des; gate review, bukan renderer."
+  "roleReason": "Skor 5, MIT, 124.163 bintang, rilis 0.6.19 3 Des; gate review, bukan renderer.",
+  "subLever": [
+    "qa.security"
+  ],
+  "subLeverReason": {
+    "qa.security": "CADANGAN — gate review pra-merge lima sumbu termasuk security; planned, belum dijalankan."
+  }
 }
