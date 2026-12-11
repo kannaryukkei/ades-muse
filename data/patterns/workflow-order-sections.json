@@ -1,0 +1,14 @@
+{
+  "name": "workflow-order-sections",
+  "what": "Urutan section mengikuti alur kerja atau alur pembeli, bukan daftar fitur acak.",
+  "sourceSite": "Figma (figma.com), Calendly (calendly.com), Framer (framer.com), Kit (kit.com) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Figma: ide → kolaborasi AI → workspace → presisi → konsistensi → produksi. Calendly: Book → Prep → Capture → Follow-up sebagai skenario satu klien. Framer: agent → canvas → publish di awal. Kit: fitur diorganisasi per HASIL (Automation → Signals → App Store → Growth).",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat menyusun urutan section — tanya 'apa yang pembeli lakukan/pikirkan lebih dulu?', bukan 'apa fitur yang kami punya?'.",
+  "whenNotToUse": "Jangan memaksakan alur yang tidak sesuai dengan produk (mis. alur 4 langkah untuk produk satu langkah).",
+  "requiresResources": []
+}
