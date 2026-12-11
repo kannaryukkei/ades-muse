@@ -1,0 +1,18 @@
+{
+  "name": "react-bits",
+  "displayName": "react-bits",
+  "repo": "DavidHDev/react-bits",
+  "url": "https://github.com/DavidHDev/react-bits",
+  "license": "MIT + Commons Clause v1.0",
+  "licenseUrl": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE.md di repo (head: 'MIT + Commons Clause License Condition v1.0') — GitHub API /license mengembalikan NOASSERTION, jadi diverifikasi langsung dari isi file.",
+  "kind": "pattern",
+  "use": "Spotlight Card / Press Feedback — cahaya spotlight yang mengikuti pointer di kartu layanan, dan respons tekan tombol yang lebih hidup. POLA saja — react-bits adalah library React dan TIDAK diimpor ke halaman statis ini; efeknya ditulis ulang dari nol sebagai CSS murni + sedikit JS, tanpa menyalin kode sumbernya karena lisensi repo belum terverifikasi.",
+  "arunikaState": "pola dipakai, bukan impor",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": "KOREKSI terhadap kartu Arunika dan data/repo-library.json: lisensi repo SUDAH terverifikasi 2026-12-11 — LICENSE.md berbunyi 'MIT + Commons Clause License Condition v1.0'. Commons Clause melarang penjualan software itu sendiri; pola yang ditulis ulang dari nol tetap sah, tetapi JANGAN salin kode react-bits verbatim ke produk yang dijual."
+}
