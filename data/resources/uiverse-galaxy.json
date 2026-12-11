@@ -1,0 +1,18 @@
+{
+  "name": "uiverse-galaxy",
+  "displayName": "Uiverse Galaxy",
+  "repo": "uiverse-io/galaxy",
+  "url": "https://github.com/uiverse-io/galaxy",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "pattern",
+  "use": "Live-Availability Stat Pill — pill 'Slot hari ini terbuka' dengan titik berdenyut di ringkasan booking. Tepat SATU micro-component terkurasi yang dipakai; bukan galeri elemen generik yang disebar ke seluruh halaman.",
+  "arunikaState": "1 komponen dipakai",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": "Tidak ada di data/repo-library.json sebelumnya — ditambahkan registry ini (Fase 6A)."
+}
