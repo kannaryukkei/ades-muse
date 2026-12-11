@@ -38,5 +38,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Format catatan; Supporting, planned. Peran pendukung, bukan render.",
-  "roleReason": "Skill resmi Obsidian, MIT; peran pendukung."
+  "roleReason": "Skill resmi Obsidian, MIT; peran pendukung.",
+  "subLever": [
+    "other.docs"
+  ],
+  "subLeverReason": {
+    "other.docs": "PENASIHAT — menulis Obsidian Flavored Markdown (wikilinks, embeds, callouts) di vault catatan; pendukung, bukan render."
+  }
 }
