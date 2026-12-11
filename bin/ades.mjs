@@ -22,11 +22,18 @@
  * contract, like data/patterns/) and fails on unknown or license-unverified
  * (status != verified) resources; the compiler credits verified resources
  * in the footer and never credits an unverified one.
+ * Fase 7A: the compiler also collects what the contract's patterns and
+ * motion settings REQUIRE (each pattern's `requiresResources` + the
+ * motion-implied libs) and auto-vendors their runtime files: `ades build`
+ * copies the registry vendor files into <output>/vendor/ before
+ * --validate runs, so the repo validator finds motion.files beside the
+ * generated contract. A required resource that is unknown or unverified
+ * fails the build outright (the compiler throws; nothing is written).
  * Without --validate, `build` still generates, but prints every structural
  * warning and placeholder so the scaffold is never mistaken for a verified site.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compileContract } from '../src/compiler/compile.mjs';
@@ -170,16 +177,43 @@ function cmdBuild(positional, flags) {
   }
   if (!structuralOk) console.log('ades build: continuing WITHOUT --validate — output is an UNVALIDATED scaffold.');
 
-  const { html, report } = compileContract(contract, content, { resourcesDir });
+  const { html, report } = (() => {
+    try {
+      return compileContract(contract, content, { resourcesDir, patternsDir });
+    } catch (err) {
+      // Fase 7A: an unknown/unverified REQUIRED resource fails the build.
+      console.error(`ades build: ${err.message}`);
+      process.exit(1);
+    }
+  })();
   mkdirSync(flags.output, { recursive: true });
   const outHtml = join(flags.output, 'index.html');
   const outContract = join(flags.output, 'visual-contract.json');
   writeFileSync(outHtml, html);
   writeFileSync(outContract, `${JSON.stringify(contract, null, 2)}\n`);
   console.log(`ades build: wrote ${outHtml} (${Buffer.byteLength(html, 'utf8')} B) + visual-contract.json`);
+  // Fase 7A: auto-vendor — copy the registry vendor files the compiler
+  // resolved into <output>/vendor/, BEFORE --validate runs (the repo
+  // validator checks motion.files beside the generated contract). A file
+  // that cannot be copied is warned about, not faked: the compiler only
+  // emits <script> tags for files that exist in the repo, so a copy
+  // failure here means the repo copy vanished between the two steps.
+  for (const v of (report.vendorFiles ?? [])) {
+    try {
+      mkdirSync(join(flags.output, 'vendor'), { recursive: true });
+      copyFileSync(v.src, join(flags.output, v.dest));
+      console.log(`  vendor: copied ${v.resource} -> ${v.dest}`);
+    } catch (err) {
+      console.log(`  WARN  vendor: could not copy ${v.resource} (${v.src}): ${err.message}`);
+    }
+  }
+  for (const m of (report.resourcesMissingVendor ?? [])) {
+    console.log(`  WARN  vendor: ${m.resource} ${m.file} not staged in the repo (${m.expected}) — no <script> emitted`);
+  }
   console.log(`  .reveal elements: ${report.revealUsed}/${report.revealDeclared} declared`);
   console.log(`  signal elements emitted: ${report.signalEmitted.length} (max ${report.signalMax}) — ${report.signalEmitted.join(', ')}`);
   if (report.resourcesDeclared) console.log(`  resources declared: ${report.resourcesDeclared}, credited: ${report.resourcesUsed.length} (${report.resourcesUsed.join(', ') || 'none'})`);
+  if (report.resourcesRequired?.length) console.log(`  resources required: ${report.resourcesRequired.length} (${report.resourcesRequired.join(', ')}) — auto-vendored: ${report.resourcesAutoVendored.join(', ') || 'none'}`);
   for (const [section, n] of Object.entries(report.wordCounts)) {
     console.log(`  words[${section}]: ${n} (max ${contract.text?.maxWordsPerSection})`);
   }

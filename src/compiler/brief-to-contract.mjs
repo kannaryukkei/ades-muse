@@ -128,6 +128,110 @@ function buildSections(brief) {
   ];
 }
 
+/**
+ * Fase 7A — brief intent -> patterns + resources. The brief has no
+ * structured motion field, so intents are read from the DIRECTION text
+ * only (thesis, feeling, sourceTruth, stance, aestheticRisk, signature
+ * element, load-bearing idea) — never from the address or other fact
+ * fields, so "pin lokasi" cannot trigger the pin effect. Each hit adds
+ * the pattern AND lets the build resolve the resource it needs (via the
+ * pattern's requiresResources — this map never names a CDN URL or a
+ * version). The table is documented in docs/resource-registry.md:
+ *
+ *   scrollytelling     -> sticky-scrollytelling-process (runtime: vanilla
+ *                         IntersectionObserver — NO GSAP/Lenis forced; the
+ *                         pin/scrub libs only arrive when the brief also
+ *                         asks for pin/parallax/smooth scroll)
+ *   smooth scroll      -> lenis-smooth-scroll + motion.lenis.enabled
+ *                         (lenis; gsap + scrolltrigger arrive via
+ *                         motion.library, already gsap in the draft)
+ *   pinned chapter     -> pinned-hero-chapter (gsap + scrolltrigger)
+ *   parallax           -> scrub-parallax-multi-speed (gsap + scrolltrigger)
+ *   marquee            -> price-marquee-handoff + hero.handoff marquee +
+ *                         motion.persistentMotion + items derived from the
+ *                         brief's own services (name + price — facts, not
+ *                         invention). No services -> marquee skipped.
+ *   ikon               -> lucide declared (the compiler does not emit
+ *                         Lucide icons yet — gap, see docs)
+ */
+const INTENT_RULES = [
+  {
+    re: /scrollytelling|scroll[\s-]?telling|cerita scroll/i,
+    patterns: [{ pattern: 'sticky-scrollytelling-process', source: 'brief intent: scrollytelling' }],
+    motionPatterns: [],
+    resources: [],
+    note: 'scrollytelling → sticky-scrollytelling-process (runtime vanilla — no GSAP/Lenis forced)',
+  },
+  {
+    re: /smooth scroll|scroll halus|\blenis\b/i,
+    patterns: [],
+    motionPatterns: [{ pattern: 'lenis-smooth-scroll', source: 'brief intent: smooth scroll' }],
+    resources: [{ resource: 'lenis', use: 'Smooth scroll (brief intent: scroll halus).' }],
+    lenis: true,
+    note: 'smooth scroll → lenis-smooth-scroll + motion.lenis.enabled + resource lenis',
+  },
+  {
+    re: /pinned|pin (hero|chapter|section|babak)|babak|chapter/i,
+    patterns: [],
+    motionPatterns: [{ pattern: 'pinned-hero-chapter', source: 'brief intent: pinned chapter' }],
+    resources: [],
+    note: 'pinned chapter → pinned-hero-chapter (gsap + scrolltrigger via the pattern binding)',
+  },
+  {
+    re: /parallax/i,
+    patterns: [],
+    motionPatterns: [{ pattern: 'scrub-parallax-multi-speed', source: 'brief intent: parallax' }],
+    resources: [],
+    note: 'parallax → scrub-parallax-multi-speed (gsap + scrolltrigger via the pattern binding)',
+  },
+  {
+    re: /marquee|ticker|teks berjalan|harga berjalan/i,
+    patterns: [{ pattern: 'price-marquee-handoff', source: 'brief intent: marquee' }],
+    motionPatterns: [],
+    resources: [],
+    marquee: true,
+    note: 'marquee → price-marquee-handoff + hero.handoff marquee + persistentMotion + items dari layanan brief',
+  },
+  {
+    re: /\bikon\b|\bicon\b|lucide/i,
+    patterns: [],
+    motionPatterns: [],
+    resources: [{ resource: 'lucide', use: 'Satu-satunya set ikon — seluruh ikon SVG halaman ini (brief intent: ikon).' }],
+    note: 'ikon → lucide declared (compiler tidak meng-emit ikon Lucide — gap Fase 7A)',
+  },
+];
+
+function applyIntentResources(brief, contract, contentPack, warnings) {
+  const direction = brief.direction ?? {};
+  const text = [direction.thesis, direction.feeling, direction.sourceTruth, direction.stanceFor,
+    direction.stanceAgainst, direction.aestheticRisk, direction.signatureElement,
+    direction.loadBearingIdea].filter((v) => typeof v === 'string').join('\n');
+  const services = Array.isArray(brief.services) ? brief.services : [];
+  const addPattern = (entry) => {
+    if (!contract.patterns.some((p) => p.pattern === entry.pattern)) contract.patterns.push(entry);
+  };
+  const addMotionPattern = (entry) => {
+    if (!contract.motion.patterns.some((p) => p.pattern === entry.pattern)) contract.motion.patterns.push(entry);
+  };
+  const addResource = (entry) => {
+    contract.resources = Array.isArray(contract.resources) ? contract.resources : [];
+    if (!contract.resources.some((r) => r.resource === entry.resource)) contract.resources.push(entry);
+  };
+  for (const rule of INTENT_RULES) {
+    if (!rule.re.test(text)) continue;
+    for (const p of rule.patterns) addPattern(p);
+    for (const p of rule.motionPatterns) addMotionPattern(p);
+    for (const r of rule.resources) addResource(r);
+    if (rule.lenis) contract.motion.lenis = { ...contract.motion.lenis, enabled: true };
+    if (rule.marquee) {
+      contract.hero.handoff = { kind: 'marquee' };
+      contract.motion.persistentMotion = { kind: 'marquee' };
+      if (services.length > 0) contentPack.marquee = services.map((s) => `${s.name} · ${idr(s.priceIdr ?? 0)}`);
+    }
+    warnings.push(`brief intent: ${rule.note}`);
+  }
+}
+
 export function briefToContract(brief) {
   const warnings = [];
   if (!brief || typeof brief !== 'object') throw new Error('brief must be an object');
@@ -373,6 +477,9 @@ export function briefToContract(brief) {
     },
     timezone: brief.timezone ?? 'Asia/Jakarta',
   };
+
+  // Fase 7A: brief intents -> patterns + resources (never a CDN URL here).
+  applyIntentResources(brief, contract, contentPack, warnings);
 
   return { contract, content: contentPack, warnings };
 }

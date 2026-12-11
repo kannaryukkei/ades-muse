@@ -16,6 +16,12 @@
  * Fase 6A: optional `resources` — registry slugs validated against
  * data/resources/ when opts.resourcesDir is supplied; only status
  * "verified" passes. A pending or unknown resource fails validation.
+ * Fase 7A: the same rule extends to resources the contract NEEDS without
+ * declaring them — every pattern's `requiresResources`, the motion
+ * settings (library gsap -> gsap + scrolltrigger; lenis.enabled -> lenis),
+ * and a declared font dependency (-> google-fonts). Checked only when
+ * BOTH opts.patternsDir and opts.resourcesDir are supplied, like the
+ * declared-resources check.
  *   -> { ok, passes, failures: [{ check, detail }], total }
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -362,6 +368,51 @@ export function validateContract(c, opts = {}) {
       check(`resources[${i}] "${r?.resource}" exists in data/resources/`, rec !== undefined, known.size === 0 ? 'resources dir missing or empty' : '');
       check(`resources[${i}] "${r?.resource}" is license-verified (status verified)`, rec?.status === 'verified', rec === undefined ? 'no such record' : `status=${rec.status}`);
     });
+  }
+
+  // --- Fase 7A: resources required by the patterns the contract uses ---
+  // A pattern's requiresResources (data/patterns/<slug>.json) + the
+  // contract's motion settings (library gsap -> gsap + scrolltrigger;
+  // lenis.enabled -> lenis) + a declared font dependency (-> google-fonts)
+  // must all resolve to license-verified registry records. Only when both
+  // dirs are supplied (like the declared-resources check above); without
+  // them the check is skipped, not failed.
+  if (opts.patternsDir && opts.resourcesDir) {
+    const patternReqs = new Map();
+    try {
+      for (const f of readdirSync(opts.patternsDir)) {
+        if (!f.endsWith('.json')) continue;
+        try {
+          const rec = JSON.parse(readFileSync(join(opts.patternsDir, f), 'utf8'));
+          patternReqs.set(f.replace(/\.json$/, ''), Array.isArray(rec.requiresResources) ? rec.requiresResources : []);
+        } catch { /* unreadable pattern -> no requirements */ }
+      }
+    } catch { /* dir missing -> no pattern requirements */ }
+    const registry = new Map();
+    try {
+      for (const f of readdirSync(opts.resourcesDir)) {
+        if (!f.endsWith('.json')) continue;
+        try { registry.set(f.replace(/\.json$/, ''), JSON.parse(readFileSync(join(opts.resourcesDir, f), 'utf8'))); } catch { /* unreadable record -> unknown below */ }
+      }
+    } catch { /* dir missing -> every requirement fails below */ }
+    const needed = new Map(); // slug -> via (first source wins)
+    const need = (slug, via) => { if (!needed.has(slug)) needed.set(slug, via); };
+    const usedPatterns = [
+      ...patterns.map((p) => p?.pattern ?? p),
+      ...((c.motion?.patterns ?? []).map((x) => x?.pattern ?? x)),
+    ];
+    for (const name of usedPatterns) {
+      if (typeof name !== 'string') continue;
+      for (const slug of (patternReqs.get(name) ?? [])) need(slug, `pattern "${name}"`);
+    }
+    if (c.motion?.library === 'gsap') { need('gsap', 'motion.library "gsap"'); need('scrolltrigger', 'motion.library "gsap"'); }
+    if (c.motion?.lenis?.enabled === true) need('lenis', 'motion.lenis.enabled');
+    if ((c.external?.dependencies ?? []).some((d) => d?.kind === 'font')) need('google-fonts', 'external font dependency');
+    for (const [slug, via] of [...needed.entries()].sort()) {
+      const rec = registry.get(slug);
+      check(`required resource "${slug}" (via ${via}) exists in data/resources/`, rec !== undefined, registry.size === 0 ? 'resources dir missing or empty' : '');
+      check(`required resource "${slug}" (via ${via}) is license-verified (status verified)`, rec?.status === 'verified', rec === undefined ? 'no such record' : `status=${rec.status}`);
+    }
   }
 
   // --- decisions / predictions / approval / misc prose ---
