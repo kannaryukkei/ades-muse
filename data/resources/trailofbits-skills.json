@@ -38,5 +38,11 @@
   "lever": null,
   "role": "reserve",
   "leverEvidence": "Audit keamanan selektif Step 6 process, planned — belum run; CC BY-SA 4.0 (atribusi + share-alike).",
-  "roleReason": "Kalah dari cloudflare-security-audit-skill (skor 5, repo resmi); cadangan dengan peran berbeda (supply-chain)."
+  "roleReason": "Kalah dari cloudflare-security-audit-skill (skor 5, repo resmi); cadangan dengan peran berbeda (supply-chain).",
+  "subLever": [
+    "qa.security"
+  ],
+  "subLeverReason": {
+    "qa.security": "CADANGAN — supply-chain-risk-auditor atas dependensi CDN/npm + pola static-analysis; peran berbeda dari audit Cloudflare; planned, belum run."
+  }
 }
