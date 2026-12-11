@@ -1,0 +1,18 @@
+{
+  "name": "lucide",
+  "displayName": "Lucide",
+  "repo": "lucide-icons/lucide",
+  "url": "https://github.com/lucide-icons/lucide",
+  "license": "ISC",
+  "licenseUrl": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo (head: 'ISC License') — GitHub API /license mengembalikan NOASSERTION, jadi diverifikasi langsung dari isi file.",
+  "kind": "icon-set",
+  "use": "Icon Set — seluruh ikon di halaman ini adalah SVG bergaya Lucide — gunting, jam, bintang, pin lokasi — tanpa satu pun emoji.",
+  "arunikaState": "dipakai langsung",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": "Satu-satunya set ikon di Arunika (Tabler Icons sengaja tidak dipakai agar gaya ikon tidak campur)."
+}
