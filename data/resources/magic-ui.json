@@ -22,5 +22,19 @@
     "contribution": "Marquee harga di bawah hero, border beam kartu Premium, tekstur dot-pattern.",
     "output": "Marquee band (renderMarquee) + dot texture CSS.",
     "evidence": "src/compiler/compile.mjs renderMarquee() — animasi CSS, pause on hover, mati di reduced motion."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": null,
+    "stars": 24162,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/magicuidesign/magicui/blob/main/LICENSE",
+    "verdictReason": "Repo aktif, MIT terverifikasi, pola marquee/border-beam sudah dirender compiler sebagai CSS murni."
+  },
+  "category": "Efek komponen",
+  "champion": true,
+  "championReason": "pola marquee/border-beam sudah dirender compiler sebagai CSS murni; satu-satunya di kategori"
 }
