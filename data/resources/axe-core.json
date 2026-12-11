@@ -36,7 +36,13 @@
   "champion": true,
   "championReason": "skor 5, MPL-2.0, standar a11y; satu-satunya di kategori",
   "lever": null,
-  "role": "advisor",
+  "role": "player",
   "leverEvidence": "Build-time: di-inject qa-site.mjs sebagai lantai a11y; mengukur halaman, bukan mengubah render.",
-  "roleReason": "Skor 5, MPL-2.0, standar a11y; QA-only, bukan renderer."
+  "roleReason": "Skor 5, MPL-2.0, standar a11y; QA-only, bukan renderer.",
+  "subLever": [
+    "qa.a11y"
+  ],
+  "subLeverReason": {
+    "qa.a11y": "PEMAIN — di-inject qa-site.mjs:2074 sebagai FLOOR a11y di rendered QA; MPL-2.0, v4.14.1; mengukur, bukan me-render."
+  }
 }
