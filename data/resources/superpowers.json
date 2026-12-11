@@ -20,5 +20,19 @@
     "contribution": "QA berubah dari inspeksi akhir menjadi spesifikasi awal.",
     "output": "Implementation plan + target QA; ronde koreksi dengan hipotesis tertulis.",
     "evidence": "docs/ades-playbook.md §8.2. Peran sekunder: Step 1 — brainstorming. Planned — not run (§8.8)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-11-03",
+    "lastRelease": "2026-11-03",
+    "stars": 336338,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "verdictReason": "Active, MIT verified, release v7.0.2 on 2026-11-03; process-only role fits ADES."
+  },
+  "category": "Metodologi build",
+  "champion": true,
+  "championReason": "skor 5, 336.338 bintang, v7.0.2; ponytail cadangan (disiplin minimal-code, skor 3, repo 6 bulan)"
 }
