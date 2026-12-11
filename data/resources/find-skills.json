@@ -1,0 +1,38 @@
+{
+  "name": "find-skills",
+  "displayName": "Find Skills",
+  "repo": "vercel-labs/skills",
+  "url": "https://github.com/vercel-labs/skills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/vercel-labs/skills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo resmi vercel-labs/skills (Fase 8 audit batch7, 2026-12-11); direktori skills/find-skills + SKILL.md (name: find-skills) terkonfirmasi ada.",
+  "kind": "process-pattern",
+  "use": "Skill agen yang membantu menemukan dan menginstal skill lain dari ekosistem open agent skills: cek leaderboard skills.sh, lalu 'npx skills find/add', dengan verifikasi kualitas sebelum merekomendasikan. Meta-skill alur kerja saja; tidak menyumbang desain, QA, atau runtime ke situs.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill resmi Vercel di repo induk vercel-labs/skills (path skills/find-skills/SKILL.md). Repo sangat aktif (komit 2026-12-11, rilis v1.10.1 2026-12-04). Bergantung pada ekosistem eksternal skills.sh / Skills CLI di luar kendali ADES. Kandidat ditolak: oleksbard/claude-find-skill dan fockus/claude-skill-find-skill (nama skill 'find-skill' singular).",
+  "workflow": {
+    "step": "Supporting — no ADES step",
+    "integration": "planned",
+    "role": "Operator support: menemukan + menginstal skill agen lain.",
+    "contribution": "Skill lain yang ditemukan/diverifikasi sebelum dipakai.",
+    "output": "Skill terinstal (skills/<name>/).",
+    "evidence": "Fase 8 audit batch7 (2026-12-11): skills/find-skills + SKILL.md terkonfirmasi ada. Planned — dukungan operator, bukan langkah halaman."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-04",
+    "stars": 43228,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/vercel-labs/skills/blob/main/LICENSE",
+    "verdictReason": "Repo resmi Vercel, sangat aktif (komit 2026-12-11, rilis v1.10.1 2026-12-04), MIT terverifikasi, direktori skills/find-skills + SKILL.md (name: find-skills) terkonfirmasi ada. Kandidat ditolak: oleksbard/claude-find-skill dan fockus/claude-skill-find-skill (nama skill 'find-skill' singular, tool mandiri — bukan skill kanonis bernama 'find-skills')."
+  },
+  "category": "Penemuan skill",
+  "champion": true,
+  "championReason": "skill resmi Vercel, MIT, aktif; satu-satunya di kategori"
+}
