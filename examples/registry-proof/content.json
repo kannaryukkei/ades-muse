@@ -1,5 +1,5 @@
 {
-  "_meta": "Content pack registry-proof Fase 8 — 2026-12-12 (lokal, belum live): 37 juara dari champions.json + data/resources/; tidak ada klien/testimoni/harga yang dikarang.",
+  "_meta": "Content pack registry-proof Fase 8 — 2026-12-12 (live): 37 juara dari champions.json + data/resources/; tidak ada klien/testimoni/harga yang dikarang.",
   "business": {
     "name": "ADES — Bukti Registry",
     "shortName": "ADES",
@@ -51,7 +51,7 @@
   ],
   "heroAlt": "Laptop dengan kode di layarnya di atas meja kerja putih yang terang, monitor di belakang menampilkan halaman web",
   "heroPhotoCaption": "Foto ilustrasi berlisensi — bukan foto ADES.",
-  "statusPillInitial": "Bukti lokal 12 Des 2026 — belum live",
+  "statusPillInitial": "Bukti registry Fase 8 — live 12 Des 2026",
   "headlines": {
     "Cara Kerja": "Cara kerja: lima langkah, tiap langkah ada juaranya.",
     "Runtime": "Yang jalan di halaman — sembilan juara.",
@@ -104,7 +104,7 @@
     },
     {
       "title": "Yang gagal dicatat gagal",
-      "body": "Juara yang kontribusinya tidak bisa dibuktikan di build ini — misalnya video Hyperframes yang tooling-nya tidak jalan — tercatat GAGAL HARMONIS di PROOF_REPORT.md, bukan disembunyikan."
+      "body": "Juara yang kontribusinya tidak bisa dibuktikan di build ini — misalnya video Hyperframes yang tooling-nya tidak jalan — tercatat GAGAL HARMONIS di halaman ini, bukan disembunyikan."
     },
     {
       "title": "Satu set ikon, satu slot WebGL",
@@ -151,7 +151,7 @@
     },
     {
       "q": "Apakah semua 37 juara terbukti?",
-      "a": "Tidak semuanya — dan itulah gunanya halaman ini. Juara yang runtime-nya jalan atau prosesnya meninggalkan artefak tercatat TERBUKTI; yang tidak bisa dibuktikan tercatat GAGAL HARMONIS di PROOF_REPORT.md beserta alasannya."
+      "a": "Tidak semuanya — dan itulah gunanya halaman ini. Juara yang runtime-nya jalan atau prosesnya meninggalkan artefak tercatat TERBUKTI; yang tidak bisa dibuktikan tercatat GAGAL HARMONIS di halaman ini beserta alasannya."
     },
     {
       "q": "Kenapa ada juara yang gagal?",
@@ -159,17 +159,17 @@
     },
     {
       "q": "Di mana laporan lengkapnya?",
-      "a": "Di PROOF_REPORT.md (lokal, ~/workspace/ades-phase8/): tabel per juara dengan bukti, konflik dan resolusi, angka QA persis, dan screenshot. Laporan itu belum live dan belum di-push."
+      "a": "Tidak ada laporan terpisah yang diterbitkan — buktinya ada di halaman ini: dinding referensi tiap section dengan lisensi dan skor audit tiap juara, dan yang belum terbukti dicatat di 'Kenapa Ada Batas'."
     }
   ],
   "ctaBand": {
     "primaryLabel": "Lihat 37 juara",
     "secondaryLabel": "Lihat bukti & FAQ",
     "secondaryHref": "#bukti-faq",
-    "tagline": "Laporan lengkap — per juara, per konflik, per angka QA — ada di PROOF_REPORT.md (lokal, belum di-push)."
+    "tagline": "Bukti per juara ada di dinding referensi tiap section; yang belum terbukti dicatat di 'Kenapa Ada Batas'."
   },
   "hours": {
-    "pillText": "Bukti lokal — belum live",
+    "pillText": "Bukti registry — Fase 8 · live",
     "rows": [
       {
         "day": "Senin – Minggu",
@@ -186,8 +186,8 @@
       {
         "title": "Status",
         "items": [
-          "Lokal — belum live, belum di-push",
-          "Laporan: PROOF_REPORT.md"
+          "Live — 12 Des 2026",
+          "Situs pembuktian internal"
         ]
       }
     ],
