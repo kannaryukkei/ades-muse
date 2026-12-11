@@ -1,0 +1,38 @@
+{
+  "name": "hyperframes",
+  "displayName": "HyperFrames",
+  "repo": "heygen-com/hyperframes",
+  "url": "https://github.com/heygen-com/hyperframes",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/heygen-com/hyperframes/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo heygen-com/hyperframes (Fase 8 audit batch5, 2026-12-11).",
+  "kind": "tool",
+  "use": "Framework TypeScript open-source yang me-render HTML, CSS, dan animasi menjadi video MP4 deterministik (CLI + @hyperframes/core/engine, Puppeteer + FFmpeg); menyertakan 20 agent skill. Tidak ada runtime code yang masuk ke halaman web.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Toolchain video (Puppeteer + FFmpeg) — berat, JANGAN disangka dependensi halaman. Output-nya video, bukan halaman. Alternatif Remotion (remotion-best-practices) berlisensi komersial; HyperFrames adalah alternatif Apache-2.0-nya.",
+  "workflow": {
+    "step": "Step 7 — Handover",
+    "integration": "planned",
+    "role": "Render video dari HTML (kandidat aset handover).",
+    "contribution": "Video MP4 dari halaman yang sudah dibangun (opsional).",
+    "output": "Video MP4 halaman (aset handover opsional).",
+    "evidence": "Fase 8 audit batch5 (2026-12-11): komit + rilis v0.10.35, 2026-12-11. Planned — belum pernah dijalankan di ADES; bukan runtime halaman."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-11",
+    "stars": 98660,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/heygen-com/hyperframes/blob/main/LICENSE",
+    "verdictReason": "Very active (commit and release v0.10.35 both 2026-12-11), Apache-2.0 verified from LICENSE file, 98660 stars. Rejected candidates: Sunwood-ai-labs/hyperframes-motion-reel-skill and louiseliu/hyperFrames-video-shotcraft are derivative skills built on HyperFrames, not the framework itself."
+  },
+  "category": "Video dari HTML",
+  "champion": true,
+  "championReason": "skor 5, Apache-2.0, 98.660 bintang, aktif; satu-satunya di kategori — toolchain berat (Puppeteer+FFmpeg), bukan runtime halaman"
+}
