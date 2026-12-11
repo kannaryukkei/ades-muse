@@ -1,0 +1,38 @@
+{
+  "name": "awesome-design-md",
+  "displayName": "Awesome Design MD",
+  "repo": "VoltAgent/awesome-design-md",
+  "url": "https://github.com/VoltAgent/awesome-design-md",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/VoltAgent/awesome-design-md/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo VoltAgent/awesome-design-md via GitHub API /license (Fase 8 audit batch8, 2026-12-11).",
+  "kind": "process-pattern",
+  "use": "Koleksi terkurasi 130+ file DESIGN.md (dokumen design-system format Stitch) yang diekstrak dari situs brand populer — palet, skala tipe, spacing, state komponen — agar agen meniru tampilan sebuah brand. Dokumen referensi saja; DESIGN.md pilihan bisa langsung membentuk sistem visual satu halaman statis (palet, skala tipe, spacing, komponen) dengan nol biaya runtime.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Repo VoltAgent/awesome-design-md (139.067 bintang), aktif (push 2026-12-11). Token desain diekstrak dari brand pihak ketiga — menyalin identitas visual brand verbatim berisiko trademark/trade-dress; pakai sebagai inspirasi dan adaptasi ke kanon marun/emas ADES. Free tier produk komersial (getdesign.md menjual katalog lebih besar + MCP server); kualitas bervariasi per file (community-extracted).",
+  "workflow": {
+    "step": "Step 3 — Write one direction",
+    "integration": "planned",
+    "role": "Referensi sistem desain brand (130+ DESIGN.md).",
+    "contribution": "Palet, skala tipe, spacing, dan state komponen brand pilihan sebagai arah.",
+    "output": "Referensi sistem visual (palet/tipe/spacing) untuk direction.",
+    "evidence": "Fase 8 audit batch8 (2026-12-11): push 2026-12-11, 130+ file DESIGN.md. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": null,
+    "stars": 139067,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/VoltAgent/awesome-design-md/blob/main/LICENSE",
+    "verdictReason": "Active (push 2026-12-11), MIT verified via GitHub API, 139,067 stars, 130+ brand DESIGN.md files; the most directly design-relevant record in this batch for one-page sites."
+  },
+  "category": "Sistem desain brand (referensi)",
+  "champion": true,
+  "championReason": "130+ DESIGN.md brand, MIT, aktif; satu-satunya di kategori"
+}
