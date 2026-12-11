@@ -34,5 +34,9 @@
   },
   "category": "Pembuatan skill",
   "champion": true,
-  "championReason": "skill resmi Anthropic, Apache-2.0, 207.033 bintang; satu-satunya di kategori"
+  "championReason": "skill resmi Anthropic, Apache-2.0, 207.033 bintang; satu-satunya di kategori",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Meta: skill resmi Anthropic untuk pembuatan skill; Supporting, planned. Tidak ada kaitan dengan render halaman.",
+  "roleReason": "Skill resmi Anthropic, Apache-2.0; peran pendukung ekosistem, bukan halaman."
 }
