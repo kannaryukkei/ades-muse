@@ -22,5 +22,19 @@
     "contribution": "Audit anti-template lanjutan atas render.",
     "output": "Temuan audit + koreksi (grid \"Kenapa Arunika\" dibuat asimetris).",
     "evidence": "docs/ades-playbook.md §5 (audit order: Impeccable → hallmark). Peran sekunder: Step 3 (repo-library mencatat Step 3)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-11-11",
+    "lastRelease": null,
+    "stars": 69461,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/Nutlope/hallmark/blob/main/LICENSE",
+    "verdictReason": "Repo aktif, MIT terverifikasi via API /license, dipakai sebagai pola audit pass 2 di ADES."
+  },
+  "category": "Audit rasa/desain",
+  "champion": false,
+  "backupFor": "Audit rasa/desain"
 }
