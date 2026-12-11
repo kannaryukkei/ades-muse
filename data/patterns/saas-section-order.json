@@ -1,0 +1,33 @@
+{
+  "measurements": {
+    "status": "MEASURED — Pilot 1 v5, 12 Des 2026",
+    "renderedOrder": [
+      "hero",
+      "dibangun-dengan",
+      "kenapa-ades",
+      "cara-kerja",
+      "layanan-harga",
+      "adegan-3d",
+      "contoh-nyata",
+      "faq",
+      "jam-lokasi",
+      "siap-pesan",
+      "footer"
+    ],
+    "joltSectionIndex": 6,
+    "joltInMiddleThird": "ya (indeks 6 dari 11; rentang tengah 3..7)",
+    "testimonialSlot": "DILEWATI — Pilot 1 tidak punya testimoni; mengarang testimoni dilarang (mustNotDo). Slot social proof diisi dinding Dibangun Dengan (14 pemain nyata).",
+    "ctaBandLast": "ya — Siap Pesan? adalah section konten terakhir sebelum footer",
+    "navLinks": 6,
+    "source": "functional test Playwright (section order) + shoot-compare.mjs (sections list) atas build v5"
+  },
+  "name": "saas-section-order",
+  "requiresResources": [
+    "hyperui"
+  ],
+  "sourceSite": "HyperUI — saas-landing-page.mdx + pricing-page.mdx (markmead/hyperui, head 01d8d6d95)",
+  "sourceUrl": "https://github.com/markmead/hyperui/blob/01d8d6d95a86c2a854d1cec2818bdfd5890b2380/src/content/collection/templates/saas-landing-page.mdx ; pricing-page.mdx di path yang sama. Komponen pendukung: src/content/collection/marketing/{testimonials,logo-clouds,headers,faqs,contact-forms}.mdx.",
+  "what": "Urutan section halaman SaaS mengikuti template SaaS HyperUI yang terverifikasi: header, hero, customer logos (social proof), features, pricing, newsletter signup, footer (saas-landing-page.mdx) — dengan pricing-page.mdx menambahkan: plans, feature comparison, customer quote, billing FAQs, trial CTA. Diterjemahkan ke ADES: hero → bukti sosial → fitur → harga → bukti → FAQ → CTA. Testimoni dilewati bila tidak ada (jangan dikarang); logo klien diganti dinding kredibilitas yang benar-benar ada (alat yang dipakai, dengan tautan repo).",
+  "whenNotToUse": "Jangan memaksakan slot yang faktanya tidak ada (testimoni, logo klien, statistik) — lewati slotnya dan catat, jangan isi dengan karangan. Jangan memakai class Tailwind mentah; pola diterjemahkan ke CSS vanilla compiler.",
+  "whenToUse": "Saat menyusun ulang urutan section sebuah landing page yang strukturnya terasa acak — bukti sosial naik ke posisi kedua, harga setelah fitur, FAQ sebelum CTA penutup."
+}
