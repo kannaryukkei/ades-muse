@@ -21,7 +21,7 @@ export const STARTER_PALETTE = [
   { name: 'ink', hex: '#1E2A2E', role: 'brand', roleText: 'Brand field — the dark slate the visitor remembers; hero scrim, dark bands, footer.' },
   { name: 'slate', hex: '#2A3A3F', role: 'background', roleText: 'Secondary dark field — hours band, form side column.' },
   { name: 'paper', hex: '#F7F3EC', role: 'background', roleText: 'Light field — services and form bands; text on dark fields.' },
-  { name: 'orange', hex: '#FF7A2F', role: 'signal', roleText: 'Safety-orange action accent — CTA + submit background (ink text on it), status pill background, H1 second line. Never paper text on orange; never orange as small text on paper.' },
+  { name: 'orange', hex: '#FF7A2F', role: 'signal', roleText: 'Safety-orange action accent — CTA + submit background (ink text on it), status pill background, H1 last line. Never paper text on orange; never orange as small text on paper.' },
   { name: 'steel', hex: '#5C6B70', role: 'text', roleText: 'Secondary text on paper only (notes, captions).' },
   { name: 'white', hex: '#FFFFFF', role: 'text', roleText: 'Light field — booking form and field backgrounds; ink text on white.' },
 ];
@@ -80,7 +80,7 @@ function buildSections(brief) {
   return [
     {
       name: 'Hero', purpose: 'State the offer in one glance: what this is, when it opens, where booking starts.',
-      visualIdea: 'Photo-field hero with an overlapping ink panel: the workshop photo is the hero, the H1 breaks across the photo/panel seam (two-tone: highlight lead line, action-colour second line), small paper time numeral as the time marker.',
+      visualIdea: 'Photo-field hero with an overlapping ink panel: the workshop photo is the hero, the H1 breaks across the photo/panel seam (two-tone: highlight lead line, action-colour last line — Fase 6B: only the highlighted line and the last line are coloured), small paper time numeral as the time marker.',
       layoutPattern: 'hero', kicker: `${String(b.kind ?? '').toUpperCase()} — ${b.area ? `${String(b.area).toUpperCase()}, ` : ''}${String(b.city ?? '').toUpperCase()}`,
       sub: `${b.name ?? ''} — buka ${h.openTime ?? ''}, ${h.closedDay ?? ''} tutup.`,
       maxEmptyFieldRatio: 0.3, minComponents: 5, minColumnBalance: 0.45,
@@ -169,7 +169,7 @@ export function briefToContract(brief) {
     },
     hero: {
       framing: 'full-bleed-photo',
-      desktopComposition: 'Full-bleed photo field: the workshop photo covers the right 48% of the hero edge to edge (under the 0.5 dominance cap for a non-humanMoment interior photo); a dark ink panel overlaps the photo’s left edge by design. H1 breaks across the seam, two-tone: lead line in the highlight colour, second line in the signal colour. Small paper time numeral as the time marker, not a loud element. Evidence line, one CTA row, price anchor.',
+      desktopComposition: 'Full-bleed photo field: the workshop photo covers the right 48% of the hero edge to edge (under the 0.5 dominance cap for a non-humanMoment interior photo); a dark ink panel overlaps the photo’s left edge by design. H1 breaks across the seam, two-tone: lead line in the highlight colour, last line in the signal colour. Small paper time numeral as the time marker, not a loud element. Evidence line, one CTA row, price anchor.',
       mobileComposition: 'Independent composition: photo as a top band (18vh, full-bleed, no text over it); ink panel below with H1, small paper numeral, evidence line, and CTA stacked. The evidence line and CTA must sit inside the first viewport at 390x844. Gutter 20px at 390px.',
       evidence: `${h.openDays ?? ''} ${h.openTime ?? ''}–${h.closeTime ?? ''}, ${h.closedDay ?? ''} tutup`,
       visualSubject: heroImage.subject ?? todo('hero visual subject'),
@@ -183,7 +183,7 @@ export function briefToContract(brief) {
         expectedResult: 'Jumps to the booking form (#pesan); the visitor picks a service and sees its live price before committing.',
         placement: 'Hero, in the CTA row directly under the evidence line',
       },
-      secondaryCTA: { label: content.secondaryCtaLabel ?? 'Lihat layanan & harga', destination: '#layanan' },
+      secondaryCTA: { label: content.secondaryCtaLabel ?? 'Lihat layanan & harga', destination: '#layanan-harga' },
       h1Lines: content.h1Lines ?? ['TODO: baris H1 pertama', 'TODO: baris H1 kedua'],
       highlightedLine: 0,
       highlightColor: whiteToken.hex,
@@ -320,10 +320,10 @@ export function briefToContract(brief) {
     title: `${b.name ?? ''} — ${b.kind ?? ''}, ${b.city ?? ''}`,
     metaDescription: content.metaDescription ?? `${b.name ?? ''} — ${b.kind ?? ''} di ${b.address ?? ''}, ${b.city ?? ''}. Buka ${h.openDays ?? ''} ${h.openTime ?? ''}–${h.closeTime ?? ''}, ${h.closedDay ?? ''} tutup.`,
     nav: [
-      { label: 'Layanan', href: '#layanan' },
-      { label: 'Cara Booking', href: '#cara' },
-      { label: 'Bengkel', href: '#bengkel' },
-      { label: 'Jam & Lokasi', href: '#jam' },
+      { label: 'Layanan', href: '#layanan-harga' },
+      { label: 'Cara Booking', href: '#cara-booking' },
+      { label: 'Bengkel', href: '#di-dalam-bengkel' },
+      { label: 'Jam & Lokasi', href: '#jam-lokasi' },
     ],
     heroSub: content.heroSub ?? '',
     heroFacts: content.heroFacts ?? [],
