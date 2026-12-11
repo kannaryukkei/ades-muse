@@ -36,5 +36,9 @@
   },
   "category": "Tool desain / handoff",
   "champion": true,
-  "championReason": "skor 5, MPL-2.0, matang sejak 2015, rilis 2.20.0 9 Des; satu-satunya tool desain"
+  "championReason": "skor 5, MPL-2.0, matang sejak 2015, rilis 2.20.0 9 Des; satu-satunya tool desain",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Tool desain/handoff Step 3 process; token agreement sebelum build; TIDAK dieksekusi di repo — pola proses saja.",
+  "roleReason": "Skor 5, MPL-2.0, matang sejak 2015; alat desain luar, bukan kode halaman."
 }
