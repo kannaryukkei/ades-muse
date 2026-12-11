@@ -40,5 +40,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Audit pass 1 Step 6 process; mengoreksi render, bukan mengubahnya langsung — tidak ada emit.",
-  "roleReason": "Skor 5, paling aktif (komit+rilis 11 Des), 125.342 bintang; audit rasa, bukan renderer."
+  "roleReason": "Skor 5, paling aktif (komit+rilis 11 Des), 125.342 bintang; audit rasa, bukan renderer.",
+  "subLever": [
+    "qa.taste-design"
+  ],
+  "subLeverReason": {
+    "qa.taste-design": "PENASIHAT — Design Audit pass 1 (Step 6): kosakata anti-generik untuk audit & polish; mengoreksi render, bukan emit."
+  }
 }
