@@ -34,5 +34,9 @@
   },
   "category": "SEO",
   "champion": true,
-  "championReason": "seo-audit = audit (pas dengan QA ADES); ai-seo cadangan (generasi, bukan audit) — satu juara, bukan dua"
+  "championReason": "seo-audit = audit (pas dengan QA ADES); ai-seo cadangan (generasi, bukan audit) — satu juara, bukan dua",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Skill Step 6 planned; audit SEO sebagai QA pasca-render. Meta/SEO <head> halaman bukan hasil emit skill ini — tidak terbukti.",
+  "roleReason": "Audit (pas dengan QA ADES), bukan generator; menilai halaman, bukan mengubah render."
 }
