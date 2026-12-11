@@ -34,5 +34,9 @@
   },
   "category": "Sistem desain brand (referensi)",
   "champion": true,
-  "championReason": "130+ DESIGN.md brand, MIT, aktif; satu-satunya di kategori"
+  "championReason": "130+ DESIGN.md brand, MIT, aktif; satu-satunya di kategori",
+  "lever": "arah-desain",
+  "role": "advisor",
+  "leverEvidence": "Workflow Step 3 planned: 130+ DESIGN.md brand sebagai referensi arah; tidak ada emit ke HTML.",
+  "roleReason": "Referensi desain brand; menasihati arah visual, bukan me-render."
 }
