@@ -1,0 +1,38 @@
+{
+  "name": "skill-creator",
+  "displayName": "Skill Creator",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/LICENSE.txt",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE.txt per-skill di folder skills/skill-creator/ di repo induk anthropics/skills (head: 'Apache License, Version 2.0, January 2004') — dibaca Fase 8 audit batch7, 2026-12-11; direktori skills/skill-creator + SKILL.md (name: skill-creator) terkonfirmasi.",
+  "kind": "process-pattern",
+  "use": "Skill meta resmi Anthropic: memandu agen membuat skill baru dari nol, mengubah/meningkatkan skill yang ada, dan mengukur performa skill (trigger accuracy, eval, benchmark, variance analysis). Relevan untuk pengembangan ADES sebagai sistem skill, bukan untuk halaman situs satu halaman; nol bobot runtime di situs.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill resmi Anthropic di repo induk anthropics/skills (path skills/skill-creator/SKILL.md; lisensi Apache-2.0 per-skill via LICENSE.txt). Repo induk aktif (komit 2026-12-04, 207.033 bintang — angka repo induk). Kandidat ditolak: rolling-codes/better-skill-creator (fork).",
+  "workflow": {
+    "step": "Supporting — no ADES step",
+    "integration": "planned",
+    "role": "Meta-skill: membuat/meningkatkan/mengukur skill agen.",
+    "contribution": "Skill baru/ditingkatkan + evaluasi performanya.",
+    "output": "Skill baru atau revisi skill + hasil eval.",
+    "evidence": "Fase 8 audit batch7 (2026-12-11): skills/skill-creator + SKILL.md terkonfirmasi. Planned — dukungan pengembangan ADES, bukan langkah halaman."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-04",
+    "lastRelease": null,
+    "stars": 207033,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/LICENSE.txt",
+    "verdictReason": "Repo resmi Anthropic (207.033 bintang), aktif (komit 2026-12-04), direktori skills/skill-creator + SKILL.md (name: skill-creator) terkonfirmasi, LICENSE.txt per-skill terverifikasi Apache-2.0 (head: 'Apache License, Version 2.0, January 2004'). Kandidat ditolak: rolling-codes/better-skill-creator (fork/peningkatan pihak ketiga, lisensi 'No resale'), daymade/claude-code-skills (fork yang diperkeras) dan CreminiAI/skillpack (versi pihak ketiga) — yang kanonis bernama 'skill-creator' adalah milik Anthropic."
+  },
+  "category": "Pembuatan skill",
+  "champion": true,
+  "championReason": "skill resmi Anthropic, Apache-2.0, 207.033 bintang; satu-satunya di kategori"
+}
