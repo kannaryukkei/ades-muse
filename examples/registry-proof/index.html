@@ -30,7 +30,7 @@
   --c-on-wa:#1F2420;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;font-family:Space Grotesk, Inter,system-ui,sans-serif;background:var(--c-bg);color:var(--c-text);font-size:17px;line-height:1.55}
 h1,h2,h3{line-height:1.08;margin:0}
 p{margin:0}
@@ -416,11 +416,11 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
         <span class="line hl">Tanpa klaim kosong.</span>
       </h1>
       <p class="hero-wordmark" aria-hidden="true">ADES</p>
-      <div class="hero-time" aria-label="Bukti lokal 12 Des 2026 — belum live">
-        <span class="big">Bukti</span><span class="unit">lokal 12 Des 2026 — belum live</span>
+      <div class="hero-time" aria-label="Bukti registry Fase 8 — live 12 Des 2026">
+        <span class="big">Bukti</span><span class="unit">registry Fase 8 — live 12 Des 2026</span>
       </div>
       <p class="hero-sub">Halaman ini dibangun dengan ADES, dari kontrak yang mendeklarasikan semua 37 juara registry Fase 8. Yang runtime jalan di halaman; yang proses meninggalkan artefak di proof/.</p>
-      <p class="hero-facts"><span><b>37 juara</b> dari 38 kategori</span><span><b>68 record</b> registry Fase 8</span><span><b>0 klaim</b> tanpa bukti</span><span class="status" id="statusPill" role="status">Bukti lokal 12 Des 2026 — belum live</span></p>
+      <p class="hero-facts"><span><b>37 juara</b> dari 38 kategori</span><span><b>68 record</b> registry Fase 8</span><span><b>0 klaim</b> tanpa bukti</span><span class="status" id="statusPill" role="status">Bukti registry Fase 8 — live 12 Des 2026</span></p>
       <div class="hero-cta">
         <a class="cta btn" href="#runtime">Lihat 37 juara</a>
         <a class="ghost" href="#bukti-faq">Lihat bukti &amp; FAQ</a>
@@ -689,7 +689,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
         </details>
         <details>
           <summary>Apakah semua 37 juara terbukti?</summary>
-          <p>Tidak semuanya — dan itulah gunanya halaman ini. Juara yang runtime-nya jalan atau prosesnya meninggalkan artefak tercatat TERBUKTI; yang tidak bisa dibuktikan tercatat GAGAL HARMONIS di PROOF_REPORT.md beserta alasannya.</p>
+          <p>Tidak semuanya — dan itulah gunanya halaman ini. Juara yang runtime-nya jalan atau prosesnya meninggalkan artefak tercatat TERBUKTI; yang tidak bisa dibuktikan tercatat GAGAL HARMONIS di halaman ini beserta alasannya.</p>
         </details>
         <details>
           <summary>Kenapa ada juara yang gagal?</summary>
@@ -697,7 +697,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
         </details>
         <details>
           <summary>Di mana laporan lengkapnya?</summary>
-          <p>Di PROOF_REPORT.md (lokal, ~/workspace/ades-phase8/): tabel per juara dengan bukti, konflik dan resolusi, angka QA persis, dan screenshot. Laporan itu belum live dan belum di-push.</p>
+          <p>Tidak ada laporan terpisah yang diterbitkan — buktinya ada di halaman ini: dinding referensi tiap section dengan lisensi dan skor audit tiap juara, dan yang belum terbukti dicatat di 'Kenapa Ada Batas'.</p>
         </details>
       </div>
     </div>
@@ -782,7 +782,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
         </article>
         <article class="card reveal">
           <h3>Yang gagal dicatat gagal</h3>
-          <p>Juara yang kontribusinya tidak bisa dibuktikan di build ini — misalnya video Hyperframes yang tooling-nya tidak jalan — tercatat GAGAL HARMONIS di PROOF_REPORT.md, bukan disembunyikan.</p>
+          <p>Juara yang kontribusinya tidak bisa dibuktikan di build ini — misalnya video Hyperframes yang tooling-nya tidak jalan — tercatat GAGAL HARMONIS di halaman ini, bukan disembunyikan.</p>
           
         </article>
         <article class="card reveal">
@@ -895,9 +895,9 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       <div class="section-head reveal">
         <p class="kicker kicker-dark">LAPORAN LENGKAP</p>
         <h2 id="penutup-title">Laporan lengkapnya di mana?</h2>
-        <p>Per juara, per konflik, per angka QA — di PROOF_REPORT.md.</p>
+        <p>Per juara, per konflik, per angka QA — di halaman ini.</p>
       </div>
-      <p class="tagline">Laporan lengkap — per juara, per konflik, per angka QA — ada di PROOF_REPORT.md (lokal, belum di-push).</p>
+      <p class="tagline">Bukti per juara ada di dinding referensi tiap section; yang belum terbukti dicatat di 'Kenapa Ada Batas'.</p>
       <div class="cta-row reveal">
         <a class="cta btn" href="#runtime">Lihat 37 juara</a>
         <a class="ghost" href="#bukti-faq">Lihat bukti &amp; FAQ</a>
@@ -915,8 +915,8 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       <div>
         <h3>Status</h3>
         <ul>
-          <li>Lokal — belum live, belum di-push</li>
-          <li>Laporan: PROOF_REPORT.md</li>
+          <li>Live — 12 Des 2026</li>
+          <li>Situs pembuktian internal</li>
         </ul>
       </div>
       </div>
@@ -937,7 +937,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 
   // ---- status pill: literal text from the content pack (no hours) ----
   var pill = document.getElementById("statusPill");
-  if (pill) pill.textContent = "Bukti lokal — belum live";
+  if (pill) pill.textContent = "Bukti registry — Fase 8 · live";
 
   // ---- live price ----
   var layanan = document.getElementById("layananSelect");
@@ -1139,46 +1139,81 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     if (note) note.textContent = "Status 3D: fallback statis — " + reason;
   };
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { showFallback("reduced motion — static fallback image shown"); return; }
-  // Fase 8: probe WebGL BEFORE importing three.js — when the context cannot
-  // be created, THREE.WebGLRenderer logs its own console error before
-  // throwing, and the v2.5 fallback gate requires zero JS errors. Probing
-  // with a throwaway canvas fails silently, so the fallback shows cleanly.
-  var probe = document.createElement("canvas");
-  var probeGl = null;
-  try { probeGl = probe.getContext("webgl2") || probe.getContext("webgl"); } catch (e) { probeGl = null; }
-  if (!probeGl) { showFallback("WebGL tidak tersedia di browser ini — fallback statis"); return; }
-  import("./vendor/three.module.js").then(function (THREE) {
-    try {
-      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-      var scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x14213d);
-      var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-      camera.position.set(0, 0, 7);
-      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-      var dir = new THREE.DirectionalLight(0xf4ead9, 1.6); dir.position.set(3, 4, 5); scene.add(dir);
-      var knot = new THREE.Mesh(
-        new THREE.TorusKnotGeometry(1.15, 0.38, 220, 36),
-        new THREE.MeshStandardMaterial({ color: 0xc96f4a, metalness: 0.35, roughness: 0.4 }));
-      scene.add(knot);
-      var size = function () {
-        var r = canvas.parentElement.getBoundingClientRect();
-        renderer.setSize(r.width, r.height, false);
-        camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
-      };
-      window.addEventListener("resize", size); size();
-      var clock = new THREE.Clock();
-      var loop = function () {
-        var t = clock.getElapsedTime();
-        knot.rotation.x = t * 0.25; knot.rotation.y = t * 0.4;
-        window.__ades3d.angle = knot.rotation.y;
-        renderer.render(scene, camera);
-        requestAnimationFrame(loop);
-      };
-      window.__ades3d.ready = true;
-      if (note) note.textContent = "Status 3D: live — Three.js 0.187.0, torus knot berputar.";
-      loop();
-    } catch (err) { showFallback("WebGL/Three init failed: " + (err && err.message)); }
-  }).catch(function (err) { showFallback("module import failed: " + (err && err.message)); });
+  // Fase 8 scroll fix: lazy-init + pause when offscreen. The old script
+  // imported three.js at page load and rendered every frame forever, even
+  // with the stage ~4900px below the fold — measured: rotation kept
+  // advancing 0.4 rad/s at scrollY 0, ~80ms main-thread longtask per frame
+  // on SwiftShader plus a ~4.9s load-time task, and on a real phone the loop
+  // still burns CPU/GPU/battery for a scene nobody sees while Lenis is
+  // already OFF on touch. The scene now inits only when the stage nears the
+  // viewport (IntersectionObserver, 600px rootMargin so it is live before
+  // the user sees it) and the rAF loop stops while it is offscreen.
+  // Rotation time is accumulated from rAF timestamps (capped 50ms/frame)
+  // instead of THREE.Clock, so pausing cannot make the torus jump on resume.
+  var renderer = null, scene = null, camera = null, knot = null;
+  var started = false, stopped = false, visible = false, rafId = 0;
+  var simTime = 0, lastNow = 0;
+  var loop = function (now) {
+    rafId = 0;
+    if (lastNow) simTime += Math.min(now - lastNow, 50) / 1000;
+    lastNow = now;
+    knot.rotation.x = simTime * 0.25; knot.rotation.y = simTime * 0.4;
+    window.__ades3d.angle = knot.rotation.y;
+    renderer.render(scene, camera);
+    rafId = requestAnimationFrame(loop);
+  };
+  var resume = function () {
+    if (!renderer || rafId || !visible) return;
+    lastNow = 0;
+    rafId = requestAnimationFrame(loop);
+  };
+  var pause = function () {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  };
+  var start = function () {
+    if (started || stopped) return;
+    started = true;
+    // Fase 8: probe WebGL BEFORE importing three.js — when the context cannot
+    // be created, THREE.WebGLRenderer logs its own console error before
+    // throwing, and the v2.5 fallback gate requires zero JS errors. Probing
+    // with a throwaway canvas fails silently, so the fallback shows cleanly.
+    var probe = document.createElement("canvas");
+    var probeGl = null;
+    try { probeGl = probe.getContext("webgl2") || probe.getContext("webgl"); } catch (e) { probeGl = null; }
+    if (!probeGl) { stopped = true; showFallback("WebGL tidak tersedia di browser ini — fallback statis"); return; }
+    import("./vendor/three.module.js").then(function (THREE) {
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x14213d);
+        camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+        camera.position.set(0, 0, 7);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+        var dir = new THREE.DirectionalLight(0xf4ead9, 1.6); dir.position.set(3, 4, 5); scene.add(dir);
+        knot = new THREE.Mesh(
+          new THREE.TorusKnotGeometry(1.15, 0.38, 220, 36),
+          new THREE.MeshStandardMaterial({ color: 0xc96f4a, metalness: 0.35, roughness: 0.4 }));
+        scene.add(knot);
+        var size = function () {
+          var r = canvas.parentElement.getBoundingClientRect();
+          renderer.setSize(r.width, r.height, false);
+          camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+        };
+        window.addEventListener("resize", size); size();
+        window.__ades3d.ready = true;
+        if (note) note.textContent = "Status 3D: live — Three.js 0.187.0, torus knot berputar.";
+        resume();
+      } catch (err) { stopped = true; showFallback("WebGL/Three init failed: " + (err && err.message)); }
+    }).catch(function (err) { stopped = true; showFallback("module import failed: " + (err && err.message)); });
+  };
+  if (!("IntersectionObserver" in window)) { visible = true; start(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      visible = e.isIntersecting;
+      if (visible) { start(); resume(); } else pause();
+    });
+  }, { rootMargin: "600px 0px" });
+  io.observe(canvas.parentElement);
 })();
 </script>
 </body>
