@@ -36,5 +36,9 @@
   },
   "category": "Prinsip gerak",
   "champion": true,
-  "championReason": "skor 5, MIT, prinsip micro-interaction tanpa dependensi runtime; satu-satunya di kategori"
+  "championReason": "skor 5, MIT, prinsip micro-interaction tanpa dependensi runtime; satu-satunya di kategori",
+  "lever": "motion",
+  "role": "advisor",
+  "leverEvidence": "Prinsip micro-interaction (transform & opacity only, <300ms, ease-out/spring, stagger) menjadi nilai di CSS + motionScript (compile.mjs:966 stagger, :1002 ease power3.out); tanpa runtime sendiri.",
+  "roleReason": "Kalah tuas motion dari GSAP (runtime yang mengeksekusi). Perannya menasihati nilai timing, bukan me-render — tidak bisa menggantikan GSAP."
 }
