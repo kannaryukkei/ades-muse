@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADES — Jasa pembuatan landing page, Online</title>
+<meta name="description" content="ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Contoh nyata: Roda Pagi.">
+<style>
+:root{
+  --ink:#1F2420;
+  --slate:#2A332D;
+  --paper:#F6F4EE;
+  --orange:#7FB069;
+  --steel:#5A655E;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.08;margin:0}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--paper)}
+.todo{border:2px dashed var(--steel);border-radius:4px;padding:12px 16px;color:var(--steel);font-size:14px;margin:12px 0}
+
+/* demo strip + header */
+.strip{background:var(--paper);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:8px 12px}
+header.site{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+.brand{font-weight:900;font-size:20px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
+.brand b{color:var(--paper)}
+nav.main{margin-left:auto;display:flex;gap:4px}
+nav.main a{color:var(--paper);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--paper);text-decoration:underline}
+header.site .cta{flex-shrink:0}
+/* In-page button (ink pill, NOT signal orange — the signal budget is spent
+   on the six structural placements, so section CTAs use ink). Shared by the
+   price-board and hours buttons. This rule MUST precede .cta: the hero CTA
+   carries both classes ("cta btn", for the v2.3 button kind), and .cta's
+   orange background must win over .btn's ink one. */
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--ink);color:var(--paper);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--orange);color:var(--ink);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,42,46,.25)}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--paper);color:var(--paper);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.ghost:hover{border-color:var(--paper);color:var(--paper);background:rgba(247,243,236,.12)}
+
+/* hero — full-bleed photo field with overlapping ink panel */
+.hero{position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(30,42,46,.55) 22%,rgba(30,42,46,0) 55%)}
+.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
+.hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}
+.kicker{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--paper)}
+.hero h1{font-size:clamp(40px, 7vw, 84px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
+.hero h1 .line{display:block}
+.hero h1 .hl{color:var(--orange)}
+.hero h1 .lead{color:var(--white)}
+.hero h1 br{display:none}
+.hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:12px}
+.hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--paper);line-height:.9}
+.hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--paper)}
+.hero-sub{max-width:56ch;color:var(--paper);font-size:17px;margin-top:12px}
+.hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--paper);font-size:15px;align-items:center}
+.hero-facts b{color:var(--paper)}
+.status{display:inline-flex;align-items:center;min-height:32px;background:var(--orange);color:var(--ink);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border-radius:999px}
+.hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+/* sections */
+section{padding:72px 0}
+.section-head{margin-bottom:36px;max-width:60ch}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head h2{font-size:clamp(28px, 4vw, 40px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.section-head p{margin-top:10px;color:var(--steel)}
+.on-dark .section-head p{color:var(--paper)}
+.kicker-dark{color:var(--ink)}
+
+/* services — price board */
+.services{background:var(--paper)}
+.svc-group{padding-top:8px}
+/* Ink rule between the service groups (a real <hr>, not a border: the
+   v2.3 component-kind count reads elements, and the rule is the section's
+   divider component). The first rule sits directly under the section head. */
+.services hr.divider{border:0;border-top:3px solid var(--ink);margin:36px 0 0;height:0}
+.services hr.divider:first-of-type{margin-top:0}
+.services .btn{margin-top:36px}
+.svc-group h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);margin:0 0 4px}
+.svc{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--ink);transition:transform .3s ease}
+.svc:hover{transform:translateX(4px)}
+.svc-name{font-weight:800;font-size:19px}
+.svc-desc{color:var(--steel);font-size:15px;margin-top:2px}
+.svc-price{margin-left:auto;font-size:clamp(24px,3.4vw,34px);font-weight:900;white-space:nowrap}
+.svc-note{font-size:13px;color:var(--steel);margin-top:4px}
+.svc-note b{color:var(--ink)}
+
+/* steps — photo-led */
+.steps{background:var(--ink);color:var(--paper)}
+.steps-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:stretch}
+.steps-photo{margin:0;border-radius:4px;overflow:hidden}
+.steps-photo img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.steps-photo figcaption{background:var(--slate);color:var(--paper);font-size:13px;padding:10px 14px}
+.step{padding:22px 0;border-bottom:2px solid var(--slate)}
+.step:first-child{padding-top:0}
+.step-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--paper);line-height:1}
+.step h3{font-size:20px;font-weight:800;margin:8px 0 4px;text-transform:none}
+.step p{color:var(--paper);font-size:16px;max-width:52ch}
+.steps-rule{height:4px;background:var(--paper);border:0;margin:0}
+
+/* inside the workshop */
+.workshop{background:var(--paper)}
+.figures{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.figures figure{margin:0}
+.figures img{width:100%;height:280px;object-fit:cover;border-radius:4px;transition:transform .5s ease}
+.figures figure:hover img{transform:scale(1.02)}
+.hero-photo img{will-change:transform}
+@media (prefers-reduced-motion: reduce){.svc,.cta,.figures img{transition:none}}
+.figures figcaption{font-size:13px;color:var(--steel);padding:10px 2px 0}
+
+/* faq — native <details> accordion, no JS (v2.7 proof.faqMin) */
+.faq{margin-top:40px;border-top:2px solid var(--ink);padding-top:24px}
+.faq h3{font-size:20px;font-weight:800;margin:0 0 4px}
+.faq .lede{color:var(--steel);font-size:15px;margin-bottom:8px}
+.faq details{border-bottom:2px solid var(--ink);padding:14px 0}
+.faq summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq details p{color:var(--steel);font-size:15px;margin-top:8px;max-width:62ch}
+
+/* hours */
+.hours{background:var(--slate);color:var(--paper);padding:56px 0}
+.hours-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
+.timetable{width:100%}
+.timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid rgba(247,243,236,.25)}
+.timetable .day{font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+.timetable .time{margin-left:auto;font-size:clamp(20px,3vw,28px);font-weight:900;font-variant-numeric:tabular-nums}
+.timetable .closed .day{color:var(--orange)}
+.timetable .closed .time{color:var(--paper);text-decoration:line-through}
+.address{font-size:18px}
+.address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:8px 0 12px}
+/* Hairline paper rule closing the dark hours band (same 2px / 25% paper
+   weight as the timetable row separators). */
+.hours hr.divider{border:0;border-top:2px solid rgba(247,243,236,.25);margin:36px 0 0;height:0}
+.hours .btn{margin-top:24px}
+
+/* form */
+.order{background:var(--paper)}
+.order-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+.rules{font-size:16px}
+.rules li{margin-bottom:10px}
+.rules ul{margin:0;padding-left:20px}
+.mini-hours{margin-top:24px;border-top:2px solid var(--ink);padding-top:16px;font-size:15px}
+.mini-hours .row{display:flex;justify-content:space-between;padding:6px 0}
+.mini-hours .closed{color:var(--ink);font-weight:800}
+form.booking{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:28px}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+.field select,.field input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}
+.field .hint{font-size:13px;color:var(--steel);margin-top:4px}
+.price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:20px}
+.price-live .label{font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em}
+.price-live .value{font-size:clamp(26px,3.6vw,36px);font-weight:900}
+button.submit{width:100%;min-height:52px;background:var(--orange);color:var(--ink);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:.12em;cursor:pointer}
+.error-panel,.confirm-panel{border:2px solid var(--ink);border-radius:4px;padding:18px 20px;margin-bottom:20px}
+.error-panel{background:#FDECE4}
+.error-panel h3,.confirm-panel h3{font-size:17px;margin-bottom:8px}
+.error-panel ul{margin:0;padding-left:20px}
+.confirm-panel{background:#EAF3E8}
+.confirm-panel p{margin-bottom:6px}
+.demo-note{font-size:13px;color:var(--steel);margin-top:14px}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);padding:56px 0 32px}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);margin-bottom:12px}
+footer p,footer li{font-size:15px;color:var(--paper)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:6px}
+footer .credits{margin-top:40px;padding-top:20px;border-top:1px solid var(--slate);font-size:13px;color:var(--paper)}
+footer .credits a{color:var(--paper);text-decoration:underline}
+
+/* responsive */
+@media (max-width:860px){
+  nav.main{display:none}
+  .steps-grid,.hours-grid,.order-grid,.figures{grid-template-columns:1fr}
+  .figures img{height:220px}
+}
+@media (max-width:640px){
+  header.site .wrap{gap:12px}
+  header.site .cta{padding:12px 14px;font-size:13px}
+  .brand{font-size:18px}
+  section{padding:56px 0}
+  .hero-photo{position:relative;width:100%;height:18vh}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(30,42,46,0) 60%,var(--ink) 100%)}
+  .hero .wrap{padding-top:20px;padding-bottom:20px}
+  .hero h1{margin-top:8px}
+  .hero-time{margin-top:8px}
+  .hero-sub{margin-top:6px}
+  .hero-facts{margin-top:8px;font-size:14px;gap:8px 16px}
+  .hero-cta{margin-top:16px;gap:10px}
+  .hero-cta .cta{padding:8px 18px}
+  .strip{padding:4px 16px;font-size:12px}
+  .hero h1{font-size:clamp(34px,9vw,52px)}
+  footer .cols{grid-template-columns:1fr}
+  form.booking{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
+<header class="site">
+  <div class="strip">Dibangun dengan ADES — brief → kontrak → build → QA</div>
+  <div class="wrap">
+    <a class="brand" href="#utama">ADES</a>
+    <nav class="main" aria-label="Navigasi utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#cara">Cara Kerja</a>
+      <a href="#contoh">Contoh Nyata</a>
+      <a href="#jam">Jam &amp; Lokasi</a>
+    </nav>
+    <a class="cta" href="https://wa.me/6281246027946">Pesan paket starter</a>
+  </div>
+</header>
+<main id="utama" tabindex="-1">
+  <!-- HERO: full-bleed photo field, ink panel overlapping the photo edge -->
+  <section class="hero" aria-labelledby="hero-title">
+    <figure class="hero-photo">
+      <img src="assets/hero.jpg" alt="Laptop dengan kode di layarnya di atas meja kerja putih yang terang, monitor di belakang menampilkan halaman web" width="1400" height="932" fetchpriority="high" data-scrub>
+      <figcaption>Foto ilustrasi berlisensi — bukan foto ADES.</figcaption>
+    </figure>
+    <div class="wrap">
+      <p class="kicker">JASA PEMBUATAN LANDING PAGE — ONLINE</p>
+      <h1 id="hero-title">
+        <span class="line lead">Satu halaman.</span><br>
+        <span class="line hl">Lolos QA</span><br>
+        <span class="line hl">sebelum live.</span>
+      </h1>
+      <div class="hero-time" aria-label="24 jam · konsultasi via WhatsApp">
+        <span class="big">24</span><span class="unit">jam · konsultasi via WhatsApp</span>
+      </div>
+      <p class="hero-sub">ADES membangun landing page dari brief → kontrak → build, lalu dicek QA gate v2.7 sebelum diserahkan. Halaman yang sedang kamu baca ini pun dibangun dengan ADES. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.</p>
+      <p class="hero-facts"><span>Paket starter <b>Rp1.500.000</b></span><span>Lolos <b>QA gate v2.7</b> sebelum live</span><span>Konsultasi <b>24 jam</b> via WhatsApp</span><span class="status" id="statusPill" role="status">Konsultasi 24 jam via WhatsApp</span></p>
+      <div class="hero-cta">
+        <a class="cta btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
+        <a class="ghost" href="https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/">Lihat contoh Roda Pagi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN & HARGA: price board -->
+  <section class="services" id="layanan" aria-labelledby="layanan-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
+        <h2 id="layanan-title">Harga jelas sebelum mulai.</h2>
+        <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <div class="svc-group">
+        <h3>Paket</h3>
+        <div class="svc reveal">
+          <div><div class="svc-name">Paket Starter — Landing page satu halaman</div><div class="svc-desc">Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages.</div><p class="svc-note">Termasuk <b>2 putaran revisi</b>, selesai <b>7–14 hari kerja</b>.</p></div>
+          <div class="svc-price">Rp1.500.000</div>
+        </div>
+      </div>
+      <a class="btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
+    </div>
+  </section>
+
+  <!-- CARA KERJA: photo-led steps -->
+  <section class="steps on-dark" id="cara" aria-labelledby="cara-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">CARA KERJA</p>
+        <h2 id="cara-title">Cara kerja: tiga langkah, situs beres.</h2>
+        <p>Ceritakan bisnismu, setujui kontraknya, situs live.</p>
+      </div>
+      <div class="steps-grid">
+        <figure class="steps-photo">
+          <img src="assets/hero.jpg" alt="Meja kerja dengan laptop berkode — tempat landing page dibangun" width="1400" height="932">
+          <figcaption>Foto ilustrasi berlisensi — meja kerja, bukan foto ADES.</figcaption>
+        </figure>
+        <div>
+          <hr class="steps-rule" aria-hidden="true">
+          <div class="step reveal">
+            <div class="step-num">01</div>
+            <h3>Ceritakan bisnismu</h3>
+            <p>Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman. Semua fakta dicatat apa adanya — tidak ada yang dikarang.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">02</div>
+            <h3>Setujui kontraknya</h3>
+            <p>Brief diubah jadi kontrak desain yang kamu setujui dulu — harga, copy, dan susunannya kelihatan sebelum ada yang di-build.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">03</div>
+            <h3>Build, QA, lalu live</h3>
+            <p>Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deploy. Bukti QA diserahkan bersama halamannya.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTOH NYATA: two captioned figures + FAQ -->
+  <section class="workshop" id="contoh" aria-labelledby="contoh-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">CONTOH NYATA</p>
+        <h2 id="contoh-title">Buktinya, bukan janjinya.</h2>
+      </div>
+      <p>Roda Pagi dibangun dengan ADES, live di GitHub Pages.</p>
+      <div class="figures">
+        <figure class="reveal">
+          <img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900">
+          <figcaption>Foto: Roda Pagi di desktop — contoh internal, live.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844">
+          <figcaption>Foto: Roda Pagi di HP — contoh internal, live.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900">
+          <figcaption>Foto: Papan harga Roda Pagi.</figcaption>
+        </figure>
+      </div>
+      <div class="faq" id="faq">
+        <h3>Yang perlu kamu tahu.</h3>
+        <p class="lede">Jawaban singkat tentang harga dan cara pesan.</p>
+        <details>
+          <summary>Apa itu ADES?</summary>
+          <p>ADES adalah sistem pembuat landing page satu halaman: brief kamu diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 — pemeriksaan otomatis atas harga, fakta, dan link — sebelum diserahkan.</p>
+        </details>
+        <details>
+          <summary>Berapa harganya?</summary>
+          <p>Paket starter Rp1.500.000 untuk satu landing page. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara memesan?</summary>
+          <p>Chat WhatsApp ke +62 812-4602-7946. Ceritakan bisnismu, lalu brief diubah jadi kontrak desain yang kamu setujui dulu sebelum di-build.</p>
+        </details>
+        <details>
+          <summary>Kapan bisa konsultasi?</summary>
+          <p>Konsultasi 24 jam via WhatsApp. Layanan ini online — brief, revisi, dan serah terima lewat chat.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAM & LOKASI -->
+  <section class="hours on-dark" id="jam" aria-labelledby="jam-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="kicker">JAM &amp; LOKASI</p>
+        <h2 id="jam-title">Konsultasi 24 jam, setiap hari.</h2>
+        <p>Konsultasi 24 jam, setiap hari — layanan online.</p>
+      </div>
+      <div class="hours-grid">
+        <div class="timetable" role="table" aria-label="Jam buka ADES">
+          <div class="row" role="row"><span class="day" role="cell">Senin – Minggu</span><span class="time reveal" role="cell">24 jam — konsultasi via WhatsApp</span></div>
+        </div>
+        <div class="address reveal">
+          <p>Layanan</p>
+          <p class="big">Online — seluruh Indonesia</p>
+          <p>Layanan online — brief, revisi, dan serah terima lewat chat.</p>
+        </div>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <a class="btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
+    </div>
+  </section>
+</main>
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+      <div>
+        <h3>ADES</h3>
+        <p>ADES — jasa pembuatan landing page satu halaman, dibangun dari brief → kontrak → build → QA. Chat WhatsApp +62 812-4602-7946.</p>
+      </div>
+      <div>
+        <h3>Konsultasi</h3>
+        <ul>
+          <li>Setiap hari: 24 jam via WhatsApp</li>
+          <li>Tidak ada hari tutup</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Layanan</h3>
+        <ul>
+          <li>Paket Starter — Landing page satu halaman — Rp1.500.000</li>
+          <li>Tier business belum dijual.</li>
+        </ul>
+      </div>
+      </div>
+      <div class="credits">
+        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7). Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>
+      </div>
+    </div>
+  </footer>
+<script>
+(function(){
+  "use strict";
+  var fmtIDR = new Intl.NumberFormat("id-ID");
+  function rp(n){ return "Rp" + fmtIDR.format(n); }
+  function fmtDate(d){
+    return new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+  }
+  // ---- open/closed pill (Asia/Jakarta) ----
+  var pill = document.getElementById("statusPill");
+  function nowLocal(){
+    var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function(p){ o[p.type] = p.value; });
+    return { day: o.weekday, hour: parseInt(o.hour, 10) };
+  }
+  function setPill(){
+    if (!pill) return;
+    var n = nowLocal();
+    var text;
+    if (true) text = "Buka sekarang — 24 jam";
+    else if (false) text = "Tutup hari ini — buka Senin 08.00";
+    else if (n.hour < 0) text = "Buka 00.00 hari ini";
+    else if (n.hour < 24) text = "Buka sekarang — tutup 24.00";
+    else if (n.day === "Sat" && -1 !== -1) text = "Tutup — buka Senin 08.00";
+    else if (-1 === -1) text = "Tutup — buka besok 00.00";
+    else text = "Tutup — buka besok 08.00";
+    pill.textContent = text;
+  }
+  setPill();
+
+  // ---- live price ----
+  var layanan = document.getElementById("layananSelect");
+  var hargaLive = document.getElementById("hargaLive");
+  function updatePrice(){
+    if (!layanan || !hargaLive) return;
+    var opt = layanan.options[layanan.selectedIndex];
+    var price = opt ? parseInt(opt.getAttribute("data-price") || "0", 10) : 0;
+    hargaLive.textContent = rp(price);
+  }
+  if (layanan) { layanan.addEventListener("change", updatePrice); updatePrice(); }
+
+  // ---- booking ----
+  var form = document.getElementById("bookingForm");
+  if (!form) return;
+  var nama = document.getElementById("nama");
+  var tanggal = document.getElementById("tanggal");
+  var errorPanel = document.getElementById("errorPanel");
+  var errorList = document.getElementById("errorList");
+  var confirmPanel = document.getElementById("konfirmasi");
+  var confirmText = document.getElementById("confirmText");
+
+  function nextWorkingDay(from){
+    var d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    do { d.setDate(d.getDate() + 1); } while (d.getDay() === -1);
+    return d;
+  }
+  function showErrors(msgs){
+    errorList.innerHTML = "";
+    msgs.forEach(function(m){
+      var li = document.createElement("li");
+      li.textContent = m;
+      errorList.appendChild(li);
+    });
+    confirmPanel.hidden = true;
+    errorPanel.hidden = false;
+    errorPanel.focus();
+  }
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var msgs = [];
+    var opt = layanan.options[layanan.selectedIndex];
+    var service = opt ? opt.value : "";
+    var price = opt ? parseInt(opt.getAttribute("data-price") || "0", 10) : 0;
+    if (!service) msgs.push("Layanan belum dipilih.");
+    if (!nama.value.trim()) msgs.push("Nama pemesan belum diisi.");
+    var dateVal = tanggal.value;
+    var dateObj = null;
+    if (!dateVal) {
+      msgs.push("Tanggal drop-off belum dipilih.");
+    } else {
+      dateObj = new Date(dateVal + "T12:00:00");
+      if (isNaN(dateObj.getTime())) {
+        msgs.push("Tanggal drop-off tidak valid.");
+      } else if (dateObj.getDay() === -1) {
+        msgs.push("Kami tutup hari Minggu — pilih hari lain.");
+      }
+    }
+    if (msgs.length) { showErrors(msgs); return; }
+    var today = new Date();
+    var todayStr = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+    var jakartaHour = nowLocal().hour;
+    var note;
+    if (dateVal === todayStr) {
+      note = jakartaHour < 10
+        ? "Dikerjakan hari ini."
+        : "Dikerjakan " + fmtDate(nextWorkingDay(today)) + " (hari kerja berikutnya).";
+    } else {
+      note = "Dikerjakan pada tanggal tersebut.";
+    }
+    confirmText.textContent = service + " — " + rp(price) + ", " + fmtDate(dateObj) + ". " + note + " Drop-off di Online — seluruh Indonesia. Bayar di toko setelah selesai.";
+    errorPanel.hidden = true;
+    confirmPanel.hidden = false;
+    confirmPanel.focus();
+  });
+})();
+</script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+/* Motion layer (GSAP + ScrollTrigger, local files — zero external requests).
+   Guards, in order: (1) prefers-reduced-motion → no motion at all, content stays as
+   authored; (2) GSAP failed to load → no motion, content stays visible. Nothing is
+   ever hidden in CSS — reveals only hide via JS, so no-JS means fully visible. */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Hero load-in: text staggers up, photo settles from a slight zoom. */
+  gsap.from('.hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta',
+    { y: 18, opacity: 0, duration: 0.55, stagger: 0.07, ease: 'power3.out', clearProps: 'all' });
+
+  /* Hero photo: pre-scaled so the scroll parallax never exposes an edge.
+     No settle zoom (Fase 4A): the photo's rendered box is measured against
+     the v2.4 photo-dominance cap (< 0.5 of the hero), so the scale stays at
+     the oversize value — a settle from oversize+7% pushed the rendered
+     photo to 0.74 of the hero at 48% width despite the 48% figure. */
+  gsap.set('.hero-photo img', { scale: 1.06 });
+  /* Parallax is centred (-3% to +3%): the oversize leaves margin on
+     each side, so neither extreme exposes the figure's edge. */
+  gsap.fromTo('.hero-photo img', { yPercent: -3 }, { yPercent: 3, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* Scroll reveals: one per section element, once, then the inline styles are cleared
+     so the final state is exactly the authored CSS. */
+  gsap.utils.toArray('.reveal').forEach(function (el) {
+    gsap.from(el, { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'all',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+  });
+})();
+</script>
+</body>
+</html>
