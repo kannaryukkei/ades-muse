@@ -1,1 +1,31 @@
-{"measurements":{"correctionToTeardown":"qa/TEARDOWN.md says 'every section kicker+H2+sub'. The markup has NO kicker/eyebrow element (0 matches for kicker/eyebrow/overline classes). What every section actually has is a .sec-head block: H2 + one specific sub-paragraph. The pattern is the H2+sub head, not a kicker.","secHeadCount":9,"secHeadSections":["Layanan & Harga","Booking Kursi Kamu","Kenapa Pilih Arunika","Dari Duduk, Sampai Pulang Rapi","Galeri Hasil Potongan","Kata Pelanggan","Kunjungi Kami","Pertanyaan Umum","Dibangun Dengan"],"status":"VERIFIED — rendered locally in Chromium 2026-12-02; .sec-head blocks counted from the file (9), subs quoted verbatim","subExample":"Layanan & Harga — 'Empat layanan, harga final di depan. Tidak ada tambahan diam-diam di kasir — yang kamu lihat, itu yang kamu bayar.'"},"name":"section-head-h2-plus-sub","prevents":"verdict #11 — sections with no head structure at all (Senja v2.2: no kicker/head in any section; the QA probe 'kicker not found' was a real absence); verdict #6 — section headers lose to the benchmark","renders":{"1440":"data/patterns/renders/section-head-h2-plus-sub-1440.png","390":"data/patterns/renders/section-head-h2-plus-sub-390.png"},"sourceSite":"Arunika Barbershop (comparator file, shown by Aman 2026-12-02)","sourceUrl":"local file: ~/workspace/user/files/Arunika_Barbershop.html","what":"Every content section opens with the same head: an H2 plus one sub-paragraph that says what this section settles, in specific words, not a generic line. 'Layanan & Harga' is followed by 'Empat layanan, harga final di depan. Tidak ada tambahan diam-diam di kasir — yang kamu lihat, itu yang kamu bayar.' 'Booking Kursi Kamu' is followed by 'Isi empat langkah singkat di bawah. Pesan WhatsApp tersusun otomatis — kamu tinggal tekan kirim.' Nine sections, nine heads, no section left to introduce itself. Honest correction to the v2.2 teardown: the head is H2 + sub, not a kicker — there is no kicker element in the file, and the builder must not claim one.","whenNotToUse":"Do not write a generic sub ('Lorem-style' or a restatement of the H2), and do not skip the head on any section.","whenToUse":"Every section of every build. H2 + one specific sub-paragraph that states what the section settles and what the visitor gets from it."}
+{
+  "measurements": {
+    "correctionToTeardown": "qa/TEARDOWN.md says 'every section kicker+H2+sub'. The markup has NO kicker/eyebrow element (0 matches for kicker/eyebrow/overline classes). What every section actually has is a .sec-head block: H2 + one specific sub-paragraph. The pattern is the H2+sub head, not a kicker.",
+    "secHeadCount": 9,
+    "secHeadSections": [
+      "Layanan & Harga",
+      "Booking Kursi Kamu",
+      "Kenapa Pilih Arunika",
+      "Dari Duduk, Sampai Pulang Rapi",
+      "Galeri Hasil Potongan",
+      "Kata Pelanggan",
+      "Kunjungi Kami",
+      "Pertanyaan Umum",
+      "Dibangun Dengan"
+    ],
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02; .sec-head blocks counted from the file (9), subs quoted verbatim",
+    "subExample": "Layanan & Harga — 'Empat layanan, harga final di depan. Tidak ada tambahan diam-diam di kasir — yang kamu lihat, itu yang kamu bayar.'"
+  },
+  "name": "section-head-h2-plus-sub",
+  "prevents": "verdict #11 — sections with no head structure at all (Senja v2.2: no kicker/head in any section; the QA probe 'kicker not found' was a real absence); verdict #6 — section headers lose to the benchmark",
+  "renders": {
+    "1440": "data/patterns/renders/section-head-h2-plus-sub-1440.png",
+    "390": "data/patterns/renders/section-head-h2-plus-sub-390.png"
+  },
+  "sourceSite": "Arunika Barbershop (comparator file, shown by Aman 2026-12-02)",
+  "sourceUrl": "local file: ~/workspace/user/files/Arunika_Barbershop.html",
+  "what": "Every content section opens with the same head: an H2 plus one sub-paragraph that says what this section settles, in specific words, not a generic line. 'Layanan & Harga' is followed by 'Empat layanan, harga final di depan. Tidak ada tambahan diam-diam di kasir — yang kamu lihat, itu yang kamu bayar.' 'Booking Kursi Kamu' is followed by 'Isi empat langkah singkat di bawah. Pesan WhatsApp tersusun otomatis — kamu tinggal tekan kirim.' Nine sections, nine heads, no section left to introduce itself. Honest correction to the v2.2 teardown: the head is H2 + sub, not a kicker — there is no kicker element in the file, and the builder must not claim one.",
+  "whenNotToUse": "Do not write a generic sub ('Lorem-style' or a restatement of the H2), and do not skip the head on any section.",
+  "whenToUse": "Every section of every build. H2 + one specific sub-paragraph that states what the section settles and what the visitor gets from it.",
+  "requiresResources": []
+}

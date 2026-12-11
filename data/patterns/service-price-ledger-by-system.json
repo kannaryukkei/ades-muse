@@ -1,1 +1,40 @@
-{"measurements": {"consoleErrorsNote": "43 console errors at 1440, 46 at 390 — mostly failed 403 resource loads plus 'jQuery is not defined' / 'wp is not defined' page errors; noted, not proof the page is broken", "correction": "Staging draft claimed 12 groups (text-fetch 11 Des 2026); live-DOM recount at 1440 + 390 found 11 <strong> group labels — corrected 12 -> 11", "freeJobs": 4, "groupNames": ["General Shop Rate", "Drivetrain", "Brakes", "Fork and Handlebars", "Suspension Service", "Seat and Setpost", "General Frame", "Wheels", "Accessory Install", "Other Shop Services", "Electronic Systems"], "groups": 11, "images": 1, "priceRows": 82, "shopRate": "$100/hour", "status": "VERIFIED — rendered 1440 + 390, 11 Des 2026", "tables": 7, "totalRows": 107, "verifiedViewport": "1440 + 390 widths, Playwright/Chromium 11 Des 2026 (rerun6, 15:50 WIB); screenshots in workspace/ades-phase4b3/renders6/ — binary upload to data/patterns/renders/ pending"}, "name": "service-price-ledger-by-system", "prevents": "Price hidden until contact — verdict #16's winning H1 was 'HARGA DI DEPAN' (price up front); a visitor who cannot check the cost cannot decide.", "renders": {"1440": "data/patterns/renders/campfire-cycling-1440.png — captured 11 Des 2026 (Playwright/Chromium rerun6, workspace/ades-phase4b3/renders6/); binary upload pending", "390": "data/patterns/renders/campfire-cycling-390.png — captured 11 Des 2026 (Playwright/Chromium rerun6, workspace/ades-phase4b3/renders6/); binary upload pending"}, "sourceSite": "Campfire Cycling — Tucson, USA", "sourceUrl": "https://www.campfirecycling.com/bicycle-repair-center", "what": "The full repair price list as a ledger grouped by bike system (11 groups), every job named with its scope and its price, including Free jobs, with the shop rate ($100/hour) stated at the top. 82 priced rows across 7 tables (107 rows total). The visitor can price a job before contacting the shop.", "whenNotToUse": "Do not publish prices you will not honour, and do not hide the 'parts not included' qualifier — Campfire states it in the package rows. Do not use a ledger for a business whose price genuinely depends on inspection; use a from-price plus a photo-first quote instead (see photo-first-quote-form).", "whenToUse": "Any repair/service business whose jobs vary by system or part: publish the whole ledger, grouped the way a customer describes the problem, with scope in the same row as the price."}
+{
+  "measurements": {
+    "consoleErrorsNote": "43 console errors at 1440, 46 at 390 — mostly failed 403 resource loads plus 'jQuery is not defined' / 'wp is not defined' page errors; noted, not proof the page is broken",
+    "correction": "Staging draft claimed 12 groups (text-fetch 11 Des 2026); live-DOM recount at 1440 + 390 found 11 <strong> group labels — corrected 12 -> 11",
+    "freeJobs": 4,
+    "groupNames": [
+      "General Shop Rate",
+      "Drivetrain",
+      "Brakes",
+      "Fork and Handlebars",
+      "Suspension Service",
+      "Seat and Setpost",
+      "General Frame",
+      "Wheels",
+      "Accessory Install",
+      "Other Shop Services",
+      "Electronic Systems"
+    ],
+    "groups": 11,
+    "images": 1,
+    "priceRows": 82,
+    "shopRate": "$100/hour",
+    "status": "VERIFIED — rendered 1440 + 390, 11 Des 2026",
+    "tables": 7,
+    "totalRows": 107,
+    "verifiedViewport": "1440 + 390 widths, Playwright/Chromium 11 Des 2026 (rerun6, 15:50 WIB); screenshots in workspace/ades-phase4b3/renders6/ — binary upload to data/patterns/renders/ pending"
+  },
+  "name": "service-price-ledger-by-system",
+  "prevents": "Price hidden until contact — verdict #16's winning H1 was 'HARGA DI DEPAN' (price up front); a visitor who cannot check the cost cannot decide.",
+  "renders": {
+    "1440": "data/patterns/renders/campfire-cycling-1440.png — captured 11 Des 2026 (Playwright/Chromium rerun6, workspace/ades-phase4b3/renders6/); binary upload pending",
+    "390": "data/patterns/renders/campfire-cycling-390.png — captured 11 Des 2026 (Playwright/Chromium rerun6, workspace/ades-phase4b3/renders6/); binary upload pending"
+  },
+  "sourceSite": "Campfire Cycling — Tucson, USA",
+  "sourceUrl": "https://www.campfirecycling.com/bicycle-repair-center",
+  "what": "The full repair price list as a ledger grouped by bike system (11 groups), every job named with its scope and its price, including Free jobs, with the shop rate ($100/hour) stated at the top. 82 priced rows across 7 tables (107 rows total). The visitor can price a job before contacting the shop.",
+  "whenNotToUse": "Do not publish prices you will not honour, and do not hide the 'parts not included' qualifier — Campfire states it in the package rows. Do not use a ledger for a business whose price genuinely depends on inspection; use a from-price plus a photo-first quote instead (see photo-first-quote-form).",
+  "whenToUse": "Any repair/service business whose jobs vary by system or part: publish the whole ledger, grouped the way a customer describes the problem, with scope in the same row as the price.",
+  "requiresResources": []
+}

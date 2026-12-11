@@ -1,1 +1,27 @@
-{"measurements":{"amberRole":"brand (headings highlight, marquee, header CTA, borders)","brandColors":"charcoal + amber","greenColor":"rgb(34, 192, 100)","greenElementCount":4,"greenElements":["live-dot in the 'BUKA HARI INI' pill","hero CTA 'Booking via WhatsApp'","booking submit 'Kirim Booking via WhatsApp'","second live dot (span.dot)"],"status":"VERIFIED — rendered locally in Chromium 2026-12-02, green elements counted from the live DOM"},"name":"signal-color-single-job","prevents":"verdict #13 point 7 — green used as the primary action color on ~10 buttons, a fourth voice fighting navy + terracotta + bone (Senja R2: 9 green elements); verdict #12 — color composition doesn't work","renders":{"1440":"data/patterns/renders/signal-color-single-job-1440.png","390":"data/patterns/renders/signal-color-single-job-390.png"},"sourceSite":"Arunika Barbershop (comparator file, shown by Aman 2026-12-02)","sourceUrl":"local file: ~/workspace/user/files/Arunika_Barbershop.html","what":"Green (rgb 34, 192, 100) appears on exactly four elements, and all four mean the same one thing: WhatsApp / live. The live dot in the status pill, the hero 'Booking via WhatsApp' button, the booking submit button, and one more live dot. Amber is the brand; green is the signal. Because green is never used for anything else, the visitor learns in one glance that green means 'talk to us now'. The count is the rule: a signal color with one job can be counted in the DOM.","whenNotToUse":"Never use the signal color as the primary action color on every button, and never let it become a fourth palette voice.","whenToUse":"When a build needs one action that must be unmissable (WhatsApp booking, live status). Give the signal color exactly one job, use it at most ~4 times on the page, and count it in QA."}
+{
+  "measurements": {
+    "amberRole": "brand (headings highlight, marquee, header CTA, borders)",
+    "brandColors": "charcoal + amber",
+    "greenColor": "rgb(34, 192, 100)",
+    "greenElementCount": 4,
+    "greenElements": [
+      "live-dot in the 'BUKA HARI INI' pill",
+      "hero CTA 'Booking via WhatsApp'",
+      "booking submit 'Kirim Booking via WhatsApp'",
+      "second live dot (span.dot)"
+    ],
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, green elements counted from the live DOM"
+  },
+  "name": "signal-color-single-job",
+  "prevents": "verdict #13 point 7 — green used as the primary action color on ~10 buttons, a fourth voice fighting navy + terracotta + bone (Senja R2: 9 green elements); verdict #12 — color composition doesn't work",
+  "renders": {
+    "1440": "data/patterns/renders/signal-color-single-job-1440.png",
+    "390": "data/patterns/renders/signal-color-single-job-390.png"
+  },
+  "sourceSite": "Arunika Barbershop (comparator file, shown by Aman 2026-12-02)",
+  "sourceUrl": "local file: ~/workspace/user/files/Arunika_Barbershop.html",
+  "what": "Green (rgb 34, 192, 100) appears on exactly four elements, and all four mean the same one thing: WhatsApp / live. The live dot in the status pill, the hero 'Booking via WhatsApp' button, the booking submit button, and one more live dot. Amber is the brand; green is the signal. Because green is never used for anything else, the visitor learns in one glance that green means 'talk to us now'. The count is the rule: a signal color with one job can be counted in the DOM.",
+  "whenNotToUse": "Never use the signal color as the primary action color on every button, and never let it become a fourth palette voice.",
+  "whenToUse": "When a build needs one action that must be unmissable (WhatsApp booking, live status). Give the signal color exactly one job, use it at most ~4 times on the page, and count it in QA.",
+  "requiresResources": []
+}

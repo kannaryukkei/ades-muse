@@ -1,1 +1,35 @@
-{"measurements":{"backgrounds":"two dark tones alternating (#141311 / #1b1a17) + amber jolt (marquee + CTA band)","blockCount":11,"blockHeightsPx":{"booking":1020,"ctaBand":254,"faq":687,"galeri":873,"hero":761,"kenapa":670,"kunjungi":507,"layanan":705,"marquee":43,"proses":886,"sourcesWall":2932,"testimoni":490},"layouts":"4-col service cards; 3-step booking + live summary; 1-wide + 3 'why' cards; giant-number process; 6-photo gallery; 3 testimonial cards; 3 visit cards; 6 FAQ accordions; amber CTA band; 26-card sources wall","pageHeightPx1440":10179,"status":"VERIFIED — rendered locally in Chromium 2026-12-02, section heights measured from the live DOM"},"name":"no-two-sections-share-layout","prevents":"verdict #11 — 7 sections, 3 bone in a row on the same background, one template executed with the same spacing (Senja v2.2); verdict #10 — monotony kills even a good hero","renders":{"390":"data/patterns/renders/no-two-sections-share-layout-390.png","1440":"data/patterns/renders/no-two-sections-share-layout-1440.png"},"sourceSite":"Arunika Barbershop (comparator file, shown by Aman 2026-12-02)","sourceUrl":"local file: ~/workspace/user/files/Arunika_Barbershop.html","what":"Arunika varies composition by visitor task: service choices use package cards; booking becomes an option-grid configurator with a live summary; benefits, process, gallery, testimonials, visit facts and FAQ each have their own presentation. The page shares a charcoal/amber visual grammar, card tokens, typography roles and consistent content width. This demonstrates purposeful rhythm—not a rule that every section must be unique. Its long “Dibangun Dengan” implementation/source wall is provenance material, not customer-facing content and should not justify extra page length.","whenNotToUse":"Do not duplicate the source's section count, exact order, repeated blocks or 26-card source/tool wall. Do not create a different layout for every section merely to satisfy variety, nor make adjacent sections identical by default. Reuse layouts when repeated content belongs to one family (for example, service packages); vary section job and rhythm, not every component geometry.","whenToUse":"For multi-section pages, vary composition when the visitor's task changes (compare, browse, understand, decide, book, visit). Keep shared grid edges, type roles, colour meanings, image treatment and component recipes so the page reads as one world. Reuse layouts for genuinely repeated content; distinguish adjacent sections through role, density, scale, image, material or transition rather than arbitrary offsets. Tie asymmetry to a shared grid and give every large whitespace interval a clear pacing or focus purpose."}
+{
+  "measurements": {
+    "backgrounds": "two dark tones alternating (#141311 / #1b1a17) + amber jolt (marquee + CTA band)",
+    "blockCount": 11,
+    "blockHeightsPx": {
+      "booking": 1020,
+      "ctaBand": 254,
+      "faq": 687,
+      "galeri": 873,
+      "hero": 761,
+      "kenapa": 670,
+      "kunjungi": 507,
+      "layanan": 705,
+      "marquee": 43,
+      "proses": 886,
+      "sourcesWall": 2932,
+      "testimoni": 490
+    },
+    "layouts": "4-col service cards; 3-step booking + live summary; 1-wide + 3 'why' cards; giant-number process; 6-photo gallery; 3 testimonial cards; 3 visit cards; 6 FAQ accordions; amber CTA band; 26-card sources wall",
+    "pageHeightPx1440": 10179,
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, section heights measured from the live DOM"
+  },
+  "name": "no-two-sections-share-layout",
+  "prevents": "verdict #11 — 7 sections, 3 bone in a row on the same background, one template executed with the same spacing (Senja v2.2); verdict #10 — monotony kills even a good hero",
+  "renders": {
+    "390": "data/patterns/renders/no-two-sections-share-layout-390.png",
+    "1440": "data/patterns/renders/no-two-sections-share-layout-1440.png"
+  },
+  "sourceSite": "Arunika Barbershop (comparator file, shown by Aman 2026-12-02)",
+  "sourceUrl": "local file: ~/workspace/user/files/Arunika_Barbershop.html",
+  "what": "Arunika varies composition by visitor task: service choices use package cards; booking becomes an option-grid configurator with a live summary; benefits, process, gallery, testimonials, visit facts and FAQ each have their own presentation. The page shares a charcoal/amber visual grammar, card tokens, typography roles and consistent content width. This demonstrates purposeful rhythm—not a rule that every section must be unique. Its long “Dibangun Dengan” implementation/source wall is provenance material, not customer-facing content and should not justify extra page length.",
+  "whenNotToUse": "Do not duplicate the source's section count, exact order, repeated blocks or 26-card source/tool wall. Do not create a different layout for every section merely to satisfy variety, nor make adjacent sections identical by default. Reuse layouts when repeated content belongs to one family (for example, service packages); vary section job and rhythm, not every component geometry.",
+  "whenToUse": "For multi-section pages, vary composition when the visitor's task changes (compare, browse, understand, decide, book, visit). Keep shared grid edges, type roles, colour meanings, image treatment and component recipes so the page reads as one world. Reuse layouts for genuinely repeated content; distinguish adjacent sections through role, density, scale, image, material or transition rather than arbitrary offsets. Tie asymmetry to a shared grid and give every large whitespace interval a clear pacing or focus purpose.",
+  "requiresResources": []
+}

@@ -1,1 +1,33 @@
-{"measurements":{"bodyGear":"body copy, small and readable (Archivo 400–600)","displayGear":"Archivo 500–900; H1 68.8px/900, uppercase, tracking -1.03px, line-height 1.02; giant '01' numerals in the process section; large prices on service cards","fontFamilies":["Archivo (display + body)","Archivo Narrow (labels)"],"fontWeightsUsed":[500,600,700,800,900],"labelGear":"uppercase, tracking .12–.3em (6 letter-spacing .12em+ rules in the stylesheet; labels such as 'BUKA HARI INI · 10.00–21.00 WIB')","status":"VERIFIED — rendered locally in Chromium 2026-12-02, weights and families counted from the stylesheet"},"name":"three-gear-type-system","prevents":"verdict #12 — typography basic (Senja rematch: 2 weights, no labels); verdict #11 — typography 2 gears vs 3 (Senja v2.2: 700 display + 400/600 body, no uppercase labels)","renders":{"1440":"data/patterns/renders/three-gear-type-system-1440.png","390":"data/patterns/renders/three-gear-type-system-390.png"},"sourceSite":"Arunika Barbershop (comparator file, shown by Aman 2026-12-02)","sourceUrl":"local file: ~/workspace/user/files/Arunika_Barbershop.html","what":"Three type gears, each with a job: display — Archivo 500–900, huge and tight (H1 68.8px/900, uppercase, tracking −1.03px; giant '01' numerals; big prices on cards); label — Archivo Narrow, uppercase, tracking .12–.3em (status pill, section labels); body — small readable copy. Typography is used as decoration: the amber H1 line with its underline, the giant process numerals, the big prices. A build with one gear reads as 'one big sentence'; three gears read as a designed page.","whenNotToUse":"Do not ship a type system with only display + body, and do not use display weight below 800 for the H1.","whenToUse":"Every build. Declare three gears in the contract (display weight 800+, label uppercase tracking ≥.12em, body ≤17px) and use type as decoration at least twice (H1 highlight line, giant numerals, or big prices)."}
+{
+  "measurements": {
+    "bodyGear": "body copy, small and readable (Archivo 400–600)",
+    "displayGear": "Archivo 500–900; H1 68.8px/900, uppercase, tracking -1.03px, line-height 1.02; giant '01' numerals in the process section; large prices on service cards",
+    "fontFamilies": [
+      "Archivo (display + body)",
+      "Archivo Narrow (labels)"
+    ],
+    "fontWeightsUsed": [
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "labelGear": "uppercase, tracking .12–.3em (6 letter-spacing .12em+ rules in the stylesheet; labels such as 'BUKA HARI INI · 10.00–21.00 WIB')",
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, weights and families counted from the stylesheet"
+  },
+  "name": "three-gear-type-system",
+  "prevents": "verdict #12 — typography basic (Senja rematch: 2 weights, no labels); verdict #11 — typography 2 gears vs 3 (Senja v2.2: 700 display + 400/600 body, no uppercase labels)",
+  "renders": {
+    "1440": "data/patterns/renders/three-gear-type-system-1440.png",
+    "390": "data/patterns/renders/three-gear-type-system-390.png"
+  },
+  "sourceSite": "Arunika Barbershop (comparator file, shown by Aman 2026-12-02)",
+  "sourceUrl": "local file: ~/workspace/user/files/Arunika_Barbershop.html",
+  "what": "Three type gears, each with a job: display — Archivo 500–900, huge and tight (H1 68.8px/900, uppercase, tracking −1.03px; giant '01' numerals; big prices on cards); label — Archivo Narrow, uppercase, tracking .12–.3em (status pill, section labels); body — small readable copy. Typography is used as decoration: the amber H1 line with its underline, the giant process numerals, the big prices. A build with one gear reads as 'one big sentence'; three gears read as a designed page.",
+  "whenNotToUse": "Do not ship a type system with only display + body, and do not use display weight below 800 for the H1.",
+  "whenToUse": "Every build. Declare three gears in the contract (display weight 800+, label uppercase tracking ≥.12em, body ≤17px) and use type as decoration at least twice (H1 highlight line, giant numerals, or big prices).",
+  "requiresResources": [
+    "google-fonts"
+  ]
+}

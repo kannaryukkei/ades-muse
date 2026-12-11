@@ -1,1 +1,28 @@
-{"measurements": {"amenities": 7, "breakfast": "southern-style breakfast at sister property Smithfield Gourmet Bakery & Café; not included with promotional rates except military discounts", "gardenHouseRooms": 3, "gardenHouseWholeHouseRate": "$489 M–Th / $569 F–Su", "headingVsTableConflict": "hero heading says 'Starting at $165/night' (average/starting rate); lowest table rate is $169 (Sprigg, Sun–Thu; $179 Fri–Sat)", "images": 1, "innHours": "Inn & Tavern Tue–Sat 11:30–7:30, Sun & Mon closed; B&B open every day", "romancePackage": "$450 + tax (red rose + chocolate on pillow, champagne + fruit & cheese platter, 3-course dinner for two)", "status": "VERIFIED — rendered desktop 1920px, 11 Des 2026; mobile 390 pending", "suiteRate": "$179 Sun–Thu / $199 Fri–Sat, all five suites", "suites": 5, "verifiedViewport": "desktop 1920x959, live browser 11 Des 2026; mobile 390 pending"}, "name": "named-suite-rate-table", "prevents": "A rooms page where the guest must click each room to learn its price — the comparison the guest needs is the one the page refuses to show.", "renders": {"1440": "data/patterns/renders/named-suite-rate-table-1920.png — OWED, screenshot captured desktop 1920px 11 Des 2026 (browser-task snapshot e096f905 look.0.jpg; binary upload pending)", "390": "NOT CAPTURED — mobile 390 render pending"}, "sourceSite": "The Smithfield Inn — Smithfield, Virginia, USA", "sourceUrl": "https://smithfieldinn.net/stay/", "what": "Five named suites (Luter, Todd, Sykes, Washington, Gwaltney) in one rate table with weekday and weekend columns — all five at the same $179 Sun–Thu / $199 Fri–Sat — plus three Garden House rooms and a whole-house rate ($489/$569). A seven-item amenities list, a $450 Romance Package with itemised inclusions, and breakfast at the sister bakery two doors down. The names make the rooms memorable; the single price makes the choice about the room, not the money.", "whenNotToUse": "Do not give every room the same price and then hide the real differences (fireplace, size) — if the price is identical, the differences must be stated on the same page. Do not let a marketing headline ('from $165') disagree with the rate table ($169 lowest).", "whenToUse": "A small inn/B&B with a handful of named rooms: one table, one price per room per season, names instead of numbers, and one package with its inclusions itemised — so the guest compares rooms, not rates."}
+{
+  "measurements": {
+    "amenities": 7,
+    "breakfast": "southern-style breakfast at sister property Smithfield Gourmet Bakery & Café; not included with promotional rates except military discounts",
+    "gardenHouseRooms": 3,
+    "gardenHouseWholeHouseRate": "$489 M–Th / $569 F–Su",
+    "headingVsTableConflict": "hero heading says 'Starting at $165/night' (average/starting rate); lowest table rate is $169 (Sprigg, Sun–Thu; $179 Fri–Sat)",
+    "images": 1,
+    "innHours": "Inn & Tavern Tue–Sat 11:30–7:30, Sun & Mon closed; B&B open every day",
+    "romancePackage": "$450 + tax (red rose + chocolate on pillow, champagne + fruit & cheese platter, 3-course dinner for two)",
+    "status": "VERIFIED — rendered desktop 1920px, 11 Des 2026; mobile 390 pending",
+    "suiteRate": "$179 Sun–Thu / $199 Fri–Sat, all five suites",
+    "suites": 5,
+    "verifiedViewport": "desktop 1920x959, live browser 11 Des 2026; mobile 390 pending"
+  },
+  "name": "named-suite-rate-table",
+  "prevents": "A rooms page where the guest must click each room to learn its price — the comparison the guest needs is the one the page refuses to show.",
+  "renders": {
+    "1440": "data/patterns/renders/named-suite-rate-table-1920.png — OWED, screenshot captured desktop 1920px 11 Des 2026 (browser-task snapshot e096f905 look.0.jpg; binary upload pending)",
+    "390": "NOT CAPTURED — mobile 390 render pending"
+  },
+  "sourceSite": "The Smithfield Inn — Smithfield, Virginia, USA",
+  "sourceUrl": "https://smithfieldinn.net/stay/",
+  "what": "Five named suites (Luter, Todd, Sykes, Washington, Gwaltney) in one rate table with weekday and weekend columns — all five at the same $179 Sun–Thu / $199 Fri–Sat — plus three Garden House rooms and a whole-house rate ($489/$569). A seven-item amenities list, a $450 Romance Package with itemised inclusions, and breakfast at the sister bakery two doors down. The names make the rooms memorable; the single price makes the choice about the room, not the money.",
+  "whenNotToUse": "Do not give every room the same price and then hide the real differences (fireplace, size) — if the price is identical, the differences must be stated on the same page. Do not let a marketing headline ('from $165') disagree with the rate table ($169 lowest).",
+  "whenToUse": "A small inn/B&B with a handful of named rooms: one table, one price per room per season, names instead of numbers, and one package with its inclusions itemised — so the guest compares rooms, not rates.",
+  "requiresResources": []
+}

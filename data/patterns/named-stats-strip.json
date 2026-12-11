@@ -1,1 +1,26 @@
-{"measurements":{"heroHeightPx":761,"namedPeople":"Andi, Bimo, Reza","statCount":3,"statLayout":"hero-meta block below the CTAs, separated by a border-top","stats":["Rp35rb — Harga mulai, tanpa biaya tersembunyi","45 mnt — Regular Cut selesai, tepat waktu","3 barber — Andi, Bimo, Reza — pilih favoritmu"],"status":"VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots"},"name":"named-stats-strip","prevents":"verdict #13 point 6 — stats run together with dots, no labels, no numbers emphasized (Senja R2 evidence line); verdict #11 — one evidence line with a claim about the form and no names","renders":{"1440":"data/patterns/renders/named-stats-strip-1440.png","390":"data/patterns/renders/named-stats-strip-390.png"},"sourceSite":"Arunika Barbershop (comparator file, shown by Aman 2026-12-02)","sourceUrl":"local file: ~/workspace/user/files/Arunika_Barbershop.html","what":"Below the hero CTAs, separated by a border-top, three stats are named and explained — each one a big value plus a one-line explanation, not a run of facts joined by dots: 'Rp35rb — Harga mulai, tanpa biaya tersembunyi', '45 mnt — Regular Cut selesai, tepat waktu', '3 barber — Andi, Bimo, Reza — pilih favoritmu'. The third stat names real people, which is the proof the other two numbers cannot give.","whenNotToUse":"Do not run facts together with dots ('Sejak 2019 · 4 kursi · 3 barber · ...') with no labels and no number emphasized. Do not put a claim about the form ('Booking 2 menit') where proof belongs.","whenToUse":"In the hero, under the CTAs, when the brief supplies three checkable facts (a from-price, a duration, named people). Each stat gets a big value and its own explanation line."}
+{
+  "measurements": {
+    "heroHeightPx": 761,
+    "namedPeople": "Andi, Bimo, Reza",
+    "statCount": 3,
+    "statLayout": "hero-meta block below the CTAs, separated by a border-top",
+    "stats": [
+      "Rp35rb — Harga mulai, tanpa biaya tersembunyi",
+      "45 mnt — Regular Cut selesai, tepat waktu",
+      "3 barber — Andi, Bimo, Reza — pilih favoritmu"
+    ],
+    "status": "VERIFIED — rendered locally in Chromium 2026-12-02, measured from the live DOM + screenshots"
+  },
+  "name": "named-stats-strip",
+  "prevents": "verdict #13 point 6 — stats run together with dots, no labels, no numbers emphasized (Senja R2 evidence line); verdict #11 — one evidence line with a claim about the form and no names",
+  "renders": {
+    "1440": "data/patterns/renders/named-stats-strip-1440.png",
+    "390": "data/patterns/renders/named-stats-strip-390.png"
+  },
+  "sourceSite": "Arunika Barbershop (comparator file, shown by Aman 2026-12-02)",
+  "sourceUrl": "local file: ~/workspace/user/files/Arunika_Barbershop.html",
+  "what": "Below the hero CTAs, separated by a border-top, three stats are named and explained — each one a big value plus a one-line explanation, not a run of facts joined by dots: 'Rp35rb — Harga mulai, tanpa biaya tersembunyi', '45 mnt — Regular Cut selesai, tepat waktu', '3 barber — Andi, Bimo, Reza — pilih favoritmu'. The third stat names real people, which is the proof the other two numbers cannot give.",
+  "whenNotToUse": "Do not run facts together with dots ('Sejak 2019 · 4 kursi · 3 barber · ...') with no labels and no number emphasized. Do not put a claim about the form ('Booking 2 menit') where proof belongs.",
+  "whenToUse": "In the hero, under the CTAs, when the brief supplies three checkable facts (a from-price, a duration, named people). Each stat gets a big value and its own explanation line.",
+  "requiresResources": []
+}

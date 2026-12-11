@@ -1,1 +1,33 @@
-{"measurements": {"categoryTileNames": ["Catering", "Cakes", "Holidays", "Flour Rewards App", "Dinner + Provisions Club"], "categoryTiles": 5, "ctaOrder": "Order now (yellow pill, nav)", "heroMediaNote": "hero media did not paint in the captured screenshot (dark empty hero); photo/video content NOT judged", "heroMediaPainted": false, "images": 18, "navItems": 5, "openDiscrepancy": "1440+390 run counted 25 <img> tags vs record images 18 — counting method differs; unresolved. 'Order now' CTA present at 1440, absent at 390 — mobile nav hides it", "quote": "Baking is love. Whether it's a loaf of bread or a double-crust apple pie, when you bake for someone, you're sharing a part of yourself.", "status": "VERIFIED — rendered desktop 1920px + 1440/390, 11 Des 2026; fully-verified status HELD — open count discrepancy, see measurements.openDiscrepancy", "verifiedViewport": "desktop 1920x959 live browser + 1440/390 Playwright/Chromium, 11 Des 2026; screenshots in workspace/ades-phase4b3/renders/ — binary upload to data/patterns/renders/ pending"}, "name": "quote-statement-plus-category-tiles", "prevents": "A bakery homepage that opens with a menu grid — the visitor gets prices before they get a reason to care.", "renders": {"1440": "data/patterns/renders/quote-statement-plus-category-tiles-1440.png — captured 11 Des 2026 (Playwright/Chromium, workspace/ades-phase4b3/renders/); binary upload pending", "390": "data/patterns/renders/quote-statement-plus-category-tiles-390.png — captured 11 Des 2026 (Playwright/Chromium, workspace/ades-phase4b3/renders/); binary upload pending"}, "sourceSite": "Flour Bakery + Café — Boston, USA", "sourceUrl": "https://flourbakery.com/", "what": "Dark hero (media did not paint in the captured screenshot) with nav gift cards / menu / bakeries / about us / careers plus a yellow pill 'Order now' and search + cart icons. The first thing the visitor reads is the quote 'Baking is love. Whether it's a loaf of bread or a double-crust apple pie, when you bake for someone, you're sharing a part of yourself.' Below it, five image tiles — Catering, Cakes, Holidays, Flour Rewards App, Dinner + Provisions Club — each one line, then a repeating 3-image carousel.", "whenNotToUse": "Do not lead with a quote if the business has no quotable belief — a generic line reads as filler. Do not let the hero media fail silently; the quote must carry the page when the image does not load.", "whenToUse": "A bakery/café whose product is emotion as much as food: lead with one quotable belief, then five image tiles that let the visitor pick a door (catering, cakes, holidays, rewards, dinner club)."}
+{
+  "measurements": {
+    "categoryTileNames": [
+      "Catering",
+      "Cakes",
+      "Holidays",
+      "Flour Rewards App",
+      "Dinner + Provisions Club"
+    ],
+    "categoryTiles": 5,
+    "ctaOrder": "Order now (yellow pill, nav)",
+    "heroMediaNote": "hero media did not paint in the captured screenshot (dark empty hero); photo/video content NOT judged",
+    "heroMediaPainted": false,
+    "images": 18,
+    "navItems": 5,
+    "openDiscrepancy": "1440+390 run counted 25 <img> tags vs record images 18 — counting method differs; unresolved. 'Order now' CTA present at 1440, absent at 390 — mobile nav hides it",
+    "quote": "Baking is love. Whether it's a loaf of bread or a double-crust apple pie, when you bake for someone, you're sharing a part of yourself.",
+    "status": "VERIFIED — rendered desktop 1920px + 1440/390, 11 Des 2026; fully-verified status HELD — open count discrepancy, see measurements.openDiscrepancy",
+    "verifiedViewport": "desktop 1920x959 live browser + 1440/390 Playwright/Chromium, 11 Des 2026; screenshots in workspace/ades-phase4b3/renders/ — binary upload to data/patterns/renders/ pending"
+  },
+  "name": "quote-statement-plus-category-tiles",
+  "prevents": "A bakery homepage that opens with a menu grid — the visitor gets prices before they get a reason to care.",
+  "renders": {
+    "1440": "data/patterns/renders/quote-statement-plus-category-tiles-1440.png — captured 11 Des 2026 (Playwright/Chromium, workspace/ades-phase4b3/renders/); binary upload pending",
+    "390": "data/patterns/renders/quote-statement-plus-category-tiles-390.png — captured 11 Des 2026 (Playwright/Chromium, workspace/ades-phase4b3/renders/); binary upload pending"
+  },
+  "sourceSite": "Flour Bakery + Café — Boston, USA",
+  "sourceUrl": "https://flourbakery.com/",
+  "what": "Dark hero (media did not paint in the captured screenshot) with nav gift cards / menu / bakeries / about us / careers plus a yellow pill 'Order now' and search + cart icons. The first thing the visitor reads is the quote 'Baking is love. Whether it's a loaf of bread or a double-crust apple pie, when you bake for someone, you're sharing a part of yourself.' Below it, five image tiles — Catering, Cakes, Holidays, Flour Rewards App, Dinner + Provisions Club — each one line, then a repeating 3-image carousel.",
+  "whenNotToUse": "Do not lead with a quote if the business has no quotable belief — a generic line reads as filler. Do not let the hero media fail silently; the quote must carry the page when the image does not load.",
+  "whenToUse": "A bakery/café whose product is emotion as much as food: lead with one quotable belief, then five image tiles that let the visitor pick a door (catering, cakes, holidays, rewards, dinner club).",
+  "requiresResources": []
+}

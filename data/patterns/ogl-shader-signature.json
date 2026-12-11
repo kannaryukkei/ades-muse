@@ -34,5 +34,8 @@
   "sourceUrl": "local file: test/fixtures/v25-motion-demo/index.html (#hero, #ogl-canvas); Pangkas Senja v41: operator-supplied local HTML (2026-12-04; source-inspected, not render-verified); Pangkas Senja v41: operator-supplied local HTML (2026-12-04; source-inspected, not render-verified)",
   "what": "One WebGL signature per build, OGL first: a fullscreen shader plane behind the hero — a flowing navy-to-terracotta gradient with an amber glow that drifts with time and leans toward the pointer — rendered by OGL 1.0.11 (Unlicense, ~25KB) on a webgl2 context, 1,440×900 drawing buffer. The safety is the design: a real <img> sits underneath the canvas in the DOM, and every failure path was measured, not assumed — WebGL disabled: the canvas hides and the image shows; reduced motion: the canvas hides and the image shows; file:// open: OGL still runs (classic UMD script, no modules). One shader, one hero, nothing else on the page is WebGL. Counterexample: Pangkas Senja v41 explicitly removes OGL in v17; the final site has no WebGL signature. This is counter-evidence to treating a shader as a quality requirement, not proof that OGL is never useful.",
   "whenNotToUse": "Do not use by default, behind body copy, where it adds no project-specific meaning, or without a real static-image fallback. Pangkas Senja v41 records OGL removal in v17; its 9/10 rating is USER-PROVIDED, not independent validation.",
-  "whenToUse": "Rare, optional signature treatment only when a shader materially expresses the approved concept and has a static-image fallback. The absence of WebGL is a valid design decision; do not use a shader to satisfy a motion or quality quota."
+  "whenToUse": "Rare, optional signature treatment only when a shader materially expresses the approved concept and has a static-image fallback. The absence of WebGL is a valid design decision; do not use a shader to satisfy a motion or quality quota.",
+  "requiresResources": [
+    "ogl"
+  ]
 }
