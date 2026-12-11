@@ -1,0 +1,14 @@
+{
+  "name": "dual-hero-cta",
+  "what": "Hero membawa dua CTA: primer transaksi + sekunder edukatif; CTA yang sama diulang di tiap section.",
+  "sourceSite": "Vercel (vercel.com), Duolingo (duolingo.com/business), Attio (attio.com), Kit (kit.com) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Vercel: 'Deploy now' + 'Talk to sales'. Duolingo: 'Get Started' ×5+ di setiap section, satu teks yang sama. Attio: 'Start for free' di tengah halaman. Kit: 'Start free trial' diulang.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat audiens terbagi (yakin vs ragu) atau halaman panjang — yang ragu butuh jalan keluar tanpa dipaksa transaksi; yang yakin di tengah tidak boleh dipaksa scroll ke akhir.",
+  "whenNotToUse": "Jangan memakai dua teks CTA primer yang berbeda-beda di tiap section — satu teks yang diulang lebih mudah diingat daripada lima variasi.",
+  "requiresResources": []
+}
