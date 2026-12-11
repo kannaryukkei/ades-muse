@@ -1,0 +1,20 @@
+{
+  "name": "web-vitals",
+  "displayName": "web-vitals",
+  "repo": "GoogleChrome/web-vitals",
+  "url": "https://github.com/GoogleChrome/web-vitals",
+  "license": "Apache-2.0",
+  "licenseVerifiedVia": "GitHub API /repos -> license.spdx_id Apache-2.0 (outside-search.json).",
+  "status": "verified",
+  "stars": 8720,
+  "lastActivity": "2026-11-12 (pushed_at); tanpa rilis GitHub (distribusi via npm) (outside-search.json)",
+  "source": "outside-search.json (champion-candidate)",
+  "notes": "Library kecil pengukur Core Web Vitals nyata (LCP/CLS/INP) di browser pengguna; bisa di-vendor dan melaporkan field data, bukan skor lab. KONFLIK BERSYARAT: outside-search merekomendasikan pemain 'bila ADES mulai mengukur build nyata; bila tidak, tetap reserve' — keputusan final menjadikannya PEMAIN tanpa syarat itu. lighthouse tetap penasihat standar/target. DISELESAIKAN Fase 10: web-vitals DIPAKAI mengukur build nyata — scripts/measure-web-vitals.mjs (Playwright + vendored web-vitals.iife.js 5.3.0 di scripts/vendor/, dipakai QA-time, bukan runtime halaman) mengukur LCP/CLS/INP Pilot 1 v5; angka tercatat di laporan Fase 10. Tanpa artifacts: seperti playwright, ia alat QA — tidak ada <script> yang di-emit ke halaman.",
+  "role": "player",
+  "subLever": [
+    "qa.performance"
+  ],
+  "subLeverReason": {
+    "qa.performance": "PEMAIN — library kecil pengukur Core Web Vitals nyata (LCP/CLS/INP) di browser pengguna; satu-satunya yang benar-benar MENGUKUR performa (lighthouse hanya standar/target)."
+  }
+}
