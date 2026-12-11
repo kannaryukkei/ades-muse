@@ -1,0 +1,38 @@
+{
+  "name": "pdf",
+  "displayName": "PDF",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/anthropics/skills/blob/main/skills/pdf/LICENSE.txt",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE.txt per-skill di folder skills/pdf/ di repo induk anthropics/skills — dibaca Fase 8 audit batch7, 2026-12-11; skills/pdf/SKILL.md terkonfirmasi (name: pdf, deskripsi 'anything with PDF files').",
+  "kind": "process-pattern",
+  "use": "Skill dokumen resmi Anthropic: membaca/mengekstrak teks dan tabel PDF, menggabung, memisah, memutar halaman, memberi watermark, membuat PDF baru, mengisi form, enkripsi/dekripsi, mengekstrak gambar, dan OCR pada PDF hasil scan. Skill pemrosesan dokumen — bukan pola desain, bukan QA situs, bukan runtime halaman.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill resmi Anthropic bernama persis 'pdf' di dalam plugin document-skills repo anthropics/skills (path skills/pdf/SKILL.md; lisensi Apache-2.0 per-skill via LICENSE.txt). Repo induk TIDAK punya file LICENSE di root — lisensi per skill via LICENSE.txt. Repo induk aktif (komit 2026-12-04, 207.033 bintang — angka repo induk). Hampir tidak relevan dengan ADES kecuali membaca brief klien berformat PDF.",
+  "workflow": {
+    "step": "Supporting — no ADES step",
+    "integration": "planned",
+    "role": "Pemrosesan dokumen PDF (pendukung).",
+    "contribution": "Teks/tabel terekstrak atau PDF gabungan/pisah.",
+    "output": "Teks/tabel hasil ekstraksi atau file PDF baru.",
+    "evidence": "Fase 8 audit batch7 (2026-12-11): skills/pdf/SKILL.md terkonfirmasi (name: pdf). Planned — dukungan dokumen, bukan langkah halaman."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-04",
+    "lastRelease": null,
+    "stars": 207033,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/anthropics/skills/blob/main/skills/pdf/LICENSE.txt",
+    "verdictReason": "Skill resmi Anthropic bernama persis 'pdf' di dalam plugin document-skills repo anthropics/skills (207.033 bintang, komit 2026-12-04): skills/pdf/SKILL.md terkonfirmasi (name: pdf, deskripsi 'anything with PDF files') dan LICENSE.txt per-skill terverifikasi Apache-2.0. Nama 'pdf' yang generik diputuskan mengacu ke skill kanonis ini karena merupakan satu-satunya skill bernama persis 'pdf' yang relevan dengan alur kerja agen; tidak ada repo mandiri bernama 'pdf' yang relevan dengan ADES."
+  },
+  "category": "Pemrosesan dokumen",
+  "champion": true,
+  "championReason": "skill resmi Anthropic (document-skills); satu-satunya di kategori — peran pendukung"
+}
