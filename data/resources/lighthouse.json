@@ -22,5 +22,19 @@
     "contribution": "Bar kualitas yang dituju handover/QA (meta description, struktur heading).",
     "output": "Target di handover — BUKAN hasil run.",
     "evidence": "TIDAK DIEKSEKUSI di repo: tidak ada run Lighthouse di scripts/ (grep 0 hasil). Standar saja, jangan diklaim sebagai audit."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-09",
+    "stars": 31359,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/GoogleChrome/lighthouse/blob/main/LICENSE",
+    "verdictReason": "Repo Google aktif (rilis v13.8.0 9 Des 2026), Apache-2.0 terverifikasi."
+  },
+  "category": "Standar performa",
+  "champion": true,
+  "championReason": "skor 5, repo Google, Apache-2.0; satu-satunya di kategori — BELUM pernah dieksekusi di repo, gap ADES"
 }
