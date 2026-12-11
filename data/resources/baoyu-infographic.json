@@ -1,0 +1,38 @@
+{
+  "name": "baoyu-infographic",
+  "displayName": "Baoyu Infographic",
+  "repo": "JimLiu/baoyu-skills",
+  "url": "https://github.com/JimLiu/baoyu-skills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/JimLiu/baoyu-skills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo induk JimLiu/baoyu-skills (Fase 8 audit batch5, 2026-12-11); skill path skills/baoyu-infographic/SKILL.md terkonfirmasi HTTP 200.",
+  "kind": "process-pattern",
+  "use": "Menghasilkan infografik siap-publikasi dari teks sumber dengan memasangkan 1 dari 21 tipe layout dengan 1 dari 22 gaya visual (output raster via image generation); proses saja, tanpa runtime code. Output raster — dipakai sebagai proses aset, bukan runtime.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill di repo induk JimLiu/baoyu-skills (path skills/baoyu-infographic/SKILL.md). eXtremeProgramming-cn/baoyu-skills adalah fork/mirror — JimLiu/baoyu-skills adalah aslinya. Sistem layout/gaya disetel untuk konten sosial Tiongkok (Xiaohongshu); output raster paling jauh jadi gambar embed.",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "planned",
+    "role": "Proses aset infografik (21 layout × 22 gaya, output raster).",
+    "contribution": "Infografik dari teks sumber sebagai aset gambar.",
+    "output": "Aset gambar infografik (embed, bukan runtime).",
+    "evidence": "Fase 8 audit batch5 (2026-12-11): skills/baoyu-infographic/SKILL.md terkonfirmasi HTTP 200. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-11-20",
+    "lastRelease": "2026-06-18",
+    "stars": 28369,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/JimLiu/baoyu-skills/blob/main/LICENSE",
+    "verdictReason": "Active (last commit 2026-11-20), MIT verified from LICENSE file, skill path skills/baoyu-infographic/SKILL.md confirmed HTTP 200, 28369 stars. Note: eXtremeProgramming-cn/baoyu-skills is a fork/mirror — JimLiu/baoyu-skills is the original."
+  },
+  "category": "Infografik",
+  "champion": true,
+  "championReason": "satu-satunya di kategori; staticSiteFit false (output raster) — dipakai sebagai proses aset, bukan runtime"
+}
