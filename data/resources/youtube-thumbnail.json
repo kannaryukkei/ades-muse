@@ -1,0 +1,37 @@
+{
+  "name": "youtube-thumbnail",
+  "displayName": "YouTube Thumbnail",
+  "repo": "christianmcld/youtube-thumbnail",
+  "url": "https://github.com/christianmcld/youtube-thumbnail",
+  "license": "unverified — no license found",
+  "licenseUrl": null,
+  "licenseVerified": null,
+  "licenseVerifiedVia": "TIDAK TERVERIFIKASI (Fase 8 audit batch6, 2026-12-11): tidak ada file LICENSE / LICENSE.md dan tidak ada baris lisensi di SKILL.md atau README.",
+  "kind": "process-pattern",
+  "use": "Skill Claude Code yang membuat thumbnail YouTube profesional dengan Gemini 3 Pro Image (Nano Banana Pro): 4 konsep berbeda sekaligus + grid perbandingan 2x2, dengan profil brand/audiens per klien. Tool pembuat thumbnail YouTube — tidak relevan dengan situs statis satu halaman; tidak ada yang di-bundle ke halaman dan tidak membantu desain/QA situs.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "pending",
+  "notes": "PENDING: lisensi tidak ada di mana pun + repo praktis mati sejak April 2026 (satu-satunya komit pada hari pembuatan, 2026-04-02; 1 bintang, 0 fork, maintainer tunggal). Butuh Gemini API key (berbayar) + opsional ScrapeCreators API key. Tanpa peran halaman ADES.",
+  "workflow": {
+    "step": "Supporting — no ADES step",
+    "integration": "pending",
+    "role": "Pembuat thumbnail YouTube — tanpa peran halaman ADES.",
+    "contribution": "Tidak ada.",
+    "output": "Tidak ada.",
+    "evidence": "PENDING: lisensi tidak terverifikasi + repo mati sejak 2026-04-02 (Fase 8 audit batch6)."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "pending",
+    "credibilityScore": 2,
+    "lastCommit": "2026-04-02",
+    "lastRelease": null,
+    "stars": 1,
+    "licenseVerified": false,
+    "licenseEvidenceUrl": null,
+    "verdictReason": "Repo bernama persis 'youtube-thumbnail' ketemu (christianmcld/youtube-thumbnail, skill Claude Code + Gemini 3 Pro Image/Nano Banana Pro, 4 variasi + grid 2x2, profil multi-klien), tapi lisensi tidak ada di mana pun dan repo praktis mati sejak April 2026 — tidak bisa verified."
+  },
+  "category": null,
+  "champion": false
+}
