@@ -38,5 +38,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Wawancara Step 1 process, planned — BELUM PERNAH jalan di ADES; menajamkan brief, bukan render.",
-  "roleReason": "Satu-satunya di kategori; juara yang belum dieksekusi. Tanpa eksekusi, tanpa tuas."
+  "roleReason": "Satu-satunya di kategori; juara yang belum dieksekusi. Tanpa eksekusi, tanpa tuas.",
+  "subLever": [
+    "other.workflow-method"
+  ],
+  "subLeverReason": {
+    "other.workflow-method": "PENASIHAT — metode wawancara pra-brief (satu pertanyaan per ronde, maks 3 ronde); Step 1 Playbook, planned."
+  }
 }
