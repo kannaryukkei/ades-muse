@@ -22,5 +22,19 @@
     "contribution": "Katalog komponen untuk handover packet.",
     "output": "Halaman katalog komponen internal (bentuk ringan Storybook untuk situs statis).",
     "evidence": "docs/ades-playbook.md §6. Peran sekunder: Step 6 — Render and verify (repo-library)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-11",
+    "stars": 91964,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/storybookjs/storybook/blob/next/LICENSE",
+    "verdictReason": "Very active (commit and release both 2026-12-11), MIT verified, mature; pattern-only role is sound."
+  },
+  "category": "Katalog komponen",
+  "champion": true,
+  "championReason": "skor 5, MIT, 91.964 bintang; satu-satunya di kategori — pattern-only, JANGAN jadi dependensi runtime"
 }
