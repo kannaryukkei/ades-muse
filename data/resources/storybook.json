@@ -40,5 +40,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Katalog/dokumentasi komponen Step 7 pattern; mendokumentasi komponen, bukan me-rendernya di halaman tamu.",
-  "roleReason": "Skor 5, MIT, 91.964 bintang; pattern-only, JANGAN jadi dependensi runtime."
+  "roleReason": "Skor 5, MIT, 91.964 bintang; pattern-only, JANGAN jadi dependensi runtime.",
+  "subLever": [
+    "other.component-catalog"
+  ],
+  "subLeverReason": {
+    "other.component-catalog": "PENASIHAT — katalog/dokumentasi komponen Step 7 (Button, Option, Badge, Stat Pill, Accordion FAQ, Meter); pattern-only, bukan dependensi runtime."
+  }
 }
