@@ -36,5 +36,9 @@
   },
   "category": "Desain → kode",
   "champion": false,
-  "backupFor": "Desain → kode"
+  "backupFor": "Desain → kode",
+  "lever": null,
+  "role": "reserve",
+  "leverEvidence": "Review edit visual Step 6 process; TIDAK dieksekusi di repo — pola proses saja; editor visual.",
+  "roleReason": "Kalah dari screenshot-to-code; cadangan (editor visual)."
 }
