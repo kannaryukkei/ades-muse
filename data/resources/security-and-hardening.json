@@ -38,5 +38,11 @@
   "lever": null,
   "role": "reserve",
   "leverEvidence": "Panduan tulis aman Step 5 planned; cadangan keamanan dengan peran berbeda (pandu tulis, bukan audit).",
-  "roleReason": "Kalah dari cloudflare-security-audit-skill; cadangan peran berbeda."
+  "roleReason": "Kalah dari cloudflare-security-audit-skill; cadangan peran berbeda.",
+  "subLever": [
+    "qa.security"
+  ],
+  "subLeverReason": {
+    "qa.security": "CADANGAN — memandu penulisan aman sejak awal (trust boundary, STRIDE); panduan, bukan audit atas kode yang sudah ada."
+  }
 }
