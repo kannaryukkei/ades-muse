@@ -628,9 +628,16 @@ function validateV2_2(c) {
   // v2.6 (THIS FILE ONLY): a 2.6 contract carries no new TOP-LEVEL fields —
   // every v2.6 field lives inside motion, so no top-level tolerance is
   // needed for 2.6. Only the version check below is widened.
+  // v2.7 (THIS FILE ONLY): a 2.7 contract may carry one OPTIONAL top-level
+  // field (resources) that v2.2-v2.6 do not know. It is known here — not
+  // unexpected — because validateV2_2 is the base layer for 2.7 contracts
+  // too; validateV2_7 owns its content checks, and the structural validator
+  // (src/compiler/validate-contract.mjs) owns registry existence +
+  // license-verified status. A contract without resources is unaffected.
   const V23_TOP_LEVEL = ['proof', 'rhythm'];
   const V24_TOP_LEVEL = ['patterns', 'colorRoles'];
-  for (const k of Object.keys(c)) check(`no unexpected top-level field: ${k}`, REQUIRED_V22.includes(k) || V23_TOP_LEVEL.includes(k) || V24_TOP_LEVEL.includes(k));
+  const V27_TOP_LEVEL = ['resources'];
+  for (const k of Object.keys(c)) check(`no unexpected top-level field: ${k}`, REQUIRED_V22.includes(k) || V23_TOP_LEVEL.includes(k) || V24_TOP_LEVEL.includes(k) || V27_TOP_LEVEL.includes(k));
   // v2.4 (THIS FILE ONLY — the frozen v2.3 validator keeps "2.2 or 2.3"):
   // validateV2_2 is the base layer for a 2.4 contract too (the dispatcher
   // runs validateV2_2 + validateV2_3 + validateV2_4 for schemaVersion 2.4),
@@ -2117,6 +2124,19 @@ function validateV2_7(c) {
     if (handoff === 'marquee' || handoff === 'ticker') check('v2.7 animated hero handoff has matching persistent motion', persistent && m.persistentMotion.kind === handoff);
     if (interactions.length > 0) check('v2.7 selective interactions have a vocabulary', vocab.length > 0);
     check('v2.7 signature budget matches signature choice', signature ? m?.budget?.maxSignatureElements === 1 : m?.budget?.maxSignatureElements === 0);
+  }
+
+  // --- resources (Fase 6A, v2.7): optional registry declarations ---
+  // Shape only here (array of {resource kebab-case, use >= 10 chars},
+  // unique slugs). Existence in data/resources/ + license-verified status
+  // are enforced by the structural validator, which reads the registry —
+  // the same split as patterns.
+  const resources = c.resources;
+  check('v2.7 resources (optional): if present, an array', resources === undefined || Array.isArray(resources));
+  if (Array.isArray(resources)) {
+    check('v2.7 resources entries have a kebab-case slug + use >= 10 chars',
+      resources.every((r) => isPlainObject(r) && /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(r.resource ?? '') && nonEmptyString(r.use, 10)));
+    check('v2.7 resources slugs are unique', new Set(resources.map((r) => r.resource)).size === resources.length);
   }
 }
 
