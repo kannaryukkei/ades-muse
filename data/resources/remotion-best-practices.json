@@ -33,5 +33,9 @@
     "verdictReason": "Official vendor repo, active (last commit 2026-12-07), skill path skills/remotion-best-practices/SKILL.md confirmed HTTP 200 — but licence unverified: no LICENSE file at repo root, no licence field in package.json, and the framework it documents is commercially licensed, so it cannot be adopted as a champion yet."
   },
   "category": null,
-  "champion": false
+  "champion": false,
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Pending: lisensi tidak terverifikasi (tidak ada file LICENSE di root repo).",
+  "roleReason": "Pending — belum boleh dipakai; tanpa tuas."
 }
