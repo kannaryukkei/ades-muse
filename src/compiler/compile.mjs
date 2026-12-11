@@ -1423,7 +1423,7 @@ function renderSteps(ctx, section) {
 ${sectionHead(ctx, section)}
       <div class="steps-grid">
         <figure class="steps-photo">
-          <img src="${escapeAttr(photo.localFile ?? '')}" alt="${escapeAttr(steps.photoAlt ?? photo.subject ?? '')}" width="${cropDims(photo).width}" height="${cropDims(photo).height}">
+          <img src="${escapeAttr(photo.localFile ?? '')}" alt="${escapeAttr(steps.photoAlt ?? photo.subject ?? '')}" width="${cropDims(photo).width}" height="${cropDims(photo).height}" loading="lazy">
           <figcaption>${escapeHtml(steps.photoCaption ?? 'Foto ilustrasi berlisensi.')}</figcaption>
         </figure>
         <div>
@@ -1739,7 +1739,7 @@ function renderGallery(ctx, section) {
   }
   const captions = gallery.captions ?? {};
   const figuresHtml = figures.map((im) => `        <figure${ctx.rvAttr()}>
-          <img src="${escapeAttr(im.localFile)}" alt="${escapeAttr(captions[im.localFile]?.alt ?? im.subject ?? '')}" width="${cropDims(im).width}" height="${cropDims(im).height}">
+          <img src="${escapeAttr(im.localFile)}" alt="${escapeAttr(captions[im.localFile]?.alt ?? im.subject ?? '')}" width="${cropDims(im).width}" height="${cropDims(im).height}" loading="lazy">
           <figcaption>${escapeHtml(captions[im.localFile]?.caption ?? `Foto: ${im.subject ?? ''}`)}</figcaption>
         </figure>`).join('\n');
   const faq = content.faq ?? [];
@@ -2192,6 +2192,241 @@ ${sectionHead(ctx, section)}
   </section>`;
 }
 
+// ------------------------------------------------- Fase 9B learnings ---
+// Learnings extracted from Pangkas Senja + Arunika (see
+// workspace/ades-phase9/fidelity/LEARNINGS_REPORT.md). Every check below
+// is a WARNING, never an error: the existing Arunika contract still
+// violates L1/L3/L4 and Roda still violates L5, and those builds must
+// keep succeeding until their contracts are fixed. The checks exist so a
+// NEW build cannot repeat the flaw silently.
+
+const ID_DAYS = { senin: 'Mo', selasa: 'Tu', rabu: 'We', kamis: 'Th', jumat: 'Fr', sabtu: 'Sa', minggu: 'Su' };
+
+/** Rendered kind of a section: card-grid splits by what it renders. */
+function sectionKind(section, content) {
+  if (section.layoutPattern !== 'card-grid') return section.layoutPattern;
+  const name = String(section.name ?? '').toLowerCase();
+  if (content.kenapa && /kenapa|pilih|mengapa|why/.test(name)) return 'card-grid:rule';
+  if (content.barbers && /barber|team|staf|staff/.test(name)) return 'card-grid:barber';
+  return 'card-grid:service';
+}
+
+// L1 — "nothing after the close" (Arunika flaw: its 2.932 px / 1.298-word
+// reference wall sits AFTER the closing CTA band, so the visitor's last
+// impression is a tech list, not the booking ask).
+function checkSectionOrder(sections, warnings) {
+  const ctaIdx = sections.map((s) => s.layoutPattern).lastIndexOf('cta-band');
+  if (ctaIdx < 0) return;
+  const after = sections.slice(ctaIdx + 1)
+    .filter((s) => !(s.layoutPattern === 'single-column' && /footer/i.test(s.name ?? '')))
+    .map((s) => s.name);
+  if (after.length > 0) {
+    warnings.push(`sections after the closing CTA band: ${after.join(', ')} — a cta-band is the last content section; move provenance/reference material before it or into the footer`);
+  }
+}
+
+// L8 — no two sections share a rendered (layoutPattern, kind). The repo
+// validator already forbids ADJACENT duplicate layoutPatterns and
+// requires distinct visualIdea text; this catches non-adjacent repeats
+// of the same rendered kind (e.g. two service card-grids three sections
+// apart).
+function checkSectionKinds(sections, content, warnings) {
+  const seen = new Map();
+  for (const s of sections) {
+    // Fase 9C amendment to the Fase 9B spec: the footer is chrome, not
+    // content — same exclusion as L1 (checkSectionOrder). Without this,
+    // ANY contract with a 3D single-column section + footer warns on a
+    // duplicate "single-column" kind, which is a false positive, not a
+    // design flaw. Real content duplicates still warn.
+    if (s.layoutPattern === 'single-column' && /footer/i.test(s.name ?? '')) continue;
+    const kind = sectionKind(s, content);
+    if (seen.has(kind)) {
+      warnings.push(`sections "${seen.get(kind)}" and "${s.name}" share the rendered kind "${kind}" — vary the composition when the visitor's task changes (no-two-sections-share-layout)`);
+    } else seen.set(kind, s.name);
+  }
+}
+
+// L3 — the highlighted H1 line must differ from every other H1 line
+// that exists (Arunika flaw: highlightColor #F3EFE6 IS the plain line
+// colour, ratio 1.00 — the "highlight" is invisible). Skipped for
+// monument-wordmark heroes, whose H1 is visually hidden.
+function checkH1Highlight(contract, warnings) {
+  const hero = contract.hero ?? {};
+  const lines = Array.isArray(hero.h1Lines) ? hero.h1Lines : [];
+  if (lines.length < 2) return;
+  const patterns = (contract.patterns ?? []).map((p) => p.pattern ?? p);
+  if (patterns.includes('monument-wordmark-hero')) return;
+  const theme = themeFor(contract);
+  const hl = hero.highlightColor ?? theme.signal;
+  const hlIdx = hero.highlightedLine ?? 0;
+  const actIdx = h1ActionLineIndex(hero);
+  const others = [];
+  if (lines.some((_, i) => i !== hlIdx && i !== actIdx)) others.push(['plain', theme.onDark]);
+  if (actIdx >= 0) others.push(['action', theme.signalOnDark]);
+  for (const [label, color] of others) {
+    const r = contrastRatio(hl, color);
+    if (r !== null && r < 1.25) {
+      warnings.push(`hero.highlightColor ${hl} is indistinguishable from the ${label} H1 line colour ${color} (contrast ${r.toFixed(2)}:1 < 1.25) — the highlighted line will not read as highlighted`);
+    }
+  }
+}
+
+// L4 — a site that sells a named-person service must show the person
+// (Arunika flaw: content.barbers names Andi/Bimo/Reza, but no section
+// renders them; the names only surface inside form radio labels).
+function checkNamedPeople(contract, content, warnings) {
+  if (!Array.isArray(content.barbers) || content.barbers.length === 0) return;
+  const shown = (contract.sections ?? []).some((s) => sectionKind(s, content) === 'card-grid:barber');
+  if (!shown) {
+    warnings.push(`content.barbers names ${content.barbers.length} people but no section shows them — the visitor cannot choose a person before the form`);
+  }
+}
+
+// L7 — monument wordmark fill contrast (Senja flaw, measured by axe at
+// 1.55:1 on the regen; the fill is the highlight colour at 22% over the
+// dark brand field). Warning only: the wordmark is decorative
+// (aria-hidden) and the text H1 stays in the DOM for assistive tech.
+function checkWordmarkContrast(contract, warnings) {
+  const patterns = (contract.patterns ?? []).map((p) => p.pattern ?? p);
+  if (!patterns.includes('monument-wordmark-hero')) return;
+  const theme = themeFor(contract);
+  const hl = parseHex(contract.hero?.highlightColor ?? theme.signal);
+  const bg = parseHex(theme.dark);
+  if (!hl || !bg) return;
+  const comp = '#' + ['r', 'g', 'b'].map((c) => Math.round(0.22 * hl[c] + 0.78 * bg[c]).toString(16).padStart(2, '0')).join('');
+  const r = contrastRatio(comp, theme.dark);
+  if (r !== null && r < 3) {
+    warnings.push(`monument wordmark fill ${comp} (highlight at 22% over ${theme.dark}) is ${r.toFixed(2)}:1 — decorative only (aria-hidden); keep the text H1 in the DOM and do not rely on the wordmark for legibility`);
+  }
+}
+
+// L2 — hero element budget at build time (Arunika flaw, rendered: 16
+// perceived elements > maxElements 15). Static mirror of the
+// qa-commercial v2.4 "perceived element" definition: an element with
+// direct text and no text-bearing ancestor, plus media/controls/SVG.
+// Calibration: subtrees under .visually-hidden do NOT count — that is
+// what reproduces the Fase 6B rendered counts (Arunika 16, Senja 14,
+// Roda 15, Pilot 1 v2 13). The rendered QA count remains the arbiter.
+// The scanner assumes the compiler's own escaped output (no raw ">" in
+// attribute values).
+function perceivedHeroCount(heroHtml) {
+  const clean = heroHtml.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
+  const VOID = new Set(['img', 'br', 'hr', 'meta', 'link', 'input', 'source']);
+  const MEDIA = new Set(['img', 'video', 'input', 'select', 'textarea', 'button']);
+  const root = { tag: 'root', attrs: '', children: [], text: '', hidden: false, parent: null };
+  const stack = [root];
+  const tagRe = /<\/?([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>|([^<]+)/g;
+  let m;
+  while ((m = tagRe.exec(clean)) !== null) {
+    if (m[3] !== undefined) {
+      if (m[3].trim().length > 0) stack[stack.length - 1].text += m[3];
+      continue;
+    }
+    const closing = m[0].startsWith('</');
+    const tag = m[1].toLowerCase();
+    const attrs = m[2] ?? '';
+    if (closing) {
+      for (let i = stack.length - 1; i > 0; i--) {
+        if (stack[i].tag === tag) { stack.length = i; break; }
+      }
+      continue;
+    }
+    const node = { tag, attrs, children: [], text: '', hidden: /(^|\s)hidden(\s|=|$)/.test(attrs), parent: stack[stack.length - 1] };
+    stack[stack.length - 1].children.push(node);
+    if (!VOID.has(tag) && !m[0].endsWith('/>')) stack.push(node);
+  }
+  const isHidden = (n) => {
+    let p = n;
+    while (p) {
+      if (p.hidden) return true;
+      if (/\bvisually-hidden\b/.test(p.attrs ?? '')) return true;
+      if (/display\s*:\s*none/.test(p.attrs ?? '') || /visibility\s*:\s*hidden/.test(p.attrs ?? '')) return true;
+      p = p.parent;
+    }
+    return false;
+  };
+  const hasText = (n) => n.text.trim().length > 0;
+  const textAncestor = (n) => {
+    let p = n.parent;
+    while (p && p.tag !== 'root') {
+      if (hasText(p) && !isHidden(p)) return true;
+      p = p.parent;
+    }
+    return false;
+  };
+  let count = 0;
+  const walk = (n) => {
+    for (const c of n.children) {
+      if (!isHidden(c)) {
+        if (MEDIA.has(c.tag)) count += 1;
+        else if (c.tag === 'svg' && !textAncestor(c)) count += 1;
+        else if (hasText(c) && !textAncestor(c)) count += 1;
+      }
+      walk(c);
+    }
+  };
+  walk(root);
+  return count;
+}
+
+function checkHeroBudget(heroHtml, contract, warnings) {
+  const max = contract.hero?.maxElements;
+  if (typeof max !== 'number') return;
+  const n = perceivedHeroCount(heroHtml);
+  if (n > max) {
+    warnings.push(`hero renders ${n} perceived elements, over hero.maxElements=${max} — one loud element only; move the rest below the hero or into the proof strip`);
+  }
+}
+
+// L9 — LocalBusiness JSON-LD (neither original has structured data).
+// Built only from content-pack facts: business name/address/city,
+// opening hours from hours.rows (parseable rows only — an unparseable
+// row is omitted, never invented), price range from services.flat.
+function jsonLdFor(content) {
+  const biz = content.business ?? {};
+  if (!biz.name) return '';
+  const hours = [];
+  for (const r of content.hours?.rows ?? []) {
+    if (r.closed) continue;
+    const dayText = String(r.day ?? '').toLowerCase();
+    const tm = /(\d{1,2})[.:](\d{2})\s*[–—-]\s*(\d{1,2})[.:](\d{2})/.exec(String(r.time ?? ''));
+    if (!tm) continue;
+    const span = `${tm[1].padStart(2, '0')}:${tm[2]}-${tm[3].padStart(2, '0')}:${tm[4]}`;
+    let days = [];
+    if (/setiap hari/.test(dayText)) days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+    else {
+      const order = ['senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu', 'minggu'];
+      const named = Object.keys(ID_DAYS).filter((d) => dayText.includes(d))
+        .sort((a, b) => dayText.indexOf(a) - dayText.indexOf(b));
+      if (named.length === 2) {
+        const a = order.indexOf(named[0]);
+        const b = order.indexOf(named[1]);
+        if (a >= 0 && b >= 0) {
+          for (let i = a; ; i = (i + 1) % 7) {
+            days.push(ID_DAYS[order[i]]);
+            if (i === b) break;
+          }
+        }
+      } else if (named.length === 1) days = [ID_DAYS[named[0]]];
+    }
+    if (days.length === 0) continue;
+    hours.push(`${days.join(',')} ${span}`);
+  }
+  const prices = (content.services?.flat ?? [])
+    .map((s) => Number(String(s.price ?? '').replace(/[^0-9]/g, '')) || 0)
+    .filter((n) => n > 0);
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: biz.name,
+    ...(content.metaDescription ? { description: content.metaDescription } : {}),
+    ...(biz.address || biz.city ? { address: [biz.address, biz.city].filter(Boolean).join(', ') } : {}),
+    ...(hours.length > 0 ? { openingHours: hours } : {}),
+    ...(prices.length > 0 ? { priceRange: Math.min(...prices) === Math.max(...prices) ? `Rp${Math.min(...prices)}` : `Rp${Math.min(...prices)} - Rp${Math.max(...prices)}` } : {}),
+  };
+  return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n</script>`;
+}
+
 // ------------------------------------------------------------- main entry ---
 
 export function compileContract(contract, content = {}, options = {}) {
@@ -2200,6 +2435,15 @@ export function compileContract(contract, content = {}, options = {}) {
   const motion = contract.motion ?? {};
   const revealBudget = { remaining: motion.revealCount ?? 0, used: 0 };
   const sections = contract.sections ?? [];
+  // Fase 9B learnings — build-time warnings (never errors; see the
+  // helpers above for the evidence behind each one). Simulation of
+  // these checks over the 4 example contracts is in
+  // workspace/ades-phase9/fidelity/analysis/simulate_checks.py.
+  checkSectionOrder(sections, warnings);
+  checkSectionKinds(sections, content, warnings);
+  checkH1Highlight(contract, warnings);
+  checkNamedPeople(contract, content, warnings);
+  checkWordmarkContrast(contract, warnings);
   const formSection = sections.find((s) => s.layoutPattern === 'form');
   // The form section's anchor: "(form)"-marked sections take "pesan",
   // unmarked form sections slug from their name ("Booking Kursi Kamu" ->
@@ -2270,6 +2514,10 @@ export function compileContract(contract, content = {}, options = {}) {
     else if (section.layoutPattern === 'single-column' && /3D/i.test(section.name) && (contract.patterns ?? []).some((p) => (p?.pattern ?? p) === 'threejs-signature-scene')) html = renderWebglSection(ctx, section);
     else if (section.layoutPattern === 'single-column' && /footer/i.test(section.name)) footerHtml = renderFooter(ctx, section);
     else html = renderGeneric(ctx, section);
+    // Fase 9B (L2): hero element budget, checked at build time from the
+    // emitted hero HTML (static mirror of the qa-commercial perceived
+    // count; the rendered count remains the arbiter).
+    if (section.layoutPattern === 'hero' && html) checkHeroBudget(html, contract, warnings);
     if (html) {
       bodySections.push(html);
       // Word count counts VISIBLE text only: hidden error/confirm panels are
@@ -2318,6 +2566,7 @@ export function compileContract(contract, content = {}, options = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeAttr(metaDescription)}">
+${jsonLdFor(content)}
 ${externalDepsHead(contract)}
 <style>
 ${cssFor(contract)}
@@ -2348,6 +2597,30 @@ ${webglScript(contract)}
 </body>
 </html>
 `;
+
+  // Fase 9B (L5 + L6) — verification on the emitted page. Scripts are
+  // stripped first: bookingScript carries the wa.me URL template
+  // unconditionally (compile.mjs:834), so a wa.me inside <script> is not
+  // a contact path the visitor can use.
+  {
+    const pageText = html.replace(/<script[\s\S]*?<\/script>/gi, ' ');
+    if (formSection && !/(wa\.me|tel:|mailto:|google\.com\/maps)/.test(pageText)) {
+      warnings.push('no digital contact path outside the booking form (wa.me / tel: / mailto: / maps) — a visitor who will not fill the form cannot reach the business');
+    }
+    const heroMatch = /<section class="hero"[\s\S]*?<\/section>/.exec(pageText);
+    if (heroMatch) {
+      const rest = pageText.replace(heroMatch[0], ' ');
+      // Fase 9C amendment to the Fase 9B spec: data:-URI images are
+      // inline — there is no fetch to defer — and a display:none lazy
+      // image never loads at all, which broke the WebGL fallback's
+      // images check (registry-proof loads it eagerly: 43/43). Only
+      // network images are counted here.
+      const lazyMissing = (rest.match(/<img\b[^>]*>/gi) ?? []).filter((t) => !/loading\s*=\s*["']lazy["']/.test(t) && !/src\s*=\s*["']data:/.test(t)).length;
+      if (lazyMissing > 0) {
+        warnings.push(`${lazyMissing} below-fold <img> without loading="lazy" — below-fold images must lazy-load`);
+      }
+    }
+  }
 
   return {
     html,
