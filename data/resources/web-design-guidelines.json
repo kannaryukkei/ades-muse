@@ -38,5 +38,11 @@
   "lever": "arah-desain",
   "role": "reserve",
   "leverEvidence": "Skill resmi Vercel, Step 6 planned; cadangan resmi art-direction.",
-  "roleReason": "Kalah dari taste-skill; cadangan resmi."
+  "roleReason": "Kalah dari taste-skill; cadangan resmi.",
+  "subLever": [
+    "qa.a11y"
+  ],
+  "subLeverReason": {
+    "qa.a11y": "CADANGAN — skill Vercel mengaudit file UI terhadap Web Interface Guidelines (100+ aturan termasuk a11y); Step 6 planned."
+  }
 }
