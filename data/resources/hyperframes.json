@@ -34,5 +34,9 @@
   },
   "category": "Video dari HTML",
   "champion": true,
-  "championReason": "skor 5, Apache-2.0, 98.660 bintang, aktif; satu-satunya di kategori — toolchain berat (Puppeteer+FFmpeg), bukan runtime halaman"
+  "championReason": "skor 5, Apache-2.0, 98.660 bintang, aktif; satu-satunya di kategori — toolchain berat (Puppeteer+FFmpeg), bukan runtime halaman",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Video DARI HTML (Puppeteer+FFmpeg) — output turunan video, bukan halaman; toolchain berat, bukan runtime halaman.",
+  "roleReason": "Skor 5, Apache-2.0, 98.660 bintang; menghasilkan video dari halaman, bukan mengubah halaman."
 }
