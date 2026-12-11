@@ -36,5 +36,9 @@
   },
   "category": "Animasi scroll pin/scrub",
   "champion": false,
-  "backupFor": "Animasi scroll pin/scrub"
+  "backupFor": "Animasi scroll pin/scrub",
+  "lever": "scroll-motion",
+  "role": "reserve",
+  "leverEvidence": "Pola scrollytelling jadi LINEAGE renderProcess (compile.mjs:1125: IntersectionObserver + CSS rail, komentar 'No GSAP dependency'); bukan pin/scrub runtime.",
+  "roleReason": "Kalah dari ScrollTrigger: satu-satunya runtime pin/scrub situs statis; scroll-craft hanya pola, repo baru ~4 bulan, tanpa komit sejak 2026-09-30."
 }
