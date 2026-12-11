@@ -34,5 +34,9 @@
   },
   "category": "Anti-slop copy",
   "champion": true,
-  "championReason": "satu-satunya verified di kategori; skor 3, sunyi sejak Feb 2026 — juara dengan catatan, humanizer tetap pending (provenance video tak terbukti)"
+  "championReason": "satu-satunya verified di kategori; skor 3, sunyi sejak Feb 2026 — juara dengan catatan, humanizer tetap pending (provenance video tak terbukti)",
+  "lever": "copy",
+  "role": "advisor",
+  "leverEvidence": "detect_slop.py menilai copy final 0-100 (run 2026-12-03: 0/100 build, 100/100 kontrol); menilai kata, bukan menulis/meng-emit.",
+  "roleReason": "Satu-satunya verified di kategori; skor 3, sunyi sejak Feb 2026 — juara dengan catatan. Menilai copy, bukan me-render."
 }
