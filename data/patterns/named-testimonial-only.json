@@ -1,0 +1,14 @@
+{
+  "name": "named-testimonial-only",
+  "what": "Testimoni hanya dipakai bila bernama + jabatan + perusahaan + hasil terukur; tanpa atribusi lengkap, kutipan tidak dipakai.",
+  "sourceSite": "Linear (linear.app), Stripe (stripe.com), Basecamp (basecamp.com), Webflow (webflow.com), Calendly (calendly.com) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Linear 5 testimoni (Coinbase, Sierra, Scale, Ramp, Opendoor), Stripe 4, Basecamp 7, Webflow 6+ kartu, Calendly 1 (Achievement First, 75 jam hemat/bulan) — semuanya nama + jabatan + organisasi + hasil spesifik. Tidak ada satu pun testimoni anonim di 17 situs referensi.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Selalu — untuk segala testimoni di halaman mana pun. Bila tidak ada testimoni bernama, slot testimoni dikosongkan dengan jujur dan trust dipikul bukti internal.",
+  "whenNotToUse": "Jangan pernah memakai kutipan anonim, inisial, atau 'salah satu klien kami' — itu merusak trust, bukan membangunnya.",
+  "requiresResources": []
+}
