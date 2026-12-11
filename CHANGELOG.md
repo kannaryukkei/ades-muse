@@ -1,3 +1,39 @@
+## Fase 10 — 2026-12-12 (Pilot 1 v5 + registry 73 record)
+
+**Registry:** 68 → 73 record (5 baru: hyperui, flowbite, photoswipe,
+open-props, web-vitals — semuanya verified, semuanya pemain). 48 sub-tuas
+(29 ber-pemain, 19 kosong, 2 tanpa pemegang sama sekali:
+`trust.guarantee`, `other.design-to-code`); 16 pemain distinct, 30
+cadangan, 27 penasihat. 11 record berubah role vs Fase 9. Registry
+terbuka: repo baru boleh masuk bila memenuhi 5 kriteria (terverifikasi,
+lisensi permissive, aktif <2 tahun, cocok output statis, mengisi/
+memenangkan satu sub-tuas); juara ditantang per sub-tuas, bukan ditumpuk.
+Detail: `docs/resource-registry.md` § Fase 10.
+
+**Compiler:** artifacts kind `'css'` (link di head + copy ke vendor);
+layoutPattern `'faq'` baru (accordion + CTA WhatsApp); `renderGallery`
+ditulis ulang (device-mockup laptop/phone + trigger PhotoSwipe, lazy-init
+saat galeri masuk viewport); skala tipe default = token fluid Open Props
+(H1 fluid-3, H2 fluid-2). 3 record pola baru:
+`saas-section-order`, `photoswipe-lightbox-gallery`,
+`open-props-fluid-type` (measurements terisi angka nyata v5).
+
+**Pilot 1 v5** (live): urutan 11 section baru mengikuti template SaaS
+HyperUI (testimoni dilewati — tidak ada testimoni); galeri bukti
+ber-mockup + lightbox PhotoSwipe yang berfungsi; H1 84→56 px @1440,
+40→35,1 px @390. Build 223/223 + validator 467/467; qa-commercial 28/29
+(satu fail yang sama dengan v4: signal cap 7 vs 6 — H1 hijau disengaja,
+gate tidak dilonggarkan); qa-site 0 CRIT / 24 MAJOR (20 font CDN sandbox
++ 3 lazy-image artifact + 1 WebGL fallback pre-existing). Web-vitals
+build nyata: LCP 256 ms, CLS 0, INP 48 ms (semua good).
+
+**Regresi tertangkap suite penuh sebelum push:** pemindahan FAQ ke
+section sendiri menghilangkan `<details>` dari kontrak lama tanpa
+section `'faq'` (golden contract Roda Pagi: 0 vs 5) — suite 236/244
+(8 fail) vs baseline 237/244 (7 fail). Perbaikan: fallback FAQ legacy
+di `renderGallery` (`faqDetailsHtml` bersama) — suite kembali 237/244,
+fail set identik dengan baseline.
+
 ## v2.7.0 — 2026-12-05 (task-led motion contract candidate)
 
 **Why:** the owner-approved benchmark pair exposed that motion must be selected by visitor task, not by compulsory effect quotas. The frozen v2.6 contract requires a marquee/ticker, persistent motion, a stateful widget, hover/transition minimums, scrub + pin and a signature even when static reading would be clearer.
