@@ -1,0 +1,7452 @@
+{
+  "site": "/home/hatch/workspace/ades-phase8/repo/examples/registry-proof",
+  "date": "2026-12-11T18:36:57.037Z",
+  "rendered": true,
+  "widths": {
+    "320": {
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 2342,
+          "scrollWidth": 2359,
+          "clientWidth": 2359
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 2342,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 1987,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 1625,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA TERVERIFIKASI",
+          "right": 1402,
+          "scrollWidth": 224,
+          "clientWidth": 224
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 1146,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 791,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 429,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "img",
+          "text": "",
+          "right": 330,
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 320,
+          "scrollWidth": 330,
+          "clientWidth": 320
+        },
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 320,
+          "scrollWidth": 2359,
+          "clientWidth": 320
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "37 JUARA. SATU HALAMAN. TANPA KLAIM KOSONG.",
+          "right": 21,
+          "scrollWidth": 396,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+      ],
+      "externalRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      ]
+    },
+    "360": {
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 2343,
+          "scrollWidth": 2359,
+          "clientWidth": 2359
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 2343,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 1988,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 1626,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA TERVERIFIKASI",
+          "right": 1403,
+          "scrollWidth": 224,
+          "clientWidth": 224
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 1148,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 792,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 430,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "img",
+          "text": "",
+          "right": 371,
+          "scrollWidth": 360,
+          "clientWidth": 360
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 360,
+          "scrollWidth": 371,
+          "clientWidth": 360
+        },
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 360,
+          "scrollWidth": 2359,
+          "clientWidth": 360
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "37 JUARA. SATU HALAMAN. TANPA KLAIM KOSONG.",
+          "right": 21,
+          "scrollWidth": 396,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+      ],
+      "externalRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      ]
+    },
+    "390": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 2343,
+          "scrollWidth": 2359,
+          "clientWidth": 2359
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 2343,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 1988,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 1626,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA TERVERIFIKASI",
+          "right": 1403,
+          "scrollWidth": 224,
+          "clientWidth": 224
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 1148,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 792,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 430,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "img",
+          "text": "",
+          "right": 402,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 390,
+          "scrollWidth": 402,
+          "clientWidth": 390
+        },
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 390,
+          "scrollWidth": 2359,
+          "clientWidth": 390
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "37 JUARA. SATU HALAMAN. TANPA KLAIM KOSONG.",
+          "right": 21,
+          "scrollWidth": 408,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+      ],
+      "externalRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      ]
+    },
+    "640": {
+      "innerWidth": 640,
+      "scrollWidth": 640,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 2343,
+          "scrollWidth": 2359,
+          "clientWidth": 2359
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 2343,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 1988,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 1626,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA TERVERIFIKASI",
+          "right": 1403,
+          "scrollWidth": 224,
+          "clientWidth": 224
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 1148,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 792,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "img",
+          "text": "",
+          "right": 659,
+          "scrollWidth": 640,
+          "clientWidth": 640
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 640,
+          "scrollWidth": 659,
+          "clientWidth": 640
+        },
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 640,
+          "scrollWidth": 2359,
+          "clientWidth": 640
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "37 JUARA. SATU HALAMAN. TANPA KLAIM KOSONG.",
+          "right": 21,
+          "scrollWidth": 605,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA.",
+          "right": 21,
+          "scrollWidth": 248,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+      ],
+      "externalRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      ]
+    },
+    "768": {
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 2344,
+          "scrollWidth": 2359,
+          "clientWidth": 2359
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 2344,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 1988,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 1627,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA TERVERIFIKASI",
+          "right": 1404,
+          "scrollWidth": 224,
+          "clientWidth": 224
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 1148,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 793,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "img",
+          "text": "",
+          "right": 778,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 768,
+          "scrollWidth": 332,
+          "clientWidth": 323
+        },
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 768,
+          "scrollWidth": 2359,
+          "clientWidth": 768
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "37 JUARA. SATU HALAMAN. TANPA KLAIM KOSONG.",
+          "right": 21,
+          "scrollWidth": 625,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA.",
+          "right": 21,
+          "scrollWidth": 256,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+      ],
+      "externalRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      ]
+    },
+    "900": {
+      "innerWidth": 900,
+      "scrollWidth": 900,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 2344,
+          "scrollWidth": 2359,
+          "clientWidth": 2359
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 2344,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 1988,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 1627,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA TERVERIFIKASI",
+          "right": 1404,
+          "scrollWidth": 224,
+          "clientWidth": 224
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 1148,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "img",
+          "text": "",
+          "right": 911,
+          "scrollWidth": 378,
+          "clientWidth": 378
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 900,
+          "scrollWidth": 389,
+          "clientWidth": 378
+        },
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 900,
+          "scrollWidth": 2359,
+          "clientWidth": 900
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "37 JUARA. SATU HALAMAN. TANPA KLAIM KOSONG.",
+          "right": 21,
+          "scrollWidth": 733,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA.",
+          "right": 21,
+          "scrollWidth": 300,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "SATU HALAMAN.",
+          "right": 21,
+          "scrollWidth": 516,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+      ],
+      "externalRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      ]
+    },
+    "1024": {
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 2342,
+          "scrollWidth": 2359,
+          "clientWidth": 2359
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 2342,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 1987,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 1625,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA TERVERIFIKASI",
+          "right": 1402,
+          "scrollWidth": 224,
+          "clientWidth": 224
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 1146,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "img",
+          "text": "",
+          "right": 1037,
+          "scrollWidth": 430,
+          "clientWidth": 430
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 1024,
+          "scrollWidth": 443,
+          "clientWidth": 430
+        },
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 1024,
+          "scrollWidth": 2359,
+          "clientWidth": 1024
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "37 JUARA. SATU HALAMAN. TANPA KLAIM KOSONG.",
+          "right": 21,
+          "scrollWidth": 834,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA.",
+          "right": 21,
+          "scrollWidth": 342,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "SATU HALAMAN.",
+          "right": 21,
+          "scrollWidth": 588,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+      ],
+      "externalRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      ]
+    },
+    "1280": {
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 2342,
+          "scrollWidth": 2359,
+          "clientWidth": 2359
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 2342,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 1987,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 1625,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA TERVERIFIKASI",
+          "right": 1402,
+          "scrollWidth": 224,
+          "clientWidth": 224
+        },
+        {
+          "element": "img",
+          "text": "",
+          "right": 1296,
+          "scrollWidth": 538,
+          "clientWidth": 538
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 1280,
+          "scrollWidth": 554,
+          "clientWidth": 538
+        },
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 1280,
+          "scrollWidth": 2359,
+          "clientWidth": 1280
+        },
+        {
+          "element": "div",
+          "text": "BUKTI REGISTRY — FASE 8 37 JUARA. SATU HALAMAN. TANPA KLAIM KOSO",
+          "right": 1200,
+          "scrollWidth": 1200,
+          "clientWidth": 1120
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "37 JUARA. SATU HALAMAN. TANPA KLAIM KOSONG.",
+          "right": 101,
+          "scrollWidth": 977,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA.",
+          "right": 101,
+          "scrollWidth": 401,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "SATU HALAMAN.",
+          "right": 101,
+          "scrollWidth": 689,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+      ],
+      "externalRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      ]
+    },
+    "1440": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 2343,
+          "scrollWidth": 2359,
+          "clientWidth": 2359
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 2343,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 1987,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "span",
+          "text": "68 RECORD REGISTRY",
+          "right": 1625,
+          "scrollWidth": 191,
+          "clientWidth": 191
+        },
+        {
+          "element": "img",
+          "text": "",
+          "right": 1458,
+          "scrollWidth": 605,
+          "clientWidth": 605
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 1440,
+          "scrollWidth": 623,
+          "clientWidth": 605
+        },
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 1440,
+          "scrollWidth": 2359,
+          "clientWidth": 1440
+        },
+        {
+          "element": "div",
+          "text": "BUKTI REGISTRY — FASE 8 37 JUARA. SATU HALAMAN. TANPA KLAIM KOSO",
+          "right": 1280,
+          "scrollWidth": 1280,
+          "clientWidth": 1120
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "37 JUARA. SATU HALAMAN. TANPA KLAIM KOSONG.",
+          "right": 181,
+          "scrollWidth": 977,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA.",
+          "right": 181,
+          "scrollWidth": 401,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "SATU HALAMAN.",
+          "right": 181,
+          "scrollWidth": 689,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "TANPA KLAIM KOSONG.",
+          "right": 181,
+          "scrollWidth": 977,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+      ],
+      "externalRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      ]
+    },
+    "1920": {
+      "innerWidth": 1920,
+      "scrollWidth": 1920,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 2342,
+          "scrollWidth": 2359,
+          "clientWidth": 2359
+        },
+        {
+          "element": "span",
+          "text": "0 TESTIMONI — SITUS PEMBUKTIAN",
+          "right": 2342,
+          "scrollWidth": 323,
+          "clientWidth": 323
+        },
+        {
+          "element": "span",
+          "text": "1 KATEGORI KOSONG: MINIMALISME",
+          "right": 1987,
+          "scrollWidth": 330,
+          "clientWidth": 330
+        },
+        {
+          "element": "img",
+          "text": "",
+          "right": 1944,
+          "scrollWidth": 806,
+          "clientWidth": 806
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 1920,
+          "scrollWidth": 831,
+          "clientWidth": 806
+        },
+        {
+          "element": "div",
+          "text": "37 JUARA TERVERIFIKASI 68 RECORD REGISTRY 1 KATEGORI KOSONG: MIN",
+          "right": 1920,
+          "scrollWidth": 2359,
+          "clientWidth": 1920
+        },
+        {
+          "element": "div",
+          "text": "BUKTI REGISTRY — FASE 8 37 JUARA. SATU HALAMAN. TANPA KLAIM KOSO",
+          "right": 1520,
+          "scrollWidth": 1520,
+          "clientWidth": 1120
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "37 JUARA. SATU HALAMAN. TANPA KLAIM KOSONG.",
+          "right": 421,
+          "scrollWidth": 977,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "37 JUARA.",
+          "right": 421,
+          "scrollWidth": 401,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "SATU HALAMAN.",
+          "right": 421,
+          "scrollWidth": 689,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "TANPA KLAIM KOSONG.",
+          "right": 421,
+          "scrollWidth": 977,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+      ],
+      "externalRequests": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      ]
+    }
+  },
+  "images": [
+    {
+      "tag": "img",
+      "src": "assets/hero.jpg",
+      "naturalWidth": 1400,
+      "loaded": true
+    },
+    {
+      "tag": "img",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height",
+      "naturalWidth": 1200,
+      "loaded": true
+    },
+    {
+      "tag": "img",
+      "src": "assets/proof-desktop-hero.png",
+      "naturalWidth": 1440,
+      "loaded": true
+    },
+    {
+      "tag": "img",
+      "src": "assets/proof-mobile-hero.png",
+      "naturalWidth": 390,
+      "loaded": true
+    },
+    {
+      "tag": "img",
+      "src": "assets/proof-desktop-3d.png",
+      "naturalWidth": 1440,
+      "loaded": true
+    },
+    {
+      "tag": "img",
+      "src": "assets/proof-mobile-3d.png",
+      "naturalWidth": 390,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    }
+  ],
+  "contrast": {
+    "pairs": [
+      {
+        "text": "Lewati ke konten utama",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ADES Fase 8 — bukti registry, bukan situs klien",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ADES",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 20,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cara Kerja",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Runtime",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Adegan 3D",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Arah & Kata",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bukti & FAQ",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pemeriksa",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kenapa Ada Batas",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Proses & Pendukung",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lihat 37 juara",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 14,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 12,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "BUKTI REGISTRY — FASE 8",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ADES",
+        "color": "rgba(255, 255, 255, 0.9)",
+        "fontSizePx": 300,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bukti",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 30,
+        "fontWeight": 700,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "lokal 12 Des 2026 — belum live",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 26,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Halaman ini dibangun dengan ADES, dari kontrak yang mendekla",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "37 juara dari 38 kategori",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "37 juara",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "68 record registry Fase 8",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "68 record",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "0 klaim tanpa bukti",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "0 klaim",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bukti lokal — belum live",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lihat 37 juara",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 14,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lihat bukti & FAQ",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "37 juara terverifikasi",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "68 record registry",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "1 kategori kosong: Minimalisme",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "0 testimoni — situs pembuktian",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "37 juara terverifikasi",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "68 record registry",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "1 kategori kosong: Minimalisme",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "0 testimoni — situs pembuktian",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "CARA KERJA",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cara kerja: lima langkah, tiap langkah ada juaranya.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tujuh langkah ADES — dan juara yang bekerja di tiap langkah.",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "01",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 120,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Langkah yang sedang kamu baca",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "01",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Brief & referensi",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Brief ditulis; grill-me menginterogasi yang samar. Referensi",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "02",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Satu arah",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "taste-skill: arah anti-template. ui-ux-pro-max: token UX. pe",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "03",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kontrak visual",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Brief jadi kontrak v2.7 — 37 juara dideklarasikan dulu (supe",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "04",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Build",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Compiler merender: GSAP + ScrollTrigger + Lenis, ikon Lucide",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "05",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Verifikasi & serah terima",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Playwright merender; axe-core, lighthouse, redline impeccabl",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "YANG JALAN DI HALAMAN",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Yang jalan di halaman — sembilan juara.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sembilan juara runtime dan pola — kodenya termuat dan berfun",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "GSAP",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Animasi runtime",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "GreenSock Standard License (no-charge, proprietary) · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/greensock/GSAP",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "GSAP ScrollTrigger",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Animasi scroll pin/scrub",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "GreenSock Standard License (no-charge, proprietary) · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/greensock/GSAP",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lenis",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Smooth scroll",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/darkroomengineering/lenis",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lucide",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ikon",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ISC · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/lucide-icons/lucide",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Google Fonts",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Font",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "OFL-1.1 (per font family) · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/google/fonts",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "shadcn/ui",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sistem komponen (pola)",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/shadcn-ui/ui",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Magic UI",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Efek komponen",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/magicuidesign/magicui",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "skills — Emil Kowalski",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Prinsip gerak",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/emilkowalski/skills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Three.js",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "3D/WebGL",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/mrdoob/three.js",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "THREE.JS — SATU ADEGAN 3D",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Satu simpul, berputar pelan.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Torus knot berputar pelan. Bila WebGL mati, fallback statis ",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Status 3D: fallback statis — module import failed: Failed to",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ARAH & KATA",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Arah dan kata — sepuluh juara.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sepuluh juara arah desain, UX, copy, dan audit rasa.",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "TasteSkill",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Arah desain (art direction)",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/Leonxlnx/taste-skill",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "UI UX Pro Max",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pola & token UX",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Awesome Design MD",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sistem desain brand (referensi)",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/VoltAgent/awesome-design-md",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Copywriting",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Copywriting",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/coreyhaines31/marketingskills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Content Strategy",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Strategi konten",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/coreyhaines31/marketingskills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "SEO Audit",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "SEO",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/coreyhaines31/marketingskills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Hook Generator",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Hook media sosial",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 3",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/charlie947/social-media-skills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Baoyu Infographic",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Infografik",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/JimLiu/baoyu-skills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Impeccable",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Audit rasa/desain",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apache-2.0 · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/pbakaus/impeccable",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Anti-Slop (cc-polymath)",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Anti-slop copy",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 3",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/rand/cc-polymath",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "BUKTI & FAQ",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Buktinya, bukan janjinya.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tiga screenshot build ini sendiri — diambil Playwright 12 De",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto: hero build ini di desktop — bukti internal.",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto: hero build ini di HP — bukti internal.",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto: adegan 3D build ini — bukti internal.",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto: adegan 3D build ini di HP — bukti internal.",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Yang perlu kamu tahu.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jawaban singkat tentang apa yang dibuktikan halaman ini — da",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apa situs ini?",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apakah semua 37 juara terbukti?",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kenapa ada juara yang gagal?",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Di mana laporan lengkapnya?",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "PEMERIKSA",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Yang memeriksa — tujuh juara.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tujuh juara yang memeriksa build ini — bukan yang membangunn",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Grill Me",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Wawancara kritik",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/mattpocock/skills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "axe-core",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Aksesibilitas",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MPL-2.0 · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/dequelabs/axe-core",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lighthouse",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Standar performa",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apache-2.0 · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/GoogleChrome/lighthouse",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Security Audit (Cloudflare)",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Keamanan",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/cloudflare/security-audit-skill",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Playwright",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Review browser E2E",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apache-2.0 · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/microsoft/playwright",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Firecrawl",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Riset web",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "AGPL-3.0 · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/firecrawl/firecrawl",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Superpowers",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Metodologi build",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/obra/superpowers",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "BATAS BUKTI",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Yang tidak terbukti, ditulis.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Yang tidak terbukti ditulis — bukan disembunyikan.",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "37 juara · 1 kategori kosong",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Caveman tetap pending (HELD): klaim hemat token-nya tak teru",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "37 juara dari 38 kategori — Minimalisme kosong",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Yang gagal dicatat gagal",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Juara yang kontribusinya tidak bisa dibuktikan di build ini ",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Satu set ikon, satu slot WebGL",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tabler Icons cadangan tidak dipakai (satu set ikon per proye",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Stranger test belum jalan",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tidak ada orang luar yang menilai halaman ini. Persepsi 5 de",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "PROSES & PENDUKUNG",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Proses dan pendukung — sebelas juara.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sebelas juara proses dan pendukung — artefaknya di proof/.",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Penpot",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tool desain / handoff",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MPL-2.0 · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/penpot/penpot",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "screenshot-to-code",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Desain → kode",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/abi/screenshot-to-code",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Skill Creator",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pembuatan skill",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apache-2.0 · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/anthropics/skills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Find Skills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Penemuan skill",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/vercel-labs/skills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "PDF",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pemrosesan dokumen",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apache-2.0 · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/anthropics/skills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Obsidian Markdown",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Format catatan",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/obsidianmd/obsidian-skills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "HyperFrames",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Video dari HTML",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apache-2.0 · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/heygen-com/hyperframes",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Storybook",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Katalog komponen",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/storybookjs/storybook",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Code Review and Quality",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Review kode",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 5",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/addyosmani/agent-skills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "GStack",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pipeline ship",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "MIT · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/garrytan/gstack",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Canvas Design",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Dokumen kanvas",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apache-2.0 · skor 4",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/anthropics/skills",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "LAPORAN LENGKAP",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Laporan lengkapnya di mana?",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Per juara, per konflik, per angka QA — di PROOF_REPORT.md.",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Laporan lengkap — per juara, per konflik, per angka QA — ada",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lihat 37 juara",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 14,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            127,
+            176,
+            105
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lihat bukti & FAQ",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ADES",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ADES — bukti registry Fase 8, internal.",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Status",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lokal — belum live, belum di-push",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Laporan: PROOF_REPORT.md",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Dibangun dengan ADES (compiler + QA gate v2.7). Bukan klien,",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto hero: Unsplash, foto ilustrasi — bukan foto ADES.",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Dibangun dengan: GSAP (GreenSock Standard License (no-charge",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      }
+    ],
+    "fails": 0,
+    "unverifiedImageBackground": 0
+  },
+  "layout": {
+    "gutter": {
+      "brand": {
+        "text": "ADES",
+        "leftPx": 20
+      },
+      "kicker": {
+        "text": "BUKTI REGISTRY — FASE 8",
+        "leftPx": 20
+      },
+      "h1": {
+        "text": "37 juara.\n        Satu halaman.\n        ",
+        "leftPx": 20
+      }
+    },
+    "overlaps": [],
+    "touchTargets": [
+      {
+        "tag": "a",
+        "label": "ADES",
+        "widthPx": 55,
+        "heightPx": 44,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Lihat 37 juara",
+        "widthPx": 153,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Lihat 37 juara",
+        "widthPx": 171,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Lihat 37 juara",
+        "widthPx": 179,
+        "heightPx": 48,
+        "pass": true
+      }
+    ],
+    "lineLength": []
+  },
+  "axe": {
+    "violations": [],
+    "error": null
+  },
+  "form": {
+    "present": false,
+    "steps": [
+      {
+        "step": "form present",
+        "result": "not_applicable",
+        "detail": "no <form> on the page"
+      }
+    ]
+  },
+  "blockedExternal": {
+    "widths": {
+      "390": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "overflow": false,
+        "consoleErrors": [
+          "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+        ],
+        "pageErrors": [],
+        "heroVisible": true,
+        "formPresent": false,
+        "fallbackLocalRequests": [
+          "index.html",
+          "hero.jpg",
+          "proof-desktop-hero.png",
+          "proof-mobile-hero.png",
+          "proof-desktop-3d.png",
+          "proof-mobile-3d.png",
+          "gsap.min.js",
+          "ScrollTrigger.min.js",
+          "lenis.min.js",
+          "three.module.js"
+        ]
+      },
+      "1440": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "overflow": false,
+        "consoleErrors": [
+          "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+        ],
+        "pageErrors": [],
+        "heroVisible": true,
+        "formPresent": false,
+        "fallbackLocalRequests": [
+          "index.html",
+          "hero.jpg",
+          "proof-desktop-hero.png",
+          "proof-mobile-hero.png",
+          "proof-desktop-3d.png",
+          "proof-mobile-3d.png",
+          "gsap.min.js",
+          "ScrollTrigger.min.js",
+          "lenis.min.js",
+          "three.module.js"
+        ]
+      }
+    },
+    "fallbackRequests": [
+      "index.html",
+      "hero.jpg",
+      "proof-desktop-hero.png",
+      "proof-mobile-hero.png",
+      "proof-desktop-3d.png",
+      "proof-mobile-3d.png",
+      "gsap.min.js",
+      "ScrollTrigger.min.js",
+      "lenis.min.js",
+      "three.module.js"
+    ]
+  },
+  "v23": {
+    "active": true,
+    "reason": "v2.4 gates active (v2.5 gates active (contract schemaVersion 2.7 and no --v25 flag) — v2.4 gates run as part of v2.5) — v2.3 gates run as part of v2.4",
+    "thresholds": {
+      "minHoverRules": 0,
+      "minTransitionRules": 0,
+      "displayWeight": 900,
+      "labelLetterSpacingEm": 0.12,
+      "maxEmptyFieldRatio": 0.5,
+      "minComponents": 3
+    },
+    "missingContractFields": [],
+    "cssCounts": {
+      "hover": 7,
+      "transition": 6
+    },
+    "springEasing": false,
+    "persistentMotion": true,
+    "statefulWidget": "accordion",
+    "h1Weight": 900,
+    "sections": [
+      {
+        "name": "hero",
+        "kicker": {
+          "text": "BUKTI REGISTRY — FASE 8",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:2|grid:0|img:1|list:0|form:0|first:block",
+        "emptyFieldRatio": 0,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "image",
+          "gallery-figure",
+          "kicker",
+          "stat",
+          "button"
+        ],
+        "componentCount": 5,
+        "minComponents": 5
+      },
+      {
+        "name": "Cara kerja: lima langkah, tiap langkah ada juaranya.",
+        "kicker": {
+          "text": "CARA KERJA",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:2|grid:1|img:0|list:1|form:0|first:block",
+        "emptyFieldRatio": 0.16,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "badge",
+          "divider"
+        ],
+        "componentCount": 4,
+        "minComponents": 4
+      },
+      {
+        "name": "Yang jalan di halaman — sembilan juara.",
+        "kicker": {
+          "text": "YANG JALAN DI HALAMAN",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:2|grid:1|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.17,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "stat"
+        ],
+        "componentCount": 3,
+        "minComponents": 3
+      },
+      {
+        "name": "Satu simpul, berputar pelan.",
+        "kicker": {
+          "text": "THREE.JS — SATU ADEGAN 3D",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:3|grid:0|img:1|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.18,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "badge",
+          "image"
+        ],
+        "componentCount": 4,
+        "minComponents": 3
+      },
+      {
+        "name": "Arah dan kata — sepuluh juara.",
+        "kicker": {
+          "text": "ARAH & KATA",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:2|grid:1|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.18,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "stat"
+        ],
+        "componentCount": 3,
+        "minComponents": 3
+      },
+      {
+        "name": "Buktinya, bukan janjinya.",
+        "kicker": {
+          "text": "BUKTI & FAQ",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:5|grid:1|img:1|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.14,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "divider",
+          "image",
+          "gallery-figure",
+          "accordion"
+        ],
+        "componentCount": 6,
+        "minComponents": 5
+      },
+      {
+        "name": "Yang memeriksa — tujuh juara.",
+        "kicker": {
+          "text": "PEMERIKSA",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:2|grid:1|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.23,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "stat"
+        ],
+        "componentCount": 3,
+        "minComponents": 3
+      },
+      {
+        "name": "Yang tidak terbukti, ditulis.",
+        "kicker": {
+          "text": "BATAS BUKTI",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:3|grid:1|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.21,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "divider",
+          "stat"
+        ],
+        "componentCount": 4,
+        "minComponents": 4
+      },
+      {
+        "name": "Proses dan pendukung — sebelas juara.",
+        "kicker": {
+          "text": "PROSES & PENDUKUNG",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:2|grid:1|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.18,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "stat"
+        ],
+        "componentCount": 3,
+        "minComponents": 3
+      },
+      {
+        "name": "Laporan lengkapnya di mana?",
+        "kicker": {
+          "text": "LAPORAN LENGKAP",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.36,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "badge",
+          "price-row",
+          "button"
+        ],
+        "componentCount": 5,
+        "minComponents": 3
+      }
+    ]
+  },
+  "v24": {
+    "active": true,
+    "reason": "v2.5 gates active (contract schemaVersion 2.7 and no --v25 flag) — v2.4 gates run as part of v2.5",
+    "thresholds": {
+      "minColumnBalance": 0.45
+    },
+    "missingContractFields": [],
+    "sections": [
+      {
+        "name": "hero",
+        "rows": [
+          {
+            "balance": 0.96,
+            "heights": [
+              48,
+              50
+            ]
+          }
+        ],
+        "worstBalance": 0.96,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Cara kerja: lima langkah, tiap langkah ada juaranya.",
+        "rows": [
+          {
+            "balance": 0.49,
+            "heights": [
+              464,
+              938
+            ]
+          }
+        ],
+        "worstBalance": 0.49,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Yang jalan di halaman — sembilan juara.",
+        "rows": [
+          {
+            "balance": 0.75,
+            "heights": [
+              167,
+              167,
+              126,
+              126
+            ]
+          },
+          {
+            "balance": 0.84,
+            "heights": [
+              126,
+              106,
+              126,
+              126
+            ]
+          }
+        ],
+        "worstBalance": 0.75,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Satu simpul, berputar pelan.",
+        "rows": [],
+        "worstBalance": null,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Arah dan kata — sepuluh juara.",
+        "rows": [
+          {
+            "balance": 1,
+            "heights": [
+              126,
+              126,
+              126,
+              126
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              126,
+              126,
+              126,
+              126
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              126,
+              126
+            ]
+          }
+        ],
+        "worstBalance": 1,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Buktinya, bukan janjinya.",
+        "rows": [
+          {
+            "balance": 1,
+            "heights": [
+              310,
+              310
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              310,
+              310
+            ]
+          }
+        ],
+        "worstBalance": 1,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Yang memeriksa — tujuh juara.",
+        "rows": [
+          {
+            "balance": 0.87,
+            "heights": [
+              126,
+              126,
+              126,
+              145
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              126,
+              126,
+              126
+            ]
+          }
+        ],
+        "worstBalance": 0.87,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Yang tidak terbukti, ditulis.",
+        "rows": [
+          {
+            "balance": 0.81,
+            "heights": [
+              237,
+              191,
+              214
+            ]
+          }
+        ],
+        "worstBalance": 0.81,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Proses dan pendukung — sebelas juara.",
+        "rows": [
+          {
+            "balance": 1,
+            "heights": [
+              126,
+              126,
+              126,
+              126
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              126,
+              126,
+              126,
+              126
+            ]
+          },
+          {
+            "balance": 0.87,
+            "heights": [
+              145,
+              126,
+              126
+            ]
+          }
+        ],
+        "worstBalance": 0.87,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Laporan lengkapnya di mana?",
+        "rows": [
+          {
+            "balance": 1,
+            "heights": [
+              50,
+              50
+            ]
+          }
+        ],
+        "worstBalance": 1,
+        "minColumnBalance": 0.45
+      }
+    ],
+    "summaryOrder": {
+      "applicable": false,
+      "section": "#runtime",
+      "summaryTop": null,
+      "actionTop": null,
+      "pass": null,
+      "detail": "no summary element and no booking action in the booking section"
+    }
+  },
+  "v25": {
+    "active": true,
+    "reason": "contract schemaVersion 2.7 and no --v25 flag",
+    "thresholds": {
+      "lenisEnabled": true,
+      "webglLibrary": "threejs"
+    },
+    "missingContractFields": [],
+    "lenisReducedMotion": {
+      "applicable": true,
+      "hasLenisClass": false,
+      "lenisLoaded": true,
+      "scrollImmediate": true,
+      "target": 500,
+      "scrollY": 500,
+      "jsErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "pass": true,
+      "detail": "no lenis class on <html> (Lenis library loaded but not initialised); scrollTo(0, 500) landed immediately (scrollY 500)"
+    },
+    "webglFallback": {
+      "applicable": true,
+      "fallbackPresent": true,
+      "fallbackVisible": true,
+      "canvasPresent": true,
+      "canvasVisible": false,
+      "webglAvailable": false,
+      "jsErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+      ],
+      "pass": false,
+      "detail": "1 JS error(s) with WebGL disabled: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    "scrollPass": {
+      "cls": 0,
+      "clsMeasured": true,
+      "maxOverflowPx": 0,
+      "overflowSteps": [],
+      "steps": 27,
+      "pass": true,
+      "detail": "CLS 0 over 27 scroll steps (must be < 0.1); max horizontal overflow 0px"
+    }
+  },
+  "renderedAudit": {
+    "active": false,
+    "reason": "rendered-audit gates need --rendered-audit (opt-in until fixtures meet the floors — see docs/qa/rendered-audit.md)",
+    "widths": {},
+    "contrastMinSamples": 20,
+    "mobileNav": null,
+    "focusedContrast": []
+  },
+  "findings": [
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 320px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 320px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 320px",
+      "evidence": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 320px",
+      "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 320px",
+      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 360px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 360px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 360px",
+      "evidence": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 360px",
+      "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 360px",
+      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 390px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 390px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 390px",
+      "evidence": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 390px",
+      "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 390px",
+      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 640px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 640px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 640px",
+      "evidence": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 640px",
+      "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 640px",
+      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 768px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 768px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 768px",
+      "evidence": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 768px",
+      "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 768px",
+      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1024px",
+      "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1024px",
+      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1280px",
+      "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1280px",
+      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1440px",
+      "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1440px",
+      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1920px",
+      "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1920px",
+      "evidence": "file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js — net::ERR_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "blocked-external",
+      "message": "console error with externals blocked at 1440px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "blocked-external",
+      "message": "console error with externals blocked at 390px",
+      "evidence": "Access to script at 'file:///home/hatch/workspace/ades-phase8/repo/examples/registry-proof/vendor/three.module.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-untrusted, data, http, https."
+    },
+    {
+      "severity": "MAJOR",
+      "area": "v2.5",
+      "message": "v2.5 WebGL fallback does not render with WebGL disabled — the static image must show, with zero JS errors (verdict #14: the fallback is the contract)",
+      "evidence": "1 JS error(s) with WebGL disabled: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    }
+  ],
+  "summary": {
+    "rendered": true,
+    "critical": 0,
+    "major": 53,
+    "minor": 0,
+    "contrastFails": 0,
+    "contrastUnverifiedImageBackground": 0,
+    "renderedAudit": "NOT_APPLICABLE",
+    "overflowWidths": [],
+    "axeViolations": 0,
+    "verdict": "FAIL"
+  },
+  "static": {
+    "indexExists": true,
+    "externalReferences": [
+      "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+      "https://github.com/greensock/GSAP",
+      "https://github.com/darkroomengineering/lenis",
+      "https://github.com/lucide-icons/lucide",
+      "https://github.com/google/fonts",
+      "https://github.com/shadcn-ui/ui",
+      "https://github.com/magicuidesign/magicui",
+      "https://github.com/emilkowalski/skills",
+      "https://github.com/mrdoob/three.js",
+      "https://github.com/Leonxlnx/taste-skill",
+      "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "https://github.com/VoltAgent/awesome-design-md",
+      "https://github.com/coreyhaines31/marketingskills",
+      "https://github.com/charlie947/social-media-skills",
+      "https://github.com/JimLiu/baoyu-skills",
+      "https://github.com/pbakaus/impeccable",
+      "https://github.com/rand/cc-polymath",
+      "https://github.com/mattpocock/skills",
+      "https://github.com/dequelabs/axe-core",
+      "https://github.com/GoogleChrome/lighthouse",
+      "https://github.com/cloudflare/security-audit-skill",
+      "https://github.com/microsoft/playwright",
+      "https://github.com/firecrawl/firecrawl",
+      "https://github.com/obra/superpowers",
+      "https://github.com/penpot/penpot",
+      "https://github.com/abi/screenshot-to-code",
+      "https://github.com/anthropics/skills",
+      "https://github.com/vercel-labs/skills",
+      "https://github.com/obsidianmd/obsidian-skills",
+      "https://github.com/heygen-com/hyperframes",
+      "https://github.com/storybookjs/storybook",
+      "https://github.com/addyosmani/agent-skills",
+      "https://github.com/garrytan/gstack"
+    ],
+    "formPresent": true
+  }
+}

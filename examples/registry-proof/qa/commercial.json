@@ -1,0 +1,675 @@
+{
+  "tool": "qa-commercial.mjs",
+  "schemaVersion": "2.7",
+  "ctaSource": "hero.primaryCTA.label",
+  "rendered": true,
+  "renderError": null,
+  "checks": [
+    {
+      "name": "hero evidence text appears in the rendered hero",
+      "ok": true,
+      "detail": "\"37 juara dari 38 kategori · 68 record registry Fase 8 · 0 klaim tanpa bukti\""
+    },
+    {
+      "name": "hero element count 13 <= maxElements 15 (1440px)",
+      "ok": true,
+      "detail": "13 perceived hero elements at 1440px (wrap-children count 8)"
+    },
+    {
+      "name": "hero element count 13 <= maxElements 15 (390px)",
+      "ok": true,
+      "detail": "13 perceived hero elements at 390px (wrap-children count 8)"
+    },
+    {
+      "name": "section \"hero\" word count 75 <= maxWordsPerSection 300",
+      "ok": true,
+      "detail": "75 words"
+    },
+    {
+      "name": "section \"process\" word count 108 <= maxWordsPerSection 300",
+      "ok": true,
+      "detail": "108 words"
+    },
+    {
+      "name": "section \"references\" word count 112 <= maxWordsPerSection 300",
+      "ok": true,
+      "detail": "112 words"
+    },
+    {
+      "name": "section \"webgl\" word count 35 <= maxWordsPerSection 300",
+      "ok": true,
+      "detail": "35 words"
+    },
+    {
+      "name": "section \"references\" word count 112 <= maxWordsPerSection 300",
+      "ok": true,
+      "detail": "112 words"
+    },
+    {
+      "name": "section \"workshop\" word count 218 <= maxWordsPerSection 300",
+      "ok": true,
+      "detail": "218 words"
+    },
+    {
+      "name": "section \"references\" word count 74 <= maxWordsPerSection 300",
+      "ok": true,
+      "detail": "74 words"
+    },
+    {
+      "name": "section \"rules-grid\" word count 133 <= maxWordsPerSection 300",
+      "ok": true,
+      "detail": "133 words"
+    },
+    {
+      "name": "section \"references\" word count 117 <= maxWordsPerSection 300",
+      "ok": true,
+      "detail": "117 words"
+    },
+    {
+      "name": "section \"cta-band on-dark\" word count 40 <= maxWordsPerSection 300",
+      "ok": true,
+      "detail": "40 words"
+    },
+    {
+      "name": "primary CTA text appears in the rendered hero",
+      "ok": true,
+      "detail": "\"Lihat 37 juara\" (from hero.primaryCTA.label)"
+    },
+    {
+      "name": "hero contains a visual (img / svg / picture / figure / video)",
+      "ok": true,
+      "detail": "visual present in hero"
+    },
+    {
+      "name": "rendered .reveal count 60 == motion.revealCount 60",
+      "ok": true,
+      "detail": "60 .reveal elements in the render"
+    },
+    {
+      "name": "hero renders the declared hero asset (hero.jpg)",
+      "ok": true,
+      "detail": "hero img src ends with \"hero.jpg\""
+    },
+    {
+      "name": "v2.3 (7) H1 benefit lines appear in the rendered H1",
+      "ok": true,
+      "detail": "3 benefit line(s) in the H1"
+    },
+    {
+      "name": "v2.3 (8) highlighted H1 line uses hero.highlightColor",
+      "ok": true,
+      "detail": "line 0 \"37 JUARA.\" is #FFFFFF, other lines differ"
+    },
+    {
+      "name": "v2.3 (9) live status text appears in the hero (motion optional)",
+      "ok": true,
+      "detail": "\"Bukti lokal 12 Des 2026 — belum live\" (static indicator accepted by v2.7)"
+    },
+    {
+      "name": "v2.3 (10) primary CTA background is hero.actionColor",
+      "ok": true,
+      "detail": "CTA a.cta \"LIHAT 37 JUARA\" renders #7FB069, distinct from highlight #FFFFFF"
+    },
+    {
+      "name": "v2.3 (11) animated hero handoff matches the declared kind",
+      "ok": true,
+      "detail": "marquee found — next sibling of the hero pin-spacer"
+    },
+    {
+      "name": "v2.3 (12) proof in the render (named people, gallery, FAQ, process)",
+      "ok": true,
+      "detail": "namedPeople omitted by brief (labelled exception): Brief situs pembuktian tidak menyebut staf; menyebut nama orang berarti mengarang — dilarang mustNotDo. · captioned gallery figures 5 >= 4 · FAQ items 4 >= 4 · process section \"Cara Kerja\" exists"
+    },
+    {
+      "name": "v2.4 (13) each H1 line fits one visual line at the hero panel width",
+      "ok": true,
+      "detail": "3 H1 line(s), each exactly one visual line"
+    },
+    {
+      "name": "v2.4 (14) focal-point budget: exactly 1 loud element in the hero, and it is the H1",
+      "ok": false,
+      "detail": "2 loud element(s): <h1 class=\"visually-hidden\"> \"37 juara.\n        Satu halaman\", <p class=\"hero-wordmark\"> \"ADES\" (max 1)"
+    },
+    {
+      "name": "v2.4 (15) signal-colour usage <= cap 6",
+      "ok": true,
+      "detail": "6 element(s) carry signal colour #7FB069 (cap 6)"
+    },
+    {
+      "name": "v2.4 (16) photo-type/dominance: non-humanMoment hero is not photo-dominant",
+      "ok": true,
+      "detail": "photoType other; photo area 0.47 of the hero (must be < 0.5)"
+    },
+    {
+      "name": "v2.5 (17) scrub actually scrubs: a scrubbed element moves between two scroll positions",
+      "ok": true,
+      "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -28.0453) -> matrix(1.06, 0, 0, 1.06, 0, 28.0453); opacity 1 -> 1"
+    },
+    {
+      "name": "v2.5 (18) pin actually pins: a pinned element holds its viewport position across its pin range",
+      "ok": false,
+      "detail": "a pinned element does not hold its top across >= 100px of scroll ([0] 0:151.4 400:0.4 800:-108.6 1200:-508.6 1600:-908.6 2000:-1308.6 2400:-1708.6 2800:-2108.6 3200:-2508.6 3600:-2908.6 4000:-3308.6 4400:-3708.6 4800:-4108.6 5200:-4508.6 5600:-4908.6 6000:-5308.6 6400:-5708.6 6800:-6108.6 7200:-6508.6 7600:-6908.6 8000:-7308.6 8400:-7708.6 8800:-8108.6 9200:-8508.6 9600:-8908.6 10000:-9308.6 10016:-9324.6)"
+    },
+    {
+      "name": "v2.5 (19) motion budget: pinned / WebGL / horizontal counts fit the declared caps",
+      "ok": true,
+      "detail": "pinned 1 <= 1 · WebGL 1 <= 1 · horizontal 0 <= 0"
+    },
+    {
+      "name": "v2.6 (20) pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit",
+      "ok": true,
+      "detail": "[0] 27 samples, maxJump 0px, no step-to-step jump; pre/post median NOT_APPLICABLE (pin never exits, or starts pinned)"
+    }
+  ],
+  "passed": 29,
+  "total": 31,
+  "v23": {
+    "active": true,
+    "reason": "v2.4 gates active (v2.5 gates active (v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE) — v2.4 gates run as part of v2.5) — v2.3 gates run as part of v2.4",
+    "checks": [
+      {
+        "id": 7,
+        "name": "H1 benefit lines appear in the rendered H1",
+        "status": "pass",
+        "detail": "3 benefit line(s) in the H1"
+      },
+      {
+        "id": 8,
+        "name": "highlighted H1 line uses hero.highlightColor",
+        "status": "pass",
+        "detail": "line 0 \"37 JUARA.\" is #FFFFFF, other lines differ"
+      },
+      {
+        "id": 9,
+        "name": "live status text appears in the hero (motion optional)",
+        "status": "pass",
+        "detail": "\"Bukti lokal 12 Des 2026 — belum live\" (static indicator accepted by v2.7)"
+      },
+      {
+        "id": 10,
+        "name": "primary CTA background is hero.actionColor",
+        "status": "pass",
+        "detail": "CTA a.cta \"LIHAT 37 JUARA\" renders #7FB069, distinct from highlight #FFFFFF"
+      },
+      {
+        "id": 11,
+        "name": "animated hero handoff matches the declared kind",
+        "status": "pass",
+        "detail": "marquee found — next sibling of the hero pin-spacer"
+      },
+      {
+        "id": 12,
+        "name": "proof in the render (named people, gallery, FAQ, process)",
+        "status": "pass",
+        "detail": "namedPeople omitted by brief (labelled exception): Brief situs pembuktian tidak menyebut staf; menyebut nama orang berarti mengarang — dilarang mustNotDo. · captioned gallery figures 5 >= 4 · FAQ items 4 >= 4 · process section \"Cara Kerja\" exists"
+      }
+    ]
+  },
+  "v24": {
+    "active": true,
+    "reason": "v2.5 gates active (v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE) — v2.4 gates run as part of v2.5",
+    "checks": [
+      {
+        "id": 13,
+        "name": "each H1 line fits one visual line at the hero panel width",
+        "status": "pass",
+        "detail": "3 H1 line(s), each exactly one visual line"
+      },
+      {
+        "id": 14,
+        "name": "focal-point budget: exactly 1 loud element in the hero, and it is the H1",
+        "status": "fail",
+        "detail": "2 loud element(s): <h1 class=\"visually-hidden\"> \"37 juara.\n        Satu halaman\", <p class=\"hero-wordmark\"> \"ADES\" (max 1)"
+      },
+      {
+        "id": 15,
+        "name": "signal-colour usage <= cap 6",
+        "status": "pass",
+        "detail": "6 element(s) carry signal colour #7FB069 (cap 6)"
+      },
+      {
+        "id": 16,
+        "name": "photo-type/dominance: non-humanMoment hero is not photo-dominant",
+        "status": "pass",
+        "detail": "photoType other; photo area 0.47 of the hero (must be < 0.5)"
+      }
+    ],
+    "measurements": {
+      "h1WrapLines": [
+        {
+          "text": "37 juara.",
+          "visualLines": 1
+        },
+        {
+          "text": "Satu halaman.",
+          "visualLines": 1
+        },
+        {
+          "text": "Tanpa klaim kosong.",
+          "visualLines": 1
+        }
+      ],
+      "loudElements": [
+        {
+          "tag": "h1",
+          "cls": "visually-hidden",
+          "text": "37 juara.\n        Satu halaman",
+          "fontSizePx": 84,
+          "fontWeight": 900,
+          "bgSaturation": 0,
+          "bgLightness": 0,
+          "areaFrac": 0,
+          "ancestorLoud": false
+        },
+        {
+          "tag": "p",
+          "cls": "hero-wordmark",
+          "text": "ADES",
+          "fontSizePx": 268.8,
+          "fontWeight": 900,
+          "bgSaturation": 0,
+          "bgLightness": 0,
+          "areaFrac": 0.41,
+          "ancestorLoud": false
+        }
+      ],
+      "perceivedHeroElements1440": 13,
+      "perceivedHeroElements390": 13,
+      "signalElements": [
+        {
+          "tag": "a",
+          "cls": "cta",
+          "text": "Lihat 37 juara",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "span",
+          "cls": "status",
+          "text": "Bukti lokal — belum live",
+          "via": "bg",
+          "inHero": true,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "a",
+          "cls": "cta",
+          "text": "Lihat 37 juara",
+          "via": "bg",
+          "inHero": true,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "div",
+          "cls": "marquee",
+          "text": "37 juara terverifikasi68 recor",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "span",
+          "cls": "process-fill",
+          "text": "",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "a",
+          "cls": "cta",
+          "text": "Lihat 37 juara",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        }
+      ],
+      "signalHex": "#7FB069",
+      "signalCap": 6,
+      "photoAreaFrac": 0.47,
+      "photoType": "other"
+    }
+  },
+  "v25": {
+    "active": true,
+    "reason": "v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE",
+    "checks": [
+      {
+        "id": 17,
+        "name": "scrub actually scrubs: a scrubbed element moves between two scroll positions",
+        "status": "pass",
+        "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -28.0453) -> matrix(1.06, 0, 0, 1.06, 0, 28.0453); opacity 1 -> 1"
+      },
+      {
+        "id": 18,
+        "name": "pin actually pins: a pinned element holds its viewport position across its pin range",
+        "status": "fail",
+        "detail": "a pinned element does not hold its top across >= 100px of scroll ([0] 0:151.4 400:0.4 800:-108.6 1200:-508.6 1600:-908.6 2000:-1308.6 2400:-1708.6 2800:-2108.6 3200:-2508.6 3600:-2908.6 4000:-3308.6 4400:-3708.6 4800:-4108.6 5200:-4508.6 5600:-4908.6 6000:-5308.6 6400:-5708.6 6800:-6108.6 7200:-6508.6 7600:-6908.6 8000:-7308.6 8400:-7708.6 8800:-8108.6 9200:-8508.6 9600:-8908.6 10000:-9308.6 10016:-9324.6)"
+      },
+      {
+        "id": 19,
+        "name": "motion budget: pinned / WebGL / horizontal counts fit the declared caps",
+        "status": "pass",
+        "detail": "pinned 1 <= 1 · WebGL 1 <= 1 · horizontal 0 <= 0"
+      }
+    ],
+    "measurements": {
+      "scrub": {
+        "patternDeclared": true,
+        "present": true,
+        "before": {
+          "transform": "matrix(1.06, 0, 0, 1.06, 0, -28.0453)",
+          "opacity": "1"
+        },
+        "after": {
+          "transform": "matrix(1.06, 0, 0, 1.06, 0, 28.0453)",
+          "opacity": "1"
+        },
+        "changed": true
+      },
+      "pin": {
+        "patternDeclared": true,
+        "present": true,
+        "samples": [
+          [
+            {
+              "scrollY": 0,
+              "top": 151.4
+            },
+            {
+              "scrollY": 400,
+              "top": 0.4
+            },
+            {
+              "scrollY": 800,
+              "top": -108.6
+            },
+            {
+              "scrollY": 1200,
+              "top": -508.6
+            },
+            {
+              "scrollY": 1600,
+              "top": -908.6
+            },
+            {
+              "scrollY": 2000,
+              "top": -1308.6
+            },
+            {
+              "scrollY": 2400,
+              "top": -1708.6
+            },
+            {
+              "scrollY": 2800,
+              "top": -2108.6
+            },
+            {
+              "scrollY": 3200,
+              "top": -2508.6
+            },
+            {
+              "scrollY": 3600,
+              "top": -2908.6
+            },
+            {
+              "scrollY": 4000,
+              "top": -3308.6
+            },
+            {
+              "scrollY": 4400,
+              "top": -3708.6
+            },
+            {
+              "scrollY": 4800,
+              "top": -4108.6
+            },
+            {
+              "scrollY": 5200,
+              "top": -4508.6
+            },
+            {
+              "scrollY": 5600,
+              "top": -4908.6
+            },
+            {
+              "scrollY": 6000,
+              "top": -5308.6
+            },
+            {
+              "scrollY": 6400,
+              "top": -5708.6
+            },
+            {
+              "scrollY": 6800,
+              "top": -6108.6
+            },
+            {
+              "scrollY": 7200,
+              "top": -6508.6
+            },
+            {
+              "scrollY": 7600,
+              "top": -6908.6
+            },
+            {
+              "scrollY": 8000,
+              "top": -7308.6
+            },
+            {
+              "scrollY": 8400,
+              "top": -7708.6
+            },
+            {
+              "scrollY": 8800,
+              "top": -8108.6
+            },
+            {
+              "scrollY": 9200,
+              "top": -8508.6
+            },
+            {
+              "scrollY": 9600,
+              "top": -8908.6
+            },
+            {
+              "scrollY": 10000,
+              "top": -9308.6
+            },
+            {
+              "scrollY": 10016,
+              "top": -9324.6
+            }
+          ]
+        ],
+        "held": false
+      },
+      "budget": {
+        "pinned": 1,
+        "webgl": 1,
+        "horizontal": 0,
+        "caps": {
+          "maxPinnedSections": 1,
+          "maxWebGL": 1,
+          "maxHorizontalSections": 0
+        }
+      },
+      "maxScroll": 10016,
+      "scrollError": null
+    }
+  },
+  "v26": {
+    "active": true,
+    "reason": "v2.7 continuity gate applies only when a pin is selected",
+    "checks": [
+      {
+        "id": 20,
+        "name": "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit",
+        "status": "pass",
+        "detail": "[0] 27 samples, maxJump 0px, no step-to-step jump; pre/post median NOT_APPLICABLE (pin never exits, or starts pinned)"
+      }
+    ],
+    "measurements": {
+      "pins": [
+        {
+          "pin": 0,
+          "followerPresent": true,
+          "samples": [
+            {
+              "scrollY": 0,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 400,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 800,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 1200,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 1600,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 2000,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 2400,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 2800,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 3200,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 3600,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 4000,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 4400,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 4800,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 5200,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 5600,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 6000,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 6400,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 6800,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 7200,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 7600,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 8000,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 8400,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 8800,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 9200,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 9600,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 10000,
+              "absTop": 1626.4,
+              "state": "before"
+            },
+            {
+              "scrollY": 10016,
+              "absTop": 1626.4,
+              "state": "before"
+            }
+          ],
+          "jumps": [],
+          "maxJumpPx": 0,
+          "prePost": {
+            "applicable": false,
+            "preMedian": null,
+            "postMedian": null,
+            "shiftPx": null,
+            "ok": false
+          },
+          "ok": true
+        }
+      ]
+    }
+  }
+}
