@@ -22,5 +22,19 @@
     "contribution": "Pola accordion FAQ dan radio-group layanan/barber/jam.",
     "output": "FAQ <details> + option-grid radio di form booking.",
     "evidence": "src/compiler/compile.mjs renderForm() (opt-grid) + renderGallery() (FAQ <details>)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": null,
+    "stars": 19847,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/radix-ui/primitives/blob/main/LICENSE",
+    "verdictReason": "Aktif (komit 2026-12-11; tanpa GitHub Releases, tag terbaru 1.6.7 tertanggal 2026-07-25), lisensi MIT terverifikasi - sebagai pola aksesibilitas."
+  },
+  "category": "Sistem komponen (pola)",
+  "champion": false,
+  "backupFor": "Sistem komponen (pola)"
 }
