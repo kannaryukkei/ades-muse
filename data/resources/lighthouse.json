@@ -38,7 +38,13 @@
   "champion": true,
   "championReason": "skor 5, repo Google, Apache-2.0; satu-satunya di kategori — BELUM pernah dieksekusi di repo, gap ADES",
   "lever": null,
-  "role": "advisor",
+  "role": "reserve",
   "leverEvidence": "Standard: target kualitas di handover; BELUM PERNAH dieksekusi di repo (tidak ada run di scripts/) — tidak terbukti.",
-  "roleReason": "Skor 5, repo Google, Apache-2.0; standar acuan, bukan eksekusi, bukan render."
+  "roleReason": "Skor 5, repo Google, Apache-2.0; standar acuan, bukan eksekusi, bukan render.",
+  "subLever": [
+    "qa.performance"
+  ],
+  "subLeverReason": {
+    "qa.performance": "CADANGAN — standar/target performa Step 6; BELUM PERNAH dieksekusi di repo (gap ADES, bukan gap repo)."
+  }
 }
