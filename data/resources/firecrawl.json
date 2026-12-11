@@ -40,5 +40,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Riset Step 2 process; AGPL-3.0 metode/API saja; TIDAK dieksekusi di repo (alat yang dieksekusi adalah reference-inspector.mjs).",
-  "roleReason": "Satu-satunya scraper; riset referensi, bukan render."
+  "roleReason": "Satu-satunya scraper; riset referensi, bukan render.",
+  "subLever": [
+    "other.research"
+  ],
+  "subLeverReason": {
+    "other.research": "PENASIHAT — pola riset Playbook Step 2 'Look at real websites' (situs referensi dibaca sebagai markdown); AGPL-3.0, metode/API saja."
+  }
 }
