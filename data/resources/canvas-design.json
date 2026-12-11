@@ -1,0 +1,38 @@
+{
+  "name": "canvas-design",
+  "displayName": "Canvas Design",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/anthropics/skills/blob/main/skills/canvas-design/LICENSE.txt",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE.txt di folder skill skills/canvas-design/ di repo induk anthropics/skills (Fase 8 audit batch5, 2026-12-11); skill path skills/canvas-design/SKILL.md terkonfirmasi HTTP 200.",
+  "kind": "process-pattern",
+  "use": "Skill resmi Anthropic yang membuat karya visual/poster sebagai PNG atau PDF dari filosofi desain tertulis — gerakan estetik lewat bentuk, ruang, warna, dan komposisi; proses saja, tanpa runtime code. Metodenya (philosophy-first) bisa membentuk visual poster/hero; output-nya seni PNG/PDF, bukan HTML, jadi nilainya ke ADES tidak langsung.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill resmi Anthropic di repo induk anthropics/skills (path skills/canvas-design/SKILL.md; lisensi Apache-2.0 per-skill via LICENSE.txt). Repo induk aktif (komit 2026-12-04, 207.033 bintang — angka repo induk). Salinan snyk/agent-scan adalah mirror uji, bukan aslinya.",
+  "workflow": {
+    "step": "Step 3 — Write one direction",
+    "integration": "planned",
+    "role": "Metode philosophy-first untuk visual poster/hero.",
+    "contribution": "Arah visual poster/hero dari filosofi desain tertulis.",
+    "output": "Arah visual hero (seni PNG/PDF sebagai referensi, bukan HTML).",
+    "evidence": "Fase 8 audit batch5 (2026-12-11): skills/canvas-design/SKILL.md terkonfirmasi HTTP 200. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-04",
+    "lastRelease": null,
+    "stars": 207033,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/anthropics/skills/blob/main/skills/canvas-design/LICENSE.txt",
+    "verdictReason": "Official Anthropic skill, active (last commit 2026-12-04), Apache-2.0 verified from the skill-folder LICENSE.txt, skill path skills/canvas-design/SKILL.md confirmed HTTP 200, 207033 repo stars. Rejected candidate: the snyk/agent-scan copy of canvas-design is a test-copy mirror, not the original."
+  },
+  "category": "Dokumen kanvas",
+  "champion": true,
+  "championReason": "skill resmi Anthropic, Apache-2.0; satu-satunya di kategori — peran pendukung"
+}
