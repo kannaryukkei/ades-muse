@@ -1,0 +1,38 @@
+{
+  "name": "ai-seo",
+  "displayName": "AI SEO",
+  "repo": "coreyhaines31/marketingskills",
+  "url": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo induk coreyhaines31/marketingskills (Fase 8 audit batch5, 2026-12-11); skill path skills/ai-seo/SKILL.md terkonfirmasi HTTP 200.",
+  "kind": "process-pattern",
+  "use": "Optimasi konten untuk AI search / generative-engine optimisation (GEO) — visibilitas di AI Overviews, ChatGPT, Perplexity; proses saja, tanpa runtime code. Cadangan seo-audit (generasi, bukan audit).",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill di repo induk coreyhaines31/marketingskills (path skills/ai-seo/SKILL.md). Repo induk aktif (komit + rilis v2.14.59, 2026-12-11); angka bintang adalah repo induk. Alternatif iamwaqargulzar/Marketing-Agent-OS juga punya skill ai-seo, tapi marketingskills yang cocok dengan grouping batch ini.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "planned",
+    "role": "GEO / AI-search visibility (cadangan seo-audit).",
+    "contribution": "Panduan optimasi konten untuk AI search.",
+    "output": "Catatan visibilitas AI-search untuk satu halaman.",
+    "evidence": "Fase 8 audit batch5 (2026-12-11): skills/ai-seo/SKILL.md terkonfirmasi HTTP 200. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-11",
+    "stars": 65764,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE",
+    "verdictReason": "Active (commit and release v2.14.59 both 2026-12-11), MIT verified from LICENSE file, skill path skills/ai-seo/SKILL.md confirmed HTTP 200. Alternative iamwaqargulzar/Marketing-Agent-OS also lists an ai-seo skill, but marketingskills matches the batch grouping with the other three skills."
+  },
+  "category": "SEO",
+  "champion": false,
+  "backupFor": "SEO"
+}
