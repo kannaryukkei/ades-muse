@@ -36,7 +36,13 @@
   "champion": true,
   "championReason": "skor 5, repo resmi Cloudflare; trailofbits (CC BY-SA, atribusi) + security-and-hardening (pandu tulis aman) cadangan dengan peran berbeda",
   "lever": null,
-  "role": "advisor",
+  "role": "player",
   "leverEvidence": "Audit keamanan 6 fase Step 6 process (run 2026-12-03, contoh esc() fix); mengaudit, bukan me-render.",
-  "roleReason": "Skor 5, repo resmi Cloudflare; audit keamanan, bukan tuas render."
+  "roleReason": "Skor 5, repo resmi Cloudflare; audit keamanan, bukan tuas render.",
+  "subLever": [
+    "qa.security"
+  ],
+  "subLeverReason": {
+    "qa.security": "PEMAIN — audit keamanan 6 fase (bentuk ringan fase 1–4 atas dependensi + form + link eksternal); run 2026-12-03; repo resmi Cloudflare, MIT."
+  }
 }
