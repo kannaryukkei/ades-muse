@@ -174,13 +174,15 @@ test("browser typography audit uses the shared semantic collector and does not r
 });
 
 test("canonical ADES Quality workflow always runs browser QA", async () => {
-  const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
+  const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
   const workflow = await readFile(path.join(repositoryRoot, ".github/workflows/ades-quality.yml"), "utf8");
   assert.match(workflow, /^on:\s*\n\s+push:/m);
   assert.match(workflow, /^on:[\s\S]*?pull_request:/m);
   assert.match(workflow, /npm ci/);
   assert.match(workflow, /workflow_dispatch:/);
-  assert.match(workflow, /npm run test:e2e && npm run test:starter/);\n  assert.doesNotMatch(workflow, /if:\\s*github\\.event_name\\s*==\\s*workflow_dispatch/);\n  assert.match(workflow, /if: always\\(\\)/);
+  assert.match(workflow, /npm run test:e2e && npm run test:starter/);
+  assert.doesNotMatch(workflow, /if:\s*github\.event_name\s*==\s*workflow_dispatch/);
+  assert.match(workflow, /if: always\(\)/);
 });
 
 test("full-page site audit emulates reduced motion so scroll-reveal content is captured", async () => {
