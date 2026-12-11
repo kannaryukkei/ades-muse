@@ -36,7 +36,13 @@
   "champion": true,
   "championReason": "skill resmi Anthropic, Apache-2.0; satu-satunya di kategori — peran pendukung",
   "lever": null,
-  "role": "advisor",
+  "role": "reserve",
   "leverEvidence": "Dokumen kanvas; Supporting, planned. Peran pendukung, bukan render.",
-  "roleReason": "Skill resmi Anthropic, Apache-2.0; peran pendukung."
+  "roleReason": "Skill resmi Anthropic, Apache-2.0; peran pendukung.",
+  "subLever": [
+    "struktur.hero-layout"
+  ],
+  "subLeverReason": {
+    "struktur.hero-layout": "CADANGAN — metode philosophy-first untuk karya visual/poster; bisa membentuk arah visual hero; output PNG/PDF, bukan HTML."
+  }
 }
