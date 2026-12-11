@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADES — Jasa pembuatan landing page, Online</title>
 <meta name="description" content="ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Contoh nyata: Roda Pagi.">
+
 <style>
 :root{
   --ink:#1F2420;
@@ -13,177 +14,336 @@
   --orange:#7FB069;
   --steel:#5A655E;
   --white:#FFFFFF;
+  --c-bg:#F6F4EE;
+  --c-text:#1F2420;
+  --c-dark:#1F2420;
+  --c-surface:#2A332D;
+  --c-field:#FFFFFF;
+  --c-muted:#5A655E;
+  --c-muted-on-dark:#838C86;
+  --c-signal:#7FB069;
+  --c-signal-on-dark:#7FB069;
+  --c-signal-on-surface:#7FB069;
+  --c-on-dark:#F6F4EE;
+  --c-on-signal:#1F2420;
+  --c-wa:#7FB069;
+  --c-on-wa:#1F2420;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--c-bg);color:var(--c-text);font-size:17px;line-height:1.55}
 h1,h2,h3{line-height:1.08;margin:0}
 p{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--paper)}
-.todo{border:2px dashed var(--steel);border-radius:4px;padding:12px 16px;color:var(--steel);font-size:14px;margin:12px 0}
+:focus-visible{outline:3px solid var(--c-text);outline-offset:2px;box-shadow:0 0 0 5px var(--c-bg)}
+.todo{border:2px dashed var(--c-muted);border-radius:4px;padding:12px 16px;color:var(--c-muted);font-size:14px;margin:12px 0}
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;line-height:0}
+.hero h1.visually-hidden{line-height:0}
 
 /* demo strip + header */
-.strip{background:var(--paper);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:8px 12px}
-header.site{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:20}
-header.site .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+.strip{background:var(--c-bg);color:var(--c-text);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:8px 12px}
+header.site{background:var(--c-dark);color:var(--c-on-dark);position:sticky;top:0;z-index:20}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
 .brand{font-weight:900;font-size:20px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
-.brand b{color:var(--paper)}
+.brand b{color:var(--c-on-dark)}
 nav.main{margin-left:auto;display:flex;gap:4px}
-nav.main a{color:var(--paper);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
-nav.main a:hover{color:var(--paper);text-decoration:underline}
+nav.main a{color:var(--c-on-dark);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--c-on-dark);text-decoration:underline}
 header.site .cta{flex-shrink:0}
 /* In-page button (ink pill, NOT signal orange — the signal budget is spent
    on the six structural placements, so section CTAs use ink). Shared by the
    price-board and hours buttons. This rule MUST precede .cta: the hero CTA
    carries both classes ("cta btn", for the v2.3 button kind), and .cta's
    orange background must win over .btn's ink one. */
-.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--ink);color:var(--paper);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--orange);color:var(--ink);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease}
-.cta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,42,46,.25)}
-.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--paper);color:var(--paper);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.ghost:hover{border-color:var(--paper);color:var(--paper);background:rgba(247,243,236,.12)}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.ghost:hover{border-color:var(--c-on-dark);color:var(--c-on-dark);background:rgba(255,255,255,.12)}
 
 /* hero — full-bleed photo field with overlapping ink panel */
-.hero{position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
+.hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden}
 .hero-photo{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0;overflow:hidden}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(30,42,46,.55) 22%,rgba(30,42,46,0) 55%)}
-.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-dark) 0%,rgba(31, 36, 32,.55) 22%,rgba(31, 36, 32,0) 55%)}
+.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
+.hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}
 .hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}
-.kicker{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--paper)}
+.kicker{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark)}
 .hero h1{font-size:clamp(40px, 7vw, 84px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
 .hero h1 .line{display:block}
-.hero h1 .hl{color:var(--orange)}
+.hero h1 .hl{color:var(--c-signal-on-dark)}
 .hero h1 .lead{color:var(--white)}
 .hero h1 br{display:none}
+/* Monument wordmark (Pangkas Senja): the visible H1 is the giant outline
+   wordmark; the text H1 is visually hidden. Size from type.scale.display. */
+.hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:clamp(56px, 10vw, 120px);font-weight:900;line-height:1.36;letter-spacing:.01em;color:rgba(255, 255, 255,.9);-webkit-text-fill-color:rgba(255, 255, 255,.22);-webkit-text-stroke:2.5px rgba(255, 255, 255,.9);will-change:transform}
+/* Annotated hero photo (Pangkas Senja): expert dots + labels over the
+   photo, toggled by the round eye button; off until the visitor opens it. */
+.eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.eye-toggle[aria-pressed="true"]{background:var(--c-dark);color:var(--c-signal);border-color:var(--c-signal)}
+.hero-anno{position:absolute;inset:0;z-index:2;pointer-events:none}
+.anno-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c-signal);border:2px solid var(--c-on-dark);box-shadow:0 0 0 4px rgba(0,0,0,.25)}
+.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-on-dark);text-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap}
 .hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:12px}
-.hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--paper);line-height:.9}
-.hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--paper)}
-.hero-sub{max-width:56ch;color:var(--paper);font-size:17px;margin-top:12px}
-.hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--paper);font-size:15px;align-items:center}
-.hero-facts b{color:var(--paper)}
-.status{display:inline-flex;align-items:center;min-height:32px;background:var(--orange);color:var(--ink);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border-radius:999px}
+.hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--c-on-dark);line-height:.9}
+.hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--c-on-dark)}
+.hero-sub{max-width:56ch;color:var(--c-on-dark);font-size:17px;margin-top:12px}
+.hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--c-on-dark);font-size:15px;align-items:center}
+.hero-facts b{color:var(--c-on-dark)}
+.status{display:inline-flex;align-items:center;min-height:32px;background:var(--c-wa);color:var(--c-on-wa);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border-radius:999px}
 .hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+/* marquee handoff band (Arunika): signal band under the hero, items looped x2 */
+.marquee{background:var(--c-signal);color:var(--c-on-signal);overflow:hidden;padding:0}
+.marquee-track{display:flex;gap:32px;width:max-content;padding:10px 0;white-space:nowrap;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.12em;animation:marquee 32s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
 /* sections */
 section{padding:72px 0}
 .section-head{margin-bottom:36px;max-width:60ch}
 .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
 .section-head h2{font-size:clamp(28px, 4vw, 40px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
-.section-head p{margin-top:10px;color:var(--steel)}
-.on-dark .section-head p{color:var(--paper)}
-.kicker-dark{color:var(--ink)}
+.section-head p{margin-top:10px;color:var(--c-muted)}
+.on-dark .section-head p{color:var(--c-on-dark)}
+hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
+.kicker-dark{color:var(--c-text)}
 
 /* services — price board */
-.services{background:var(--paper)}
+.services{background:var(--c-bg)}
 .svc-group{padding-top:8px}
 /* Ink rule between the service groups (a real <hr>, not a border: the
    v2.3 component-kind count reads elements, and the rule is the section's
    divider component). The first rule sits directly under the section head. */
-.services hr.divider{border:0;border-top:3px solid var(--ink);margin:36px 0 0;height:0}
+.services hr.divider{border:0;border-top:3px solid var(--c-text);margin:36px 0 0;height:0}
 .services hr.divider:first-of-type{margin-top:0}
 .services .btn{margin-top:36px}
-.svc-group h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);margin:0 0 4px}
-.svc{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--ink);transition:transform .3s ease}
+.svc-group h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 4px}
+.svc{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--c-text);transition:transform .3s ease}
 .svc:hover{transform:translateX(4px)}
 .svc-name{font-weight:800;font-size:19px}
-.svc-desc{color:var(--steel);font-size:15px;margin-top:2px}
+.svc-desc{color:var(--c-muted);font-size:15px;margin-top:2px}
 .svc-price{margin-left:auto;font-size:clamp(24px,3.4vw,34px);font-weight:900;white-space:nowrap}
-.svc-note{font-size:13px;color:var(--steel);margin-top:4px}
-.svc-note b{color:var(--ink)}
+.svc-note{font-size:13px;color:var(--c-muted);margin-top:4px}
+.svc-note b{color:var(--c-text)}
 
 /* steps — photo-led */
-.steps{background:var(--ink);color:var(--paper)}
+.steps{background:var(--c-dark);color:var(--c-on-dark)}
 .steps-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:stretch}
 .steps-photo{margin:0;border-radius:4px;overflow:hidden}
 .steps-photo img{width:100%;height:100%;object-fit:cover;min-height:320px}
-.steps-photo figcaption{background:var(--slate);color:var(--paper);font-size:13px;padding:10px 14px}
-.step{padding:22px 0;border-bottom:2px solid var(--slate)}
+.steps-photo figcaption{background:var(--c-surface);color:var(--c-on-dark);font-size:13px;padding:10px 14px}
+.step{padding:22px 0;border-bottom:2px solid var(--c-surface)}
 .step:first-child{padding-top:0}
-.step-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--paper);line-height:1}
+.step-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--c-on-dark);line-height:1}
 .step h3{font-size:20px;font-weight:800;margin:8px 0 4px;text-transform:none}
-.step p{color:var(--paper);font-size:16px;max-width:52ch}
-.steps-rule{height:4px;background:var(--paper);border:0;margin:0}
+.step p{color:var(--c-on-dark);font-size:16px;max-width:52ch}
+.steps-rule{height:4px;background:var(--c-on-dark);border:0;margin:0}
+
+/* process — photo-less numbered steps (Fase 6B) */
+.process{background:var(--c-bg)}
+.process-list{list-style:none;margin:0;padding:0}
+.process-list .pstep{padding:22px 0;border-bottom:2px solid var(--c-text)}
+.process-list .pstep:first-child{padding-top:0}
+.pstep-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--c-text);line-height:1;font-variant-numeric:tabular-nums}
+.pstep h3{font-size:20px;font-weight:800;margin:8px 0 4px}
+.pstep p{color:var(--c-muted);font-size:16px;max-width:52ch}
+/* sticky scrollytelling process (Arunika): big number + rail pinned left,
+   steps scroll past on the right; static single column under 861px. */
+.process-sticky{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:start}
+.process-pin{position:sticky;top:88px}
+.process-big{font-size:clamp(72px,9vw,120px);font-weight:900;line-height:1;color:var(--c-text);font-variant-numeric:tabular-nums}
+.process-now{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin-top:12px}
+.process-rail{height:4px;background:var(--c-text);margin:0 0 8px}
+.process-track{width:4px;height:160px;background:var(--c-muted);opacity:.35;border-radius:99px;margin-top:16px;overflow:hidden}
+.process-fill{display:block;width:100%;height:25%;background:var(--c-signal);border-radius:99px;transition:height .3s ease}
+.process-steps{list-style:none;margin:0;padding:0}
+.process-steps .pstep{padding:28px 0;border-bottom:2px solid var(--c-text);min-height:180px}
+.process-steps .pstep:first-child{padding-top:0}
+
+/* card grids (Fase 6B): service cards, barber cards, rule cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.card{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.card.featured{border-color:var(--c-signal);box-shadow:0 0 0 2px var(--c-signal)}
+.card h3{font-size:20px;font-weight:800}
+.card .price{font-size:clamp(24px,3.4vw,32px);font-weight:900}
+.card .dur{font-size:14px;color:var(--c-muted);font-weight:700}
+.card p{color:var(--c-muted);font-size:15px}
+.card .note{display:inline-block;align-self:flex-start;background:var(--c-signal);color:var(--c-on-signal);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;padding:4px 10px;border-radius:999px}
+.card .card-photo{width:100%;height:220px;object-fit:cover;border-radius:4px}
+.card .pick{margin-top:auto;padding-top:12px;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.12em}
+.card .handles{font-size:14px;color:var(--c-muted)}
+.card .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
+.rules-grid .card.lead{grid-column:1 / -1}
+.dim-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;font-size:14px;font-weight:800}
+.dim-note .dim-track{flex:1;min-width:24px;height:2px;background:var(--c-text);position:relative}
+.dim-note .dim-track::before,.dim-note .dim-track::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--c-text)}
+.dim-note .dim-track::before{left:0}
+.dim-note .dim-track::after{right:0}
+.dim-note .dim-label{letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);white-space:nowrap}
 
 /* inside the workshop */
-.workshop{background:var(--paper)}
+.workshop{background:var(--c-bg)}
 .figures{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
 .figures figure{margin:0}
 .figures img{width:100%;height:280px;object-fit:cover;border-radius:4px;transition:transform .5s ease}
 .figures figure:hover img{transform:scale(1.02)}
 .hero-photo img{will-change:transform}
 @media (prefers-reduced-motion: reduce){.svc,.cta,.figures img{transition:none}}
-.figures figcaption{font-size:13px;color:var(--steel);padding:10px 2px 0}
+.figures figcaption{font-size:13px;color:var(--c-muted);padding:10px 2px 0}
+
+/* testimonials (Fase 6B) */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.quote{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px;margin:0}
+.quote blockquote{margin:0;font-size:17px;line-height:1.5}
+.quote figcaption{margin-top:16px;font-size:14px;color:var(--c-muted)}
+.quote figcaption b{color:var(--c-text)}
+
+/* cta band (Fase 6B) */
+.cta-band{background:var(--c-dark);color:var(--c-on-dark);text-align:center}
+.cta-band .section-head{margin-left:auto;margin-right:auto;text-align:center}
+.cta-band .tagline{margin-top:16px;color:var(--c-on-dark);font-size:15px}
+.cta-band .cta-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+/* reference grid (Fase 6B): the "Dibangun Dengan" wall */
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.ref-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:20px}
+.ref-card h3{font-size:17px;font-weight:800}
+.ref-card .ref-component{font-size:14px;color:var(--c-muted);margin-top:6px}
+.ref-card .ref-state{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin-top:10px}
+.ref-card a{display:inline-block;margin-top:10px;font-size:13px;word-break:break-all}
 
 /* faq — native <details> accordion, no JS (v2.7 proof.faqMin) */
-.faq{margin-top:40px;border-top:2px solid var(--ink);padding-top:24px}
+.faq{margin-top:40px;border-top:2px solid var(--c-text);padding-top:24px}
 .faq h3{font-size:20px;font-weight:800;margin:0 0 4px}
-.faq .lede{color:var(--steel);font-size:15px;margin-bottom:8px}
-.faq details{border-bottom:2px solid var(--ink);padding:14px 0}
+.faq .lede{color:var(--c-muted);font-size:15px;margin-bottom:8px}
+.faq details{border-bottom:2px solid var(--c-text);padding:14px 0}
 .faq summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center}
-.faq details p{color:var(--steel);font-size:15px;margin-top:8px;max-width:62ch}
+.faq details p{color:var(--c-muted);font-size:15px;margin-top:8px;max-width:62ch}
+/* A <p> inside a CLOSED <details> still has a full layout box (Chrome
+   lays it out as if open) and overlaps the next <summary> — users see
+   nothing (content-visibility:hidden), but the box is real. Hide it so
+   the layout matches what is painted. */
+.faq details:not([open]) p{display:none}
 
 /* hours */
-.hours{background:var(--slate);color:var(--paper);padding:56px 0}
+.hours{background:var(--c-surface);color:var(--c-on-dark);padding:56px 0}
 .hours-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
 .timetable{width:100%}
-.timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid rgba(247,243,236,.25)}
+.timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid rgba(255,255,255,.25)}
 .timetable .day{font-weight:800;text-transform:uppercase;letter-spacing:.12em}
 .timetable .time{margin-left:auto;font-size:clamp(20px,3vw,28px);font-weight:900;font-variant-numeric:tabular-nums}
-.timetable .closed .day{color:var(--orange)}
-.timetable .closed .time{color:var(--paper);text-decoration:line-through}
+.timetable .closed .day{color:var(--c-signal-on-surface)}
+.timetable .closed .time{color:var(--c-on-dark);text-decoration:line-through}
 .address{font-size:18px}
 .address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:8px 0 12px}
+.maps-link,.contact-block{margin-top:16px;font-size:16px}
+.contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 /* Hairline paper rule closing the dark hours band (same 2px / 25% paper
    weight as the timetable row separators). */
-.hours hr.divider{border:0;border-top:2px solid rgba(247,243,236,.25);margin:36px 0 0;height:0}
+.hours hr.divider{border:0;border-top:2px solid rgba(255,255,255,.25);margin:36px 0 0;height:0}
 .hours .btn{margin-top:24px}
 
 /* form */
-.order{background:var(--paper)}
+.order{background:var(--c-bg)}
 .order-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+/* Generic form (Fase 6B round 3): form left, summary aside right — the
+   original's 1.55fr/1fr split, summary out of the <form> (qa-site reads
+   any .summary inside the form as a confirmation). */
+.order-grid.generic{grid-template-columns:1.55fr 1fr}
+.order-aside{display:flex;flex-direction:column;gap:24px;position:sticky;top:88px}
 .rules{font-size:16px}
 .rules li{margin-bottom:10px}
 .rules ul{margin:0;padding-left:20px}
-.mini-hours{margin-top:24px;border-top:2px solid var(--ink);padding-top:16px;font-size:15px}
+.mini-hours{margin-top:24px;border-top:2px solid var(--c-text);padding-top:16px;font-size:15px}
 .mini-hours .row{display:flex;justify-content:space-between;padding:6px 0}
-.mini-hours .closed{color:var(--ink);font-weight:800}
-form.booking{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:28px}
+.mini-hours .closed{color:var(--c-text);font-weight:800}
+form.booking{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:28px}
 .field{margin-bottom:20px}
 .field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
-.field select,.field input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}
-.field .hint{font-size:13px;color:var(--steel);margin-top:4px}
-.price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:20px}
+.field select,.field input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--c-text);border-radius:4px;background:var(--c-field);color:var(--c-text)}
+.field .hint{font-size:13px;color:var(--c-muted);margin-top:4px}
+.price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--c-text);padding-top:16px;margin-bottom:20px}
 .price-live .label{font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em}
 .price-live .value{font-size:clamp(26px,3.6vw,36px);font-weight:900}
-button.submit{width:100%;min-height:52px;background:var(--orange);color:var(--ink);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:.12em;cursor:pointer}
-.error-panel,.confirm-panel{border:2px solid var(--ink);border-radius:4px;padding:18px 20px;margin-bottom:20px}
+button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:.12em;cursor:pointer}
+button.submit.wa{background:var(--c-wa);color:var(--c-on-wa)}
+button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
+.error-panel,.confirm-panel{border:2px solid var(--c-text);border-radius:4px;padding:18px 20px;margin-bottom:20px;color:var(--c-dark)}
 .error-panel{background:#FDECE4}
 .error-panel h3,.confirm-panel h3{font-size:17px;margin-bottom:8px}
 .error-panel ul{margin:0;padding-left:20px}
 .confirm-panel{background:#EAF3E8}
 .confirm-panel p{margin-bottom:6px}
-.demo-note{font-size:13px;color:var(--steel);margin-top:14px}
+.confirm-panel .demo-note,.error-panel .demo-note{color:var(--c-dark)}
+.demo-note{font-size:13px;color:var(--c-muted);margin-top:14px}
+/* option grids (Fase 6B): service / barber / time-slot pickers */
+.opt-group{border:0;margin:0 0 20px;padding:0}
+.opt-group legend{font-weight:800;font-size:15px;margin-bottom:8px;padding:0}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.opt-grid label{position:relative;display:block}
+.opt-grid input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.opt-card{display:flex;flex-direction:column;gap:2px;border:2px solid var(--c-text);border-radius:4px;padding:12px 14px;cursor:pointer;font-size:15px;background:var(--c-field);color:var(--c-text);min-height:48px}
+.opt-card b{font-size:15px}
+.opt-card span{font-size:13px;color:var(--c-muted)}
+.opt-grid input:checked + .opt-card{border-color:var(--c-signal);box-shadow:0 0 0 2px var(--c-signal)}
+.opt-grid input:focus-visible + .opt-card{outline:3px solid var(--c-text);outline-offset:2px}
+.slots-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.slots-grid .opt-card{align-items:center;justify-content:center;text-align:center;font-weight:800}
+/* live summary + completeness meter (Fase 6B) */
+.summary{border:2px solid var(--c-text);border-radius:4px;padding:20px;margin-bottom:20px;background:var(--c-bg)}
+.summary h3{font-size:17px;font-weight:800;margin-bottom:12px}
+.summary .sum-row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--c-muted)}
+.summary .sum-row span{color:var(--c-muted);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.summary .sum-row strong{text-align:right}
+.summary .sum-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0 4px}
+.summary .sum-total strong{font-size:clamp(26px,3.6vw,34px);font-weight:900}
+.meter-wrap{margin-top:14px}
+.meter-label{font-size:13px;color:var(--c-muted)}
+.meter{height:8px;background:var(--c-muted);opacity:.35;border-radius:99px;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--c-signal);border-radius:99px;transition:width .3s ease}
+.meter i.full{background:var(--c-wa)}
+.summary .sum-note{font-size:13px;color:var(--c-muted);margin-top:14px;line-height:1.6}
+/* Dark summary panel (sticky aside): these MUST come after the base
+   .summary rules above — equal specificity, later wins — or the light
+   muted/steel colours win on the dark panel (2.26:1). */
+.summary-dark{background:var(--c-dark);color:var(--c-on-dark);border-color:var(--c-dark)}
+.summary-dark h3{color:var(--c-on-dark)}
+.summary-dark .sum-row span{color:var(--c-muted-on-dark)}
+.summary-dark .sum-row strong{color:var(--c-on-dark)}
+.summary-dark .sum-total span{color:var(--c-muted-on-dark)}
+.summary-dark .sum-total strong{color:var(--c-signal-on-dark)}
+.summary-dark .meter-label{color:var(--c-muted-on-dark)}
+.summary-dark .meter i{background:var(--c-signal-on-dark)}
+.summary-dark .meter i.full{background:var(--c-wa)}
+.summary-dark .sum-note{color:var(--c-muted-on-dark)}
 
 /* footer */
-footer{background:var(--ink);color:var(--paper);padding:56px 0 32px}
+footer{background:var(--c-dark);color:var(--c-on-dark);padding:56px 0 32px}
 footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
-footer h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);margin-bottom:12px}
-footer p,footer li{font-size:15px;color:var(--paper)}
+footer h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark);margin-bottom:12px}
+footer p,footer li{font-size:15px;color:var(--c-on-dark)}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin-bottom:6px}
-footer .credits{margin-top:40px;padding-top:20px;border-top:1px solid var(--slate);font-size:13px;color:var(--paper)}
-footer .credits a{color:var(--paper);text-decoration:underline}
+footer .credits{margin-top:40px;padding-top:20px;border-top:1px solid var(--c-surface);font-size:13px;color:var(--c-on-dark)}
+footer .credits .built-with{margin-top:12px}
+footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 
 /* responsive */
 @media (max-width:860px){
   nav.main{display:none}
   .steps-grid,.hours-grid,.order-grid,.figures{grid-template-columns:1fr}
+  .order-grid.generic{display:flex;flex-direction:column}
+  .order-grid.generic .order-aside{order:-1;position:static}
   .figures img{height:220px}
+  .process-sticky{grid-template-columns:1fr}
+  .process-pin{position:static}
+  .process-big{font-size:4.4rem}
 }
 @media (max-width:640px){
   header.site .wrap{gap:12px}
@@ -191,7 +351,8 @@ footer .credits a{color:var(--paper);text-decoration:underline}
   .brand{font-size:18px}
   section{padding:56px 0}
   .hero-photo{position:relative;width:100%;height:18vh}
-  .hero-photo::after{background:linear-gradient(180deg,rgba(30,42,46,0) 60%,var(--ink) 100%)}
+  .hero-badge{bottom:48px}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(31, 36, 32,0) 60%,var(--c-dark) 100%)}
   .hero .wrap{padding-top:20px;padding-bottom:20px}
   .hero h1{margin-top:8px}
   .hero-time{margin-top:8px}
@@ -210,16 +371,16 @@ footer .credits a{color:var(--paper);text-decoration:underline}
 </style>
 </head>
 <body>
-<a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
+<a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
 <header class="site">
   <div class="strip">Dibangun dengan ADES — brief → kontrak → build → QA</div>
   <div class="wrap">
     <a class="brand" href="#utama">ADES</a>
     <nav class="main" aria-label="Navigasi utama">
-      <a href="#layanan">Layanan</a>
-      <a href="#cara">Cara Kerja</a>
-      <a href="#contoh">Contoh Nyata</a>
-      <a href="#jam">Jam &amp; Lokasi</a>
+      <a href="#layanan-harga">Layanan</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#contoh-nyata">Contoh Nyata</a>
+      <a href="#jam-lokasi">Jam &amp; Lokasi</a>
     </nav>
     <a class="cta" href="https://wa.me/6281246027946">Pesan paket starter</a>
   </div>
@@ -235,7 +396,7 @@ footer .credits a{color:var(--paper);text-decoration:underline}
       <p class="kicker">JASA PEMBUATAN LANDING PAGE — ONLINE</p>
       <h1 id="hero-title">
         <span class="line lead">Satu halaman.</span><br>
-        <span class="line hl">Lolos QA</span><br>
+        <span class="line">Lolos QA</span><br>
         <span class="line hl">sebelum live.</span>
       </h1>
       <div class="hero-time" aria-label="24 jam · konsultasi via WhatsApp">
@@ -251,11 +412,11 @@ footer .credits a{color:var(--paper);text-decoration:underline}
   </section>
 
   <!-- LAYANAN & HARGA: price board -->
-  <section class="services" id="layanan" aria-labelledby="layanan-title">
+  <section class="services" id="layanan-harga" aria-labelledby="layanan-harga-title">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
-        <h2 id="layanan-title">Harga jelas sebelum mulai.</h2>
+        <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
         <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
       </div>
       <hr class="divider" aria-hidden="true">
@@ -266,16 +427,16 @@ footer .credits a{color:var(--paper);text-decoration:underline}
           <div class="svc-price">Rp1.500.000</div>
         </div>
       </div>
-      <a class="btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
+      <a class="btn" href="#pesan">Pesan paket starter</a>
     </div>
   </section>
 
   <!-- CARA KERJA: photo-led steps -->
-  <section class="steps on-dark" id="cara" aria-labelledby="cara-title">
+  <section class="steps on-dark" id="cara-kerja" aria-labelledby="cara-kerja-title">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="kicker">CARA KERJA</p>
-        <h2 id="cara-title">Cara kerja: tiga langkah, situs beres.</h2>
+        <h2 id="cara-kerja-title">Cara kerja: tiga langkah, situs beres.</h2>
         <p>Ceritakan bisnismu, setujui kontraknya, situs live.</p>
       </div>
       <div class="steps-grid">
@@ -306,12 +467,13 @@ footer .credits a{color:var(--paper);text-decoration:underline}
   </section>
 
   <!-- CONTOH NYATA: two captioned figures + FAQ -->
-  <section class="workshop" id="contoh" aria-labelledby="contoh-title">
+  <section class="workshop" id="contoh-nyata" aria-labelledby="contoh-nyata-title">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="kicker kicker-dark">CONTOH NYATA</p>
-        <h2 id="contoh-title">Buktinya, bukan janjinya.</h2>
+        <h2 id="contoh-nyata-title">Buktinya, bukan janjinya.</h2>
       </div>
+      <hr class="divider" aria-hidden="true">
       <p>Roda Pagi dibangun dengan ADES, live di GitHub Pages.</p>
       <div class="figures">
         <figure class="reveal">
@@ -351,16 +513,18 @@ footer .credits a{color:var(--paper);text-decoration:underline}
   </section>
 
   <!-- JAM & LOKASI -->
-  <section class="hours on-dark" id="jam" aria-labelledby="jam-title">
+  <section class="hours on-dark" id="jam-lokasi" aria-labelledby="jam-lokasi-title">
     <div class="wrap">
       <div class="section-head center reveal">
         <p class="kicker">JAM &amp; LOKASI</p>
-        <h2 id="jam-title">Konsultasi 24 jam, setiap hari.</h2>
+        <h2 id="jam-lokasi-title">Konsultasi 24 jam, setiap hari.</h2>
         <p>Konsultasi 24 jam, setiap hari — layanan online.</p>
       </div>
       <div class="hours-grid">
-        <div class="timetable" role="table" aria-label="Jam buka ADES">
+        <div class="timetable-wrap">
+          <div class="timetable" role="table" aria-label="Jam buka ADES">
           <div class="row" role="row"><span class="day" role="cell">Senin – Minggu</span><span class="time reveal" role="cell">24 jam — konsultasi via WhatsApp</span></div>
+          </div>
         </div>
         <div class="address reveal">
           <p>Layanan</p>
@@ -369,7 +533,7 @@ footer .credits a{color:var(--paper);text-decoration:underline}
         </div>
       </div>
       <hr class="divider" aria-hidden="true">
-      <a class="btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
+      <a class="btn" href="#pesan">Pesan paket starter</a>
     </div>
   </section>
 </main>
@@ -397,6 +561,7 @@ footer .credits a{color:var(--paper);text-decoration:underline}
       </div>
       <div class="credits">
         <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7). Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>
+
       </div>
     </div>
   </footer>
@@ -408,6 +573,7 @@ footer .credits a{color:var(--paper);text-decoration:underline}
   function fmtDate(d){
     return new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
   }
+
   // ---- open/closed pill (Asia/Jakarta) ----
   var pill = document.getElementById("statusPill");
   function nowLocal(){
@@ -510,8 +676,7 @@ footer .credits a{color:var(--paper);text-decoration:underline}
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
 <script>
-/* Motion layer (GSAP + ScrollTrigger, local files — zero external requests).
-   Guards, in order: (1) prefers-reduced-motion → no motion at all, content stays as
+/* Motion layer (GSAP + ScrollTrigger). Guards, in order: (1) prefers-reduced-motion → no motion at all, content stays as
    authored; (2) GSAP failed to load → no motion, content stays visible. Nothing is
    ever hidden in CSS — reveals only hide via JS, so no-JS means fully visible. */
 (function () {
@@ -542,5 +707,8 @@ footer .credits a{color:var(--paper);text-decoration:underline}
   });
 })();
 </script>
+
+
+
 </body>
 </html>
