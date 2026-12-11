@@ -38,5 +38,11 @@
   "lever": null,
   "role": "reserve",
   "leverEvidence": "Disiplin minimal-code Step 5 process (run audit 2026-12-03); cadangan metodologi.",
-  "roleReason": "Kalah dari superpowers (skor 5, 336.338 bintang, v7.0.2); ponytail skor 3, repo 6 bulan, klaim benchmark belum terverifikasi."
+  "roleReason": "Kalah dari superpowers (skor 5, 336.338 bintang, v7.0.2); ponytail skor 3, repo 6 bulan, klaim benchmark belum terverifikasi.",
+  "subLever": [
+    "other.workflow-method"
+  ],
+  "subLeverReason": {
+    "other.workflow-method": "CADANGAN — disiplin minimal-code: ladder 7 rung YAGNI; kalah dari superpowers sebagai metodologi build."
+  }
 }
