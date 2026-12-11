@@ -37,5 +37,7 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Pending: MIT hanya diklaim di frontmatter skill; GitHub API tidak melaporkan lisensi repo-level.",
-  "roleReason": "Pending — belum boleh dipakai; tanpa tuas."
+  "roleReason": "Pending — belum boleh dipakai; tanpa tuas.",
+  "subLever": [],
+  "subLeverReason": {}
 }
