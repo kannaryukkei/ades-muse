@@ -33,5 +33,9 @@
     "verdictReason": "Repo exists with the exact name and a LICENSE.txt, but stars/activity/license SPDX are unverified (GitHub API 403, not retried) and provenance is ambiguous against the identical skill in openai/skills."
   },
   "category": null,
-  "champion": false
+  "champion": false,
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Pending: lisensi tidak terverifikasi (LICENSE.txt ada tapi teks SPDX tidak dibaca; API 403, tidak diulang).",
+  "roleReason": "Pending — belum boleh dipakai; tanpa tuas."
 }
