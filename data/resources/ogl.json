@@ -34,5 +34,9 @@
   },
   "category": "3D/WebGL",
   "champion": false,
-  "backupFor": "3D/WebGL"
+  "backupFor": "3D/WebGL",
+  "lever": "3d",
+  "role": "reserve",
+  "leverEvidence": "Pola shader plane di data/patterns/ogl-shader-signature.json (membutuhkan ogl-shader-signature); TIDAK ADA renderer OGL di compiler (grep ogl di compile.mjs hanya komentar).",
+  "roleReason": "Kalah dari threejs: nyaris mati suri (komit terakhir Apr 2025, skor 3), tanpa renderer; cadangan bila threejs diganti DAN renderer ditulis."
 }
