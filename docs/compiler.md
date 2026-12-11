@@ -11,16 +11,18 @@ same as the validators.
 | Path | What it is |
 |---|---|
 | `bin/ades.mjs` | CLI entry (`ades build/validate/brief`). Also exposed as the `ades` bin. |
-| `src/compiler/compile.mjs` | Contract + content pack → HTML scaffold. Pure function `compileContract(contract, content)`. |
-| `src/compiler/validate-contract.mjs` | Structural validation of a v2.7 contract (contract-only, no render). `validateContract(contract, opts)`. |
+| `src/compiler/compile.mjs` | Contract + content pack → HTML scaffold. Pure function `compileContract(contract, content, options)` — `options.resourcesDir` resolves declared resources (Fase 6A) into a plain-text "Dibangun Dengan" footer credit. |
+| `src/compiler/validate-contract.mjs` | Structural validation of a v2.7 contract (contract-only, no render). `validateContract(contract, opts)` — `opts.resourcesDir` validates declared resources against `data/resources/` (Fase 6A). |
 | `src/compiler/brief-to-contract.mjs` | Brief → draft contract (32 keys) + content pack. `briefToContract(brief)`. |
 | `src/compiler/contrast.mjs` | WCAG relative luminance + contrast ratio (same formula as the repo validator). |
 | `src/compiler/util.mjs` | `escapeHtml`, `wordCount`, `sectionId` (section name → anchor id). |
 | `schemas/brief-v1.schema.json` | JSON Schema for the intake brief. |
-| `schemas/visual-contract-v2.7.schema.json` | The contract schema the compiler targets (unchanged). |
+| `schemas/visual-contract-v2.7.schema.json` | The contract schema the compiler targets (v2.7 + optional `resources`, Fase 6A — the 32 required keys are unchanged). |
 | `examples/roda-pagi/brief.json` | Structured intake brief for the golden example (facts only). |
 | `examples/roda-pagi/content.json` | Content pack generated from `brief.json` by `ades brief` (generated file, do not hand-edit — edit `brief.json` and regenerate). |
 | `test/compiler.test.mjs` | 9 tests (node:test, stdlib only). |
+| `data/resources/` | One JSON record per external resource (Fase 6A) — name, repo, verified license, use, status. See `docs/resource-registry.md`. |
+| `docs/resource-registry.md` | Registry format, license rule, full table, and how contracts declare resources (Fase 6A). |
 
 ## Usage
 
@@ -80,7 +82,9 @@ qa-commercial check 3), H1 lines ≤ `copy.maxWordsPerLine`.
    extra key in the Fase 1 Roda Pagi contract), contrast ratios recomputed
    from hex (±0.05 tolerance, raw values vs thresholds), signal/loud/photo
    rules, motion mode consistency, asset existence (when a contract dir or
-   `--assets-manifest` is given), pattern names against `data/patterns/`.
+   `--assets-manifest` is given), pattern names against `data/patterns/`,
+   resource slugs against `data/resources/` + license-verified status
+   (Fase 6A — a `pending` or unknown resource fails validation).
 2. **Repo validator** (`scripts/qa-creative-contract-v2.7.mjs`, run by
    `ades build --validate` / `ades validate` when it can be found by walking
    up from the contract): the full 392-check suite, including page-dependent
@@ -89,6 +93,26 @@ qa-commercial check 3), H1 lines ≤ `copy.maxWordsPerLine`.
 `--validate` fails fast: a structural failure means nothing is generated at
 all; a repo-validator failure means the generated files are removed again.
 Exit code is 1 in both cases.
+
+## Resources (Fase 6A)
+
+A contract may declare external resources from the registry:
+
+```json
+"resources": [
+  { "resource": "tailwindcss", "use": "Design tokens: warna, spacing, dan radius konsisten di semua komponen." }
+]
+```
+
+`resources` is an OPTIONAL top-level field — contracts without it validate
+exactly as before. The structural validator fails on an unknown slug or a
+record whose `status` is not `verified` (an unverified license is never
+built on); the compiler renders verified resources as a plain-text
+"Dibangun Dengan" credit in the footer (no hyperlinks — credits are not
+loaded dependencies, and a link would trip the repo validator's
+external-URL gate). Declared resources add footer words, which count toward
+`text.maxWordsPerSection` for the Footer section. Full format, license
+rule, and the verified table: `docs/resource-registry.md`.
 
 ## Known honest limits
 
