@@ -36,5 +36,9 @@
   },
   "category": "Audit rasa/desain",
   "champion": false,
-  "backupFor": "Audit rasa/desain"
+  "backupFor": "Audit rasa/desain",
+  "lever": null,
+  "role": "reserve",
+  "leverEvidence": "Audit pass 2 Step 6 process; dipakai sebagai pola audit pass 2 di ADES.",
+  "roleReason": "Kalah dari impeccable (skor 5, paling aktif); cadangan pass 2, bukan juara kedua."
 }
