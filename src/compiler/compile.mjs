@@ -16,8 +16,18 @@
  *
  * Usage: compileContract(contract, content = {}, options = {})
  *   -> { html, report: { warnings, placeholders, revealUsed, revealDeclared,
- *        signalEmitted, signalMax, wordCounts, sections } }
+ *        signalEmitted, signalMax, wordCounts, sections, resourcesUsed,
+ *        resourcesDeclared } }
+ * Fase 6A: options.resourcesDir points at data/resources/. Declared
+ * resources are resolved against the registry and rendered as a plain-text
+ * "Dibangun Dengan" credit in the footer (no hyperlinks — credits are not
+ * loaded dependencies, and a link would trip the repo validator's
+ * external-URL gate). A resource that is missing from the registry or whose
+ * status is not "verified" is NEVER credited: a visible TODO is emitted
+ * instead, and the structural validator fails the contract outright.
  */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { escapeAttr, escapeHtml, sectionId, wordCount } from './util.mjs';
 
 const TODO = (label) => `<p class="todo">TODO: ${escapeHtml(label)} — isi dari brief, jangan dikarang.</p>`;
@@ -228,6 +238,7 @@ footer ul{list-style:none;margin:0;padding:0}
 footer li{margin-bottom:6px}
 footer .credits{margin-top:40px;padding-top:20px;border-top:1px solid var(--slate);font-size:13px;color:var(--paper)}
 footer .credits a{color:var(--paper);text-decoration:underline}
+footer .credits .built-with{margin-top:12px}
 
 /* responsive */
 @media (max-width:860px){
@@ -694,6 +705,48 @@ ${options}
   </section>`;
 }
 
+/** Fase 6A: resolve contract.resources against the registry.
+ * Returns { html (footer credit block, '' when nothing creditable),
+ * warnings, placeholders, used: [slugs credited] }. Unverified or unknown
+ * resources are never credited — they become warnings + TODOs. */
+function resolveResources(contract, resourcesDir) {
+  const declared = Array.isArray(contract.resources) ? contract.resources : [];
+  if (declared.length === 0) return { html: '', warnings: [], placeholders: [], used: [] };
+  const registry = new Map();
+  if (resourcesDir && existsSync(resourcesDir)) {
+    for (const f of readdirSync(resourcesDir)) {
+      if (!f.endsWith('.json')) continue;
+      try { registry.set(f.replace(/\.json$/, ''), JSON.parse(readFileSync(join(resourcesDir, f), 'utf8'))); } catch { /* unreadable record -> unresolved below */ }
+    }
+  }
+  const warnings = [];
+  const placeholders = [];
+  const items = [];
+  const used = [];
+  for (const r of declared) {
+    const rec = registry.get(r?.resource);
+    if (!rec) {
+      warnings.push(`resources: "${r?.resource}" not found in data/resources/ — no credit emitted`);
+      placeholders.push(`resource "${r?.resource}" is not in the registry (declare it in data/resources/ first, or drop it from the contract)`);
+      continue;
+    }
+    if (rec.status !== 'verified') {
+      warnings.push(`resources: "${r?.resource}" has status "${rec.status}" (license not verified) — no credit emitted`);
+      placeholders.push(`resource "${r?.resource}" is not license-verified (status ${rec.status}) — verify its license before declaring it`);
+      continue;
+    }
+    used.push(r.resource);
+    items.push(`${escapeHtml(rec.displayName ?? r.resource)} (${escapeHtml(rec.license ?? 'license unknown')}) — ${escapeHtml(r?.use ?? '')}`);
+  }
+  if (items.length === 0) return { html: '', warnings, placeholders, used };
+  return {
+    html: `        <p class="built-with">Dibangun dengan: ${items.join('; ')}.</p>`,
+    warnings,
+    placeholders,
+    used,
+  };
+}
+
 function renderFooter(ctx, section) {
   const { contract, content } = ctx;
   const footer = content.footer ?? {};
@@ -715,6 +768,7 @@ ${cols || `      <div><h3>${escapeHtml(content.business?.name ?? '')}</h3>${TODO
       </div>
       <div class="credits">
         ${credits}
+${ctx.builtWith ?? ''}
       </div>
     </div>
   </footer>`;
@@ -752,6 +806,12 @@ export function compileContract(contract, content = {}, options = {}) {
       return '';
     },
   };
+
+  // Fase 6A: declared resources -> footer "Dibangun Dengan" credit.
+  const resourceResult = resolveResources(contract, options.resourcesDir);
+  ctx.builtWith = resourceResult.html;
+  for (const w of resourceResult.warnings) warnings.push(w);
+  for (const p of resourceResult.placeholders) placeholders.push(p);
 
   const sections = contract.sections ?? [];
   const business = content.business ?? {};
@@ -857,6 +917,8 @@ ${motionScript(contract)}
       signalMax,
       wordCounts,
       sections: sections.map((s) => s.name),
+      resourcesUsed: resourceResult.used,
+      resourcesDeclared: Array.isArray(contract.resources) ? contract.resources.length : 0,
     },
   };
 }
