@@ -446,6 +446,14 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .ref-card .ref-component{font-size:14px;color:var(--c-muted);margin-top:6px}
 .ref-card .ref-state{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:${labelLsCss}em;margin-top:10px}
 .ref-card a{display:inline-block;margin-top:10px;font-size:13px;word-break:break-all}
+.ref-card .ref-icon{display:block;width:24px;height:24px;margin-bottom:10px;color:var(--c-text)}
+.ref-card .ref-icon svg{display:block}
+
+/* threejs-signature-scene (Fase 8): one WebGL stage + static fallback image */
+.three-stage{position:relative;width:100%;height:70vh;min-height:420px;border-radius:8px;overflow:hidden;background:#14213d}
+.three-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.three-stage .three-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.three-note{font-size:13px;color:var(--c-muted);margin-top:12px}
 
 /* faq — native <details> accordion, no JS (v2.7 proof.faqMin) */
 .faq{margin-top:40px;border-top:2px solid var(--c-text);padding-top:24px}
@@ -616,10 +624,18 @@ function bookingScript(content, contract) {
   // closedDayIndex -1 (Arunika, Pilot 1): no closed day at all — the pill
   // must never claim a closure. openHour 0 with closeHour >= 24 is a
   // 24-hour service. (Pilot 1 compiler fix, 2026-12-11.)
+  // Fase 8: content.hours.pillText (a literal status string) overrides the
+  // computed open/closed text — a proof site has no opening hours, so the
+  // pill must never invent "Buka 08.00 hari ini" from default hours.
+  const pillText = typeof hours.pillText === 'string' && hours.pillText.length > 0 ? hours.pillText : null;
   const neverClosed = closedDayIndex === -1;
   const alwaysOpen = neverClosed && (hours.openHour ?? 8) === 0 && (hours.closeHour ?? 17) >= 24;
   const closedCheck = neverClosed ? 'false' : closedDayIndex === 0 ? 'n.day === "Sun"' : `n.day === "${weekdayShort}"`;
-  const pillBlock = `
+  const pillBlock = pillText ? `
+  // ---- status pill: literal text from the content pack (no hours) ----
+  var pill = document.getElementById("statusPill");
+  if (pill) pill.textContent = ${JSON.stringify(pillText)};
+` : `
   // ---- open/closed pill (${timezone}) ----
   var pill = document.getElementById("statusPill");
   function nowLocal(){
@@ -1128,6 +1144,95 @@ function processScript(contract) {
 </script>`;
 }
 
+/**
+ * threejs-signature-scene (Fase 8): the compiler's first WebGL renderer.
+ * Adapted from the measured v2.5 fixture (test/fixtures/v25-motion-demo):
+ * one TorusKnot, two lights, slow rotation, dynamic import() of the
+ * vendored three.module.js (ESM-only since r160 — no UMD global exists),
+ * with a real static <img> underneath as the fallback. Every failure path
+ * shows the fallback instead of a blank stage: reduced motion, WebGL
+ * disabled, or module import failed (e.g. opened from file:// — ES modules
+ * need HTTP). Exposes window.__ades3d = { ready, angle, reason } so QA can
+ * measure the live scene instead of trusting the markup. The canvas carries
+ * data-webgl="threejs" and the fallback data-webgl-fallback, which the v2.5
+ * repo validator counts against motion.budget.maxWebGL.
+ */
+function renderWebglSection(ctx, section) {
+  const fallbackSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'%3E%3Crect width='1200' height='700' fill='%2314213d'/%3E%3Cg fill='none' stroke='%23c96f4a' stroke-width='10'%3E%3Ccircle cx='600' cy='350' r='220'/%3E%3Ccircle cx='600' cy='350' r='150'/%3E%3Ccircle cx='600' cy='350' r='80'/%3E%3C/g%3E%3Ccircle cx='600' cy='350' r='26' fill='%23e8a33d'/%3E%3C/svg%3E";
+  return `  <!-- ${section.name.toUpperCase()}: threejs-signature-scene -->
+  <section class="webgl" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section)}
+      <div class="three-stage">
+        <canvas id="three-canvas" data-webgl="threejs" aria-hidden="true"></canvas>
+        <img class="three-fallback" id="three-fallback" data-webgl-fallback alt="Simpul torus statis — fallback bila WebGL tidak jalan" src="${fallbackSvg}">
+      </div>
+      <p class="three-note" id="three-note">Status 3D: memuat…</p>
+    </div>
+  </section>`;
+}
+
+function webglScript(contract) {
+  const patterns = (contract.patterns ?? []).map((p) => p.pattern ?? p);
+  if (contract.motion?.webgl?.library !== 'threejs' || !patterns.includes('threejs-signature-scene')) return '';
+  return `<script>
+(function () {
+  "use strict";
+  window.__ades3d = { ready: false, angle: 0, reason: null };
+  var canvas = document.getElementById("three-canvas");
+  var img = document.getElementById("three-fallback");
+  var note = document.getElementById("three-note");
+  if (!canvas) return;
+  var showFallback = function (reason) {
+    window.__ades3d.ready = false; window.__ades3d.reason = reason;
+    canvas.style.display = "none"; if (img) img.style.display = "block";
+    if (note) note.textContent = "Status 3D: fallback statis — " + reason;
+  };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { showFallback("reduced motion — static fallback image shown"); return; }
+  // Fase 8: probe WebGL BEFORE importing three.js — when the context cannot
+  // be created, THREE.WebGLRenderer logs its own console error before
+  // throwing, and the v2.5 fallback gate requires zero JS errors. Probing
+  // with a throwaway canvas fails silently, so the fallback shows cleanly.
+  var probe = document.createElement("canvas");
+  var probeGl = null;
+  try { probeGl = probe.getContext("webgl2") || probe.getContext("webgl"); } catch (e) { probeGl = null; }
+  if (!probeGl) { showFallback("WebGL tidak tersedia di browser ini — fallback statis"); return; }
+  import("./vendor/three.module.js").then(function (THREE) {
+    try {
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x14213d);
+      var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+      camera.position.set(0, 0, 7);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+      var dir = new THREE.DirectionalLight(0xf4ead9, 1.6); dir.position.set(3, 4, 5); scene.add(dir);
+      var knot = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(1.15, 0.38, 220, 36),
+        new THREE.MeshStandardMaterial({ color: 0xc96f4a, metalness: 0.35, roughness: 0.4 }));
+      scene.add(knot);
+      var size = function () {
+        var r = canvas.parentElement.getBoundingClientRect();
+        renderer.setSize(r.width, r.height, false);
+        camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+      };
+      window.addEventListener("resize", size); size();
+      var clock = new THREE.Clock();
+      var loop = function () {
+        var t = clock.getElapsedTime();
+        knot.rotation.x = t * 0.25; knot.rotation.y = t * 0.4;
+        window.__ades3d.angle = knot.rotation.y;
+        renderer.render(scene, camera);
+        requestAnimationFrame(loop);
+      };
+      window.__ades3d.ready = true;
+      if (note) note.textContent = "Status 3D: live — Three.js 0.187.0, torus knot berputar.";
+      loop();
+    } catch (err) { showFallback("WebGL/Three init failed: " + (err && err.message)); }
+  }).catch(function (err) { showFallback("module import failed: " + (err && err.message)); });
+})();
+</script>`;
+}
+
 // ------------------------------------------------------- section builders ---
 
 function sectionHead(ctx, section, { center = false, skipSub = false } = {}) {
@@ -1496,17 +1601,72 @@ ${sectionHead(ctx, section)}
   </section>`;
 }
 
+/**
+ * Lucide icons (Fase 8): the compiler's first icon component. Inline SVG in
+ * the Lucide 24x24 stroke style (stroke=currentColor, stroke-width 2, round
+ * caps/joins; Lucide itself is ISC, registry record `lucide`). Only the
+ * icons in this map exist — an unknown name renders nothing and warns, so
+ * a contract can never claim an icon it does not get. Paths are simple
+ * geometric shapes in the Lucide style, written for this map.
+ */
+const LUCIDE_ICONS = {
+  'zap': '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  'layers': '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>',
+  'move': '<path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/>',
+  'type': '<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>',
+  'layout-grid': '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+  'sparkles': '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>',
+  'compass': '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  'pen': '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
+  'file-text': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
+  'search': '<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>',
+  'megaphone': '<path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  'bar-chart': '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+  'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/>',
+  'eye': '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/>',
+  'gauge': '<path d="M12 15l3.5-3.5"/><path d="M20.2 15a8.5 8.5 0 1 0-16.4 0"/>',
+  'lock': '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  'globe': '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  'wrench': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  'code': '<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>',
+  'book-open': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  'image': '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  'video': '<path d="M22 8l-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  'clipboard-check': '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/>',
+  'check': '<path d="M20 6 9 17l-5-5"/>',
+  'arrow-right': '<path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>',
+  'scale': '<path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  'lightbulb': '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  'hammer': '<path d="M15 12l-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15l-8.49-8.49a2.12 2.12 0 0 1 3-3L20.64 12l-3 3z"/>',
+};
+function iconSvg(name) {
+  const paths = LUCIDE_ICONS[name];
+  if (!paths) return '';
+  return `<svg data-lucide="${escapeAttr(name)}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+}
+
 /** Reference grid (Fase 6B): the "Dibangun Dengan" wall from content.referenceRepos. */
 function renderReferenceGrid(ctx, section) {
   const { content } = ctx;
-  const repos = content.referenceRepos ?? [];
+  // Fase 8: a wall section shows only the cards tagged for it
+  // (content.referenceRepos[].section === this section's name). Cards with
+  // no `section` tag keep the old behaviour (shown on every wall) so
+  // existing contracts render exactly as before.
+  const all = content.referenceRepos ?? [];
+  const tagged = all.filter((r) => typeof r.section === 'string' && r.section.length > 0);
+  const repos = tagged.length > 0 ? all.filter((r) => r.section === section.name) : all;
   if (repos.length === 0) ctx.placeholders.push(`reference cards for "${section.name}" (content.referenceRepos is empty — nothing invented)`);
-  const cardsHtml = repos.map((r) => `        <article class="ref-card${ctx.rv()}">
+  const cardsHtml = repos.map((r) => {
+    const icon = typeof r.icon === 'string' && r.icon.length > 0 ? iconSvg(r.icon) : '';
+    if (typeof r.icon === 'string' && r.icon.length > 0 && !icon) ctx.placeholders.push(`icon "${r.icon}" for "${r.name}" is not in the Lucide map — no icon emitted`);
+    return `        <article class="ref-card${ctx.rv()}">
+          ${icon ? `<span class="ref-icon">${icon}</span>` : ''}
           <h3>${escapeHtml(r.name)}</h3>
           <p class="ref-component">${escapeHtml(r.component ?? '')}</p>
           <p class="ref-state">${escapeHtml(r.state ?? '')}</p>
           ${r.url ? `<a href="${escapeAttr(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.url)}</a>` : ''}
-        </article>`).join('\n');
+        </article>`;
+  }).join('\n');
   return `  <!-- ${section.name.toUpperCase()}: reference wall -->
   <section class="references" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
@@ -1894,12 +2054,16 @@ function collectRequiredResources(contract, { patternsDir, resourcesDir } = {}) 
     if (!rec) throw new Error(`ades: required resource "${slug}" (via ${required.get(slug)}) is not in data/resources/ — add a verified record first, or drop what needs it`);
     if (rec.status !== 'verified') throw new Error(`ades: required resource "${slug}" (via ${required.get(slug)}) has status "${rec.status}" (license not verified) — verify its license before building with it`);
     for (const a of (Array.isArray(rec.artifacts) ? rec.artifacts : [])) {
-      if (a?.kind !== 'js' || typeof a?.file !== 'string') continue;
+      // Fase 8: kind "esm" (e.g. three.module.js) is vendored like a js
+      // artifact but NEVER emitted as a classic <script src> tag — an ES
+      // module loaded that way is a syntax error. The WebGL renderer
+      // imports it with dynamic import() instead (see webglScript).
+      if ((a?.kind !== 'js' && a?.kind !== 'esm') || typeof a?.file !== 'string') continue;
       const cdnDep = (contract.external?.dependencies ?? []).find((d) => d?.kind === 'js' && d?.url === a.cdn);
-      if (cdnDep) { vendorTags.push({ url: a.cdn, resource: slug }); continue; }
+      if (cdnDep) { if (a.kind === 'js') vendorTags.push({ url: a.cdn, resource: slug }); continue; }
       const src = a.repoPath ? join(repoRoot, a.repoPath) : '';
       if (a.repoPath && existsSync(src)) {
-        vendorTags.push({ url: `vendor/${a.file}`, resource: slug });
+        if (a.kind === 'js') vendorTags.push({ url: `vendor/${a.file}`, resource: slug });
         vendorFiles.push({ resource: slug, file: a.file, src, dest: `vendor/${a.file}` });
       } else {
         missingVendor.push({ resource: slug, file: a.file, expected: a.repoPath ?? '(no repoPath in record)' });
@@ -2059,6 +2223,7 @@ export function compileContract(contract, content = {}, options = {}) {
     else if (section.layoutPattern === 'cta-band') html = renderCtaBand(ctx, section);
     else if (section.layoutPattern === 'reference-grid') html = renderReferenceGrid(ctx, section);
     else if (section.layoutPattern === 'form') html = renderForm(ctx, section);
+    else if (section.layoutPattern === 'single-column' && /3D/i.test(section.name) && (contract.patterns ?? []).some((p) => (p?.pattern ?? p) === 'threejs-signature-scene')) html = renderWebglSection(ctx, section);
     else if (section.layoutPattern === 'single-column' && /footer/i.test(section.name)) footerHtml = renderFooter(ctx, section);
     else html = renderGeneric(ctx, section);
     if (html) {
@@ -2135,6 +2300,7 @@ ${motionScript(contract, requiredResult.vendorTags)}
 ${heroScript(contract, content)}
 ${processScript(contract)}
 ${lenisScript(contract)}
+${webglScript(contract)}
 </body>
 </html>
 `;
