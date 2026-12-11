@@ -36,7 +36,13 @@
   "champion": true,
   "championReason": "MIT, 143.564 bintang, aktif; review + browser-QA + ship — satu-satunya di kategori",
   "lever": null,
-  "role": "advisor",
+  "role": "reserve",
   "leverEvidence": "Pipeline review + browser-QA + ship Step 6 planned; mengatur pengiriman, bukan render.",
-  "roleReason": "MIT, 143.564 bintang, aktif; pipeline ship, bukan renderer."
+  "roleReason": "MIT, 143.564 bintang, aktif; pipeline ship, bukan renderer.",
+  "subLever": [
+    "qa.browser-review"
+  ],
+  "subLeverReason": {
+    "qa.browser-review": "CADANGAN — pack skill berisi /qa browser QA yang jalan saat build; Step 6 planned, belum dijalankan; setup berat (Git + Bun)."
+  }
 }
