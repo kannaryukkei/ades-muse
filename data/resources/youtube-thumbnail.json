@@ -33,5 +33,9 @@
     "verdictReason": "Repo bernama persis 'youtube-thumbnail' ketemu (christianmcld/youtube-thumbnail, skill Claude Code + Gemini 3 Pro Image/Nano Banana Pro, 4 variasi + grid 2x2, profil multi-klien), tapi lisensi tidak ada di mana pun dan repo praktis mati sejak April 2026 — tidak bisa verified."
   },
   "category": null,
-  "champion": false
+  "champion": false,
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Pending: lisensi tidak terverifikasi; repo bernama persis ketemu tapi tanpa bukti lisensi.",
+  "roleReason": "Pending — belum boleh dipakai; tanpa tuas."
 }
