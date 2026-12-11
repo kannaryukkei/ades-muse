@@ -1,4 +1,7 @@
 {
+  "bin": {
+    "ades": "bin/ades.mjs"
+  },
   "description": "ADES-Muse v2.7 — one AI, one brief, one direction, one build, with a machine-checkable Visual Contract and rendered QA. Free, no API keys, no paid services.",
   "devDependencies": {
     "axe-core": "4.14.1",
@@ -11,6 +14,9 @@
   "name": "ades-muse",
   "private": false,
   "scripts": {
+    "ades:brief": "node bin/ades.mjs brief",
+    "ades:validate": "node bin/ades.mjs validate",
+    "build": "node bin/ades.mjs build",
     "qa": "node scripts/qa-creative-contract-v2.7.mjs examples/roda-pagi/visual-contract.json && node scripts/qa-site.mjs examples/roda-pagi --closed-day minggu && node scripts/qa-commercial.mjs examples/roda-pagi",
     "qa:commercial": "node scripts/qa-commercial.mjs examples/roda-pagi",
     "qa:contract": "node scripts/qa-creative-contract-v2.7.mjs examples/roda-pagi/visual-contract.json",
