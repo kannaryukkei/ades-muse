@@ -20,5 +20,19 @@
     "contribution": "Temuan redline atas render dengan nomor aturan yang dikutip.",
     "output": "Checklist + template check; temuan per ronde koreksi.",
     "evidence": "docs/ades-playbook.md §5 (redline dijalankan dulu, baru Impeccable → hallmark). Run 2026-12-03 sebagai satu-satunya writing-rules source."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": null,
+    "stars": 29096,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/heydamir/unslop/blob/main/LICENSE",
+    "verdictReason": "Active (commit 2026-12-11), CC BY 4.0 verified, genuinely run as ADES redline; youth and single maintainer keep it from a 5."
+  },
+  "category": "Audit rasa/desain",
+  "champion": false,
+  "backupFor": "Audit rasa/desain"
 }
