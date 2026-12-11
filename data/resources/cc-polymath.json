@@ -20,5 +20,19 @@
     "contribution": "Skor slop + temuan spesifik, bukan kesan.",
     "output": "Skor 0–100 + temuan (detect_slop.py, read-only).",
     "evidence": "docs/ades-playbook.md §5 + §8.2. Run 2026-12-03: 0/100 atas build, kontrol 100/100."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 3,
+    "lastCommit": "2026-02-28",
+    "lastRelease": "2026-02-28",
+    "stars": 194,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/rand/cc-polymath/blob/main/LICENSE",
+    "verdictReason": "Lisensi MIT dan skrip anti-slop terverifikasi ada; tapi proyek kecil, single-maintainer, dan sunyi sejak Feb 2026."
+  },
+  "category": "Anti-slop copy",
+  "champion": true,
+  "championReason": "satu-satunya verified di kategori; skor 3, sunyi sejak Feb 2026 — juara dengan catatan, humanizer tetap pending (provenance video tak terbukti)"
 }
