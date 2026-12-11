@@ -12,13 +12,20 @@
  * extra keys anywhere (e.g. colorRoles.signalElements in the Fase 1 Roda Pagi
  * contract) so a contract that passes here also survives a future AJV check.
  *
- * Usage: validateContract(contract, { contractDir, assetsManifest, patternsDir })
+ * Usage: validateContract(contract, { contractDir, assetsManifest, patternsDir, resourcesDir })
+ * Fase 6A: optional `resources` — registry slugs validated against
+ * data/resources/ when opts.resourcesDir is supplied; only status
+ * "verified" passes. A pending or unknown resource fails validation.
  *   -> { ok, passes, failures: [{ check, detail }], total }
  */
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { contrastRatio, contrastPasses, hexFromLabel } from './contrast.mjs';
 import { isHex, sectionId, wordCount } from './util.mjs';
+
+// Fase 6A: `resources` is the only OPTIONAL top-level field (schema v2.7).
+// Everything else at the top level must be exactly the 32 required keys.
+export const OPTIONAL_TOP_LEVEL = ['resources'];
 
 export const REQUIRED_TOP_LEVEL = [
   'aestheticRisk', 'antiDefault', 'banList', 'brief', 'colorRoles', 'external',
@@ -62,15 +69,15 @@ export function validateContract(c, opts = {}) {
   const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
   const hasMin = (v, n) => typeof v === 'string' && v.length >= n;
 
-  // --- top level: exact 32 keys (schema additionalProperties: false) ---
+  // --- top level: exact 32 keys (+ optional resources, Fase 6A; schema additionalProperties: false) ---
   if (!isObj(c)) {
     return { ok: false, passes: [], failures: [{ check: 'contract is an object', detail: `got ${typeof c}` }], total: 1 };
   }
   const keys = Object.keys(c);
   const missing = REQUIRED_TOP_LEVEL.filter((k) => !(k in c));
-  const extra = keys.filter((k) => !REQUIRED_TOP_LEVEL.includes(k));
-  check('top-level keys: exactly the 32 required v2.7 keys', missing.length === 0 && extra.length === 0,
-    missing.length ? `missing: ${missing.join(', ')}` : extra.length ? `extra: ${extra.join(', ')}` : '32/32');
+  const extra = keys.filter((k) => !REQUIRED_TOP_LEVEL.includes(k) && !OPTIONAL_TOP_LEVEL.includes(k));
+  check('top-level keys: exactly the 32 required v2.7 keys (+ optional resources)', missing.length === 0 && extra.length === 0,
+    missing.length ? `missing: ${missing.join(', ')}` : extra.length ? `extra: ${extra.join(', ')}` : '32/32 (+resources)');
   check('schemaVersion is exactly 2.7', c.schemaVersion === 2.7, `schemaVersion=${c.schemaVersion}`);
 
   // --- palette + contrast (recomputed, never trusted) ---
@@ -329,6 +336,27 @@ export function validateContract(c, opts = {}) {
     } catch { /* dir missing -> every pattern fails below */ }
     patterns.forEach((p, i) => {
       check(`patterns[${i}] "${p?.pattern}" exists in data/patterns/`, known.has(p?.pattern), known.size === 0 ? 'patterns dir missing or empty' : '');
+    });
+  }
+
+  // --- resources (Fase 6A): declared registry resources, license-verified only ---
+  const resources = Array.isArray(c.resources) ? c.resources : null;
+  check('resources (optional): if present, an array of {resource, use>=10} with unique slugs',
+    c.resources === undefined || (Array.isArray(c.resources)
+      && new Set(c.resources.map((r) => r?.resource)).size === c.resources.length
+      && c.resources.every((r) => /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(r?.resource ?? '') && hasMin(r?.use, 10))), '');
+  if (resources && opts.resourcesDir) {
+    const known = new Map();
+    try {
+      for (const f of readdirSync(opts.resourcesDir)) {
+        if (!f.endsWith('.json')) continue;
+        try { known.set(f.replace(/\.json$/, ''), JSON.parse(readFileSync(join(opts.resourcesDir, f), 'utf8'))); } catch { /* unreadable record -> unknown below */ }
+      }
+    } catch { /* dir missing -> every resource fails below */ }
+    resources.forEach((r, i) => {
+      const rec = known.get(r?.resource);
+      check(`resources[${i}] "${r?.resource}" exists in data/resources/`, rec !== undefined, known.size === 0 ? 'resources dir missing or empty' : '');
+      check(`resources[${i}] "${r?.resource}" is license-verified (status verified)`, rec?.status === 'verified', rec === undefined ? 'no such record' : `status=${rec.status}`);
     });
   }
 
