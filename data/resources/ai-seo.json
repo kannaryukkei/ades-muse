@@ -38,5 +38,11 @@
   "lever": null,
   "role": "reserve",
   "leverEvidence": "Skill generasi SEO (repo sama dengan seo-audit), Step 6 planned; cadangan seo-audit.",
-  "roleReason": "Kalah dari seo-audit: audit pas dengan QA ADES, ai-seo generasi bukan audit. Cadangan, bukan juara kedua."
+  "roleReason": "Kalah dari seo-audit: audit pas dengan QA ADES, ai-seo generasi bukan audit. Cadangan, bukan juara kedua.",
+  "subLever": [
+    "copy.seo-copy"
+  ],
+  "subLeverReason": {
+    "copy.seo-copy": "CADANGAN — panduan optimasi konten untuk AI search / GEO; generasi, bukan audit (audit dipegang seo-audit)."
+  }
 }
