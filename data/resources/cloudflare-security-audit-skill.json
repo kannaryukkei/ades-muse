@@ -20,5 +20,19 @@
     "contribution": "Kandidat temuan yang diuji sanggah oleh verifier segar.",
     "output": "findings.json + verdict confirmed / needs_validation / rejected.",
     "evidence": "docs/ades-playbook.md §8.2. Run 2026-12-03: contoh worked (perbaikan esc(); 7 kandidat diperiksa dan ditolak)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-09",
+    "lastRelease": null,
+    "stars": 84782,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE",
+    "verdictReason": "Repo resmi Cloudflare, sangat aktif, lisensi MIT terverifikasi, peran QA-time ringan dan jelas."
+  },
+  "category": "Keamanan",
+  "champion": true,
+  "championReason": "skor 5, repo resmi Cloudflare; trailofbits (CC BY-SA, atribusi) + security-and-hardening (pandu tulis aman) cadangan dengan peran berbeda"
 }
