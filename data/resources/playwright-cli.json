@@ -1,0 +1,38 @@
+{
+  "name": "playwright-cli",
+  "displayName": "Playwright CLI",
+  "repo": "microsoft/playwright-cli",
+  "url": "https://github.com/microsoft/playwright-cli",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/microsoft/playwright-cli/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo microsoft/playwright-cli (Fase 8 audit batch6, 2026-12-11).",
+  "kind": "tool",
+  "use": "CLI resmi Playwright untuk coding agents (Claude Code, Copilot, dsb.): open/goto/click/type/screenshot, merekam dan men-generate kode test Playwright, plus SKILL.md; lebih hemat token daripada Playwright MCP. Repo BERBEDA dari microsoft/playwright (bukan varian yang sama): repo mandiri sejak 2020-06-19, diluncurkan ulang sebagai CLI resmi untuk coding agents.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Repo mandiri microsoft/playwright-cli — JANGAN disamakan dengan microsoft/playwright. Masih v0.1.x (rilis v0.1.26, 2026-12-10) — permukaan CLI/skill masih berevolusi. Paket npm lama 'playwright-cli' sudah deprecated — yang benar paket scoped '@playwright/cli'. Cadangan playwright.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "planned",
+    "role": "CLI browser driver untuk agen (cadangan playwright).",
+    "contribution": "Aksi browser + rekam/generate kode test Playwright saat QA.",
+    "output": "Kode test Playwright terekam + screenshot QA.",
+    "evidence": "Fase 8 audit batch6 (2026-12-11): komit + rilis v0.1.26, 2026-12-10. Planned — belum pernah dijalankan di ADES; Playwright adalah driver yang dieksekusi."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-10",
+    "lastRelease": "2026-12-10",
+    "stars": 15958,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/microsoft/playwright-cli/blob/main/LICENSE",
+    "verdictReason": "Repo BERBEDA dari microsoft/playwright (bukan varian yang sama): repo mandiri sejak 2020-06-19, diluncurkan ulang sebagai CLI resmi untuk coding agents; aktif (komit + rilis v0.1.26 2026-12-10), Apache-2.0 terverifikasi. Bukan duplikat — audit penuh."
+  },
+  "category": "Review browser E2E",
+  "champion": false,
+  "backupFor": "Review browser E2E"
+}
