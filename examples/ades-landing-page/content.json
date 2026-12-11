@@ -1,5 +1,5 @@
 {
-  "_meta": "Content pack v3 REBUILD — reviewed 2026-12-11 (Pilot 1 v3): Space Grotesk 300px wordmark + Lenis smooth scroll; section order flipped (process first); new Dibangun Dengan reference wall; Roda gallery demoted below price; no icons (Lucide gap — compiler does not emit icons); facts only from the brief; nothing invented.",
+  "_meta": "Content pack v4 REBUILD — reviewed 2026-12-12 (Pilot 1 v4): H1 teks terlihat (bukan wordmark), harga di depan, satu adegan 3D three.js, ikon Lucide di delapan kartu Dibangun Dengan, pin-scale dihapus; fakta hanya dari brief; tidak ada yang dikarang.",
   "business": {
     "name": "ADES",
     "shortName": "ADES",
@@ -11,16 +11,12 @@
   "metaDescription": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Contoh nyata: Roda Pagi.",
   "nav": [
     {
-      "label": "Cara Kerja",
-      "href": "#cara-kerja"
-    },
-    {
-      "label": "Dibangun Dengan",
-      "href": "#dibangun-dengan"
-    },
-    {
       "label": "Layanan",
       "href": "#layanan-harga"
+    },
+    {
+      "label": "Cara Kerja",
+      "href": "#cara-kerja"
     },
     {
       "label": "Contoh Nyata",
@@ -29,6 +25,10 @@
     {
       "label": "Kenapa ADES",
       "href": "#kenapa-ades"
+    },
+    {
+      "label": "Dibangun Dengan",
+      "href": "#dibangun-dengan"
     },
     {
       "label": "Jam & Lokasi",
@@ -47,11 +47,12 @@
   "headlines": {
     "Layanan & Harga": "Harga jelas sebelum mulai.",
     "Cara Kerja": "Cara kerja: tiga langkah, situs beres.",
+    "Adegan 3D": "Satu adegan 3D di tengah halaman.",
     "Kenapa ADES": "Kenapa ADES, bukan template?",
     "Contoh Nyata": "Buktinya, bukan janjinya.",
     "Jam & Lokasi": "Konsultasi 24 jam, setiap hari.",
     "Siap Pesan?": "Siap pesan paket starter?",
-    "Dibangun Dengan": "Alatnya kelihatan, bukan disembunyikan."
+    "Dibangun Dengan": "Delapan pemain, semuanya jalan di halaman ini."
   },
   "services": {
     "groups": [
@@ -172,7 +173,7 @@
         ]
       }
     ],
-    "credits": "<p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7). Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>"
+    "credits": "<p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai delapan pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, dan three.js. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>"
   },
   "timezone": "Asia/Jakarta",
   "strip": "Dibangun dengan ADES — brief → kontrak → build → QA",
@@ -210,34 +211,60 @@
   },
   "referenceRepos": [
     {
-      "component": "Motion — load-in, reveals, pin-scale wordmark",
+      "component": "Motion — load-in, reveals, scrub parallax foto hero",
       "name": "GSAP",
       "state": "dipakai langsung",
-      "url": "https://github.com/greensock/GSAP"
+      "url": "https://github.com/greensock/GSAP",
+      "icon": "zap"
     },
     {
-      "component": "Pin + scrub parallax, sinkron dengan Lenis",
+      "component": "Scrub parallax, sinkron dengan Lenis (tanpa pin di v4)",
       "name": "ScrollTrigger",
       "state": "dipakai langsung",
-      "url": "https://github.com/greensock/GSAP"
+      "url": "https://github.com/greensock/GSAP",
+      "icon": "layers"
     },
     {
       "component": "Smooth scroll seluruh halaman",
       "name": "Lenis",
       "state": "dipakai langsung",
-      "url": "https://github.com/darkroomengineering/lenis"
+      "url": "https://github.com/darkroomengineering/lenis",
+      "icon": "move"
+    },
+    {
+      "component": "Ikon — delapan ikon SVG inline di kartu ini",
+      "name": "Lucide",
+      "state": "dipakai langsung",
+      "url": "https://github.com/lucide-icons/lucide",
+      "icon": "pen"
     },
     {
       "component": "Tipografi — Space Grotesk (display) + Inter (body)",
       "name": "Google Fonts",
       "state": "dipakai langsung",
-      "url": "https://github.com/google/fonts"
+      "url": "https://github.com/google/fonts",
+      "icon": "type"
     },
     {
-      "component": "QA rendered — qa-site + qa-commercial",
-      "name": "Playwright",
-      "state": "standar QA",
-      "url": "https://github.com/microsoft/playwright"
+      "component": "Pola komponen — kartu layanan + kartu aturan",
+      "name": "shadcn-ui",
+      "state": "dipakai langsung",
+      "url": "https://github.com/shadcn-ui/ui",
+      "icon": "layout-grid"
+    },
+    {
+      "component": "Efek — marquee band harga/janji di bawah hero",
+      "name": "magic-ui",
+      "state": "dipakai langsung",
+      "url": "https://github.com/magicuidesign/magicui",
+      "icon": "sparkles"
+    },
+    {
+      "component": "Adegan 3D — satu torus knot berputar + fallback statis",
+      "name": "three.js",
+      "state": "dipakai langsung",
+      "url": "https://github.com/mrdoob/three.js",
+      "icon": "globe"
     }
   ]
 }
