@@ -38,5 +38,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Meta: skill resmi Anthropic untuk pembuatan skill; Supporting, planned. Tidak ada kaitan dengan render halaman.",
-  "roleReason": "Skill resmi Anthropic, Apache-2.0; peran pendukung ekosistem, bukan halaman."
+  "roleReason": "Skill resmi Anthropic, Apache-2.0; peran pendukung ekosistem, bukan halaman.",
+  "subLever": [
+    "other.skill-creation"
+  ],
+  "subLeverReason": {
+    "other.skill-creation": "PENASIHAT — memandu membuat/meningkatkan/mengukur skill baru; meta-skill ekosistem ADES, bukan halaman tamu."
+  }
 }
