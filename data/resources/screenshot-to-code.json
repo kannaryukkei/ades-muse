@@ -22,5 +22,19 @@
     "contribution": "Struktur visual referensi sebagai bahan analisis sebelum coding.",
     "output": "Analisis referensi (Step 2).",
     "evidence": "docs/ades-playbook.md §4 + §7 langkah 2. Optional aid — TIDAK dieksekusi di repo; binding copyright: jangan salin identitas referensi."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-11-15",
+    "lastRelease": null,
+    "stars": 81751,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/abi/screenshot-to-code/blob/main/LICENSE",
+    "verdictReason": "Ada dan aktif (komit 2026-11-15), lisensi MIT terverifikasi, sangat populer - sebagai pola proses bedah referensi."
+  },
+  "category": "Desain → kode",
+  "champion": true,
+  "championReason": "screenshot→kode via LLM (butuh API key); onlook cadangan (editor visual)"
 }
