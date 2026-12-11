@@ -1,0 +1,38 @@
+{
+  "name": "code-review-and-quality",
+  "displayName": "Code Review and Quality",
+  "repo": "addyosmani/agent-skills",
+  "url": "https://github.com/addyosmani/agent-skills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/addyosmani/agent-skills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo induk addyosmani/agent-skills via GitHub API /license (Fase 8 audit batch8, 2026-12-11).",
+  "kind": "process-pattern",
+  "use": "Satu dari 26 skill di pack Addy Osmani: review kode pra-merge lima sumbu (correctness, readability, architecture, security, performance) dengan verdict approve/request-changes dan cek gaya mutasi pada test. Prompt-only skill; nol bundle runtime di halaman. Langsung bisa dipakai sebagai gate kualitas ADES.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill di repo induk addyosmani/agent-skills (path skills/code-review-and-quality/SKILL.md, per konvensi install per-skill pack ini). Repo Addy Osmani (124.163 bintang), aktif (rilis 0.6.19, 2026-12-03). Repo adalah bundle 26 skill — mengadopsi skill ini menarik konvensi pack-nya, bukan install mandiri.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "planned",
+    "role": "Gate review pra-merge lima sumbu (juara kategori Review kode).",
+    "contribution": "Review correctness, readability, architecture, security, performance + cek mutasi test.",
+    "output": "Verdict approve / request-changes pra-merge.",
+    "evidence": "Fase 8 audit batch8 (2026-12-11): rilis 0.6.19, 2026-12-03. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-03",
+    "lastRelease": "2026-12-03",
+    "stars": 124163,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/addyosmani/agent-skills/blob/main/LICENSE",
+    "verdictReason": "Active (release 0.6.19 on 2026-12-03), MIT verified via GitHub API, 124,163 stars; five-axis pre-merge review directly usable as an ADES quality gate."
+  },
+  "category": "Review kode",
+  "champion": true,
+  "championReason": "skor 5, MIT, 124.163 bintang, rilis 0.6.19 3 Des; gate review pra-merge — satu-satunya di kategori"
+}
