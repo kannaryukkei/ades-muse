@@ -1,0 +1,37 @@
+{
+  "name": "skill-scanner",
+  "displayName": "Skill Scanner",
+  "repo": "cisco-ai-defense/skill-scanner",
+  "url": "https://github.com/cisco-ai-defense/skill-scanner",
+  "license": "NOASSERTION (GitHub API; third-party index claims Apache-2.0)",
+  "licenseUrl": "https://github.com/cisco-ai-defense/skill-scanner",
+  "licenseVerified": null,
+  "licenseVerifiedVia": "TIDAK TERVERIFIKASI (Fase 8 audit batch8, 2026-12-11): GitHub API /license mengembalikan NOASSERTION; indeks pihak ketiga mengklaim Apache-2.0 — tidak ada LICENSE file yang terverifikasi.",
+  "kind": "tool",
+  "use": "Security scanner best-effort untuk AI agent skills: mendeteksi prompt injection, eksfiltrasi data, dan pola kode berbahaya via analisis pola, LLM, dan perilaku (Python CLI, scan-repo, GitHub Action). QA-time Python CLI / GitHub Action yang mem-vetting paket skill sebelum install; tidak ada yang dikirim ke halaman tamu.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "pending",
+  "notes": "PENDING: lisensi tidak terverifikasi (NOASSERTION vs klaim Apache-2.0 pihak ketiga) — jangan redistribusikan sampai jelas. Repo aktif (push 2026-12-07, 2.824 bintang, didukung org Cisco AI Defense). Best-effort detector menurut pengakuannya sendiri — scan bersih tidak mensertifikasi skill aman.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "pending",
+    "role": "Vetting paket skill sebelum install (scanner keamanan).",
+    "contribution": "Scan skill: prompt injection, eksfiltrasi, kode berbahaya.",
+    "output": "Verdict scan per paket skill.",
+    "evidence": "PENDING: lisensi NOASSERTION (Fase 8 audit batch8). Repo aktif, push 2026-12-07."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "pending",
+    "credibilityScore": 3,
+    "lastCommit": "2026-12-07",
+    "lastRelease": null,
+    "stars": 2824,
+    "licenseVerified": false,
+    "licenseEvidenceUrl": "https://github.com/cisco-ai-defense/skill-scanner",
+    "verdictReason": "Repo exists and is active (push 2026-12-07, 2,824 stars, org-backed by Cisco AI Defense), but license is unverified (API NOASSERTION vs third-party Apache-2.0 claim), so verdict stays pending."
+  },
+  "category": null,
+  "champion": false
+}
