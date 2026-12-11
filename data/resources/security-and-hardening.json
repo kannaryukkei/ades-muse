@@ -1,0 +1,38 @@
+{
+  "name": "security-and-hardening",
+  "displayName": "Security and Hardening",
+  "repo": "addyosmani/agent-skills",
+  "url": "https://github.com/addyosmani/agent-skills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/addyosmani/agent-skills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo induk addyosmani/agent-skills (Fase 8 audit batch7, 2026-12-11); skill terkonfirmasi di skills/security-and-hardening/SKILL.md (name: security-and-hardening).",
+  "kind": "process-pattern",
+  "use": "Skill agen untuk security-first development web: memetakan trust boundary dan aset, menjalankan STRIDE per boundary, lalu menerapkan kontrol tiga tier (always-do / ask-first / never-do) — validasi input, query terparameterisasi, output encoding, hashing password, header keamanan, audit dependensi, dan kepatuhan privasi (GDPR/CCPA). Praktik hardening berlaku langsung pada situs statis satu halaman (form, link eksternal, dependensi); proses QA-time, nol bobot runtime.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill di repo induk addyosmani/agent-skills (path skills/security-and-hardening/SKILL.md). Repo Addy Osmani (124.163 bintang), aktif (komit + rilis 0.6.19, 2026-12-03). Bukan duplikat cloudflare-security-audit-skill: pendekatan berbeda (pandu penulisan aman vs audit pasca). Cadangan cloudflare-security-audit-skill.",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "planned",
+    "role": "Panduan penulisan aman / hardening saat build (cadangan keamanan).",
+    "contribution": "Kontrol tiga tier (always-do / ask-first / never-do) atas trust boundary.",
+    "output": "Checklist hardening yang diterapkan saat build.",
+    "evidence": "Fase 8 audit batch7 (2026-12-11): skills/security-and-hardening/SKILL.md terkonfirmasi. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-03",
+    "lastRelease": "2026-12-03",
+    "stars": 124163,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/addyosmani/agent-skills/blob/main/LICENSE",
+    "verdictReason": "Repo Addy Osmani (124.163 bintang), aktif (komit dan rilis 0.6.19 pada 2026-12-03), MIT terverifikasi, skill terkonfirmasi di skills/security-and-hardening/SKILL.md (name: security-and-hardening). Bukan duplikat cloudflare-security-audit-skill: pendekatan berbeda (pandu penulisan aman vs audit pasca-fakta)."
+  },
+  "category": "Keamanan",
+  "champion": false,
+  "backupFor": "Keamanan"
+}
