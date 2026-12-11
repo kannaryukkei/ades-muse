@@ -271,7 +271,11 @@ export function validateContract(c, opts = {}) {
       check(`imagery[${i}] file exists (${im.localFile})`, ok === true, ok === false ? 'missing on disk / in manifest' : '');
     });
     (Array.isArray(c.motion?.files) ? c.motion.files : []).forEach((f, i) => {
-      check(`motion.files[${i}] exists on disk`, existsSync(join(opts.contractDir, f)), f);
+      // A CDN URL declared in external.dependencies with kind js is a
+      // sanctioned motion file (same rule as the repo validator) — it has
+      // no disk path to check; the URL-appears + fallback checks cover it.
+      const isDeclaredCdn = /^https?:\/\//.test(f) && deps.some((d) => d?.url === f && d?.kind === 'js');
+      check(`motion.files[${i}] exists on disk`, isDeclaredCdn || existsSync(join(opts.contractDir, f)), f);
     });
   }
 
