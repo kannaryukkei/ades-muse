@@ -34,5 +34,9 @@
   },
   "category": "Pemrosesan dokumen",
   "champion": true,
-  "championReason": "skill resmi Anthropic (document-skills); satu-satunya di kategori — peran pendukung"
+  "championReason": "skill resmi Anthropic (document-skills); satu-satunya di kategori — peran pendukung",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Pemrosesan dokumen; Supporting, planned. Peran pendukung, bukan render.",
+  "roleReason": "Skill resmi Anthropic (document-skills); peran pendukung."
 }
