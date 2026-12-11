@@ -269,7 +269,12 @@ function bookingScript(content, contract) {
   const address = content.business?.address ?? '';
   const closedDayName = (hours.rows ?? []).find((r) => r.closed)?.day ?? 'Minggu';
   const weekdayShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][closedDayIndex] ?? 'Sun';
-  const closedCheck = closedDayIndex === 0 ? 'n.day === "Sun"' : `n.day === "${weekdayShort}"`;
+  // closedDayIndex -1 (Arunika, Pilot 1): no closed day at all — the pill
+  // must never claim a closure. openHour 0 with closeHour >= 24 is a
+  // 24-hour service. (Pilot 1 compiler fix, 2026-12-11.)
+  const neverClosed = closedDayIndex === -1;
+  const alwaysOpen = neverClosed && (hours.openHour ?? 8) === 0 && (hours.closeHour ?? 17) >= 24;
+  const closedCheck = neverClosed ? 'false' : closedDayIndex === 0 ? 'n.day === "Sun"' : `n.day === "${weekdayShort}"`;
   return `<script>
 (function(){
   "use strict";
@@ -290,10 +295,12 @@ function bookingScript(content, contract) {
     if (!pill) return;
     var n = nowLocal();
     var text;
-    if (${closedCheck}) text = "Tutup hari ini — buka Senin 08.00";
+    if (${alwaysOpen}) text = "Buka sekarang — 24 jam";
+    else if (${closedCheck}) text = "Tutup hari ini — buka Senin 08.00";
     else if (n.hour < ${hours.openHour ?? 8}) text = "Buka ${String(hours.openHour ?? 8).padStart(2, '0')}.00 hari ini";
     else if (n.hour < ${hours.closeHour ?? 17}) text = "Buka sekarang — tutup ${hours.closeHour ?? 17}.00";
-    else if (n.day === "Sat") text = "Tutup — buka Senin 08.00";
+    else if (n.day === "Sat" && ${closedDayIndex} !== -1) text = "Tutup — buka Senin 08.00";
+    else if (${closedDayIndex} === -1) text = "Tutup — buka besok ${String(hours.openHour ?? 8).padStart(2, '0')}.00";
     else text = "Tutup — buka besok 08.00";
     pill.textContent = text;
   }
@@ -475,7 +482,7 @@ function renderHero(ctx) {
       <h1 id="hero-title">
         ${h1Html}
       </h1>
-      <div class="hero-time" aria-label="Bengkel buka pukul ${escapeAttr(big)}${unit ? ` ${escapeAttr(unit.split(/\s+/)[0])}` : ''}">
+      <div class="hero-time" aria-label="${escapeAttr(hero.liveStatus ?? '')}">
         <span class="big">${escapeHtml(big)}</span><span class="unit">${escapeHtml(unit)}</span>
       </div>
       <p class="hero-sub">${escapeHtml(sub)}</p>
