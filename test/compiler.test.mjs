@@ -1,0 +1,145 @@
+/**
+ * compiler.test.mjs — tests for the ADES compiler (Fase 2).
+ *
+ * Node stdlib only (node:test, node:assert). Reads the real Roda Pagi
+ * contract/brief/content from examples/roda-pagi/ — the golden example.
+ * No network, no browser, no invented fixtures.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { contrastRatio } from '../src/compiler/contrast.mjs';
+import { validateContract } from '../src/compiler/validate-contract.mjs';
+import { compileContract } from '../src/compiler/compile.mjs';
+import { briefToContract } from '../src/compiler/brief-to-contract.mjs';
+import { sectionId } from '../src/compiler/util.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const GOLDEN_CONTRACT = join(ROOT, 'examples', 'roda-pagi', 'visual-contract.json');
+const GOLDEN_BRIEF = join(ROOT, 'examples', 'roda-pagi', 'brief.json');
+const GOLDEN_CONTENT = join(ROOT, 'examples', 'roda-pagi', 'content.json');
+const CLI = join(ROOT, 'bin', 'ades.mjs');
+
+const goldenContract = JSON.parse(readFileSync(GOLDEN_CONTRACT, 'utf8'));
+const goldenBrief = JSON.parse(readFileSync(GOLDEN_BRIEF, 'utf8'));
+const goldenContent = JSON.parse(readFileSync(GOLDEN_CONTENT, 'utf8'));
+
+function countReveals(html) {
+  return (html.match(/class="[^"]*\breveal\b[^"]*"/g) ?? []).length;
+}
+
+test('contrast: WCAG ratios match the recomputed values in the contract', () => {
+  const close = (a, b) => Math.abs(a - b) <= 0.05;
+  assert.ok(close(contrastRatio('#FFFFFF', '#1E2A2E'), 14.73));
+  assert.ok(close(contrastRatio('#FF7A2F', '#1E2A2E'), 5.66));
+  assert.ok(close(contrastRatio('#F7F3EC', '#FF7A2F'), 2.35));
+  assert.ok(contrastRatio('#F7F3EC', '#FF7A2F') < 4.5, 'paper on orange fails normal text');
+  assert.equal(contrastRatio('#zzzzzz', '#000000'), null);
+});
+
+test('sectionId maps the starter section names to the golden anchors', () => {
+  assert.equal(sectionId('Layanan & Harga'), 'layanan');
+  assert.equal(sectionId('Cara Booking'), 'cara');
+  assert.equal(sectionId('Di Dalam Bengkel'), 'bengkel');
+  assert.equal(sectionId('Jam & Lokasi'), 'jam');
+  assert.equal(sectionId('Booking (form)'), 'pesan');
+  assert.equal(sectionId('Footer'), 'footer');
+});
+
+test('validateContract: golden contract fails on exactly the two known honest failures', () => {
+  // No contractDir here on purpose: asset-existence checks need the real
+  // checkout (images + vendor files), which the repo validator already covers.
+  // This test pins the two contract-content failures.
+  const result = validateContract(goldenContract, {
+    patternsDir: join(ROOT, 'data', 'patterns'),
+  });
+  assert.equal(result.ok, false);
+  const names = result.failures.map((f) => f.check);
+  assert.ok(names.some((n) => n.includes('promisesAttested')), 'promisesAttested must fail (Fase 1 decision: H1 is a mood line)');
+  assert.ok(names.some((n) => n.includes('no extra keys')), 'colorRoles.signalElements extra key must fail (schema-strict)');
+  assert.equal(result.failures.length, 2, `expected exactly 2 failures, got: ${JSON.stringify(result.failures, null, 2)}`);
+});
+
+test('compileContract: golden contract + content pack reproduces the golden structure', () => {
+  const { html, report } = compileContract(goldenContract, goldenContent);
+  assert.equal(report.placeholders.length, 0, `unexpected TODO placeholders: ${report.placeholders.join('; ')}`);
+  assert.equal(report.revealUsed, 21);
+  assert.equal(report.revealDeclared, 21);
+  assert.equal(countReveals(html), 21);
+  assert.equal(report.signalEmitted.length, 6);
+  assert.ok(report.signalEmitted.length <= report.signalMax);
+  for (const [section, n] of Object.entries(report.wordCounts)) {
+    assert.ok(n <= 160, `section "${section}" has ${n} visible words, over the 160 cap`);
+  }
+  assert.match(html, /Sepeda kembali/);
+  assert.match(html, /jalan hari ini\./);
+  assert.match(html, /assets\/workshop\.jpg/);
+  assert.match(html, /<details>/);
+  const bodyOnly = html.split('</style>')[1] ?? html;
+  assert.equal((bodyOnly.match(/<details>/g) ?? []).length, 5, 'faqMin 5');
+  assert.equal((html.match(/<figure/g) ?? []).length, 4, 'galleryMin 4 captioned figures page-wide');
+  assert.match(html, /data-scrub/);
+  assert.match(html, /prefers-reduced-motion/);
+  assert.match(html, /id="bookingForm"/);
+  assert.match(html, /Rp150\.000/);
+  assert.doesNotMatch(html, /TODO:/);
+});
+
+test('compileContract: without a content pack it emits TODO placeholders, never invented copy', () => {
+  const { html, report } = compileContract(goldenContract, {});
+  assert.ok(report.placeholders.length > 0, 'missing copy must be reported');
+  assert.match(html, /TODO:/);
+  // NOTE: the contract's own `brief` string names the services, so it may
+  // surface in the meta description — that is contract content, not invention.
+  // What must NOT appear is rendered copy: no price-board rows, no H2 headline.
+  assert.doesNotMatch(html, /class="svc-name"/, 'service rows must not be invented from the contract');
+  assert.doesNotMatch(html, /Harga jelas sebelum sepeda disentuh\./, 'H2 headlines must not be invented');
+  assert.doesNotMatch(html, /Cek menyeluruh, setel rem/, 'service descriptions must not be invented');
+});
+
+test('briefToContract: Roda Pagi brief produces a 32-key DRAFT contract + content pack', () => {
+  const { contract, content, warnings } = briefToContract(goldenBrief);
+  assert.equal(Object.keys(contract).length, 32);
+  assert.equal(contract.schemaVersion, 2.7);
+  assert.equal(contract.operatorApproval.by, 'DRAFT — not operator-approved');
+  assert.equal(contract.hero.copy.promisesAttested, false, 'a draft cannot attest');
+  assert.equal(contract.sections.length, 7);
+  assert.equal(content.services.groups.length, 2);
+  assert.equal(content.faq.length, 5);
+  assert.equal(content.services.flat.length, 6);
+  assert.ok(warnings.length === 0, `unexpected warnings: ${warnings.join('; ')}`);
+  const check = validateContract(contract, { patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(check.failures.some((f) => f.check.includes('promisesAttested')), 'draft must fail promisesAttested');
+});
+
+test('CLI: --help exits 0', () => {
+  const res = spawnSync(process.execPath, [CLI, '--help'], { encoding: 'utf8' });
+  assert.equal(res.status, 0);
+  assert.match(res.stdout, /ades build/);
+});
+
+test('CLI: build --validate refuses the golden contract (promisesAttested) and writes nothing', () => {
+  const out = mkdtempSync(join(tmpdir(), 'ades-strict-'));
+  const res = spawnSync(process.execPath,
+    [CLI, 'build', GOLDEN_CONTRACT, '--content', GOLDEN_CONTENT, '-o', out, '--validate'],
+    { encoding: 'utf8' });
+  assert.equal(res.status, 1);
+  assert.equal(existsSync(join(out, 'index.html')), false, 'strict failure must not leave a generated file');
+  assert.match(res.stdout + res.stderr, /promisesAttested/);
+});
+
+test('CLI: build without --validate generates a scaffold and reports its limits', () => {
+  const out = mkdtempSync(join(tmpdir(), 'ades-build-'));
+  const res = spawnSync(process.execPath,
+    [CLI, 'build', GOLDEN_CONTRACT, '--content', GOLDEN_CONTENT, '-o', out],
+    { encoding: 'utf8' });
+  assert.equal(res.status, 0, res.stdout + res.stderr);
+  assert.ok(existsSync(join(out, 'index.html')));
+  assert.ok(existsSync(join(out, 'visual-contract.json')));
+  assert.match(res.stdout, /\.reveal elements: 21\/21/);
+  assert.match(res.stdout, /signal elements emitted: 6/);
+});
