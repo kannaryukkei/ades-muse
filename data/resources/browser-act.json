@@ -34,5 +34,9 @@
   },
   "category": "Review browser E2E",
   "champion": false,
-  "backupFor": "Review browser E2E"
+  "backupFor": "Review browser E2E",
+  "lever": null,
+  "role": "reserve",
+  "leverEvidence": "Skill driver QA Step 6 planned, skor 3, vendor muda; cadangan driver QA.",
+  "roleReason": "Kalah dari playwright; cadangan."
 }
