@@ -36,5 +36,9 @@
   },
   "category": "Sistem komponen (pola)",
   "champion": false,
-  "backupFor": "Sistem komponen (pola)"
+  "backupFor": "Sistem komponen (pola)",
+  "lever": "komponen",
+  "role": "reserve",
+  "leverEvidence": "Pola token komponen ALTERNATIF (button radius 10px, pill badge, tinggi 3rem); tidak boleh dicampur dengan shadcn-ui dalam satu situs.",
+  "roleReason": "Kalah dari shadcn-ui (lebih matang/aktif); cadangan token bila shadcn diganti — satu sistem per proyek."
 }
