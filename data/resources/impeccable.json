@@ -36,5 +36,9 @@
   },
   "category": "Audit rasa/desain",
   "champion": true,
-  "championReason": "skor 5, paling aktif (komit+rilis 11 Des), 125.342 bintang; hallmark = pass 2, unslop = redline pasca-render — keduanya cadangan, bukan juara kedua"
+  "championReason": "skor 5, paling aktif (komit+rilis 11 Des), 125.342 bintang; hallmark = pass 2, unslop = redline pasca-render — keduanya cadangan, bukan juara kedua",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Audit pass 1 Step 6 process; mengoreksi render, bukan mengubahnya langsung — tidak ada emit.",
+  "roleReason": "Skor 5, paling aktif (komit+rilis 11 Des), 125.342 bintang; audit rasa, bukan renderer."
 }
