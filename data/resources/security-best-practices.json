@@ -37,5 +37,7 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Pending: lisensi tidak terverifikasi (LICENSE.txt ada tapi teks SPDX tidak dibaca; API 403, tidak diulang).",
-  "roleReason": "Pending — belum boleh dipakai; tanpa tuas."
+  "roleReason": "Pending — belum boleh dipakai; tanpa tuas.",
+  "subLever": [],
+  "subLeverReason": {}
 }
