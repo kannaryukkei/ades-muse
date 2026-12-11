@@ -36,5 +36,9 @@
   },
   "category": "Sistem komponen (pola)",
   "champion": false,
-  "backupFor": "Sistem komponen (pola)"
+  "backupFor": "Sistem komponen (pola)",
+  "lever": "komponen",
+  "role": "reserve",
+  "leverEvidence": "Klaim pola spotlight card / press feedback — TIDAK TERBUKTI ter-render (grep 'spotlight' di compile.mjs: 0 hit). Commons Clause: jangan salin verbatim.",
+  "roleReason": "Kalah dari shadcn-ui; skor 3 + Commons Clause + tanpa bukti render. Cadangan pola saja, bukan pengganti teruji."
 }
