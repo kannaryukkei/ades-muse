@@ -1,0 +1,18 @@
+{
+  "name": "storybook",
+  "displayName": "Storybook",
+  "repo": "storybookjs/storybook",
+  "url": "https://github.com/storybookjs/storybook",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/storybookjs/storybook/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "pattern",
+  "use": "Component Workshop — mendokumentasikan tiap komponen dengan nama, fungsi & state-nya di section ini. Katalog halaman ini: Button (default / hover / active / ready / success), Option (unchecked / checked), Badge (live), Stat Pill (live), Accordion FAQ (tertutup / terbuka), Meter (80% / 100% penuh). Pola dokumentasi, bukan Storybook yang dijalankan live.",
+  "arunikaState": "pola dokumentasi",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": ""
+}
