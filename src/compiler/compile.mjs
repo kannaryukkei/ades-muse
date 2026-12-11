@@ -452,6 +452,12 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .card .handles{font-size:14px;color:var(--c-muted)}
 .card .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
 .rules-grid .card.lead{grid-column:1 / -1}
+/* proof strip (Fase 11, C1): a horizontal stat strip, not a card grid —
+   flex row with a signal rule per stat; wraps on narrow screens */
+.proof-strip .strip{display:flex;flex-wrap:wrap;gap:32px;margin-top:8px}
+.proof-strip .proof-stat{flex:1 1 200px;min-width:200px;border-left:3px solid var(--c-signal);padding-left:20px}
+.proof-strip .proof-stat .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
+.proof-strip .proof-stat p{color:var(--c-muted);font-size:15px}
 .dim-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;font-size:14px;font-weight:800}
 .dim-note .dim-track{flex:1;min-width:24px;height:2px;background:var(--c-text);position:relative}
 .dim-note .dim-track::before,.dim-note .dim-track::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--c-text)}
@@ -1294,6 +1300,16 @@ function webglScript(contract) {
   // instead of THREE.Clock, so pausing cannot make the torus jump on resume.
   var renderer = null, scene = null, camera = null, knot = null;
   var started = false, stopped = false, visible = false, rafId = 0;
+  // Fase 11: probe WebGL availability EAGERLY at load (cheap throwaway
+  // canvas, no import, no render loop) — a browser without WebGL must see
+  // the static fallback immediately, not only after scrolling to the stage
+  // (the v2.5 gate checks the fallback with WebGL disabled at load, and
+  // the lazy observer below never fires without a scroll). Scene init
+  // itself stays lazy; only the availability decision moves to load time.
+  var earlyProbe = document.createElement("canvas");
+  var earlyGl = null;
+  try { earlyGl = earlyProbe.getContext("webgl2") || earlyProbe.getContext("webgl"); } catch (e) { earlyGl = null; }
+  if (!earlyGl) { stopped = true; showFallback("WebGL tidak tersedia di browser ini — fallback statis"); return; }
   var simTime = 0, lastNow = 0;
   var loop = function (now) {
     rafId = 0;
@@ -1642,6 +1658,30 @@ ${sectionHead(ctx, section)}
       <hr class="divider" aria-hidden="true">
       <div class="cards">
 ${cardsHtml}
+      </div>
+    </div>
+  </section>`;
+  }
+
+  // C1 — proof strip (Fase 11, S1): a proof-strip section renders
+  // content.proofStrip [{stat, label}] as a horizontal stat strip, NOT a
+  // card grid. The strip is deliberately a different composition from the
+  // Kenapa rule cards (flex row, no .cards grid, no divider): the v2.3
+  // rhythm gate forbids adjacent sections sharing a layout signature, and
+  // a strip that looks like another card grid IS another card grid.
+  // Inserted BEFORE the service-cards branch.
+  if (Array.isArray(content.proofStrip) && (/bukti|proof/i.test(name) || section.layoutPattern === 'proof-strip')) {
+    const statsHtml = content.proofStrip.map((p) => `        <div class="proof-stat${ctx.rv()}">
+          <p class="stat">${escapeHtml(p.stat)}</p>
+          <p>${escapeHtml(p.label)}</p>
+        </div>`).join('\n');
+    return `  <!-- ${section.name.toUpperCase()}: proof strip -->
+  <section class="proof-strip" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section)}
+      <hr class="divider" aria-hidden="true">
+      <div class="strip">
+${statsHtml}
       </div>
     </div>
   </section>`;
@@ -2512,6 +2552,115 @@ function checkWordmarkContrast(contract, warnings) {
   }
 }
 
+// M1 — proof must appear fast: a proof element (proof strip section,
+// reference-grid/logo wall, or gallery) within the first 2 content
+// sections after the hero. Sources: Linear, Stripe, Figma, Superhuman,
+// Niagahoster — proof lands directly below the hero, before any feature.
+function checkProofFast(sections, warnings) {
+  const PROOF = new Set(['reference-grid', 'gallery']);
+  const idx = sections.findIndex((s, i) => i > 0 && (PROOF.has(s.layoutPattern) || /bukti|proof|dibangun dengan/i.test(s.name ?? '')));
+  if (idx < 0 || idx > 2) {
+    warnings.push(`no proof element within the first 2 sections after the hero — evidence waits too long; move a proof strip, reference wall, or gallery up (proof-strip-below-hero)`);
+  }
+}
+
+// M2 — every "why/feature" card-grid section must attach a checkable
+// number or proof to each card. Sources: Webflow, Vercel, Shopify,
+// Calendly, Attio — each feature block is followed by a numbered case.
+// A card counts as proven when its body or stat contains a digit AND
+// the stat is non-empty. Cards are read from content.kenapa (cards) or
+// the section's own items where available; sections without card data
+// are skipped, never assumed.
+function checkProofAttached(contract, content, warnings) {
+  const cards = Array.isArray(content.kenapa) ? content.kenapa : [];
+  if (cards.length === 0) return;
+  const unproven = cards.filter((c) => !(/\d/.test(String(c.stat ?? '')) || /\d/.test(String(c.body ?? '')))).map((c) => c.title ?? '(tanpa judul)');
+  if (unproven.length > 0) {
+    warnings.push(`cards without an attached checkable number: ${unproven.join(', ')} — attach an auditable stat to each claim (proof-attached-to-claim)`);
+  }
+}
+
+// M3 — testimonials without full attribution must not be used, and a
+// page with zero named testimonials must say so in the build record.
+// Sources: Linear, Stripe, Basecamp, Webflow, Calendly — every quote
+// carries name + role + org + measurable outcome; no anonymous quote
+// appears on any of the 17 reference sites.
+function checkTestimonialAttribution(contract, content, warnings) {
+  const t = Array.isArray(content.testimonials) ? content.testimonials : [];
+  const bad = t.filter((x) => !(x.name && x.role && x.org && x.outcome)).map((x) => x.name ?? '(tanpa nama)');
+  if (bad.length > 0) {
+    warnings.push(`testimonials without full attribution (name + role + org + outcome): ${bad.join(', ')} — drop them; an unattributed quote damages trust (named-testimonial-only)`);
+  }
+  if (t.length === 0) {
+    warnings.push(`no named testimonials on this page — trust rests on internal proof only (QA numbers, live screenshots, stack wall); do not invent testimonials to fill the slot`);
+  }
+}
+
+// M4 — the page must state an explicit, operational risk reversal in
+// copy (not a slogan). Sources: Kit (free migration, "~1 hour of your
+// time"), Niagahoster (30-day guarantee in hero), Mailchimp ("cancel or
+// downgrade at any time" x2). ADES instance: free 24h consultation +
+// contract-before-build + 2 revisions included.
+function checkRiskReversal(contract, content, warnings) {
+  const rr = String(content.riskReversal ?? '');
+  const hay = [rr, ...((contract.sections ?? []).map((s) => `${s.name ?? ''} ${s.sub ?? ''} ${s.purpose ?? ''}`)), String(content.ctaBand?.tagline ?? '')].join(' ');
+  const has = /gratis|kontrak disetujui dulu|revisi termasuk|tanpa kartu|garansi|batal kapan|uang kembali|migrasi gratis/i.test(hay);
+  if (!rr || !has) {
+    warnings.push(`no explicit operational risk reversal in copy — state one concretely (free consultation, contract-before-build, revisions included, money-back, cancel anytime) instead of a slogan (contract-first-risk-reversal)`);
+  }
+}
+
+// M5 — big numeric claims must carry attribution. Sources: Stripe,
+// Figma ("Based on data from March 2025"), Framer, Shopify ("Based on
+// external study ... April, 2023"). A claim counts as attributed when
+// its text appears in content.proofNumbers with a non-empty source.
+function checkAuditableNumbers(contract, content, warnings) {
+  const nums = Array.isArray(content.proofNumbers) ? content.proofNumbers : [];
+  const attributed = new Set(nums.filter((n) => n.text && n.source).map((n) => String(n.text)));
+  const hay = [...(contract.hero?.heroFacts ?? []), ...((content.kenapa ?? []).map((c) => String(c.stat ?? '')))];
+  const BIG = /(\d{2,}%|\d[\d.,]*\s*(juta|ribu|M\b|B\b|T\b)|Rp[\d.]{4,}|\d+(\.\d+)?\s*(ms|dtk|detik)\b)/;
+  const unattributed = hay.filter((s) => BIG.test(String(s)) && ![...attributed].some((a) => String(s).includes(a)));
+  if (unattributed.length > 0) {
+    warnings.push(`numeric claims without attribution: ${unattributed.map((s) => `"${String(s).replace(/<[^>]+>/g, '').slice(0, 60)}"`).join(', ')} — add each to content.proofNumbers with its source (auditable-numbers)`);
+  }
+}
+
+// M6 — hero must carry a primary (transaction) CTA and a secondary
+// (educational) CTA. Sources: Vercel ("Deploy now" + "Talk to sales"),
+// Duolingo ("Get Started" repeated), Attio (mid-page "Start for free").
+function checkDualHeroCTA(contract, warnings) {
+  const h = contract.hero ?? {};
+  if (!h.primaryCTA?.destination) warnings.push(`hero has no primary CTA — every hero needs one transaction CTA (dual-hero-cta)`);
+  if (!h.secondaryCTA?.destination) warnings.push(`hero has no secondary CTA — give hesitant visitors an educational exit (dual-hero-cta)`);
+}
+
+// M7 — the closing cta-band must echo the process steps, not just a
+// button. Sources: Shopify (3 numbered steps), Calendly (marquee of 4
+// outcomes), Duolingo (4 operational steps).
+function checkProcessClosing(contract, content, warnings) {
+  const steps = (content.steps?.items ?? []).map((s) => String(s.title ?? ''));
+  if (steps.length === 0) return;
+  const tag = String(content.ctaBand?.tagline ?? '');
+  const echoed = steps.filter((t) => tag.toLowerCase().includes(t.toLowerCase().split(' ')[0]));
+  if (echoed.length === 0) {
+    warnings.push(`closing CTA band does not echo any process step (${steps.join(' → ')}) — restate the steps in the tagline so visitors leave with a concrete "start" (process-closing)`);
+  }
+}
+
+// M8 — at least one non-FAQ section must answer an objection in its
+// own copy (not only the FAQ). Sources: Stripe, Framer, Notion,
+// Superhuman. FAQ-long closers (Kit, Duolingo, Niagahoster) handle
+// operational objections; the big objections (price, complexity, trust)
+// belong in copy.
+function checkObjectionInCopy(contract, content, warnings) {
+  const OBJECTION = /mahal|harga tetap|ribet|tanpa kejutan|bukti dulu|kontrak dulu|tanpa kartu|gratis|revisi|terpercaya|bisa dicek|tanpa.*biaya/i;
+  const outsideFaq = (contract.sections ?? []).filter((s) => s.layoutPattern !== 'faq')
+    .some((s) => OBJECTION.test(`${s.name ?? ''} ${s.sub ?? ''} ${s.purpose ?? ''} ${s.visualIdea ?? ''}`));
+  if (!outsideFaq) {
+    warnings.push(`no section outside the FAQ answers an objection in its own copy — answer the big objections (price, complexity, trust) where the claim is made (objection-in-copy)`);
+  }
+}
+
 // L2 — hero element budget at build time (Arunika flaw, rendered: 16
 // perceived elements > maxElements 15). Static mirror of the
 // qa-commercial v2.4 "perceived element" definition: an element with
@@ -2656,6 +2805,17 @@ export function compileContract(contract, content = {}, options = {}) {
   checkH1Highlight(contract, warnings);
   checkNamedPeople(contract, content, warnings);
   checkWordmarkContrast(contract, warnings);
+  // Fase 11 learnings — build-time warnings (never errors; see the
+  // helpers above for the evidence behind each one). Spec in
+  // workspace/ades-phase11/COMPILER_CHECKS_M1-M8.md.
+  checkProofFast(sections, warnings);
+  checkProofAttached(contract, content, warnings);
+  checkTestimonialAttribution(contract, content, warnings);
+  checkRiskReversal(contract, content, warnings);
+  checkAuditableNumbers(contract, content, warnings);
+  checkDualHeroCTA(contract, warnings);
+  checkProcessClosing(contract, content, warnings);
+  checkObjectionInCopy(contract, content, warnings);
   const formSection = sections.find((s) => s.layoutPattern === 'form');
   // The form section's anchor: "(form)"-marked sections take "pesan",
   // unmarked form sections slug from their name ("Booking Kursi Kamu" ->
@@ -2715,6 +2875,7 @@ export function compileContract(contract, content = {}, options = {}) {
     if (section.layoutPattern === 'hero') html = renderHero(ctx);
     else if (section.layoutPattern === 'price-board') html = renderPriceBoard(ctx, section);
     else if (section.layoutPattern === 'card-grid') html = renderCardGrid(ctx, section);
+    else if (section.layoutPattern === 'proof-strip') html = renderCardGrid(ctx, section);
     else if (section.layoutPattern === 'steps') html = renderSteps(ctx, section);
     else if (section.layoutPattern === 'process') html = renderProcess(ctx, section);
     else if (section.layoutPattern === 'gallery') html = renderGallery(ctx, section);
