@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": "Tidak ada di data/repo-library.json sebelumnya — ditambahkan registry ini (Fase 6A)."
+  "notes": "Tidak ada di data/repo-library.json sebelumnya — ditambahkan registry ini (Fase 6A).",
+  "workflow": {
+    "step": "Step 3 — Write one direction",
+    "integration": "process",
+    "role": "Design handoff: token warna, spacing, layout disepakati dulu sebelum build.",
+    "contribution": "Alur desain-ke-kode (kesepakatan token sebelum build).",
+    "output": "Kesepakatan token sebelum build.",
+    "evidence": "TIDAK dieksekusi di repo — pola proses saja."
+  }
 }

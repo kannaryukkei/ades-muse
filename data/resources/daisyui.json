@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Token komponen ALTERNATIF (radius tombol, badge pill, tinggi tombol) — satu sistem per proyek.",
+    "contribution": "Token komponen yang konsisten (radius 10px, badge pill, tombol 3rem).",
+    "output": "Token komponen di CSS compiler.",
+    "evidence": "src/compiler/compile.mjs cssFor(). Jangan campur dengan shadcn-ui di satu situs (playbook §2.2)."
+  }
 }

@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": "Satu-satunya set ikon di Arunika (Tabler Icons sengaja tidak dipakai agar gaya ikon tidak campur)."
+  "notes": "Satu-satunya set ikon di Arunika (Tabler Icons sengaja tidak dipakai agar gaya ikon tidak campur).",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Satu-satunya set ikon di halaman (SVG, tanpa emoji).",
+    "contribution": "Gaya ikon seluruh halaman (gunting, jam, bintang, pin lokasi).",
+    "output": "Ikon inline SVG mengikuti gaya Lucide di halaman asli Arunika.",
+    "evidence": "GAP (Fase 7A): compiler TIDAK meng-emit ikon Lucide — satu-satunya SVG di output adalah ikon mata hand-drawn (eye-toggle). Tidak ada komponen ikon di compiler; Pilot 1 v3 adalah tempat menambahkannya."
+  }
 }

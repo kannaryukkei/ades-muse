@@ -8,9 +8,17 @@
   "licenseVerified": "2026-12-11",
   "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
   "kind": "tool",
-  "use": "Automated QA Pattern — pola verifikasi otomatis yang DIRANCANG untuk rilis berikutnya: skenario klik alur booking sampai tombol WhatsApp, cek tidak ada overflow menyamping di lebar HP, dan screenshot regresi visual antar-versi. Dicatat jujur sebagai pola yang direncanakan, BUKAN dijalankan live pada build ini — QA build ini tetap audit build dan probe perilaku.",
+  "use": "Rendered QA driver — pola verifikasi otomatis yang DIJALANKAN: scripts/qa-site.mjs + scripts/qa-commercial.mjs (rendered QA per viewport, interaksi live, screenshot), scripts/reference-inspector.mjs (Step 2), scripts/measure-motion-patterns.mjs — semua via chromium.launch().",
   "arunikaState": "pola QA (direncanakan)",
   "usedBy": [],
   "status": "verified",
-  "notes": "Direncanakan, bukan dijalankan — kontrak yang mendeklarasikannya wajib menyatakan use sebagai pola QA yang direncanakan, bukan yang sudah berjalan."
+  "notes": "KOREKSI Fase 7A atas kartu Arunika \"pola QA (direncanakan)\" dan notes Fase 6A \"Direncanakan, bukan dijalankan\": Playwright SUDAH dieksekusi di repo ini (qa-site, qa-commercial, reference-inspector, measure-motion-patterns). arunikaState dibiarkan apa adanya — itu bunyi kartu Arunika, bukan status kini.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "build-time",
+    "role": "Rendered QA driver: Chromium — overflow, console error, kontras render, screenshot, axe, interaksi live.",
+    "contribution": "Semua QA yang butuh render nyata (per-viewport, fungsional, audit).",
+    "output": "Hasil scripts/qa-site.mjs + scripts/qa-commercial.mjs + scripts/reference-inspector.mjs + scripts/measure-motion-patterns.mjs.",
+    "evidence": "scripts/qa-site.mjs:1184 (chromium.launch), scripts/qa-commercial.mjs:378, scripts/reference-inspector.mjs:342, scripts/measure-motion-patterns.mjs:13. DIEKSEKUSI — koreksi atas kartu Arunika \"direncanakan\"."
+  }
 }

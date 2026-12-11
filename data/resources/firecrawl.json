@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": "Repo PINDAH dari mendableai/firecrawl ke firecrawl/firecrawl — URL lama jangan dipakai lagi. AGPL-3.0: JANGAN salin kode core ke proyek klien; pakai metodenya atau API/MCP resminya saja."
+  "notes": "Repo PINDAH dari mendableai/firecrawl ke firecrawl/firecrawl — URL lama jangan dipakai lagi. AGPL-3.0: JANGAN salin kode core ke proyek klien; pakai metodenya atau API/MCP resminya saja.",
+  "workflow": {
+    "step": "Step 2 — Look at real websites",
+    "integration": "process",
+    "role": "Riset referensi: situs dibaca sebagai markdown bersih sebelum arah dipilih.",
+    "contribution": "Konten referensi yang bersih untuk analisis (bukan untuk disalin).",
+    "output": "Benchmark pack (Step 2).",
+    "evidence": "docs/ades-playbook.md §4 + §7 langkah 2. Optional aid — TIDAK dieksekusi di repo; yang dieksekusi adalah scripts/reference-inspector.mjs (Playwright). AGPL-3.0: jangan salin core."
+  }
 }

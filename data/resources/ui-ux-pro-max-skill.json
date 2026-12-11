@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 3 — Write one direction",
+    "integration": "process",
+    "role": "Input UX: token + pola (meter kelengkapan, status langkah terlihat, target sentuh ≥44px).",
+    "contribution": "Meter kelengkapan di ringkasan booking, status langkah, target sentuh.",
+    "output": "Meter booking + status langkah (renderForm) + touch target ≥44px di qa-site.",
+    "evidence": "docs/ades-playbook.md §4 (Inputs for direction: UI UX Pro Max — tokens)."
+  }
 }

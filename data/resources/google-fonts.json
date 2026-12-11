@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": "Pangkas Senja TIDAK dicantumkan di usedBy: kontraknya menyatakan Fraunces + Inter di type.families, tetapi file HTML v41-nya tidak memuat URL Google Fonts sama sekali (0 kecocokan fonts.googleapis) — jadi pemakaian font di Senja belum terverifikasi sebagai dependensi yang dimuat, hanya sebagai niat penamaan. Roda Pagi dan Pilot 1 memakai system-ui (tanpa font eksternal)."
+  "notes": "Pangkas Senja TIDAK dicantumkan di usedBy: kontraknya menyatakan Fraunces + Inter di type.families, tetapi file HTML v41-nya tidak memuat URL Google Fonts sama sekali (0 kecocokan fonts.googleapis) — jadi pemakaian font di Senja belum terverifikasi sebagai dependensi yang dimuat, hanya sebagai niat penamaan. Roda Pagi dan Pilot 1 memakai system-ui (tanpa font eksternal).",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "runtime",
+    "role": "Font families (Archivo, Archivo Narrow, Fraunces, Inter — OFL-1.1 per keluarga).",
+    "contribution": "Tipografi display + body sesuai kontrak (type.families).",
+    "output": "<link> fonts.googleapis di <head>, dari external.dependencies kontrak.",
+    "evidence": "src/compiler/compile.mjs externalDepsHead() — URL di-emit apa adanya, wajib dideklarasi di kontrak."
+  }
 }

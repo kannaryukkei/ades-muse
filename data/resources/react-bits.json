@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": "KOREKSI terhadap kartu Arunika dan data/repo-library.json: lisensi repo SUDAH terverifikasi 2026-12-11 — LICENSE.md berbunyi 'MIT + Commons Clause License Condition v1.0'. Commons Clause melarang penjualan software itu sendiri; pola yang ditulis ulang dari nol tetap sah, tetapi JANGAN salin kode react-bits verbatim ke produk yang dijual."
+  "notes": "KOREKSI terhadap kartu Arunika dan data/repo-library.json: lisensi repo SUDAH terverifikasi 2026-12-11 — LICENSE.md berbunyi 'MIT + Commons Clause License Condition v1.0'. Commons Clause melarang penjualan software itu sendiri; pola yang ditulis ulang dari nol tetap sah, tetapi JANGAN salin kode react-bits verbatim ke produk yang dijual.",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Spotlight card / press feedback — POLA saja (library React, tidak diimpor ke halaman statis).",
+    "contribution": "Cahaya spotlight mengikuti pointer di kartu + respons tekan tombol.",
+    "output": "Efek spotlight/press sebagai CSS/vanilla di kartu layanan.",
+    "evidence": "src/compiler/compile.mjs renderCardGrid(). Commons Clause: jangan salin verbatim ke produk untuk dijual."
+  }
 }

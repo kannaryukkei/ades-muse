@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 3 — Write one direction",
+    "integration": "process",
+    "role": "Art direction anti-template dari referensi.",
+    "contribution": "Satu-dua momen khas per halaman yang diambil dari subjeknya (bukan dekorasi generik).",
+    "output": "Direction spec + art-direction contract 8 slot.",
+    "evidence": "docs/ades-playbook.md §4 (Inputs for direction); docs/creative-governance/art-direction-contract.md."
+  }
 }

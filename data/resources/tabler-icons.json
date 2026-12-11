@@ -12,5 +12,13 @@
   "arunikaState": "alternatif, tidak dipakai",
   "usedBy": [],
   "status": "verified",
-  "notes": "Tercatat agar alternatifnya terdokumentasi; lisensi MIT terverifikasi, tetapi arunikaState menegaskan TIDAK dipakai. Kontrak yang mendeklarasikannya wajib menyatakan use yang jujur (cadangan, bukan dipakai) — compiler hanya merender use dari kontrak, bukan dari registry."
+  "notes": "Tercatat agar alternatifnya terdokumentasi; lisensi MIT terverifikasi, tetapi arunikaState menegaskan TIDAK dipakai. Kontrak yang mendeklarasikannya wajib menyatakan use yang jujur (cadangan, bukan dipakai) — compiler hanya merender use dari kontrak, bukan dari registry.",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Set ikon ALTERNATIF — cadangan bila Lucide tidak punya ikon yang dibutuhkan.",
+    "contribution": "Cadangan terdokumentasi; sengaja TIDAK dipakai bila Lucide sudah dipilih.",
+    "output": "Tidak ada output di halaman (satu set ikon per proyek).",
+    "evidence": "arunikaState: alternatif, tidak dipakai. Kontrak yang mendeklarasikannya wajib menyatakan use yang jujur (cadangan, bukan dipakai)."
+  }
 }

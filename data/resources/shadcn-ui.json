@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Pola komponen button / card / form yang rapi dan konsisten.",
+    "contribution": "Bentuk kartu layanan dan panel ringkasan booking.",
+    "output": "Kartu layanan + panel ringkasan booking (renderCardGrid, renderForm).",
+    "evidence": "src/compiler/compile.mjs renderCardGrid() + renderForm(). Satu sistem komponen per proyek — jangan campur dengan daisyUI (playbook §2.2)."
+  }
 }

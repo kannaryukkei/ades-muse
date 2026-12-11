@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": "Standar, bukan runtime library — tidak ada kode Lighthouse yang dimuat halaman."
+  "notes": "Standar, bukan runtime library — tidak ada kode Lighthouse yang dimuat halaman.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "standard",
+    "role": "Standar target kualitas: performa, aksesibilitas, praktik terbaik, SEO.",
+    "contribution": "Bar kualitas yang dituju handover/QA (meta description, struktur heading).",
+    "output": "Target di handover — BUKAN hasil run.",
+    "evidence": "TIDAK DIEKSEKUSI di repo: tidak ada run Lighthouse di scripts/ (grep 0 hasil). Standar saja, jangan diklaim sebagai audit."
+  }
 }

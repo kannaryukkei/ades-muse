@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": "Tidak ada di data/repo-library.json sebelumnya — ditambahkan registry ini (Fase 6A)."
+  "notes": "Tidak ada di data/repo-library.json sebelumnya — ditambahkan registry ini (Fase 6A).",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Satu micro-component terkurasi: live-availability stat pill.",
+    "contribution": "Pill \"Slot hari ini terbuka\" dengan titik berdenyut di ringkasan booking.",
+    "output": "Stat pill di ringkasan booking (renderForm summary).",
+    "evidence": "src/compiler/compile.mjs renderForm() — tepat SATU komponen, bukan galeri generik."
+  }
 }

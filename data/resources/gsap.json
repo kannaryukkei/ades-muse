@@ -16,5 +16,22 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": "Lisensi custom GreenSock (bukan OSI) — gratis untuk pemakaian standar, tetapi baca syaratnya di gsap.com/standard-license sebelum redistribusi komersial file vendor. File vendor sudah ada di repo: examples/roda-pagi/vendor/ dan examples/ades-landing-page/vendor/ (gsap.min.js + ScrollTrigger.min.js). Arunika memuatnya via CDN jsdelivr (dideklarasikan di external.dependencies kontraknya); Roda Pagi dan Pilot 1 memuat file lokal."
+  "notes": "Lisensi custom GreenSock (bukan OSI) — gratis untuk pemakaian standar, tetapi baca syaratnya di gsap.com/standard-license sebelum redistribusi komersial file vendor. File vendor sudah ada di repo: examples/roda-pagi/vendor/ dan examples/ades-landing-page/vendor/ (gsap.min.js + ScrollTrigger.min.js). Arunika memuatnya via CDN jsdelivr (dideklarasikan di external.dependencies kontraknya); Roda Pagi dan Pilot 1 memuat file lokal.",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "runtime",
+    "role": "Motion runtime: hero load-in, scroll reveals, parallax, pin/scrub.",
+    "contribution": "Semua motion GSAP di halaman (load-in, reveal, parallax, pin-scale wordmark).",
+    "output": "vendor/gsap.min.js + inline motion layer di <script> (motionScript).",
+    "evidence": "src/compiler/compile.mjs motionScript(); file vendor di artifacts record ini."
+  },
+  "artifacts": [
+    {
+      "kind": "js",
+      "file": "gsap.min.js",
+      "version": "3.12.5",
+      "cdn": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js",
+      "repoPath": "examples/roda-pagi/vendor/gsap.min.js"
+    }
+  ]
 }

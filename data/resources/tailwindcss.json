@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Design tokens (utility-first): warna, spacing, radius konsisten.",
+    "contribution": "Token warna/spacing/radius yang dipakai semua komponen halaman.",
+    "output": "Token di CSS compiler (cssFor), bukan Tailwind runtime.",
+    "evidence": "src/compiler/compile.mjs cssFor(); pola ini tidak memuat kode Tailwind."
+  }
 }

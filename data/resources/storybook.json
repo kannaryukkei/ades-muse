@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 7 — Handover",
+    "integration": "pattern",
+    "role": "Dokumentasi komponen: tiap komponen dengan nama, fungsi & state-nya.",
+    "contribution": "Katalog komponen untuk handover packet.",
+    "output": "Halaman katalog komponen internal (bentuk ringan Storybook untuk situs statis).",
+    "evidence": "docs/ades-playbook.md §6. Peran sekunder: Step 6 — Render and verify (repo-library)."
+  }
 }

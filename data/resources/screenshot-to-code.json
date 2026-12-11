@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 2 — Look at real websites",
+    "integration": "process",
+    "role": "Bedah screenshot referensi menjadi struktur layout, hierarki, dan komponen.",
+    "contribution": "Struktur visual referensi sebagai bahan analisis sebelum coding.",
+    "output": "Analisis referensi (Step 2).",
+    "evidence": "docs/ades-playbook.md §4 + §7 langkah 2. Optional aid — TIDAK dieksekusi di repo; binding copyright: jangan salin identitas referensi."
+  }
 }

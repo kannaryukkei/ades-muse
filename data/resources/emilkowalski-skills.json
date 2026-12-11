@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Prinsip micro-interaction: hanya transform & opacity, <300ms, ease-out/spring, stagger 80ms.",
+    "contribution": "Sistem gerak halaman yang rapi mengikuti prinsip animasi UI repo ini.",
+    "output": "Aturan gerak di CSS + motionScript.",
+    "evidence": "src/compiler/compile.mjs cssFor() + motionScript()."
+  }
 }

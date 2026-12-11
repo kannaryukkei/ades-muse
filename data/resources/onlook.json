@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": "Tidak ada di data/repo-library.json sebelumnya — ditambahkan registry ini (Fase 6A)."
+  "notes": "Tidak ada di data/repo-library.json sebelumnya — ditambahkan registry ini (Fase 6A).",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "process",
+    "role": "Visual edit review: cek hover, spacing, dan state langsung pada elemen sebelum rilis.",
+    "contribution": "Cara meninjau perubahan visual sebelum rilis.",
+    "output": "Review visual pra-rilis.",
+    "evidence": "TIDAK dieksekusi di repo — pola proses saja."
+  }
 }

@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": "Pola audit, bukan library yang diimpor."
+  "notes": "Pola audit, bukan library yang diimpor.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "process",
+    "role": "Anti-slop audit pass 1 atas render, melawan ban list.",
+    "contribution": "Kosakata desain anti-generik untuk audit & polish (hierarki, pengulangan template).",
+    "output": "Temuan audit + koreksi (maks 2 ronde), lalu convergence.",
+    "evidence": "docs/ades-playbook.md §5 (audit order: Impeccable → hallmark). Peran sekunder: Step 3 — design vocabulary (playbook §4 Inputs for direction)."
+  }
 }

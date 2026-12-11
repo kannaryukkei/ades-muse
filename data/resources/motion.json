@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Spring reveal & stagger easing (acuan feel, bukan runtime).",
+    "contribution": "Easing gaya spring + stagger reveal antar-kartu/section.",
+    "output": "Easing/durasi reveal di motionScript (stagger 80ms mengikuti emilkowalski).",
+    "evidence": "src/compiler/compile.mjs motionScript() — yang berjalan adalah GSAP/CSS, bukan library Motion."
+  }
 }

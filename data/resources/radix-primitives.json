@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Dasar aksesibilitas komponen interaktif (accordion FAQ, radio-group pilihan).",
+    "contribution": "Pola accordion FAQ dan radio-group layanan/barber/jam.",
+    "output": "FAQ <details> + option-grid radio di form booking.",
+    "evidence": "src/compiler/compile.mjs renderForm() (opt-grid) + renderGallery() (FAQ <details>)."
+  }
 }

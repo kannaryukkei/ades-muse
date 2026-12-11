@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Pola komponen animasi (marquee, border beam, dot pattern) ditulis ulang sebagai CSS murni.",
+    "contribution": "Marquee harga di bawah hero, border beam kartu Premium, tekstur dot-pattern.",
+    "output": "Marquee band (renderMarquee) + dot texture CSS.",
+    "evidence": "src/compiler/compile.mjs renderMarquee() — animasi CSS, pause on hover, mati di reduced motion."
+  }
 }

@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "process",
+    "role": "Anti-slop audit pass 2 (setelah Impeccable).",
+    "contribution": "Audit anti-template lanjutan atas render.",
+    "output": "Temuan audit + koreksi (grid \"Kenapa Arunika\" dibuat asimetris).",
+    "evidence": "docs/ades-playbook.md §5 (audit order: Impeccable → hallmark). Peran sekunder: Step 3 (repo-library mencatat Step 3)."
+  }
 }

@@ -14,5 +14,13 @@
     "arunika"
   ],
   "status": "verified",
-  "notes": ""
+  "notes": "",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pattern",
+    "role": "Scrollytelling: scroll sebagai timeline.",
+    "contribution": "Bagian proses sebagai timeline sticky dengan angka yang berganti.",
+    "output": "Sticky process (renderProcess + processScript, vanilla IntersectionObserver).",
+    "evidence": "src/compiler/compile.mjs renderProcess()/processScript() — komentar kode: \"No GSAP dependency\"."
+  }
 }
