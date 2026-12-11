@@ -1473,6 +1473,30 @@
       ],
       "type": "object"
     },
+    "resources": {
+      "description": "OPTIONAL (v2.7, Fase 6A): external resources this build declares from the resource registry (data/resources/) \u2014 GitHub repos, fonts, and tools whose licenses were verified and whose use on this site is stated honestly. The validator FAILS a contract that references a slug that does not exist in data/resources/ or whose record status is not \"verified\". The compiler renders declared resources as a plain-text \"Dibangun Dengan\" credit in the footer (no hyperlinks \u2014 credits are not loaded dependencies). Absent means the build declares no resources; existing contracts validate exactly as before.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "resource": {
+            "description": "Registry slug from data/resources/, e.g. \"tailwindcss\". Must exist in data/resources/. (Fase 6A)",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "use": {
+            "description": "What the resource does on THIS site, stated honestly (pattern only, loaded library, deliberately-not-used alternative, planned QA). The compiler renders this text, not the registry's. (Fase 6A)",
+            "minLength": 10,
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource",
+          "use"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
     "rhythm": {
       "additionalProperties": false,
       "description": "REQUIRED (v2.3): the mid-page jolt — one element that breaks the field rhythm (marquee, dark slab, or gallery), landing in the middle third of the sections. (v2.3, teardown §2)",
