@@ -38,5 +38,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Workflow Step 5 planned; staticSiteFit false (output raster). TIDAK ADA aset infografik di build mana pun — tidak terbukti ter-render.",
-  "roleReason": "Dipakai sebagai proses aset, bukan runtime; tanpa bukti render, tidak memegang tuas."
+  "roleReason": "Dipakai sebagai proses aset, bukan runtime; tanpa bukti render, tidak memegang tuas.",
+  "subLever": [
+    "other.infographic-asset"
+  ],
+  "subLeverReason": {
+    "other.infographic-asset": "PENASIHAT — sub-tuas baru Fase 10: memasangkan 1 dari 21 tipe layout dengan 1 dari 22 gaya visual jadi infografik raster; planned, belum ada asetnya di build mana pun."
+  }
 }
