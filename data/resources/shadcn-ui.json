@@ -22,5 +22,19 @@
     "contribution": "Bentuk kartu layanan dan panel ringkasan booking.",
     "output": "Kartu layanan + panel ringkasan booking (renderCardGrid, renderForm).",
     "evidence": "src/compiler/compile.mjs renderCardGrid() + renderForm(). Satu sistem komponen per proyek — jangan campur dengan daisyUI (playbook §2.2)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-07",
+    "lastRelease": "2026-12-04",
+    "stars": 130498,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/shadcn-ui/ui/blob/main/LICENSE",
+    "verdictReason": "Sangat aktif (komit 2026-12-07, rilis shadcn@4.24.1 2026-12-04), lisensi MIT terverifikasi, sangat matang - sebagai pola komponen."
+  },
+  "category": "Sistem komponen (pola)",
+  "champion": true,
+  "championReason": "paling matang/aktif (130.498 bintang, rilis 4.24.1 4 Des); dibangun di atas Radix — Radix cadangan sebagai lapisan primitif; daisyui cadangan token; react-bits skor 3 + Commons Clause (jangan salin verbatim)"
 }
