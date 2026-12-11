@@ -37,5 +37,7 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "HELD oleh playbook §8.2: tidak ada CLI untuk dibungkus; 'say less' berbenturan dengan bukti QA §5. Kategori Minimalisme KOSONG.",
-  "roleReason": "Pending/HELD — TIDAK BOLEH dipakai. Bukan pemain, bukan cadangan; kategori dibiarkan kosong, jangan paksakan juara."
+  "roleReason": "Pending/HELD — TIDAK BOLEH dipakai. Bukan pemain, bukan cadangan; kategori dibiarkan kosong, jangan paksakan juara.",
+  "subLever": [],
+  "subLeverReason": {}
 }
