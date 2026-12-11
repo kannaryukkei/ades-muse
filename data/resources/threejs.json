@@ -20,5 +20,19 @@
     "contribution": "Scene 3D khas sebagai signature element.",
     "output": "BELUM ADA — tidak ada renderer di compiler.",
     "evidence": "GAP (Fase 7A): pola ada, renderer + auto-vendor belum ada. Jangan klaim terintegrasi."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-10-30",
+    "stars": 120892,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/mrdoob/three.js/blob/dev/LICENSE",
+    "verdictReason": "Active, MIT verified, extremely mature; verified as a library, but its ADES role is planned-only, not integrated."
+  },
+  "category": "3D/WebGL",
+  "champion": true,
+  "championReason": "aktif (r187 30 Okt 2026), 120.892 bintang, MIT; OGL cadangan tapi nyaris mati suri (komit terakhir Apr 2025, skor 3) — renderer compiler untuk keduanya BELUM ADA, ini gap"
 }
