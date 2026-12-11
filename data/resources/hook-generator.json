@@ -38,5 +38,11 @@
   "lever": "copy",
   "role": "advisor",
   "leverEvidence": "Skill Step 3 planned; hook/headline untuk media sosial. Headline halaman berasal dari content; tidak ada emit.",
-  "roleReason": "Satu-satunya di kategori; skor 3 (repo kecil 4.919 bintang) — juara terlemah, pantau. Menasihati kata pembuka, bukan me-render."
+  "roleReason": "Satu-satunya di kategori; skor 3 (repo kecil 4.919 bintang) — juara terlemah, pantau. Menasihati kata pembuka, bukan me-render.",
+  "subLever": [
+    "copy.headline"
+  ],
+  "subLeverReason": {
+    "copy.headline": "PENASIHAT — 6 variasi hook per topik, formula dua baris dialihkan ke pembuka H1/CTA hero; Step 3 planned, belum dijalankan."
+  }
 }
