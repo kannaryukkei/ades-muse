@@ -22,5 +22,19 @@
     "contribution": "Konten referensi yang bersih untuk analisis (bukan untuk disalin).",
     "output": "Benchmark pack (Step 2).",
     "evidence": "docs/ades-playbook.md §4 + §7 langkah 2. Optional aid — TIDAK dieksekusi di repo; yang dieksekusi adalah scripts/reference-inspector.mjs (Playwright). AGPL-3.0: jangan salin core."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-06-19",
+    "stars": 219362,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/firecrawl/firecrawl/blob/main/LICENSE",
+    "verdictReason": "Sangat aktif dan AGPL-3.0 terverifikasi; pemakaian metode-saja ADES tepat mengingat copyleft-nya."
+  },
+  "category": "Riset web",
+  "champion": true,
+  "championReason": "satu-satunya scraper; AGPL-3.0 — pemakaian metode/API saja, JANGAN salin kode; browser-use cadangan (planned-only)"
 }
