@@ -34,5 +34,19 @@
     "contribution": "Pin hero/wordmark, scrub parallax, scroll-triggered reveals.",
     "output": "vendor/ScrollTrigger.min.js + gsap.registerPlugin(ScrollTrigger) di motion layer.",
     "evidence": "src/compiler/compile.mjs motionScript() + heroScript() (pin branch); file vendor di artifacts record ini."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-11-04",
+    "lastRelease": null,
+    "stars": 32134,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://raw.githubusercontent.com/greensock/GSAP/master/package.json",
+    "verdictReason": "Bagian dari repo GSAP yang aktif (komit/tag 3.15.1 2026-11-04), lisensi GreenSock terverifikasi dari package.json, ringan dan cocok via CDN - satu-satunya runtime batch ini."
+  },
+  "category": "Animasi scroll pin/scrub",
+  "champion": true,
+  "championReason": "satu-satunya runtime pin/scrub situs statis (43.380 B); scroll-craft hanya pola"
 }
