@@ -34,5 +34,9 @@
   },
   "category": "Infografik",
   "champion": true,
-  "championReason": "satu-satunya di kategori; staticSiteFit false (output raster) — dipakai sebagai proses aset, bukan runtime"
+  "championReason": "satu-satunya di kategori; staticSiteFit false (output raster) — dipakai sebagai proses aset, bukan runtime",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Workflow Step 5 planned; staticSiteFit false (output raster). TIDAK ADA aset infografik di build mana pun — tidak terbukti ter-render.",
+  "roleReason": "Dipakai sebagai proses aset, bukan runtime; tanpa bukti render, tidak memegang tuas."
 }
