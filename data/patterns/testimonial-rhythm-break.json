@@ -1,0 +1,14 @@
+{
+  "name": "testimonial-rhythm-break",
+  "what": "Testimoni disebar sebagai jeda ritme di antara blok fitur, bukan dikumpulkan di satu blok.",
+  "sourceSite": "Linear (linear.app), Stripe (stripe.com), Superhuman (superhuman.com) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Linear: 2 kutipan di tengah fitur + 3 di penutup. Stripe: 3 lapis bukti (angka, studi kasus, kutipan). Superhuman: 1 kutipan di tengah halaman setelah fitur pertama. Ritme: fitur-bukti-fitur-bukti.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat halaman panjang dan bukti yang ada sedikit — sebar, jangan tumpuk; satu kutipan yang ditempatkan baik mengalahkan lima kutipan yang dikumpulkan.",
+  "whenNotToUse": "Jangan memakai pola ini bila tidak ada testimoni bernama sama sekali — jangan mengarang kutipan untuk mengisi jeda; pakai bukti internal (angka QA, screenshot live) sebagai jeda.",
+  "requiresResources": []
+}
