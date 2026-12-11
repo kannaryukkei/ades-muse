@@ -40,5 +40,11 @@
   "lever": "motion",
   "role": "advisor",
   "leverEvidence": "Prinsip micro-interaction (transform & opacity only, <300ms, ease-out/spring, stagger) menjadi nilai di CSS + motionScript (compile.mjs:966 stagger, :1002 ease power3.out); tanpa runtime sendiri.",
-  "roleReason": "Kalah tuas motion dari GSAP (runtime yang mengeksekusi). Perannya menasihati nilai timing, bukan me-render — tidak bisa menggantikan GSAP."
+  "roleReason": "Kalah tuas motion dari GSAP (runtime yang mengeksekusi). Perannya menasihati nilai timing, bukan me-render — tidak bisa menggantikan GSAP.",
+  "subLever": [
+    "motion.micro-interaction"
+  ],
+  "subLeverReason": {
+    "motion.micro-interaction": "PENASIHAT — prinsip micro-interaction (hanya transform & opacity, <300ms) jadi nilai di CSS + motionScript; tanpa runtime sendiri."
+  }
 }
