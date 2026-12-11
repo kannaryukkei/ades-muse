@@ -37,5 +37,9 @@
   },
   "category": "Font",
   "champion": true,
-  "championReason": "skor 5, OFL-1.1 per keluarga; satu-satunya sumber font"
+  "championReason": "skor 5, OFL-1.1 per keluarga; satu-satunya sumber font",
+  "lever": "tipografi",
+  "role": "player",
+  "leverEvidence": "<link> fonts.googleapis.com/css2?family=Space+Grotesk + Inter di examples/ades-landing-page/index.html; compiler mengimplikasikan google-fonts src/compiler/compile.mjs:2077-2085; three-gear-type-system requiresResources google-fonts.",
+  "roleReason": "Skor 5, OFL-1.1 per keluarga; satu-satunya sumber font."
 }
