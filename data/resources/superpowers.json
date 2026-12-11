@@ -38,5 +38,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Metodologi build Step 5 process (contract-first + TDD); planned, bukan run; mengatur cara kerja, bukan render.",
-  "roleReason": "Skor 5, 336.338 bintang, v7.0.2; metodologi, bukan renderer."
+  "roleReason": "Skor 5, 336.338 bintang, v7.0.2; metodologi, bukan renderer.",
+  "subLever": [
+    "other.workflow-method"
+  ],
+  "subLeverReason": {
+    "other.workflow-method": "PENASIHAT — metodologi build Step 5: contract-first + TDD + hypothesis-driven debug; mengatur cara kerja, bukan render."
+  }
 }
