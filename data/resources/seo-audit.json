@@ -38,5 +38,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Skill Step 6 planned; audit SEO sebagai QA pasca-render. Meta/SEO <head> halaman bukan hasil emit skill ini — tidak terbukti.",
-  "roleReason": "Audit (pas dengan QA ADES), bukan generator; menilai halaman, bukan mengubah render."
+  "roleReason": "Audit (pas dengan QA ADES), bukan generator; menilai halaman, bukan mengubah render.",
+  "subLever": [
+    "qa.seo-audit"
+  ],
+  "subLeverReason": {
+    "qa.seo-audit": "PENASIHAT — sub-tuas baru Fase 10: audit SEO teknis/on-page (meta, schema, crawlability) jadi daftar perbaikan terprioritas; Step 6 planned."
+  }
 }
