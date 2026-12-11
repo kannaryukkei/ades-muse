@@ -1,0 +1,18 @@
+{
+  "name": "lighthouse",
+  "displayName": "Lighthouse",
+  "repo": "GoogleChrome/lighthouse",
+  "url": "https://github.com/GoogleChrome/lighthouse",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/GoogleChrome/lighthouse/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "audit-standard",
+  "use": "Quality Checklist — standar target kualitas halaman: performa, aksesibilitas, praktik terbaik, dan SEO — termasuk meta description dan struktur heading yang benar.",
+  "arunikaState": "standar QA",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": "Standar, bukan runtime library — tidak ada kode Lighthouse yang dimuat halaman."
+}
