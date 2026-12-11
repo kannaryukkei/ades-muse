@@ -22,11 +22,19 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GOLDEN_CONTRACT = join(ROOT, 'examples', 'roda-pagi', 'visual-contract.json');
 const GOLDEN_BRIEF = join(ROOT, 'examples', 'roda-pagi', 'brief.json');
 const GOLDEN_CONTENT = join(ROOT, 'examples', 'roda-pagi', 'content.json');
+const SENJA_CONTRACT = join(ROOT, 'examples', 'pangkas-senja', 'visual-contract.json');
+const SENJA_CONTENT = join(ROOT, 'examples', 'pangkas-senja', 'content.json');
+const ARUNIKA_CONTRACT = join(ROOT, 'examples', 'arunika', 'visual-contract.json');
+const ARUNIKA_CONTENT = join(ROOT, 'examples', 'arunika', 'content.json');
 const CLI = join(ROOT, 'bin', 'ades.mjs');
 
 const goldenContract = JSON.parse(readFileSync(GOLDEN_CONTRACT, 'utf8'));
 const goldenBrief = JSON.parse(readFileSync(GOLDEN_BRIEF, 'utf8'));
 const goldenContent = JSON.parse(readFileSync(GOLDEN_CONTENT, 'utf8'));
+const senjaContract = JSON.parse(readFileSync(SENJA_CONTRACT, 'utf8'));
+const senjaContent = JSON.parse(readFileSync(SENJA_CONTENT, 'utf8'));
+const arunikaContract = JSON.parse(readFileSync(ARUNIKA_CONTRACT, 'utf8'));
+const arunikaContent = JSON.parse(readFileSync(ARUNIKA_CONTENT, 'utf8'));
 
 function countReveals(html) {
   return (html.match(/class="[^"]*\breveal\b[^"]*"/g) ?? []).length;
@@ -41,13 +49,20 @@ test('contrast: WCAG ratios match the recomputed values in the contract', () => 
   assert.equal(contrastRatio('#zzzzzz', '#000000'), null);
 });
 
-test('sectionId maps the starter section names to the golden anchors', () => {
-  assert.equal(sectionId('Layanan & Harga'), 'layanan');
-  assert.equal(sectionId('Cara Booking'), 'cara');
-  assert.equal(sectionId('Di Dalam Bengkel'), 'bengkel');
-  assert.equal(sectionId('Jam & Lokasi'), 'jam');
-  assert.equal(sectionId('Booking (form)'), 'pesan');
+test('sectionId is the full slug of the section name (Fase 6B: no Roda Pagi mapping)', () => {
+  assert.equal(sectionId('Layanan & Harga'), 'layanan-harga');
+  assert.equal(sectionId('Cara Booking'), 'cara-booking');
+  assert.equal(sectionId('Di Dalam Bengkel'), 'di-dalam-bengkel');
+  assert.equal(sectionId('Jam & Lokasi'), 'jam-lokasi');
+  assert.equal(sectionId('Galeri Hasil Potongan'), 'galeri-hasil-potongan');
+  assert.equal(sectionId('Kata Pelanggan'), 'kata-pelanggan');
+  assert.equal(sectionId('Dibangun Dengan'), 'dibangun-dengan');
   assert.equal(sectionId('Footer'), 'footer');
+  // The "(form)" marker in the name is the only form exception.
+  assert.equal(sectionId('Booking (form)'), 'pesan');
+  assert.equal(sectionId({ name: 'Booking (form)', layoutPattern: 'form' }), 'pesan');
+  // A form section WITHOUT the marker slugs from its name.
+  assert.equal(sectionId({ name: 'Booking Kursi Kamu', layoutPattern: 'form' }), 'booking-kursi-kamu');
 });
 
 test('validateContract: golden contract passes structural validation (Fase 4A)', () => {
@@ -216,8 +231,8 @@ test('CLI: build --validate passes the golden contract when vendor + photo asset
   assert.equal(res.status, 0, res.stdout + res.stderr);
   assert.ok(existsSync(join(out, 'index.html')));
   assert.ok(existsSync(join(out, 'visual-contract.json')));
-  assert.match(res.stdout, /142\/142 checks passed/);
-  assert.match(res.stdout, /394\/394 repo-validator checks passed/);
+  assert.match(res.stdout, /143\/143 checks passed/);
+  assert.match(res.stdout, /395\/395 repo-validator checks passed/);
 });
 
 test('CLI: build without --validate generates a scaffold and reports its limits', () => {
@@ -230,4 +245,184 @@ test('CLI: build without --validate generates a scaffold and reports its limits'
   assert.ok(existsSync(join(out, 'visual-contract.json')));
   assert.match(res.stdout, /\.reveal elements: 21\/21/);
   assert.match(res.stdout, /signal elements emitted: 6/);
+});
+
+// ---------------------------------------------------------- Fase 6B ---
+
+test('validateContract: Senja + Arunika contracts pass structural validation (Fase 6B)', () => {
+  // No contractDir: asset-existence checks need the photos staged, which
+  // the repo validator covers; the structural suite is what this checks.
+  for (const [label, contract] of [['Senja', senjaContract], ['Arunika', arunikaContract]]) {
+    const result = validateContract(contract, { patternsDir: join(ROOT, 'data', 'patterns') });
+    assert.equal(result.ok, true, `${label}: expected 0 failures, got: ${JSON.stringify(result.failures, null, 2)}`);
+  }
+});
+
+test('compileContract: Senja renders every section with a dedicated renderer (Fase 6B)', () => {
+  const { html, report } = compileContract(senjaContract, senjaContent);
+  assert.equal(report.placeholders.length, 0, `unexpected TODO placeholders: ${report.placeholders.join('; ')}`);
+  assert.equal(report.revealUsed, 0);
+  assert.equal(report.revealDeclared, 0);
+  assert.doesNotMatch(html, /no dedicated renderer yet/, 'every Senja section must have a renderer');
+  assert.doesNotMatch(html, /TODO:/);
+  // Monument wordmark + annotated hero photo.
+  assert.match(html, /class="hero-wordmark"[^>]*>SENJA</);
+  assert.match(html, /id="anno-toggle"/);
+  assert.match(html, /01 \/ Fade · sisi pendek/);
+  assert.match(html, /02 \/ Garis rambut · lurus/);
+  assert.match(html, /class="visually-hidden"/);
+  // Barber cards, photo-less process, CTA band.
+  assert.match(html, /Pilih orangnya\./);
+  assert.match(html, /Pilih Bimo/);
+  assert.match(html, /Potong hari ini\?/);
+  assert.match(html, /class="process-list"/);
+  assert.doesNotMatch(html, /class="process-sticky"/);
+  // Generic booking form: barber picker, time slots, live summary.
+  assert.match(html, /name="barber"/);
+  assert.match(html, /name="jam"/);
+  assert.match(html, /id="summary"/);
+  assert.match(html, /id="meter-label"/);
+  assert.match(html, /Siapa saja/);
+  assert.doesNotMatch(html, /submit wa/, 'Senja has no WhatsApp number — no WA handoff');
+});
+
+test('compileContract: Arunika renders dark + marquee + sticky process + WA handoff (Fase 6B)', () => {
+  const { html, report } = compileContract(arunikaContract, arunikaContent);
+  assert.equal(report.placeholders.length, 0, `unexpected TODO placeholders: ${report.placeholders.join('; ')}`);
+  assert.equal(report.revealUsed, 62);
+  assert.equal(report.revealDeclared, 62);
+  assert.equal(countReveals(html), 62);
+  assert.doesNotMatch(html, /no dedicated renderer yet/, 'every Arunika section must have a renderer');
+  assert.doesNotMatch(html, /TODO:/);
+  // Dark theme: semantic vars, never a light-paper page.
+  assert.match(html, /--c-bg:#141311/);
+  assert.match(html, /--c-text:#F3EFE6/);
+  assert.match(html, /--c-signal:#E8A33D/);
+  assert.match(html, /--c-wa:#22C064/);
+  assert.doesNotMatch(html, /background:var\(--paper\)/);
+  // H1: only the LAST line is amber; line 2 is plain.
+  assert.match(html, /<span class="line hl">Harga jelas\.<\/span>/);
+  assert.match(html, /<span class="line">Tanpa antre\.<\/span>/);
+  assert.match(html, /<span class="line lead">Potong rapi\.<\/span>/);
+  // Marquee handoff, service cards + dim-note, lead rule card, sticky process.
+  assert.match(html, /class="marquee"/);
+  assert.match(html, /Tanpa Antre/);
+  assert.match(html, /Paling Laris/);
+  assert.match(html, /class="dim-note/);
+  assert.match(html, /Rentang harga layanan/);
+  assert.match(html, /0 antrean untuk pelanggan booking/);
+  assert.match(html, /class="process-sticky"/);
+  assert.match(html, /Langkah yang sedang kamu baca/);
+  // Testimonials, reference wall, CTA band, WA form.
+  assert.match(html, /Rizky Pratama/);
+  assert.match(html, /Tailwind CSS/);
+  assert.match(html, /scroll-world/);
+  assert.match(html, /Booking Sekarang/);
+  assert.match(html, /class="submit wa"/);
+  assert.match(html, /wa\.me\/6281288881234/);
+  assert.match(html, /Kursi selalu siap di jam booking/);
+  // Form section id follows the new slug, and every nav href resolves.
+  assert.match(html, /id="booking-kursi-kamu"/);
+  for (const n of arunikaContent.nav) {
+    assert.ok(html.includes(`id="${n.href.slice(1)}"`) || n.href === '#faq', `nav href ${n.href} must resolve to a section id`);
+  }
+});
+
+test('compileContract: signal list is computed, not hardcoded (Fase 6B)', () => {
+  const { report: senja } = compileContract(senjaContract, senjaContent);
+  assert.deepEqual(senja.signalEmitted, ['header a.cta', 'hero a.cta', 'button.submit', 'span.status', '.timetable .closed .day', 'h1 .line.hl']);
+  const { report: arunika } = compileContract(arunikaContract, arunikaContent);
+  assert.ok(!arunika.signalEmitted.includes('.timetable .closed .day'), 'Arunika never closes — no closed-day marker is emitted');
+  assert.equal(arunika.signalEmitted.length, 5);
+});
+
+// ------------------------------------------------- Fase 6B round 3 ---
+
+test('compileContract round 3: barber photos + pick links preselect the form (Fase 6B)', () => {
+  const { html } = compileContract(senjaContract, senjaContent);
+  // One photo per barber, from the content pack (asset + verbatim alt).
+  for (const [file, alt] of [
+    ['assets/barber-bimo.jpg', 'Marcelo Verfe'],
+    ['assets/barber-arka.jpg', 'ali rezaei'],
+    ['assets/barber-dimas.jpg', 'alexandre saraiva carniato'],
+  ]) {
+    assert.match(html, new RegExp(`<img class="card-photo" src="${file}" alt="[^"]*${alt}`));
+  }
+  assert.match(html, /width="900" height="1125"/, 'photo dims come from the contract imagery entry');
+  // Pick links are real buttons with the data the form script reads.
+  assert.match(html, /<a class="pick btn" href="#pesan" data-pick-barber="Bimo">Pilih Bimo<\/a>/);
+  assert.match(html, /document\.addEventListener\("click", function \(ev\)/);
+  assert.match(html, /a\[data-pick-service\], a\[data-pick-barber\]/);
+  // Service-card pick links: Arunika's Layanan is a card-grid (Senja's
+  // is a price-board, which has no per-row pick links by design).
+  const { html: arunikaHtml } = compileContract(arunikaContract, arunikaContent);
+  assert.match(arunikaHtml, /<a class="pick btn" href="#booking-kursi-kamu" data-pick-service="Regular Cut">Pilih layanan ini<\/a>/);
+});
+
+test('compileContract round 3: live summary is outside the <form> in a sticky dark aside (Fase 6B)', () => {
+  for (const [label, contract, content] of [['Senja', senjaContract, senjaContent], ['Arunika', arunikaContract, arunikaContent]]) {
+    const { html } = compileContract(contract, content);
+    const formBlock = html.match(/<form class="booking[^>]*>[\s\S]*?<\/form>/)[0];
+    assert.ok(!formBlock.includes('id="summary"'), `${label}: the summary must not sit inside the form (qa-site reads it as a confirmation)`);
+    assert.match(html, /<div class="order-grid generic">/, `${label}: generic grid, form left + aside right`);
+    assert.match(html, /<aside class="order-aside" aria-label="Ringkasan booking">/);
+    assert.match(html, /<div class="summary summary-dark[^"]*" id="summary"/);
+    // Mobile: the aside comes first so the summary sits above the submit.
+    assert.match(html, /\.order-grid\.generic\{display:flex;flex-direction:column\}/);
+    assert.match(html, /\.order-grid\.generic \.order-aside\{order:-1;position:static\}/);
+  }
+});
+
+test('compileContract round 3: on-dark contrast vars pass 4.5:1 on the dark surfaces (Fase 6B)', () => {
+  for (const [label, contract, content, darkBg] of [
+    ['Senja', senjaContract, senjaContent, '#26160E'],
+    ['Arunika', arunikaContract, arunikaContent, '#141311'],
+    ['Roda', goldenContract, goldenContent, '#1E2A2E'],
+  ]) {
+    const { html } = compileContract(contract, content);
+    const varOf = (name) => (html.match(new RegExp(`--${name}:([^;]+);`)) ?? [])[1];
+    for (const name of ['c-muted-on-dark', 'c-signal-on-dark', 'c-signal-on-surface']) {
+      const v = varOf(name);
+      assert.ok(v, `${label}: --${name} must be emitted`);
+      assert.ok(contrastRatio(v, darkBg) >= 4.5, `${label}: --${name} ${v} on ${darkBg} is ${contrastRatio(v, darkBg)} (< 4.5)`);
+    }
+    // Roda / Arunika already passed: their vars are the tokens unchanged.
+    if (label === 'Roda') assert.equal(varOf('c-signal-on-dark'), '#FF7A2F');
+    if (label === 'Arunika') assert.equal(varOf('c-signal-on-dark'), '#E8A33D');
+  }
+  // The H1 action line and the closed day use the on-dark variants.
+  const { html: senjaHtml } = compileContract(senjaContract, senjaContent);
+  assert.match(senjaHtml, /\.hero h1 \.hl\{color:var\(--c-signal-on-dark\)\}/);
+  assert.match(senjaHtml, /\.timetable \.closed \.day\{color:var\(--c-signal-on-surface\)\}/);
+  // CTA band is a dark section: it carries on-dark so its kicker + sub
+  // render in paper, not steel-on-espresso (2.26:1).
+  assert.match(senjaHtml, /<section class="cta-band on-dark"/);
+});
+
+test('compileContract round 3: layout fixes — FAQ box, pin type, process rail, dividers, Kunjungi (Fase 6B)', () => {
+  const { html: senjaHtml } = compileContract(senjaContract, senjaContent);
+  assert.match(senjaHtml, /\.faq details:not\(\[open\]\) p\{display:none\}/, 'closed-details answer must not keep a layout box');
+  assert.match(senjaHtml, /\.visually-hidden\{[^}]*line-height:0/, 'hidden H1 spans must not overlay the wordmark');
+  assert.match(senjaHtml, /pinType: 'transform'/, 'transform pin, not fixed-position pin (CLS 0.4735)');
+  assert.match(senjaHtml, /<div class="process-rail divider" aria-hidden="true"><\/div>/, 'non-sticky process gets the divider rail');
+  assert.match(senjaHtml, /header\.site \.wrap\{display:flex;flex-wrap:wrap/, 'header wraps at 320px');
+  const { html: arunikaHtml } = compileContract(arunikaContract, arunikaContent);
+  // Sticky process: the section head lives inside the pin column, and the
+  // caption is a badge (the section's 4th component kind).
+  assert.match(arunikaHtml, /<div class="process-pin">\s*<div class="section-head/, 'head moves into the pin');
+  assert.match(arunikaHtml, /<p class="process-now badge">Langkah yang sedang kamu baca<\/p>/);
+  assert.match(arunikaHtml, /<div class="process-track divider" aria-hidden="true">/, 'pin rail is the section divider kind (min 4)');
+  // Card-grid + gallery dividers (v2.3 kinds).
+  assert.match(arunikaHtml, /<hr class="divider" aria-hidden="true">\s*<div class="cards">/);
+  assert.match(arunikaHtml, /<hr class="divider" aria-hidden="true">\s*<p>/, 'gallery divider sits under the section head');
+  // Kunjungi: timetable + maps + contact share the left column, the
+  // address column holds label + big + note only.
+  const wrapIdx = arunikaHtml.indexOf('class="timetable-wrap"');
+  const mapsIdx = arunikaHtml.indexOf('class="maps-link"');
+  const addrIdx = arunikaHtml.indexOf('class="address');
+  assert.ok(wrapIdx > 0 && wrapIdx < mapsIdx && mapsIdx < addrIdx, 'maps link must sit in the timetable column, before the address column');
+  assert.match(arunikaHtml, /\.dim-note\{display:flex;flex-wrap:wrap/, 'dim-note wraps at 390px');
+  // WA submit also shows the confirm panel (the open-day control needs it).
+  assert.match(arunikaHtml, /id="confirmTitle"/);
+  assert.match(arunikaHtml, /Booking siap — buka WhatsApp/);
 });
