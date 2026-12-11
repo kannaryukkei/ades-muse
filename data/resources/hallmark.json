@@ -1,0 +1,18 @@
+{
+  "name": "hallmark",
+  "displayName": "hallmark",
+  "repo": "Nutlope/hallmark",
+  "url": "https://github.com/Nutlope/hallmark",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/Nutlope/hallmark/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "audit-pattern",
+  "use": "Anti-Slop Audit (Putaran 2) — audit anti-template lanjutan setelah Impeccable. Hasilnya di halaman ini: grid 'Kenapa Arunika' yang tadinya empat kartu ikon seragam dibuat asimetris — kartu pertama melebar selebar baris dengan stat konkret '0 antrean' — dan copy generik diganti detail operasional yang spesifik (durasi per layanan, nama barber per spesialisasi). Identitas charcoal + amber khas Arunika dipertahankan. Pola audit, bukan library yang diimpor.",
+  "arunikaState": "pola audit",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": ""
+}
