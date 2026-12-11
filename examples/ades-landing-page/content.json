@@ -1,5 +1,5 @@
 {
-  "_meta": "Content pack v4 REBUILD — reviewed 2026-12-12 (Pilot 1 v4): H1 teks terlihat (bukan wordmark), harga di depan, satu adegan 3D three.js, ikon Lucide di delapan kartu Dibangun Dengan, pin-scale dihapus; fakta hanya dari brief; tidak ada yang dikarang.",
+  "_meta": "Content pack v5 — reviewed 2026-12-12 (Pilot 1 v5, Fase 10): urutan section HyperUI (dinding kedua, harga kelima), galeri bukti PhotoSwipe + device-mockup Flowbite, skala tipe fluid Open Props, FAQ section sendiri, empat belas pemain; fakta hanya dari brief; tidak ada yang dikarang.",
   "business": {
     "name": "ADES",
     "shortName": "ADES",
@@ -11,24 +11,24 @@
   "metaDescription": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Contoh nyata: Roda Pagi.",
   "nav": [
     {
-      "label": "Layanan",
-      "href": "#layanan-harga"
-    },
-    {
-      "label": "Cara Kerja",
-      "href": "#cara-kerja"
-    },
-    {
-      "label": "Contoh Nyata",
-      "href": "#contoh-nyata"
+      "label": "Dibangun Dengan",
+      "href": "#dibangun-dengan"
     },
     {
       "label": "Kenapa ADES",
       "href": "#kenapa-ades"
     },
     {
-      "label": "Dibangun Dengan",
-      "href": "#dibangun-dengan"
+      "label": "Cara Kerja",
+      "href": "#cara-kerja"
+    },
+    {
+      "label": "Layanan & Harga",
+      "href": "#layanan-harga"
+    },
+    {
+      "label": "Contoh Nyata",
+      "href": "#contoh-nyata"
     },
     {
       "label": "Jam & Lokasi",
@@ -52,7 +52,8 @@
     "Contoh Nyata": "Buktinya, bukan janjinya.",
     "Jam & Lokasi": "Konsultasi 24 jam, setiap hari.",
     "Siap Pesan?": "Siap pesan paket starter?",
-    "Dibangun Dengan": "Delapan pemain, semuanya jalan di halaman ini."
+    "Dibangun Dengan": "Empat belas pemain.",
+    "FAQ": "Yang perlu kamu tahu."
   },
   "services": {
     "groups": [
@@ -96,8 +97,6 @@
   },
   "gallery": {
     "intro": "Roda Pagi dibangun dengan ADES, live di GitHub Pages — satu contoh internal, bukan portofolio, bukan klien.",
-    "title": "Yang perlu kamu tahu.",
-    "lede": "Jawaban singkat tentang harga dan cara pesan.",
     "figures": [
       "assets/roda-pagi-desktop.png",
       "assets/roda-pagi-mobile.png",
@@ -173,7 +172,7 @@
         ]
       }
     ],
-    "credits": "<p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai delapan pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, dan three.js. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>"
+    "credits": "<p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai empat belas pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, dan web-vitals. HyperUI/Flowbite/Open Props dipakai sebagai pola yang diterjemahkan ke CSS vanilla (bukan runtime); web-vitals + Playwright hanya jalan saat QA, bukan di halaman. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>"
   },
   "timezone": "Asia/Jakarta",
   "strip": "Dibangun dengan ADES — brief → kontrak → build → QA",
@@ -211,14 +210,14 @@
   },
   "referenceRepos": [
     {
-      "component": "Motion — load-in, reveals, scrub parallax foto hero",
+      "component": "Motion — load-in, reveal, parallax foto hero",
       "name": "GSAP",
       "state": "dipakai langsung",
       "url": "https://github.com/greensock/GSAP",
       "icon": "zap"
     },
     {
-      "component": "Scrub parallax, sinkron dengan Lenis (tanpa pin di v4)",
+      "component": "Scrub parallax foto hero (tanpa pin)",
       "name": "ScrollTrigger",
       "state": "dipakai langsung",
       "url": "https://github.com/greensock/GSAP",
@@ -232,39 +231,85 @@
       "icon": "move"
     },
     {
-      "component": "Ikon — delapan ikon SVG inline di kartu ini",
+      "component": "Ikon SVG inline di kartu ini",
       "name": "Lucide",
       "state": "dipakai langsung",
       "url": "https://github.com/lucide-icons/lucide",
       "icon": "pen"
     },
     {
-      "component": "Tipografi — Space Grotesk (display) + Inter (body)",
+      "component": "Tipografi — Space Grotesk + Inter",
       "name": "Google Fonts",
       "state": "dipakai langsung",
       "url": "https://github.com/google/fonts",
       "icon": "type"
     },
     {
-      "component": "Pola komponen — kartu layanan + kartu aturan",
+      "component": "Pola kartu layanan + kartu aturan",
       "name": "shadcn-ui",
       "state": "dipakai langsung",
       "url": "https://github.com/shadcn-ui/ui",
       "icon": "layout-grid"
     },
     {
-      "component": "Efek — marquee band harga/janji di bawah hero",
+      "component": "Efek — marquee band di bawah hero",
       "name": "magic-ui",
       "state": "dipakai langsung",
       "url": "https://github.com/magicuidesign/magicui",
       "icon": "sparkles"
     },
     {
-      "component": "Adegan 3D — satu torus knot berputar + fallback statis",
+      "component": "Adegan 3D — torus knot + fallback",
       "name": "three.js",
       "state": "dipakai langsung",
       "url": "https://github.com/mrdoob/three.js",
       "icon": "globe"
+    },
+    {
+      "component": "Pola urutan section template SaaS",
+      "name": "HyperUI",
+      "state": "pola diterjemahkan",
+      "url": "https://github.com/markmead/hyperui",
+      "icon": "book-open"
+    },
+    {
+      "component": "Pola mockup laptop/phone + jumbotron",
+      "name": "Flowbite",
+      "state": "pola diterjemahkan",
+      "url": "https://github.com/themesberg/flowbite",
+      "icon": "image"
+    },
+    {
+      "component": "Lightbox galeri — klik, gambar penuh",
+      "name": "PhotoSwipe",
+      "state": "dipakai langsung",
+      "url": "https://github.com/dimsemenov/photoswipe",
+      "icon": "eye"
+    },
+    {
+      "component": "Skala tipe fluid — H1/H2",
+      "name": "Open Props",
+      "state": "token disalin",
+      "url": "https://github.com/argyleink/open-props",
+      "icon": "scale"
+    },
+    {
+      "component": "QA performa — LCP/CLS/INP build nyata",
+      "name": "web-vitals",
+      "state": "QA saja",
+      "url": "https://github.com/GoogleChrome/web-vitals",
+      "icon": "gauge"
+    },
+    {
+      "component": "QA rendered — klik, overflow, screenshot",
+      "name": "Playwright",
+      "state": "QA saja",
+      "url": "https://github.com/microsoft/playwright",
+      "icon": "shield-check"
     }
-  ]
+  ],
+  "faqCta": {
+    "label": "Masih ada pertanyaan? Chat WhatsApp",
+    "url": "https://wa.me/6281246027946"
+  }
 }
