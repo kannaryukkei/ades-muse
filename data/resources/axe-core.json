@@ -20,5 +20,19 @@
     "contribution": "Satu run axe atas render + laporan temuan.",
     "output": "Temuan axe di laporan qa-site (MINOR bila run gagal — a11y NOT fully verified).",
     "evidence": "scripts/qa-site.mjs:2074 (axe.min.js dari node_modules); package.json devDependencies."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-11-16",
+    "stars": 8007,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/dequelabs/axe-core/blob/develop/LICENSE",
+    "verdictReason": "Aktif (komit hari ini), rilis stabil v4.14.1, lisensi MPL-2.0 terverifikasi, peran QA-only jelas."
+  },
+  "category": "Aksesibilitas",
+  "champion": true,
+  "championReason": "skor 5, MPL-2.0, standar a11y; satu-satunya di kategori"
 }
