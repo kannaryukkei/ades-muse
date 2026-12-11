@@ -49,5 +49,11 @@
   "lever": "smooth-scroll",
   "role": "player",
   "leverEvidence": "lenisScript() src/compiler/compile.mjs:1079; vendor/lenis.min.js dimuat Pilot 1; kontrak motion.lenis.enabled=true.",
-  "roleReason": "Skor 5, MIT, 13 KB, nol dependensi; satu-satunya di kategori, tanpa pesaing."
+  "roleReason": "Skor 5, MIT, 13 KB, nol dependensi; satu-satunya di kategori, tanpa pesaing.",
+  "subLever": [
+    "motion.smooth-scroll"
+  ],
+  "subLeverReason": {
+    "motion.smooth-scroll": "PEMAIN — satu-satunya smooth scroll; lenisScript compile.mjs:1079, di-wire ke GSAP ticker, MIT, 13 KB."
+  }
 }
