@@ -501,12 +501,24 @@ try {
           handoff = 'first child of the section following the hero';
         }
       }
+      // A GSAP pin wraps the hero in a .pin-spacer, so the hero then has
+      // no next sibling of its own and the handoff sits after the spacer.
+      // (Pilot 1 v2: monument-wordmark pin + marquee handoff combined —
+      // the marquee is still the block directly below the hero.)
+      if (!handoff && hero.parentElement && hero.parentElement.nextElementSibling
+          && hero.parentElement.nextElementSibling.matches(HANDOFF_SEL)) {
+        handoff = 'next sibling of the hero pin-spacer';
+      }
       if (hero.nextElementSibling && hero.nextElementSibling.matches(STATIC_HANDOFF_SEL)) staticHandoff = 'next sibling of the hero';
       else {
         const heroSection = hero.closest('section') || hero;
         const sections = [...document.querySelectorAll('section')];
         const next = sections[sections.indexOf(heroSection) + 1];
         if (next && (next.matches(STATIC_HANDOFF_SEL) || (next.firstElementChild && next.firstElementChild.matches(STATIC_HANDOFF_SEL)))) staticHandoff = 'first block following the hero';
+      }
+      if (!staticHandoff && hero.parentElement && hero.parentElement.nextElementSibling
+          && hero.parentElement.nextElementSibling.matches(STATIC_HANDOFF_SEL)) {
+        staticHandoff = 'next sibling of the hero pin-spacer';
       }
     }
     // Proof in the render: captioned gallery figures, FAQ items, and
