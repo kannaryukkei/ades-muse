@@ -40,5 +40,13 @@
   "lever": "ikon",
   "role": "player",
   "leverEvidence": "iconSvg() + LUCIDE_ICONS src/compiler/compile.mjs:1686, dipanggil :1704 (reference grid); SVG data-lucide ter-emit di examples/registry-proof/index.html (arrow-right, bar-chart, book-open, check, clipboard-check, code, compass, ...).",
-  "roleReason": "Skor 5, ISC dari file LICENSE, rilis 1.90.0 11 Des; Tabler cadangan (MIT, 6.500+ ikon, sama aktif) — satu set ikon per proyek."
+  "roleReason": "Skor 5, ISC dari file LICENSE, rilis 1.90.0 11 Des; Tabler cadangan (MIT, 6.500+ ikon, sama aktif) — satu set ikon per proyek.",
+  "subLever": [
+    "ikon.icon-set",
+    "ikon.icon-style"
+  ],
+  "subLeverReason": {
+    "ikon.icon-set": "PEMAIN — iconSvg + LUCIDE_ICONS compile.mjs:1686 ter-emit sebagai SVG data-lucide; seluruh ikon halaman SVG Lucide, tanpa emoji.",
+    "ikon.icon-style": "PEMAIN — gaya stroke Lucide konsisten di seluruh halaman; satu set ikon per proyek."
+  }
 }
