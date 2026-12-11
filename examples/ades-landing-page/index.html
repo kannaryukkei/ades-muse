@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADES — Jasa pembuatan landing page, Online</title>
 <meta name="description" content="ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Contoh nyata: Roda Pagi.">
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
   --ink:#1F2420;
@@ -31,7 +31,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--c-bg);color:var(--c-text);font-size:17px;line-height:1.55}
+body{margin:0;font-family:Space Grotesk, Inter,system-ui,sans-serif;background:var(--c-bg);color:var(--c-text);font-size:17px;line-height:1.55}
 h1,h2,h3{line-height:1.08;margin:0}
 p{margin:0}
 a{color:inherit}
@@ -80,7 +80,7 @@ header.site .cta{flex-shrink:0}
 .hero h1 br{display:none}
 /* Monument wordmark (Pangkas Senja): the visible H1 is the giant outline
    wordmark; the text H1 is visually hidden. Size from type.scale.display. */
-.hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:clamp(56px, 10vw, 120px);font-weight:900;line-height:1.36;letter-spacing:.01em;color:rgba(255, 255, 255,.9);-webkit-text-fill-color:rgba(255, 255, 255,.22);-webkit-text-stroke:2.5px rgba(255, 255, 255,.9);will-change:transform}
+.hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:clamp(72px, 21vw, 300px);font-weight:900;line-height:1.36;letter-spacing:.01em;color:rgba(255, 255, 255,.9);-webkit-text-fill-color:rgba(255, 255, 255,.22);-webkit-text-stroke:2.5px rgba(255, 255, 255,.9);will-change:transform}
 /* Annotated hero photo (Pangkas Senja): expert dots + labels over the
    photo, toggled by the round eye button; off until the visitor opens it. */
 .eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
@@ -381,10 +381,11 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <div class="wrap">
     <a class="brand" href="#utama">ADES</a>
     <nav class="main" aria-label="Navigasi utama">
-      <a href="#layanan-harga">Layanan</a>
       <a href="#cara-kerja">Cara Kerja</a>
-      <a href="#kenapa-ades">Kenapa ADES</a>
+      <a href="#dibangun-dengan">Dibangun Dengan</a>
+      <a href="#layanan-harga">Layanan</a>
       <a href="#contoh-nyata">Contoh Nyata</a>
+      <a href="#kenapa-ades">Kenapa ADES</a>
       <a href="#jam-lokasi">Jam &amp; Lokasi</a>
     </nav>
     <a class="cta" href="https://wa.me/6281246027946">Pesan paket starter</a>
@@ -422,28 +423,6 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     <div class="marquee-track"><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span></div>
   </div>
 
-  <!-- LAYANAN & HARGA: service cards -->
-  <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
-        <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
-        <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
-      </div>
-      <hr class="divider" aria-hidden="true">
-      <div class="cards">
-        <article class="card reveal">
-          <h3>Paket Starter — Landing page satu halaman</h3>
-          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
-          
-          <p class="price">Rp1.500.000</p>
-          
-          <a class="pick btn" href="https://wa.me/6281246027946" data-pick-service="Paket Starter — Landing page satu halaman">Pilih layanan ini</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- CARA KERJA: sticky scrollytelling process -->
   <section class="process" id="cara-kerja" aria-labelledby="cara-kerja-title">
     <div class="wrap">
@@ -475,6 +454,117 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
             <p>Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deploy. Bukti QA diserahkan bersama halamannya.</p>
           </li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIBANGUN DENGAN: reference wall -->
+  <section class="references" id="dibangun-dengan" aria-labelledby="dibangun-dengan-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">DIBANGUN DENGAN</p>
+        <h2 id="dibangun-dengan-title">Alatnya kelihatan, bukan disembunyikan.</h2>
+        <p>Alat dan lisensinya kelihatan — bukan disembunyikan di footer.</p>
+      </div>
+      <div class="refs">
+        <article class="ref-card reveal">
+          <h3>GSAP</h3>
+          <p class="ref-component">Motion — load-in, reveals, pin-scale wordmark</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
+        </article>
+        <article class="ref-card reveal">
+          <h3>ScrollTrigger</h3>
+          <p class="ref-component">Pin + scrub parallax, sinkron dengan Lenis</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">https://github.com/greensock/GSAP</a>
+        </article>
+        <article class="ref-card reveal">
+          <h3>Lenis</h3>
+          <p class="ref-component">Smooth scroll seluruh halaman</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener">https://github.com/darkroomengineering/lenis</a>
+        </article>
+        <article class="ref-card reveal">
+          <h3>Google Fonts</h3>
+          <p class="ref-component">Tipografi — Space Grotesk (display) + Inter (body)</p>
+          <p class="ref-state">dipakai langsung</p>
+          <a href="https://github.com/google/fonts" target="_blank" rel="noopener">https://github.com/google/fonts</a>
+        </article>
+        <article class="ref-card reveal">
+          <h3>Playwright</h3>
+          <p class="ref-component">QA rendered — qa-site + qa-commercial</p>
+          <p class="ref-state">standar QA</p>
+          <a href="https://github.com/microsoft/playwright" target="_blank" rel="noopener">https://github.com/microsoft/playwright</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN & HARGA: service cards -->
+  <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
+        <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
+        <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Paket Starter — Landing page satu halaman</h3>
+          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
+          
+          <p class="price">Rp1.500.000</p>
+          
+          <a class="pick btn" href="https://wa.me/6281246027946" data-pick-service="Paket Starter — Landing page satu halaman">Pilih layanan ini</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTOH NYATA: two captioned figures + FAQ -->
+  <section class="workshop" id="contoh-nyata" aria-labelledby="contoh-nyata-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">CONTOH NYATA</p>
+        <h2 id="contoh-nyata-title">Buktinya, bukan janjinya.</h2>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <p>Roda Pagi dibangun dengan ADES, live di GitHub Pages — satu contoh internal, bukan portofolio, bukan klien.</p>
+      <div class="figures">
+        <figure class="reveal">
+          <img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900">
+          <figcaption>Foto: Roda Pagi di desktop — contoh internal, live.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844">
+          <figcaption>Foto: Roda Pagi di HP — contoh internal, live.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900">
+          <figcaption>Foto: Papan harga Roda Pagi.</figcaption>
+        </figure>
+      </div>
+      <div class="faq" id="faq">
+        <h3>Yang perlu kamu tahu.</h3>
+        <p class="lede">Jawaban singkat tentang harga dan cara pesan.</p>
+        <details>
+          <summary>Apa itu ADES?</summary>
+          <p>ADES adalah sistem pembuat landing page satu halaman: brief kamu diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 — pemeriksaan otomatis atas harga, fakta, dan link — sebelum diserahkan.</p>
+        </details>
+        <details>
+          <summary>Berapa harganya?</summary>
+          <p>Paket starter Rp1.500.000 untuk satu landing page. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara memesan?</summary>
+          <p>Chat WhatsApp ke +62 812-4602-7946. Ceritakan bisnismu, lalu brief diubah jadi kontrak desain yang kamu setujui dulu sebelum di-build.</p>
+        </details>
+        <details>
+          <summary>Kapan bisa konsultasi?</summary>
+          <p>Konsultasi 24 jam via WhatsApp. Layanan ini online — brief, revisi, dan serah terima lewat chat.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -513,56 +603,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </div>
   </section>
 
-  <!-- CONTOH NYATA: two captioned figures + FAQ -->
-  <section class="workshop" id="contoh-nyata" aria-labelledby="contoh-nyata-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker kicker-dark">CONTOH NYATA</p>
-        <h2 id="contoh-nyata-title">Buktinya, bukan janjinya.</h2>
-      </div>
-      <hr class="divider" aria-hidden="true">
-      <p>Roda Pagi dibangun dengan ADES, live di GitHub Pages.</p>
-      <div class="figures">
-        <figure class="reveal">
-          <img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900">
-          <figcaption>Foto: Roda Pagi di desktop — contoh internal, live.</figcaption>
-        </figure>
-        <figure class="reveal">
-          <img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844">
-          <figcaption>Foto: Roda Pagi di HP — contoh internal, live.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900">
-          <figcaption>Foto: Papan harga Roda Pagi.</figcaption>
-        </figure>
-      </div>
-      <div class="faq" id="faq">
-        <h3>Yang perlu kamu tahu.</h3>
-        <p class="lede">Jawaban singkat tentang harga dan cara pesan.</p>
-        <details>
-          <summary>Apa itu ADES?</summary>
-          <p>ADES adalah sistem pembuat landing page satu halaman: brief kamu diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 — pemeriksaan otomatis atas harga, fakta, dan link — sebelum diserahkan.</p>
-        </details>
-        <details>
-          <summary>Berapa harganya?</summary>
-          <p>Paket starter Rp1.500.000 untuk satu landing page. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
-        </details>
-        <details>
-          <summary>Bagaimana cara memesan?</summary>
-          <p>Chat WhatsApp ke +62 812-4602-7946. Ceritakan bisnismu, lalu brief diubah jadi kontrak desain yang kamu setujui dulu sebelum di-build.</p>
-        </details>
-        <details>
-          <summary>Kapan bisa konsultasi?</summary>
-          <p>Konsultasi 24 jam via WhatsApp. Layanan ini online — brief, revisi, dan serah terima lewat chat.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
   <!-- JAM & LOKASI -->
   <section class="hours on-dark" id="jam-lokasi" aria-labelledby="jam-lokasi-title">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head center reveal">
         <p class="kicker">JAM &amp; LOKASI</p>
         <h2 id="jam-lokasi-title">Konsultasi 24 jam, setiap hari.</h2>
         <p>Konsultasi 24 jam, setiap hari — layanan online.</p>
@@ -570,10 +614,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       <div class="hours-grid">
         <div class="timetable-wrap">
           <div class="timetable" role="table" aria-label="Jam buka ADES">
-          <div class="row" role="row"><span class="day" role="cell">Senin – Minggu</span><span class="time" role="cell">24 jam — konsultasi via WhatsApp</span></div>
+          <div class="row" role="row"><span class="day" role="cell">Senin – Minggu</span><span class="time reveal" role="cell">24 jam — konsultasi via WhatsApp</span></div>
           </div>
         </div>
-        <div class="address">
+        <div class="address reveal">
           <p>Layanan</p>
           <p class="big">Online — seluruh Indonesia</p>
           <p>Layanan online — brief, revisi, dan serah terima lewat chat.</p>
@@ -624,7 +668,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       </div>
       <div class="credits">
         <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7). Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>
-        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — Motion halaman ini — GSAP + ScrollTrigger dari file vendor lokal: hero load-in, scroll reveals, parallax foto hero, dan pin-scale wordmark di desktop.; Playwright (Apache-2.0) — QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, dan ukur hero mobile 390px..</p>
+        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — Motion halaman ini — GSAP 3.12.5 dari file vendor lokal: hero load-in, scroll reveals, parallax foto hero, dan pin-scale wordmark.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 dari file vendor lokal: pin wordmark di hero dan scrub parallax foto, sinkron dengan Lenis via GSAP ticker.; Lenis (MIT) — Lenis 1.1.18 (vendored) — smooth scroll seluruh halaman, di-wire ke GSAP ticker; mati di touch + reduced motion. Baru di v3; v2 menonaktifkannya.; Google Fonts (OFL-1.1 (per font family)) — Tipografi halaman ini — Space Grotesk (display, OFL-1.1, terverifikasi 2026-12-11) + Inter (body, OFL-1.1) via Google Fonts CDN, dengan fallback system-ui.; Playwright (Apache-2.0) — QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, ukur hero mobile 390px, dan screenshot perbandingan v3 vs v2 vs Roda Pagi..</p>
       </div>
     </div>
   </footer>
@@ -738,6 +782,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 </script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
 <script>
 /* Motion layer (GSAP + ScrollTrigger). Guards, in order: (1) prefers-reduced-motion → no motion at all, content stays as
    authored; (2) GSAP failed to load → no motion, content stays visible. Nothing is
@@ -820,6 +865,30 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   steps.forEach(function (s) { io.observe(s); });
 })();
 </script>
-
+<script>
+(function () {
+  "use strict";
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.Lenis) return;
+  var isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  if (isTouch) return;
+  var lenis = new Lenis({ autoRaf: false });
+  window.__lenis = lenis;
+  if (window.ScrollTrigger) {
+    lenis.on('scroll', ScrollTrigger.update);
+    if (window.gsap) {
+      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    }
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    if (a.getAttribute('href') === '#utama') return;
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (id.length > 1) { var t = document.querySelector(id); if (t) { e.preventDefault(); lenis.scrollTo(t); } }
+    });
+  });
+})();
+</script>
 </body>
 </html>
