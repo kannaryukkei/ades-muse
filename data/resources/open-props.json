@@ -1,0 +1,22 @@
+{
+  "name": "open-props",
+  "displayName": "Open Props",
+  "repo": "argyleink/open-props",
+  "url": "https://github.com/argyleink/open-props",
+  "license": "MIT",
+  "licenseVerifiedVia": "GitHub API /repos -> license.spdx_id MIT (outside-search.json).",
+  "status": "verified",
+  "stars": 5602,
+  "lastActivity": "2026-10-11 (pushed_at) (outside-search.json)",
+  "source": "outside-search.json (champion-candidate)",
+  "notes": "Design token CSS custom properties: skala tipografi fluid (--font-size-fluid-*) dan skala spacing/size fluid (--size-fluid-*). Token murni CSS, tanpa build step; nilai bisa disalin ke CSS compiler seperti token Tailwind. Bukan framework — hanya token — jadi tidak bentrok dengan pendekatan vanilla compiler. google-fonts tetap pemain keluarga font; open-props melengkapi (skala), bukan menggusur. DIPAKAI Fase 10 (Pilot 1 v5): nilai fluid DIVERIFIKASI dari src/props.fonts.css repo (SHA 84e187a94733d2c71655e3c5fe1d6d9a5656cf65): fluid-0 clamp(.75rem, 2vw, 1rem), fluid-1 clamp(1rem, 4vw, 1.5rem), fluid-2 clamp(1.5rem, 6vw, 2.5rem), fluid-3 clamp(2rem, 9vw, 3.5rem); kontrak v5 memakai fluid-3 untuk H1/display dan fluid-2 untuk H2, dan default fallback compiler diganti ke nilai yang sama.",
+  "role": "player",
+  "subLever": [
+    "struktur.grid-spacing",
+    "tipografi.type-scale"
+  ],
+  "subLeverReason": {
+    "struktur.grid-spacing": "PEMAIN — token skala spacing/size fluid (--size-fluid-*) yang sama; melengkapi, bukan menggusur, token Tailwind.",
+    "tipografi.type-scale": "PEMAIN — token CSS custom properties skala tipografi fluid (--font-size-fluid-*); token murni CSS, tanpa build step."
+  }
+}
