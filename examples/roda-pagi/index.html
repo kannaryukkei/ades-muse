@@ -18,40 +18,43 @@ p{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px var(--paper)}
 
 /* demo strip + header */
-.strip{background:var(--orange);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:8px 12px}
+.strip{background:var(--paper);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:8px 12px}
 header.site{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:20}
 header.site .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
-.brand{font-weight:900;font-size:20px;letter-spacing:.02em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
-.brand b{color:var(--orange)}
+.brand{font-weight:900;font-size:20px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
+.brand b{color:var(--paper)}
 nav.main{margin-left:auto;display:flex;gap:4px}
 nav.main a{color:var(--paper);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
-nav.main a:hover{color:var(--orange)}
+nav.main a:hover{color:var(--paper);text-decoration:underline}
 header.site .cta{flex-shrink:0}
-.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--orange);color:var(--ink);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--orange);color:var(--ink);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease}
 .cta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,42,46,.25)}
-.cta:hover{background:#ff8c4d}
-.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--paper);color:var(--paper);font-weight:800;text-transform:uppercase;font-size:14px;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.ghost:hover{border-color:var(--orange);color:var(--orange)}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--paper);color:var(--paper);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.ghost:hover{border-color:var(--paper);color:var(--paper);background:rgba(247,243,236,.12)}
 
 /* hero — full-bleed photo field with overlapping ink panel */
 .hero{position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
-.hero-photo{position:absolute;top:0;right:0;bottom:0;width:62%;margin:0;overflow:hidden}
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:48%;margin:0;overflow:hidden}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(30,42,46,.55) 22%,rgba(30,42,46,0) 55%)}
+.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
 .hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}
-.kicker{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.kicker{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--paper)}
 .hero h1{font-size:clamp(36px,6.5vw,72px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
 .hero h1 .line{display:block}
+.hero h1 .hl{color:var(--orange)}
+.hero h1 .lead{color:var(--white)}
+.hero h1 br{display:none}
 .hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:12px}
-.hero-time .big{font-size:clamp(52px,9vw,96px);font-weight:900;letter-spacing:-.03em;color:var(--orange);line-height:.9}
-.hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;color:var(--paper)}
+.hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--paper);line-height:.9}
+.hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--paper)}
 .hero-sub{max-width:56ch;color:var(--paper);font-size:17px;margin-top:12px}
 .hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--paper);font-size:15px;align-items:center}
 .hero-facts b{color:var(--paper)}
-.status{display:inline-flex;align-items:center;min-height:32px;background:var(--orange);color:var(--ink);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.03em;padding:6px 12px;border-radius:999px}
+.status{display:inline-flex;align-items:center;min-height:32px;background:var(--orange);color:var(--ink);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border-radius:999px}
 .hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 
 /* sections */
@@ -61,13 +64,13 @@ section{padding:72px 0}
 .section-head h2{font-size:clamp(28px,4vw,40px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
 .section-head p{margin-top:10px;color:var(--steel)}
 .on-dark .section-head p{color:var(--paper)}
-.kicker-dark{color:var(--orange)}
+.kicker-dark{color:var(--ink)}
 
 /* services — price board */
 .services{background:var(--paper)}
-.svc-group{border-top:3px solid var(--orange);padding-top:8px;margin-top:36px}
+.svc-group{border-top:3px solid var(--ink);padding-top:8px;margin-top:36px}
 .svc-group:first-of-type{margin-top:0}
-.svc-group h3{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);margin:0 0 4px}
+.svc-group h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);margin:0 0 4px}
 .svc{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--ink);transition:transform .3s ease}
 .svc:hover{transform:translateX(4px)}
 .svc-name{font-weight:800;font-size:19px}
@@ -84,10 +87,10 @@ section{padding:72px 0}
 .steps-photo figcaption{background:var(--slate);color:var(--paper);font-size:13px;padding:10px 14px}
 .step{padding:22px 0;border-bottom:2px solid var(--slate)}
 .step:first-child{padding-top:0}
-.step-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--orange);line-height:1}
+.step-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--paper);line-height:1}
 .step h3{font-size:20px;font-weight:800;margin:8px 0 4px;text-transform:none}
 .step p{color:var(--paper);font-size:16px;max-width:52ch}
-.steps-rule{height:4px;background:var(--orange);border:0;margin:0}
+.steps-rule{height:4px;background:var(--paper);border:0;margin:0}
 
 /* inside the workshop */
 .workshop{background:var(--paper)}
@@ -102,15 +105,23 @@ section{padding:72px 0}
 .facts-row div{font-size:16px}
 .facts-row b{font-size:20px}
 
+/* faq — native <details> accordion, no JS (v2.7 proof.faqMin) */
+.faq{margin-top:40px;border-top:2px solid var(--ink);padding-top:24px}
+.faq h3{font-size:20px;font-weight:800;margin:0 0 4px}
+.faq .lede{color:var(--steel);font-size:15px;margin-bottom:8px}
+.faq details{border-bottom:2px solid var(--ink);padding:14px 0}
+.faq summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq details p{color:var(--steel);font-size:15px;margin-top:8px;max-width:62ch}
+
 /* hours */
 .hours{background:var(--slate);color:var(--paper);padding:56px 0}
 .hours-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
 .timetable{width:100%}
 .timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid rgba(247,243,236,.25)}
-.timetable .day{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.timetable .day{font-weight:800;text-transform:uppercase;letter-spacing:.12em}
 .timetable .time{margin-left:auto;font-size:clamp(20px,3vw,28px);font-weight:900;font-variant-numeric:tabular-nums}
-.timetable .closed .day,.timetable .closed .time{color:var(--orange)}
-.timetable .closed .time{text-decoration:line-through}
+.timetable .closed .day{color:var(--orange)}
+.timetable .closed .time{color:var(--paper);text-decoration:line-through}
 .address{font-size:18px}
 .address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:8px 0 12px}
 
@@ -122,17 +133,16 @@ section{padding:72px 0}
 .rules ul{margin:0;padding-left:20px}
 .mini-hours{margin-top:24px;border-top:2px solid var(--ink);padding-top:16px;font-size:15px}
 .mini-hours .row{display:flex;justify-content:space-between;padding:6px 0}
-.mini-hours .closed{color:#B23A00;font-weight:800}
+.mini-hours .closed{color:var(--ink);font-weight:800}
 form.booking{background:var(--white);border:2px solid var(--ink);border-radius:4px;padding:28px}
 .field{margin-bottom:20px}
 .field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
 .field select,.field input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--ink);border-radius:4px;background:var(--white);color:var(--ink)}
 .field .hint{font-size:13px;color:var(--steel);margin-top:4px}
 .price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:20px}
-.price-live .label{font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+.price-live .label{font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em}
 .price-live .value{font-size:clamp(26px,3.6vw,36px);font-weight:900}
-button.submit{width:100%;min-height:52px;background:var(--orange);color:var(--ink);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:.03em;cursor:pointer}
-button.submit:hover{background:#ff8c4d}
+button.submit{width:100%;min-height:52px;background:var(--orange);color:var(--ink);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:.12em;cursor:pointer}
 .error-panel,.confirm-panel{border:2px solid var(--ink);border-radius:4px;padding:18px 20px;margin-bottom:20px}
 .error-panel{background:#FDECE4}
 .error-panel h3,.confirm-panel h3{font-size:17px;margin-bottom:8px}
@@ -144,12 +154,12 @@ button.submit:hover{background:#ff8c4d}
 /* footer */
 footer{background:var(--ink);color:var(--paper);padding:56px 0 32px}
 footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
-footer h3{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+footer h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);margin-bottom:12px}
 footer p,footer li{font-size:15px;color:var(--paper)}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin-bottom:6px}
 footer .credits{margin-top:40px;padding-top:20px;border-top:1px solid var(--slate);font-size:13px;color:var(--paper)}
-footer .credits a{color:var(--orange)}
+footer .credits a{color:var(--paper);text-decoration:underline}
 
 /* responsive */
 @media (max-width:860px){
@@ -182,9 +192,9 @@ footer .credits a{color:var(--orange)}
 </style>
 </head>
 <body>
-<a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--orange);color:var(--ink);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
+<a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
 <header class="site">
-  <div class="strip">ADES v1.1 — Demo, bukan situs nyata</div>
+  <div class="strip">ADES v2.7 — Demo, bukan situs nyata</div>
   <div class="wrap">
     <a class="brand" href="#utama">Roda <b>Pagi</b></a>
     <nav class="main" aria-label="Navigasi utama">
@@ -200,13 +210,14 @@ footer .credits a{color:var(--orange)}
   <!-- HERO: full-bleed photo field, ink panel overlapping the photo edge -->
   <section class="hero" aria-labelledby="hero-title">
     <figure class="hero-photo">
-      <img src="assets/workshop.jpg" alt="Bengkel sepeda: sepeda di stand perbaikan, dinding penuh sepeda di belakangnya" width="1280" height="853" fetchpriority="high">
+      <img src="assets/workshop.jpg" alt="Bengkel sepeda: sepeda di stand perbaikan, dinding penuh sepeda di belakangnya" width="1280" height="853" fetchpriority="high" data-scrub>
+      <figcaption>Foto ilustrasi berlisensi — bukan foto Roda Pagi.</figcaption>
     </figure>
     <div class="wrap">
       <p class="kicker">Bengkel sepeda — Cihampelas, Bandung</p>
       <h1 id="hero-title">
-        <span class="line">Sepeda kembali</span>
-        <span class="line">jalan hari ini.</span>
+        <span class="line lead">Sepeda kembali</span><br>
+        <span class="line hl">jalan hari ini.</span>
       </h1>
       <div class="hero-time" aria-label="Bengkel buka pukul 08.00 WIB">
         <span class="big">08.00</span><span class="unit">WIB · buka Senin–Sabtu</span>
@@ -265,8 +276,9 @@ footer .credits a{color:var(--orange)}
   <section class="steps on-dark" id="cara" aria-labelledby="cara-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="kicker kicker-dark">Cara booking</p>
+        <p class="kicker">Cara booking</p>
         <h2 id="cara-title">Tiga langkah, sepeda beres.</h2>
+        <p>Pilih layanan, pesan sebelum 10.00, drop-off di toko.</p>
       </div>
       <div class="steps-grid">
         <figure class="steps-photo">
@@ -313,6 +325,30 @@ footer .credits a{color:var(--orange)}
           <figcaption>Foto: rak perawatan bengkel.</figcaption>
         </figure>
       </div>
+      <div class="faq" id="faq">
+        <h3>Yang perlu kamu tahu.</h3>
+        <p class="lede">Jawaban singkat tentang jam buka, harga, aturan booking, dan status demo.</p>
+        <details>
+          <summary>Kapan Roda Pagi buka?</summary>
+          <p>Senin–Sabtu 08.00–17.00. Minggu tutup.</p>
+        </details>
+        <details>
+          <summary>Berapa harga tune-up dasar?</summary>
+          <p>Tune-up dasar Rp150.000. Semua harga ada di papan layanan.</p>
+        </details>
+        <details>
+          <summary>Bisa booking di hari yang sama?</summary>
+          <p>Bisa, kalau pesan sebelum 10.00. Lewat dari itu, dikerjakan hari kerja berikutnya.</p>
+        </details>
+        <details>
+          <summary>Apakah sepeda harus ditinggal?</summary>
+          <p>Ya, drop-off di toko (Jl. Cihampelas No. 88). Ambil saat selesai.</p>
+        </details>
+        <details>
+          <summary>Apakah booking ini benar-benar terkirim?</summary>
+          <p>Tidak. Form ini hanya demo; tidak ada data yang dikirim atau disimpan.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -320,8 +356,9 @@ footer .credits a{color:var(--orange)}
   <section class="hours on-dark" id="jam" aria-labelledby="jam-title">
     <div class="wrap">
       <div class="section-head center reveal">
-        <p class="kicker kicker-dark">Jam &amp; lokasi</p>
+        <p class="kicker">Jam &amp; lokasi</p>
         <h2 id="jam-title">Datang jam berapa saja — kecuali Minggu.</h2>
+        <p>Senin–Sabtu 08.00–17.00, Minggu tutup.</p>
       </div>
       <div class="hours-grid">
         <div class="timetable" role="table" aria-label="Jam buka Roda Pagi">
@@ -343,6 +380,7 @@ footer .credits a{color:var(--orange)}
       <div class="section-head reveal">
         <p class="kicker kicker-dark">Booking servis</p>
         <h2 id="pesan-title">Pesan dulu, sepeda langsung dikerjakan.</h2>
+        <p>Pilih layanan — harga langsung terlihat.</p>
       </div>
       <div class="order-grid">
         <div class="rules">
@@ -424,7 +462,7 @@ footer .credits a{color:var(--orange)}
     </div>
     <div class="credits">
       <p>Foto di situs ini adalah foto berlisensi yang dipakai sebagai ilustrasi — <b>bukan foto Roda Pagi</b> (Roda Pagi adalah bisnis fiktif). Hero: “Bike workshop - bicycle repair shop” oleh Alextredz, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Dinding perkakas: “Tools at Somerville Bike Kitchen 2” oleh 4300streetcar, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Atelier kayu: “Atelier vélo Ballenberg” oleh Gzzz, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Rak perawatan: “Bike repair oils grease cleaners and tyre sealant” oleh Alextredz, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Semua via Wikimedia Commons.</p>
-      <p>ADES v1.1 — Demo, bukan situs nyata. Tidak ada data yang dikirim atau disimpan.</p>
+      <p>ADES v2.7 — Demo, bukan situs nyata. Tidak ada data yang dikirim atau disimpan.</p>
     </div>
   </div>
 </footer>
