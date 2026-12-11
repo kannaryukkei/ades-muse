@@ -223,6 +223,15 @@ function cssFor(contract) {
   const labelLs = type.label?.letterSpacingEm ?? 0.12;
   const labelLsCss = labelLs < 1 ? String(labelLs).replace(/^0/, '') : String(labelLs);
   const selective = contract.motion?.mode === 'selective';
+  // Fase 8 scroll fix: Lenis drives scrolling through programmatic
+  // scrollTo() every frame, and CSS scroll-behavior:smooth hijacks each of
+  // those into the browser's own smooth-scroll animation — which restarts
+  // every frame, so the page crawls at ~120px/s while Lenis's internal
+  // animatedScroll races to the target (measured: animated 9995 vs real
+  // scrollY 508). Lenis's own docs forbid scroll-behavior:smooth. So when
+  // Lenis is on, the page gets scroll-behavior:auto and Lenis owns the
+  // smoothing; CSS smooth only applies to builds without Lenis.
+  const lenisOn = contract.motion?.lenis?.enabled === true;
   const families = (type.families ?? ['system-ui']).join(', ');
   // A named family without a generic tail falls back to the browser
   // default when the webfont fails; always close the stack with a generic
@@ -259,7 +268,7 @@ ${vars}
   --c-on-wa:${theme.onWa};
 }
 *{box-sizing:border-box}
-html{scroll-behavior:${selective ? 'smooth' : 'auto'}}
+html{scroll-behavior:${selective && !lenisOn ? 'smooth' : 'auto'}}
 body{margin:0;font-family:${fontStack};background:var(--c-bg);color:var(--c-text);font-size:${basePx}px;line-height:1.55}
 h1,h2,h3{line-height:1.08;margin:0}
 p{margin:0}
@@ -1189,46 +1198,81 @@ function webglScript(contract) {
     if (note) note.textContent = "Status 3D: fallback statis — " + reason;
   };
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { showFallback("reduced motion — static fallback image shown"); return; }
-  // Fase 8: probe WebGL BEFORE importing three.js — when the context cannot
-  // be created, THREE.WebGLRenderer logs its own console error before
-  // throwing, and the v2.5 fallback gate requires zero JS errors. Probing
-  // with a throwaway canvas fails silently, so the fallback shows cleanly.
-  var probe = document.createElement("canvas");
-  var probeGl = null;
-  try { probeGl = probe.getContext("webgl2") || probe.getContext("webgl"); } catch (e) { probeGl = null; }
-  if (!probeGl) { showFallback("WebGL tidak tersedia di browser ini — fallback statis"); return; }
-  import("./vendor/three.module.js").then(function (THREE) {
-    try {
-      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-      var scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x14213d);
-      var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-      camera.position.set(0, 0, 7);
-      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-      var dir = new THREE.DirectionalLight(0xf4ead9, 1.6); dir.position.set(3, 4, 5); scene.add(dir);
-      var knot = new THREE.Mesh(
-        new THREE.TorusKnotGeometry(1.15, 0.38, 220, 36),
-        new THREE.MeshStandardMaterial({ color: 0xc96f4a, metalness: 0.35, roughness: 0.4 }));
-      scene.add(knot);
-      var size = function () {
-        var r = canvas.parentElement.getBoundingClientRect();
-        renderer.setSize(r.width, r.height, false);
-        camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
-      };
-      window.addEventListener("resize", size); size();
-      var clock = new THREE.Clock();
-      var loop = function () {
-        var t = clock.getElapsedTime();
-        knot.rotation.x = t * 0.25; knot.rotation.y = t * 0.4;
-        window.__ades3d.angle = knot.rotation.y;
-        renderer.render(scene, camera);
-        requestAnimationFrame(loop);
-      };
-      window.__ades3d.ready = true;
-      if (note) note.textContent = "Status 3D: live — Three.js 0.187.0, torus knot berputar.";
-      loop();
-    } catch (err) { showFallback("WebGL/Three init failed: " + (err && err.message)); }
-  }).catch(function (err) { showFallback("module import failed: " + (err && err.message)); });
+  // Fase 8 scroll fix: lazy-init + pause when offscreen. The old script
+  // imported three.js at page load and rendered every frame forever, even
+  // with the stage ~4900px below the fold — measured: rotation kept
+  // advancing 0.4 rad/s at scrollY 0, ~80ms main-thread longtask per frame
+  // on SwiftShader plus a ~4.9s load-time task, and on a real phone the loop
+  // still burns CPU/GPU/battery for a scene nobody sees while Lenis is
+  // already OFF on touch. The scene now inits only when the stage nears the
+  // viewport (IntersectionObserver, 600px rootMargin so it is live before
+  // the user sees it) and the rAF loop stops while it is offscreen.
+  // Rotation time is accumulated from rAF timestamps (capped 50ms/frame)
+  // instead of THREE.Clock, so pausing cannot make the torus jump on resume.
+  var renderer = null, scene = null, camera = null, knot = null;
+  var started = false, stopped = false, visible = false, rafId = 0;
+  var simTime = 0, lastNow = 0;
+  var loop = function (now) {
+    rafId = 0;
+    if (lastNow) simTime += Math.min(now - lastNow, 50) / 1000;
+    lastNow = now;
+    knot.rotation.x = simTime * 0.25; knot.rotation.y = simTime * 0.4;
+    window.__ades3d.angle = knot.rotation.y;
+    renderer.render(scene, camera);
+    rafId = requestAnimationFrame(loop);
+  };
+  var resume = function () {
+    if (!renderer || rafId || !visible) return;
+    lastNow = 0;
+    rafId = requestAnimationFrame(loop);
+  };
+  var pause = function () {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  };
+  var start = function () {
+    if (started || stopped) return;
+    started = true;
+    // Fase 8: probe WebGL BEFORE importing three.js — when the context cannot
+    // be created, THREE.WebGLRenderer logs its own console error before
+    // throwing, and the v2.5 fallback gate requires zero JS errors. Probing
+    // with a throwaway canvas fails silently, so the fallback shows cleanly.
+    var probe = document.createElement("canvas");
+    var probeGl = null;
+    try { probeGl = probe.getContext("webgl2") || probe.getContext("webgl"); } catch (e) { probeGl = null; }
+    if (!probeGl) { stopped = true; showFallback("WebGL tidak tersedia di browser ini — fallback statis"); return; }
+    import("./vendor/three.module.js").then(function (THREE) {
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x14213d);
+        camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+        camera.position.set(0, 0, 7);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+        var dir = new THREE.DirectionalLight(0xf4ead9, 1.6); dir.position.set(3, 4, 5); scene.add(dir);
+        knot = new THREE.Mesh(
+          new THREE.TorusKnotGeometry(1.15, 0.38, 220, 36),
+          new THREE.MeshStandardMaterial({ color: 0xc96f4a, metalness: 0.35, roughness: 0.4 }));
+        scene.add(knot);
+        var size = function () {
+          var r = canvas.parentElement.getBoundingClientRect();
+          renderer.setSize(r.width, r.height, false);
+          camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+        };
+        window.addEventListener("resize", size); size();
+        window.__ades3d.ready = true;
+        if (note) note.textContent = "Status 3D: live — Three.js 0.187.0, torus knot berputar.";
+        resume();
+      } catch (err) { stopped = true; showFallback("WebGL/Three init failed: " + (err && err.message)); }
+    }).catch(function (err) { stopped = true; showFallback("module import failed: " + (err && err.message)); });
+  };
+  if (!("IntersectionObserver" in window)) { visible = true; start(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      visible = e.isIntersecting;
+      if (visible) { start(); resume(); } else pause();
+    });
+  }, { rootMargin: "600px 0px" });
+  io.observe(canvas.parentElement);
 })();
 </script>`;
 }
