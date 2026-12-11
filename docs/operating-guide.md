@@ -127,9 +127,10 @@ same evidence vocabulary, without the repo.
 | Fixture | `test/fixtures/valid-v2.6-contract.json` | `test/fixtures/v27-static-site/visual-contract.json` |
 | Run | `npm run qa:v26` | `npm run qa:v27:fixture` (`qa:v27` bare takes a contract path) |
 
-v2.6 remains supported (the canonical contract on main). v2.7 is the
-contract the after-runs use. v2.3–v2.5 schemas/validators are retained;
-the decision on them is pending (F8 — NOT rejected yet).
+v2.7 is the canonical contract for new projects (see README.md L11 and
+`docs/freeze-v2.7.md`). v2.6 remains supported and frozen. v2.3–v2.5
+schemas/validators are retained frozen (F8 — closed: retained frozen,
+see `docs/freeze-v2.7.md` §3).
 
 ## 5. Pattern library
 
