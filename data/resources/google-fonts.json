@@ -41,5 +41,13 @@
   "lever": "tipografi",
   "role": "player",
   "leverEvidence": "<link> fonts.googleapis.com/css2?family=Space+Grotesk + Inter di examples/ades-landing-page/index.html; compiler mengimplikasikan google-fonts src/compiler/compile.mjs:2077-2085; three-gear-type-system requiresResources google-fonts.",
-  "roleReason": "Skor 5, OFL-1.1 per keluarga; satu-satunya sumber font."
+  "roleReason": "Skor 5, OFL-1.1 per keluarga; satu-satunya sumber font.",
+  "subLever": [
+    "tipografi.display-font",
+    "tipografi.body-font"
+  ],
+  "subLeverReason": {
+    "tipografi.display-font": "PEMAIN — satu-satunya sumber font; Space Grotesk / Fraunces / Archivo via <link> Google Fonts; tiap keluarga OFL-1.1.",
+    "tipografi.body-font": "PEMAIN — Inter sebagai body di Pilot 1 v3, Pangkas Senja, Arunika via <link> yang sama."
+  }
 }
