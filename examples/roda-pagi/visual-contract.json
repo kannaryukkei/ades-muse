@@ -154,7 +154,7 @@
     },
     "secondaryCTA": {
       "label": "Lihat layanan & harga",
-      "destination": "#layanan"
+      "destination": "#layanan-harga"
     },
     "h1Lines": [
       "Sepeda kembali",
