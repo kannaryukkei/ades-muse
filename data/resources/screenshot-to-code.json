@@ -36,5 +36,9 @@
   },
   "category": "Desain → kode",
   "champion": true,
-  "championReason": "screenshot→kode via LLM (butuh API key); onlook cadangan (editor visual)"
+  "championReason": "screenshot→kode via LLM (butuh API key); onlook cadangan (editor visual)",
+  "lever": "struktur",
+  "role": "advisor",
+  "leverEvidence": "Bedah screenshot referensi Step 2 process (layout, hierarki, komponen); memengaruhi keputusan layout, bukan emit layout.",
+  "roleReason": "Screenshot→kode via LLM (butuh API key); menasihati struktur dari referensi."
 }
