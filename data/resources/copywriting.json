@@ -1,0 +1,38 @@
+{
+  "name": "copywriting",
+  "displayName": "Copywriting",
+  "repo": "coreyhaines31/marketingskills",
+  "url": "https://github.com/coreyhaines31/marketingskills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo induk coreyhaines31/marketingskills (Fase 8 audit batch5, 2026-12-11); skill path skills/copywriting/SKILL.md terkonfirmasi HTTP 200.",
+  "kind": "process-pattern",
+  "use": "Conversion copywriting — voice, positioning, dan workflow copy landing-page/email; proses saja, tanpa runtime code. Copy-nya mengisi hero, section, dan CTA satu halaman.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill di repo induk coreyhaines31/marketingskills (path skills/copywriting/SKILL.md). Repo induk aktif (komit + rilis v2.14.59, 2026-12-11); angka bintang adalah repo induk.",
+  "workflow": {
+    "step": "Step 3 — Write one direction",
+    "integration": "planned",
+    "role": "Conversion copy: voice + positioning + copy landing-page/email.",
+    "contribution": "Voice/positioning + draf copy hero, section, dan CTA.",
+    "output": "Draf conversion copy untuk hero, section, dan CTA.",
+    "evidence": "Fase 8 audit batch5 (2026-12-11): skills/copywriting/SKILL.md terkonfirmasi HTTP 200. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-11",
+    "stars": 65764,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE",
+    "verdictReason": "Active (commit and release v2.14.59 both 2026-12-11), MIT verified from LICENSE file, skill path skills/copywriting/SKILL.md confirmed HTTP 200. Rejected candidates: mikhailkho/copywriting-dr-nt (self-declared early, one field test lost), avectats7/copy-that-sells (28 stars), imMamdouhaboammar/conversion-copywriting-engine (proprietary licence)."
+  },
+  "category": "Copywriting",
+  "champion": true,
+  "championReason": "skill coreyhaines31/marketingskills, MIT, aktif; satu-satunya skill copywriting bernama persis"
+}
