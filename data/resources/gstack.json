@@ -1,0 +1,38 @@
+{
+  "name": "gstack",
+  "displayName": "GStack",
+  "repo": "garrytan/gstack",
+  "url": "https://github.com/garrytan/gstack",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/garrytan/gstack/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo garrytan/gstack via GitHub API /license (Fase 8 audit batch8, 2026-12-11).",
+  "kind": "process-pattern",
+  "use": "Pack skill agen Garry Tan: adversarial code review (/review), browser QA (/qa), guard perintah destruktif, dan PR berbasis bukti (/gstack-ship) untuk Claude Code/Codex. Workflow/QA tooling; browser QA-nya jalan saat build dan tidak ada yang dikirim ke halaman tamu.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Repo garrytan/gstack (143.564 bintang), aktif (push 2026-12-11), 34 rilis. Setup menjalankan install script + build browser sendiri; butuh Git + Bun (+ Node.js di Windows) — onboarding lebih berat daripada skill markdown-only. Angka efikasi self-reported (78,9% planted-bug catch) adalah ukuran vendor, bukan verifikasi independen. Repo bergerak sangat cepat (v1.109.x Des 2026); perlu pin versi untuk reproduksibilitas. Tanggal rilis terakhir (v1.109.0.0, 2026-12-07) dari indeks sekunder — GitHub releases API 403, tidak di-retry.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "planned",
+    "role": "Review adversarial + browser QA + ship PR berbasis bukti (juara Pipeline ship).",
+    "contribution": "Review, QA browser, dan PR ship dengan bukti.",
+    "output": "Verdict review + hasil QA browser + ship PR.",
+    "evidence": "Fase 8 audit batch8 (2026-12-11): push 2026-12-11, 34 rilis. Planned — belum pernah dijalankan di ADES. Peran sekunder Step 7 (ship)."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-07",
+    "stars": 143564,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/garrytan/gstack/blob/main/LICENSE",
+    "verdictReason": "Active (push 2026-12-11), MIT verified via GitHub API, 143,564 stars, 34 releases; review + browser-QA + ship pipeline directly strengthens ADES's QA/shipping stages."
+  },
+  "category": "Pipeline ship",
+  "champion": true,
+  "championReason": "MIT, 143.564 bintang, aktif; review + browser-QA + ship — satu-satunya di kategori"
+}
