@@ -34,5 +34,9 @@
   },
   "category": "Metodologi build",
   "champion": true,
-  "championReason": "skor 5, 336.338 bintang, v7.0.2; ponytail cadangan (disiplin minimal-code, skor 3, repo 6 bulan)"
+  "championReason": "skor 5, 336.338 bintang, v7.0.2; ponytail cadangan (disiplin minimal-code, skor 3, repo 6 bulan)",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Metodologi build Step 5 process (contract-first + TDD); planned, bukan run; mengatur cara kerja, bukan render.",
+  "roleReason": "Skor 5, 336.338 bintang, v7.0.2; metodologi, bukan renderer."
 }
