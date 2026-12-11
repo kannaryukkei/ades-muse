@@ -40,5 +40,11 @@
   "lever": "motion",
   "role": "reserve",
   "leverEvidence": "Pola React saja (spring reveal & stagger easing) jadi acuan feel di motionScript; TIDAK ADA kode Motion yang diimpor/dijalankan (registry: 'What runs is GSAP/CSS, not the Motion library').",
-  "roleReason": "Kalah dari GSAP: GSAP satu-satunya runtime animasi yang benar-benar di-vendor; motion hanya pola. Cadangan pola bila GSAP tidak dipakai."
+  "roleReason": "Kalah dari GSAP: GSAP satu-satunya runtime animasi yang benar-benar di-vendor; motion hanya pola. Cadangan pola bila GSAP tidak dipakai.",
+  "subLever": [
+    "motion.reveal-entrance"
+  ],
+  "subLeverReason": {
+    "motion.reveal-entrance": "CADANGAN — pola Spring Reveal & Stagger sebagai acuan feel di motionScript; yang berjalan GSAP/CSS, bukan library Motion."
+  }
 }
