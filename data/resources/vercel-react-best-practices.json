@@ -1,0 +1,37 @@
+{
+  "name": "vercel-react-best-practices",
+  "displayName": "Vercel React Best Practices",
+  "repo": "vercel-labs/agent-skills",
+  "url": "https://github.com/vercel-labs/agent-skills",
+  "license": "MIT (claimed in skill frontmatter only; GitHub API reports no repo-level license)",
+  "licenseUrl": "https://github.com/vercel-labs/agent-skills",
+  "licenseVerified": null,
+  "licenseVerifiedVia": "TIDAK TERVERIFIKASI (Fase 8 audit batch8, 2026-12-11): tidak ada file LICENSE di level repo yang terdeteksi GitHub API (license: null) — MIT hanya muncul di frontmatter skill menurut indeks pihak ketiga.",
+  "kind": "process-pattern",
+  "use": "Skill resmi Vercel: 40–70 aturan performa untuk React/Next.js dalam 8 kategori (menghilangkan waterfall, ukuran bundle, fetching server/client, re-render). Prompt-only skill, nol bobot runtime; tapi aturan khusus React/Next.js, jadi hanya prinsip performa generik yang transfer ke output vanilla single-file ADES.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "pending",
+  "notes": "PENDING: lisensi tidak terverifikasi di level repo. Skill bernama vercel-react-best-practices, folder react-best-practices di repo vercel-labs/agent-skills (koleksi resmi Vercel, 35.815 bintang, sangat aktif, push 2026-12-11). Repo muda (dibuat Des 2025); 216 open issue.",
+  "workflow": {
+    "step": "Step 5 — Build",
+    "integration": "pending",
+    "role": "Aturan performa React/Next.js (hanya prinsip generik yang transfer).",
+    "contribution": "Checklist performa generik untuk build vanilla.",
+    "output": "Checklist performa.",
+    "evidence": "PENDING: tidak ada LICENSE di level repo (Fase 8 audit batch8). Folder react-best-practices di vercel-labs/agent-skills."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "pending",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": null,
+    "stars": 35815,
+    "licenseVerified": false,
+    "licenseEvidenceUrl": "https://github.com/vercel-labs/agent-skills",
+    "verdictReason": "Repo exists and is very active (push 2026-12-11, 35,815 stars, official Vercel collection; skill name is vercel-react-best-practices, folder react-best-practices), but no repo-level LICENSE is detectable, so verdict stays pending."
+  },
+  "category": null,
+  "champion": false
+}
