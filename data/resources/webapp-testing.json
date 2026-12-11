@@ -34,5 +34,9 @@
   },
   "category": "Review browser E2E",
   "champion": false,
-  "backupFor": "Review browser E2E"
+  "backupFor": "Review browser E2E",
+  "lever": null,
+  "role": "reserve",
+  "leverEvidence": "Skill resmi Anthropic Step 6 planned; cadangan driver QA.",
+  "roleReason": "Kalah dari playwright; cadangan."
 }
