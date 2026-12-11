@@ -1,0 +1,14 @@
+{
+  "name": "process-closing",
+  "what": "Penutup halaman menggemakan proses 3–4 langkah yang konkret, bukan sekadar tombol.",
+  "sourceSite": "Shopify (shopify.com), Calendly (calendly.com), Duolingo (duolingo.com/business) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Shopify: 3 langkah bernomor (Add product → Customize → Set up payments). Calendly: marquee 4 hasil (Discovery Scheduled → Meeting Summarized → Interview Booked → Payment Received). Duolingo: 4 langkah operasional (Sign up → Check out → Portal → Redeem).",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat menutup halaman jasa/produk dengan proses mulai yang jelas — pengunjung pulang dengan gambaran 'mulai' yang konkret.",
+  "whenNotToUse": "Jangan memakai pola ini bila proses mulainya belum didefinisikan dengan jujur (langkah karangan).",
+  "requiresResources": []
+}
