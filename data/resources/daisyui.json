@@ -22,5 +22,19 @@
     "contribution": "Token komponen yang konsisten (radius 10px, badge pill, tombol 3rem).",
     "output": "Token komponen di CSS compiler.",
     "evidence": "src/compiler/compile.mjs cssFor(). Jangan campur dengan shadcn-ui di satu situs (playbook §2.2)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-10",
+    "lastRelease": "2026-11-26",
+    "stars": 43172,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/saadeghi/daisyui/blob/master/LICENSE",
+    "verdictReason": "Aktif, rilis stabil v5.8.3, MIT terverifikasi; peran token-only sah tapi bukan dependensi runtime situs."
+  },
+  "category": "Sistem komponen (pola)",
+  "champion": false,
+  "backupFor": "Sistem komponen (pola)"
 }
