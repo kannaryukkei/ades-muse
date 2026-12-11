@@ -39,5 +39,7 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "REJECTED Fase 8: dorman sejak 2024-09-02 (>2 tahun tanpa komit/rilis). Stat pill yang pernah diambil SUDAH ter-vendor sebagai kode di compiler — penolakan tidak merusak build.",
-  "roleReason": "REJECTED — jangan deklarasikan lagi. Bukan pemain/cadangan/penasihat aktif; dicatat hanya agar tidak dipakai ulang."
+  "roleReason": "REJECTED — jangan deklarasikan lagi. Bukan pemain/cadangan/penasihat aktif; dicatat hanya agar tidak dipakai ulang.",
+  "subLever": [],
+  "subLeverReason": {}
 }
