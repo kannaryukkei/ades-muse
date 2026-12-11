@@ -22,5 +22,19 @@
     "contribution": "Kosakata desain anti-generik untuk audit & polish (hierarki, pengulangan template).",
     "output": "Temuan audit + koreksi (maks 2 ronde), lalu convergence.",
     "evidence": "docs/ades-playbook.md §5 (audit order: Impeccable → hallmark). Peran sekunder: Step 3 — design vocabulary (playbook §4 Inputs for direction)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-11",
+    "stars": 125342,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/pbakaus/impeccable/blob/main/LICENSE",
+    "verdictReason": "Repo sangat aktif (komit dan rilis hari ini), Apache-2.0 terverifikasi, bintang tertinggi di batch."
+  },
+  "category": "Audit rasa/desain",
+  "champion": true,
+  "championReason": "skor 5, paling aktif (komit+rilis 11 Des), 125.342 bintang; hallmark = pass 2, unslop = redline pasca-render — keduanya cadangan, bukan juara kedua"
 }
