@@ -22,5 +22,19 @@
     "contribution": "Easing gaya spring + stagger reveal antar-kartu/section.",
     "output": "Easing/durasi reveal di motionScript (stagger 80ms mengikuti emilkowalski).",
     "evidence": "src/compiler/compile.mjs motionScript() — yang berjalan adalah GSAP/CSS, bukan library Motion."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-08",
+    "stars": 36290,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/motiondivision/motion/blob/main/LICENSE",
+    "verdictReason": "Repo aktif dan MIT terverifikasi; tapi perannya di ADES hanya pola, bukan runtime — jangan klaim terimpor."
+  },
+  "category": "Animasi runtime",
+  "champion": false,
+  "backupFor": "Animasi runtime"
 }
