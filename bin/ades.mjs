@@ -1,0 +1,201 @@
+#!/usr/bin/env node
+/**
+ * ades — ADES compiler CLI (Node stdlib only, zero dependencies).
+ *
+ *   ades build <contract.json> [--content <content.json>] -o <dir> [--validate] [--assets-manifest <json>]
+ *   ades validate <contract.json> [--assets-manifest <json>]
+ *   ades brief <brief.json> -o <dir>
+ *
+ * --validate means: the contract must pass BOTH the structural check
+ * (src/compiler/validate-contract.mjs) AND the repo validator
+ * (scripts/qa-creative-contract-v2.7.mjs, when found by walking up from the
+ * contract) — otherwise nothing is generated (exit 1). A contract that fails
+ * validation is never silently built: the Roda Pagi contract, for example,
+ * fails --validate on exactly one check (promisesAttested is false, a
+ * deliberate Fase 1 decision: its H1 is a mood line, not a promise).
+ * Without --validate, `build` still generates, but prints every structural
+ * warning and placeholder so the scaffold is never mistaken for a verified site.
+ */
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { compileContract } from '../src/compiler/compile.mjs';
+import { validateContract } from '../src/compiler/validate-contract.mjs';
+import { briefToContract } from '../src/compiler/brief-to-contract.mjs';
+
+const COMPILER_DIR = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT_HINT = resolve(COMPILER_DIR, '..', '..');
+
+function usage() {
+  return `ades — ADES compiler (Visual Contract v2.7 -> scaffold HTML)
+
+Usage:
+  ades build <contract.json> [--content <content.json>] -o <dir> [--validate] [--assets-manifest <json>]
+  ades validate <contract.json> [--assets-manifest <json>]
+  ades brief <brief.json> -o <dir>
+
+--validate  refuse to generate unless the contract passes the structural check
+            AND the repo validator (scripts/qa-creative-contract-v2.7.mjs).
+            Without it, build still generates but prints all warnings.
+The compiler never invents copy: missing copy renders as a visible TODO
+placeholder. The output is a scaffold starter, not a verified site — run
+qa-site / qa-commercial on it, and a stranger test, before calling it done.`;
+}
+
+function findUp(startDir, relPath) {
+  let dir = resolve(startDir);
+  for (;;) {
+    const candidate = join(dir, relPath);
+    if (existsSync(candidate)) return candidate;
+    const parent = dirname(dir);
+    if (parent === dir) return null;
+    dir = parent;
+  }
+}
+
+function parseArgs(argv) {
+  const positional = [];
+  const flags = {};
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '-o' || a === '--output') flags.output = argv[++i];
+    else if (a === '--content') flags.content = argv[++i];
+    else if (a === '--assets-manifest') flags.assetsManifest = argv[++i];
+    else if (a === '--validate') flags.validate = true;
+    else if (a === '--help' || a === '-h') flags.help = true;
+    else if (a.startsWith('--')) flags[a.slice(2)] = true;
+    else positional.push(a);
+  }
+  return { positional, flags };
+}
+
+function readJson(path, label) {
+  try {
+    return JSON.parse(readFileSync(path, 'utf8'));
+  } catch (err) {
+    console.error(`ades: cannot read ${label} ${path}: ${err.message}`);
+    process.exit(1);
+  }
+}
+
+function printValidation(result, title) {
+  console.log(`${title}: ${result.total - result.failures.length}/${result.total} checks passed`);
+  for (const f of result.failures) console.log(`  FAIL  ${f.check}${f.detail ? ` — ${f.detail}` : ''}`);
+  return result.ok;
+}
+
+/** Run the repo validator against a contract path; returns { ran, ok, summary }. */
+function runRepoValidator(contractPath, assetsManifest) {
+  const script = findUp(dirname(resolve(contractPath)), 'scripts/qa-creative-contract-v2.7.mjs')
+    ?? join(REPO_ROOT_HINT, 'scripts', 'qa-creative-contract-v2.7.mjs');
+  if (!existsSync(script)) {
+    return { ran: false, ok: false, summary: 'repo validator not found (scripts/qa-creative-contract-v2.7.mjs) — skipped, NOT a pass' };
+  }
+  const args = [script, contractPath];
+  if (assetsManifest) args.push('--assets-manifest', assetsManifest);
+  const res = spawnSync(process.execPath, args, { encoding: 'utf8' });
+  const out = (res.stdout ?? '') + (res.stderr ?? '');
+  const m = /(\d+)\/(\d+) checks passed/.exec(out);
+  const fails = out.split('\n').filter((l) => l.startsWith('FAIL '));
+  return {
+    ran: true,
+    ok: res.status === 0,
+    summary: m ? `${m[1]}/${m[2]} repo-validator checks passed` : `repo validator exit ${res.status}`,
+    fails,
+  };
+}
+
+function cmdValidate(positional, flags) {
+  const contractPath = positional[0];
+  if (!contractPath) { console.error(usage()); process.exit(1); }
+  const contract = readJson(contractPath, 'contract');
+  const dir = dirname(resolve(contractPath));
+  const patternsDir = findUp(dir, 'data/patterns');
+  const manifest = flags.assetsManifest ? readJson(flags.assetsManifest, 'assets manifest') : null;
+  const result = validateContract(contract, { contractDir: dir, assetsManifest: manifest, patternsDir });
+  const structuralOk = printValidation(result, 'ades validate (structural, contract-only)');
+  const repo = runRepoValidator(contractPath, flags.assetsManifest);
+  console.log(`repo validator: ${repo.summary}`);
+  if (repo.ran && !repo.ok) for (const f of repo.fails.slice(0, 20)) console.log(`  ${f}`);
+  if (!repo.ran) console.log(`  NOTE  ${repo.summary}`);
+  process.exit(structuralOk && (!repo.ran || repo.ok) ? 0 : 1);
+}
+
+function cmdBrief(positional, flags) {
+  const briefPath = positional[0];
+  if (!briefPath || !flags.output) { console.error(usage()); process.exit(1); }
+  const brief = readJson(briefPath, 'brief');
+  let out;
+  try {
+    out = briefToContract(brief);
+  } catch (err) {
+    console.error(`ades brief: ${err.message}`);
+    process.exit(1);
+  }
+  mkdirSync(flags.output, { recursive: true });
+  writeFileSync(join(flags.output, 'visual-contract.json'), `${JSON.stringify(out.contract, null, 2)}\n`);
+  writeFileSync(join(flags.output, 'content.json'), `${JSON.stringify(out.content, null, 2)}\n`);
+  console.log(`ades brief: wrote ${join(flags.output, 'visual-contract.json')} + content.json`);
+  console.log('DRAFT contract — operatorApproval is "DRAFT — not operator-approved".');
+  console.log('hero.copy.promisesAttested is false in a draft: attest the H1 before release.');
+  for (const w of out.warnings) console.log(`  WARN  ${w}`);
+  console.log('Next: review the draft, fill every TODO, then: ades build visual-contract.json --content content.json -o site/');
+}
+
+function cmdBuild(positional, flags) {
+  const contractPath = positional[0];
+  if (!contractPath || !flags.output) { console.error(usage()); process.exit(1); }
+  const contract = readJson(contractPath, 'contract');
+  const content = flags.content ? readJson(flags.content, 'content pack') : {};
+  const dir = dirname(resolve(contractPath));
+  const patternsDir = findUp(dir, 'data/patterns');
+  const manifest = flags.assetsManifest ? readJson(flags.assetsManifest, 'assets manifest') : null;
+  const result = validateContract(contract, { contractDir: dir, assetsManifest: manifest, patternsDir });
+  const structuralOk = printValidation(result, 'ades build (structural, contract-only)');
+  if (flags.validate && !structuralOk) {
+    console.error('ades build --validate: structural validation failed — nothing generated.');
+    process.exit(1);
+  }
+  if (!structuralOk) console.log('ades build: continuing WITHOUT --validate — output is an UNVALIDATED scaffold.');
+
+  const { html, report } = compileContract(contract, content);
+  mkdirSync(flags.output, { recursive: true });
+  const outHtml = join(flags.output, 'index.html');
+  const outContract = join(flags.output, 'visual-contract.json');
+  writeFileSync(outHtml, html);
+  writeFileSync(outContract, `${JSON.stringify(contract, null, 2)}\n`);
+  console.log(`ades build: wrote ${outHtml} (${Buffer.byteLength(html, 'utf8')} B) + visual-contract.json`);
+  console.log(`  .reveal elements: ${report.revealUsed}/${report.revealDeclared} declared`);
+  console.log(`  signal elements emitted: ${report.signalEmitted.length} (max ${report.signalMax}) — ${report.signalEmitted.join(', ')}`);
+  for (const [section, n] of Object.entries(report.wordCounts)) {
+    console.log(`  words[${section}]: ${n} (max ${contract.text?.maxWordsPerSection})`);
+  }
+  for (const p of report.placeholders) console.log(`  TODO  ${p}`);
+  for (const w of report.warnings) console.log(`  WARN  ${w}`);
+
+  if (flags.validate) {
+    const repo = runRepoValidator(outContract, flags.assetsManifest);
+    console.log(`repo validator on generated site: ${repo.summary}`);
+    if (repo.ran && !repo.ok) {
+      for (const f of repo.fails.slice(0, 20)) console.log(`  ${f}`);
+      rmSync(outHtml, { force: true });
+      rmSync(outContract, { force: true });
+      console.error('ades build --validate: repo validator failed — generated files removed, nothing kept.');
+      process.exit(1);
+    }
+    if (!repo.ran) console.log(`  NOTE  ${repo.summary}`);
+  }
+}
+
+function main() {
+  const { positional, flags } = parseArgs(process.argv.slice(2));
+  if (flags.help || positional.length === 0) { console.log(usage()); process.exit(flags.help ? 0 : 1); }
+  const [cmd, ...rest] = positional;
+  if (cmd === 'build') cmdBuild(rest, flags);
+  else if (cmd === 'validate') cmdValidate(rest, flags);
+  else if (cmd === 'brief') cmdBrief(rest, flags);
+  else { console.error(`ades: unknown command "${cmd}"\n${usage()}`); process.exit(1); }
+}
+
+main();
