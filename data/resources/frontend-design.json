@@ -38,5 +38,11 @@
   "lever": "arah-desain",
   "role": "reserve",
   "leverEvidence": "Skill resmi Anthropic, Step 3 planned; cadangan resmi art-direction, belum dipakai sebagai input ADES.",
-  "roleReason": "Kalah dari taste-skill (satu-satunya yang benar-benar dipakai sebagai input art-direction); cadangan resmi."
+  "roleReason": "Kalah dari taste-skill (satu-satunya yang benar-benar dipakai sebagai input art-direction); cadangan resmi.",
+  "subLever": [
+    "qa.taste-design"
+  ],
+  "subLeverReason": {
+    "qa.taste-design": "CADANGAN — arah estetik/antitemplate resmi Anthropic; cadangan resmi taste-skill untuk Step 3 (planned)."
+  }
 }
