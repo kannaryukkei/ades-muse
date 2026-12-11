@@ -1,0 +1,38 @@
+{
+  "name": "frontend-design",
+  "displayName": "Frontend Design",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/LICENSE.txt",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE.txt di folder skill skills/frontend-design/ di repo induk anthropics/skills (Fase 8 audit batch6, 2026-12-11); folder skills/frontend-design ada di repo induk.",
+  "kind": "process-pattern",
+  "use": "Skill resmi Anthropic untuk desain frontend yang khas dan disengaja: arah estetik, tipografi, dan pilihan visual yang tidak terbaca sebagai default template saat membangun UI baru atau merombak yang lama. Panduan desain diimplementasikan ulang oleh compiler ke dalam halaman; tidak ada kode repo yang di-bundle.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill resmi Anthropic di repo induk anthropics/skills (path skills/frontend-design/SKILL.md; lisensi Apache-2.0 per-skill via LICENSE.txt). Repo induk aktif (komit 2026-12-04, 207.033 bintang — angka repo induk). Cadangan taste-skill untuk arah desain.",
+  "workflow": {
+    "step": "Step 3 — Write one direction",
+    "integration": "planned",
+    "role": "Arah desain alternatif (cadangan taste-skill).",
+    "contribution": "Arah estetik + tipografi + pilihan visual anti-template.",
+    "output": "Input direction spec (arah estetik).",
+    "evidence": "Fase 8 audit batch6 (2026-12-11): skills/frontend-design ada di anthropics/skills. Planned — belum pernah dijalankan di ADES."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-04",
+    "lastRelease": null,
+    "stars": 207033,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/LICENSE.txt",
+    "verdictReason": "Skill resmi Anthropic, folder skills/frontend-design ada di anthropics/skills, lisensi Apache-2.0 terverifikasi dari LICENSE.txt di folder skill, repo induk aktif (komit 2026-12-04). Angka bintang/fork adalah repo induk."
+  },
+  "category": "Arah desain (art direction)",
+  "champion": false,
+  "backupFor": "Arah desain (art direction)"
+}
