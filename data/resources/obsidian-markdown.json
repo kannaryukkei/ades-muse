@@ -34,5 +34,9 @@
   },
   "category": "Format catatan",
   "champion": true,
-  "championReason": "skill resmi Obsidian, MIT; satu-satunya di kategori — peran pendukung"
+  "championReason": "skill resmi Obsidian, MIT; satu-satunya di kategori — peran pendukung",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Format catatan; Supporting, planned. Peran pendukung, bukan render.",
+  "roleReason": "Skill resmi Obsidian, MIT; peran pendukung."
 }
