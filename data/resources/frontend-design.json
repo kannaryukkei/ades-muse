@@ -34,5 +34,9 @@
   },
   "category": "Arah desain (art direction)",
   "champion": false,
-  "backupFor": "Arah desain (art direction)"
+  "backupFor": "Arah desain (art direction)",
+  "lever": "arah-desain",
+  "role": "reserve",
+  "leverEvidence": "Skill resmi Anthropic, Step 3 planned; cadangan resmi art-direction, belum dipakai sebagai input ADES.",
+  "roleReason": "Kalah dari taste-skill (satu-satunya yang benar-benar dipakai sebagai input art-direction); cadangan resmi."
 }
