@@ -15,8 +15,7 @@ semua angka berasal dari `champions.json` + `data/resources/` (audit 11 Des 2026
   grill-me (`grill-me.md`), axe-core + lighthouse + playwright (`logs/`),
   code review (`code-review.md`), security audit (`security-audit.md`),
   SEO audit (`seo-audit.md`), video Hyperframes (`hyperframes-proof.mp4`).
-- **Yang gagal, dicatat gagal** — lihat `PROOF_REPORT.md` (di
-  `~/workspace/ades-phase8/`): 2 check qa-commercial gagal (focal-point
+- **Yang gagal, dicatat gagal** — lihat bagian 'Kenapa Ada Batas' di halaman ini: 2 check qa-commercial gagal (focal-point
   proxy vs H1 tersembunyi; pin vs sampler 400px), qa-site 53 MAJOR yang
   semuanya artefak lingkungan/protokol, dan 1 kategori kosong (Minimalisme —
   caveman HELD, tidak dipaksakan juaranya).
