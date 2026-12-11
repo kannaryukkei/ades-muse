@@ -34,5 +34,9 @@
   },
   "category": "Review browser E2E",
   "champion": false,
-  "backupFor": "Review browser E2E"
+  "backupFor": "Review browser E2E",
+  "lever": null,
+  "role": "reserve",
+  "leverEvidence": "CLI agen resmi Microsoft (repo mandiri), Step 6 planned; cadangan driver QA.",
+  "roleReason": "Kalah dari playwright (skor 5, SUDAH dieksekusi nyata); satu juara driver, bukan empat."
 }
