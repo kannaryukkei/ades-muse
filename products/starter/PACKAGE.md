@@ -1,18 +1,16 @@
 # Paket Starter — ADES Landing Page (satu halaman)
 
-> **STATUS: DOKUMEN PAKET SIAP PUSH — BUKAN PENAWARAN YANG SUDAH DIKIRIM.**
+> **STATUS: ANGKA FINAL DITETAPKAN 11 DES 2026 — DOKUMEN PAKET SIAP PAKAI UNTUK PENAWARAN, BUKAN PENAWARAN YANG SUDAH DIKIRIM.**
+> Harga di §4, jumlah revisi di §5, dan timeline di §6 adalah **angka final yang ditetapkan Muse atas delegasi wewenang putusan owner (11 Des 2026)** — bukan lagi usulan awal. Perubahan atas angka-angka ini setelah tanggal ini butuh penetapan baru yang dicatat di dokumen ini.
+>
 > Dokumen ini adalah paket komersial untuk tier **starter** — satu-satunya tier
 > ADES yang berstatus **CURRENT PROVEN PRODUCTION BASELINE**
-> (`products/starter/PRODUCT_PROFILE.md` v0.1.0). Harga di bawah ini adalah
-> **harga awal yang masih bisa direvisi owner** sebelum penawaran pertama
-> dikirim ke klien mana pun. Ketentuan revisi dan timeline di §5–§6 adalah
-> **usulan awal, belum disetujui owner** — owner menetapkan angka final
-> sebelum paket ini dipakai untuk menawar.
->
-> Sumber status tier: `products/README.md` (repo `kannaryukkei/ades-muse`,
-> head `bcb8587e`). Tier **business** (0/11 syarat §9 terpenuhi) dan tier
+> (`products/starter/PRODUCT_PROFILE.md` v0.1.0). Tier **business** (0/11 syarat §9 terpenuhi) dan tier
 > **custom** (placeholder, belum dikembangkan) **tidak dijual** lewat paket
 > ini — lihat §8.
+>
+> Sumber status tier: `products/README.md` (repo `kannaryukkei/ades-muse`,
+> head `e5ce73ec`).
 
 ## 1. Apa itu paket starter
 
@@ -93,16 +91,17 @@ ulang di bawah penawaran Custom Website dan profil delivery yang sesuai
 landing page sambil menyerap scope tambahan secara diam-diam (profil §7–§8;
 `products/README.md` §4.3).
 
-## 4. Harga awal
+## 4. Harga final
 
-- **IDR 1.500.000** — harga awal (base offer reference) untuk paket starter
-  satu halaman, sesuai profil starter §8 ("Current Landing Page base offer
-  reference: IDR 1,500,000").
-- **Label wajib:** ini adalah **harga awal yang masih bisa direvisi owner**.
-  Ini referensi komersial yang dikelola operator, **bukan** kriteria
-  penerimaan teknis dan **bukan** harga publik yang dijamin. Sebelum setiap
-  komitmen klien, konfirmasi harga final, kapasitas, scope, syarat komersial,
-  dan penawaran tertulis (profil §8).
+- **IDR 1.500.000** — harga final untuk paket starter satu halaman,
+  sesuai profil starter §8 ("Current Landing Page base offer reference:
+  IDR 1,500,000"), ditetapkan sebagai harga final **11 Des 2026**.
+- **Harga final** berarti: harga ini yang dipakai untuk penawaran — bukan
+  lagi referensi yang masih bisa direvisi owner secara sepihak. Perubahan
+  harga setelah tanggal penetapan butuh penetapan baru yang dicatat di
+  dokumen ini. Harga ini **bukan** kriteria penerimaan teknis dan **bukan**
+  harga publik yang dijamin. Sebelum setiap komitmen klien, konfirmasi
+  kapasitas, scope, syarat komersial, dan penawaran tertulis (profil §8).
 - Harga dihitung dari scope lengkap yang disetujui dan asesmen
   effort/risiko — bukan pengali tetap atau rumus jumlah halaman
   (`products/README.md` §4.3 butir 5). Tidak ada harga lain yang tercantum
@@ -114,8 +113,7 @@ landing page sambil menyerap scope tambahan secara diam-diam (profil §7–§8;
 
 ## 5. Jumlah revisi
 
-**Usulan awal — belum disetujui owner; owner menetapkan angka final sebelum
-penawaran pertama.**
+**Angka final — ditetapkan 11 Des 2026.**
 
 - Termasuk **2 (dua) putaran revisi desain** setelah build pertama
   diserahkan untuk ditinjau: tiap putaran adalah satu batch koreksi
@@ -131,9 +129,7 @@ penawaran pertama.**
 
 ## 6. Timeline
 
-**Usulan awal — belum disetujui owner; owner menetapkan timeline final
-sebelum penawaran pertama. Tidak ada tenggat tetap yang ditetapkan profil
-mana pun.**
+**Angka final — ditetapkan 11 Des 2026. Tidak ada tenggat tetap lain yang ditetapkan profil mana pun.**
 
 - Timeline indikatif: **± 7–14 hari kerja** sejak **brief lengkap +
   aset/foto nyata klien diterima** (lihat §7) sampai build siap handover —
@@ -160,8 +156,8 @@ Pekerjaan tidak dimulai sebelum semua ini ada:
    halaman tidak boleh mengklaim menampilkan bisnis klien yang sebenarnya.
    Klaim, testimoni, dan bukti hanya dipakai dengan izin publikasi.
 3. **Detail kontak, kebijakan, dan batasan legal/privasi/merek** dari klien.
-4. **Persetujuan tertulis atas scope satu halaman** (dan harga final
-   setelah owner merevisi §4) sebelum build dimulai.
+4. **Persetujuan tertulis atas scope satu halaman** (dan harga final di §4)
+   sebelum build dimulai.
 
 Bila fakta atau aset kritis hilang: ADES bertanya, memakai pengganti yang
 disetujui, atau menghilangkan klaim yang tidak didukung — tidak mengarang
@@ -170,7 +166,7 @@ disetujui, atau menghilangkan klaim yang tidak didukung — tidak mengarang
 ## 8. Bila gate tidak lolos — perbaiki desain, bukan longgarkan gate
 
 - Build yang gagal validator v2.7 atau QA situs **tidak diserahkan** dan
-  **tidak di-deploy sebagai "lolos"**. Yang diperbaiki adalah **desain
+  **tidak di-deploy sebagai \"lolos\"**. Yang diperbaiki adalah **desain
   dan/atau kontraknya** sampai patuh pada gate — gate tidak dilonggarkan,
   ambang tidak diturunkan, dan peserta/check tidak dikecualikan supaya
   lolos.
@@ -181,7 +177,7 @@ disetujui, atau menghilangkan klaim yang tidak didukung — tidak mengarang
   (Opsi B) juga bukan pelonggaran: gate baru menuntut lebih banyak
   informasi (3 check menggantikan 1), bukan lebih sedikit.
 - Kegagalan gate dicatat apa adanya di handover/QA evidence, termasuk
-  check mana yang gagal dan mengapa. Klaim "lolos QA" hanya boleh merujuk
+  check mana yang gagal dan mengapa. Klaim \"lolos QA\" hanya boleh merujuk
   pada run validator/QA yang benar-benar dijalankan atas build yang
   diserahkan, dengan skornya.
 - Aturan yang sama berlaku untuk owner-test (`docs/owner-test-protocol.md`):
@@ -195,7 +191,7 @@ disetujui, atau menghilangkan klaim yang tidak didukung — tidak mengarang
   (`products/README.md`). Tidak ada janji multi-page, batas halaman tetap,
   waktu delivery, atau harga business di dokumen ini.
 - **Tier custom:** tidak dijual. Profilnya `0.2.0-placeholder`; 8 area
-  kapabilitasnya dinyatakan "Not yet defined or approved".
+  kapabilitasnya dinyatakan \"Not yet defined or approved\".
 - **Testimoni, daftar klien, dan portofolio klien:** tidak ada — tidak ada
   yang terbukti. Satu-satunya contoh yang dirujuk adalah Roda Pagi,
   contoh internal dari pipeline ADES, bukan klien berbayar.
