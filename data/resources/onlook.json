@@ -1,0 +1,18 @@
+{
+  "name": "onlook",
+  "displayName": "Onlook",
+  "repo": "onlook-dev/onlook",
+  "url": "https://github.com/onlook-dev/onlook",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/onlook-dev/onlook/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "process-pattern",
+  "use": "Visual Edit Review — acuan cara meninjau perubahan visual langsung pada elemen (cek hover, spacing, dan state sebelum rilis). Pola proses saja, bukan dijalankan live di halaman ini.",
+  "arunikaState": "pola proses",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": "Tidak ada di data/repo-library.json sebelumnya — ditambahkan registry ini (Fase 6A)."
+}
