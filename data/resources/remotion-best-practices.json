@@ -1,0 +1,37 @@
+{
+  "name": "remotion-best-practices",
+  "displayName": "Remotion Best Practices",
+  "repo": "remotion-dev/skills",
+  "url": "https://github.com/remotion-dev/skills",
+  "license": "unverified — no LICENSE file at repo root",
+  "licenseUrl": null,
+  "licenseVerified": null,
+  "licenseVerifiedVia": "TIDAK TERVERIFIKASI (Fase 8 audit batch5, 2026-12-11): tidak ada LICENSE file di repo root, tidak ada licence field di package.json; framework yang didokumentasikan berlisensi komersial.",
+  "kind": "process-pattern",
+  "use": "Skill resmi Remotion (router atas 13 sub-skill Remotion) untuk membuat video secara programatik di React — komposisi, animasi interpolate/spring, caption, audio, 3D, rendering; proses saja, tanpa runtime code. BUKAN pola halaman statis; idiom motion-nya (useCurrentFrame/interpolate, tanpa CSS animation) bertentangan dengan animasi web.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "pending",
+  "notes": "Skill di repo induk remotion-dev/skills (path skills/remotion-best-practices/SKILL.md). PENDING: lisensi tidak terverifikasi + framework Remotion berlisensi komersial — ADES tidak boleh mengadopsi pola runtime Remotion tanpa cek lisensi. Alternatif Apache-2.0: hyperframes.",
+  "workflow": {
+    "step": "Supporting — no ADES step",
+    "integration": "pending",
+    "role": "Router skill produksi video Remotion — tanpa peran halaman ADES.",
+    "contribution": "Tidak ada (toolchain video, bukan halaman).",
+    "output": "Tidak ada.",
+    "evidence": "PENDING: lisensi tidak terverifikasi (Fase 8 audit batch5). Skill path skills/remotion-best-practices/SKILL.md terkonfirmasi HTTP 200."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "pending",
+    "credibilityScore": 3,
+    "lastCommit": "2026-12-07",
+    "lastRelease": null,
+    "stars": 9154,
+    "licenseVerified": false,
+    "licenseEvidenceUrl": null,
+    "verdictReason": "Official vendor repo, active (last commit 2026-12-07), skill path skills/remotion-best-practices/SKILL.md confirmed HTTP 200 — but licence unverified: no LICENSE file at repo root, no licence field in package.json, and the framework it documents is commercially licensed, so it cannot be adopted as a champion yet."
+  },
+  "category": null,
+  "champion": false
+}
