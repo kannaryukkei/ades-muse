@@ -11,10 +11,10 @@
   "name": "ades-muse",
   "private": false,
   "scripts": {
-    "qa": "node scripts/qa-creative-contract.mjs examples/roda-pagi/visual-contract.json && node scripts/qa-site.mjs examples/roda-pagi --closed-day minggu && node scripts/qa-commercial.mjs examples/roda-pagi",
+    "qa": "node scripts/qa-creative-contract-v2.7.mjs examples/roda-pagi/visual-contract.json && node scripts/qa-site.mjs examples/roda-pagi --closed-day minggu && node scripts/qa-commercial.mjs examples/roda-pagi",
     "qa:commercial": "node scripts/qa-commercial.mjs examples/roda-pagi",
-    "qa:contract": "node scripts/qa-creative-contract.mjs examples/roda-pagi/visual-contract.json",
-    "qa:roda-pagi": "node scripts/qa-creative-contract.mjs examples/roda-pagi/visual-contract.json && node scripts/qa-site.mjs examples/roda-pagi --closed-day minggu && node scripts/qa-commercial.mjs examples/roda-pagi",
+    "qa:contract": "node scripts/qa-creative-contract-v2.7.mjs examples/roda-pagi/visual-contract.json",
+    "qa:roda-pagi": "node scripts/qa-creative-contract-v2.7.mjs examples/roda-pagi/visual-contract.json && node scripts/qa-site.mjs examples/roda-pagi --closed-day minggu && node scripts/qa-commercial.mjs examples/roda-pagi",
     "qa:site": "node scripts/qa-site.mjs examples/roda-pagi --closed-day minggu",
     "qa:rendered-audit": "node scripts/qa-site.mjs --rendered-audit",
     "qa:v23": "node scripts/qa-creative-contract-v2.3.mjs test/fixtures/valid-v2.3-contract.json",
@@ -30,3 +30,4 @@
   "type": "module",
   "version": "2.7.0"
 }
+
