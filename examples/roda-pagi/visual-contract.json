@@ -138,14 +138,14 @@
   },
   "hero": {
     "framing": "full-bleed-photo",
-    "desktopComposition": "Full-bleed photo field: the workshop photo covers the right 48% of the hero edge to edge (photo area 0.48 of the hero, under the 0.5 dominance cap for a non-humanMoment interior photo); a dark ink panel overlaps the photo’s left edge by design (editorial-asymmetric overlap, not a clean 50/50 split). H1 breaks across the seam, two-tone: lead line \"Sepeda kembali\" in pure white (#FFFFFF, the declared highlight), second line \"jalan hari ini.\" in safety orange. Small paper 08.00 numeral (700 weight, 30px max) as the time marker, not a loud element. Evidence line, one CTA row (Booking servis + Lihat layanan & harga), price anchor \"Servis dari Rp60.000\". The photo IS the hero; the type sits on its edge.",
+    "desktopComposition": "Full-bleed photo field: the workshop photo covers the right 42% of the hero edge to edge (photo area 0.47 of the hero at the rendered parallax scale, under the 0.5 dominance cap for a non-humanMoment interior photo — Fase 4A narrowed it from 48% and cut the parallax oversize from 18% to 6% because the 1.18× pre-scale made the rendered photo 0.67–0.74 of the hero despite the 48% figure); a dark ink panel overlaps the photo’s left edge by design (editorial-asymmetric overlap, not a clean 50/50 split). H1 breaks across the seam, two-tone: lead line \"Sepeda kembali\" in pure white (#FFFFFF, the declared highlight), second line \"jalan hari ini.\" in safety orange. Small paper 08.00 numeral (700 weight, 30px max) as the time marker, not a loud element. Evidence line, one CTA row (Booking servis + Lihat layanan & harga), price anchor \"Servis dari Rp60.000\". The photo IS the hero; the type sits on its edge.",
     "mobileComposition": "Independent composition: photo as a top band (18vh, full-bleed, no text over it); ink panel below with H1, small paper 08.00 numeral, evidence line, and CTA stacked. The evidence line and CTA must sit inside the first viewport at 390x844. Gutter 20px at 390px.",
     "evidence": "Senin–Sabtu 08.00–17.00, Minggu tutup · 6 kursi tunggu · Kopi Rp15.000",
     "visualSubject": "Foto bengkel asli berlisensi (CC BY-SA): sepeda di stand, dinding penuh sepeda — produknya kelihatan, bukan ilustrasi. Bukan foto Roda Pagi; dikasih caption jujur di footer.",
     "maxElements": 15,
     "visualAssetPath": "assets/workshop.jpg",
     "visualAssetType": "licensed photograph",
-    "visualAssetPurpose": "The hero's proof: the workshop photo IS the hero — a full-bleed field on the right 48%, with the H1 breaking across the photo/panel seam. The photo does the talking; the text stays short.",
+    "visualAssetPurpose": "The hero's proof: the workshop photo IS the hero — a full-bleed field on the right 42%, with the H1 breaking across the photo/panel seam. The photo does the talking; the text stays short.",
     "primaryCTA": {
       "label": "Booking servis",
       "destination": "#pesan",
@@ -200,12 +200,12 @@
     {
       "name": "Layanan & Harga",
       "purpose": "Every price scannable at a glance; the visitor’s first job is price.",
-      "visualIdea": "Price board on a paper band — full-width rows under a 2px ink rule: service name in bold left, one short line, price as a large bold ink numeral right. Ink rule separates the two groups (servis / ganti & setting). \"Plus harga ban/rantai\" as a small steel note under the row, never hidden.",
+      "visualIdea": "Price board on a paper band — full-width rows under a 2px ink rule: service name in bold left, one short line, price as a large bold ink numeral right. Ink rule separates the two groups (servis / ganti & setting). \"Plus harga ban/rantai\" as a small steel note under the row, never hidden. An ink Booking servis button under the board, next step after the prices.",
       "layoutPattern": "price-board",
       "kicker": "LAYANAN & HARGA",
       "sub": "Enam layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.",
       "maxEmptyFieldRatio": 0.4,
-      "minComponents": 4,
+      "minComponents": 5,
       "minColumnBalance": 0.45
     },
     {
@@ -233,12 +233,12 @@
     {
       "name": "Jam & Lokasi",
       "purpose": "Answer \"are you open now, where are you\" with the same directness as the hero; the closed Sunday is visible, not footnoted.",
-      "visualIdea": "Timetable on slate: days in paper, hours as large tabular numerals; the Sunday row reads \"MINGGU\" in orange with \"Tutup\" in paper struck through (orange is the one Sunday marker; the struck-through time stays paper). Address as a large address block, not a card.",
+      "visualIdea": "Timetable on slate: days in paper, hours as large tabular numerals; the Sunday row reads \"MINGGU\" in orange with \"Tutup\" in paper struck through (orange is the one Sunday marker; the struck-through time stays paper). Address as a large address block, not a card. A hairline paper rule closes the band under the timetable and address, followed by an ink Booking servis button.",
       "layoutPattern": "timetable",
       "kicker": "JAM & LOKASI",
       "sub": "Senin–Sabtu 08.00–17.00, Minggu tutup.",
       "maxEmptyFieldRatio": 0.4,
-      "minComponents": 4,
+      "minComponents": 5,
       "minColumnBalance": 0.45
     },
     {
@@ -273,7 +273,7 @@
       "source": "Wikimedia Commons — \"Bike workshop - bicycle repair shop.jpg\" by Alextredz",
       "rights": "CC BY-SA 4.0 — attribution in footer. Illustrative photo, NOT a photo of Roda Pagi (fictional business has no photos).",
       "kind": "photo",
-      "crop": "1280x853 landscape, used right 48% (desktop) / top band (mobile)",
+      "crop": "1280x853 landscape, used right 42% (desktop) / top band (mobile)",
       "localFile": "assets/workshop.jpg",
       "loadEvidence": "qa-site 2026-12-02: naturalWidth 1280 > 0 at 1440; images 4/4 loaded",
       "role": "hero",
@@ -353,7 +353,7 @@
   "operatorApproval": {
     "by": "Muse — v2.7 migration approved under owner delegation 2026-12-11; decisions per Fase 1 decision log",
     "date": "2026-12-11",
-    "version": "2.7 (v2.2 → v2.7 migration, Fase 1 apply + coordinator fix: hero photo 48%, numeral demoted, signal ≤ 6, H1 two-tone white lead = highlight #FFFFFF / orange second line, hero caption = 4th captioned figure, maxElements 15, galleryMin 4, FAQ + subs + tracking 0.12em; Fase 3C: hero.copy.kind=mood + moodNote — gate v2.4 direvisi, mood line dinyatakan eksplisit, bukan attestasi palsu)"
+    "version": "2.7 (v2.2 → v2.7 migration, Fase 1 apply + coordinator fix: hero photo 48%, numeral demoted, signal ≤ 6, H1 two-tone white lead = highlight #FFFFFF / orange second line, hero caption = 4th captioned figure, maxElements 15, galleryMin 4, FAQ + subs + tracking 0.12em; Fase 3C: hero.copy.kind=mood + moodNote — gate v2.4 direvisi, mood line dinyatakan eksplisit, bukan attestasi palsu; Fase 4A: hero photo 48%→42% + parallax oversize 18%→6% + settle zoom dihapus (rendered photo 0.74→0.47, di bawah cap dominansi 0.5), kunci colorRoles.signalElements dihapus, H2 'Cara booking: tiga langkah, sepeda beres.', divider ink di Layanan & Harga + hairline di Jam & Lokasi, tombol Booking servis (ink, bukan signal) di kedua seksi + minComponents 4→5 (lantai efektif QA adalah 5 — threshold per-seksi di-resolve dari nama H2 render, yang tak pernah cocok dengan nama seksi kontrak, jadi fallback ke entri pertama/Hero 5), demo-note form dipangkas (order 163→151 kata))"
   },
   "motion": {
     "library": "gsap",
@@ -365,7 +365,7 @@
     "revealCount": 21,
     "parallaxPct": 6,
     "parallaxCentred": true,
-    "parallaxOversizePct": 18,
+    "parallaxOversizePct": 6,
     "reducedMotion": true,
     "springEasing": [],
     "patterns": [
@@ -408,10 +408,10 @@
     "for": "Showing the real work, real prices and real hours, with nothing invented and nothing hidden.",
     "against": "Generic promises, invented testimonials and ratings, and stock-photo polish that makes every workshop look the same."
   },
-  "loadBearingIdea": "The real licensed workshop photo IS the hero — full-bleed on the right 48%, with the headline breaking across the photo/panel seam. Remove the photo and the site collapses into another text-led template with a price list.",
+  "loadBearingIdea": "The real licensed workshop photo IS the hero — full-bleed on the right 42%, with the headline breaking across the photo/panel seam. Remove the photo and the site collapses into another text-led template with a price list.",
   "majorDecisions": [
     {
-      "decision": "Hero is a full-bleed real workshop photo (right 48%) with an overlapping ink panel, not a 50/50 text/photo split.",
+      "decision": "Hero is a full-bleed real workshop photo (right 42%) with an overlapping ink panel, not a 50/50 text/photo split.",
       "rejectedAlternative": "Two-column hero: headline left, bike photo in a rounded card right (the AI default).",
       "reasonClass": "original",
       "reason": "The photo is the one thing no other build in this series has; it is the proof the thesis promises.",
@@ -520,14 +520,6 @@
       "white": "text"
     },
     "signalHex": "#FF7A2F",
-    "signalMaxElements": 6,
-    "signalElements": [
-      "header a.cta 'Booking servis' (background)",
-      "hero a.cta 'Booking servis' (background)",
-      "button.submit 'Booking servis' (background)",
-      "span.status live pill (background)",
-      ".timetable .closed .day 'MINGGU' (foreground)",
-      "h1 .line.hl 'jalan hari ini.' (foreground, orange accent line)"
-    ]
+    "signalMaxElements": 6
   }
 }
