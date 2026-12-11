@@ -36,5 +36,9 @@
   },
   "category": "Standar performa",
   "champion": true,
-  "championReason": "skor 5, repo Google, Apache-2.0; satu-satunya di kategori — BELUM pernah dieksekusi di repo, gap ADES"
+  "championReason": "skor 5, repo Google, Apache-2.0; satu-satunya di kategori — BELUM pernah dieksekusi di repo, gap ADES",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Standard: target kualitas di handover; BELUM PERNAH dieksekusi di repo (tidak ada run di scripts/) — tidak terbukti.",
+  "roleReason": "Skor 5, repo Google, Apache-2.0; standar acuan, bukan eksekusi, bukan render."
 }
