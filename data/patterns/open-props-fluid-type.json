@@ -1,0 +1,41 @@
+{
+  "measurements": {
+    "status": "MEASURED — Pilot 1 v5, 12 Des 2026",
+    "tokens": {
+      "h1": "fluid-3 clamp(2rem, 9vw, 3.5rem)",
+      "h2": "fluid-2 clamp(1.5rem, 6vw, 2.5rem)",
+      "ratio": "1.4 (was 1.25)"
+    },
+    "h1": {
+      "v4": {
+        "1440": "84px",
+        "390": "40px"
+      },
+      "v5": {
+        "1440": "56px",
+        "390": "35.1px"
+      }
+    },
+    "h2": {
+      "v4": {
+        "1440": "40px",
+        "390": "28px"
+      },
+      "v5": {
+        "1440": "40px",
+        "390": "24px"
+      }
+    },
+    "body": "17px tidak berubah (fluid-0 max 16px akan melanggar bodyMinPx 17)",
+    "source": "Playwright computed styles + shoot-compare.mjs atas build v5; nilai fluid diverifikasi dari open-props src/props.fonts.css SHA 84e187a9"
+  },
+  "name": "open-props-fluid-type",
+  "requiresResources": [
+    "open-props"
+  ],
+  "sourceSite": "Open Props (argyleink/open-props, MIT)",
+  "sourceUrl": "https://github.com/argyleink/open-props/blob/main/src/props.fonts.css (SHA 84e187a94733d2c71655e3c5fe1d6d9a5656cf65).",
+  "what": "Skala tipografi fluid Open Props sebagai token skala tipografi compiler: --font-size-fluid-0 clamp(.75rem, 2vw, 1rem), fluid-1 clamp(1rem, 4vw, 1.5rem), fluid-2 clamp(1.5rem, 6vw, 2.5rem), fluid-3 clamp(2rem, 9vw, 3.5rem) (src/props.fonts.css, argyleink/open-props, MIT). Dipakai: H1 + display = fluid-3, H2 = fluid-2. Nilai disalin sebagai string clamp ke type.scale kontrak — bukan @import, bukan build step — sehingga compiler tetap Node stdlib tanpa dependensi.",
+  "whenNotToUse": "Jangan memakai token fluid untuk ukuran yang harus tetap (mis. body minimum yang dijaga kontrak) — body tetap basePx kontrak bila fluid-0 melanggarnya. Jangan mengimpor seluruh open-props.css; hanya nilai yang dipakai yang disalin.",
+  "whenToUse": "Saat skala heading hardcode diganti skala fluid yang terukur: satu token per tingkat, min/max eksplisit, tanpa magic number per breakpoint."
+}
