@@ -1,0 +1,16 @@
+{
+  "name": "playwright",
+  "displayName": "Playwright",
+  "repo": "microsoft/playwright",
+  "url": "https://github.com/microsoft/playwright",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/microsoft/playwright/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "tool",
+  "use": "Automated QA Pattern — pola verifikasi otomatis yang DIRANCANG untuk rilis berikutnya: skenario klik alur booking sampai tombol WhatsApp, cek tidak ada overflow menyamping di lebar HP, dan screenshot regresi visual antar-versi. Dicatat jujur sebagai pola yang direncanakan, BUKAN dijalankan live pada build ini — QA build ini tetap audit build dan probe perilaku.",
+  "arunikaState": "pola QA (direncanakan)",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Direncanakan, bukan dijalankan — kontrak yang mendeklarasikannya wajib menyatakan use sebagai pola QA yang direncanakan, bukan yang sudah berjalan."
+}
