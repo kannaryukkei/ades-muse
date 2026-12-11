@@ -38,5 +38,11 @@
   "lever": null,
   "role": "reserve",
   "leverEvidence": "Redline pasca-render Step 6 process (run 2026-12-03, 33 aturan bernomor); CC BY 4.0 atribusi.",
-  "roleReason": "Kalah dari impeccable; cadangan redline pasca-render, bukan juara kedua."
+  "roleReason": "Kalah dari impeccable; cadangan redline pasca-render, bukan juara kedua.",
+  "subLever": [
+    "qa.taste-design"
+  ],
+  "subLeverReason": {
+    "qa.taste-design": "CADANGAN — 9-pass redline atas render + 33 aturan; di-run sebagai redline ADES 2026-12-03; CC BY 4.0."
+  }
 }
