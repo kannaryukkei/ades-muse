@@ -46,6 +46,31 @@
  * pattern-derived resources are validated + vendored + reported, not
  * silently credited — the contract author adds them to `resources` when
  * the credit is wanted.
+ *
+ * Fase 10 (2026-12-12): three sub-levers implemented, each with a named
+ * pattern record in data/patterns/ + a registry player behind it.
+ * - Section order (HyperUI saas-landing-page/pricing-page templates,
+ *   translated to vanilla CSS — no Tailwind classes are imported; the
+ *   translation is documented in the contract's majorDecisions): the
+ *   contract's sections[] order IS the render order, so the order lives
+ *   in the contract, not in code. New layoutPattern 'faq' gets its own
+ *   renderer (renderFaq) instead of living inside the gallery.
+ * - Proof gallery (PhotoSwipe 5.4.4 lightbox + Flowbite device-mockups,
+ *   both translated to vanilla CSS/ESM): renderGallery wraps each figure
+ *   in a device frame (laptop for landscape screenshots, phone for
+ *   portrait) and a PhotoSwipe trigger; galleryScript() dynamic-imports
+ *   the vendored lightbox ESM (kind 'esm' artifacts are vendored but
+ *   never emitted as classic <script> tags, like three.module.js).
+ * - Fluid type scale (Open Props --font-size-fluid-*, values copied
+ *   verbatim from src/props.fonts.css): the cssFor() fallbacks AND the
+ *   mobile H1 override now use the fluid tokens, so the scale has one
+ *   source of truth (the contract's type.scale, or the Open Props
+ *   fallback when the contract does not declare one).
+ * - Artifacts of kind 'css' are now vendored like js/esm (copied by
+ *   `ades build` into <output>/vendor/ and emitted as <link> tags) —
+ *   needed for the PhotoSwipe stylesheet. QA-only tools (playwright,
+ *   web-vitals) keep NO artifacts: they are measured at QA time, never
+ *   loaded by the page.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -240,8 +265,17 @@ function cssFor(contract) {
   const fontStack = families === 'system-ui'
     ? 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'
     : (GENERIC.some((g) => families.toLowerCase().includes(g)) ? families : `${families},system-ui,sans-serif`);
-  const h1Size = typeof scale.h1 === 'string' ? scale.h1 : 'clamp(40px, 7vw, 84px)';
-  const h2Size = typeof scale.h2 === 'string' ? scale.h2 : 'clamp(28px, 4vw, 40px)';
+  // Fase 10 — Open Props fluid type scale (argyleink/open-props,
+  // src/props.fonts.css, verified 2026-12-12): the compiler's hardcoded
+  // fallbacks are now the fluid tokens, so a contract that declares no
+  // scale still renders on the Open Props scale instead of the old
+  // magic-number clamps.
+  //   fluid-0: clamp(.75rem, 2vw, 1rem)   — small/label
+  //   fluid-1: clamp(1rem, 4vw, 1.5rem)   — lead
+  //   fluid-2: clamp(1.5rem, 6vw, 2.5rem) — H2
+  //   fluid-3: clamp(2rem, 9vw, 3.5rem)   — H1 / display
+  const h1Size = typeof scale.h1 === 'string' ? scale.h1 : 'clamp(2rem, 9vw, 3.5rem)';
+  const h2Size = typeof scale.h2 === 'string' ? scale.h2 : 'clamp(1.5rem, 6vw, 2.5rem)';
   const displaySize = typeof scale.display === 'string' ? scale.display : h1Size;
   const basePx = scale.basePx ?? 17;
   const displayWeight = type.displayWeight ?? 900;
@@ -435,6 +469,35 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 @media (prefers-reduced-motion: reduce){.svc,.cta,.figures img{transition:none}}
 .figures figcaption{font-size:13px;color:var(--c-muted);padding:10px 2px 0}
 
+/* Device mockups (Fase 10) — Flowbite device-mockups.md, translated from
+   Tailwind utilities to vanilla CSS. The pattern is the frame, not the
+   classes: a laptop frame is an 8px ink border with a rounded top and a
+   base bar with a centred notch; a phone frame is a 14px ink border with
+   a large radius, a top notch bar, side buttons, and a shadow. The
+   screenshot fills the screen area (object-fit:cover) at its natural
+   aspect — desktop shots are 16:10, the mobile shot is 390:844.
+   The <a> wrapping the mockup is the PhotoSwipe trigger; the figcaption
+   stays outside the link. Higher-specificity img rules below beat the
+   generic .figures img height (280px / 220px) — the frame, not the grid,
+   decides the image box. */
+.figures{align-items:start}
+.figures .mockup{display:block;position:relative;background:var(--c-field);overflow:hidden}
+.figures .mockup-screen{display:block;overflow:hidden}
+.figures figure .mockup-screen img{width:100%;height:100%;object-fit:cover;display:block}
+.mockup-laptop{border:8px solid var(--c-text);border-radius:12px 12px 0 0}
+.mockup-laptop .mockup-screen{aspect-ratio:16/10}
+.mockup-base{position:relative;height:17px;max-width:116%;margin:0 -8%;background:var(--c-text);border-radius:0 0 12px 12px}
+.mockup-base .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:8px;background:var(--c-field);border-radius:0 0 8px 8px}
+.mockup-phone{max-width:260px;margin:0 auto;border:14px solid var(--c-text);border-radius:28px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.mockup-phone .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:14px;background:var(--c-text);border-radius:0 0 12px 12px;z-index:2}
+.mockup-phone .mockup-btn{position:absolute;width:3px;background:var(--c-text);border-radius:2px;z-index:2}
+.mockup-phone .mockup-btn.left1{left:-17px;top:72px;height:32px}
+.mockup-phone .mockup-btn.left2{left:-17px;top:124px;height:46px}
+.mockup-phone .mockup-btn.right{right:-17px;top:142px;height:64px}
+.mockup-phone .mockup-screen{aspect-ratio:390/844}
+.figures a.pswp-link{display:block;text-decoration:none}
+.figures a.pswp-link:focus-visible{outline-offset:4px}
+
 /* testimonials (Fase 6B) */
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 .quote{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px;margin:0}
@@ -476,6 +539,11 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
    nothing (content-visibility:hidden), but the box is real. Hide it so
    the layout matches what is painted. */
 .faq details:not([open]) p{display:none}
+.faq-cta{margin-top:28px}
+/* The FAQ CTA label is long; .btn is white-space:nowrap, so at 390px
+   it would overflow the viewport (measured 435px scrollWidth). Let the
+   label wrap to two lines instead of widening the page. */
+.faq-cta .btn{white-space:normal;text-align:center;line-height:1.35}
 
 /* hours */
 .hours{background:var(--c-surface);color:var(--c-on-dark);padding:56px 0}
@@ -611,7 +679,12 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   .hero-cta{margin-top:16px;gap:10px}
   .hero-cta .cta{padding:8px 18px}
   .strip{padding:4px 16px;font-size:12px}
-  .hero h1{font-size:clamp(34px,9vw,52px)}
+  /* Fase 10: the mobile H1 follows the same type scale as desktop
+     (type.scale.h1 — Open Props fluid-3 in v5), not a second hardcoded
+     clamp. At 390px fluid-3 computes to 35.1px, the same value the old
+     clamp(34px,9vw,52px) produced there; the difference shows at
+     600–640px, where the scale — not the breakpoint — decides. */
+  .hero h1{font-size:${h1Size}}
   footer .cols{grid-template-columns:1fr}
   form.booking{padding:20px}
 }
@@ -1121,6 +1194,16 @@ function externalDepsHead(contract) {
   return deps.map((d) => `<link rel="stylesheet" href="${d.url}">`).join('\n');
 }
 
+/** <link> tags for vendored CSS artifacts (Fase 10: kind 'css' in
+ * collectRequiredResources — currently only PhotoSwipe's stylesheet).
+ * Emitted in <head> after the external font <link>, before the inline
+ * <style>, so vendor CSS loads first and the compiler's own rules win. */
+function cssVendorLinks(requiredResult) {
+  const tags = (requiredResult?.cssTags ?? []).filter((t) => typeof t?.url === 'string' && t.url.length > 0);
+  if (tags.length === 0) return '';
+  return tags.map((t) => `<link rel="stylesheet" href="${escapeAttr(t.url)}">`).join('\n');
+}
+
 /**
  * Sticky scrollytelling process (Fase 6B, Arunika): an IntersectionObserver
  * swaps the pinned big number and fills the rail as each step scrolls
@@ -1273,6 +1356,64 @@ function webglScript(contract) {
     });
   }, { rootMargin: "600px 0px" });
   io.observe(canvas.parentElement);
+})();
+</script>`;
+}
+
+/**
+ * PhotoSwipe lightbox (Fase 10, pattern photoswipe-lightbox-gallery).
+ * Only when the contract declares the pattern: the gallery figures are
+ * <a class="pswp-link"> triggers with data-pswp-width/height. The
+ * lightbox ESM + core are dynamic-imported from ./vendor/ (kind 'esm'
+ * artifacts — never classic <script> tags, like three.module.js). The
+ * import is LAZY: it starts only when the gallery scrolls into view
+ * (IntersectionObserver), so page load pays nothing for the lightbox
+ * and a file:// open never attempts an ESM fetch (ESM over file:// is
+ * CORS-blocked and would log a console error on every load; over
+ * http(s) — the real deployment — the import resolves long before the
+ * visitor can click a figure). No built-in caption: PhotoSwipe v5 ships
+ * no caption element, and wiring one from an unverified API would be a
+ * fake — the caption stays on the page under each figure. Reduced
+ * motion disables the open/close zoom animation.
+ * window.__adesGallery reports readiness for QA, like window.__ades3d.
+ */
+function galleryScript(contract) {
+  const patterns = (contract.patterns ?? []).map((p) => p.pattern ?? p);
+  if (!patterns.includes('photoswipe-lightbox-gallery')) return '';
+  return `<script type="module">
+(function () {
+  "use strict";
+  window.__adesGallery = { ready: false, reason: null };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    import("./vendor/photoswipe-lightbox.esm.min.js").then(function (mod) {
+      var PhotoSwipeLightbox = mod.default;
+      var lightbox = new PhotoSwipeLightbox({
+        gallery: ".workshop .figures",
+        children: "a.pswp-link",
+        pswpModule: function () { return import("./vendor/photoswipe.esm.min.js"); },
+        showHideAnimationType: reduced ? "none" : "zoom",
+        zoom: !reduced
+      });
+      lightbox.init();
+      window.__adesGallery.ready = true;
+    }).catch(function (err) {
+      window.__adesGallery.reason = "lightbox import failed: " + (err && err.message);
+    });
+  }
+  var gallery = document.querySelector(".workshop .figures");
+  if (!gallery) { window.__adesGallery.reason = "no gallery on page"; return; }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
+    }, { rootMargin: "600px" });
+    io.observe(gallery);
+  } else {
+    start();
+  }
 })();
 </script>`;
 }
@@ -1722,9 +1863,37 @@ ${cardsHtml || `        ${TODO(`reference cards for "${section.name}"`)}`}
   </section>`;
 }
 
-function renderGallery(ctx, section) {
+/** Shared <details> accordion items for the FAQ (Fase 10). Used by
+ * renderFaq (contracts with a dedicated 'faq' section) and by
+ * renderGallery as a LEGACY fallback: contracts without an 'faq' section
+ * (e.g. the Roda Pagi golden contract) still get their FAQ inside the
+ * gallery, exactly as v4 rendered it — dropping it silently broke the
+ * golden-structure test (0 <details> instead of 5). The placeholder for
+ * a short FAQ list is pushed once, by whichever renderer runs. */
+function faqDetailsHtml(ctx) {
   const { contract, content } = ctx;
   const proof = contract.proof ?? {};
+  const faq = content.faq ?? [];
+  const faqMin = proof.faqMin ?? 4;
+  if (faq.length < faqMin) {
+    ctx.placeholders.push(`FAQ: content pack has ${faq.length} entries, proof.faqMin is ${faqMin} — ${faqMin - faq.length} TODO entries added`);
+  }
+  return faq.slice(0, Math.max(faq.length, faqMin)).map((f, i) => {
+    if (i < faq.length) {
+      return `        <details>
+          <summary>${escapeHtml(f.q)}</summary>
+          <p>${escapeHtml(f.a)}</p>
+        </details>`;
+    }
+    return `        <details>
+          <summary>TODO: pertanyaan ${i + 1}</summary>
+          <p>TODO: jawaban dari brief.</p>
+        </details>`;
+  }).join('\n');
+}
+
+function renderGallery(ctx, section) {
+  const { contract, content } = ctx;
   const gallery = content.gallery ?? {};
   const figureOrder = Array.isArray(gallery.figures) ? gallery.figures : null;
   let figures = (contract.imagery ?? []).filter((im) => im.role === 'proof' || im.role === 'supporting');
@@ -1738,29 +1907,41 @@ function renderGallery(ctx, section) {
       .sort((a, b) => figureOrder.indexOf(a.localFile) - figureOrder.indexOf(b.localFile));
   }
   const captions = gallery.captions ?? {};
-  const figuresHtml = figures.map((im) => `        <figure${ctx.rvAttr()}>
-          <img src="${escapeAttr(im.localFile)}" alt="${escapeAttr(captions[im.localFile]?.alt ?? im.subject ?? '')}" width="${cropDims(im).width}" height="${cropDims(im).height}" loading="lazy">
-          <figcaption>${escapeHtml(captions[im.localFile]?.caption ?? `Foto: ${im.subject ?? ''}`)}</figcaption>
-        </figure>`).join('\n');
-  const faq = content.faq ?? [];
-  const faqMin = proof.faqMin ?? 4;
-  if (faq.length < faqMin) {
-    ctx.placeholders.push(`FAQ: content pack has ${faq.length} entries, proof.faqMin is ${faqMin} — ${faqMin - faq.length} TODO entries added`);
-  }
-  const faqItems = faq.slice(0, Math.max(faq.length, faqMin)).map((f, i) => {
-    if (i < faq.length) {
-      return `        <details>
-          <summary>${escapeHtml(f.q)}</summary>
-          <p>${escapeHtml(f.a)}</p>
-        </details>`;
-    }
-    return `        <details>
-          <summary>TODO: pertanyaan ${i + 1}</summary>
-          <p>TODO: jawaban dari brief.</p>
-        </details>`;
+  // Fase 10 — device mockups (Flowbite device-mockups.md, translated to
+  // vanilla CSS): landscape screenshots get the laptop frame, portrait
+  // shots the phone frame. The <a> is the PhotoSwipe trigger
+  // (data-pswp-width/height = the real image size, from the contract's
+  // crop); the figcaption stays OUTSIDE the link. Without JS the figure
+  // still renders as a captioned screenshot — the lightbox is progressive
+  // enhancement, not the proof itself.
+  const figuresHtml = figures.map((im) => {
+    const dims = cropDims(im);
+    const isPhone = dims.height > dims.width;
+    const alt = captions[im.localFile]?.alt ?? im.subject ?? '';
+    const caption = captions[im.localFile]?.caption ?? `Foto: ${im.subject ?? ''}`;
+    const img = `<img src="${escapeAttr(im.localFile)}" alt="${escapeAttr(alt)}" width="${dims.width}" height="${dims.height}" loading="lazy">`;
+    const frame = isPhone
+      ? `            <span class="mockup mockup-phone"><span class="mockup-notch" aria-hidden="true"></span><span class="mockup-btn left1" aria-hidden="true"></span><span class="mockup-btn left2" aria-hidden="true"></span><span class="mockup-btn right" aria-hidden="true"></span><span class="mockup-screen">${img}</span></span>`
+      : `            <span class="mockup mockup-laptop"><span class="mockup-screen">${img}</span></span><span class="mockup-base" aria-hidden="true"><span class="mockup-notch"></span></span>`;
+    return `        <figure${ctx.rvAttr()}>
+          <a class="pswp-link" href="${escapeAttr(im.localFile)}" data-pswp-width="${dims.width}" data-pswp-height="${dims.height}" aria-label="Buka ukuran penuh: ${escapeAttr(alt)}">
+${frame}
+          </a>
+          <figcaption>${escapeHtml(caption)}</figcaption>
+        </figure>`;
   }).join('\n');
   const intro = gallery.intro ?? section.sub;
-  return `  <!-- ${section.name.toUpperCase()}: two captioned figures + FAQ -->
+  // Legacy FAQ: only when the contract has NO dedicated 'faq' section.
+  // Contracts with one (Pilot 1 v5) render the FAQ there instead — never
+  // twice. Without this fallback the golden contract loses its FAQ.
+  const hasFaqSection = (contract.sections ?? []).some((s) => s.layoutPattern === 'faq');
+  const legacyFaqHtml = hasFaqSection ? '' : `
+      <div class="faq" id="faq">
+        <h3>${escapeHtml(gallery.title ?? 'Yang perlu kamu tahu.')}</h3>
+        <p class="lede">${escapeHtml(gallery.lede ?? 'Jawaban singkat tentang layanan, harga, dan aturan booking.')}</p>
+${faqDetailsHtml(ctx)}
+      </div>`;
+  return `  <!-- ${section.name.toUpperCase()}: proof gallery — PhotoSwipe lightbox + Flowbite device mockups -->
   <section class="workshop" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
 ${sectionHead(ctx, section, { skipSub: true })}
@@ -1768,12 +1949,34 @@ ${sectionHead(ctx, section, { skipSub: true })}
       <p>${escapeHtml(intro)}</p>
       <div class="figures">
 ${figuresHtml || `        ${TODO(`gallery figures for "${section.name}"`)}`}
-      </div>
-      <div class="faq" id="faq">
-        <h3>${escapeHtml(gallery.title ?? 'Yang perlu kamu tahu.')}</h3>
-        <p class="lede">${escapeHtml(gallery.lede ?? 'Jawaban singkat tentang layanan, harga, dan aturan booking.')}</p>
+      </div>${legacyFaqHtml}
+    </div>
+  </section>`;
+}
+
+/** FAQ as its own section (Fase 10, HyperUI pricing-page order: the FAQs
+ * sit between the proof and the trial CTA, not buried inside the gallery).
+ * Same native <details> accordion as before (pattern
+ * faq-accordion-objections) — only the placement changed. The section
+ * itself takes id "faq" (sectionId), so the inner wrapper carries no id. */
+function renderFaq(ctx, section) {
+  const { content } = ctx;
+  const faqItems = faqDetailsHtml(ctx);
+  // FAQ → WhatsApp escape hatch (Fase 10): a visitor whose question is
+  // not answered needs a path to ask. Also the section's 4th component
+  // kind (v2.3 needs >= 4: kicker, heading, accordion, button) — the
+  // button is a genuine affordance, not a gate ornament.
+  const faqCta = content.faqCta ?? null;
+  const faqCtaHtml = faqCta && faqCta.url
+    ? `\n      <p class="faq-cta"><a class="btn" href="${escapeAttr(faqCta.url)}"${faqCta.url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${escapeHtml(faqCta.label ?? 'Tanya lewat WhatsApp')}</a></p>`
+    : '';
+  return `  <!-- ${section.name.toUpperCase()}: FAQ accordion -->
+  <section class="faq-section" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section)}
+      <div class="faq">
 ${faqItems}
-      </div>
+      </div>${faqCtaHtml}
     </div>
   </section>`;
 }
@@ -2085,12 +2288,13 @@ function collectRequiredResources(contract, { patternsDir, resourcesDir } = {}) 
     warnings.push(`google-fonts is required (${gfVia}) but the contract declares no font dependency — display type renders in fallback fonts`);
   }
   const vendorTags = []; // [{ url, resource }] — emitted <script src> tags
+  const cssTags = []; // [{ url, resource }] — emitted <link rel="stylesheet"> tags (Fase 10: kind 'css')
   const vendorFiles = []; // [{ resource, file, src, dest }] — for `ades build` to copy
   const missingVendor = [];
   const registry = loadRegistry(resourcesDir);
   if (!registry) {
     warnings.push('resource requirements not validated: data/resources/ not found (pass options.resourcesDir)');
-    return { required: [...required.keys()], via: Object.fromEntries(required), warnings, vendorTags, vendorFiles, missingVendor };
+    return { required: [...required.keys()], via: Object.fromEntries(required), warnings, vendorTags, cssTags, vendorFiles, missingVendor };
   }
   const repoRoot = resolve(resourcesDir, '..', '..');
   for (const slug of sortVendorSlugs([...required.keys()])) {
@@ -2102,12 +2306,20 @@ function collectRequiredResources(contract, { patternsDir, resourcesDir } = {}) 
       // artifact but NEVER emitted as a classic <script src> tag — an ES
       // module loaded that way is a syntax error. The WebGL renderer
       // imports it with dynamic import() instead (see webglScript).
-      if ((a?.kind !== 'js' && a?.kind !== 'esm') || typeof a?.file !== 'string') continue;
-      const cdnDep = (contract.external?.dependencies ?? []).find((d) => d?.kind === 'js' && d?.url === a.cdn);
-      if (cdnDep) { if (a.kind === 'js') vendorTags.push({ url: a.cdn, resource: slug }); continue; }
+      // Fase 10: kind "css" is vendored the same way and emitted as a
+      // <link rel="stylesheet"> (see cssVendorLinks) — needed for the
+      // PhotoSwipe stylesheet (photoswipe.css).
+      if ((a?.kind !== 'js' && a?.kind !== 'esm' && a?.kind !== 'css') || typeof a?.file !== 'string') continue;
+      const cdnDep = (contract.external?.dependencies ?? []).find((d) => d?.kind === (a.kind === 'css' ? 'css' : 'js') && d?.url === a.cdn);
+      if (cdnDep) {
+        if (a.kind === 'js') vendorTags.push({ url: a.cdn, resource: slug });
+        else if (a.kind === 'css') cssTags.push({ url: a.cdn, resource: slug });
+        continue;
+      }
       const src = a.repoPath ? join(repoRoot, a.repoPath) : '';
       if (a.repoPath && existsSync(src)) {
         if (a.kind === 'js') vendorTags.push({ url: `vendor/${a.file}`, resource: slug });
+        else if (a.kind === 'css') cssTags.push({ url: `vendor/${a.file}`, resource: slug });
         vendorFiles.push({ resource: slug, file: a.file, src, dest: `vendor/${a.file}` });
       } else {
         missingVendor.push({ resource: slug, file: a.file, expected: a.repoPath ?? '(no repoPath in record)' });
@@ -2115,7 +2327,7 @@ function collectRequiredResources(contract, { patternsDir, resourcesDir } = {}) 
       }
     }
   }
-  return { required: [...required.keys()], via: Object.fromEntries(required), warnings, vendorTags, vendorFiles, missingVendor };
+  return { required: [...required.keys()], via: Object.fromEntries(required), warnings, vendorTags, cssTags, vendorFiles, missingVendor };
 }
 
 /** Fase 6A: resolve contract.resources against the registry.
@@ -2506,6 +2718,7 @@ export function compileContract(contract, content = {}, options = {}) {
     else if (section.layoutPattern === 'steps') html = renderSteps(ctx, section);
     else if (section.layoutPattern === 'process') html = renderProcess(ctx, section);
     else if (section.layoutPattern === 'gallery') html = renderGallery(ctx, section);
+    else if (section.layoutPattern === 'faq') html = renderFaq(ctx, section);
     else if (section.layoutPattern === 'testimonials') html = renderTestimonials(ctx, section);
     else if (section.layoutPattern === 'timetable') html = renderTimetable(ctx, section);
     else if (section.layoutPattern === 'cta-band') html = renderCtaBand(ctx, section);
@@ -2568,6 +2781,7 @@ export function compileContract(contract, content = {}, options = {}) {
 <meta name="description" content="${escapeAttr(metaDescription)}">
 ${jsonLdFor(content)}
 ${externalDepsHead(contract)}
+${cssVendorLinks(requiredResult)}
 <style>
 ${cssFor(contract)}
 </style>
@@ -2594,6 +2808,7 @@ ${heroScript(contract, content)}
 ${processScript(contract)}
 ${lenisScript(contract)}
 ${webglScript(contract)}
+${galleryScript(contract)}
 </body>
 </html>
 `;
@@ -2638,6 +2853,7 @@ ${webglScript(contract)}
       resourcesRequired: requiredResult.required,
       resourcesRequiredVia: requiredResult.via,
       resourcesAutoVendored: [...new Set(requiredResult.vendorTags.map((t) => t.resource))],
+      cssVendorTags: [...new Set((requiredResult.cssTags ?? []).map((t) => t.resource))],
       vendorFiles: requiredResult.vendorFiles,
       resourcesMissingVendor: requiredResult.missingVendor,
     },
