@@ -1,0 +1,14 @@
+{
+  "name": "limits-disclosed",
+  "what": "Batasan diakui secara terbuka di halaman — transparansi batas justru menambah kredibilitas.",
+  "sourceSite": "Stripe (stripe.com: footnote 'Stripe bukan bank'), Vercel (vercel.com: spend limits), Framer (framer.com: batasan plan), Duolingo (duolingo.com/business: >1.000 akun harus submit request), Mailchimp (mailchimp.com: disclaimer 'AI can make mistakes') — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Mengakui batas (bukan bank; ada batas spend; AI bisa salah; self-service terbatas) membuat klaim lain terasa jujur. Untuk ADES: 'tier business belum dijual', 'tanpa testimoni klien — belum ada klien berbayar', 'satu contoh internal' — ditulis di FAQ/footer.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat ada batasan yang pasti ditemukan pembeli nanti — tulis di halaman, jangan tunggu ketahuan.",
+  "whenNotToUse": "Jangan mengakui batasan yang tidak ada (merendah palsu) dan jangan memakai transparansi sebagai pengganti memperbaiki kekurangan.",
+  "requiresResources": []
+}
