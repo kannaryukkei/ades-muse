@@ -13,8 +13,8 @@
   "usedBy": [
     "arunika"
   ],
-  "status": "verified",
-  "notes": "Tidak ada di data/repo-library.json sebelumnya — ditambahkan registry ini (Fase 6A).",
+  "status": "rejected",
+  "notes": "Tidak ada di data/repo-library.json sebelumnya — ditambahkan registry ini (Fase 6A). Fase 8 (2026-12-11): REJECTED — dorman sejak 2024-09-02 (>2 tahun tanpa komit/rilis); jangan dipakai sebagai juara/pola baru. Stat pill yang pernah diambil darinya sudah ter-vendor sebagai kode di compiler, jadi penolakan ini tidak merusak build.",
   "workflow": {
     "step": "Step 5 — Build",
     "integration": "pattern",
@@ -22,5 +22,18 @@
     "contribution": "Pill \"Slot hari ini terbuka\" dengan titik berdenyut di ringkasan booking.",
     "output": "Stat pill di ringkasan booking (renderForm summary).",
     "evidence": "src/compiler/compile.mjs renderForm() — tepat SATU komponen, bukan galeri generik."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "rejected",
+    "credibilityScore": 2,
+    "lastCommit": "2024-09-02",
+    "lastRelease": null,
+    "stars": 15620,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/uiverse-io/galaxy/blob/main/LICENSE",
+    "verdictReason": "Dormant since 2024-09-02 (>2 years, zero releases) — not credible as a champion; the one stat-pill pattern already vendored in the compiler survives as copied code, not as a live dependency."
+  },
+  "category": null,
+  "champion": false
 }
