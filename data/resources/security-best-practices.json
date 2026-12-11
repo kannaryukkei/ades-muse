@@ -1,0 +1,37 @@
+{
+  "name": "security-best-practices",
+  "displayName": "Security Best Practices",
+  "repo": "QiuShuiqaq/security-best-practices",
+  "url": "https://github.com/QiuShuiqaq/security-best-practices",
+  "license": "unverified — LICENSE.txt exists but SPDX text not read",
+  "licenseUrl": "https://github.com/QiuShuiqaq/security-best-practices/blob/main/LICENSE.txt",
+  "licenseVerified": null,
+  "licenseVerifiedVia": "TIDAK TERVERIFIKASI (Fase 8 audit batch8, 2026-12-11): LICENSE.txt ada tapi teks SPDX-nya tidak dibaca (GitHub API 403, tidak di-retry); bintang/aktivitas juga tidak terverifikasi.",
+  "kind": "process-pattern",
+  "use": "Skill Codex untuk review best-practice keamanan per bahasa/framework dan secure-by-default coding (Python, JavaScript/TypeScript, Go). Prompt-only skill; nol bundle runtime di halaman. Panduan review keamanan berlaku saat build/QA saja.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "pending",
+  "notes": "PENDING: teks skill yang sama beredar di openai/skills (29.165 bintang, kini deprecated, README menunjuk openai/plugins) — provenance salinan QiuShuiqaq ini tidak jelas, kemungkinan re-export skill OpenAI; sumber kanonis ambigu. LICENSE.txt ada tapi reuse terms tidak terverifikasi. Jangan pakai sampai provenance + lisensi jelas.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "pending",
+    "role": "Review best-practice keamanan per bahasa/framework.",
+    "contribution": "Temuan review keamanan atas kode.",
+    "output": "Temuan review keamanan.",
+    "evidence": "PENDING: LICENSE.txt belum dibaca + provenance ambigu vs openai/skills (Fase 8 audit batch8)."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "pending",
+    "credibilityScore": 2,
+    "lastCommit": null,
+    "lastRelease": null,
+    "stars": null,
+    "licenseVerified": false,
+    "licenseEvidenceUrl": "https://github.com/QiuShuiqaq/security-best-practices/blob/main/LICENSE.txt",
+    "verdictReason": "Repo exists with the exact name and a LICENSE.txt, but stars/activity/license SPDX are unverified (GitHub API 403, not retried) and provenance is ambiguous against the identical skill in openai/skills."
+  },
+  "category": null,
+  "champion": false
+}
