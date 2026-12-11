@@ -20,5 +20,19 @@
     "contribution": "Setiap komponen/interaksi baru lolos saringan \"apakah ini perlu ada\".",
     "output": "Rung yang dipakai tercatat di project notes; audit komponen existing.",
     "evidence": "docs/ades-playbook.md §8.1. Run 2026-12-03: audit atas finished build (body-patterns §7)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 3,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-10-29",
+    "stars": 209087,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/DietrichGebert/ponytail/blob/main/LICENSE",
+    "verdictReason": "Aktif (komit 2026-12-11, rilis v5.3.3 2026-10-29) dan lisensi MIT terverifikasi, tapi repo baru 6 bulan, maintainer tunggal, dan klaim benchmark belum terverifikasi."
+  },
+  "category": "Metodologi build",
+  "champion": false,
+  "backupFor": "Metodologi build"
 }
