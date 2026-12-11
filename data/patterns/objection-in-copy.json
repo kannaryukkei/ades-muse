@@ -1,0 +1,14 @@
+{
+  "name": "objection-in-copy",
+  "what": "Keberatan terbesar dijawab di dalam copy section, bukan hanya di FAQ.",
+  "sourceSite": "Stripe (stripe.com), Framer (framer.com), Notion (notion.com), Superhuman (superhuman.com) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Stripe: jalur integrasi 3 tingkat untuk pembeli non-teknis. Framer: 'stays editable / under your control' di tiap blok agen. Notion: 3 keberatan dijawab di hero. Superhuman: 'Save 4+ hours every week' membenarkan harga premium.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat keberatan utama sudah diketahui (mahal? ribet? bisa dipercaya?) — jawab di section yang relevan, jangan tunggu FAQ.",
+  "whenNotToUse": "Jangan menggantikan FAQ sepenuhnya bila keberatannya operasional (migrasi, penagihan, privasi) — itu tetap butuh FAQ panjang sebagai penutup.",
+  "requiresResources": []
+}
