@@ -20,5 +20,19 @@
     "contribution": "Bukti alur utama benar-benar bisa diklik sampai selesai.",
     "output": "BELUM ADA — tool tidak terpasang di lingkungan ini.",
     "evidence": "GAP (Fase 7A): Playwright adalah driver yang dieksekusi; Browser-Use direncanakan. docs/ades-playbook.md §5 (Tool-assisted QA)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-09",
+    "lastRelease": "2026-12-08",
+    "stars": 123240,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/browser-use/browser-use/blob/main/LICENSE",
+    "verdictReason": "Repo sangat aktif dan lisensi MIT terverifikasi; tapi peran ADES-nya planned-only dan redundan dengan Playwright."
+  },
+  "category": "Riset web",
+  "champion": false,
+  "backupFor": "Riset web"
 }
