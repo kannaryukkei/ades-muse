@@ -85,6 +85,13 @@ nav.main{margin-left:auto;display:flex;gap:4px}
 nav.main a{color:var(--paper);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
 nav.main a:hover{color:var(--paper);text-decoration:underline}
 header.site .cta{flex-shrink:0}
+/* In-page button (ink pill, NOT signal orange — the signal budget is spent
+   on the six structural placements, so section CTAs use ink). Shared by the
+   price-board and hours buttons. This rule MUST precede .cta: the hero CTA
+   carries both classes ("cta btn", for the v2.3 button kind), and .cta's
+   orange background must win over .btn's ink one. */
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--ink);color:var(--paper);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
 .cta{display:inline-flex;align-items:center;min-height:48px;background:var(--orange);color:var(--ink);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;${selective ? 'transition:transform .25s ease,box-shadow .25s ease' : ''}}
 .cta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,42,46,.25)}
 .ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--paper);color:var(--paper);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
@@ -92,7 +99,7 @@ header.site .cta{flex-shrink:0}
 
 /* hero — full-bleed photo field with overlapping ink panel */
 .hero{position:relative;background:var(--ink);color:var(--paper);overflow:hidden}
-.hero-photo{position:absolute;top:0;right:0;bottom:0;width:48%;margin:0;overflow:hidden}
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0;overflow:hidden}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(30,42,46,.55) 22%,rgba(30,42,46,0) 55%)}
 .hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
@@ -123,8 +130,13 @@ section{padding:72px 0}
 
 /* services — price board */
 .services{background:var(--paper)}
-.svc-group{border-top:3px solid var(--ink);padding-top:8px;margin-top:36px}
-.svc-group:first-of-type{margin-top:0}
+.svc-group{padding-top:8px}
+/* Ink rule between the service groups (a real <hr>, not a border: the
+   v2.3 component-kind count reads elements, and the rule is the section's
+   divider component). The first rule sits directly under the section head. */
+.services hr.divider{border:0;border-top:3px solid var(--ink);margin:36px 0 0;height:0}
+.services hr.divider:first-of-type{margin-top:0}
+.services .btn{margin-top:36px}
 .svc-group h3{font-size:14px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--steel);margin:0 0 4px}
 .svc{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--ink);${selective ? 'transition:transform .3s ease' : ''}}
 .svc:hover{transform:translateX(4px)}
@@ -176,6 +188,10 @@ section{padding:72px 0}
 .timetable .closed .time{color:var(--paper);text-decoration:line-through}
 .address{font-size:18px}
 .address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:8px 0 12px}
+/* Hairline paper rule closing the dark hours band (same 2px / 25% paper
+   weight as the timetable row separators). */
+.hours hr.divider{border:0;border-top:2px solid rgba(247,243,236,.25);margin:36px 0 0;height:0}
+.hours .btn{margin-top:24px}
 
 /* form */
 .order{background:var(--paper)}
@@ -372,9 +388,12 @@ function motionScript(contract) {
   const stagger = Math.max(0.02, ((loadInMs / 1000 - duration) / 5));
   const files = (m.files ?? []).map((f) => `  <script src="${escapeAttr(f)}"><\/script>`).join('\n');
   const parallaxBlock = parallaxPct > 0 ? `
-  /* Hero photo: pre-scaled so the scroll parallax never exposes an edge, then a slow settle. */
+  /* Hero photo: pre-scaled so the scroll parallax never exposes an edge.
+     No settle zoom (Fase 4A): the photo's rendered box is measured against
+     the v2.4 photo-dominance cap (< 0.5 of the hero), so the scale stays at
+     the oversize value — a settle from oversize+7% pushed the rendered
+     photo to 0.74 of the hero at 48% width despite the 48% figure. */
   gsap.set('.hero-photo img', { scale: ${(1 + oversizePct / 100).toFixed(2)} });
-  gsap.from('.hero-photo img', { scale: ${(1 + (oversizePct + 7) / 100).toFixed(2)}, duration: 1.4, ease: 'power2.out' });
   /* Parallax is centred (-${parallaxPct / 2}% to +${parallaxPct / 2}%): the oversize leaves margin on
      each side, so neither extreme exposes the figure's edge. */
   gsap.fromTo('.hero-photo img', { yPercent: ${-parallaxPct / 2} }, { yPercent: ${parallaxPct / 2}, ease: 'none',
@@ -462,7 +481,7 @@ function renderHero(ctx) {
       <p class="hero-sub">${escapeHtml(sub)}</p>
       <p class="hero-facts">${factsHtml}<span class="status" id="statusPill" role="status">${escapeHtml(statusInitial)}</span></p>
       <div class="hero-cta">
-        <a class="cta" href="${escapeAttr(hero.primaryCTA?.destination ?? '#pesan')}">${escapeHtml(hero.primaryCTA?.label ?? 'Booking')}</a>
+        <a class="cta btn" href="${escapeAttr(hero.primaryCTA?.destination ?? '#pesan')}">${escapeHtml(hero.primaryCTA?.label ?? 'Booking')}</a>
         ${hero.secondaryCTA ? `<a class="ghost" href="${escapeAttr(hero.secondaryCTA.destination)}">${escapeHtml(hero.secondaryCTA.label)}</a>` : ''}
       </div>
     </div>
@@ -470,7 +489,7 @@ function renderHero(ctx) {
 }
 
 function renderPriceBoard(ctx, section) {
-  const { content } = ctx;
+  const { content, contract } = ctx;
   const groups = content.services?.groups ?? [];
   if (groups.length === 0) ctx.placeholders.push(`price-board rows for "${section.name}" (services are in the brief/content pack, not in contract v2.7)`);
   const groupsHtml = groups.map((g) => {
@@ -478,7 +497,8 @@ function renderPriceBoard(ctx, section) {
           <div><div class="svc-name">${escapeHtml(it.name)}</div>${it.desc ? `<div class="svc-desc">${escapeHtml(it.desc)}</div>` : ''}${it.note ? `<p class="svc-note">${it.note}</p>` : ''}</div>
           <div class="svc-price">${escapeHtml(it.price)}</div>
         </div>`).join('\n');
-    return `      <div class="svc-group">
+    return `      <hr class="divider" aria-hidden="true">
+      <div class="svc-group">
         <h3>${escapeHtml(g.title)}</h3>
 ${items}
       </div>`;
@@ -488,6 +508,7 @@ ${items}
     <div class="wrap">
 ${sectionHead(ctx, section)}
 ${groupsHtml || `      ${TODO(`service rows for "${section.name}"`)}`}
+      <a class="btn" href="${escapeAttr(contract.hero?.primaryCTA?.destination ?? '#pesan')}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
     </div>
   </section>`;
 }
@@ -575,7 +596,7 @@ ${faqItems}
 }
 
 function renderTimetable(ctx, section) {
-  const { content } = ctx;
+  const { content, contract } = ctx;
   const hours = content.hours ?? {};
   const rows = hours.rows ?? [];
   if (rows.length === 0) ctx.placeholders.push(`timetable rows for "${section.name}" (hours are in the brief/content pack, not in contract v2.7)`);
@@ -595,6 +616,8 @@ ${rowsHtml || `          ${TODO(`timetable rows for "${section.name}"`)}`}
           <p>${escapeHtml(address.note ?? '')}</p>
         </div>
       </div>
+      <hr class="divider" aria-hidden="true">
+      <a class="btn" href="${escapeAttr(contract.hero?.primaryCTA?.destination ?? '#pesan')}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
     </div>
   </section>`;
 }
@@ -657,7 +680,7 @@ ${options}
             <p class="hint">${escapeHtml(form.dateHint ?? 'Pilih hari buka. Pesan sebelum 10.00 untuk hari yang sama.')}</p>
           </div>
           <button class="submit" type="submit">${escapeHtml(submitLabel)}</button>
-          <p class="demo-note">Form demo — tidak ada data yang dikirim atau disimpan. Harga di atas jasa saja; ban dan rantai dihitung terpisah di toko.</p>
+          <p class="demo-note">Form demo — tidak ada data yang dikirim atau disimpan.</p>
         </form>
       </div>
     </div>

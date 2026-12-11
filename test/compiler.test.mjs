@@ -8,7 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,22 +50,28 @@ test('sectionId maps the starter section names to the golden anchors', () => {
   assert.equal(sectionId('Footer'), 'footer');
 });
 
-test('validateContract: golden contract fails on exactly the one known honest failure (Fase 3C)', () => {
+test('validateContract: golden contract passes structural validation (Fase 4A)', () => {
   // No contractDir here on purpose: asset-existence checks need the real
   // checkout (images + vendor files), which the repo validator already covers.
-  // This test pins the one contract-content failure. Fase 3C resolved the
-  // promisesAttested failure: the golden H1 is now a DECLARED mood line
-  // (hero.copy.kind 'mood' + moodNote, promisesAttested false as an explicit
-  // declaration), so the copy gate passes and only the extra
-  // colorRoles.signalElements key remains.
+  // Fase 3C resolved the promisesAttested failure: the golden H1 is now a
+  // DECLARED mood line (hero.copy.kind 'mood' + moodNote, promisesAttested
+  // false as an explicit declaration), so the copy gate passes. Fase 4A
+  // removed the last failure, the extra colorRoles.signalElements key, so
+  // the golden contract now passes outright. The extra-key gate itself is
+  // still covered by the synthetic test below.
   const result = validateContract(goldenContract, {
     patternsDir: join(ROOT, 'data', 'patterns'),
   });
+  assert.equal(result.ok, true, `expected 0 failures, got: ${JSON.stringify(result.failures, null, 2)}`);
+  assert.equal(result.failures.length, 0);
+});
+
+test('validateContract: an extra colorRoles key still fails the schema-strict check', () => {
+  const contract = JSON.parse(JSON.stringify(goldenContract));
+  contract.colorRoles.signalElements = ['header a.cta (background)'];
+  const result = validateContract(contract, { patternsDir: join(ROOT, 'data', 'patterns') });
   assert.equal(result.ok, false);
-  const names = result.failures.map((f) => f.check);
-  assert.ok(names.some((n) => n.includes('no extra keys')), 'colorRoles.signalElements extra key must fail (schema-strict)');
-  assert.ok(!names.some((n) => n.includes('hero.copy')), 'the copy gate must pass for the declared mood H1 (Fase 3C)');
-  assert.equal(result.failures.length, 1, `expected exactly 1 failure, got: ${JSON.stringify(result.failures, null, 2)}`);
+  assert.ok(result.failures.some((f) => f.check.includes('no extra keys')), 'an extra colorRoles key must fail (schema additionalProperties: false)');
 });
 
 test('validateContract: kind=mood without moodNote fails the moodNote check (Fase 3C)', () => {
@@ -158,14 +164,60 @@ test('CLI: --help exits 0', () => {
   assert.match(res.stdout, /ades build/);
 });
 
-test('CLI: build --validate refuses the golden contract (extra colorRoles key) and writes nothing', () => {
+test('CLI: build --validate refuses a contract with an extra colorRoles key and writes nothing', () => {
+  const src = mkdtempSync(join(tmpdir(), 'ades-strict-src-'));
+  const bad = JSON.parse(JSON.stringify(goldenContract));
+  bad.colorRoles.signalElements = ['header a.cta (background)'];
+  writeFileSync(join(src, 'visual-contract.json'), `${JSON.stringify(bad, null, 2)}\n`);
+  const contentPath = join(src, 'content.json');
+  copyFileSync(GOLDEN_CONTENT, contentPath);
   const out = mkdtempSync(join(tmpdir(), 'ades-strict-'));
   const res = spawnSync(process.execPath,
-    [CLI, 'build', GOLDEN_CONTRACT, '--content', GOLDEN_CONTENT, '-o', out, '--validate'],
+    [CLI, 'build', join(src, 'visual-contract.json'), '--content', contentPath, '-o', out, '--validate'],
     { encoding: 'utf8' });
   assert.equal(res.status, 1);
   assert.equal(existsSync(join(out, 'index.html')), false, 'strict failure must not leave a generated file');
   assert.match(res.stdout + res.stderr, /signalElements/);
+});
+
+test('CLI: build --validate passes the golden contract when vendor + photo assets are staged (Fase 4A)', () => {
+  // Strict mode validates the GENERATED dir too: the repo validator checks
+  // motion.files + imagery beside the generated contract, and `ades build`
+  // does not copy vendor/ or photos — so both the source dir (structural
+  // check) and the output dir (repo validator) must have them staged.
+  // Dummy files only need size > 0; the real photos live in the repo.
+  // data/patterns is staged under the shared temp base so the structural
+  // check's pattern-existence checks run (they are skipped when no
+  // patterns dir is found by walking up from the contract).
+  const base = mkdtempSync(join(tmpdir(), 'ades-ok-'));
+  const src = join(base, 'src');
+  const out = join(base, 'out');
+  mkdirSync(src, { recursive: true });
+  mkdirSync(out, { recursive: true });
+  mkdirSync(join(base, 'data', 'patterns'), { recursive: true });
+  for (const f of readdirSync(join(ROOT, 'data', 'patterns'))) {
+    if (f.endsWith('.json')) copyFileSync(join(ROOT, 'data', 'patterns', f), join(base, 'data', 'patterns', f));
+  }
+  for (const dir of [src, out]) {
+    mkdirSync(join(dir, 'vendor'), { recursive: true });
+    mkdirSync(join(dir, 'assets'), { recursive: true });
+    for (const f of ['gsap.min.js', 'ScrollTrigger.min.js']) {
+      copyFileSync(join(ROOT, 'examples', 'roda-pagi', 'vendor', f), join(dir, 'vendor', f));
+    }
+    for (const f of ['workshop.jpg', 'tools.jpg', 'oils.jpg', 'atelier.jpg']) {
+      writeFileSync(join(dir, 'assets', f), 'dummy');
+    }
+  }
+  copyFileSync(GOLDEN_CONTRACT, join(src, 'visual-contract.json'));
+  copyFileSync(GOLDEN_CONTENT, join(src, 'content.json'));
+  const res = spawnSync(process.execPath,
+    [CLI, 'build', join(src, 'visual-contract.json'), '--content', join(src, 'content.json'), '-o', out, '--validate'],
+    { encoding: 'utf8' });
+  assert.equal(res.status, 0, res.stdout + res.stderr);
+  assert.ok(existsSync(join(out, 'index.html')));
+  assert.ok(existsSync(join(out, 'visual-contract.json')));
+  assert.match(res.stdout, /142\/142 checks passed/);
+  assert.match(res.stdout, /394\/394 repo-validator checks passed/);
 });
 
 test('CLI: build without --validate generates a scaffold and reports its limits', () => {

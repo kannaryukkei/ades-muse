@@ -10,10 +10,12 @@
  * (src/compiler/validate-contract.mjs) AND the repo validator
  * (scripts/qa-creative-contract-v2.7.mjs, when found by walking up from the
  * contract) — otherwise nothing is generated (exit 1). A contract that fails
- * validation is never silently built: the Roda Pagi contract, for example,
- * fails --validate on exactly one check (the extra `colorRoles.signalElements`
- * key — Fase 3C resolved the old `promisesAttested` failure by declaring the
- * H1 a mood line explicitly: `hero.copy.kind: "mood"` + `moodNote`).
+ * validation is never silently built. (Fase 3C resolved the old
+ * `promisesAttested` failure by declaring the H1 a mood line explicitly:
+ * `hero.copy.kind: "mood"` + `moodNote`; Fase 4A removed the extra
+ * `colorRoles.signalElements` key, so the Roda Pagi contract now passes
+ * --validate when vendor/ + photos are staged in the output dir — see
+ * docs/compiler.md. `ades build` does not copy those files itself.)
  * Without --validate, `build` still generates, but prints every structural
  * warning and placeholder so the scaffold is never mistaken for a verified site.
  */
@@ -26,7 +28,7 @@ import { validateContract } from '../src/compiler/validate-contract.mjs';
 import { briefToContract } from '../src/compiler/brief-to-contract.mjs';
 
 const COMPILER_DIR = dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT_HINT = resolve(COMPILER_DIR, '..', '..');
+const REPO_ROOT_HINT = resolve(COMPILER_DIR, '..');
 
 function usage() {
   return `ades — ADES compiler (Visual Contract v2.7 -> scaffold HTML)
