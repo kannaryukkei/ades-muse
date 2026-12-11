@@ -35,5 +35,9 @@
     "verdictReason": "Active (v4.3.5 on 2026-11-06), MIT verified, mature; pattern-only use is honest and documented."
   },
   "category": null,
-  "champion": false
+  "champion": false,
+  "lever": "komponen",
+  "role": "advisor",
+  "leverEvidence": "Token utility-first (warna, spacing, radius) di compiler CSS (cssFor), BUKAN Tailwind runtime; tidak masuk kategori Fase 8.",
+  "roleReason": "Bukan juara/cadangan Fase 8 (tanpa kategori); pola token yang menasihati CSS compiler, bukan pemain komponen (itu shadcn-ui)."
 }
