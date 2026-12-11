@@ -40,5 +40,13 @@
   "lever": "komponen",
   "role": "reserve",
   "leverEvidence": "Pola token komponen ALTERNATIF (button radius 10px, pill badge, tinggi 3rem); tidak boleh dicampur dengan shadcn-ui dalam satu situs.",
-  "roleReason": "Kalah dari shadcn-ui (lebih matang/aktif); cadangan token bila shadcn diganti — satu sistem per proyek."
+  "roleReason": "Kalah dari shadcn-ui (lebih matang/aktif); cadangan token bila shadcn diganti — satu sistem per proyek.",
+  "subLever": [
+    "komponen.cards",
+    "komponen.cta"
+  ],
+  "subLeverReason": {
+    "komponen.cards": "CADANGAN — token badge pill / stat dipakai sebagai pola token komponen di CSS compiler; jangan dicampur dengan shadcn-ui dalam satu situs.",
+    "komponen.cta": "CADANGAN — token tombol (radius 10px, tinggi 3rem) dipakai di CSS compiler; cadangan shadcn-ui."
+  }
 }
