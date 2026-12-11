@@ -36,7 +36,13 @@
   "champion": true,
   "championReason": "skor 5, Microsoft, SUDAH dieksekusi nyata di ADES; playwright-cli (CLI agen, repo mandiri) + agent-browser + webapp-testing + browser-act cadangan — satu juara driver, bukan empat",
   "lever": null,
-  "role": "advisor",
+  "role": "player",
   "leverEvidence": "Build-time QA driver, DIEKSEKUSI nyata (qa-site.mjs:1184, qa-commercial.mjs:378, reference-inspector.mjs:342, measure-motion-patterns.mjs:13); menguji render, bukan mengubahnya.",
-  "roleReason": "Skor 5, Microsoft; driver QA yang dieksekusi — tapi QA bukan tuas render."
+  "roleReason": "Skor 5, Microsoft; driver QA yang dieksekusi — tapi QA bukan tuas render.",
+  "subLever": [
+    "qa.browser-review"
+  ],
+  "subLeverReason": {
+    "qa.browser-review": "PEMAIN — satu-satunya driver QA yang dieksekusi nyata (qa-site.mjs:1184, qa-commercial.mjs:378, reference-inspector, measure-motion-patterns); Microsoft, Apache-2.0."
+  }
 }
