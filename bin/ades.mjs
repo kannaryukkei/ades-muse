@@ -16,6 +16,12 @@
  * `colorRoles.signalElements` key, so the Roda Pagi contract now passes
  * --validate when vendor/ + photos are staged in the output dir — see
  * docs/compiler.md. `ades build` does not copy those files itself.)
+ * Fase 6A: a contract may declare `resources: [{resource, use}]` from
+ * data/resources/ (see docs/resource-registry.md). The structural check
+ * resolves each slug against the registry (found by walking up from the
+ * contract, like data/patterns/) and fails on unknown or license-unverified
+ * (status != verified) resources; the compiler credits verified resources
+ * in the footer and never credits an unverified one.
  * Without --validate, `build` still generates, but prints every structural
  * warning and placeholder so the scaffold is never mistaken for a verified site.
  */
@@ -115,8 +121,9 @@ function cmdValidate(positional, flags) {
   const contract = readJson(contractPath, 'contract');
   const dir = dirname(resolve(contractPath));
   const patternsDir = findUp(dir, 'data/patterns');
+  const resourcesDir = findUp(dir, 'data/resources');
   const manifest = flags.assetsManifest ? readJson(flags.assetsManifest, 'assets manifest') : null;
-  const result = validateContract(contract, { contractDir: dir, assetsManifest: manifest, patternsDir });
+  const result = validateContract(contract, { contractDir: dir, assetsManifest: manifest, patternsDir, resourcesDir });
   const structuralOk = printValidation(result, 'ades validate (structural, contract-only)');
   const repo = runRepoValidator(contractPath, flags.assetsManifest);
   console.log(`repo validator: ${repo.summary}`);
@@ -153,8 +160,9 @@ function cmdBuild(positional, flags) {
   const content = flags.content ? readJson(flags.content, 'content pack') : {};
   const dir = dirname(resolve(contractPath));
   const patternsDir = findUp(dir, 'data/patterns');
+  const resourcesDir = findUp(dir, 'data/resources');
   const manifest = flags.assetsManifest ? readJson(flags.assetsManifest, 'assets manifest') : null;
-  const result = validateContract(contract, { contractDir: dir, assetsManifest: manifest, patternsDir });
+  const result = validateContract(contract, { contractDir: dir, assetsManifest: manifest, patternsDir, resourcesDir });
   const structuralOk = printValidation(result, 'ades build (structural, contract-only)');
   if (flags.validate && !structuralOk) {
     console.error('ades build --validate: structural validation failed — nothing generated.');
@@ -162,7 +170,7 @@ function cmdBuild(positional, flags) {
   }
   if (!structuralOk) console.log('ades build: continuing WITHOUT --validate — output is an UNVALIDATED scaffold.');
 
-  const { html, report } = compileContract(contract, content);
+  const { html, report } = compileContract(contract, content, { resourcesDir });
   mkdirSync(flags.output, { recursive: true });
   const outHtml = join(flags.output, 'index.html');
   const outContract = join(flags.output, 'visual-contract.json');
@@ -171,6 +179,7 @@ function cmdBuild(positional, flags) {
   console.log(`ades build: wrote ${outHtml} (${Buffer.byteLength(html, 'utf8')} B) + visual-contract.json`);
   console.log(`  .reveal elements: ${report.revealUsed}/${report.revealDeclared} declared`);
   console.log(`  signal elements emitted: ${report.signalEmitted.length} (max ${report.signalMax}) — ${report.signalEmitted.join(', ')}`);
+  if (report.resourcesDeclared) console.log(`  resources declared: ${report.resourcesDeclared}, credited: ${report.resourcesUsed.length} (${report.resourcesUsed.join(', ') || 'none'})`);
   for (const [section, n] of Object.entries(report.wordCounts)) {
     console.log(`  words[${section}]: ${n} (max ${contract.text?.maxWordsPerSection})`);
   }
