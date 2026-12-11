@@ -33,5 +33,9 @@
     "verdictReason": "Repo exists and is active (push 2026-12-07, 2,824 stars, org-backed by Cisco AI Defense), but license is unverified (API NOASSERTION vs third-party Apache-2.0 claim), so verdict stays pending."
   },
   "category": null,
-  "champion": false
+  "champion": false,
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Pending: lisensi NOASSERTION (klaim Apache-2.0 pihak ketiga saja).",
+  "roleReason": "Pending — belum boleh dipakai; tanpa tuas."
 }
