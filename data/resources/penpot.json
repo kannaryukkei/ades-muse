@@ -40,5 +40,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Tool desain/handoff Step 3 process; token agreement sebelum build; TIDAK dieksekusi di repo — pola proses saja.",
-  "roleReason": "Skor 5, MPL-2.0, matang sejak 2015; alat desain luar, bukan kode halaman."
+  "roleReason": "Skor 5, MPL-2.0, matang sejak 2015; alat desain luar, bukan kode halaman.",
+  "subLever": [
+    "other.design-handoff"
+  ],
+  "subLeverReason": {
+    "other.design-handoff": "PENASIHAT — platform desain open-source; acuan alur design handoff Step 3 (token warna/spacing/layout disepakati sebelum build)."
+  }
 }
