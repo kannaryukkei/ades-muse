@@ -566,6 +566,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   header.site .cta{padding:12px 14px;font-size:13px}
   .brand{font-size:18px}
   section{padding:56px 0}
+  /* Fase 6C: the generic section padding (56px top) is dead space above the
+     mobile photo band — the photo must sit directly under the header, or the
+     hero CTA falls below the 844px fold (Pilot 1 v1: CTA top 894px). */
+  .hero{padding-top:0}
   .hero-photo{position:relative;width:100%;height:18vh}
   .hero-badge{bottom:48px}
   .hero-photo::after{background:linear-gradient(180deg,rgba(${theme.darkRgb},0) 60%,var(--c-dark) 100%)}
@@ -1226,7 +1230,7 @@ ${items}
     <div class="wrap">
 ${sectionHead(ctx, section)}
 ${groupsHtml || `      ${TODO(`service rows for "${section.name}"`)}`}
-      <a class="btn" href="#${ctx.formId}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
+      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
     </div>
   </section>`;
 }
@@ -1316,7 +1320,7 @@ ${photoHtml}          <h3>${escapeHtml(b.name)}</h3>
           <p><b>${escapeHtml(b.specialty)}</b></p>
           ${b.blurb ? `<p>${escapeHtml(b.blurb)}</p>` : ''}
           ${Array.isArray(b.handles) && b.handles.length > 0 ? `<p class="handles">Pegang: ${escapeHtml(b.handles.join(', '))}</p>` : ''}
-          <a class="pick btn" href="#${ctx.formId}" data-pick-barber="${escapeAttr(b.name)}">Pilih ${escapeHtml(b.name)}</a>
+          <a class="pick btn" href="${ctx.orderHref}" data-pick-barber="${escapeAttr(b.name)}">Pilih ${escapeHtml(b.name)}</a>
         </article>`;
     }).join('\n');
     return `  <!-- ${section.name.toUpperCase()}: barber cards -->
@@ -1340,7 +1344,7 @@ ${cardsHtml}
           ${it.durationMin ? `<p class="dur">${Number(it.durationMin)} menit</p>` : ''}
           <p class="price">${escapeHtml(it.price)}</p>
           ${it.note ? `<span class="note">${escapeHtml(it.note)}</span>` : ''}
-          <a class="pick btn" href="#${ctx.formId}" data-pick-service="${escapeAttr(it.name)}">Pilih layanan ini</a>
+          <a class="pick btn" href="${ctx.orderHref}" data-pick-service="${escapeAttr(it.name)}">Pilih layanan ini</a>
         </article>`;
     }).join('\n');
     // Dimensional price-range annotation (Arunika): the range line under
@@ -1463,7 +1467,7 @@ function renderCtaBand(ctx, section) {
 ${sectionHead(ctx, section)}
       ${band.tagline ? `<p class="tagline">${escapeHtml(band.tagline)}</p>` : ''}
       <div class="cta-row${ctx.rv()}">
-        <a class="cta btn" href="#${ctx.formId}">${escapeHtml(primaryLabel)}</a>
+        <a class="cta btn" href="${ctx.orderHref}">${escapeHtml(primaryLabel)}</a>
         ${secondaryLabel && secondaryHref ? `<a class="ghost" href="${escapeAttr(secondaryHref)}">${escapeHtml(secondaryLabel)}</a>` : ''}
       </div>
     </div>
@@ -1579,7 +1583,7 @@ ${rowsHtml || `          ${TODO(`timetable rows for "${section.name}"`)}`}
         </div>
       </div>
       <hr class="divider" aria-hidden="true">
-      <a class="btn" href="#${ctx.formId}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
+      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
     </div>
   </section>`;
 }
@@ -1852,11 +1856,19 @@ export function compileContract(contract, content = {}, options = {}) {
   // unmarked form sections slug from their name ("Booking Kursi Kamu" ->
   // "booking-kursi-kamu"). Service cards, CTA bands and buttons link here.
   const formId = formSection ? sectionId(formSection) : 'pesan';
+  // Fase 6C: sites with no form section (Pilot 1 v2) must not link order
+  // CTAs at a dead "#pesan" anchor — v1 shipped two "Pesan paket starter"
+  // buttons pointing at an id that does not exist. Without a form, every
+  // order CTA falls back to the hero primary CTA destination (WhatsApp for
+  // Pilot 1). Sites WITH a form are unaffected (orderHref is the form
+  // anchor, exactly as before).
+  const orderHref = formSection ? `#${formId}` : (contract.hero?.primaryCTA?.destination ?? '#pesan');
   const ctx = {
     contract,
     content,
     placeholders,
     formId,
+    orderHref,
     onDark: false,
     rv() {
       if (revealBudget.remaining > 0) { revealBudget.remaining -= 1; revealBudget.used += 1; return ' reveal'; }
