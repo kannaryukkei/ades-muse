@@ -1,0 +1,27 @@
+{
+  "name": "flowbite",
+  "displayName": "Flowbite",
+  "repo": "themesberg/flowbite",
+  "url": "https://github.com/themesberg/flowbite",
+  "license": "MIT",
+  "licenseVerifiedVia": "GitHub page (crawl 2026-12-11 21:05 UTC) 'License: MIT License (MIT)', file LICENSE.md di root (batchA3). GitHub API /license -> spdx MIT, file LICENSE.md (outside-search.json).",
+  "status": "verified",
+  "stars": 9414,
+  "forks": 878,
+  "commits": 2835,
+  "releases": 57,
+  "lastActivity": "2026-12-05 (pushed_at, outside-search); rilis v5.0.0 (5 Des 2026, batchA3); dibuat 2021-07-28; tidak diarsip",
+  "source": "outside-search.json (champion-candidate) + batchA3.json outsideEvaluated",
+  "notes": "Library komponen + dokumentasi section di repo yang sama (content/components/): jumbotron, navbar, mega-menu, gallery, device-mockups, rating, footer, forms, video. Markup copy-pasteable sebagai pola; JS interaktif opsional. KONFLIK: batchA3 menilai 'verified — TAPI tidak direkomendasikan' (layout section marketing ada di Flowbite Blocks Pro berbayar di bawah EULA terpisah, bukan MIT; bukan challenger shadcn-ui) — keputusan final tetap menjadikannya PEMAIN hero-layout + proof-screenshots berdasarkan dokumen repo (jumbotron.md, device-mockups.md). Klaim gallery sebagai cadangan (outside-search) TIDAK masuk keputusan final. DISELESAIKAN Fase 10 (verifikasi sumber primer 12 Des 2026): device-mockups.md (SHA 669ed755fbbb20acfb55c42eeb481449c3d60f45, 12.548 karakter) 0 kali menyebut 'Blocks'/'Pro' — halaman dok GRATIS dengan 7 contoh mockup lengkap (phone, iPhone, Pixel, tablet, laptop, desktop, smartwatch), pola diterjemahkan ke CSS vanilla di galeri v5; jumbotron.md (SHA 45a17840b855302fa5ca8f292267774f7828b4ca, 6 contoh gratis lengkap) hanya 1 kali menyebut 'Blocks' — pranala 'More examples' ke hero sections Blocks, bukan paywall pola yang dipakai. Pola yang dipakai v5 (jumbotron default + device-mockups laptop/desktop/phone) SELURUHNYA dari bagian gratis/MIT. Flowbite TETAP pemain.",
+  "role": "player",
+  "subLever": [
+    "struktur.hero-layout",
+    "struktur.nav-header",
+    "trust.proof-screenshots"
+  ],
+  "subLeverReason": {
+    "struktur.hero-layout": "PEMAIN — jumbotron.md (hero) di content/components/ repo; markup copy-pasteable sebagai pola.",
+    "struktur.nav-header": "CADANGAN — navbar.md + mega-menu.md; di belakang HyperUI headers yang marketing-level.",
+    "trust.proof-screenshots": "PEMAIN — device-mockups.md (mockup perangkat untuk memamerkan screenshot produk = pola proof-screenshots)."
+  }
+}
