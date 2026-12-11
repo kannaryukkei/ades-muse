@@ -1,0 +1,38 @@
+{
+  "name": "browser-act",
+  "displayName": "Browser Act",
+  "repo": "browser-act/skills",
+  "url": "https://github.com/browser-act/skills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/browser-act/skills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo browser-act/skills (Fase 8 audit batch6, 2026-12-11); skill browser-act + browser-act-skill-forge jelas terdokumentasi.",
+  "kind": "tool",
+  "use": "CLI + skill otomasi browser untuk AI agents: stealth browser, isolasi fingerprint/proxy per sesi, pemecah CAPTCHA, eksekusi paralel multi-sesi/multi-akun, dan human handoff saat agen buntu; plus skill-forge yang men-generate skill baru dari satu kunjungan situs. Relevan hanya sebagai driver QA.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Vendor muda (dibuat 2026-02-06, rekam jejak <1 tahun) + fitur anti-bot menahan skor ke 3. Fitur anti-bot/CAPTCHA-solving dan isolasi fingerprint berisiko melanggar ToS situs target bila dipakai di luar QA situs sendiri — pakai hanya di situs proyek sendiri. 0 GitHub Releases; versi skill (2.0.2) dan CLI (1.1.0) tidak selaras. Cadangan playwright.",
+  "workflow": {
+    "step": "Step 6 — Render and verify",
+    "integration": "planned",
+    "role": "Driver QA browser alternatif (cadangan playwright).",
+    "contribution": "Otomasi browser QA (stealth, multi-sesi, human handoff).",
+    "output": "Hasil run QA browser.",
+    "evidence": "Fase 8 audit batch6 (2026-12-11): komit 2026-11-04. Planned — belum pernah dijalankan di ADES; Playwright adalah driver yang dieksekusi."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 3,
+    "lastCommit": "2026-11-04",
+    "lastRelease": null,
+    "stars": 6492,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/browser-act/skills/blob/main/LICENSE",
+    "verdictReason": "Repo aktif (komit 2026-11-04), lisensi MIT terverifikasi dari file LICENSE, skill browser-act + browser-act-skill-forge jelas terdokumentasi; tapi vendor muda + fitur anti-bot menahan skor ke 3."
+  },
+  "category": "Review browser E2E",
+  "champion": false,
+  "backupFor": "Review browser E2E"
+}
