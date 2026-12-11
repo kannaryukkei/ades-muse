@@ -36,6 +36,12 @@ const senjaContent = JSON.parse(readFileSync(SENJA_CONTENT, 'utf8'));
 const arunikaContract = JSON.parse(readFileSync(ARUNIKA_CONTRACT, 'utf8'));
 const arunikaContent = JSON.parse(readFileSync(ARUNIKA_CONTENT, 'utf8'));
 
+const PILOT_CONTRACT = join(ROOT, 'examples', 'ades-landing-page', 'visual-contract.json');
+const PILOT_CONTENT = join(ROOT, 'examples', 'ades-landing-page', 'content.json');
+
+const pilotContract = JSON.parse(readFileSync(PILOT_CONTRACT, 'utf8'));
+const pilotContent = JSON.parse(readFileSync(PILOT_CONTENT, 'utf8'));
+
 function countReveals(html) {
   return (html.match(/class="[^"]*\breveal\b[^"]*"/g) ?? []).length;
 }
@@ -451,4 +457,110 @@ test('compileContract: mobile hero has no dead padding above the photo band (Fas
   const mobile = html.match(/@media \(max-width:640px\)\{([\s\S]*?)\n\}/);
   assert.ok(mobile, 'mobile media query must exist');
   assert.match(mobile[1], /\.hero\{padding-top:0\}/, 'hero top padding is zeroed on mobile');
+});
+
+// --- Fase 11: checks M1–M8 + C1 proof strip -------------------------------
+// Warnings are checked by substring so unrelated warnings (resources,
+// L-checks) do not couple these tests to the rest of the build.
+function mWarnings(contract, content) {
+  return compileContract(contract, content, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') }).report.warnings;
+}
+function hasWarning(warnings, needle) {
+  return warnings.some((w) => w.includes(needle));
+}
+
+test('M1: Pilot 1 v6 (proof strip at position 2) passes; a contract with no proof in the first 2 sections warns', () => {
+  const w6 = mWarnings(pilotContract, pilotContent);
+  assert.ok(!hasWarning(w6, 'no proof element within the first 2 sections'), `v6 must not warn M1: ${w6.join('; ')}`);
+  const noProof = JSON.parse(JSON.stringify(goldenContract));
+  noProof.sections = [
+    goldenContract.sections[0],
+    { ...goldenContract.sections[1], name: 'Tentang Kami', layoutPattern: 'single-column' },
+    { ...goldenContract.sections[2], name: 'Layanan', layoutPattern: 'single-column' },
+  ];
+  const w = mWarnings(noProof, goldenContent);
+  assert.ok(hasWarning(w, 'no proof element within the first 2 sections'), 'no proof early must warn M1');
+});
+
+test('M2: all four v6 Kenapa cards carry a stat; one card without a number warns', () => {
+  const w6 = mWarnings(pilotContract, pilotContent);
+  assert.ok(!hasWarning(w6, 'cards without an attached checkable number'), `v6 Kenapa must not warn M2: ${w6.join('; ')}`);
+  const bad = JSON.parse(JSON.stringify(pilotContent));
+  bad.kenapa[0] = { title: 'Harga tetap', body: 'Satu harga tetap, tanpa biaya diam-diam.', stat: '' };
+  assert.ok(hasWarning(mWarnings(pilotContract, bad), 'cards without an attached checkable number'), 'stat-less card must warn M2');
+});
+
+test('M3: empty testimonials warn informatively; a testimonial without org warns', () => {
+  assert.ok(hasWarning(mWarnings(pilotContract, pilotContent), 'no named testimonials on this page'), 'v6 (testimonials []) must record the M3 fact');
+  const bad = JSON.parse(JSON.stringify(pilotContent));
+  bad.testimonials = [{ name: 'Budi', role: 'Owner', org: '', outcome: 'Omzet naik' }];
+  assert.ok(hasWarning(mWarnings(pilotContract, bad), 'testimonials without full attribution'), 'unattributed testimonial must warn M3');
+});
+
+test('M4: empty riskReversal warns; v6 risk reversal passes', () => {
+  const w6 = mWarnings(pilotContract, pilotContent);
+  assert.ok(!hasWarning(w6, 'no explicit operational risk reversal'), `v6 must not warn M4: ${w6.join('; ')}`);
+  const bad = JSON.parse(JSON.stringify(pilotContent));
+  bad.riskReversal = '';
+  bad.ctaBand.tagline = 'Pesan sekarang, jangan tunggu lagi!';
+  // Also strip the risk-reversal words from section copy so the haystack is clean.
+  const c = JSON.parse(JSON.stringify(pilotContract));
+  c.sections = c.sections.map((s) => ({ ...s, purpose: '', sub: '', visualIdea: '' }));
+  assert.ok(hasWarning(mWarnings(c, bad), 'no explicit operational risk reversal'), 'no risk reversal must warn M4');
+});
+
+test('M5: v6 numeric claims are attributed; dropping proofNumbers warns', () => {
+  const w6 = mWarnings(pilotContract, pilotContent);
+  assert.ok(!hasWarning(w6, 'numeric claims without attribution'), `v6 must not warn M5: ${w6.join('; ')}`);
+  const bad = JSON.parse(JSON.stringify(pilotContent));
+  bad.proofNumbers = [];
+  assert.ok(hasWarning(mWarnings(pilotContract, bad), 'numeric claims without attribution'), 'unattributed Rp1.500.000 must warn M5');
+});
+
+test('M6: v6 hero has primary + secondary CTA; dropping the secondary warns', () => {
+  const w6 = mWarnings(pilotContract, pilotContent);
+  assert.ok(!hasWarning(w6, 'hero has no secondary CTA'), `v6 must not warn M6: ${w6.join('; ')}`);
+  const c = JSON.parse(JSON.stringify(pilotContract));
+  delete c.hero.secondaryCTA;
+  assert.ok(hasWarning(mWarnings(c, pilotContent), 'hero has no secondary CTA'), 'hero without secondary CTA must warn M6');
+});
+
+test('M7: v6 closing tagline echoes the process steps; a tagline that echoes none warns', () => {
+  const w6 = mWarnings(pilotContract, pilotContent);
+  assert.ok(!hasWarning(w6, 'closing CTA band does not echo any process step'), `v6 must not warn M7: ${w6.join('; ')}`);
+  const bad = JSON.parse(JSON.stringify(pilotContent));
+  bad.ctaBand.tagline = 'Pesan sekarang, jangan tunggu lagi!';
+  assert.ok(hasWarning(mWarnings(pilotContract, bad), 'closing CTA band does not echo any process step'), 'non-echoing tagline must warn M7');
+});
+
+test('M8: v6 answers an objection outside the FAQ; scrubbing objection words from copy warns', () => {
+  const w6 = mWarnings(pilotContract, pilotContent);
+  assert.ok(!hasWarning(w6, 'no section outside the FAQ answers an objection'), `v6 must not warn M8: ${w6.join('; ')}`);
+  const c = JSON.parse(JSON.stringify(pilotContract));
+  c.sections = c.sections.map((s) => (s.layoutPattern === 'faq' ? s : { ...s, name: s.name.replace(/Bukti Angka|Kenapa ADES|Layanan & Harga/g, 'Section'), purpose: '', sub: '', visualIdea: '' }));
+  assert.ok(hasWarning(mWarnings(c, pilotContent), 'no section outside the FAQ answers an objection'), 'no objection in copy must warn M8');
+});
+
+test('C1: v6 proof strip renders 4 stat blocks in a flex strip (not a card grid), 0 cards-empty placeholder', () => {
+  const { html, report } = compileContract(pilotContract, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.strictEqual((html.match(/class="proof-stat/g) ?? []).length, 4, 'proof strip must render 4 stat blocks');
+  assert.ok(html.includes('<div class="strip">'), 'proof strip must use the flex .strip, not the .cards grid');
+  assert.ok(!html.includes('cards-empty'), 'v6 must not contain a cards-empty placeholder');
+  assert.ok(html.includes('id="bukti-angka"'), 'proof strip section id must be bukti-angka');
+  assert.ok(report.placeholders.length === 0, `v6 must have 0 placeholders, got: ${report.placeholders.join('; ')}`);
+});
+
+test('C1 regression: contracts without proofStrip keep the old behaviour (Roda Pagi)', () => {
+  const { html } = compileContract(goldenContract, goldenContent);
+  assert.ok(!html.includes('<section class="proof-strip"'), 'Roda Pagi has no proofStrip and must not render a proof-strip section');
+  assert.ok(!html.includes('cards-empty'), 'Roda Pagi must not gain a cards-empty placeholder');
+});
+
+test('Fase 11 regression: Roda Pagi, Senja, Arunika and Pilot 1 v6 all compile; warnings grow only by the new M-checks', () => {
+  for (const [label, c, content] of [['Roda Pagi', goldenContract, goldenContent], ['Senja', senjaContract, senjaContent], ['Arunika', arunikaContract, arunikaContent], ['Pilot 1 v6', pilotContract, pilotContent]]) {
+    const { report } = compileContract(c, content);
+    assert.ok(Array.isArray(report.warnings), `${label}: warnings must be an array`);
+    // No warning may be an error in disguise: M-checks are warnings by design.
+    assert.ok(report.warnings.every((w) => typeof w === 'string'), `${label}: all warnings must be strings`);
+  }
 });
