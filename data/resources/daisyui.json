@@ -1,0 +1,18 @@
+{
+  "name": "daisyui",
+  "displayName": "daisyUI",
+  "repo": "saadeghi/daisyui",
+  "url": "https://github.com/saadeghi/daisyui",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/saadeghi/daisyui/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "pattern",
+  "use": "Button / Badge / Stat — menyamakan token komponen (radius tombol 10px, badge pill, tinggi tombol 3rem) agar konsisten. Token dipakai; tampilan tetap charcoal + amber Arunika dan tetap memakai pola shadcn yang sudah ada, tidak dicampur acak.",
+  "arunikaState": "token dipakai",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": ""
+}
