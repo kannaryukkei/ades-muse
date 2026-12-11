@@ -20,5 +20,19 @@
     "contribution": "Brief yang spesifik sebelum template §1 diisi.",
     "output": "Jawaban ronde wawancara + brief terisi (atau placeholder bermarkah).",
     "evidence": "docs/ades-playbook.md §8.2. Planned — not run (§8.8)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-10-29",
+    "stars": 344911,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/mattpocock/skills/blob/main/LICENSE",
+    "verdictReason": "Repo raksasa dan sangat aktif, MIT terverifikasi, dokumen grill-me.md terkonfirmasi ada; tapi pemakaian ADES belum pernah jalan."
+  },
+  "category": "Wawancara kritik",
+  "champion": true,
+  "championReason": "satu-satunya di kategori; planned/belum pernah jalan di ADES — juara yang belum dieksekusi"
 }
