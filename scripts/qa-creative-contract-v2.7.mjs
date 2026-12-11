@@ -1074,7 +1074,7 @@ function validateV2_2(c) {
 // re-failed; proof and rhythm are new top-level fields, so v2.3 owns
 // their existence and fails them itself.
 function validateV2_3(c) {
-  const LAYOUT_PATTERNS = ['price-board', 'card-grid', 'option-widget', 'steps', 'gallery', 'timetable', 'form', 'testimonials', 'faq', 'cta-band', 'marquee', 'reference-grid', 'editorial-split', 'single-column', 'process', 'hero'];
+  const LAYOUT_PATTERNS = ['price-board', 'card-grid', 'option-widget', 'steps', 'gallery', 'timetable', 'form', 'testimonials', 'faq', 'cta-band', 'marquee', 'reference-grid', 'editorial-split', 'single-column', 'process', 'hero', 'proof-strip']; // Fase 11: proof-strip (stat cards below the hero) is its own composition, not a service card-grid
   const sectionNames = Array.isArray(c.sections)
     ? c.sections.map((s) => s?.name).filter((n) => typeof n === 'string')
     : [];
