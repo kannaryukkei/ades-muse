@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2.7,
-  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v3 REBUILD, Visual Contract v2.7",
-  "brief": "Jasa pembuatan landing page, Online — seluruh Indonesia. Konsultasi 24 jam setiap hari via WhatsApp, tidak ada hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000. REBUILD v3 (bukan tambal v2): wordmark ADES 300px Space Grotesk dengan pin-scale + Lenis smooth scroll, urutan section dibalik (proses dulu, harga kemudian), section \"Dibangun Dengan\" yang menampilkan registry resource di halaman, galeri Roda Pagi didemosikan jadi satu contoh di bawah harga.",
-  "thesis": "Website yang membuktikan dirinya sendiri: landing page ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien — kali ini dengan wordmark 300px, scroll Lenis, dan alat-alatnya ditampilkan terang-terangan di halaman, bukan disembunyikan di footer.",
-  "feeling": "Tegas, jujur, bisa dicek — tidak ada janji yang tidak bisa dibuktikan. Monumental di hero (wordmark 300px), tenang dan berirama setelahnya karena Lenis.",
+  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v4 REBUILD, Visual Contract v2.7",
+  "brief": "Jasa pembuatan landing page, Online — seluruh Indonesia. Konsultasi 24 jam setiap hari via WhatsApp, tidak ada hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000. REBUILD v4 (bukan tambal v3): H1 teks terlihat (bukan wordmark monument), harga di depan (layanan dulu, proses kemudian), satu adegan 3D three.js di tengah halaman, ikon Lucide di kartu Dibangun Dengan, pin-scale hero DIHAPUS (scroll v3 kehambat), delapan pemain registry dipakai semua.",
+  "thesis": "Website yang membuktikan dirinya sendiri: landing page ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien — kali ini H1-nya terbaca, harganya di depan, dan ada satu adegan 3D yang berputar di tengah halaman sebagai bukti geraknya.",
+  "feeling": "Tegas, jujur, bisa dicek — tidak ada janji yang tidak bisa dibuktikan. H1 terbaca di hero, tenang dan berirama setelahnya karena Lenis — tanpa pin yang menahan scroll.",
   "visitorJob": "Paham apa itu ADES, lihat bukti nyatanya (Roda Pagi), lalu pesan paket starter.",
   "primaryAction": "Chat WhatsApp +62 812-4602-7946 untuk memesan paket starter — konsultasi 24 jam.",
-  "mustNotDo": "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar atau testimoni; jangan mengarang alamat, jam kerja, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946).",
-  "hardestConstraint": "Menjual ADES tanpa mengarang bukti apa pun: tidak ada testimoni, tidak ada daftar klien, tidak ada klaim tier business — hanya Roda Pagi (contoh internal) dan angka paket starter yang sudah final. Plus: wordmark 300px tidak boleh mendorong CTA hero mobile keluar viewport pertama 390x844 (v2: CTA top 755px; v3 diukur ulang setelah build).",
+  "mustNotDo": "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar atau testimoni; jangan mengarang alamat, jam kerja, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946). Jangan memakai pin-scale hero atau wordmark monument — scroll tidak boleh ditahan.",
+  "hardestConstraint": "Menjual ADES tanpa mengarang bukti apa pun: tidak ada testimoni, tidak ada daftar klien, tidak ada klaim tier business — hanya Roda Pagi (contoh internal) dan angka paket starter yang sudah final. Plus: hero mobile 390px harus memuat CTA di dalam viewport pertama; adegan 3D harus punya fallback statis bila WebGL mati.",
   "palette": {
     "tokens": [
       {
@@ -138,8 +138,8 @@
   },
   "hero": {
     "framing": "full-bleed-photo",
-    "desktopComposition": "Monument hero ala Senja, diperbesar: wordmark ADES Space Grotesk 300px (type.scale.display) memenuhi lebar hero sebagai H1 yang terlihat; H1 teks disembunyikan (visually-hidden) untuk AT/SEO. Wordmark me-pin dan mengecil 1,0 → 0,3 saat scroll di desktop (trigger .hero +=60%, scrub). Foto workspace di kanan 42% dengan scrub parallax 6%, Lenis smooth scroll menggerakkan semuanya. Panel ink membawa numeral 24 jam, evidence line, dan satu baris CTA.",
-    "mobileComposition": "Independent composition: foto sebagai top band (18vh, full-bleed, tanpa teks di atasnya); wordmark ADES 72px di bawah foto; numeral 24 jam, evidence line, dan CTA menumpuk di panel ink — evidence line dan CTA HARUS masuk viewport pertama 390x844 (display min 72px dipilih untuk ini). Gutter 20px di 390px.",
+    "desktopComposition": "H1 teks TERLIHAT (bukan wordmark monument): dua baris Space Grotesk di panel ink — baris 1 putih, baris 2 hijau sebagai action; foto workspace di kanan 42% dengan scrub parallax 6%, Lenis smooth scroll menggerakkan semuanya. TANPA pin — hero tidak ditahan saat scroll. Panel ink membawa numeral 24 jam, evidence line, dan satu baris CTA.",
+    "mobileComposition": "Independent composition: foto sebagai top band (18vh, full-bleed, tanpa teks di atasnya); H1 tiga baris di bawah foto; numeral 24 jam, evidence line, dan CTA menumpuk di panel ink — evidence line dan CTA HARUS masuk viewport pertama 390x844. Gutter 20px di 390px.",
     "evidence": "Paket starter Rp1.500.000 · Lolos QA gate v2.7 sebelum live · Konsultasi 24 jam via WhatsApp",
     "visualSubject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it",
     "maxElements": 15,
@@ -158,8 +158,7 @@
     },
     "h1Lines": [
       "Satu halaman.",
-      "Lolos QA",
-      "sebelum live."
+      "Lolos QA."
     ],
     "highlightedLine": 0,
     "highlightColor": "#FFFFFF",
@@ -172,7 +171,7 @@
       "maxWordsPerLine": 3,
       "kind": "mood",
       "promisesAttested": false,
-      "moodNote": "H1 adalah mood line, bukan janji: 'Satu halaman. Lolos QA sebelum live.' menyatakan cara kerja ADES, bukan menjamin hasil untuk setiap klien. Klaim yang bisa dicek — harga Rp1.500.000, 2 revisi, 7–14 hari kerja, QA gate v2.7 — ada di heroSub, evidence, dan rules, bukan di H1. Brief melarang janji generik (stanceAgainst janji kosong). H1 teks disembunyikan di v3 (monument-wordmark 300px): yang terlihat adalah wordmark ADES, H1 tetap ada untuk AT/SEO."
+      "moodNote": "H1 adalah mood line, bukan janji: 'Satu halaman. Lolos QA.' menyatakan cara kerja ADES, bukan menjamin hasil untuk setiap klien. Klaim yang bisa dicek — harga Rp1.500.000, 2 revisi, 7–14 hari kerja, QA gate v2.7 sebelum live — ada di heroSub, evidence, dan rules, bukan di H1. H1 teks TERLIHAT di v4 (bukan wordmark), dua baris mengikuti aturan two-tone Fase 2: baris 1 putih #FFFFFF (highlight), baris 2 hijau #7FB069 (action) — kontras 2,53:1, lolos L3 (>=1,25). \"Sebelum live\" tidak hilang: frasa lengkapnya ada di heroFacts (\"Lolos QA gate v2.7 sebelum live\"). Dua baris adalah satu-satunya bentuk H1 terlihat yang lolos validator + L3 dengan palet ini: highlight hijau akan bertabrakan dengan baris action yang juga hijau, dan highlight putih tak terbaca vs baris polos kertas."
     },
     "focalPoint": {
       "loudElement": "h1",
@@ -189,8 +188,8 @@
   "sections": [
     {
       "name": "Hero",
-      "purpose": "State the offer in one glance — dengan wordmark ADES raksasa sebagai wajah, bukan H1 teks biasa: apa ini, konsultasi 24 jam, dan di mana pesan.",
-      "visualIdea": "Monument hero ala Senja: foto workspace full-bleed sebagai ground, wordmark ADES raksasa outline-putih di tengah (H1 teks visually-hidden), numeral 24 jam, evidence, satu baris CTA. Marquee harga/janji langsung di bawah hero.",
+      "purpose": "State the offer in one glance — dengan H1 teks yang terbaca: apa ini, konsultasi 24 jam, dan di mana pesan.",
+      "visualIdea": "H1 terlihat tiga baris di panel ink (baris terakhir hijau), foto workspace full-bleed sebagai ground, numeral 24 jam, evidence, satu baris CTA. Marquee harga/janji langsung di bawah hero. Tanpa wordmark, tanpa pin.",
       "layoutPattern": "hero",
       "kicker": "JASA PEMBUATAN LANDING PAGE — ONLINE",
       "sub": "ADES — konsultasi 24 jam setiap hari via WhatsApp.",
@@ -199,31 +198,9 @@
       "minColumnBalance": 0.45
     },
     {
-      "name": "Cara Kerja",
-      "purpose": "Explain the three steps — tell us about the business, approve the contract, build + QA + deploy — sebagai timeline yang bisa diikuti saat scroll. Di v3 ini section pertama setelah hero: cerita dulu, harga kemudian.",
-      "visualIdea": "Sticky scrollytelling ala Arunika, kini di posisi pertama: kepala section + angka besar menempel di kolom kiri sementara tiga langkah bergulir di kanan, dengan rail progres yang terisi. Tanpa foto — angkanya yang jadi dekorasi.",
-      "layoutPattern": "process",
-      "kicker": "CARA KERJA",
-      "sub": "Ceritakan bisnismu, setujui kontraknya, situs live.",
-      "maxEmptyFieldRatio": 0.3,
-      "minComponents": 4,
-      "minColumnBalance": 0.45
-    },
-    {
-      "name": "Dibangun Dengan",
-      "purpose": "Show the tools, not just the result: every library and font this page actually loads, with its repo link — the resource registry made visible on the page, not hidden in the footer.",
-      "visualIdea": "\"Dibangun Dengan\" wall ala Arunika (sources-wall): lima kartu — GSAP, ScrollTrigger, Lenis, Google Fonts (Space Grotesk + Inter), Playwright — masing-masing dengan komponen yang dipakai dan tautan repo.",
-      "layoutPattern": "reference-grid",
-      "kicker": "DIBANGUN DENGAN",
-      "sub": "Alat dan lisensinya kelihatan — bukan disembunyikan di footer.",
-      "maxEmptyFieldRatio": 0.3,
-      "minComponents": 3,
-      "minColumnBalance": 0.45
-    },
-    {
       "name": "Layanan & Harga",
-      "purpose": "Every price scannable at a glance; the visitor’s first job is price — satu layanan, satu kartu besar.",
-      "visualIdea": "Satu kartu layanan ala Arunika (bukan price-board ala Roda): nama, deskripsi singkat, harga Rp1.500.000 sebagai numeral terbesar di kartu, dan tombol Pilih yang mengarah ke WhatsApp.",
+      "purpose": "Every price scannable at a glance; the visitor’s first job is price — satu layanan, satu kartu besar. Di v4 harga di depan (posisi kedua, langsung setelah hero).",
+      "visualIdea": "Satu kartu layanan ala Arunika: nama, deskripsi singkat, harga Rp1.500.000 sebagai numeral terbesar di kartu, dan tombol Pilih yang mengarah ke WhatsApp.",
       "layoutPattern": "card-grid",
       "kicker": "LAYANAN & HARGA",
       "sub": "1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.",
@@ -232,8 +209,30 @@
       "minColumnBalance": 0.45
     },
     {
+      "name": "Cara Kerja",
+      "purpose": "Explain the three steps — tell us about the business, approve the contract, build + QA + deploy — sebagai timeline yang bisa diikuti saat scroll.",
+      "visualIdea": "Sticky scrollytelling ala Arunika: kepala section + angka besar menempel di kolom kiri sementara tiga langkah bergulir di kanan, dengan rail progres yang terisi. Tanpa foto — angkanya yang jadi dekorasi.",
+      "layoutPattern": "process",
+      "kicker": "CARA KERJA",
+      "sub": "Ceritakan bisnismu, setujui kontraknya, situs live.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Adegan 3D",
+      "purpose": "Prove the page carries real motion — one WebGL scene turning in the middle of the page, with a static fallback when WebGL is off. Bukti gerak, bukan hiasan.",
+      "visualIdea": "Satu panggung WebGL 70vh: torus knot terracotta berputar pelan di atas kanvas Three.js 0.187.0 (renderer bawaan compiler — warnanya terracotta/navy, bukan hijau ADES); bila WebGL mati atau modul gagal dimuat, gambar statis yang tampil — halaman tetap utuh.",
+      "layoutPattern": "single-column",
+      "kicker": "THREE.JS — SATU ADEGAN 3D",
+      "sub": "Torus knot berputar pelan. Bila WebGL mati, fallback statis yang tampil.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
       "name": "Contoh Nyata",
-      "purpose": "Show the real proof: Roda Pagi, the internal example built with ADES, live on GitHub Pages — desktop and mobile. Di v3 posisinya didemosikan ke bawah harga dan dibingkai sebagai SATU contoh, bukan portofolio.",
+      "purpose": "Show the real proof: Roda Pagi, the internal example built with ADES, live on GitHub Pages — desktop and mobile. Satu contoh, bukan portofolio.",
       "visualIdea": "Three captioned screenshots of the live Roda Pagi example (desktop hero, mobile hero, desktop price board) side by side on paper, with short honest captions, and the FAQ below. Satu contoh internal — bukan klien, bukan testimoni.",
       "layoutPattern": "gallery",
       "kicker": "CONTOH NYATA",
@@ -251,6 +250,17 @@
       "sub": "Empat alasan yang bisa dicek, bukan janji.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Dibangun Dengan",
+      "purpose": "Show the tools, not just the result: the eight Fase 9 players that actually run in this page — every library and font it loads, with its repo link and a Lucide icon.",
+      "visualIdea": "\"Dibangun Dengan\" wall ala Arunika (sources-wall): delapan kartu — GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js — masing-masing dengan ikon Lucide, komponen yang dipakai, dan tautan repo.",
+      "layoutPattern": "reference-grid",
+      "kicker": "DIBANGUN DENGAN",
+      "sub": "Delapan pemain — alat yang benar-benar jalan di halaman ini.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
       "minColumnBalance": 0.45
     },
     {
@@ -278,7 +288,7 @@
     {
       "name": "Footer",
       "purpose": "Close with the photo credits and the internal-example status, plainly stated, plus the registry-verified resource credits.",
-      "visualIdea": "Dark ink footer; three short columns (identity, consultation hours, short services) in paper; the photo credits and internal-example disclaimer in full; \"Dibangun Dengan\" credits for GSAP + ScrollTrigger + Lenis + Google Fonts + Playwright below.",
+      "visualIdea": "Dark ink footer; three short columns (identity, consultation hours, short services) in paper; the photo credits and internal-example disclaimer in full; \"Dibangun Dengan\" credits for GSAP + ScrollTrigger + Lenis + Lucide + Google Fonts + shadcn-ui + magic-ui + three.js + Playwright below.",
       "layoutPattern": "single-column",
       "kicker": "ADES",
       "sub": "Foto berlisensi, contoh internal — ditulis terang-terangan.",
@@ -367,18 +377,19 @@
     "Presenting a licensed photo as a photo of this business — every photo is captioned as illustrative",
     "Long paragraphs: no section over 160 visible words",
     "Expert annotation dots on the illustrative stock hero photo — the photo is not ADES work, so there is nothing expert to annotate",
-    "Mengaku memakai ikon Lucide — compiler v2.7 tidak meng-emit ikon; halaman ini tidak memakai ikon sama sekali"
+    "Pinned hero / pin-scale wordmark — scrolling must never be held (v3 verdict: scroll sangat kehambat)",
+    "Monument wordmark as a replacement for readable H1 text — the H1 must be visible text in v4"
   ],
   "antiDefault": {
     "genericDefault": "Cream paper page, Georgia serif headline with an italic accent word, two-column hero with text on the left and a small photo in a rounded card on the right, services in a card grid with icons, rust/terracotta accents, numbered 01–04 steps.",
-    "whatChanged": "Deep green-charcoal ink is the dominant field (paper is only a secondary band); display type is Space Grotesk 300px wordmark + Inter body — no system-ui anywhere, no serif anywhere; the hero is a monument wordmark 300px over a full-bleed photo ground (Senja, diperbesar dari v2 yang 120px), not a 50/50 split and not the Roda photo-field hero; Lenis smooth scroll is ON (v2: off); the section order is flipped — process first, price second (Roda/v2: price first); a \"Dibangun Dengan\" wall lists the real tools on the page; the Roda Pagi gallery is demoted below the price and framed as one internal example, not a portfolio; the accent is leaf-green signal on dark ink — green means chat WhatsApp — not rust on cream; the photos are real licensed photos, not SVG illustrations."
+    "whatChanged": "Deep green-charcoal ink is the dominant field (paper is only a secondary band); display type is Space Grotesk + Inter — no system-ui anywhere, no serif anywhere; the hero is a READABLE three-line H1 (last line green) over a full-bleed photo ground — not a 50/50 split, not the Roda photo-field hero, and not a monument wordmark (v3); Lenis smooth scroll is ON but the hero is NOT pinned (v3: pin-scale held the scroll); the section order is price first, process second, a three.js scene in the middle (Roda/v2: price first without a scene; v3: process first, price third, no scene); a \"Dibangun Dengan\" wall lists the eight Fase 9 players with Lucide icons on the page; the Roda Pagi gallery is one internal example below the price, not a portfolio; the accent is leaf-green signal on dark ink — green means chat WhatsApp — not rust on cream; the photos are real licensed photos, not SVG illustrations."
   },
-  "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. Risiko baru v3: wordmark 300px bisa mendorong CTA mobile ke bawah fold — mitigasi: display min 72px dihitung agar CTA tetap dalam viewport 390x844, dan diukur (bukan diasumsikan) setelah build. Risiko kedua: Space Grotesk wght maksimal 700 sementara gate menuntut displayWeight >= 800 — browser merender 700; dicatat jujur, bukan disembunyikan.",
-  "signatureElement": "Bukti langsung: wordmark ADES 300px Space Grotesk + Lenis smooth scroll + section \"Dibangun Dengan\" (GSAP, ScrollTrigger, Lenis, Google Fonts, Playwright) + Roda Pagi yang live + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
+  "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. Risiko baru v4: adegan 3D bisa terasa seperti hiasan yang tidak berhubungan dengan jasa — mitigasi: section ini dibingkai eksplisit sebagai bukti gerak (\"halaman ini membawa WebGL\") dengan fallback statis, dan diletakkan di tengah sebagai jeda, bukan di hero. Risiko kedua: H1 terlihat tiga baris bisa mendorong CTA mobile ke bawah fold — mitigasi: H1 max 84px (bukan wordmark 300px), dan CTA mobile diukur setelah build seperti v3.",
+  "signatureElement": "Bukti langsung: H1 tiga baris yang terbaca (baris terakhir hijau) + harga Rp1.500.000 di depan + satu adegan 3D three.js yang berputar + section \"Dibangun Dengan\" delapan pemain berikon Lucide + Roda Pagi yang live + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
   "operatorApproval": {
-    "by": "Muse (operator) — contract reviewed 2026-12-11 under owner delegation; user approved execution (gas, Fase 7B)",
-    "date": "2026-12-11",
-    "version": "2.7 (Pilot 1 v3 REBUILD: Space Grotesk + Inter, wordmark 300px, Lenis ON, order flipped, Dibangun Dengan wall, Lucide gap recorded)"
+    "by": "Muse (operator) — contract reviewed 2026-12-12 under owner delegation; user approved execution (Fase 9, Bagian C)",
+    "date": "2026-12-12",
+    "version": "2.7 (Pilot 1 v4 REBUILD: H1 terlihat, harga di depan, adegan 3D three.js, ikon Lucide, pin-scale dihapus, delapan pemain dipakai)"
   },
   "motion": {
     "library": "gsap",
@@ -396,10 +407,6 @@
     "springEasing": [],
     "patterns": [
       {
-        "pattern": "pinned-hero-chapter",
-        "source": "Pangkas Senja v41"
-      },
-      {
         "pattern": "scrub-parallax-multi-speed",
         "source": "ADES"
       },
@@ -409,8 +416,8 @@
       }
     ],
     "budget": {
-      "maxPinnedSections": 1,
-      "maxWebGL": 0,
+      "maxPinnedSections": 0,
+      "maxWebGL": 1,
       "maxHorizontalSections": 0,
       "maxInteractionsPerSection": 0,
       "maxSignatureElements": 0
@@ -421,23 +428,22 @@
       "disabledOnReducedMotion": true
     },
     "webgl": {
-      "library": "none",
-      "fallback": "none"
+      "library": "threejs",
+      "fallback": "static-image"
     },
     "cssScrollDriven": false,
     "vocabulary": [],
     "interactions": [],
     "signature": null,
     "rejected": [
-      "WebGL — no 3D scene; the photo is the proof.",
-      "Lenis dimatikan (v2) — ditolak di v3: tanpa Lenis, scroll terasa seperti halaman statis biasa.",
+      "Pinned hero / pin-scale wordmark — v3 verdict: scroll sangat kehambat (Lenis + pin-scale). v4 menghapus pin; Lenis tetap, hero tidak ditahan.",
+      "Monument wordmark 300px sebagai pengganti H1 teks — v3; v4 memakai H1 tiga baris yang terbaca (L3: highlight hijau 2,30:1 vs kertas).",
       "SplitText character reveal — butuh GSAP >= 3.13, sementara yang di-vendor ADES adalah 3.12.5.",
       "Horizontal-scroll gallery — compiler v2.7 tidak punya renderer horizontal; mendeklarasikan polanya tanpa renderer adalah klaim palsu.",
-      "Ikon Lucide — compiler v2.7 tidak meng-emit ikon (satu-satunya SVG di output adalah eye-toggle); v3 memakai numeral + stat + rule sebagai dekorasi, tanpa ikon.",
-      "three.js / OGL signature scene — binding registry ada, renderer compiler belum ada; tidak dipakai."
+      "OGL signature scene — threejs menang tuas 3D di filter Fase 9 (aktif r187, renderer sudah ada); OGL cadangan (nyaris mati suri)."
     ],
     "mode": "selective",
-    "rationale": "GSAP reveals + centred parallax 6% + pin-scale wordmark 300px + Lenis smooth scroll: halaman harus TERASA dibangun saat di-scroll, bukan cuma terlihat dibangun saat diam. Lenis adalah perbedaan feel terbesar v3 vs v2 — scroll yang meluncur membuat pin-scale dan parallax terasa hidup, sementara di v2 ketiganya terasa mekanis. Wordmark 300px membuat pin-scale akhirnya kelihatan (di v2, 120px, pin nyaris tak terasa). Lenis mati di touch + reduced motion, sesuai kebijakan sumber.",
+    "rationale": "GSAP reveals + centred parallax 6% + Lenis smooth scroll: halaman harus TERASA dibangun saat di-scroll, bukan cuma terlihat dibangun saat diam. Tidak ada pin di v4: pin-scale v3 menahan scroll selama +=60% dan itulah yang membuat user merasa scroll \"sangat kehambat\". ScrollTrigger tetap dipakai (scrub parallax foto hero), Lenis tetap (desktop-only, mati di touch + reduced motion). Satu adegan three.js di tengah halaman adalah momen gerak kedua setelah marquee — dengan lazy-init + pause saat offscreen (fix Fase 8) sehingga tidak membebani scroll.",
     "persistentMotion": {
       "kind": "marquee"
     }
@@ -448,61 +454,61 @@
     "for": "Menunjukkan proses dan bukti yang bisa dicek: brief, kontrak, build, QA — lalu harga yang jelas.",
     "against": "Janji kosong, testimoni karangan, dan daftar klien yang tidak ada."
   },
-  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari brief yang sama seperti yang didapat klien. Wordmark ADES 300px adalah wajahnya; Lenis membuat scroll-nya terasa dibangun; \"Dibangun Dengan\" menunjukkan alatnya; Roda Pagi yang live adalah buktinya.",
+  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari brief yang sama seperti yang didapat klien. H1 yang terbaca, harga di depan, dan satu adegan 3D yang berputar adalah wajahnya; Lenis membuat scroll-nya terasa dibangun tanpa menahannya; \"Dibangun Dengan\" menunjukkan kedelapan pemainnya; Roda Pagi yang live adalah buktinya.",
   "majorDecisions": [
     {
-      "decision": "Display type is Space Grotesk (display/headings) + Inter (body) via Google Fonts, replacing system-ui.",
-      "rejectedAlternative": "system-ui (v2 / Roda Pagi — no typographic identity) or Archivo (Arunika — would borrow Arunika's voice).",
+      "decision": "H1 teks TERLIHAT dua baris (bukan monument wordmark), baris 1 putih, baris 2 hijau.",
+      "rejectedAlternative": "Wordmark ADES 300px dengan pin-scale (v3 — scroll kehambat; H1 teks disembunyikan, wordmark kontras fill cuma 2,05:1, warning L7) atau H1 tiga baris dengan highlight hijau di baris terakhir (gagal validator: actionColor harus token action yang berbeda dari highlightColor, dan satu-satunya token action adalah hijau itu sendiri).",
       "reasonClass": "original",
-      "reason": "v2 failed the owner verdict because, at a glance, it was the same template as Roda Pagi — and the type was literally the same (system-ui everywhere). Space Grotesk is geometric and technical: it reads as a builder's tool, not a workshop's sign. Inter keeps body text neutral so the display face carries the identity alone.",
-      "cost": "Space Grotesk's wght axis caps at 700 while the v2.7 gate demands displayWeight >= 800 — the browser renders 700, not 900.",
-      "mitigation": "The 900 is the gate's display-weight declaration; the rendered 700 is Space Grotesk's boldest weight and still reads heavy at 300px. Recorded honestly here and in the Fase 7B report instead of picking a heavier but blander face to satisfy the number."
+      "reason": "Satu loud element yang terbaca: H1 adalah pesannya, bukan labelnya. Dua baris mengikuti aturan two-tone Fase 2 (baris 1 putih, baris 2 hijau — persis pola Roda Pagi yang dirancang compiler untuk H1 2-baris) dan lolos L3: putih #FFFFFF kontras 2,53:1 vs hijau #7FB069 (ambang 1,25). Tidak ada baris polos, jadi tidak ada yang menenggelamkan highlight.",
+      "cost": "H1 kehilangan frasa \"sebelum live\" (tiga baris menjadi dua).",
+      "mitigation": "Frasa lengkap \"Lolos QA gate v2.7 sebelum live\" tetap ada di heroFacts, satu baris di bawah H1, dan di metaDescription."
     },
     {
-      "decision": "Wordmark ADES at 300px (type.scale.display clamp(72px, 21vw, 300px)), 2.5x the v2 120px — the wordmark fills the hero width at 1440px.",
-      "rejectedAlternative": "120px wordmark (v2 — the pin-scale was barely perceptible and the hero read as the Roda template with a different label).",
+      "decision": "Harga di depan: Layanan & Harga di posisi kedua, langsung setelah hero; proses di posisi ketiga.",
+      "rejectedAlternative": "Proses dulu, harga kemudian (v3) atau harga dulu tanpa adegan 3D (Roda/v2).",
       "reasonClass": "original",
-      "reason": "The hero renderer is fixed (photo right 42% + ink panel), so scale is the one hero lever the compiler actually offers. At 300px the wordmark stops being a label on Roda's hero and becomes the hero itself — and the pin-scale finally has something visible to scale.",
-      "cost": "A much taller hero; the mobile CTA is pushed toward the 844px fold.",
-      "mitigation": "Display min 72px on mobile (not 110px): the mobile hero CTA top/bottom is MEASURED at 390x844 after the build (v2: top 755px, bottom 803px) and the min is lowered if it crosses the fold."
+      "reason": "Kekuatan Senja S3 (harga di depan) + ritme baru v4: visitor yang datang dari marquee harga (Rp1.500.000 di bawah hero) langsung menemukan kartu harga penuh, lalu proses, lalu bukti gerak (3D), lalu bukti nyata (Roda). Urutan ini tidak sama dengan Senja (hero → price-board → barber → gallery → process), Arunika (hero → layanan → form → kenapa → process), Roda (hero → price → process → gallery), atau v3 (hero → process → wall → price).",
+      "cost": "Cerita proses tidak lagi yang pertama; visitor yang butuh penjelasan dulu harus scroll melewati harga.",
+      "mitigation": "Marquee di bawah hero sudah membawa janji + harga; kartu harga berisi deskripsi proses singkat (brief → kontrak → build → QA)."
     },
     {
-      "decision": "Section order flipped: process first, price second; new \"Dibangun Dengan\" reference-grid; Roda gallery demoted below the price.",
-      "rejectedAlternative": "Price second after hero (Roda Pagi / v2 order: hero → price → process → gallery).",
+      "decision": "Satu adegan 3D three.js (torus knot) sebagai section keempat — jeda gerak di tengah halaman.",
+      "rejectedAlternative": "Tanpa adegan 3D (v3 — three.js ditolak karena \"renderer belum ada\"; renderer sudah ada sejak Fase 8) atau adegan 3D di hero.",
       "reasonClass": "original",
-      "reason": "Rhythm is what the eye remembers: v2 shared Roda's exact section sequence, so even with a different hero it scanned as the same page. Story first (how it works), tools second (what it is built with), price third (what it costs) — the visitor earns the price instead of tripping over it.",
-      "cost": "The price is no longer visible in the second viewport; the Roda proof sits lower.",
-      "mitigation": "The marquee price band still runs directly under the hero (Rp1.500.000 in the first scroll), the header CTA is sticky, and the gallery keeps all three proof figures + FAQ — only its position and framing changed."
+      "reason": "Delapan pemain harus semuanya dipakai (filter Fase 9); three.js adalah satu-satunya pemain yang belum pernah tampil di Pilot 1. Adegan di tengah halaman adalah jeda (rhythm jolt kedua setelah marquee) tanpa mengganggu hero atau harga. Lazy-init + pause offscreen (fix Fase 8) menjaga scroll tetap ringan.",
+      "cost": "Dua file vendor tambahan (three.module.js 659 KB + three.core.js 1,47 MB — three.core.js ikut ter-vendor sebagai artefak registry meski halaman hanya mengimpor three.module.js); warna scene terracotta/navy adalah bawaan renderer, bukan hijau ADES.",
+      "mitigation": "Scene di-init hanya saat mendekati viewport (IntersectionObserver 600px) dan dijeda saat offscreen; fallback statis tampil bila WebGL mati; warna renderer dicatat jujur di visualIdea section, bukan diklaim sebagai palet ADES."
     },
     {
-      "decision": "Lenis smooth scroll ENABLED (motion.lenis.enabled true), wired to the GSAP ticker; parallax 6%.",
-      "rejectedAlternative": "Native scroll (v2 — Lenis disabled \"because reveals + parallax were enough\"; they were not: the page felt static).",
+      "decision": "Ikon Lucide di delapan kartu \"Dibangun Dengan\" (iconSvg compiler, Fase 8).",
+      "rejectedAlternative": "Tanpa ikon sama sekali (v3 — compiler belum meng-emit ikon; kesenjangan itu sudah ditutup Fase 8).",
+      "reasonClass": "original",
+      "reason": "Lucide adalah pemain tuas ikon (filter Fase 9); kartu referensi tanpa ikon terasa seperti daftar teks. Ikon inline SVG 24×24 gaya Lucide, satu per kartu, sesuai nama di map compiler — nama yang tidak ada di map tidak me-render apa pun (tidak bisa klaim palsu).",
+      "cost": "Tidak ada — ikon adalah SVG inline, tanpa file tambahan.",
+      "mitigation": "Hanya delapan nama ikon dari map LUCIDE_ICONS yang dipakai; build gagal memberi placeholder bila ada nama yang salah."
+    },
+    {
+      "decision": "Lenis smooth scroll TETAP AKTIF (motion.lenis.enabled true), wired ke GSAP ticker; parallax 6%. Pin DIHAPUS (maxPinnedSections 0).",
+      "rejectedAlternative": "Lenis dimatikan total (menghapus satu pemain) atau pin dipertahankan (v3).",
       "reasonClass": "trend",
-      "reason": "The pattern library's own finding (verdict #14): weighted, gliding scroll is the first thing that makes award sites feel different, and it makes every ScrollTrigger effect downstream feel better. Without it the same pin/parallax work feels mechanical — which is exactly how v2 felt.",
-      "cost": "One more vendor file (lenis.min.js 1.1.18 — the pattern wants 1.3.30, see Fase 7A notes) and a desktop-only feel: Lenis is off on touch + reduced motion by source policy. Parallax was cut 10% → 6% after build #1: at 10% the oversized hero photo measured 0.51 of the hero, over the 0.5 dominance cap; at 6% it is 0.47 (v2 value) — the drift difference (±5% vs ±3%) is barely perceptible, the cap is a real design rule.",
-      "mitigation": "Lenis is a progressive enhancement: content is fully readable with native scroll, and window.__lenis is asserted from the render (qa-site measurement) rather than assumed from the contract."
-    },
-    {
-      "decision": "No Lucide icons anywhere on the page; decoration is numerals (01/02/03), stats, and rules. Lucide is NOT declared as a resource.",
-      "rejectedAlternative": "Claiming Lucide icons, or hand-editing SVGs into the generated HTML after the build.",
-      "reasonClass": "original",
-      "reason": "The compiler does not emit icons (Fase 7A gap, still open): the only SVG in compiler output is the annotation eye-toggle. Declaring lucide in resources would credit a library the page never loads; hand-editing the build output would break \"build via ades build\".",
-      "cost": "The page has no iconography — Kenapa cards and reference cards are typographic.",
-      "mitigation": "The gap is recorded as the single biggest known compiler gap for the next phase (a compiler icon component), not papered over with a fake credit."
+      "reason": "Verdict user v3 adalah scroll kehambat karena Lenis + pin-scale — dan pin-lah yang menahan scroll selama +=60%, bukan Lenis (Lenis hanya meluncur). Menghapus pin sambil menjaga Lenis menguji diagnosis itu secara jujur: bila scroll v4 masih kehambat, Lenis yang salah; bila lancar, pin yang salah. Parallax tetap 6% (di bawah cap dominansi foto 0,5).",
+      "cost": "Satu file vendor (lenis.min.js 1.1.18 — pattern menginginkan 1.3.30, lihat catatan Fase 7A) dan feel desktop-only: Lenis mati di touch + reduced motion sesuai kebijakan sumber.",
+      "mitigation": "Lenis adalah progressive enhancement: konten sepenuhnya terbaca dengan native scroll, dan window.__lenis di-assert dari render (qa-site) bukan diasumsikan dari kontrak."
     }
   ],
   "precommitmentPredictions": [
     {
       "dimension": "perception",
-      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling. The giant 300px ADES wordmark + marquee price band carry the offer.",
+      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling. The readable two-line H1 + marquee price band carry the offer.",
       "viewport": "1440px desktop hero, first viewport",
       "passSignal": "Stranger 5-second test: the visitor names the business kind and the 24-hour consultation. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
     },
     {
       "dimension": "responsive",
-      "claim": "At 390px the hero re-composes (photo top band, 72px wordmark below) with zero horizontal overflow and the evidence line plus CTA inside the first viewport.",
+      "claim": "At 390px the hero re-composes (photo top band, readable H1 below) with zero horizontal overflow and the evidence line plus CTA inside the first viewport.",
       "viewport": "390x844 mobile hero",
-      "passSignal": "MEASURED 2026-12-11 (Playwright, 390x844, real fonts loaded via local woff2 injection — sandbox Chromium cannot fetch Google Fonts through the egress proxy, see Fase 7B report): hero CTA top 740px, bottom 788px — fully inside the 844px viewport (v2: top 755px, bottom 803px). With fallback system-ui (fonts blocked): top 790px, bottom 838px — still inside. Zero horizontal overflow. STATUS: VERIFIED."
+      "passSignal": "MEASURED after the v4 build (Playwright, 390x844) — CTA top/bottom recorded in the Fase 9 report; v3 measured top 740px, bottom 788px. STATUS: NOT VERIFIED until the v4 build is measured."
     },
     {
       "dimension": "comprehension",
@@ -540,10 +546,6 @@
   },
   "patterns": [
     {
-      "pattern": "monument-wordmark-hero",
-      "source": "Pangkas Senja v41"
-    },
-    {
       "pattern": "hero-promise-h1",
       "source": "Arunika Barbershop"
     },
@@ -578,6 +580,10 @@
     {
       "pattern": "lenis-smooth-scroll",
       "source": "Pangkas Senja v41"
+    },
+    {
+      "pattern": "threejs-signature-scene",
+      "source": "ADES (Fase 8)"
     }
   ],
   "colorRoles": {
@@ -595,23 +601,39 @@
   "resources": [
     {
       "resource": "gsap",
-      "use": "Motion halaman ini — GSAP 3.12.5 dari file vendor lokal: hero load-in, scroll reveals, parallax foto hero, dan pin-scale wordmark."
+      "use": "Motion halaman ini — GSAP 3.12.5 dari file vendor lokal: hero load-in, scroll reveals, dan scrub parallax foto hero."
     },
     {
       "resource": "scrolltrigger",
-      "use": "ScrollTrigger 3.12.5 dari file vendor lokal: pin wordmark di hero dan scrub parallax foto, sinkron dengan Lenis via GSAP ticker."
+      "use": "ScrollTrigger 3.12.5 dari file vendor lokal: scrub parallax foto hero, sinkron dengan Lenis via GSAP ticker. Tanpa pin di v4."
     },
     {
       "resource": "lenis",
-      "use": "Lenis 1.1.18 (vendored) — smooth scroll seluruh halaman, di-wire ke GSAP ticker; mati di touch + reduced motion. Baru di v3; v2 menonaktifkannya."
+      "use": "Lenis 1.1.18 (vendored) — smooth scroll seluruh halaman, di-wire ke GSAP ticker; mati di touch + reduced motion."
+    },
+    {
+      "resource": "lucide",
+      "use": "Ikon halaman ini — delapan ikon SVG inline gaya Lucide 24×24 di kartu \"Dibangun Dengan\" (iconSvg compiler, Fase 8). Baru di v4; v3 tidak memakai ikon."
     },
     {
       "resource": "google-fonts",
       "use": "Tipografi halaman ini — Space Grotesk (display, OFL-1.1, terverifikasi 2026-12-11) + Inter (body, OFL-1.1) via Google Fonts CDN, dengan fallback system-ui."
     },
     {
+      "resource": "shadcn-ui",
+      "use": "Pola komponen halaman ini — kartu layanan + kartu aturan mengikuti pola shadcn-ui (renderCardGrid compiler); form tidak ada di halaman ini (konversi = chat WA)."
+    },
+    {
+      "resource": "magic-ui",
+      "use": "Efek halaman ini — marquee band harga/janji di bawah hero (renderMarquee compiler, CSS murni). Baru di v4 sebagai pemain efek yang dideklarasikan; polanya sama dengan v3."
+    },
+    {
+      "resource": "threejs",
+      "use": "Adegan 3D halaman ini — Three.js 0.187.0 dari file vendor lokal (three.module.js, dynamic import): satu torus knot berputar + fallback statis. Baru di v4; v3 menolaknya karena renderer belum ada."
+    },
+    {
       "resource": "playwright",
-      "use": "QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, ukur hero mobile 390px, dan screenshot perbandingan v3 vs v2 vs Roda Pagi."
+      "use": "QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, ukur hero mobile 390px, dan screenshot perbandingan v4 vs v3 vs Senja/Arunika."
     }
   ]
 }
