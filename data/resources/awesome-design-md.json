@@ -36,7 +36,17 @@
   "champion": true,
   "championReason": "130+ DESIGN.md brand, MIT, aktif; satu-satunya di kategori",
   "lever": "arah-desain",
-  "role": "advisor",
+  "role": "reserve",
   "leverEvidence": "Workflow Step 3 planned: 130+ DESIGN.md brand sebagai referensi arah; tidak ada emit ke HTML.",
-  "roleReason": "Referensi desain brand; menasihati arah visual, bukan me-render."
+  "roleReason": "Referensi desain brand; menasihati arah visual, bukan me-render.",
+  "subLever": [
+    "struktur.section-composition",
+    "struktur.grid-spacing",
+    "tipografi.type-scale"
+  ],
+  "subLeverReason": {
+    "struktur.section-composition": "CADANGAN — 130+ DESIGN.md brand sebagai referensi arah komposisi; tanpa emit ke HTML.",
+    "struktur.grid-spacing": "CADANGAN — DESIGN.md brand memuat spacing/komposisi yang bisa diadaptasi sebagai arah spacing; tanpa emit.",
+    "tipografi.type-scale": "CADANGAN — DESIGN.md brand memuat skala tipe yang bisa diadaptasi; tanpa emit skala ke compiler."
+  }
 }
