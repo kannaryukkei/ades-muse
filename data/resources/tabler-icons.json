@@ -20,5 +20,19 @@
     "contribution": "Cadangan terdokumentasi; sengaja TIDAK dipakai bila Lucide sudah dipilih.",
     "output": "Tidak ada output di halaman (satu set ikon per proyek).",
     "evidence": "arunikaState: alternatif, tidak dipakai. Kontrak yang mendeklarasikannya wajib menyatakan use yang jujur (cadangan, bukan dipakai)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-10",
+    "lastRelease": "2026-12-10",
+    "stars": 23002,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+    "verdictReason": "Active (release v3.57.0 on 2026-12-10), MIT verified, zero-dependency SVG set ideal for static pages."
+  },
+  "category": "Ikon",
+  "champion": false,
+  "backupFor": "Ikon"
 }
