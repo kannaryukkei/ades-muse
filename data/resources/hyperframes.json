@@ -38,5 +38,11 @@
   "lever": null,
   "role": "advisor",
   "leverEvidence": "Video DARI HTML (Puppeteer+FFmpeg) — output turunan video, bukan halaman; toolchain berat, bukan runtime halaman.",
-  "roleReason": "Skor 5, Apache-2.0, 98.660 bintang; menghasilkan video dari halaman, bukan mengubah halaman."
+  "roleReason": "Skor 5, Apache-2.0, 98.660 bintang; menghasilkan video dari halaman, bukan mengubah halaman.",
+  "subLever": [
+    "other.video"
+  ],
+  "subLeverReason": {
+    "other.video": "PENASIHAT — framework yang me-render HTML/CSS/animasi jadi video MP4 deterministik; aset handover opsional di luar halaman."
+  }
 }
