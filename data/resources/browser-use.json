@@ -34,5 +34,9 @@
   },
   "category": "Riset web",
   "champion": false,
-  "backupFor": "Riset web"
+  "backupFor": "Riset web",
+  "lever": null,
+  "role": "reserve",
+  "leverEvidence": "QA berbantuan tool Step 6 planned; tool TIDAK diinstal/dijalankan di environment ini; Playwright driver yang dieksekusi.",
+  "roleReason": "Kalah dari firecrawl di kategori Riset (planned-only + redundan dengan Playwright); cadangan riset/QA."
 }
