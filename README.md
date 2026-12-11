@@ -50,8 +50,10 @@ The compiler never invents copy: anything the contract + content pack do not
 specify renders as a visible `TODO:` placeholder. The output is a scaffold
 starter, not a verified site — rendered QA (`qa-site`, `qa-commercial`) and a
 stranger test are still required before release. Known honest limit: the Roda
-Pagi contract itself does not pass `--validate` (its H1 is a mood line, so
-`promisesAttested` is deliberately `false` — see `docs/compiler.md`).
+Pagi contract itself does not pass `--validate` (one structural failure
+remains: the extra `colorRoles.signalElements` key — see `docs/compiler.md`).
+Its H1 is a declared mood line (`hero.copy.kind: "mood"` + `moodNote`,
+Fase 3C), not a false attestation.
 
 ## The 7 steps
 

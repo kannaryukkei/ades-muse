@@ -169,7 +169,9 @@
     },
     "copy": {
       "maxWordsPerLine": 3,
-      "promisesAttested": false
+      "kind": "mood",
+      "promisesAttested": false,
+      "moodNote": "H1 adalah mood line, bukan janji: 'Sepeda kembali jalan hari ini.' membayangkan hasil yang diinginkan, bukan menjaminnya. Klaim yang bisa dicek — booking sebelum 10.00 dikerjakan hari itu juga — dinyatakan dengan syaratnya di heroSub ('Pesan sebelum 10.00, bisa hari ini juga') dan di rules, bukan di H1. Brief melarang janji generik (thesis 'No promises, just the work', stanceAgainst generic promises). Fase 3C: kind=mood dinyatakan eksplisit, bukan attestasi palsu."
     },
     "focalPoint": {
       "loudElement": "h1",
@@ -351,7 +353,7 @@
   "operatorApproval": {
     "by": "Muse — v2.7 migration approved under owner delegation 2026-12-11; decisions per Fase 1 decision log",
     "date": "2026-12-11",
-    "version": "2.7 (v2.2 → v2.7 migration, Fase 1 apply + coordinator fix: hero photo 48%, numeral demoted, signal ≤ 6, promisesAttested false, H1 two-tone white lead = highlight #FFFFFF / orange second line, hero caption = 4th captioned figure, maxElements 15, galleryMin 4, FAQ + subs + tracking 0.12em)"
+    "version": "2.7 (v2.2 → v2.7 migration, Fase 1 apply + coordinator fix: hero photo 48%, numeral demoted, signal ≤ 6, H1 two-tone white lead = highlight #FFFFFF / orange second line, hero caption = 4th captioned figure, maxElements 15, galleryMin 4, FAQ + subs + tracking 0.12em; Fase 3C: hero.copy.kind=mood + moodNote — gate v2.4 direvisi, mood line dinyatakan eksplisit, bukan attestasi palsu)"
   },
   "motion": {
     "library": "gsap",

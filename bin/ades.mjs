@@ -11,8 +11,9 @@
  * (scripts/qa-creative-contract-v2.7.mjs, when found by walking up from the
  * contract) — otherwise nothing is generated (exit 1). A contract that fails
  * validation is never silently built: the Roda Pagi contract, for example,
- * fails --validate on exactly one check (promisesAttested is false, a
- * deliberate Fase 1 decision: its H1 is a mood line, not a promise).
+ * fails --validate on exactly one check (the extra `colorRoles.signalElements`
+ * key — Fase 3C resolved the old `promisesAttested` failure by declaring the
+ * H1 a mood line explicitly: `hero.copy.kind: "mood"` + `moodNote`).
  * Without --validate, `build` still generates, but prints every structural
  * warning and placeholder so the scaffold is never mistaken for a verified site.
  */
@@ -138,7 +139,7 @@ function cmdBrief(positional, flags) {
   writeFileSync(join(flags.output, 'content.json'), `${JSON.stringify(out.content, null, 2)}\n`);
   console.log(`ades brief: wrote ${join(flags.output, 'visual-contract.json')} + content.json`);
   console.log('DRAFT contract — operatorApproval is "DRAFT — not operator-approved".');
-  console.log('hero.copy.promisesAttested is false in a draft: attest the H1 before release.');
+  console.log('hero.copy.kind is not declared in a draft: declare promise or mood (and attest) before release.');
   for (const w of out.warnings) console.log(`  WARN  ${w}`);
   console.log('Next: review the draft, fill every TODO, then: ades build visual-contract.json --content content.json -o site/');
 }

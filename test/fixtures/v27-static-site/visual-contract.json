@@ -58,6 +58,7 @@
     },
     "copy": {
       "maxWordsPerLine": 3,
+      "kind": "promise",
       "promisesAttested": true
     },
     "focalPoint": {

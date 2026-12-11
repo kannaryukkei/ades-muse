@@ -50,18 +50,54 @@ test('sectionId maps the starter section names to the golden anchors', () => {
   assert.equal(sectionId('Footer'), 'footer');
 });
 
-test('validateContract: golden contract fails on exactly the two known honest failures', () => {
+test('validateContract: golden contract fails on exactly the one known honest failure (Fase 3C)', () => {
   // No contractDir here on purpose: asset-existence checks need the real
   // checkout (images + vendor files), which the repo validator already covers.
-  // This test pins the two contract-content failures.
+  // This test pins the one contract-content failure. Fase 3C resolved the
+  // promisesAttested failure: the golden H1 is now a DECLARED mood line
+  // (hero.copy.kind 'mood' + moodNote, promisesAttested false as an explicit
+  // declaration), so the copy gate passes and only the extra
+  // colorRoles.signalElements key remains.
   const result = validateContract(goldenContract, {
     patternsDir: join(ROOT, 'data', 'patterns'),
   });
   assert.equal(result.ok, false);
   const names = result.failures.map((f) => f.check);
-  assert.ok(names.some((n) => n.includes('promisesAttested')), 'promisesAttested must fail (Fase 1 decision: H1 is a mood line)');
   assert.ok(names.some((n) => n.includes('no extra keys')), 'colorRoles.signalElements extra key must fail (schema-strict)');
-  assert.equal(result.failures.length, 2, `expected exactly 2 failures, got: ${JSON.stringify(result.failures, null, 2)}`);
+  assert.ok(!names.some((n) => n.includes('hero.copy')), 'the copy gate must pass for the declared mood H1 (Fase 3C)');
+  assert.equal(result.failures.length, 1, `expected exactly 1 failure, got: ${JSON.stringify(result.failures, null, 2)}`);
+});
+
+test('validateContract: kind=mood without moodNote fails the moodNote check (Fase 3C)', () => {
+  const contract = JSON.parse(JSON.stringify(goldenContract));
+  delete contract.hero.copy.moodNote;
+  const result = validateContract(contract, { patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(result.failures.some((f) => f.check.includes('moodNote')), 'a mood H1 without a moodNote must fail');
+});
+
+test('validateContract: kind=mood with promisesAttested=true fails the attestation check (Fase 3C)', () => {
+  const contract = JSON.parse(JSON.stringify(goldenContract));
+  contract.hero.copy.promisesAttested = true;
+  const result = validateContract(contract, { patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(result.failures.some((f) => f.check.includes('promisesAttested matches kind')), 'never attest true for a mood line');
+});
+
+test('validateContract: kind=promise with promisesAttested=false fails the attestation check (Fase 3C)', () => {
+  const contract = JSON.parse(JSON.stringify(goldenContract));
+  contract.hero.copy.kind = 'promise';
+  contract.hero.copy.promisesAttested = false;
+  delete contract.hero.copy.moodNote;
+  const result = validateContract(contract, { patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(result.failures.some((f) => f.check.includes('promisesAttested matches kind')), 'a promise H1 must attest true');
+});
+
+test('validateContract: kind=promise with promisesAttested=true passes the copy gate (Fase 3C)', () => {
+  const contract = JSON.parse(JSON.stringify(goldenContract));
+  contract.hero.copy.kind = 'promise';
+  contract.hero.copy.promisesAttested = true;
+  delete contract.hero.copy.moodNote;
+  const result = validateContract(contract, { patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(!result.failures.some((f) => f.check.includes('hero.copy')), `copy gate must pass for a promise H1, got: ${JSON.stringify(result.failures, null, 2)}`);
 });
 
 test('compileContract: golden contract + content pack reproduces the golden structure', () => {
@@ -113,7 +149,7 @@ test('briefToContract: Roda Pagi brief produces a 32-key DRAFT contract + conten
   assert.equal(content.services.flat.length, 6);
   assert.ok(warnings.length === 0, `unexpected warnings: ${warnings.join('; ')}`);
   const check = validateContract(contract, { patternsDir: join(ROOT, 'data', 'patterns') });
-  assert.ok(check.failures.some((f) => f.check.includes('promisesAttested')), 'draft must fail promisesAttested');
+  assert.ok(check.failures.some((f) => f.check.includes('hero.copy.kind')), 'draft must fail the kind gate: the operator must declare promise or mood');
 });
 
 test('CLI: --help exits 0', () => {
@@ -122,14 +158,14 @@ test('CLI: --help exits 0', () => {
   assert.match(res.stdout, /ades build/);
 });
 
-test('CLI: build --validate refuses the golden contract (promisesAttested) and writes nothing', () => {
+test('CLI: build --validate refuses the golden contract (extra colorRoles key) and writes nothing', () => {
   const out = mkdtempSync(join(tmpdir(), 'ades-strict-'));
   const res = spawnSync(process.execPath,
     [CLI, 'build', GOLDEN_CONTRACT, '--content', GOLDEN_CONTENT, '-o', out, '--validate'],
     { encoding: 'utf8' });
   assert.equal(res.status, 1);
   assert.equal(existsSync(join(out, 'index.html')), false, 'strict failure must not leave a generated file');
-  assert.match(res.stdout + res.stderr, /promisesAttested/);
+  assert.match(res.stdout + res.stderr, /signalElements/);
 });
 
 test('CLI: build without --validate generates a scaffold and reports its limits', () => {

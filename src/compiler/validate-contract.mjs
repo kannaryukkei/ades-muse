@@ -142,9 +142,24 @@ export function validateContract(c, opts = {}) {
     `actionColor=${hero.actionColor}`);
   check('hero.actionColor differs from highlightColor',
     String(hero.actionColor ?? '').toUpperCase() !== String(hero.highlightColor ?? '').toUpperCase(), '');
-  check('hero.copy.promisesAttested is exactly true (attestation, not a measurement)',
-    hero.copy?.promisesAttested === true,
-    `promisesAttested=${hero.copy?.promisesAttested} — if the H1 is a mood line, not a promise, this gate cannot honestly pass; rewrite the H1 as a promise or change the gate explicitly, do not attest falsely`);
+  // Fase 3C (2026-12-11): the H1's kind must be DECLARED — "promise" or
+  // "mood". A mood H1 attests false explicitly (a declaration, not a
+  // failure) and must carry a moodNote saying why it is not a promise and
+  // where the checkable claims live; a promise H1 attests true. Never attest
+  // true for a mood line, and never rewrite the H1 into a promise just to
+  // satisfy this gate when the brief forbids promises.
+  check('hero.copy.kind is "promise" or "mood" (Fase 3C: a mood H1 must be declared, not silently unattested)',
+    hero.copy?.kind === 'promise' || hero.copy?.kind === 'mood',
+    `kind=${hero.copy?.kind ?? 'missing'} — declare whether the H1 is a customer promise or a mood line; a missing kind fails, it is not a default`);
+  check('hero.copy.promisesAttested matches kind (true for promise, false for mood — the false is a declaration, not a failure)',
+    (hero.copy?.kind === 'promise' && hero.copy?.promisesAttested === true)
+      || (hero.copy?.kind === 'mood' && hero.copy?.promisesAttested === false),
+    `kind=${hero.copy?.kind ?? 'missing'} promisesAttested=${hero.copy?.promisesAttested} — never attest true for a mood line`);
+  check('hero.copy.moodNote explains the mood line when kind is "mood" (>= 20 chars)',
+    hero.copy?.kind !== 'mood' || (typeof hero.copy?.moodNote === 'string' && hero.copy.moodNote.trim().length >= 20),
+    hero.copy?.kind === 'mood'
+      ? `moodNote=${typeof hero.copy?.moodNote === 'string' ? `${hero.copy.moodNote.trim().length} chars` : 'missing'} — say why the H1 is not a promise and where the checkable claims live (heroSub / evidence / rules)`
+      : 'kind is not "mood" — no mood note required');
   check('hero.focalPoint: loud element is h1, maxLoudElements is 1',
     hero.focalPoint?.loudElement === 'h1' && hero.focalPoint?.maxLoudElements === 1, '');
   check('hero.photo.photoType is a known type with evidence >= 10 chars',

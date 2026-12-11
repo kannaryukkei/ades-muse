@@ -1479,14 +1479,27 @@ function validateV2_4(c) {
     }
   }
 
-  // --- hero.copy: H1 lines are customer promises (structural check only) ---
-  // The machine check is shape: short lines, each a promise. Whether a line
-  // is fresh wording, a real promise rather than a slogan, or reads as a typo
-  // (R2: "JAMMU SUDAH DITAHAN" reads as a typo of jamu before it reads as
-  // jam-mu) is the fresh-context critic's job — the validator cannot judge
-  // wording and does not claim to. The one-visual-line rule is the render's
-  // job (qa-commercial --v24); the validator checks the line is short
-  // enough to have a chance of fitting.
+  // --- hero.copy: H1 lines are customer promises — or a declared mood line (v2.7, Fase 3C) ---
+  // The machine check is shape: short lines, each a promise (or, on v2.7, a
+  // declared mood line). Whether a line is fresh wording, a real promise
+  // rather than a slogan, or reads as a typo (R2: "JAMMU SUDAH DITAHAN"
+  // reads as a typo of jamu before it reads as jam-mu) is the fresh-context
+  // critic's job — the validator cannot judge wording and does not claim to.
+  // The one-visual-line rule is the render's job (qa-commercial --v24); the
+  // validator checks the line is short enough to have a chance of fitting.
+  // Fase 3C (2026-12-11): the v2.4 rule — "every H1 is a promise" — was a
+  // false universal. A brief may forbid promises outright (Roda Pagi: thesis
+  // "No promises, just the work", stanceAgainst generic promises), and
+  // forcing a promise into such a build manufactures a false attestation or
+  // bends the design to fit the gate. v2.7 contracts must therefore DECLARE
+  // the H1's kind explicitly: "promise" (attest true) or "mood" (attest false
+  // as an explicit declaration, plus a moodNote saying why it is not a
+  // promise and where the checkable claims live). The critic's job grows by
+  // one item for mood H1s: verify from the render that the mood line carries
+  // no guarantee language, and that any outcome it implies is stated WITH
+  // its condition in the hero or adjacent (heroSub / evidence / rules).
+  // Contracts at v2.4–v2.6 keep the frozen v2.4 rule below — an old version
+  // is certified against its own version, never re-judged by a newer gate.
   if (isPlainObject(c.hero)) {
     const h = c.hero;
     if (!isPlainObject(h.copy)) {
@@ -1496,8 +1509,24 @@ function validateV2_4(c) {
       check('v2.4 hero.copy.maxWordsPerLine is an integer 1–5',
         Number.isInteger(h.copy.maxWordsPerLine) && h.copy.maxWordsPerLine >= 1 && h.copy.maxWordsPerLine <= 5,
         `maxWordsPerLine=${h.copy.maxWordsPerLine ?? 'missing'} — v2.4: a promise-shaped line is at most 5 words (Arunika 2, R2 3)`);
-      check('v2.4 hero.copy.promisesAttested is exactly true', h.copy.promisesAttested === true,
-        `promisesAttested=${h.copy.promisesAttested ?? 'missing'} — v2.4: the builder attests every H1 line is a customer promise, not a slogan; the critic checks the attestation from the render`);
+      if (c.schemaVersion === 2.7) {
+        const kind = h.copy.kind;
+        check('v2.7 hero.copy.kind is "promise" or "mood"',
+          kind === 'promise' || kind === 'mood',
+          `kind=${kind ?? 'missing'} — v2.7 (Fase 3C): the builder must declare whether the H1 is a customer promise or a mood line; a missing kind is a FAIL, not a default`);
+        check('v2.7 hero.copy.promisesAttested matches kind (true for promise, false for mood)',
+          (kind === 'promise' && h.copy.promisesAttested === true)
+            || (kind === 'mood' && h.copy.promisesAttested === false),
+          `kind=${kind ?? 'missing'} promisesAttested=${h.copy.promisesAttested ?? 'missing'} — v2.7 (Fase 3C): a promise H1 attests true; a mood H1 attests false explicitly — the false is a declaration, not a failure. Never attest true for a mood line`);
+        check('v2.7 hero.copy.moodNote explains the mood line when kind is "mood" (>= 20 chars)',
+          kind !== 'mood' || (typeof h.copy.moodNote === 'string' && h.copy.moodNote.trim().length >= 20),
+          kind === 'mood'
+            ? `moodNote=${typeof h.copy.moodNote === 'string' ? `${h.copy.moodNote.trim().length} chars` : 'missing'} — v2.7 (Fase 3C): a mood H1 must say why it is not a promise and where the checkable claims live (heroSub / evidence / rules); the critic verifies it from the render`
+            : 'kind is not "mood" — no mood note required');
+      } else {
+        check('v2.4 hero.copy.promisesAttested is exactly true', h.copy.promisesAttested === true,
+          `promisesAttested=${h.copy.promisesAttested ?? 'missing'} — v2.4: the builder attests every H1 line is a customer promise, not a slogan; the critic checks the attestation from the render`);
+      }
       if (Array.isArray(h.h1Lines) && Number.isInteger(h.copy.maxWordsPerLine)) {
         h.h1Lines.forEach((line, i) => {
           const words = typeof line === 'string' ? line.trim().split(/\s+/).filter(Boolean).length : 0;

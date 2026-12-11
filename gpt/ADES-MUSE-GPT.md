@@ -121,13 +121,23 @@ and its colour (a palette token). The primary CTA gets its own colour —
 a palette token whose role contains "action", DIFFERENT from the
 highlight colour. Above the H1, a live-status line (e.g. "Buka hari ini ·
 10.00–21.00"). For v2.7, `hero.handoff.kind` is `none`, `static-proof`, `marquee`, or `ticker`; choose what fits the brief. An animated handoff is never a creative requirement. Frozen v2.6 contracts retain their legacy marquee/ticker requirement.
-HERO COPY (v2.4) — the H1 as customer promises. Each H1 line is at most
+HERO COPY (v2.4, revised Fase 3C for v2.7) — the H1 as customer promises,
+or as a DECLARED mood line. Each H1 line is at most
 maxWordsPerLine words (1–5) and must fit ONE visual line at the hero panel
-width — measured from the render, not assumed. Attest it:
-`promisesAttested: true` means every H1 line is a customer promise (verb +
-outcome), not a slogan or mood line. The critic checks the attestation from
-the render; the machine check is structural only. A line that wraps, or a
-line that reads as a typo, fails.
+width — measured from the render, not assumed. Declare the kind:
+`kind: "promise"` means every H1 line is a customer promise (verb +
+outcome) — attest it with `promisesAttested: true`. `kind: "mood"` means
+the H1 is a mood line, not a promise — attest `promisesAttested: false`
+explicitly (the false is a declaration, not a failure) and add a `moodNote`
+(>= 20 chars) saying why it is not a promise and where the checkable claims
+live (heroSub / evidence / rules). The critic checks the attestation from
+the render; for a mood H1 it also verifies the line carries no guarantee
+language and any outcome it implies is stated with its condition in the
+hero or adjacent. The machine check is structural only. A line that wraps, or a
+line that reads as a typo, fails. Never attest true for a mood line, and
+never rewrite an H1 into a promise just to satisfy this gate when the brief
+forbids promises. Frozen v2.4–v2.6 contracts keep the old rule
+(`promisesAttested: true`, no `kind`).
 FOCAL POINT (v2.4) — exactly one loud element in the hero, and it is the
 H1: `loudElement: "h1"`, `maxLoudElements: 1`. Loud means weight >= 800 AND
 size >= 32px, or a saturated background (HSL saturation >= 0.5) covering

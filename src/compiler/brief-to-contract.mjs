@@ -4,9 +4,11 @@
  * The output contract is a DRAFT, never a passing contract:
  * - operatorApproval.by is "DRAFT — not operator-approved";
  * - copy the brief does not supply is a literal "TODO: ..." string, never invented;
- * - hero.copy.promisesAttested is FALSE in a draft: a draft cannot attest that
- *   the H1 lines are customer promises. The operator must rewrite/attest the H1
- *   before the contract can pass the repo validator (which requires true).
+ * - hero.copy.promisesAttested is FALSE in a draft, and hero.copy.kind is
+ *   NOT declared: a draft cannot attest that the H1 lines are customer
+ *   promises, and cannot declare them a mood line either. The operator must
+ *   declare the kind (promise → attest true; mood → attest false + write a
+ *   moodNote) before the contract can pass the repo validator (Fase 3C).
  * - Palette, motion and the 7-section starter template are documented defaults
  *   the operator must review, not claims about the business.
  *

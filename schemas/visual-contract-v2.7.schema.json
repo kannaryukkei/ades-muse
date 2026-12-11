@@ -450,7 +450,7 @@
         },
         "copy": {
           "additionalProperties": false,
-          "description": "REQUIRED (v2.4): the H1 as customer promises. The machine check is STRUCTURAL ONLY: each h1Lines entry has at most maxWordsPerLine words, and (measured from the render by qa-commercial --v24) each line fits ONE visual line at the hero panel width. Whether a line is fresh wording, a real promise rather than a slogan, or reads as a typo (R2: \"JAMMU SUDAH DITAHAN\" reads as a typo of jamu) is the fresh-context critic's job — the validator cannot judge wording and does not claim to. (v2.4)",
+          "description": "REQUIRED (v2.4, revised Fase 3C for v2.7): the H1 as customer promises — or, when the brief forbids promises, as a DECLARED mood line. The machine check is STRUCTURAL ONLY: each h1Lines entry has at most maxWordsPerLine words, and (measured from the render by qa-commercial --v24) each line fits ONE visual line at the hero panel width. Whether a line is fresh wording, a real promise rather than a slogan, or reads as a typo (R2: \"JAMMU SUDAH DITAHAN\" reads as a typo of jamu) is the fresh-context critic's job — the validator cannot judge wording and does not claim to. On a v2.7 contract, kind is required: 'promise' (promisesAttested must be true) or 'mood' (promisesAttested must be false, and moodNote is required). On frozen v2.4–v2.6 contracts kind and moodNote are absent and promisesAttested must be exactly true. (v2.4; Fase 3C 2026-12-11)",
           "properties": {
             "maxWordsPerLine": {
               "description": "Maximum words per H1 line, 1-5. Arunika's lines are 2 words each; R2's are 3. A line over 5 words is a sentence, not a promise-shaped line. (v2.4)",
@@ -458,14 +458,27 @@
               "minimum": 1,
               "type": "integer"
             },
+            "kind": {
+              "description": "v2.7 (Fase 3C): 'promise' — every h1Lines entry is a customer promise (verb + outcome) and promisesAttested must be true; 'mood' — the H1 is a mood line, not a promise, and promisesAttested must be false. Required on v2.7 contracts; absent on frozen v2.4–v2.6 contracts, which keep the old rule (promisesAttested exactly true).",
+              "enum": [
+                "promise",
+                "mood"
+              ],
+              "type": "string"
+            },
             "promisesAttested": {
-              "const": true,
-              "description": "Builder attestation: every h1Lines entry is a customer promise (verb + outcome, e.g. \"POTONG RAPI.\"), not a slogan or mood line. An attestation, not a measurement — the critic checks it from the render. Must be exactly true. (v2.4)",
+              "description": "Builder attestation, whose meaning depends on kind (v2.7 Fase 3C): true exactly when kind is 'promise' (every h1Lines entry is a customer promise, not a slogan or mood line); false exactly when kind is 'mood' — an explicit declaration that the H1 is NOT a promise, a declaration, not a failure. An attestation, not a measurement — the critic checks it from the render. On frozen v2.4–v2.6 contracts must be exactly true. (v2.4; Fase 3C 2026-12-11)",
               "type": "boolean"
+            },
+            "moodNote": {
+              "description": "Required when kind is 'mood' (v2.7 Fase 3C): why the H1 is a mood line rather than a promise, and where the checkable claims live (heroSub / evidence / rules). The critic verifies the note from the render: no guarantee language around the mood H1, and any outcome the line implies must be stated with its condition in the hero or adjacent.",
+              "minLength": 20,
+              "type": "string"
             }
           },
           "required": [
             "maxWordsPerLine",
+            "kind",
             "promisesAttested"
           ],
           "type": "object"

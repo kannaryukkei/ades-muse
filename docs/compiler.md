@@ -93,12 +93,17 @@ Exit code is 1 in both cases.
 ## Known honest limits
 
 - **The Roda Pagi contract does not pass `--validate`.** It fails on exactly
-  one repo-validator check (`hero.copy.promisesAttested` must be `true`) plus
-  one structural check (the extra `colorRoles.signalElements` key). The first
-  is a deliberate Fase 1 decision — the H1 is a mood line, not a promise, and
-  the compiler will not attest falsely. Resolving it is a schema/contract
-  decision for Fase 3 (rewrite the H1 as a promise, or change the gate
-  explicitly), not something the compiler may paper over.
+  one structural check (the extra `colorRoles.signalElements` key). The
+  `hero.copy` gate is resolved since Fase 3C (2026-12-11): the H1 is a
+  DECLARED mood line (`hero.copy.kind: "mood"`, `promisesAttested: false` as
+  an explicit declaration, plus a `moodNote` saying why it is not a promise
+  and where the checkable claims live) — the old deliberate Fase 1 failure
+  is gone because the gate itself was changed explicitly (schema v2.7 +
+  repo validator + compiler gate), not because anything was attested
+  falsely. A draft still cannot pass the copy gate: it declares no kind.
+  Removing the stray `signalElements` key is schema hygiene for Fase 3,
+  not a judgement call — it is left in place here so this document keeps
+  describing the golden contract as it actually is.
 - **The contract under-specifies commercial copy.** Services, prices, hours,
   steps, FAQ and headlines live in the content pack, not in contract v2.7.
   Folding those fields into the contract schema (a v2.8 decision) is Fase 3
@@ -139,4 +144,42 @@ Verification actually run (local mirror of `main` @ `c7fe318d`, with the
 - `node --test test/compiler.test.mjs`: **9/9 pass**.
 - Rendered QA (`qa-site` / `qa-commercial`, Playwright): **NOT RUN in this
   environment for the generated site** — see Fase 2 report; run
+  `npm run qa:roda-pagi` in a checkout with Chromium before relying on it.
+
+## Fase 3C re-verification (2026-12-11, local mirror of `main` @ `5217b037`)
+
+Patch set: `workspace/ades-phase3/promises/patches/` (validator v2.7,
+schema v2.7, golden contract, compiler gate + draft comment, compiler
+tests, v27 fixture, this doc, `bin/ades.mjs`, `README.md`, `ADES.md`,
+`gpt/ADES-MUSE-GPT.md`). Decision: OPSI B — the gate was changed
+explicitly (`hero.copy.kind: "promise" | "mood"` + `moodNote`); the H1 was
+NOT rewritten and nothing was attested falsely. Numbers actually run,
+before → after the patch, same procedure both sides:
+
+- Repo validator on the golden build: **391/392 → 394/394 PASS** — the
+  single deliberate `promisesAttested` FAIL is gone; the suite grew by the
+  two new v2.7 checks (`kind`, `moodNote`).
+- Repo validator on the generated site (same `--assets-manifest`
+  procedure): **389/392 → 392/394** — the remaining 2 FAILs are
+  `motion.files[0]/[1] exists on disk`, an artifact of the generated dir
+  not containing vendor JS (`ades build` does not copy `vendor/`); they
+  are identical before and after the patch and are not caused by it.
+  Generated `index.html` is byte-identical to the unpatched build, so the
+  93.1% regeneration figure above is unchanged.
+- `ades build --validate` on the golden contract: **refuses, exit 1**,
+  nothing generated (structural **141/142**: the one honest failure is
+  the `colorRoles.signalElements` extra key).
+- `node --test test/compiler.test.mjs`: **13/13 pass** (was 9/9; +4 Fase 3C
+  tests: mood without note fails, mood attested true fails, promise
+  attested false fails, promise attested true passes the copy gate).
+- `node --test test/validate-v24..v27.test.mjs test/v27-static-page.test.mjs`:
+  **76/76 pass**. Frozen v2.4–v2.6 fixtures produce byte-identical FAIL
+  lists before and after the patch (the old `promisesAttested` rule is
+  preserved for them).
+- `node --test test/qa-creative-contract.test.mjs`: **46/48** — the same 2
+  pre-existing failures as on unpatched `main` (both in the frozen v2.2
+  branch, which rejects the migrated golden contract's `schemaVersion`
+  2.7); not caused by this patch, not fixed by it.
+- Rendered QA (`qa-site` / `qa-commercial`, Playwright): **NOT RUN in this
+  environment for the generated site** — same as Fase 2; run
   `npm run qa:roda-pagi` in a checkout with Chromium before relying on it.
