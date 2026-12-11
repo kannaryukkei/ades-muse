@@ -34,5 +34,9 @@
   },
   "category": "Copywriting",
   "champion": true,
-  "championReason": "skill coreyhaines31/marketingskills, MIT, aktif; satu-satunya skill copywriting bernama persis"
+  "championReason": "skill coreyhaines31/marketingskills, MIT, aktif; satu-satunya skill copywriting bernama persis",
+  "lever": "copy",
+  "role": "advisor",
+  "leverEvidence": "Skill coreyhaines31/marketingskills, Step 3 planned; kata-kata halaman berasal dari content/kontrak, skill hanya memandu penulisan — tidak ada fungsi emit copy.",
+  "roleReason": "Satu-satunya skill copywriting bernama persis; memandu kata, bukan me-render kata."
 }
