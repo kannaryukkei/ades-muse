@@ -1,5 +1,5 @@
 {
-  "_meta": "Content pack v1 — reviewed 2026-12-11 (Pilot 1): form section removed (conversion is WA chat), gallery = 3 Roda Pagi screenshots, hours 24h closedDayIndex -1, headlines reconciled to contract section names. Facts only from the brief; nothing invented. FAQ dipangkas 8 -> 4 di review ronde 2 (cap kata seksi 160): fakta yang keluar dipertahankan di tempat lain di halaman (timeline di jawaban harga, definisi QA gate di jawaban ADES, kejujuran Roda Pagi di caption + credits, tier business di footer).",
+  "_meta": "Content pack v2 REBUILD — reviewed 2026-12-11 (Pilot 1 v2): Senja monument-wordmark hero (no annotations — stock photo carries no expert annotation), Arunika marquee + sticky process + kenapa cards + CTA band; layanan as one card-grid card (no price-board); form removed, WA CTAs; heroSub shortened for the 390px mobile CTA fix. Facts only from the brief; nothing invented.",
   "business": {
     "name": "ADES",
     "shortName": "ADES",
@@ -19,6 +19,10 @@
       "href": "#cara-kerja"
     },
     {
+      "label": "Kenapa ADES",
+      "href": "#kenapa-ades"
+    },
+    {
       "label": "Contoh Nyata",
       "href": "#contoh-nyata"
     },
@@ -27,7 +31,7 @@
       "href": "#jam-lokasi"
     }
   ],
-  "heroSub": "ADES membangun landing page dari brief → kontrak → build, lalu dicek QA gate v2.7 sebelum diserahkan. Halaman yang sedang kamu baca ini pun dibangun dengan ADES. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.",
+  "heroSub": "Halaman ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.",
   "heroFacts": [
     "Paket starter <b>Rp1.500.000</b>",
     "Lolos <b>QA gate v2.7</b> sebelum live",
@@ -39,8 +43,10 @@
   "headlines": {
     "Layanan & Harga": "Harga jelas sebelum mulai.",
     "Cara Kerja": "Cara kerja: tiga langkah, situs beres.",
+    "Kenapa ADES": "Kenapa ADES, bukan template?",
     "Contoh Nyata": "Buktinya, bukan janjinya.",
-    "Jam & Lokasi": "Konsultasi 24 jam, setiap hari."
+    "Jam & Lokasi": "Konsultasi 24 jam, setiap hari.",
+    "Siap Pesan?": "Siap pesan paket starter?"
   },
   "services": {
     "groups": [
@@ -49,9 +55,8 @@
         "items": [
           {
             "name": "Paket Starter — Landing page satu halaman",
-            "desc": "Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages.",
+            "desc": "Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.",
             "price": "Rp1.500.000",
-            "note": "Termasuk <b>2 putaran revisi</b>, selesai <b>7–14 hari kerja</b>.",
             "priceSuffix": ""
           }
         ]
@@ -165,5 +170,37 @@
     "credits": "<p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7). Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>"
   },
   "timezone": "Asia/Jakarta",
-  "strip": "Dibangun dengan ADES — brief → kontrak → build → QA"
+  "strip": "Dibangun dengan ADES — brief → kontrak → build → QA",
+  "kenapa": [
+    {
+      "title": "Harga tetap, tanpa kejutan",
+      "body": "Satu harga tetap untuk satu landing page. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan — tidak ada biaya diam-diam.",
+      "stat": "Rp1.500.000 — harga tetap Paket Starter"
+    },
+    {
+      "title": "Bukti dulu, janji belakangan",
+      "body": "Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bisa dibuka, diklik, dan dicek sekarang, bukan janji di brosur."
+    },
+    {
+      "title": "Kontrak dulu, baru build",
+      "body": "Brief diubah jadi kontrak desain yang kamu setujui dulu. Harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build."
+    },
+    {
+      "title": "Konsultasi 24 jam",
+      "body": "Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, setiap hari, tanpa hari tutup."
+    }
+  ],
+  "marquee": [
+    "Paket Starter · Rp1.500.000",
+    "2 revisi",
+    "7–14 hari kerja",
+    "Lolos QA gate v2.7",
+    "Konsultasi 24 jam"
+  ],
+  "ctaBand": {
+    "primaryLabel": "Pesan paket starter",
+    "secondaryLabel": "Lihat contohnya",
+    "secondaryHref": "#contoh-nyata",
+    "tagline": "Chat WhatsApp — ceritakan bisnismu, kontrak disetujui dulu, baru di-build."
+  }
 }
