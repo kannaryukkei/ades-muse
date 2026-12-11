@@ -34,5 +34,9 @@
   },
   "category": "Aksesibilitas",
   "champion": true,
-  "championReason": "skor 5, MPL-2.0, standar a11y; satu-satunya di kategori"
+  "championReason": "skor 5, MPL-2.0, standar a11y; satu-satunya di kategori",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Build-time: di-inject qa-site.mjs sebagai lantai a11y; mengukur halaman, bukan mengubah render.",
+  "roleReason": "Skor 5, MPL-2.0, standar a11y; QA-only, bukan renderer."
 }
