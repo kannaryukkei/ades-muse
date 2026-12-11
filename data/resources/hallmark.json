@@ -40,5 +40,11 @@
   "lever": null,
   "role": "reserve",
   "leverEvidence": "Audit pass 2 Step 6 process; dipakai sebagai pola audit pass 2 di ADES.",
-  "roleReason": "Kalah dari impeccable (skor 5, paling aktif); cadangan pass 2, bukan juara kedua."
+  "roleReason": "Kalah dari impeccable (skor 5, paling aktif); cadangan pass 2, bukan juara kedua.",
+  "subLever": [
+    "qa.taste-design"
+  ],
+  "subLeverReason": {
+    "qa.taste-design": "CADANGAN — Anti-Slop Audit Putaran 2 (setelah Impeccable); hasil nyata di Arunika (grid asimetris + copy spesifik)."
+  }
 }
