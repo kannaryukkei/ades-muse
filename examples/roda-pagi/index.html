@@ -350,6 +350,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   header.site .cta{padding:12px 14px;font-size:13px}
   .brand{font-size:18px}
   section{padding:56px 0}
+  /* Fase 6C: the generic section padding (56px top) is dead space above the
+     mobile photo band — the photo must sit directly under the header, or the
+     hero CTA falls below the 844px fold (Pilot 1 v1: CTA top 894px). */
+  .hero{padding-top:0}
   .hero-photo{position:relative;width:100%;height:18vh}
   .hero-badge{bottom:48px}
   .hero-photo::after{background:linear-gradient(180deg,rgba(30, 42, 46,0) 60%,var(--c-dark) 100%)}
