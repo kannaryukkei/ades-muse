@@ -1,0 +1,38 @@
+{
+  "name": "obsidian-markdown",
+  "displayName": "Obsidian Markdown",
+  "repo": "obsidianmd/obsidian-skills",
+  "url": "https://github.com/obsidianmd/obsidian-skills",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/obsidianmd/obsidian-skills/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "LICENSE file di repo resmi obsidianmd/obsidian-skills (Fase 8 audit batch7, 2026-12-11); direktori plugins/obsidian/skills/obsidian-markdown + SKILL.md (name: obsidian-markdown) terkonfirmasi ada.",
+  "kind": "process-pattern",
+  "use": "Satu dari tujuh skill resmi Obsidian: mengajari agen membuat dan mengedit Obsidian Flavored Markdown — wikilinks, embeds, callouts, properties, block ID, dan komentar — di dalam vault Obsidian. Skill menulis Markdown rasa Obsidian untuk vault catatan — bukan pola desain web, bukan QA situs, bukan runtime halaman.",
+  "arunikaState": "",
+  "usedBy": [],
+  "status": "verified",
+  "notes": "Skill resmi Obsidian di repo induk obsidianmd/obsidian-skills (path plugins/obsidian/skills/obsidian-markdown/SKILL.md). Repo resmi (58.104 bintang), aktif, rilis 1.2.3 (2026-11-25). Repo berisi 7 skill; hanya obsidian-markdown yang dinilai di sini, sisanya di luar cakupan batch.",
+  "workflow": {
+    "step": "Supporting — no ADES step",
+    "integration": "planned",
+    "role": "Penulisan Obsidian Flavored Markdown (pendukung).",
+    "contribution": "Catatan dalam format Markdown rasa Obsidian.",
+    "output": "Catatan di vault Obsidian.",
+    "evidence": "Fase 8 audit batch7 (2026-12-11): plugins/obsidian/skills/obsidian-markdown + SKILL.md terkonfirmasi. Planned — dukungan catatan, bukan langkah halaman."
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-11-26",
+    "lastRelease": "2026-11-25",
+    "stars": 58104,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/obsidianmd/obsidian-skills/blob/main/LICENSE",
+    "verdictReason": "Repo resmi Obsidian (58.104 bintang), aktif, rilis 1.2.3 (2026-11-25), MIT terverifikasi, direktori plugins/obsidian/skills/obsidian-markdown + SKILL.md (name: obsidian-markdown) terkonfirmasi ada. Kandidat ditolak: Guesswhat-Studio/paper-to-obsidian-skill (skill paper-to-obsidian, bukan obsidian-markdown)."
+  },
+  "category": "Format catatan",
+  "champion": true,
+  "championReason": "skill resmi Obsidian, MIT; satu-satunya di kategori — peran pendukung"
+}
