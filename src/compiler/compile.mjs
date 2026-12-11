@@ -25,7 +25,8 @@
  * Usage: compileContract(contract, content = {}, options = {})
  *   -> { html, report: { warnings, placeholders, revealUsed, revealDeclared,
  *        signalEmitted, signalMax, wordCounts, sections, resourcesUsed,
- *        resourcesDeclared } }
+ *        resourcesDeclared, resourcesRequired, resourcesRequiredVia,
+ *        resourcesAutoVendored, vendorFiles, resourcesMissingVendor } }
  * Fase 6A: options.resourcesDir points at data/resources/. Declared
  * resources are resolved against the registry and rendered as a plain-text
  * "Dibangun Dengan" credit in the footer (no hyperlinks — credits are not
@@ -33,9 +34,21 @@
  * external-URL gate). A resource that is missing from the registry or whose
  * status is not "verified" is NEVER credited: a visible TODO is emitted
  * instead, and the structural validator fails the contract outright.
+ * Fase 7A: options.patternsDir points at data/patterns/. The compiler now
+ * also collects what every USED pattern needs (each pattern record's
+ * `requiresResources`), what the contract's motion settings imply
+ * (library gsap -> gsap + scrolltrigger; lenis.enabled -> lenis), and what
+ * its external font dependencies imply (google-fonts) — validates every
+ * slug against the registry (unknown/unverified FAILS the build) and
+ * auto-vendors the runtime files from the registry records' `artifacts`
+ * (local vendor copy, or the declared CDN URL when the contract declares
+ * it in external.dependencies). The footer credit stays explicit-only:
+ * pattern-derived resources are validated + vendored + reported, not
+ * silently credited — the contract author adds them to `resources` when
+ * the credit is wanted.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { escapeAttr, escapeHtml, sectionId, wordCount } from './util.mjs';
 import { contrastRatio, parseHex, relativeLuminance } from './contrast.mjs';
 
@@ -907,12 +920,18 @@ ${pillBlock}
 }
 
 /** GSAP motion layer, parameterised by motion.* (only when library is gsap).
- * motion.files entries are emitted verbatim as <script src> tags — local
+ * The <script src> tags come from TWO sources, unioned and de-duplicated:
+ * (a) the contract's own motion.files, emitted verbatim as before — local
  * vendor files (Roda Pagi, Senja) or CDN URLs declared in
- * external.dependencies (Arunika). A CDN entry with a local-file fallback
- * gets an onerror handler that loads the vendored copy; the inline script
- * below guards on window.gsap, so content stays visible if both fail. */
-function motionScript(contract) {
+ * external.dependencies (Arunika); (b) Fase 7A: the vendor tags the
+ * compiler derived from the registry (`vendorTags` from
+ * collectRequiredResources) — so a contract that needs GSAP but never
+ * hand-declared motion.files still loads it. A CDN entry with a local-file
+ * fallback gets an onerror handler that loads the vendored copy; the inline
+ * script below guards on window.gsap, so content stays visible if both fail.
+ * A derived tag is only ever emitted for a vendor file that EXISTS in the
+ * repo (collectRequiredResources checks) — never for a missing file. */
+function motionScript(contract, vendorTags = []) {
   const m = contract.motion ?? {};
   if (m.library !== 'gsap') return '';
   const loadInMs = m.heroLoadInMs ?? 900;
@@ -921,7 +940,10 @@ function motionScript(contract) {
   const duration = 0.55;
   const stagger = Math.max(0.02, ((loadInMs / 1000 - duration) / 5));
   const deps = (contract.external?.dependencies ?? []);
-  const files = (m.files ?? []).map((f) => {
+  const seen = new Set();
+  const ordered = [...(m.files ?? []), ...((vendorTags ?? []).map((t) => t.url))]
+    .filter((f) => typeof f === 'string' && f.length > 0 && !seen.has(f) && seen.add(f));
+  const files = ordered.map((f) => {
     const dep = deps.find((d) => d?.url === f);
     const fb = dep?.fallback;
     const fallback = (fb?.kind === 'local-file' && typeof fb.localPath === 'string')
@@ -1763,6 +1785,131 @@ ${options}
   </section>`;
 }
 
+/**
+ * Fase 7A — collect every resource this contract NEEDS, from four sources:
+ * (1) the `requiresResources` of every pattern the contract uses
+ * (contract.patterns + motion.patterns, read from data/patterns/);
+ * (2) the contract's motion settings (library gsap -> gsap + scrolltrigger;
+ * lenis.enabled -> lenis); (3) the contract's explicit `resources`
+ * declarations; (4) a declared font dependency (-> google-fonts).
+ * Every required slug is validated against the registry: unknown or not
+ * license-verified THROWS (the build fails — never silently load an
+ * unverified library). Runtime resources with `artifacts` resolve to
+ * <script src> tags: the declared CDN URL when the contract declares it
+ * in external.dependencies (kind js), otherwise the local vendor copy
+ * `vendor/<file>` — but ONLY when that file actually exists in the repo
+ * (a missing vendor file is warned about and NOT emitted, so the page
+ * never references a file that does not exist). Returns
+ * { required: [slugs], via: {slug: source}, warnings, vendorTags,
+ *   vendorFiles, missingVendor }. vendorFiles is for `ades build` to copy
+ * into the output dir. When a dir is not supplied the corresponding source
+ * is skipped with a warning (a bare compileContract(contract, content)
+ * keeps working exactly as before).
+ */
+function loadRegistry(resourcesDir) {
+  if (!resourcesDir || !existsSync(resourcesDir)) return null;
+  const registry = new Map();
+  for (const f of readdirSync(resourcesDir)) {
+    if (!f.endsWith('.json')) continue;
+    try { registry.set(f.replace(/\.json$/, ''), JSON.parse(readFileSync(join(resourcesDir, f), 'utf8'))); } catch { /* unreadable record -> unknown below */ }
+  }
+  return registry;
+}
+
+function loadPatternRequires(patternsDir) {
+  if (!patternsDir || !existsSync(patternsDir)) return null;
+  const map = new Map();
+  for (const f of readdirSync(patternsDir)) {
+    if (!f.endsWith('.json')) continue;
+    try {
+      const rec = JSON.parse(readFileSync(join(patternsDir, f), 'utf8'));
+      map.set(f.replace(/\.json$/, ''), Array.isArray(rec.requiresResources) ? rec.requiresResources : []);
+    } catch { /* unreadable pattern -> no requirements below */ }
+  }
+  return map;
+}
+
+// Load order for vendor <script> tags: GSAP first (ScrollTrigger registers
+// against window.gsap at load), then ScrollTrigger, then the rest sorted.
+const VENDOR_LOAD_ORDER = ['gsap', 'scrolltrigger', 'lenis'];
+function sortVendorSlugs(slugs) {
+  return [...slugs].sort((a, b) => {
+    const ia = VENDOR_LOAD_ORDER.indexOf(a);
+    const ib = VENDOR_LOAD_ORDER.indexOf(b);
+    if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    return a < b ? -1 : a > b ? 1 : 0;
+  });
+}
+
+function collectRequiredResources(contract, { patternsDir, resourcesDir } = {}) {
+  const warnings = [];
+  const required = new Map(); // slug -> via (first source wins, for the report)
+  const need = (slug, via) => { if (!required.has(slug)) required.set(slug, via); };
+  // (1) Patterns used by the contract.
+  const patternNames = [
+    ...((contract.patterns ?? []).map((p) => p?.pattern ?? p)),
+    ...((contract.motion?.patterns ?? []).map((p) => p?.pattern ?? p)),
+  ].filter((n) => typeof n === 'string' && n.length > 0);
+  const patternReqs = loadPatternRequires(patternsDir);
+  if (patternReqs) {
+    for (const name of [...new Set(patternNames)]) {
+      const reqs = patternReqs.get(name);
+      if (reqs === undefined) continue; // unknown pattern: the validator owns that check
+      for (const slug of reqs) need(slug, `pattern "${name}"`);
+    }
+  } else {
+    warnings.push('pattern→resource requirements not checked: data/patterns/ not found (pass options.patternsDir)');
+  }
+  // (2) Motion settings imply their runtime.
+  if (contract.motion?.library === 'gsap') {
+    need('gsap', 'motion.library "gsap"');
+    need('scrolltrigger', 'motion.library "gsap"');
+  }
+  if (contract.motion?.lenis?.enabled === true) need('lenis', 'motion.lenis.enabled');
+  // (3) Explicit declarations.
+  for (const r of (Array.isArray(contract.resources) ? contract.resources : [])) {
+    if (typeof r?.resource === 'string') need(r.resource, 'contract.resources (declared)');
+  }
+  // (4) A declared font dependency implies google-fonts.
+  const fontDeps = (contract.external?.dependencies ?? []).filter((d) => d?.kind === 'font' && typeof d?.url === 'string');
+  if (fontDeps.length > 0) need('google-fonts', 'external font dependency');
+  // A pattern that needs google-fonts without any declared font dependency
+  // renders in fallback fonts — warn, do not fail (the font choice is the
+  // operator's; the pattern binding only says the design needs the fonts).
+  const gfVia = required.get('google-fonts');
+  if (gfVia && gfVia.startsWith('pattern') && fontDeps.length === 0) {
+    warnings.push(`google-fonts is required (${gfVia}) but the contract declares no font dependency — display type renders in fallback fonts`);
+  }
+  const vendorTags = []; // [{ url, resource }] — emitted <script src> tags
+  const vendorFiles = []; // [{ resource, file, src, dest }] — for `ades build` to copy
+  const missingVendor = [];
+  const registry = loadRegistry(resourcesDir);
+  if (!registry) {
+    warnings.push('resource requirements not validated: data/resources/ not found (pass options.resourcesDir)');
+    return { required: [...required.keys()], via: Object.fromEntries(required), warnings, vendorTags, vendorFiles, missingVendor };
+  }
+  const repoRoot = resolve(resourcesDir, '..', '..');
+  for (const slug of sortVendorSlugs([...required.keys()])) {
+    const rec = registry.get(slug);
+    if (!rec) throw new Error(`ades: required resource "${slug}" (via ${required.get(slug)}) is not in data/resources/ — add a verified record first, or drop what needs it`);
+    if (rec.status !== 'verified') throw new Error(`ades: required resource "${slug}" (via ${required.get(slug)}) has status "${rec.status}" (license not verified) — verify its license before building with it`);
+    for (const a of (Array.isArray(rec.artifacts) ? rec.artifacts : [])) {
+      if (a?.kind !== 'js' || typeof a?.file !== 'string') continue;
+      const cdnDep = (contract.external?.dependencies ?? []).find((d) => d?.kind === 'js' && d?.url === a.cdn);
+      if (cdnDep) { vendorTags.push({ url: a.cdn, resource: slug }); continue; }
+      const src = a.repoPath ? join(repoRoot, a.repoPath) : '';
+      if (a.repoPath && existsSync(src)) {
+        vendorTags.push({ url: `vendor/${a.file}`, resource: slug });
+        vendorFiles.push({ resource: slug, file: a.file, src, dest: `vendor/${a.file}` });
+      } else {
+        missingVendor.push({ resource: slug, file: a.file, expected: a.repoPath ?? '(no repoPath in record)' });
+        warnings.push(`resource "${slug}" is required (via ${required.get(slug)}) but its vendor file is not staged in the repo (${a.repoPath ?? 'no repoPath in record'}) — no <script> emitted for it; stage the file (binary: upload via GitHub web) or drop what needs it`);
+      }
+    }
+  }
+  return { required: [...required.keys()], via: Object.fromEntries(required), warnings, vendorTags, vendorFiles, missingVendor };
+}
+
 /** Fase 6A: resolve contract.resources against the registry.
  * Returns { html (footer credit block, '' when nothing creditable),
  * warnings, placeholders, used: [slugs credited] }. Unverified or unknown
@@ -1770,13 +1917,7 @@ ${options}
 function resolveResources(contract, resourcesDir) {
   const declared = Array.isArray(contract.resources) ? contract.resources : [];
   if (declared.length === 0) return { html: '', warnings: [], placeholders: [], used: [] };
-  const registry = new Map();
-  if (resourcesDir && existsSync(resourcesDir)) {
-    for (const f of readdirSync(resourcesDir)) {
-      if (!f.endsWith('.json')) continue;
-      try { registry.set(f.replace(/\.json$/, ''), JSON.parse(readFileSync(join(resourcesDir, f), 'utf8'))); } catch { /* unreadable record -> unresolved below */ }
-    }
-  }
+  const registry = loadRegistry(resourcesDir) ?? new Map();
   const warnings = [];
   const placeholders = [];
   const items = [];
@@ -1886,6 +2027,11 @@ export function compileContract(contract, content = {}, options = {}) {
   for (const w of resourceResult.warnings) warnings.push(w);
   for (const p of resourceResult.placeholders) placeholders.push(p);
 
+  // Fase 7A: pattern + motion + declared + font resources -> validated,
+  // auto-vendored. Throws on an unknown/unverified required resource.
+  const requiredResult = collectRequiredResources(contract, { patternsDir: options.patternsDir, resourcesDir: options.resourcesDir });
+  for (const w of requiredResult.warnings) warnings.push(w);
+
   const business = content.business ?? {};
   const title = content.title ?? `${business.name ?? 'ADES'} — ${business.kind ?? ''}, ${business.city ?? ''}`.replace(/,\s*$/, '');
   const metaDescription = content.metaDescription ?? String(contract.brief ?? '').slice(0, 160);
@@ -1985,7 +2131,7 @@ ${bodySections.join('\n\n')}
 </main>
 ${footerHtml}
 ${bookingScript(content, contract)}
-${motionScript(contract)}
+${motionScript(contract, requiredResult.vendorTags)}
 ${heroScript(contract, content)}
 ${processScript(contract)}
 ${lenisScript(contract)}
@@ -2006,6 +2152,11 @@ ${lenisScript(contract)}
       sections: sections.map((s) => s.name),
       resourcesUsed: resourceResult.used,
       resourcesDeclared: Array.isArray(contract.resources) ? contract.resources.length : 0,
+      resourcesRequired: requiredResult.required,
+      resourcesRequiredVia: requiredResult.via,
+      resourcesAutoVendored: [...new Set(requiredResult.vendorTags.map((t) => t.resource))],
+      vendorFiles: requiredResult.vendorFiles,
+      resourcesMissingVendor: requiredResult.missingVendor,
     },
   };
 }
