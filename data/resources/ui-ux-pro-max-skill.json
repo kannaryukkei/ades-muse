@@ -22,5 +22,19 @@
     "contribution": "Meter kelengkapan di ringkasan booking, status langkah, target sentuh.",
     "output": "Meter booking + status langkah (renderForm) + touch target ≥44px di qa-site.",
     "evidence": "docs/ades-playbook.md §4 (Inputs for direction: UI UX Pro Max — tokens)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-10",
+    "lastRelease": "2026-08-13",
+    "stars": 162503,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/LICENSE",
+    "verdictReason": "Active, MIT verified, genuinely used as ADES UX input; youth and hype-inflated stars keep it from a 5."
+  },
+  "category": "Pola & token UX",
+  "champion": true,
+  "championReason": "satu-satunya sumber pola/token UX (meter kelengkapan, target sentuh 44px); sudah dipakai di Arunika"
 }
