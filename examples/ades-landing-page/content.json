@@ -1,5 +1,5 @@
 {
-  "_meta": "Content pack v2 REBUILD — reviewed 2026-12-11 (Pilot 1 v2): Senja monument-wordmark hero (no annotations — stock photo carries no expert annotation), Arunika marquee + sticky process + kenapa cards + CTA band; layanan as one card-grid card (no price-board); form removed, WA CTAs; heroSub shortened for the 390px mobile CTA fix. Facts only from the brief; nothing invented.",
+  "_meta": "Content pack v3 REBUILD — reviewed 2026-12-11 (Pilot 1 v3): Space Grotesk 300px wordmark + Lenis smooth scroll; section order flipped (process first); new Dibangun Dengan reference wall; Roda gallery demoted below price; no icons (Lucide gap — compiler does not emit icons); facts only from the brief; nothing invented.",
   "business": {
     "name": "ADES",
     "shortName": "ADES",
@@ -11,20 +11,24 @@
   "metaDescription": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Contoh nyata: Roda Pagi.",
   "nav": [
     {
-      "label": "Layanan",
-      "href": "#layanan-harga"
-    },
-    {
       "label": "Cara Kerja",
       "href": "#cara-kerja"
     },
     {
-      "label": "Kenapa ADES",
-      "href": "#kenapa-ades"
+      "label": "Dibangun Dengan",
+      "href": "#dibangun-dengan"
+    },
+    {
+      "label": "Layanan",
+      "href": "#layanan-harga"
     },
     {
       "label": "Contoh Nyata",
       "href": "#contoh-nyata"
+    },
+    {
+      "label": "Kenapa ADES",
+      "href": "#kenapa-ades"
     },
     {
       "label": "Jam & Lokasi",
@@ -46,7 +50,8 @@
     "Kenapa ADES": "Kenapa ADES, bukan template?",
     "Contoh Nyata": "Buktinya, bukan janjinya.",
     "Jam & Lokasi": "Konsultasi 24 jam, setiap hari.",
-    "Siap Pesan?": "Siap pesan paket starter?"
+    "Siap Pesan?": "Siap pesan paket starter?",
+    "Dibangun Dengan": "Alatnya kelihatan, bukan disembunyikan."
   },
   "services": {
     "groups": [
@@ -89,7 +94,7 @@
     ]
   },
   "gallery": {
-    "intro": "Roda Pagi dibangun dengan ADES, live di GitHub Pages.",
+    "intro": "Roda Pagi dibangun dengan ADES, live di GitHub Pages — satu contoh internal, bukan portofolio, bukan klien.",
     "title": "Yang perlu kamu tahu.",
     "lede": "Jawaban singkat tentang harga dan cara pesan.",
     "figures": [
@@ -202,5 +207,37 @@
     "secondaryLabel": "Lihat contohnya",
     "secondaryHref": "#contoh-nyata",
     "tagline": "Chat WhatsApp — ceritakan bisnismu, kontrak disetujui dulu, baru di-build."
-  }
+  },
+  "referenceRepos": [
+    {
+      "component": "Motion — load-in, reveals, pin-scale wordmark",
+      "name": "GSAP",
+      "state": "dipakai langsung",
+      "url": "https://github.com/greensock/GSAP"
+    },
+    {
+      "component": "Pin + scrub parallax, sinkron dengan Lenis",
+      "name": "ScrollTrigger",
+      "state": "dipakai langsung",
+      "url": "https://github.com/greensock/GSAP"
+    },
+    {
+      "component": "Smooth scroll seluruh halaman",
+      "name": "Lenis",
+      "state": "dipakai langsung",
+      "url": "https://github.com/darkroomengineering/lenis"
+    },
+    {
+      "component": "Tipografi — Space Grotesk (display) + Inter (body)",
+      "name": "Google Fonts",
+      "state": "dipakai langsung",
+      "url": "https://github.com/google/fonts"
+    },
+    {
+      "component": "QA rendered — qa-site + qa-commercial",
+      "name": "Playwright",
+      "state": "standar QA",
+      "url": "https://github.com/microsoft/playwright"
+    }
+  ]
 }
