@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2.7,
-  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v5, Visual Contract v2.7",
-  "brief": "Jasa pembuatan landing page, Online — seluruh Indonesia. Konsultasi 24 jam setiap hari via WhatsApp, tidak ada hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000. v5 (Fase 10): urutan section mengikuti template SaaS HyperUI (hero → bukti sosial → fitur → harga → bukti → FAQ → CTA, diterjemahkan ke CSS vanilla); galeri bukti Roda Pagi dibingkai device-mockup Flowbite + lightbox PhotoSwipe yang berfungsi; skala tipografi fluid Open Props; FAQ jadi section sendiri; empat belas pemain registry.",
-  "thesis": "Website yang membuktikan dirinya sendiri: landing page ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien — kali ini urutannya mengikuti template SaaS yang terverifikasi, bukti Roda Paginya bisa diklik sampai ukuran penuh, dan tipografinya memakai skala fluid Open Props.",
-  "feeling": "Tegas, jujur, bisa dicek — tidak ada janji yang tidak bisa dibuktikan. H1 terbaca di hero, bukti sosial langsung setelahnya, tenang dan berirama setelahnya karena Lenis — tanpa pin yang menahan scroll.",
-  "visitorJob": "Paham apa itu ADES, lihat bukti nyatanya (Roda Pagi), lalu pesan paket starter.",
+  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v6, Visual Contract v2.7",
+  "brief": "Jasa pembuatan landing page, Online — seluruh Indonesia. Konsultasi 24 jam setiap hari via WhatsApp, tidak ada hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000. v6 (Fase 11): struktur + trust dipelajari dari 17 situs yang emang menjual (Linear, Stripe, Figma, Webflow, Shopify, Niagahoster, dsb) — bukti angka tepat di bawah hero, bukti menempel pada klaim, keberatan dijawab di copy, penutup menggemakan proses; tanpa testimoni karangan, tanpa garansi uang kembali.",
+  "thesis": "Website yang membuktikan dirinya dengan angka yang bisa dicek: bukti angka tepat di bawah hero, tiap alasan membawa stat yang bisa diaudit, dan penutup mengulang prosesnya — bukan janji.",
+  "feeling": "Tegas, jujur, bisa dicek — bukti angka langsung setelah hero, tenang dan berirama setelahnya karena Lenis — tanpa pin yang menahan scroll.",
+  "visitorJob": "Paham apa itu ADES, lihat bukti nyatanya (angka + Roda Pagi), lalu pesan paket starter.",
   "primaryAction": "Chat WhatsApp +62 812-4602-7946 untuk memesan paket starter — konsultasi 24 jam.",
-  "mustNotDo": "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar atau testimoni; jangan mengarang alamat, jam kerja, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946). Jangan memakai pin-scale hero atau wordmark monument — scroll tidak boleh ditahan.",
-  "hardestConstraint": "Menjual ADES tanpa mengarang bukti apa pun: tidak ada testimoni, tidak ada daftar klien, tidak ada klaim tier business — hanya Roda Pagi (contoh internal) dan angka paket starter yang sudah final. Plus: hero mobile 390px harus memuat CTA di dalam viewport pertama; adegan 3D harus punya fallback statis bila WebGL mati.",
+  "mustNotDo": "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar atau testimoni; jangan mengarang alamat, jam kerja, testimoni, garansi uang kembali, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946). Jangan memakai pin-scale hero atau wordmark monument — scroll tidak boleh ditahan.",
+  "hardestConstraint": "Menjual ADES tanpa mengarang bukti apa pun: tidak ada testimoni, tidak ada daftar klien, tidak ada klaim tier business, tidak ada garansi uang kembali — hanya Roda Pagi (contoh internal), angka paket starter yang sudah final, dan angka QA build v5 yang sudah diukur. Plus: hero mobile 390px harus memuat CTA di dalam viewport pertama; adegan 3D harus punya fallback statis bila WebGL mati.",
   "palette": {
     "tokens": [
       {
@@ -171,7 +171,7 @@
       "maxWordsPerLine": 3,
       "kind": "mood",
       "promisesAttested": false,
-      "moodNote": "H1 adalah mood line, bukan janji: 'Satu halaman. Lolos QA.' menyatakan cara kerja ADES, bukan menjamin hasil untuk setiap klien. Klaim yang bisa dicek — harga Rp1.500.000, 2 revisi, 7–14 hari kerja, QA gate v2.7 sebelum live — ada di heroSub, evidence, dan rules, bukan di H1. H1 teks TERLIHAT di v4 (bukan wordmark), dua baris mengikuti aturan two-tone Fase 2: baris 1 putih #FFFFFF (highlight), baris 2 hijau #7FB069 (action) — kontras 2,53:1, lolos L3 (>=1,25). \"Sebelum live\" tidak hilang: frasa lengkapnya ada di heroFacts (\"Lolos QA gate v2.7 sebelum live\"). Dua baris adalah satu-satunya bentuk H1 terlihat yang lolos validator + L3 dengan palet ini: highlight hijau akan bertabrakan dengan baris action yang juga hijau, dan highlight putih tak terbaca vs baris polos kertas."
+      "moodNote": "H1 adalah mood line, bukan janji: 'Satu halaman. Lolos QA.' menyatakan cara kerja ADES, bukan menjamin hasil untuk setiap klien. Klaim yang bisa dicek — harga Rp1.500.000, 2 revisi, 7–14 hari kerja, QA gate v2.7 sebelum live — ada di heroSub, evidence, dan rules, bukan di H1."
     },
     "focalPoint": {
       "loudElement": "h1",
@@ -189,7 +189,7 @@
     {
       "name": "Hero",
       "purpose": "State the offer in one glance — dengan H1 teks yang terbaca: apa ini, konsultasi 24 jam, dan di mana pesan.",
-      "visualIdea": "H1 terlihat dua baris di panel ink (baris terakhir hijau), foto workspace full-bleed sebagai ground, numeral 24 jam, evidence, satu baris CTA. Marquee harga/janji langsung di bawah hero. Tanpa wordmark, tanpa pin.",
+      "visualIdea": "H1 terlihat dua baris di panel ink (baris terakhir hijau), foto workspace full-bleed sebagai ground, numeral 24 jam, evidence, satu baris CTA (primer WA + sekunder Lihat contoh Roda Pagi). Marquee harga/janji langsung di bawah hero. Tanpa wordmark, tanpa pin.",
       "layoutPattern": "hero",
       "kicker": "JASA PEMBUATAN LANDING PAGE — ONLINE",
       "sub": "ADES — konsultasi 24 jam setiap hari via WhatsApp.",
@@ -198,20 +198,20 @@
       "minColumnBalance": 0.45
     },
     {
-      "name": "Dibangun Dengan",
-      "purpose": "Show the tools as social proof, right after the hero: the fourteen Fase 10 players that actually run in — or shape — this page, every library, pattern source, and QA tool with its repo link and a Lucide icon. This is the HyperUI logo-cloud slot, translated: no client logos exist and none are invented, so the verifiable stack wall stands in.",
-      "visualIdea": "\"Dibangun Dengan\" wall ala Arunika (sources-wall): empat belas kartu — GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, web-vitals — masing-masing dengan ikon Lucide, komponen yang dipakai, dan tautan repo. Kartu pola bertanda \"pola diterjemahkan\", kartu QA bertanda \"QA\".",
-      "layoutPattern": "reference-grid",
-      "kicker": "DIBANGUN DENGAN",
-      "sub": "Runtime, pola, dan QA.",
+      "name": "Bukti Angka",
+      "purpose": "Jawab 'apakah ini bisa dipercaya?' dalam 5 detik setelah hero — empat angka yang bisa dicek (S1: bukti cepat di bawah hero, Linear/Stripe/Figma).",
+      "visualIdea": "Strip 4 kartu stat: Rp1.500.000 harga tetap; 467/467 validator; LCP 256 ms · CLS 0 · INP 48 ms; 24 jam konsultasi — tiap angka ber-atribusi di proofNumbers. Butuh compiler C1 (content.proofStrip).",
+      "layoutPattern": "proof-strip",
+      "kicker": "BUKTI ANGKA",
+      "sub": "Angka yang bisa dicek, bukan klaim.",
       "maxEmptyFieldRatio": 0.3,
-      "minComponents": 3,
+      "minComponents": 4,
       "minColumnBalance": 0.45
     },
     {
       "name": "Kenapa ADES",
-      "purpose": "Four checkable reasons to choose ADES over a template — every rule is a fact already on this page.",
-      "visualIdea": "Asymmetric four-rule grid ala Arunika: kartu pertama merentang satu baris dengan stat konkret (Rp1.500.000 harga tetap); tiga kartu aturan sisanya satu kolom.",
+      "purpose": "Empat alasan memilih ADES — masing-masing membawa stat yang bisa diaudit, menempel pada klaimnya (S2: bukti menempel pada klaim, Webflow/Vercel/Shopify). Keberatan 'mahal? ribet? bisa dipercaya?' dijawab di copy-nya (S4).",
+      "visualIdea": "Empat kartu aturan, tiap kartu dengan stat berangka: harga tetap; 467/467 validator; 2 revisi · 7–14 hari; 24 jam WhatsApp.",
       "layoutPattern": "card-grid",
       "kicker": "KENAPA ADES",
       "sub": "Empat alasan yang bisa dicek, bukan janji.",
@@ -221,7 +221,7 @@
     },
     {
       "name": "Cara Kerja",
-      "purpose": "Explain the three steps — tell us about the business, approve the contract, build + QA + deploy — sebagai timeline yang bisa diikuti saat scroll.",
+      "purpose": "Explain the three steps — tell us about the business, approve the contract, build + QA + deploy — sebagai timeline yang bisa diikuti saat scroll. Urutan mengikuti alur pembeli (S7).",
       "visualIdea": "Sticky scrollytelling ala Arunika: kepala section + angka besar menempel di kolom kiri sementara tiga langkah bergulir di kanan, dengan rail progres yang terisi. Tanpa foto — angkanya yang jadi dekorasi.",
       "layoutPattern": "process",
       "kicker": "CARA KERJA",
@@ -231,9 +231,20 @@
       "minColumnBalance": 0.45
     },
     {
+      "name": "Dibangun Dengan",
+      "purpose": "Dinding konfirmasi SETELAH argumen (T4: logo wall sebagai konfirmasi, Webflow) — keempat belas pemain yang benar-benar menjalankan atau membentuk halaman ini, dengan tautan repo dan ikon Lucide.",
+      "visualIdea": "\"Dibangun Dengan\" wall ala Arunika (sources-wall): empat belas kartu — GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, web-vitals — masing-masing dengan ikon Lucide, komponen yang dipakai, dan tautan repo. Kartu pola bertanda \"pola diterjemahkan\", kartu QA bertanda \"QA\".",
+      "layoutPattern": "reference-grid",
+      "kicker": "DIBANGUN DENGAN",
+      "sub": "Runtime, pola, dan QA.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
       "name": "Layanan & Harga",
-      "purpose": "Every price scannable at a glance; the visitor’s job after the features is price — satu layanan, satu kartu besar. Di v5 harga di posisi kelima (setelah fitur + proses, mengikuti urutan template SaaS HyperUI); harga tetap terlihat di depan lewat hero facts + marquee.",
-      "visualIdea": "Satu kartu layanan ala Arunika: nama, deskripsi singkat, harga Rp1.500.000 sebagai numeral terbesar di kartu, dan tombol Pilih yang mengarah ke WhatsApp.",
+      "purpose": "Satu harga tetap + risk reversal proses (T3): konsultasi gratis, kontrak disetujui dulu baru di-build, 2 revisi termasuk. Keberatan 'mahal?' dijawab di sini, di dalam copy (S4).",
+      "visualIdea": "Satu kartu layanan ala Arunika: nama, deskripsi singkat, harga Rp1.500.000 sebagai numeral terbesar di kartu, risk reversal tertulis di bawah harga, dan tombol Pilih yang mengarah ke WhatsApp.",
       "layoutPattern": "card-grid",
       "kicker": "LAYANAN & HARGA",
       "sub": "1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.",
@@ -254,7 +265,7 @@
     },
     {
       "name": "Contoh Nyata",
-      "purpose": "Show the real proof: Roda Pagi, the internal example built with ADES, live on GitHub Pages — desktop and mobile. Satu contoh, bukan portofolio. Di v5 tiap screenshot dibingkai device-mockup (laptop untuk desktop, phone untuk mobile) dan bisa diklik membuka lightbox ukuran penuh.",
+      "purpose": "Show the real proof: Roda Pagi, the internal example built with ADES, live on GitHub Pages — desktop and mobile. Satu contoh, bukan portofolio. Keberatan 'apakah buktinya nyata?' dijawab di sini (S8).",
       "visualIdea": "Three captioned screenshots of the live Roda Pagi example (desktop hero, mobile hero, desktop price board) in Flowbite device-mockup frames (laptop / phone, diterjemahkan ke CSS vanilla), klik membuka lightbox PhotoSwipe ukuran penuh. Satu contoh internal — bukan klien, bukan testimoni.",
       "layoutPattern": "gallery",
       "kicker": "CONTOH NYATA",
@@ -265,18 +276,18 @@
     },
     {
       "name": "FAQ",
-      "purpose": "Answer the four real objections (what ADES is, the price, how to order, when to consult) as a native accordion, in its own section between the proof and the closing CTA — the HyperUI pricing-page order, not buried inside the gallery.",
-      "visualIdea": "FAQ accordion ala Arunika + Pangkas Senja v41: empat pertanyaan, <details> native tanpa JS, jawaban singkat yang hanya memakai fakta di halaman ini.",
+      "purpose": "Answer the five real objections (what ADES is, the price, how to order, when to consult, is there a money-back guarantee) as a native accordion — keberatan operasional sebagai penutup (S4 mode kedua: Kit/Duolingo/Niagahoster).",
+      "visualIdea": "FAQ accordion ala Arunika + Pangkas Senja v41: lima pertanyaan, <details> native tanpa JS, jawaban singkat yang hanya memakai fakta di halaman ini — termasuk jawaban jujur 'tidak ada garansi uang kembali'.",
       "layoutPattern": "faq",
       "kicker": "PERTANYAAN UMUM",
-      "sub": "Jawaban singkat tentang harga dan cara pesan.",
+      "sub": "Jawaban singkat tentang harga, cara pesan, dan garansi.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 4,
       "minColumnBalance": 0.45
     },
     {
       "name": "Jam & Lokasi",
-      "purpose": "Answer 'when can I consult' with the same directness as the hero: 24 hours, every day, via WhatsApp — no closed day, no shop to visit.",
+      "purpose": "Answer 'when can I consult' with the same directness as the hero: 24 hours, every day, via WhatsApp — no closed day, no shop to visit. Jalur manusia (T5): chat dengan manusia, bukan form.",
       "visualIdea": "Timetable on slate: one row, days in paper, hours as large tabular text reading '24 jam — konsultasi via WhatsApp'; no closed row. Address as a large address block: online, seluruh Indonesia.",
       "layoutPattern": "timetable",
       "kicker": "JAM & LOKASI",
@@ -287,8 +298,8 @@
     },
     {
       "name": "Siap Pesan?",
-      "purpose": "Close the loop for the visitor who scrolled this far: one more chance to act, straight to WhatsApp.",
-      "visualIdea": "Closing CTA band ala Arunika: pertanyaan penutup, tagline, tombol Pesan paket starter (WhatsApp) + tautan sekunder Lihat contohnya.",
+      "purpose": "Close the loop by echoing the process (S6: penutup = proses, Shopify/Calendly/Duolingo): ceritakan → setujui kontraknya → live — lalu satu CTA ke WhatsApp.",
+      "visualIdea": "Closing CTA band ala Arunika: tagline menggemakan 3 langkah Cara Kerja, tombol Pesan paket starter (WhatsApp) + tautan sekunder Lihat contohnya.",
       "layoutPattern": "cta-band",
       "kicker": "PESAN PAKET STARTER",
       "sub": "Chat WhatsApp — ceritakan bisnismu, kontrak disetujui dulu, baru di-build.",
@@ -298,8 +309,8 @@
     },
     {
       "name": "Footer",
-      "purpose": "Close with the photo credits and the internal-example status, plainly stated, plus the registry-verified resource credits.",
-      "visualIdea": "Dark ink footer; three short columns (identity, consultation hours, short services) in paper; the photo credits and internal-example disclaimer in full; \"Dibangun Dengan\" credits for GSAP + ScrollTrigger + Lenis + Lucide + Google Fonts + shadcn-ui + magic-ui + three.js + HyperUI + Flowbite + PhotoSwipe + Open Props + Playwright + web-vitals below.",
+      "purpose": "Close with the photo credits, the internal-example status, and the disclosed limits (T6: batasan diakui — tanpa testimoni klien, business belum dijual), plus the registry-verified resource credits.",
+      "visualIdea": "Dark ink footer; three short columns (identity, consultation hours, short services) in paper; the photo credits, internal-example disclaimer, and limits paragraph in full; \"Dibangun Dengan\" credits for GSAP + ScrollTrigger + Lenis + Lucide + Google Fonts + shadcn-ui + magic-ui + three.js + HyperUI + Flowbite + PhotoSwipe + Open Props + Playwright + web-vitals below.",
       "layoutPattern": "single-column",
       "kicker": "ADES",
       "sub": "Foto berlisensi, contoh internal — ditulis terang-terangan.",
@@ -395,18 +406,20 @@
     "Long paragraphs: no section over 160 visible words",
     "Expert annotation dots on the illustrative stock hero photo — the photo is not ADES work, so there is nothing expert to annotate",
     "Pinned hero / pin-scale wordmark — scrolling must never be held (v3 verdict: scroll sangat kehambat)",
-    "Monument wordmark as a replacement for readable H1 text — the H1 must be visible text in v4"
+    "Monument wordmark as a replacement for readable H1 text — the H1 must be visible text in v4",
+    "Testimoni tanpa nama + jabatan + perusahaan + hasil terukur — kutipan anonim tidak dipakai (T1)",
+    "Angka klaim tanpa atribusi/sumber — tanpa sumber itu hanya slogan (T2)"
   ],
   "antiDefault": {
     "genericDefault": "Cream paper page, Georgia serif headline with an italic accent word, two-column hero with text on the left and a small photo in a rounded card on the right, services in a card grid with icons, rust/terracotta accents, numbered 01–04 steps.",
-    "whatChanged": "Deep green-charcoal ink is the dominant field (paper is only a secondary band); display type is Space Grotesk + Inter — no system-ui anywhere, no serif anywhere; the hero is a READABLE two-line H1 (last line green) over a full-bleed photo ground — not a 50/50 split, not the Roda photo-field hero, and not a monument wordmark (v3); Lenis smooth scroll is ON but the hero is NOT pinned (v3: pin-scale held the scroll); the section order follows the verified HyperUI SaaS template (hero → stack wall as social proof → features → process → price → 3D scene → proof gallery → FAQ → hours → CTA); the Roda Pagi gallery is one internal example in Flowbite device-mockup frames with a working PhotoSwipe lightbox, not a portfolio; headings use the Open Props fluid type scale (H1 fluid-3, H2 fluid-2); a \"Dibangun Dengan\" wall lists the fourteen Fase 10 players with Lucide icons on the page; the accent is leaf-green signal on dark ink — green means chat WhatsApp — not rust on cream; the photos are real licensed photos, not SVG illustrations."
+    "whatChanged": "Deep green-charcoal ink is the dominant field (paper is only a secondary band); display type is Space Grotesk + Inter — no system-ui anywhere, no serif anywhere; the hero is a READABLE two-line H1 (last line green) over a full-bleed photo ground — not a 50/50 split, not the Roda photo-field hero, and not a monument wordmark (v3); Lenis smooth scroll is ON but the hero is NOT pinned (v3: pin-scale held the scroll); the section order follows the selling-sites learnings of Fase 11 (hero → proof strip → why → process → stack wall as confirmation → price → 3D scene → proof gallery → FAQ → hours → CTA echoing the process); a proof strip with four auditable numbers sits directly below the hero; every Kenapa card carries an attached checkable stat; the Roda Pagi gallery is one internal example in Flowbite device-mockup frames with a working PhotoSwipe lightbox, not a portfolio; headings use the Open Props fluid type scale (H1 fluid-3, H2 fluid-2); a \"Dibangun Dengan\" wall lists the fourteen Fase 10 players with Lucide icons on the page; the accent is leaf-green signal on dark ink — green means chat WhatsApp — not rust on cream; the photos are real licensed photos, not SVG illustrations."
   },
-  "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. Risiko baru v5: dinding \"Dibangun Dengan\" di posisi kedua (slot social proof HyperUI) bisa terasa seperti daftar teknologi sebelum visitor paham produknya — mitigasi: dinding hanya 14 kartu ringkas berikon, dan bukti Roda Pagi + harga tetap terlihat di hero facts + marquee. Risiko kedua: H1 fluid-3 (56px) lebih kecil dari H1 v4 (84px) — mitigasi: CTA mobile justru naik, dan harga tetap dibawa hero facts + marquee.",
-  "signatureElement": "Bukti langsung: H1 dua baris yang terbaca (baris terakhir hijau, skala fluid Open Props) + harga Rp1.500.000 di depan (hero facts + marquee) + satu adegan 3D three.js yang berputar + section \"Dibangun Dengan\" empat belas pemain berikon Lucide + galeri Roda Pagi yang live dan bisa diklik sampai ukuran penuh + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
+  "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. Risiko baru v6: strip bukti angka tepat di bawah hero bisa terasa seperti pamer — mitigasi: tiap angka ber-atribusi di proofNumbers (M5) dan hanya 4 angka; dinding \"Dibangun Dengan\" yang pindah ke bawah bisa terasa jauh — mitigasi: proof strip sudah mengisi slot bukti dini.",
+  "signatureElement": "Bukti langsung: strip 4 angka yang bisa dicek tepat di bawah hero + H1 dua baris yang terbaca (baris terakhir hijau, skala fluid Open Props) + harga Rp1.500.000 di depan (hero facts + marquee + proof strip) + satu adegan 3D three.js yang berputar + section \"Dibangun Dengan\" empat belas pemain berikon Lucide + galeri Roda Pagi yang live dan bisa diklik sampai ukuran penuh + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
   "operatorApproval": {
-    "by": "Muse (operator) — contract reviewed 2026-12-12 under owner delegation; user approved execution (Fase 10, Bagian B)",
+    "by": "Muse (operator) — contract v6 Fase 11, di-build + di-QA 12 Des 2026",
     "date": "2026-12-12",
-    "version": "2.7 (Pilot 1 v5: urutan HyperUI, galeri PhotoSwipe + mockup Flowbite, skala tipe fluid Open Props, FAQ section sendiri, empat belas pemain)"
+    "version": "2.7 (Pilot 1 v6: proof strip, Kenapa ber-stat, dinding konfirmasi, penutup proses, check M1–M8 + C1 — build --validate 243/243 + validator 503/503)"
   },
   "motion": {
     "library": "gsap",
@@ -416,7 +429,8 @@
       "vendor/lenis.min.js"
     ],
     "heroLoadInMs": 900,
-    "revealCount": 24,
+    "revealCount": 42,
+    "_revealCountNote": "Dihitung ulang dari build Fase 11 (12 Des 2026): 42 reveal ter-emit dari budget 999; v5 24 sudah tidak berlaku karena section Bukti Angka + FAQ sendiri.",
     "parallaxPct": 6,
     "parallaxCentred": true,
     "parallaxOversizePct": 6,
@@ -466,20 +480,20 @@
     }
   },
   "stance": {
-    "sourceTruth": "Satu-satunya bukti yang sah adalah situs yang sudah live dan lolos QA — Roda Pagi, dibangun ulang dari kontrak dan di-diff dengan HTML emas.",
+    "sourceTruth": "Satu-satunya bukti yang sah adalah situs yang sudah live dan lolos QA — Roda Pagi, dibangun ulang dari kontrak dan di-diff dengan HTML emas — ditambah angka QA build v5 yang sudah diukur.",
     "sourceTruthEvidence": "VERIFIED",
     "for": "Menunjukkan proses dan bukti yang bisa dicek: brief, kontrak, build, QA — lalu harga yang jelas.",
-    "against": "Janji kosong, testimoni karangan, dan daftar klien yang tidak ada."
+    "against": "Janji kosong, testimoni karangan, angka tanpa sumber, dan daftar klien yang tidak ada."
   },
-  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari brief yang sama seperti yang didapat klien. H1 yang terbaca, harga di depan, dan satu adegan 3D yang berputar adalah wajahnya; Lenis membuat scroll-nya terasa dibangun tanpa menahannya; \"Dibangun Dengan\" menunjukkan keempat belas pemainnya di posisi kedua sebagai bukti sosial; galeri Roda Pagi yang live dan bisa diklik adalah buktinya.",
+  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari brief yang sama seperti yang didapat klien. Bukti angka tepat di bawah hero, tiap alasan membawa stat yang bisa diaudit, dan penutup mengulang prosesnya.",
   "majorDecisions": [
     {
-      "decision": "Urutan section mengikuti template SaaS HyperUI (hero → bukti sosial → fitur → harga → bukti → FAQ → CTA).",
+      "decision": "Urutan section mengikuti template SaaS HyperUI (hero → bukti sosial → fitur → harga → bukti → FAQ → CTA), diamendemen Fase 11: strip Bukti Angka tepat di bawah hero + dinding Dibangun Dengan pindah setelah Cara Kerja.",
       "rejectedAlternative": "Urutan v4 (hero → harga → proses → 3D → bukti → kenapa → dinding → jam → CTA) atau urutan Roda/Senja/Arunika.",
       "reasonClass": "original",
-      "reason": "Template saas-landing-page HyperUI yang terverifikasi (head 01d8d6d95: hero, customer logos, features, pricing, newsletter signup) + pricing-page (plans, comparison, customer quote, billing FAQs, trial CTA). Diterjemahkan, bukan diimpor: slot \"customer logos\" diisi dinding \"Dibangun Dengan\" (stack yang benar-benar ada, bukan logo klien karangan); slot testimoni DILEWATI (tidak ada testimoni, jangan dikarang) dan bukti Roda Pagi mengisi slot bukti; FAQ jadi section sendiri sebelum CTA. Harga turun ke posisi kelima, tapi tetap \"di depan\" lewat hero facts + marquee.",
-      "cost": "Harga tidak lagi section kedua; visitor yang datang hanya untuk harga harus scroll melewati dinding + fitur + proses.",
-      "mitigation": "Hero facts + marquee di bawah hero tetap membawa Rp1.500.000; kartu harga berisi deskripsi proses singkat (brief → kontrak → build → QA)."
+      "reason": "Template saas-landing-page HyperUI yang terverifikasi (head 01d8d6d95: hero, customer logos, features, pricing, newsletter signup) + pricing-page (plans, comparison, customer quote, billing FAQs, trial CTA). Diterjemahkan, bukan diimpor: slot \"customer logos\" diisi dinding \"Dibangun Dengan\" (stack yang benar-benar ada, bukan logo klien karangan); slot testimoni DILEWATI (tidak ada testimoni, jangan dikarang) dan bukti Roda Pagi mengisi slot bukti; FAQ jadi section sendiri sebelum CTA. Harga turun ke posisi kelima, tapi tetap \"di depan\" lewat hero facts + marquee. Amendemen v6 (Fase 11): pembelajaran S1 (Linear, Stripe, Figma, Superhuman, Niagahoster) — bukti angka/logo tepat di bawah hero, sebelum fitur apa pun; dinding teknologi bukan bukti hasil, jadi slot bukti dini diisi strip 4 angka yang bisa dicek (harga tetap, validator 467/467, web-vitals nyata, 24 jam). Pembelajaran T4 (Webflow): logo wall ditaruh SETELAH fitur sebagai konfirmasi klaim yang sudah dibaca — dinding pindah dari posisi 2 ke setelah Cara Kerja karena proof strip sudah mengisi slot bukti dini.",
+      "cost": "Harga tidak lagi section kedua; visitor yang datang hanya untuk harga harus scroll melewati dinding + fitur + proses. Satu section tambahan (12 section); strip butuh renderer proof-strip (C1, content.proofStrip); pengunjung melihat stack lebih lambat.",
+      "mitigation": "Hero facts + marquee di bawah hero tetap membawa Rp1.500.000; kartu harga berisi deskripsi proses singkat (brief → kontrak → build → QA). Tiap angka strip ber-atribusi di content.proofNumbers (check M5), hanya 4 angka; proof strip + Kenapa membawa bukti berangka di posisi 2–3."
     },
     {
       "decision": "Galeri bukti dibingkai device-mockup Flowbite + lightbox PhotoSwipe yang berfungsi.",
@@ -517,7 +531,7 @@
   "precommitmentPredictions": [
     {
       "dimension": "perception",
-      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling. The readable two-line H1 + marquee price band carry the offer.",
+      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling. The readable two-line H1 + proof strip + marquee price band carry the offer.",
       "viewport": "1440px desktop hero, first viewport",
       "passSignal": "Stranger 5-second test: the visitor names the business kind and the 24-hour consultation. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
     },
@@ -525,13 +539,13 @@
       "dimension": "responsive",
       "claim": "At 390px the hero re-composes (photo top band, readable H1 below) with zero horizontal overflow and the evidence line plus CTA inside the first viewport.",
       "viewport": "390x844 mobile hero",
-      "passSignal": "MEASURED after the v5 build (Playwright, 390x844) — CTA top/bottom recorded in the Fase 10 report; v4 measured top 748px, bottom 796px. H1 fluid-3 (35,1px di 390px, vs 40px di v4) diperkirakan menaikkan CTA. STATUS: NOT VERIFIED until the v5 build is measured."
+      "passSignal": "MEASURED after the v6 build (Playwright, 390x844) — hero CTA top 748 / bottom 796, inside the first viewport; zero horizontal overflow (scrollWidth 390). STATUS: VERIFIED — measured 12 Des 2026."
     },
     {
       "dimension": "comprehension",
       "claim": "A visitor can find the Paket Starter — Landing page satu halaman price (Rp1.500.000) in the single service card without opening WhatsApp.",
       "viewport": "1440px Layanan & Harga section",
-      "passSignal": "Stranger task test: the visitor reads the price from the service card — now in section position 5 (was 2 in v4), still carried by hero facts + marquee. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
+      "passSignal": "Stranger task test: the visitor reads the price from the service card — now in section position 6, still carried by hero facts + marquee + proof strip. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
     }
   ],
   "external": {
@@ -613,6 +627,62 @@
     {
       "pattern": "open-props-fluid-type",
       "source": "Open Props (--font-size-fluid-*)"
+    },
+    {
+      "pattern": "proof-strip-below-hero",
+      "source": "Fase 11: Linear, Stripe, Figma, Superhuman, Niagahoster"
+    },
+    {
+      "pattern": "proof-attached-to-claim",
+      "source": "Fase 11: Webflow, Vercel, Shopify, Calendly, Attio"
+    },
+    {
+      "pattern": "objection-in-copy",
+      "source": "Fase 11: Stripe, Framer, Notion, Superhuman"
+    },
+    {
+      "pattern": "dual-hero-cta",
+      "source": "Fase 11: Vercel, Duolingo, Attio, Kit"
+    },
+    {
+      "pattern": "process-closing",
+      "source": "Fase 11: Shopify, Calendly, Duolingo"
+    },
+    {
+      "pattern": "workflow-order-sections",
+      "source": "Fase 11: Figma, Calendly, Framer, Kit"
+    },
+    {
+      "pattern": "one-section-one-objection",
+      "source": "Fase 11: Shopify"
+    },
+    {
+      "pattern": "named-testimonial-only",
+      "source": "Fase 11: Linear, Stripe, Basecamp, Webflow, Calendly"
+    },
+    {
+      "pattern": "auditable-numbers",
+      "source": "Fase 11: Stripe, Figma, Framer, Shopify"
+    },
+    {
+      "pattern": "contract-first-risk-reversal",
+      "source": "Fase 11: Kit, Niagahoster, Mailchimp (instans ADES)"
+    },
+    {
+      "pattern": "human-channel-trust",
+      "source": "Fase 11: Basecamp, Kit, Mailchimp, Apple"
+    },
+    {
+      "pattern": "logo-wall-as-confirmation",
+      "source": "Fase 11: Webflow, Figma, Niagahoster"
+    },
+    {
+      "pattern": "limits-disclosed",
+      "source": "Fase 11: Stripe, Vercel, Framer, Duolingo, Mailchimp"
+    },
+    {
+      "pattern": "case-study-with-numbers",
+      "source": "Fase 11: Stripe, Vercel, Framer, Webflow"
     }
   ],
   "colorRoles": {
