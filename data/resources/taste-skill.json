@@ -36,5 +36,9 @@
   },
   "category": "Arah desain (art direction)",
   "champion": true,
-  "championReason": "satu-satunya yang benar-benar dipakai sebagai input art-direction ADES; frontend-design (Anthropic) + web-design-guidelines (Vercel) cadangan resmi"
+  "championReason": "satu-satunya yang benar-benar dipakai sebagai input art-direction ADES; frontend-design (Anthropic) + web-design-guidelines (Vercel) cadangan resmi",
+  "lever": "arah-desain",
+  "role": "advisor",
+  "leverEvidence": "Workflow Step 3 process: direction spec + art-direction contract (8 slot); tidak ada emit ke HTML (grep: tidak ada fungsi render yang memakainya).",
+  "roleReason": "Satu-satunya yang benar-benar dipakai sebagai input art-direction ADES; memandu arah visual lewat kontrak, bukan kode render."
 }
