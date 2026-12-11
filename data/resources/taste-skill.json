@@ -1,0 +1,18 @@
+{
+  "name": "taste-skill",
+  "displayName": "TasteSkill",
+  "repo": "Leonxlnx/taste-skill",
+  "url": "https://github.com/Leonxlnx/taste-skill",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/Leonxlnx/taste-skill/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "pattern",
+  "use": "Art Direction — art direction anti-template: satu-dua momen khas per halaman yang diambil dari subjeknya — strip marquee amber khas tiang barber dan panel angka besar pada bagian proses — bukan dekorasi generik.",
+  "arunikaState": "pola dipakai",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": ""
+}
