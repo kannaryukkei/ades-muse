@@ -35,5 +35,9 @@
     "verdictReason": "Dormant since 2024-09-02 (>2 years, zero releases) — not credible as a champion; the one stat-pill pattern already vendored in the compiler survives as copied code, not as a live dependency."
   },
   "category": null,
-  "champion": false
+  "champion": false,
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "REJECTED Fase 8: dorman sejak 2024-09-02 (>2 tahun tanpa komit/rilis). Stat pill yang pernah diambil SUDAH ter-vendor sebagai kode di compiler — penolakan tidak merusak build.",
+  "roleReason": "REJECTED — jangan deklarasikan lagi. Bukan pemain/cadangan/penasihat aktif; dicatat hanya agar tidak dipakai ulang."
 }
