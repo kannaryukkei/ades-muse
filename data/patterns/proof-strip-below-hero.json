@@ -1,0 +1,14 @@
+{
+  "name": "proof-strip-below-hero",
+  "what": "Bukti angka langsung di bawah hero, sebelum fitur apa pun.",
+  "sourceSite": "Linear (linear.app), Stripe (stripe.com), Figma (figma.com), Superhuman (superhuman.com), Niagahoster (niagahoster.co.id) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Satu strip angka/logo tepat setelah hero memberi skala sebelum fitur dijelaskan: Linear 'Powering more than 50,000 companies'; Stripe $1,9T volume 2025; Figma logo-strip; Superhuman logo-strip; Niagahoster logo 6 media. Bukti datang cepat, bukan ditunda ke akhir.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Saat halaman menjual ke audiens yang belum mengenal brand — bukti harus mendahului argumen fitur.",
+  "whenNotToUse": "Jangan isi strip dengan angka yang tidak bisa dicek (tanpa sumber/tanggal); jangan menaruh logo klien yang tidak ada.",
+  "requiresResources": []
+}
