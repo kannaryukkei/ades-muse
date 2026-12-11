@@ -320,6 +320,31 @@ carries `patternObservations`:
 Default mode (no `--render`) is unchanged: evidence + interpretation
 (`NOT_PERFORMED` by the script) + empty `designImplications`.
 
+## Fase 4B — desktop-1920 verification (11 Des 2026)
+
+14 records were promoted with status `VERIFIED — rendered desktop 1920px, 11 Des 2026; mobile 390 pending`:
+`heritage-story-plus-live-stock-row`, `location-menu-ledger`, `photo-first-quote-form`,
+`three-tier-service-cards-plus-ala-carte`, `press-quote-wall-six-angles`, `gift-finder-by-recipient`,
+`named-product-personas-plus-expert-consult`, `delivery-promise-trio-plus-size-ladder`,
+`named-suite-rate-table`, `story-first-location-page-with-faq`, `room-chooser-by-traveller-type`,
+`welcome-line-plus-location-count-row`, `quote-statement-plus-category-tiles`,
+`multi-location-row-plus-origin-story`.
+
+Their sources were rendered live in a browser at desktop 1920x959 on 11 Des 2026 (browser-task
+`e096f905`; screenshots in the task snapshots). Counts were verified against the live DOM where the
+run recorded them (Dishoom FAQ 11, Oasi FAQ 13, Patch grower counts in both sections, Smithfield
+$165 vs $169) and otherwise re-verified by text fetch (Fase 4A) plus render confirmation. This is a
+deliberate, labelled PARTIAL verification: the 1440 + 390 renders required by the rule above are
+still owed — `renders.1440` points to an owed `-1920.png` path and `renders.390` is NOT CAPTURED;
+the run's screenshots are binary and pending upload to `data/patterns/renders/`. Mobile 390 and
+1440 renders remain owed before these records count as fully verified.
+
+NOT promoted in this run: Campfire Cycling (Wordfence 503), Angry Catfish (timeout), Estéban
+(Cloudflare hard block), Château Le Tour (DNS not found) — 4 failed, no substitutes. The
+Dellarocco's and Bohemia snapshots captured the WRONG domains (a landscape-design company in
+Middleboro, MA, and a bar in Kassel, Germany) and are NOT evidence for the intended sites —
+no records were created from them.
+
 ## Gaps — what is NOT in this library (honest list)
 
 Closed 2026-12-03: the motion-pattern gap — the 8 v2.5 motion patterns now exist, each measured by recorded interaction (see § Motion measurement). What remains NOT VERIFIED in motion: Lenis on a real touch device (this VM has no touch input — the disable path is code-only), and any motion pattern mined from a live reference site (the demo is a fixture, not a reference site).
