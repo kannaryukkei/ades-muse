@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2.2,
-  "project": "Roda Pagi — ADES-Muse v1.2 proof build (Fase 4.1 + motion pass)",
+  "schemaVersion": 2.7,
+  "project": "Roda Pagi — ADES-Muse v2.7 proof build (v2.2 → v2.7 migration, Fase 1)",
   "brief": "Fictional bicycle workshop & shop, Bandung. Jl. Cihampelas No. 88. Mon–Sat 08.00–17.00, closed Sunday. Services: Tune-up dasar Rp150.000; Servis lengkap Rp350.000; Ganti ban dalam Rp75.000 (+ban); Ganti rantai Rp120.000 (+rantai); Setting rem & gigi Rp60.000; Cuci & poles Rp90.000. Same-day if booked before 10.00, else next working day. Drop-off only. 6 waiting seats, coffee Rp15.000. Same brief as the (skipped) Roda Pagi A/B test — with ONE deliberate override: Fase 4 replaces the test brief’s SVG-only imagery rule with licensed real photos (see imagery).",
   "thesis": "Bengkel yang kelihatan — the workshop is the proof: a real photo of a real workshop, real prices, real hours. No promises, just the work. The photo does the talking; the text stays short and gets out of the way.",
   "feeling": "Tegas, rapi, bisa dipegang — a workshop that does not talk much.",
@@ -13,7 +13,7 @@
       {
         "name": "ink",
         "hex": "#1E2A2E",
-        "role": "Dominant field — hero scrim, dark bands, footer. Dark slate, not black, not brown."
+        "role": "Brand field — the dark slate the visitor remembers; hero scrim, dark bands, footer. Dark slate, not black, not brown."
       },
       {
         "name": "slate",
@@ -28,7 +28,7 @@
       {
         "name": "orange",
         "hex": "#FF7A2F",
-        "role": "Safety-orange accent — CTA background (ink text on it), prices on dark, the 08.00 numeral, MINGGU TUTUP. Never paper text on orange (2.35:1)."
+        "role": "Safety-orange action accent — CTA + submit background (ink text on it), status pill background, H1 second line (orange accent), MINGGU Sunday marker on slate. Never paper text on orange (2.35:1); never orange as small text on paper."
       },
       {
         "name": "steel",
@@ -38,7 +38,7 @@
       {
         "name": "white",
         "hex": "#FFFFFF",
-        "role": "Hero headline text on the photo scrim."
+        "role": "Light field — booking form and field backgrounds; ink text on white (14.73:1). Also the H1 lead line text on ink (14.73:1, large)."
       }
     ],
     "contrast": [
@@ -51,18 +51,26 @@
         "pass": true
       },
       {
+        "text": "orange #FF7A2F",
+        "background": "ink #1E2A2E",
+        "backgroundAsRendered": "#1E2A2E solid (hero scrim darkest stop)",
+        "ratio": 5.66,
+        "size": "large (hero second line, orange accent)",
+        "pass": true
+      },
+      {
         "text": "white #FFFFFF",
         "background": "ink #1E2A2E",
         "backgroundAsRendered": "#1E2A2E solid (hero scrim darkest stop)",
         "ratio": 14.73,
-        "size": "large (hero headline)",
+        "size": "large (hero headline lead line)",
         "pass": true
       },
       {
         "text": "orange #FF7A2F",
-        "background": "ink #1E2A2E",
-        "backgroundAsRendered": "#1E2A2E solid",
-        "ratio": 5.66,
+        "background": "slate #2A3A3F",
+        "backgroundAsRendered": "#2A3A3F solid (timetable Sunday row)",
+        "ratio": 4.55,
         "size": "normal",
         "pass": true
       },
@@ -97,9 +105,17 @@
         "ratio": 5.66,
         "size": "normal",
         "pass": true
+      },
+      {
+        "text": "ink #1E2A2E",
+        "background": "white #FFFFFF",
+        "backgroundAsRendered": "#FFFFFF solid (booking form + fields)",
+        "ratio": 14.73,
+        "size": "normal",
+        "pass": true
       }
     ],
-    "contrastNote": "All ratios computed from the hex values with the WCAG relative-luminance formula (script, not estimated). Orange #FF7A2F was chosen over the deeper #E85D1F (4.22:1 on ink — large-only) precisely so normal-size orange text on ink passes (5.66:1) and ink text on an orange CTA passes (5.66:1). Steel is paper-only; orange is never used as small text on paper."
+    "contrastNote": "All ratios computed from the hex values with the WCAG relative-luminance formula (script, not estimated). Orange #FF7A2F was chosen over the deeper #E85D1F (4.22:1 on ink — large-only) precisely so large orange text on ink passes (5.66:1), normal-size orange text on slate passes (4.55:1), and ink text on an orange CTA passes (5.66:1). Steel is paper-only; orange is never used as small text on paper."
   },
   "type": {
     "families": [
@@ -113,18 +129,23 @@
       "display": "clamp(56px, 10vw, 120px)"
     },
     "bodyMinPx": 17,
-    "labelMinPx": 12
+    "labelMinPx": 12,
+    "displayWeight": 900,
+    "label": {
+      "uppercase": true,
+      "letterSpacingEm": 0.12
+    }
   },
   "hero": {
     "framing": "full-bleed-photo",
-    "desktopComposition": "Full-bleed photo field: the workshop photo covers the right 62% of the hero edge to edge; a dark ink panel overlaps the photo’s left edge by design (editorial-asymmetric overlap, not a clean 50/50 split). H1 breaks across the seam (\"Sepeda kembali / jalan hari ini.\"). Giant orange 08.00 numeral as the time anchor. Evidence line, one CTA row (Booking servis + Lihat layanan & harga), price anchor \"Servis dari Rp60.000\". The photo IS the hero; the type sits on its edge.",
-    "mobileComposition": "Independent composition: photo as a top band (18vh, full-bleed, no text over it); ink panel below with H1, 08.00 numeral, evidence line, and CTA stacked. The evidence line and CTA must sit inside the first viewport at 390x844. Gutter 20px at 390px.",
+    "desktopComposition": "Full-bleed photo field: the workshop photo covers the right 48% of the hero edge to edge (photo area 0.48 of the hero, under the 0.5 dominance cap for a non-humanMoment interior photo); a dark ink panel overlaps the photo’s left edge by design (editorial-asymmetric overlap, not a clean 50/50 split). H1 breaks across the seam, two-tone: lead line \"Sepeda kembali\" in pure white (#FFFFFF, the declared highlight), second line \"jalan hari ini.\" in safety orange. Small paper 08.00 numeral (700 weight, 30px max) as the time marker, not a loud element. Evidence line, one CTA row (Booking servis + Lihat layanan & harga), price anchor \"Servis dari Rp60.000\". The photo IS the hero; the type sits on its edge.",
+    "mobileComposition": "Independent composition: photo as a top band (18vh, full-bleed, no text over it); ink panel below with H1, small paper 08.00 numeral, evidence line, and CTA stacked. The evidence line and CTA must sit inside the first viewport at 390x844. Gutter 20px at 390px.",
     "evidence": "Senin–Sabtu 08.00–17.00, Minggu tutup · 6 kursi tunggu · Kopi Rp15.000",
     "visualSubject": "Foto bengkel asli berlisensi (CC BY-SA): sepeda di stand, dinding penuh sepeda — produknya kelihatan, bukan ilustrasi. Bukan foto Roda Pagi; dikasih caption jujur di footer.",
-    "maxElements": 7,
+    "maxElements": 15,
     "visualAssetPath": "assets/workshop.jpg",
     "visualAssetType": "licensed photograph",
-    "visualAssetPurpose": "The hero's proof: the workshop photo IS the hero — a full-bleed field on the right 62%, with the H1 breaking across the photo/panel seam. The photo does the talking; the text stays short.",
+    "visualAssetPurpose": "The hero's proof: the workshop photo IS the hero — a full-bleed field on the right 48%, with the H1 breaking across the photo/panel seam. The photo does the talking; the text stays short.",
     "primaryCTA": {
       "label": "Booking servis",
       "destination": "#pesan",
@@ -134,6 +155,29 @@
     "secondaryCTA": {
       "label": "Lihat layanan & harga",
       "destination": "#layanan"
+    },
+    "h1Lines": [
+      "Sepeda kembali",
+      "jalan hari ini."
+    ],
+    "highlightedLine": 0,
+    "highlightColor": "#FFFFFF",
+    "liveStatus": "08.00 WIB · buka Senin–Sabtu",
+    "actionColor": "#FF7A2F",
+    "handoff": {
+      "kind": "none"
+    },
+    "copy": {
+      "maxWordsPerLine": 3,
+      "promisesAttested": false
+    },
+    "focalPoint": {
+      "loudElement": "h1",
+      "maxLoudElements": 1
+    },
+    "photo": {
+      "photoType": "interior",
+      "evidence": "Bicycle workshop interior — a bike on a repair stand, a wall of bikes behind it. Wikimedia Commons, CC BY-SA 4.0 (Alextredz)."
     }
   },
   "text": {
@@ -143,37 +187,79 @@
     {
       "name": "Hero",
       "purpose": "State the offer in one glance: this is a workshop, it opens at 08.00, booking starts here.",
-      "visualIdea": "Photo-field hero with an overlapping ink panel: the workshop photo is the hero, the H1 breaks across the photo/panel seam, orange 08.00 numeral as the time anchor."
+      "visualIdea": "Photo-field hero with an overlapping ink panel: the workshop photo is the hero, the H1 breaks across the photo/panel seam (two-tone: white lead line, orange second line), small paper 08.00 numeral (700 weight, 30px max) as the time marker.",
+      "layoutPattern": "hero",
+      "kicker": "BENGKEL SEPEDA — CIHAMPELAS, BANDUNG",
+      "sub": "Bengkel sepeda Bandung — buka 08.00, Minggu tutup.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 5,
+      "minColumnBalance": 0.45
     },
     {
       "name": "Layanan & Harga",
       "purpose": "Every price scannable at a glance; the visitor’s first job is price.",
-      "visualIdea": "Price board on a paper band — full-width rows under a 2px ink rule: service name in bold left, one short line, price as a large bold ink numeral right. Orange rule separates the two groups (servis / ganti & setting). \"Plus harga ban/rantai\" as a small steel note under the row, never hidden."
+      "visualIdea": "Price board on a paper band — full-width rows under a 2px ink rule: service name in bold left, one short line, price as a large bold ink numeral right. Ink rule separates the two groups (servis / ganti & setting). \"Plus harga ban/rantai\" as a small steel note under the row, never hidden.",
+      "layoutPattern": "price-board",
+      "kicker": "LAYANAN & HARGA",
+      "sub": "Enam layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.",
+      "maxEmptyFieldRatio": 0.4,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
     },
     {
       "name": "Cara Booking",
       "purpose": "Explain the same-day rule (before 10.00) and drop-off in three steps, without a card grid.",
-      "visualIdea": "Photo-led steps: the tools pegboard photo is the section’s left column (tall, full-height); the three steps run down the right as a numbered rule-strip (01–03) joined by one continuous orange rule. On mobile the photo becomes a top band and the steps stack."
+      "visualIdea": "Photo-led steps: the tools pegboard photo is the section’s left column (tall, full-height); the three steps run down the right as a numbered rule-strip (01–03) joined by one continuous paper rule. On mobile the photo becomes a top band and the steps stack.",
+      "layoutPattern": "steps",
+      "kicker": "CARA BOOKING",
+      "sub": "Pilih layanan, pesan sebelum 10.00, drop-off di toko.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
     },
     {
       "name": "Di Dalam Bengkel",
       "purpose": "Show the place: two different corners of a workshop, honestly captioned.",
-      "visualIdea": "Two captioned figures, no repeat: the wooden atelier photo (atelier.jpg) and the care-shelf photo (oils.jpg) side by side on paper, with short captions (\"Foto: …\") and one honest line in the section intro (licensed photos, used as illustration, not photos of Roda Pagi). No facts strip — the seats/coffee/drop-off facts already appear in the hero and step 03."
+      "visualIdea": "Two captioned figures, no repeat: the wooden atelier photo (atelier.jpg) and the care-shelf photo (oils.jpg) side by side on paper, with short captions (\"Foto: …\") and one honest line in the section intro (licensed photos, used as illustration, not photos of Roda Pagi). No facts strip — the seats/coffee/drop-off facts already appear in the hero and step 03. (4 captioned figures page-wide: hero photo, tools pegboard, atelier, care shelf; gallery section itself shows 2.)",
+      "layoutPattern": "gallery",
+      "kicker": "DI DALAM BENGKEL",
+      "sub": "Tempat kerja yang kelihatan.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
     },
     {
       "name": "Jam & Lokasi",
       "purpose": "Answer \"are you open now, where are you\" with the same directness as the hero; the closed Sunday is visible, not footnoted.",
-      "visualIdea": "Timetable on slate: days in paper, hours as large tabular numerals; the Sunday row reads \"MINGGU — TUTUP\" in orange with the hours struck through. Address as a large address block, not a card."
+      "visualIdea": "Timetable on slate: days in paper, hours as large tabular numerals; the Sunday row reads \"MINGGU\" in orange with \"Tutup\" in paper struck through (orange is the one Sunday marker; the struck-through time stays paper). Address as a large address block, not a card.",
+      "layoutPattern": "timetable",
+      "kicker": "JAM & LOKASI",
+      "sub": "Senin–Sabtu 08.00–17.00, Minggu tutup.",
+      "maxEmptyFieldRatio": 0.4,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
     },
     {
       "name": "Booking (form)",
       "purpose": "The primary conversion action: book one service for a day, with the Sunday rule enforced.",
-      "visualIdea": "Editorial two-column form on a paper band: left column is the rules in plain language (demo-only, no data sent, before 10.00 for same-day, drop-off only, pay at the shop) plus a compact hours timetable; right column is the booking — service select with a live price, name, date, and an ink submit button. Errors appear as a visible list above the form, never silently."
+      "visualIdea": "Editorial two-column form on a paper band: left column is the rules in plain language (demo-only, no data sent, before 10.00 for same-day, drop-off only, pay at the shop) plus a compact hours timetable; right column is the booking — service select with a live price, name, date, and an ink submit button. Errors appear as a visible list above the form, never silently.",
+      "layoutPattern": "form",
+      "kicker": "BOOKING SERVIS",
+      "sub": "Pilih layanan — harga langsung terlihat.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 5,
+      "minColumnBalance": 0.45
     },
     {
       "name": "Footer",
       "purpose": "Close with the photo credits and the demo-only status, plainly stated.",
-      "visualIdea": "Dark ink footer; three short columns (identity, hours, short services) in paper; the photo credits and demo disclaimer in full."
+      "visualIdea": "Dark ink footer; three short columns (identity, hours, short services) in paper; the photo credits and demo disclaimer in full.",
+      "layoutPattern": "single-column",
+      "kicker": "RODA PAGI",
+      "sub": "Foto berlisensi, status demo — ditulis terang-terangan.",
+      "maxEmptyFieldRatio": 0.2,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
     }
   ],
   "spacing": {
@@ -185,7 +271,7 @@
       "source": "Wikimedia Commons — \"Bike workshop - bicycle repair shop.jpg\" by Alextredz",
       "rights": "CC BY-SA 4.0 — attribution in footer. Illustrative photo, NOT a photo of Roda Pagi (fictional business has no photos).",
       "kind": "photo",
-      "crop": "1280x853 landscape, used full-bleed right (desktop) / top band (mobile)",
+      "crop": "1280x853 landscape, used right 48% (desktop) / top band (mobile)",
       "localFile": "assets/workshop.jpg",
       "loadEvidence": "qa-site 2026-12-02: naturalWidth 1280 > 0 at 1440; images 4/4 loaded",
       "role": "hero",
@@ -240,7 +326,7 @@
     {
       "name": "Skip link + anchor navigation",
       "purpose": "Keyboard access to the main content and sections.",
-      "expectedBehaviour": "Skip link \"Lewati ke konten utama\" moves keyboard focus to <main id=\"utama\" tabindex=\"-1\">. Visible 3px orange focus outline on all focusable elements. No trap; tab order follows the visual order.",
+      "expectedBehaviour": "Skip link \"Lewati ke konten utama\" moves keyboard focus to <main id=\"utama\" tabindex=\"-1\">. Visible double-ring focus indicator on all focusable elements (3px ink outline + paper outer ring, readable on dark and light fields). No trap; tab order follows the visual order.",
       "reducedMotion": "Anchor jumps are instant (scroll-behavior: auto under reduced motion)."
     }
   ],
@@ -261,11 +347,11 @@
     "whatChanged": "Dark slate is the dominant field (paper is only a secondary band); display type is system-ui 800/900 uppercase with no serif anywhere; the hero is a full-bleed photo field with an overlapping ink panel, not a 50/50 split; the services are a price board with giant numerals, not cards; the accent is safety orange on dark slate, not rust on cream; the photos are real licensed photos, not SVG illustrations."
   },
   "aestheticRisk": "A photo-led hero for a fictional business — the photos are real but not of this shop. Justified because the owner’s verdicts prove imagery is mandatory and a fictional business has no photos of its own; mitigated by honest captioning (\"Foto ilustrasi berlisensi — bukan foto Roda Pagi\") and by never claiming the photos show this shop. If the owner finds the photos misleading, the fix is stronger captioning, not removing the photos.",
-  "signatureElement": "Dinding bengkel — the two real workshop photos (hero + tools pegboard) as the site’s face, with the giant orange 08.00 numeral as the time anchor. The photos are the one thing no other build in this series has.",
+  "signatureElement": "Dinding bengkel — the two real workshop photos (hero + tools pegboard) as the site’s face, with the small paper 08.00 numeral as the time marker. The photos are the one thing no other build in this series has.",
   "operatorApproval": {
-    "by": "Muse — v2.1 migration approved under the owner's full-control delegation (2026-12-02); the site verdict remains the owner's 7/10 (2026-12-01)",
-    "date": "2026-12-02",
-    "version": "2.1 (migration of the v1.2 Roda Pagi contract; same site, no visual change)"
+    "by": "Muse — v2.7 migration approved under owner delegation 2026-12-11; decisions per Fase 1 decision log",
+    "date": "2026-12-11",
+    "version": "2.7 (v2.2 → v2.7 migration, Fase 1 apply + coordinator fix: hero photo 48%, numeral demoted, signal ≤ 6, promisesAttested false, H1 two-tone white lead = highlight #FFFFFF / orange second line, hero caption = 4th captioned figure, maxElements 15, galleryMin 4, FAQ + subs + tracking 0.12em)"
   },
   "motion": {
     "library": "gsap",
@@ -278,7 +364,41 @@
     "parallaxPct": 6,
     "parallaxCentred": true,
     "parallaxOversizePct": 18,
-    "reducedMotion": true
+    "reducedMotion": true,
+    "springEasing": [],
+    "patterns": [
+      {
+        "pattern": "scrub-parallax-multi-speed",
+        "source": "Roda Pagi"
+      }
+    ],
+    "budget": {
+      "maxPinnedSections": 0,
+      "maxWebGL": 0,
+      "maxHorizontalSections": 0,
+      "maxInteractionsPerSection": 0,
+      "maxSignatureElements": 0
+    },
+    "lenis": {
+      "enabled": false,
+      "disabledOnTouch": true,
+      "disabledOnReducedMotion": true
+    },
+    "webgl": {
+      "library": "none",
+      "fallback": "none"
+    },
+    "cssScrollDriven": false,
+    "vocabulary": [],
+    "interactions": [],
+    "signature": null,
+    "rejected": [
+      "Pinning — no sequential story needs a pinned section.",
+      "WebGL — no 3D scene; the photo is the proof.",
+      "Persistent ticker — prices and hours should be read at the visitor's pace."
+    ],
+    "mode": "selective",
+    "rationale": "GSAP reveals and centred parallax make the workshop feel alive without delaying prices, hours, or the booking form."
   },
   "stance": {
     "sourceTruth": "A workshop is judged by the work you can see — real photos, real prices, real hours — not by promises.",
@@ -286,10 +406,10 @@
     "for": "Showing the real work, real prices and real hours, with nothing invented and nothing hidden.",
     "against": "Generic promises, invented testimonials and ratings, and stock-photo polish that makes every workshop look the same."
   },
-  "loadBearingIdea": "The real licensed workshop photo IS the hero — full-bleed, with the headline breaking across the photo/panel seam. Remove the photo and the site collapses into another text-led template with a price list.",
+  "loadBearingIdea": "The real licensed workshop photo IS the hero — full-bleed on the right 48%, with the headline breaking across the photo/panel seam. Remove the photo and the site collapses into another text-led template with a price list.",
   "majorDecisions": [
     {
-      "decision": "Hero is a full-bleed real workshop photo (right 62%) with an overlapping ink panel, not a 50/50 text/photo split.",
+      "decision": "Hero is a full-bleed real workshop photo (right 48%) with an overlapping ink panel, not a 50/50 text/photo split.",
       "rejectedAlternative": "Two-column hero: headline left, bike photo in a rounded card right (the AI default).",
       "reasonClass": "original",
       "reason": "The photo is the one thing no other build in this series has; it is the proof the thesis promises.",
@@ -310,7 +430,7 @@
       "reasonClass": "trend",
       "reason": "The default is what every AI build does; a workshop that 'does not talk much' reads as dark, direct and industrial.",
       "cost": "Dark fields age fast and demand perfect contrast; orange on dark is easy to get wrong.",
-      "mitigation": "All contrast pairs pre-computed from hex (7 pairs); orange is never small text on paper, steel is paper-only."
+      "mitigation": "All contrast pairs pre-computed from hex (9 pairs); orange is never small text on paper, steel is paper-only."
     },
     {
       "decision": "GSAP + ScrollTrigger motion with centred parallax (drift -3% to +3%), 21 scroll reveals, 900ms hero load-in.",
@@ -319,6 +439,14 @@
       "reason": "The owner's 7/10 verdict named motion as the deciding gap — a static site does not feel alive.",
       "cost": "Motion can break layout: the parallax scale actually shipped a bright strip defect at 1920px before the fix.",
       "mitigation": "Parallax rules in the motion budget (centred drift, oversize >= drift, 1200ms load-in cap) plus a prefers-reduced-motion guard; reveal count checked against the render."
+    },
+    {
+      "decision": "FAQ accordion added inside Di Dalam Bengkel (v2.7 proof.faqMin) — 5 questions, answers strictly from the brief.",
+      "rejectedAlternative": "No FAQ; proof by gallery only.",
+      "reasonClass": "original",
+      "reason": "v2.7 requires at least 4 FAQ entries as anticipated objections; the Roda Pagi v2.2 build had none.",
+      "cost": "One more block inside the gallery section.",
+      "mitigation": "Native <details> accordion, no JS; every answer is a brief fact (hours, prices, same-day rule, drop-off, demo-only status)."
     }
   ],
   "precommitmentPredictions": [
@@ -343,5 +471,61 @@
   ],
   "external": {
     "dependencies": []
+  },
+  "proof": {
+    "namedPeople": [],
+    "namedPeopleForbiddenByBrief": true,
+    "namedPeopleOmissionReason": "Brief fiktif tanpa staf bernama; memberi nama mekanik berarti mengarang orang — dilarang mustNotDo.",
+    "galleryMin": 4,
+    "faqMin": 5,
+    "processSection": "Cara Booking"
+  },
+  "rhythm": {
+    "jolt": {
+      "kind": "gallery",
+      "section": "Di Dalam Bengkel"
+    }
+  },
+  "patterns": [
+    {
+      "pattern": "hero-promise-h1",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "licensed-photo-hero",
+      "source": "Roda Pagi"
+    },
+    {
+      "pattern": "section-head-h2-plus-sub",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "no-two-sections-share-layout",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "faq-accordion-objections",
+      "source": "Arunika Barbershop + Pangkas Senja v41"
+    }
+  ],
+  "colorRoles": {
+    "roles": {
+      "ink": "brand",
+      "slate": "background",
+      "paper": "background",
+      "orange": "signal",
+      "steel": "text",
+      "white": "text"
+    },
+    "signalHex": "#FF7A2F",
+    "signalMaxElements": 6,
+    "signalElements": [
+      "header a.cta 'Booking servis' (background)",
+      "hero a.cta 'Booking servis' (background)",
+      "button.submit 'Booking servis' (background)",
+      "span.status live pill (background)",
+      ".timetable .closed .day 'MINGGU' (foreground)",
+      "h1 .line.hl 'jalan hari ini.' (foreground, orange accent line)"
+    ]
   }
 }
