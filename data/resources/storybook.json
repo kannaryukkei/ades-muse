@@ -36,5 +36,9 @@
   },
   "category": "Katalog komponen",
   "champion": true,
-  "championReason": "skor 5, MIT, 91.964 bintang; satu-satunya di kategori — pattern-only, JANGAN jadi dependensi runtime"
+  "championReason": "skor 5, MIT, 91.964 bintang; satu-satunya di kategori — pattern-only, JANGAN jadi dependensi runtime",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Katalog/dokumentasi komponen Step 7 pattern; mendokumentasi komponen, bukan me-rendernya di halaman tamu.",
+  "roleReason": "Skor 5, MIT, 91.964 bintang; pattern-only, JANGAN jadi dependensi runtime."
 }
