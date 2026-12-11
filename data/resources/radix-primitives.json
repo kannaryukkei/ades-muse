@@ -40,5 +40,11 @@
   "lever": "komponen",
   "role": "reserve",
   "leverEvidence": "Pola basis a11y komponen interaktif (FAQ <details>, radio-grid); shadcn-ui dibangun di atasnya; tidak ada emit Radix sendiri.",
-  "roleReason": "Kalah dari shadcn-ui sebagai sistem lengkap; cadangan sebagai lapisan primitif bila shadcn diganti."
+  "roleReason": "Kalah dari shadcn-ui sebagai sistem lengkap; cadangan sebagai lapisan primitif bila shadcn diganti.",
+  "subLever": [
+    "komponen.forms"
+  ],
+  "subLeverReason": {
+    "komponen.forms": "CADANGAN — pola Radio Group dipakai ulang sebagai radio-grid native pada pilihan layanan/barber/jam; shadcn-ui dibangun di atas Radix."
+  }
 }
