@@ -1,6 +1,79 @@
 # ADES resource registry — `data/resources/` (Fase 6A + Fase 7A)
 
-**Built:** 2026-12-11 · **Status:** 40 records — 38 `verified`, 2 `pending`.
+**Built:** 2026-12-11 · **Updated (Fase 8):** 2026-12-11 · **Status:** 68 records — 59 `verified`, 8 `pending`, 1 `rejected`.
+
+## Fase 8 audit + champions (2026-12-11)
+
+Audit ulang menyeluruh 11 Des 2026 (8 batch, tiap record diverifikasi dari
+sumber: GitHub API /repos, /commits, /releases, /license + file LICENSE
+mentah). Scope: 40 record registry lama + 36 nama tambahan dari user = 76
+baris audit. **0 NOT FOUND** dari 36 nama tambahan (playwright-cli TERBUKTI
+repo mandiri, bukan varian playwright). **8 duplikat** dengan registry lama
+(browser-use, ui-ux-pro-max, impeccable, humanizer, security-audit →
+cloudflare-security-audit-skill, differential-review → trailofbits-skills,
+grill-me, systematic-debugging → superpowers) — tidak dibuatkan record baru.
+Total unik: **68 record — 59 `verified`, 8 `pending`, 1 `rejected`**.
+
+Pending (8): caveman, humanizer (lama) + remotion-best-practices,
+youtube-thumbnail, design-md, security-best-practices, skill-scanner,
+vercel-react-best-practices (baru). Rejected (1): uiverse-galaxy — dorman
+sejak 2024-09-02 (>2 tahun tanpa komit/rilis); stat pill yang pernah diambil
+darinya sudah ter-vendor sebagai kode di compiler, jadi penolakan ini tidak
+merusak build. Tiap record membawa objek `audit` (verdict, skor kredibilitas,
+komit/rilis terakhir, bintang, bukti lisensi, alasan verdict) + `category` +
+`champion`/`championReason` atau `backupFor`.
+
+### Peta kategori → juara → cadangan (37 kategori + 1 kosong)
+
+| # | Kategori | Juara | Cadangan | Alasan pemilihan |
+|---|---|---|---|---|
+| 1 | Animasi runtime | `gsap` | `onlook` | gsap satu-satunya runtime animasi yang benar-benar di-vendor; motion hanya pola React |
+| 2 | Animasi scroll pin/scrub | `scrolltrigger` | `onlook` | satu-satunya runtime pin/scrub situs statis (43.380 B); scroll-craft hanya pola |
+| 3 | Smooth scroll | `lenis` | — | skor 5, MIT, 13 KB, nol dependensi; satu-satunya di kategori |
+| 4 | Ikon | `lucide` | `onlook` | skor 5, ISC terverifikasi dari file LICENSE, rilis 1.90.0 11 Des; Tabler cadangan (MIT, 6.500+ ikon, sama aktif) — satu set ikon per proyek |
+| 5 | Font | `google-fonts` | — | skor 5, OFL-1.1 per keluarga; satu-satunya sumber font |
+| 6 | Sistem komponen (pola) | `shadcn-ui` | `onlook` | paling matang/aktif (130.498 bintang, rilis 4.24.1 4 Des); dibangun di atas Radix — Radix cadangan sebagai lapisan primitif; daisyui cadangan token; react-bits skor 3 + Commons Clause (jangan salin verbatim) |
+| 7 | Efek komponen | `magic-ui` | — | pola marquee/border-beam sudah dirender compiler sebagai CSS murni; satu-satunya di kategori |
+| 8 | Prinsip gerak | `emilkowalski-skills` | — | skor 5, MIT, prinsip micro-interaction tanpa dependensi runtime; satu-satunya di kategori |
+| 9 | 3D/WebGL | `threejs` | `onlook` | aktif (r187 30 Okt 2026), 120.892 bintang, MIT; OGL cadangan tapi nyaris mati suri (komit terakhir Apr 2025, skor 3) — renderer compiler untuk keduanya BELUM ADA, ini gap |
+| 10 | Arah desain (art direction) | `taste-skill` | `onlook` | satu-satunya yang benar-benar dipakai sebagai input art-direction ADES; frontend-design (Anthropic) + web-design-guidelines (Vercel) cadangan resmi |
+| 11 | Pola & token UX | `ui-ux-pro-max-skill` | — | satu-satunya sumber pola/token UX (meter kelengkapan, target sentuh 44px); sudah dipakai di Arunika |
+| 12 | Sistem desain brand (referensi) | `awesome-design-md` | — | 130+ DESIGN.md brand, MIT, aktif; satu-satunya di kategori |
+| 13 | Copywriting | `copywriting` | — | skill coreyhaines31/marketingskills, MIT, aktif; satu-satunya skill copywriting bernama persis |
+| 14 | Strategi konten | `content-strategy` | — | satu-satunya di kategori; repo sama dengan copywriting |
+| 15 | SEO | `seo-audit` | `onlook` | seo-audit = audit (pas dengan QA ADES); ai-seo cadangan (generasi, bukan audit) — satu juara, bukan dua |
+| 16 | Hook media sosial | `hook-generator` | — | satu-satunya di kategori; skor 3 (repo kecil 4.919 bintang) — juara terlemah, pantau |
+| 17 | Infografik | `baoyu-infographic` | — | satu-satunya di kategori; staticSiteFit false (output raster) — dipakai sebagai proses aset, bukan runtime |
+| 18 | Audit rasa/desain | `impeccable` | `onlook` | skor 5, paling aktif (komit+rilis 11 Des), 125.342 bintang; hallmark = pass 2, unslop = redline pasca-render — keduanya cadangan, bukan juara kedua |
+| 19 | Anti-slop copy | `cc-polymath` | `onlook` | satu-satunya verified di kategori; skor 3, sunyi sejak Feb 2026 — juara dengan catatan, humanizer tetap pending (provenance video tak terbukti) |
+| 20 | Wawancara kritik | `grill-me` | — | satu-satunya di kategori; planned/belum pernah jalan di ADES — juara yang belum dieksekusi |
+| 21 | Aksesibilitas | `axe-core` | — | skor 5, MPL-2.0, standar a11y; satu-satunya di kategori |
+| 22 | Standar performa | `lighthouse` | — | skor 5, repo Google, Apache-2.0; satu-satunya di kategori — BELUM pernah dieksekusi di repo, gap ADES |
+| 23 | Keamanan | `cloudflare-security-audit-skill` | `onlook` | skor 5, repo resmi Cloudflare; trailofbits (CC BY-SA, atribusi) + security-and-hardening (pandu tulis aman) cadangan dengan peran berbeda |
+| 24 | Review browser E2E | `playwright` | `onlook` | skor 5, Microsoft, SUDAH dieksekusi nyata di ADES; playwright-cli (CLI agen, repo mandiri) + agent-browser + webapp-testing + browser-act cadangan — satu juara driver, bukan empat |
+| 25 | Riset web | `firecrawl` | `onlook` | satu-satunya scraper; AGPL-3.0 — pemakaian metode/API saja, JANGAN salin kode; browser-use cadangan (planned-only) |
+| 26 | Metodologi build | `superpowers` | `onlook` | skor 5, 336.338 bintang, v7.0.2; ponytail cadangan (disiplin minimal-code, skor 3, repo 6 bulan) |
+| 27 | Tool desain / handoff | `penpot` | — | skor 5, MPL-2.0, matang sejak 2015, rilis 2.20.0 9 Des; satu-satunya tool desain |
+| 28 | Desain → kode | `screenshot-to-code` | `onlook` | screenshot→kode via LLM (butuh API key); onlook cadangan (editor visual) |
+| 29 | Pembuatan skill | `skill-creator` | — | skill resmi Anthropic, Apache-2.0, 207.033 bintang; satu-satunya di kategori |
+| 30 | Penemuan skill | `find-skills` | — | skill resmi Vercel, MIT, aktif; satu-satunya di kategori |
+| 31 | Pemrosesan dokumen | `pdf` | — | skill resmi Anthropic (document-skills); satu-satunya di kategori — peran pendukung |
+| 32 | Format catatan | `obsidian-markdown` | — | skill resmi Obsidian, MIT; satu-satunya di kategori — peran pendukung |
+| 33 | Video dari HTML | `hyperframes` | — | skor 5, Apache-2.0, 98.660 bintang, aktif; satu-satunya di kategori — toolchain berat (Puppeteer+FFmpeg), bukan runtime halaman |
+| 34 | Katalog komponen | `storybook` | — | skor 5, MIT, 91.964 bintang; satu-satunya di kategori — pattern-only, JANGAN jadi dependensi runtime |
+| 35 | Review kode | `code-review-and-quality` | — | skor 5, MIT, 124.163 bintang, rilis 0.6.19 3 Des; gate review pra-merge — satu-satunya di kategori |
+| 36 | Pipeline ship | `gstack` | — | MIT, 143.564 bintang, aktif; review + browser-QA + ship — satu-satunya di kategori |
+| 37 | Dokumen kanvas | `canvas-design` | — | skill resmi Anthropic, Apache-2.0; satu-satunya di kategori — peran pendukung |
+
+Kategori kosong: **Minimalisme** — caveman HELD (klaim token-saving tak
+terukur); kategori KOSONG, jangan paksakan juara.
+
+Juara terlemah: hook-generator (skor 3), cc-polymath (skor 3, sunyi 9,5
+bulan), grill-me (belum pernah dieksekusi). Gap integrasi yang masih terbuka:
+renderer compiler untuk threejs/ogl BELUM ADA; Lucide belum di-emit compiler;
+Lighthouse belum pernah dieksekusi di repo; Lenis di-vendor v1.1.18 sementara
+head repo v1.3.30 (drift versi). Detail penuh: `~/workspace/ades-phase8/AUDIT_REPORT.md`
+(lokal; tidak di-push) + `champions.json`.
 
 ## Why this registry exists
 
@@ -103,7 +176,7 @@ drop what needs it.
 | `motion` | pattern | Spring reveal & stagger easing (feel reference, not runtime). | Easing/durations in `motionScript`. What runs is GSAP/CSS, not the Motion library. |
 | `react-bits` | pattern | Spotlight card / press feedback — PATTERN ONLY (a React library, never imported into a static page). | Spotlight/press effects as CSS/vanilla on service cards. Commons Clause: never copy verbatim into a product for sale. |
 | `emilkowalski-skills` | pattern | Micro-interaction principles (transform & opacity only, <300ms, ease-out/spring, 80ms stagger). | Motion rules in CSS + `motionScript`. |
-| `uiverse-galaxy` | pattern | Exactly ONE curated micro-component: live-availability stat pill. | Pill "Slot hari ini terbuka" in the booking summary. Not a generic element gallery. |
+| `uiverse-galaxy` | pattern | Exactly ONE curated micro-component: live-availability stat pill. | Pill "Slot hari ini terbuka" in the booking summary. Not a generic element gallery. **Fase 8: REJECTED (dorman) — pill sudah ter-vendor sebagai kode di compiler; jangan deklarasikan record ini lagi.** |
 
 ### Step 6 — Render and verify
 
@@ -155,6 +228,9 @@ Fase 7A's `workflow`, plus `artifacts` on runtime libraries):
 | `notes` | Corrections, moves, and restrictions that change how the resource may be used. |
 | `workflow` (Fase 7A) | `{ step, role, contribution, output, integration, evidence }` — the primary workflow slot (exactly one), what it contributes there, the concrete output, how it is integrated (`runtime` / `build-time` / `pattern` / `process` / `standard` / `planned` / `pending`), and where the integration can be seen (file:line or doc section). A secondary role, when real, is recorded in `evidence`. |
 | `artifacts` (Fase 7A, runtime libraries only) | `[{ kind: "js", file, version, cdn, repoPath }]` — how the compiler auto-vendors it: the declared CDN URL when the contract declares it in `external.dependencies`, otherwise the local vendor copy at `repoPath` (the canonical copy already in the repo — binary files cannot be pushed via the connector, so the store is the existing `examples/*/vendor/` dir). |
+| `audit` (Fase 8) | `{ auditedAt, verdict, credibilityScore, lastCommit, lastRelease, stars, licenseVerified, licenseEvidenceUrl, verdictReason }` — hasil audit ulang 2026-12-11 dari sumber (GitHub API + file LICENSE mentah). `verdict` adalah `verified` / `pending` / `rejected` dan SELALU sama dengan `status`. |
+| `category` (Fase 8) | Kategori juara/cadangan dari peta Fase 8 (`null` bila tidak masuk kategori mana pun: `tailwindcss`, `uiverse-galaxy`; `caveman` = `Minimalisme`, kategorinya yang kosong). |
+| `champion` / `championReason` / `backupFor` (Fase 8) | `champion: true` + alasan bila record ini juara kategorinya; `backupFor: "<kategori>"` bila cadangan. Satu juara per kategori; cadangan boleh lebih dari satu. |
 
 ## The license rule (never loosened)
 
@@ -167,10 +243,16 @@ Fase 7A's `workflow`, plus `artifacts` on runtime libraries):
   MUST NOT use it: the structural validator fails any contract that
   declares a `pending` resource, and `compileContract` skips it with a
   visible TODO instead of a credit — and since Fase 7A, THROWS when a
-  pattern or motion setting requires it. There are 2 `pending` records:
-  `humanizer` (identity as the video's repo not verified) and `caveman`
-  (Held by playbook decision, not by license — its Apache-2.0 license IS
-  verified).
+  pattern or motion setting requires it. There are 8 `pending` records
+  (Fase 8): `humanizer` (identity as the video's repo not verified) and
+  `caveman` (Held by playbook decision, not by license — its Apache-2.0
+  license IS verified), plus `design-md` (license MIT verified, but repo
+  silent since creation + content belongs to upstream),
+  `remotion-best-practices`, `youtube-thumbnail`,
+  `security-best-practices`, `skill-scanner`, and
+  `vercel-react-best-practices` (license unverified for all five). One
+  record is `rejected`: `uiverse-galaxy` (dormant since 2024-09-02) —
+  never declare it again; its vendored stat pill survives as copied code.
 - A non-OSI license is still a verified license when its text was read, but
   its restrictions travel with the record in `notes` and the compiler never
   hides them: GSAP (custom GreenSock Standard License, no LICENSE file in
@@ -255,10 +337,12 @@ is wanted. Full mechanics: `docs/compiler.md` (Fase 7A section).
 
 ## What is in the registry (2026-12-11, Fase 7A)
 
-40 records: 24 repos from Arunika's "Dibangun Dengan" wall + Google Fonts
-(Fase 6A) + 15 Fase 7A records (ScrollTrigger + Lenis, the two WebGL libs
-the patterns need, axe-core, the eight §8 process/skill repos, Browser-Use,
-and the two pending records). NOT in the registry, deliberately:
+68 records: 40 Fase 6A/7A (24 repos from Arunika's "Dibangun Dengan"
+wall + Google Fonts, + 15 Fase 7A records — ScrollTrigger + Lenis, the two
+WebGL libs the patterns need, axe-core, the eight §8 process/skill repos,
+Browser-Use, and the two pending records) + 28 Fase 8 records (14 juara
+kategori baru, 8 cadangan, 6 tanpa kategori — semuanya `planned`/`pending`,
+belum pernah dieksekusi di ADES). NOT in the registry, deliberately:
 
 - **Dimensional Drawing** — a showcase pattern in Arunika's wall, not a
   repo. It belongs in `data/patterns/`, not here.
@@ -310,10 +394,36 @@ and the two pending records). NOT in the registry, deliberately:
 | 38 | `browser-use` | browser-use/browser-use | MIT | tool | 6 | planned |
 | 39 | `humanizer` | blader/humanizer | MIT | process-pattern | 6 | pending |
 | 40 | `caveman` | JuliusBrussee/caveman | Apache-2.0 | process-pattern | Held | pending |
+| 41 | `agent-browser` | vercel-labs/agent-browser | Apache-2.0 | tool | 6 | planned |
+| 42 | `ai-seo` | coreyhaines31/marketingskills | MIT | process-pattern | 6 | planned |
+| 43 | `awesome-design-md` | VoltAgent/awesome-design-md | MIT | process-pattern | 3 | planned |
+| 44 | `baoyu-infographic` | JimLiu/baoyu-skills | MIT | process-pattern | 5 | planned |
+| 45 | `browser-act` | browser-act/skills | MIT | tool | 6 | planned |
+| 46 | `canvas-design` | anthropics/skills | Apache-2.0 | process-pattern | 3 | planned |
+| 47 | `code-review-and-quality` | addyosmani/agent-skills | MIT | process-pattern | 6 | planned |
+| 48 | `content-strategy` | coreyhaines31/marketingskills | MIT | process-pattern | 3 | planned |
+| 49 | `copywriting` | coreyhaines31/marketingskills | MIT | process-pattern | 3 | planned |
+| 50 | `design-md` | arumwu/design-md-skill | MIT | process-pattern | 3 | pending |
+| 51 | `find-skills` | vercel-labs/skills | MIT | process-pattern | Supporting | planned |
+| 52 | `frontend-design` | anthropics/skills | Apache-2.0 | process-pattern | 3 | planned |
+| 53 | `gstack` | garrytan/gstack | MIT | process-pattern | 6 | planned |
+| 54 | `hook-generator` | charlie947/social-media-skills | MIT | process-pattern | 3 | planned |
+| 55 | `hyperframes` | heygen-com/hyperframes | Apache-2.0 | tool | 7 | planned |
+| 56 | `obsidian-markdown` | obsidianmd/obsidian-skills | MIT | process-pattern | Supporting | planned |
+| 57 | `pdf` | anthropics/skills | Apache-2.0 | process-pattern | Supporting | planned |
+| 58 | `playwright-cli` | microsoft/playwright-cli | Apache-2.0 | tool | 6 | planned |
+| 59 | `remotion-best-practices` | remotion-dev/skills | unverified — no LICENSE file at repo root | process-pattern | Supporting | pending |
+| 60 | `security-and-hardening` | addyosmani/agent-skills | MIT | process-pattern | 5 | planned |
+| 61 | `security-best-practices` | QiuShuiqaq/security-best-practices | unverified — LICENSE.txt exists but SPDX text not read | process-pattern | 6 | pending |
+| 62 | `seo-audit` | coreyhaines31/marketingskills | MIT | process-pattern | 6 | planned |
+| 63 | `skill-creator` | anthropics/skills | Apache-2.0 | process-pattern | Supporting | planned |
+| 64 | `skill-scanner` | cisco-ai-defense/skill-scanner | NOASSERTION (GitHub API; third-party index claims Apache-2.0) | tool | 6 | pending |
+| 65 | `vercel-react-best-practices` | vercel-labs/agent-skills | MIT (claimed in skill frontmatter only; GitHub API reports no repo-level license) | process-pattern | 5 | pending |
+| 66 | `web-design-guidelines` | vercel-labs/agent-skills | MIT | process-pattern | 6 | planned |
+| 67 | `webapp-testing` | anthropics/skills | Apache-2.0 | process-pattern | 6 | planned |
+| 68 | `youtube-thumbnail` | christianmcld/youtube-thumbnail | unverified — no license found | process-pattern | Supporting | pending |
 
-License mix: MIT 24, Apache-2.0 5, ISC 1, MPL-2.0 2, AGPL-3.0 1,
-GreenSock Standard 2, MIT + Commons Clause 1, OFL-1.1 1, CC BY 4.0 1,
-CC BY-SA 4.0 1, Unlicense 1.
+License mix (68 records, Fase 8): MIT 39, Apache-2.0 13, MPL-2.0 2, GreenSock Standard License (no-charge, proprietary) 2, AGPL-3.0 1, OFL-1.1 (per font family) 1, ISC 1, Unlicense 1, MIT + Commons Clause v1.0 1, unverified — no LICENSE file at repo root 1, unverified — LICENSE.txt exists but SPDX text not read 1, NOASSERTION (GitHub API; third-party index claims Apache-2.0) 1, CC BY-SA 4.0 1, CC BY 4.0 1, MIT (claimed in skill frontmatter only; GitHub API reports no repo-level license) 1, unverified — no license found 1.
 
 ## Corrections found while verifying (2026-12-11)
 
