@@ -33,5 +33,9 @@
     "verdictReason": "Repo exists and is very active (push 2026-12-11, 35,815 stars, official Vercel collection; skill name is vercel-react-best-practices, folder react-best-practices), but no repo-level LICENSE is detectable, so verdict stays pending."
   },
   "category": null,
-  "champion": false
+  "champion": false,
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Pending: MIT hanya diklaim di frontmatter skill; GitHub API tidak melaporkan lisensi repo-level.",
+  "roleReason": "Pending — belum boleh dipakai; tanpa tuas."
 }
