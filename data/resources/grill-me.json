@@ -34,5 +34,9 @@
   },
   "category": "Wawancara kritik",
   "champion": true,
-  "championReason": "satu-satunya di kategori; planned/belum pernah jalan di ADES — juara yang belum dieksekusi"
+  "championReason": "satu-satunya di kategori; planned/belum pernah jalan di ADES — juara yang belum dieksekusi",
+  "lever": null,
+  "role": "advisor",
+  "leverEvidence": "Wawancara Step 1 process, planned — BELUM PERNAH jalan di ADES; menajamkan brief, bukan render.",
+  "roleReason": "Satu-satunya di kategori; juara yang belum dieksekusi. Tanpa eksekusi, tanpa tuas."
 }
