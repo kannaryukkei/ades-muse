@@ -404,3 +404,59 @@ See `docs/benchmarks/pangkas-senja-v41.md`. Pangkas Senja v41 is an owner-rated,
 - `docs/reference-intelligence/business-site-deep-audit-2026-12-04.md` contains the refreshed 20-site offer/content/IA research. These pages were inspected as text/DOM sources, not rendered in this audit; they are not measured visual patterns.
 - `docs/reference-intelligence/resource-catalogue.md` classifies the 80 original resource names. It is a supporting catalogue, not a dependency checklist or pattern source.
 - Only add a pattern to `data/patterns/` after rendering/driving the actual source at the required viewports and recording evidence in the canonical record shape. Commercial text, screenshots in a gallery, and a tool's marketing page do not qualify.
+
+## Fase 5 — Pangkas Senja v41 + Arunika as canonical examples (11 Des 2026)
+
+**Correction to the record.** The owner benchmark pair (Senja v41 + Arunika)
+was already mined for patterns in v2.4 (12 Arunika patterns, 4 Senja v2.3
+anti-patterns) and Senja v41 already had a benchmark note
+(`docs/benchmarks/pangkas-senja-v41.md`) — but neither site existed as a
+machine-usable example: `examples/` held only Roda Pagi, with no
+brief/contract/content pack for either site, so the compiler could not
+regenerate them and no new build could reuse them. Fase 5 closes that gap:
+`examples/pangkas-senja/` and `examples/arunika/` now hold reconstructed
+briefs + v2.7 contracts + content packs + READMEs. Both briefs are labelled
+`RECONSTRUCTED FROM FINAL HTML — no original brief` in every file: both
+sites were built **without an original brief** (the owner asked for the best
+possible ADES website, iterated dozens of times), so every fact traces to
+the final HTML files (SHA-256 `c7663dd3…` Senja, `40e6ff4b…` Arunika).
+
+**Render run.** Both source files were rendered at 1440 + 390 in
+Playwright/Chromium (`workspace/ades-phase5/logs/render5.json`, 19:01 WIB):
+0px horizontal overflow on all four renders; Senja hero 900px/844px,
+Arunika hero 761px/1081px; Senja 0 console errors / 0 failed requests
+(self-contained), Arunika 3 failed requests (Google Fonts Archivo + GSAP
+CDN blocked by the sandbox egress — fallback fonts used; not a broken
+site). The pin-scale drive and the process step-change drive were recorded
+by scrolling, per the § Motion measurement rule. Screenshots
+(`workspace/ades-phase5/renders/`, 4 PNG) are binary and pending upload to
+`data/patterns/renders/` by the owner via GitHub web.
+
+**New records (4):**
+
+- `annotated-hero-photo` (Senja) — eye-toggle reveals 2 expert annotations
+  on the hero photo (01 Fade, 02 Garis rambut). Dots + labels measured in
+  the DOM at both widths; the toggle show/hide was read from source, NOT
+  driven by click — driving owed.
+- `monument-wordmark-hero` (Senja) — giant gold-outline SENJA wordmark
+  (~90vw) pinned over a darkened photo, shrinking on scroll. Pin-scale
+  DRIVEN at 1440 (1.0 → 0.5657 → 0.3 at scrollY 0/400/800); no pin-scale
+  on mobile (transform none).
+- `sticky-scrollytelling-process` (Arunika) — 4 sticky process panels,
+  big step number driven (01 → 03 → 04 at both widths); pin column is
+  `position: sticky` at 1440, static at 390.
+- `dimensional-price-range-annotation` (Arunika) — one dimension line
+  spanning Rp35.000 → Rp120.000 (track 788px at 1440, 171px at 390;
+  service names hidden on mobile, prices + mid label remain).
+
+**Not claimed.** The two sites' photos are embedded base64 data URIs in
+the single-file builds — no standalone asset files exist in the example
+dirs, and Arunika's photos carry no rights statement at all (Senja's are
+Wikimedia CC, credited). `imagery[].localFile` paths (`assets/*.jpg`) are
+canonical paths, not files in the repo; `ades build --validate` with a
+contractDir will fail the file-existence check until the owner extracts /
+uploads them. The 5th FAQ in the Senja pack ("Jam berapa slot terakhir?")
+is assembled from booking-section facts, not an original FAQ entry.
+Arunika's FAQ answers and both sites' gallery captions are condensed to
+short factual versions so each section stays under the 160-word gate
+(Arunika gallery: 152 words — tight, re-check before adding words).
