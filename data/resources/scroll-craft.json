@@ -22,5 +22,19 @@
     "contribution": "Bagian proses sebagai timeline sticky dengan angka yang berganti.",
     "output": "Sticky process (renderProcess + processScript, vanilla IntersectionObserver).",
     "evidence": "src/compiler/compile.mjs renderProcess()/processScript() — komentar kode: \"No GSAP dependency\"."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 3,
+    "lastCommit": "2026-09-30",
+    "lastRelease": null,
+    "stars": 6243,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/nateherkai/scroll-craft/blob/main/LICENSE",
+    "verdictReason": "Ada dan lisensi MIT terverifikasi, tapi repo baru ~4 bulan, maintainer tunggal, dan tanpa komit sejak 2026-09-30 - kredibel sebagai pola, belum teruji jangka panjang."
+  },
+  "category": "Animasi scroll pin/scrub",
+  "champion": false,
+  "backupFor": "Animasi scroll pin/scrub"
 }
