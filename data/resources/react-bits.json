@@ -22,5 +22,19 @@
     "contribution": "Cahaya spotlight mengikuti pointer di kartu + respons tekan tombol.",
     "output": "Efek spotlight/press sebagai CSS/vanilla di kartu layanan.",
     "evidence": "src/compiler/compile.mjs renderCardGrid(). Commons Clause: jangan salin verbatim ke produk untuk dijual."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 3,
+    "lastCommit": "2026-12-06",
+    "lastRelease": null,
+    "stars": 54012,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md",
+    "verdictReason": "Aktif (komit 2026-12-06) dan lisensi MIT + Commons Clause terverifikasi dari isi LICENSE.md - pemakaian pola-tulis-ulang aman, tapi salin verbatim dilarang untuk produk jualan."
+  },
+  "category": "Sistem komponen (pola)",
+  "champion": false,
+  "backupFor": "Sistem komponen (pola)"
 }
