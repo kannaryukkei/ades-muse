@@ -22,5 +22,19 @@
     "contribution": "Alur desain-ke-kode (kesepakatan token sebelum build).",
     "output": "Kesepakatan token sebelum build.",
     "evidence": "TIDAK dieksekusi di repo — pola proses saja."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 5,
+    "lastCommit": "2026-12-11",
+    "lastRelease": "2026-12-09",
+    "stars": 63406,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/penpot/penpot/blob/develop/LICENSE",
+    "verdictReason": "Sangat aktif (komit 2026-12-11, rilis 2.20.0 2026-12-09), lisensi MPL-2.0 terverifikasi, matang sejak 2015 - sebagai pola proses."
+  },
+  "category": "Tool desain / handoff",
+  "champion": true,
+  "championReason": "skor 5, MPL-2.0, matang sejak 2015, rilis 2.20.0 9 Des; satu-satunya tool desain"
 }
