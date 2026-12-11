@@ -1,0 +1,18 @@
+{
+  "name": "penpot",
+  "displayName": "Penpot",
+  "repo": "penpot/penpot",
+  "url": "https://github.com/penpot/penpot",
+  "license": "MPL-2.0",
+  "licenseUrl": "https://github.com/penpot/penpot/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "process-pattern",
+  "use": "Design Handoff — acuan alur desain-ke-kode (token warna, spacing, dan layout disepakati dulu sebelum build). Pola proses saja, bukan dijalankan live di halaman ini.",
+  "arunikaState": "pola proses",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": "Tidak ada di data/repo-library.json sebelumnya — ditambahkan registry ini (Fase 6A)."
+}
