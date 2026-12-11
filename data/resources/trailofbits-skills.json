@@ -20,5 +20,19 @@
     "contribution": "Temuan risiko rantai pasok atas dependensi yang dimuat halaman.",
     "output": "Temuan supply-chain (hanya bila proyek punya surface yang layak diaudit).",
     "evidence": "docs/ades-playbook.md §8.2. Planned — not run (§8.8)."
-  }
+  },
+  "audit": {
+    "auditedAt": "2026-12-11",
+    "verdict": "verified",
+    "credibilityScore": 4,
+    "lastCommit": "2026-12-10",
+    "lastRelease": null,
+    "stars": 8767,
+    "licenseVerified": true,
+    "licenseEvidenceUrl": "https://github.com/trailofbits/skills/blob/main/LICENSE",
+    "verdictReason": "Active, CC BY-SA 4.0 verified, org-backed maintainer; copyleft constraint is manageable as reference-only use."
+  },
+  "category": "Keamanan",
+  "champion": false,
+  "backupFor": "Keamanan"
 }
