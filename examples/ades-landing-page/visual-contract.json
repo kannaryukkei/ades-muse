@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2.7,
-  "project": "ADES — landing page ADES (Pilot 1 dogfooding), Visual Contract v2.7",
-  "brief": "Jasa pembuatan landing page, Online — seluruh Indonesia. Konsultasi 24 jam setiap hari via WhatsApp, tidak ada hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000.",
-  "thesis": "Website yang membuktikan dirinya sendiri: landing page ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien.",
-  "feeling": "Tegas, jujur, bisa dicek — tidak ada janji yang tidak bisa dibuktikan.",
+  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v2 REBUILD, Visual Contract v2.7",
+  "brief": "Jasa pembuatan landing page, Online — seluruh Indonesia. Konsultasi 24 jam setiap hari via WhatsApp, tidak ada hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000. REBUILD v2 (bukan tambal v1): hero monument-wordmark ala Senja, handoff marquee + proses sticky-scrollytelling + kartu Kenapa + CTA band ala Arunika.",
+  "thesis": "Website yang membuktikan dirinya sendiri: landing page ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien — kali ini dengan hero monument dan ritme section yang terbukti berbeda dari Roda Pagi.",
+  "feeling": "Tegas, jujur, bisa dicek — tidak ada janji yang tidak bisa dibuktikan. Monumental di hero, tenang setelahnya.",
   "visitorJob": "Paham apa itu ADES, lihat bukti nyatanya (Roda Pagi), lalu pesan paket starter.",
   "primaryAction": "Chat WhatsApp +62 812-4602-7946 untuk memesan paket starter — konsultasi 24 jam.",
   "mustNotDo": "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar atau testimoni; jangan mengarang alamat, jam kerja, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946).",
-  "hardestConstraint": "Menjual ADES tanpa mengarang bukti apa pun: tidak ada testimoni, tidak ada daftar klien, tidak ada klaim tier business — hanya Roda Pagi (contoh internal) dan angka paket starter yang sudah final.",
+  "hardestConstraint": "Menjual ADES tanpa mengarang bukti apa pun: tidak ada testimoni, tidak ada daftar klien, tidak ada klaim tier business — hanya Roda Pagi (contoh internal) dan angka paket starter yang sudah final. Plus: hero mobile 390px harus memuat CTA di dalam viewport pertama (v1 gagal: CTA di 894px vs viewport 844px).",
   "palette": {
     "tokens": [
       {
@@ -137,14 +137,14 @@
   },
   "hero": {
     "framing": "full-bleed-photo",
-    "desktopComposition": "Full-bleed photo field: the workspace photo covers the right 42% of the hero edge to edge (under the 0.5 dominance cap for a non-humanMoment interior photo); a dark ink panel overlaps the photo's left edge by design. H1 breaks across the seam, two-tone: lead line in the highlight colour, second line in the signal colour. Small paper numeral '24 jam' as the availability marker, not a loud element. Evidence line, one CTA row, price anchor.",
-    "mobileComposition": "Independent composition: photo as a top band (18vh, full-bleed, no text over it); ink panel below with H1, small paper numeral, evidence line, and CTA stacked. The evidence line and CTA must sit inside the first viewport at 390x844. Gutter 20px at 390px.",
+    "desktopComposition": "Monument hero ala Senja: foto workspace full-bleed sebagai ground gelap, wordmark ADES raksasa (outline putih 90%, fill 22%, dari type.scale.display) di tengah sebagai H1 yang terlihat; H1 teks disembunyikan (visually-hidden) untuk AT/SEO. Panel ink membawa numeral 24 jam, evidence line, dan satu baris CTA. Wordmark me-pin dan mengecil 1,0 → 0,3 saat scroll di desktop (ala Senja, trigger .hero +=60%, scrub). Foto menempati kanan 42% di bawah panel.",
+    "mobileComposition": "Independent composition: foto sebagai top band (18vh, full-bleed, tanpa teks di atasnya); wordmark ADES di bawah foto; numeral 24 jam, evidence line, dan CTA menumpuk di panel ink — evidence line dan CTA HARUS masuk viewport pertama 390x844. Gutter 20px di 390px.",
     "evidence": "Paket starter Rp1.500.000 · Lolos QA gate v2.7 sebelum live · Konsultasi 24 jam via WhatsApp",
     "visualSubject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it",
     "maxElements": 15,
     "visualAssetPath": "assets/hero.jpg",
     "visualAssetType": "licensed photograph (Unsplash)",
-    "visualAssetPurpose": "The hero’s proof: the photo IS the hero — a full-bleed field on the right 48%, with the H1 breaking across the photo/panel seam.",
+    "visualAssetPurpose": "The hero ground: the bright workspace photo under the giant ADES wordmark — the photo is the ground, the wordmark is the hero.",
     "primaryCTA": {
       "label": "Pesan paket starter",
       "destination": "https://wa.me/6281246027946",
@@ -165,13 +165,13 @@
     "liveStatus": "24 jam · konsultasi via WhatsApp",
     "actionColor": "#7FB069",
     "handoff": {
-      "kind": "none"
+      "kind": "marquee"
     },
     "copy": {
       "maxWordsPerLine": 3,
       "kind": "mood",
       "promisesAttested": false,
-      "moodNote": "H1 adalah mood line, bukan janji: 'Satu halaman. Lolos QA sebelum live.' menyatakan cara kerja ADES, bukan menjamin hasil untuk setiap klien. Klaim yang bisa dicek — harga Rp1.500.000, 2 revisi, 7–14 hari kerja, QA gate v2.7 — ada di heroSub, evidence, dan rules, bukan di H1. Brief melarang janji generik (stanceAgainst janji kosong)."
+      "moodNote": "H1 adalah mood line, bukan janji: 'Satu halaman. Lolos QA sebelum live.' menyatakan cara kerja ADES, bukan menjamin hasil untuk setiap klien. Klaim yang bisa dicek — harga Rp1.500.000, 2 revisi, 7–14 hari kerja, QA gate v2.7 — ada di heroSub, evidence, dan rules, bukan di H1. Brief melarang janji generik (stanceAgainst janji kosong). H1 teks disembunyikan di v2 (monument-wordmark): yang terlihat adalah wordmark ADES, H1 tetap ada untuk AT/SEO."
     },
     "focalPoint": {
       "loudElement": "h1",
@@ -188,8 +188,8 @@
   "sections": [
     {
       "name": "Hero",
-      "purpose": "State the offer in one glance: what this is, that consultation runs 24 hours, and where ordering starts.",
-      "visualIdea": "Photo-field hero with an overlapping ink panel: the workspace photo is the hero, the H1 breaks across the photo/panel seam (two-tone: highlight lead line, action-colour second line), small paper '24 jam' numeral as the availability marker.",
+      "purpose": "State the offer in one glance — dengan wordmark ADES raksasa sebagai wajah, bukan H1 teks biasa: apa ini, konsultasi 24 jam, dan di mana pesan.",
+      "visualIdea": "Monument hero ala Senja: foto workspace full-bleed sebagai ground, wordmark ADES raksasa outline-putih di tengah (H1 teks visually-hidden), numeral 24 jam, evidence, satu baris CTA. Marquee harga/janji langsung di bawah hero.",
       "layoutPattern": "hero",
       "kicker": "JASA PEMBUATAN LANDING PAGE — ONLINE",
       "sub": "ADES — konsultasi 24 jam setiap hari via WhatsApp.",
@@ -199,9 +199,9 @@
     },
     {
       "name": "Layanan & Harga",
-      "purpose": "Every price scannable at a glance; the visitor’s first job is price.",
-      "visualIdea": "Price board on a paper band — full-width rows under a 2px ink rule: service name in bold left, one short line, price as a large bold ink numeral right.",
-      "layoutPattern": "price-board",
+      "purpose": "Every price scannable at a glance; the visitor’s first job is price — satu layanan, satu kartu besar.",
+      "visualIdea": "Satu kartu layanan ala Arunika (bukan price-board ala Roda): nama, deskripsi singkat, harga Rp1.500.000 sebagai numeral terbesar di kartu, dan tombol Pilih yang mengarah ke WhatsApp.",
+      "layoutPattern": "card-grid",
       "kicker": "LAYANAN & HARGA",
       "sub": "1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.",
       "maxEmptyFieldRatio": 0.4,
@@ -210,13 +210,24 @@
     },
     {
       "name": "Cara Kerja",
-      "purpose": "Explain the three steps — tell us about the business, approve the contract, build + QA + deploy — without a card grid.",
-      "visualIdea": "Photo-led steps: the workspace photo is the section's left column (tall, full-height); the three steps run down the right as a numbered rule-strip joined by one continuous paper rule.",
-      "layoutPattern": "steps",
+      "purpose": "Explain the three steps — tell us about the business, approve the contract, build + QA + deploy — sebagai timeline yang bisa diikuti saat scroll.",
+      "visualIdea": "Sticky scrollytelling ala Arunika: kepala section + angka besar menempel di kolom kiri sementara tiga langkah bergulir di kanan, dengan rail progres yang terisi. Tanpa foto — angkanya yang jadi dekorasi.",
+      "layoutPattern": "process",
       "kicker": "CARA KERJA",
       "sub": "Ceritakan bisnismu, setujui kontraknya, situs live.",
       "maxEmptyFieldRatio": 0.3,
-      "minComponents": 5,
+      "minComponents": 4,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Kenapa ADES",
+      "purpose": "Four checkable reasons to choose ADES over a template — every rule is a fact already on this page.",
+      "visualIdea": "Asymmetric four-rule grid ala Arunika: kartu pertama merentang satu baris dengan stat konkret (Rp1.500.000 harga tetap); tiga kartu aturan sisanya satu kolom.",
+      "layoutPattern": "card-grid",
+      "kicker": "KENAPA ADES",
+      "sub": "Empat alasan yang bisa dicek, bukan janji.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 4,
       "minColumnBalance": 0.45
     },
     {
@@ -242,9 +253,20 @@
       "minColumnBalance": 0.45
     },
     {
+      "name": "Siap Pesan?",
+      "purpose": "Close the loop for the visitor who scrolled this far: one more chance to act, straight to WhatsApp.",
+      "visualIdea": "Closing CTA band ala Arunika: pertanyaan penutup, tagline, tombol Pesan paket starter (WhatsApp) + tautan sekunder Lihat contohnya.",
+      "layoutPattern": "cta-band",
+      "kicker": "PESAN PAKET STARTER",
+      "sub": "Chat WhatsApp — ceritakan bisnismu, kontrak disetujui dulu, baru di-build.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
       "name": "Footer",
-      "purpose": "Close with the photo credits and the internal-example status, plainly stated.",
-      "visualIdea": "Dark ink footer; three short columns (identity, consultation hours, short services) in paper; the photo credits and internal-example disclaimer in full.",
+      "purpose": "Close with the photo credits and the internal-example status, plainly stated, plus the registry-verified resource credits.",
+      "visualIdea": "Dark ink footer; three short columns (identity, consultation hours, short services) in paper; the photo credits and internal-example disclaimer in full; \"Dibangun Dengan\" credits for GSAP + Playwright below.",
       "layoutPattern": "single-column",
       "kicker": "ADES",
       "sub": "Foto berlisensi, contoh internal — ditulis terang-terangan.",
@@ -269,18 +291,6 @@
       "assetType": "licensed photograph (Unsplash)",
       "subject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it",
       "purpose": "The hero image: a bright workspace — laptop with code on screen — as the visual proof of what ADES builds."
-    },
-    {
-      "source": "Unsplash — photo-1498050108023-c5249f4df085",
-      "rights": "Unsplash License — free for commercial use, no attribution required. Illustrative photo, NOT a photo of ADES.",
-      "kind": "photo",
-      "crop": "1400x932 landscape, used right 48% (desktop) / top band (mobile)",
-      "localFile": "assets/hero.jpg",
-      "loadEvidence": "qa-site 2026-12-11: naturalWidth 1400 > 0 at 1440; images 5/5 loaded",
-      "role": "offer",
-      "assetType": "licensed photograph (Unsplash)",
-      "subject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it",
-      "purpose": "The steps section’s left-column photo: the same workspace photo as the hero, honestly captioned — the site has one photo; reusing it beats a broken image."
     },
     {
       "source": "Roda Pagi live — https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/ (screenshot 11 Des 2026)",
@@ -337,24 +347,25 @@
     "Cream-paper dominant page field",
     "Georgia or any serif display type",
     "Symmetric 50/50 two-column hero (text left / photo card right)",
-    "Card grids for services, steps, or hours",
+    "Card grids for hours",
     "Dotted-leader price ledger",
     "Terracotta / rust as the dominant accent",
     "Generic AI-default fingerprints: all-caps eyebrow + middle-dot meta line, numbered 01/02/03 markers on non-sequences, fade-and-slide on every section, italic accent word in the headline",
     "Any invented commercial fact (testimonials, ratings, contact number, extra services, scarcity claims without a source)",
     "Presenting a licensed photo as a photo of this business — every photo is captioned as illustrative",
-    "Long paragraphs: no section over 160 visible words"
+    "Long paragraphs: no section over 160 visible words",
+    "Expert annotation dots on the illustrative stock hero photo — the photo is not ADES work, so there is nothing expert to annotate"
   ],
   "antiDefault": {
     "genericDefault": "Cream paper page, Georgia serif headline with an italic accent word, two-column hero with text on the left and a small photo in a rounded card on the right, services in a card grid with icons, rust/terracotta accents, numbered 01–04 steps.",
-    "whatChanged": "Deep green-charcoal ink is the dominant field (paper is only a secondary band); display type is system-ui 800/900 uppercase with no serif anywhere; the hero is a full-bleed photo field with an overlapping ink panel, not a 50/50 split; the services are a price board with giant numerals, not cards; the accent is leaf-green signal on dark ink — green means chat WhatsApp — not rust on cream; the photos are real licensed photos, not SVG illustrations."
+    "whatChanged": "Deep green-charcoal ink is the dominant field (paper is only a secondary band); display type is system-ui 800/900 uppercase with no serif anywhere; the hero is a monument wordmark over a full-bleed photo ground (Senja), not a 50/50 split and not the Roda photo-field hero; a marquee band of price + promise facts runs under the hero (Arunika); the single service is one large card, not a price board; the process is sticky scrollytelling with a big changing number (Arunika), not photo-led steps; a four-rule Kenapa grid and a closing CTA band close the page; the accent is leaf-green signal on dark ink — green means chat WhatsApp — not rust on cream; the photos are real licensed photos, not SVG illustrations."
   },
-  "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek.",
-  "signatureElement": "Bukti langsung: Roda Pagi yang live + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
+  "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. Risiko baru v2: wordmark raksasa bisa terasa kosong kalau foto gagal dimuat — mitigasi: panel ink tetap membawa teks, H1 teks tetap ada untuk AT/SEO, dan foto punya caption jujur.",
+  "signatureElement": "Bukti langsung: wordmark ADES raksasa + marquee harga + Roda Pagi yang live + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
   "operatorApproval": {
-    "by": "Muse (operator) — contract reviewed 2026-12-11 under owner delegation; user approved execution (gas 19:41 WIB); deploy NOT yet authorised",
+    "by": "Muse (operator) — contract reviewed 2026-12-11 under owner delegation; user approved execution (gas, Fase 6C)",
     "date": "2026-12-11",
-    "version": "2.7 (Pilot 1 review: CTA wa.me, hero.copy.kind=mood, 24h hours, form removed → WA CTAs, gallery = 3 Roda Pagi screenshots, closedDayIndex -1, headlines reconciled to section names)"
+    "version": "2.7 (Pilot 1 v2 REBUILD: Senja monument-wordmark hero + Arunika marquee/sticky-process/kenapa/cta-band; resources gsap+playwright; mobile CTA fix; no form — WA CTAs via compiler orderHref fallback; no annotated-hero-photo — stock photo carries no expert annotation)"
   },
   "motion": {
     "library": "gsap",
@@ -373,10 +384,14 @@
       {
         "pattern": "scrub-parallax-multi-speed",
         "source": "ADES"
+      },
+      {
+        "pattern": "pinned-hero-chapter",
+        "source": "Pangkas Senja v41"
       }
     ],
     "budget": {
-      "maxPinnedSections": 0,
+      "maxPinnedSections": 1,
       "maxWebGL": 0,
       "maxHorizontalSections": 0,
       "maxInteractionsPerSection": 0,
@@ -396,12 +411,14 @@
     "interactions": [],
     "signature": null,
     "rejected": [
-      "Pinning — no sequential story needs a pinned section.",
       "WebGL — no 3D scene; the photo is the proof.",
-      "Persistent ticker — prices and hours should be read at the visitor’s pace."
+      "Lenis smooth scroll — tidak dipakai di v2: GSAP reveals + parallax + wordmark pin-scale sudah cukup; Lenis menambah file vendor tanpa kebutuhan cerita sekuensial."
     ],
     "mode": "selective",
-    "rationale": "GSAP reveals and centred parallax make the page feel built, not templated, without delaying prices, hours, or the WhatsApp CTA."
+    "rationale": "GSAP reveals and centred parallax make the page feel built, not templated, without delaying prices, hours, or the WhatsApp CTA. The monument wordmark pins and scales 1.0 → 0.3 on desktop (Senja pin, trigger .hero +=60%, scrub) — the wordmark IS the hero. The marquee handoff carries only facts already in the hero, pauses on hover, and stops under reduced motion.",
+    "persistentMotion": {
+      "kind": "marquee"
+    }
   },
   "stance": {
     "sourceTruth": "Satu-satunya bukti yang sah adalah situs yang sudah live dan lolos QA — Roda Pagi, dibangun ulang dari kontrak dan di-diff dengan HTML emas.",
@@ -409,23 +426,39 @@
     "for": "Menunjukkan proses dan bukti yang bisa dicek: brief, kontrak, build, QA — lalu harga yang jelas.",
     "against": "Janji kosong, testimoni karangan, dan daftar klien yang tidak ada."
   },
-  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari brief yang sama seperti yang didapat klien. Kalau prosesnya tidak meyakinkan di sini, tidak ada brosur yang bisa menutupinya.",
+  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari brief yang sama seperti yang didapat klien. Kalau prosesnya tidak meyakinkan di sini, tidak ada brosur yang bisa menutupinya. Wordmark ADES raksasa adalah wajahnya; Roda Pagi yang live adalah buktinya.",
   "majorDecisions": [
     {
-      "decision": "Hero is a full-bleed real photo (right 42%) with an overlapping ink panel, not a 50/50 text/photo split.",
-      "rejectedAlternative": "Two-column hero: headline left, photo in a rounded card right (the AI default).",
+      "decision": "Hero is a monument wordmark (Senja): the giant outline ADES wordmark is the visible H1; the text H1 is visually hidden for AT/SEO; the workspace photo is the ground, not the subject.",
+      "rejectedAlternative": "Photo-field hero with the H1 breaking across the photo/panel seam (v1 — judged a copy of Roda Pagi).",
       "reasonClass": "original",
-      "reason": "The photo shows the work itself — code on screen — which is what the thesis promises.",
-      "cost": "The whole first impression depends on one licensed photo.",
-      "mitigation": "Honest captioning; the ink panel carries the text so the hero still reads if the photo fails to load."
+      "reason": "The owner verdict on v1 was \"cuma copy Roda Pagi\" — the hero must be unmistakably a different build. The wordmark makes ADES itself the face of the page.",
+      "cost": "The text H1 is hidden, so the rendered focal-point check counts 2 loud elements (hidden H1 + wordmark) — the same known residual Senja carries.",
+      "mitigation": "H1 text stays in the DOM for AT/SEO; wordmark size comes from type.scale.display; pin-scale is the Senja motion, declared in the motion budget; GSAP reveals + centred parallax (900ms load-in, prefers-reduced-motion guard) carry the rest of the motion."
     },
     {
-      "decision": "Services are a price board with giant numerals on a paper band, not service cards.",
-      "rejectedAlternative": "Card grid with icons, one card per service.",
+      "decision": "Marquee handoff under the hero (Arunika): price + promise facts loop in a signal band, pausing on hover.",
+      "rejectedAlternative": "No handoff (v1) or a static proof strip.",
+      "reasonClass": "trend",
+      "reason": "The hero is now a wordmark, so the price must surface immediately below it — the marquee puts Rp1.500.000, 2 revisi, and 7–14 hari kerja in the first scroll without another section.",
+      "cost": "One more signal-colour element (the band) in the page budget; the band is motion, so it must respect reduced motion.",
+      "mitigation": "Items are facts already in the hero (no new claims); CSS pauses on hover and disables animation under prefers-reduced-motion; declared as motion.persistentMotion marquee."
+    },
+    {
+      "decision": "The single service is one large card (Arunika card-grid), not a price board — and there is no form: every order CTA links to WhatsApp.",
+      "rejectedAlternative": "Price board with giant numerals (v1 / Roda Pagi) + a booking form, or dead #pesan anchors (v1 shipped two \"Pesan paket starter\" buttons linking to a nonexistent #pesan).",
       "reasonClass": "original",
-      "reason": "The visitor’s first job is price; a board makes every price scannable in one glance.",
-      "cost": "Less room per service — no space for a paragraph of description.",
-      "mitigation": "One short line per service; “plus” notes as small steel text under the row, never hidden."
+      "reason": "A board exists to compare rows; with one fixed price there is nothing to compare. And there is nothing to book — the product is a conversation, so a form would collect data the business does not need.",
+      "cost": "No on-page conversion funnel to measure; the pick link and CTA band have no form to land on.",
+      "mitigation": "Compiler fix (Fase 6C): when a site has no form section, order CTAs fall back to the hero primary CTA destination (wa.me) instead of the dead #pesan anchor; the CTA band secondary link is an in-page anchor (#contoh-nyata)."
+    },
+    {
+      "decision": "Process is sticky scrollytelling (Arunika): the section head + big number pin on the left while the three steps scroll past, with a progress rail.",
+      "rejectedAlternative": "Photo-led steps (v1 / Roda Pagi) or plain numbered process.",
+      "reasonClass": "trend",
+      "reason": "The steps are the sales story (brief → contract → build+QA); pinning the number makes the visitor feel the sequence instead of scanning a list.",
+      "cost": "One more signal-colour element (the progress fill) in the page budget.",
+      "mitigation": "Signal budget counted before release; the fill is the only new signal element the process adds."
     },
     {
       "decision": "Dark green-charcoal ink is the dominant field with leaf-green signal as the accent; no cream paper, no serif, no rust.",
@@ -434,40 +467,24 @@
       "reason": "The default is what every AI build does; a page that sells a builder should look built, direct and dark, with green meaning chat.",
       "cost": "Dark fields demand perfect contrast.",
       "mitigation": "All contrast pairs pre-computed from hex; signal colour is never small text on paper."
-    },
-    {
-      "decision": "GSAP + ScrollTrigger motion with centred parallax, 21 scroll reveals, 900ms hero load-in.",
-      "rejectedAlternative": "Static page, or CSS-only fade-and-slide on every section.",
-      "reasonClass": "trend",
-      "reason": "A static site does not feel alive; motion is the deciding gap in the owner’s verdicts.",
-      "cost": "Motion can break layout (parallax scale shipped a bright-strip defect at 1920px before the fix in the Roda Pagi build).",
-      "mitigation": "Parallax rules in the motion budget (centred drift, oversize >= drift, 1200ms load-in cap) plus a prefers-reduced-motion guard; reveal count checked against the render."
-    },
-    {
-      "decision": "FAQ accordion inside the gallery section (v2.7 proof.faqMin) — answers strictly from the brief.",
-      "rejectedAlternative": "No FAQ; proof by gallery only.",
-      "reasonClass": "original",
-      "reason": "v2.7 requires at least 4 FAQ entries as anticipated objections.",
-      "cost": "One more block inside the gallery section.",
-      "mitigation": "Native <details> accordion, no JS; every answer is a brief fact."
     }
   ],
   "precommitmentPredictions": [
     {
       "dimension": "perception",
-      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling.",
+      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling. The giant ADES wordmark + marquee price band carry the offer.",
       "viewport": "1440px desktop hero, first viewport",
       "passSignal": "Stranger 5-second test: the visitor names the business kind and the 24-hour consultation. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
     },
     {
       "dimension": "responsive",
-      "claim": "At 390px the hero re-composes (photo top band, ink panel below) with zero horizontal overflow and the evidence line plus CTA inside the first viewport.",
+      "claim": "At 390px the hero re-composes (photo top band, wordmark below) with zero horizontal overflow and the evidence line plus CTA inside the first viewport.",
       "viewport": "390x844 mobile hero",
-      "passSignal": "MEASURED 2026-12-11 (Playwright, 390x844): evidence visible in viewport; hero CTA top at 894px — below the fold by ~50px. Prediction NOT MET on mobile; needs a mobile hero shortening (sub / photo band) in a follow-up round. STATUS: NOT VERIFIED as passing."
+      "passSignal": "MEASURED 2026-12-11 (Playwright, 390x844): hero CTA top 755px, bottom 803px — fully inside the 844px viewport (v1: top 894px). Evidence bottom 739px. Zero horizontal overflow. STATUS: VERIFIED. Minor: secondary ghost link wraps to a second row, bottom 862px (18px below fold)."
     },
     {
       "dimension": "comprehension",
-      "claim": "A visitor can find the Paket Starter — Landing page satu halaman price (Rp1.500.000) in the price board without opening WhatsApp.",
+      "claim": "A visitor can find the Paket Starter — Landing page satu halaman price (Rp1.500.000) in the single service card without opening WhatsApp.",
       "viewport": "1440px Layanan & Harga section",
       "passSignal": "Stranger task test: the visitor reads the price from the price board. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
     }
@@ -491,12 +508,24 @@
   },
   "patterns": [
     {
+      "pattern": "monument-wordmark-hero",
+      "source": "Pangkas Senja v41"
+    },
+    {
       "pattern": "hero-promise-h1",
       "source": "Arunika Barbershop"
     },
     {
       "pattern": "licensed-photo-hero",
       "source": "ADES"
+    },
+    {
+      "pattern": "price-marquee-handoff",
+      "source": "Arunika Barbershop"
+    },
+    {
+      "pattern": "sticky-scrollytelling-process",
+      "source": "Arunika Barbershop"
     },
     {
       "pattern": "section-head-h2-plus-sub",
@@ -522,5 +551,15 @@
     },
     "signalHex": "#7FB069",
     "signalMaxElements": 6
-  }
+  },
+  "resources": [
+    {
+      "resource": "gsap",
+      "use": "Motion halaman ini — GSAP + ScrollTrigger dari file vendor lokal: hero load-in, scroll reveals, parallax foto hero, dan pin-scale wordmark di desktop."
+    },
+    {
+      "resource": "playwright",
+      "use": "QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, dan ukur hero mobile 390px."
+    }
+  ]
 }
