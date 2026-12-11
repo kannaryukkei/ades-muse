@@ -1,0 +1,14 @@
+{
+  "name": "auditable-numbers",
+  "what": "Angka klaim harus spesifik dan disertai atribusi (sumber/tanggal/metode) sehingga bisa diaudit.",
+  "sourceSite": "Stripe (stripe.com), Figma (figma.com), Framer (framer.com), Shopify (shopify.com) — dicek 12 Des 2026.",
+  "sourceUrl": "Lihat references/groupA.json dan references/groupB.json (Fase 11, dicek 12 Des 2026) untuk URL + bukti fetch per situs.",
+  "measurements": {
+    "status": "TEXT-FETCH ONLY — NOT RENDER-VERIFIED, 12 Des 2026",
+    "evidence": "Stripe $1,9T volume 2025; Figma '95% of the Fortune 500' + 'Based on data from March 2025'; Framer LCP 1,1 dtk / INP 95 ms / CLS 0,01 / uptime 99,99%; Shopify +50% + 'Based on external study with a Big Three global consulting firm in April, 2023'.",
+    "renderVerificationOwed": "Sumber dibaca lewat fetch teks (browser.open), bukan render browser penuh + screenshot. Verifikasi render masih hutang sebelum record ini masuk data/patterns/ sebagai VERIFIED."
+  },
+  "whenToUse": "Untuk setiap angka besar di copy (skala, persentase, performa) — tulis sumbernya di dekat angka itu.",
+  "whenNotToUse": "Jangan memakai angka tanpa sumber ('ribuan pelanggan puas', 'konversi naik 50%' tanpa studi) — tanpa atribusi itu hanya slogan.",
+  "requiresResources": []
+}
