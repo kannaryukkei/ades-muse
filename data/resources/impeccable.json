@@ -1,0 +1,18 @@
+{
+  "name": "impeccable",
+  "displayName": "Impeccable",
+  "repo": "pbakaus/impeccable",
+  "url": "https://github.com/pbakaus/impeccable",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/pbakaus/impeccable/blob/main/LICENSE",
+  "licenseVerified": "2026-12-11",
+  "licenseVerifiedVia": "GitHub API /license endpoint (SPDX id)",
+  "kind": "audit-pattern",
+  "use": "Design Audit — kosakata desain anti-generik untuk audit & polish: hierarki tipografi dipertegas, pengulangan template dipangkas, dan setiap elemen baru — seperti meter booking — harus punya alasan keberadaan yang jelas.",
+  "arunikaState": "pola audit",
+  "usedBy": [
+    "arunika"
+  ],
+  "status": "verified",
+  "notes": "Pola audit, bukan library yang diimpor."
+}
