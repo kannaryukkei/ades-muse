@@ -38,5 +38,11 @@
   "lever": null,
   "role": "reserve",
   "leverEvidence": "Skill resmi Anthropic Step 6 planned; cadangan driver QA.",
-  "roleReason": "Kalah dari playwright; cadangan."
+  "roleReason": "Kalah dari playwright; cadangan.",
+  "subLever": [
+    "qa.browser-review"
+  ],
+  "subLeverReason": {
+    "qa.browser-review": "CADANGAN — skill Anthropic: skrip Python Playwright native untuk verifikasi frontend + screenshot + log browser; planned."
+  }
 }
