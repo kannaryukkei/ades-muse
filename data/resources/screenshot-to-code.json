@@ -38,7 +38,15 @@
   "champion": true,
   "championReason": "screenshot→kode via LLM (butuh API key); onlook cadangan (editor visual)",
   "lever": "struktur",
-  "role": "advisor",
+  "role": "reserve",
   "leverEvidence": "Bedah screenshot referensi Step 2 process (layout, hierarki, komponen); memengaruhi keputusan layout, bukan emit layout.",
-  "roleReason": "Screenshot→kode via LLM (butuh API key); menasihati struktur dari referensi."
+  "roleReason": "Screenshot→kode via LLM (butuh API key); menasihati struktur dari referensi.",
+  "subLever": [
+    "struktur.section-composition",
+    "struktur.hierarchy"
+  ],
+  "subLeverReason": {
+    "struktur.section-composition": "CADANGAN — bedah screenshot referensi jadi struktur layout (Step 2); memengaruhi keputusan layout, bukan emit layout.",
+    "struktur.hierarchy": "PENASIHAT — bedah screenshot jadi 'struktur layout, hierarki, dan komponen'; hierarki referensi jadi masukan keputusan hierarki halaman."
+  }
 }
