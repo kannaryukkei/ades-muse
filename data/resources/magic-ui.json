@@ -40,5 +40,11 @@
   "lever": "efek",
   "role": "player",
   "leverEvidence": "renderMarquee() src/compiler/compile.mjs:1370 + CSS marquee :338-343; class=\"marquee\" di Pilot 1 + registry-proof index.html. CATATAN: border-beam / dot-pattern TIDAK terbukti di compiler (grep 0 hit) — hanya marquee yang ter-render.",
-  "roleReason": "Satu-satunya di kategori; pola marquee sudah dirender compiler sebagai CSS murni. Efek lain (border-beam, dot pattern) belum ada buktinya — jangan diklaim."
+  "roleReason": "Satu-satunya di kategori; pola marquee sudah dirender compiler sebagai CSS murni. Efek lain (border-beam, dot pattern) belum ada buktinya — jangan diklaim.",
+  "subLever": [
+    "komponen.marquee"
+  ],
+  "subLeverReason": {
+    "komponen.marquee": "PEMAIN — renderMarquee compile.mjs:1370 + CSS marquee; marquee harga berjalan di bawah hero, ditulis ulang sebagai CSS murni."
+  }
 }
