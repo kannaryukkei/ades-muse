@@ -99,6 +99,7 @@ function parseArgs(argv) {
     if (a === '-o' || a === '--output' || a === '--out') flags.output = argv[++i];
     else if (a === '--content') flags.content = argv[++i];
     else if (a === '--assets-manifest') flags.assetsManifest = argv[++i];
+    else if (a === '--tokens') flags.tokens = argv[++i];
     else if (a === '--rounds') flags.rounds = argv[++i];
     else if (a === '--candidates') flags.candidates = argv[++i];
     else if (a === '--final-out') flags['final-out'] = argv[++i];
@@ -215,7 +216,11 @@ function cmdBuild(positional, flags) {
 
   const { html, report } = (() => {
     try {
-      return compileContract(contract, content, { resourcesDir, patternsDir });
+      // Fase 15C D2: --tokens <tokens.json> makes the token file the
+      // source of truth for the :root palette vars (compileContract
+      // throws on any mismatch). Without it, output is unchanged.
+      const tokens = flags.tokens ? readJson(flags.tokens, 'tokens file') : null;
+      return compileContract(contract, content, { resourcesDir, patternsDir, tokens });
     } catch (err) {
       // Fase 7A: an unknown/unverified REQUIRED resource fails the build.
       console.error(`ades build: ${err.message}`);
