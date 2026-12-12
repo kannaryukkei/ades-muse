@@ -6,11 +6,21 @@
  *   1. taste-pregate  (D3 pre-gate, deterministic; must pass first)
  *   2. hallmark       (D3 review gate: Floor hard gate + fingerprint)
  *   3. impeccable     (D3 judge: 10 static detector rules, Fase 18)
+ *   3b. impeccable-binary (D3 judge: the REAL 62-rule engine binary,
+ *      Fase 19 — runs when the binary is installed, NOT_VERIFIED +
+ *      escalation when it is not; never a silent pass)
  *   4. unslop         (D4 anti-slop checklist)
  *   5. ux-rules       (D2: 38 implemented UX rules as X01–X31, Fase 18)
  *   6. anti-default   (D1 veto V1–V8, full post-build run, Fase 18)
  *   7. wdg            (D5 compliance render QA, 104 rules)
  *   8. motion         (D6 motion rules + gsap token conformance)
+ *   9. skill-rules    (Fase 19: 22 aturan static/regex baru dari lapis
+ *                      skill — taste/hallmark/unslop/impeccable/
+ *                      cc-polymath/copywriting/frontend-design — plus
+ *                      record manual/delegated untuk 228 aturan lainnya)
+ *   10. slop-id        (Fase 19 resume lapis Test: detektor slop Bahasa
+ *                      Indonesia — arsitektur skor berbobot cc-polymath
+ *                      20/30/50, frasa Indonesia; v13 skor 10 PASS)
  *
  * Fase 18 (Pekerja C): ux-rules and anti-default used to run ONLY when
  * the operator remembered to run them — they were not in STAGES at
@@ -49,11 +59,14 @@ const STAGES = [
   { id: 'taste-pregate', script: 'qa-taste-pregate.mjs', args: (round) => ['--round', String(Math.min(Math.max(round, 1), 3))] },
   { id: 'hallmark', script: 'qa-hallmark.mjs', args: () => [] },
   { id: 'impeccable', script: 'qa-impeccable.mjs', args: () => [] },
+  { id: 'impeccable-binary', script: 'qa-impeccable-binary.mjs', args: () => [] },
   { id: 'unslop', script: 'qa-unslop.mjs', args: () => [] },
   { id: 'ux-rules', script: 'qa-ux-rules.mjs', args: () => [] },
   { id: 'anti-default', script: 'qa-anti-default.mjs', args: () => [] },
   { id: 'wdg', script: 'qa-wdg.mjs', args: () => [] },
   { id: 'motion', script: 'qa-motion.mjs', args: () => [] },
+  { id: 'skill-rules', script: 'qa-skill-rules.mjs', args: () => [] },
+  { id: 'slop-id', script: 'qa-slop-id.mjs', args: () => [] },
 ];
 
 function readJsonIfExists(path) {
@@ -81,6 +94,20 @@ export function runReview(siteDir, round = 1) {
     const counts = report?.counts ?? null;
     let status = 'pass';
     let detail = '';
+    // Fase 19: a stage that exits 2 AND writes a report with status
+    // NOT_VERIFIED is a stage that could not run (tool missing) —
+    // recorded as not_verified, never as a pass or a silent fail.
+    // Any other non-zero exit stays 'fail'. (Only the binary-judge
+    // stage uses this contract today; the gate on report.status keeps
+    // other stages' exit-2 usage errors from being misread.)
+    if (res.status === 2 && report?.status === 'NOT_VERIFIED') {
+      results.push({
+        stage: stage.id, script: stage.script, status: 'not_verified',
+        exitCode: 2, counts, detail: report?.reason ?? 'tool tidak tersedia',
+        stdout: (res.stdout ?? '').trim().split('\n').slice(-6).join('\n'),
+      });
+      continue;
+    }
     if (res.error) {
       status = 'not_verified';
       detail = `gagal dijalankan: ${res.error.message}`;
@@ -122,7 +149,7 @@ if (isMain) {
   const outPath = join(resolve(siteDir), 'qa', 'review.json');
   const { mkdirSync, writeFileSync } = await import('node:fs');
   mkdirSync(join(resolve(siteDir), 'qa'), { recursive: true });
-  writeFileSync(outPath, `${JSON.stringify({ tool: 'qa-review.mjs', stages: ['taste-pregate', 'hallmark', 'impeccable', 'unslop', 'ux-rules', 'anti-default', 'wdg', 'motion'], site: siteDir, round, verdict, results }, null, 2)}\n`);
+  writeFileSync(outPath, `${JSON.stringify({ tool: 'qa-review.mjs', stages: ['taste-pregate', 'hallmark', 'impeccable', 'impeccable-binary', 'unslop', 'ux-rules', 'anti-default', 'wdg', 'motion', 'skill-rules', 'slop-id'], site: siteDir, round, verdict, results }, null, 2)}\n`);
   console.log(`\nREVIEW ${verdict} (round ${round})`);
   for (const r of results) {
     const c = r.counts ? ` — ${JSON.stringify(r.counts)}` : '';

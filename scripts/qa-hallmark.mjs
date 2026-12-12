@@ -9,7 +9,10 @@
  * repeats more than 3 of 6 axes with any of the last 3 logged builds.
  * Fase 18 adds Floor 5 as F17 (16 → 17 floor checks; F16 stays the
  * roll-up) and the Finish F1–F26 structured intake (answered, never
- * blocking) via runFinishIntake().
+ * blocking) via runFinishIntake(). Fase 19 (resume lapis Test): id
+ * Floor 5 diganti jadi F05x — F17 bertabrakan dengan Finish F17
+ * hallmark (text sliver at 1440, di finish-intake.json). Pemetaan:
+ * F05x = Floor 5 ADES (dulu F17); F17 = Finish hallmark, tidak berubah.
  *
  * What this script is and is not:
  * - Floor gates that can be decided from code are decided from code
@@ -236,7 +239,7 @@ export const FLOOR_GATES = [
     },
   },
   {
-    id: 'F17', floor: 5, name: 'Grid images shrink (minmax(0,1fr) tracks or min-width:0 items); display heads overflow-wrap + min-width:0',
+    id: 'F05x', floor: 5, name: 'Grid images shrink (minmax(0,1fr) tracks or min-width:0 items); display heads overflow-wrap + min-width:0',
     run(site) {
       // Hallmark Floor 5 (audit hallmark.md:41 butir 5): image grids use
       // minmax(0, 1fr) so items can shrink; display heads get
@@ -282,8 +285,8 @@ export const FLOOR_GATES = [
         }
       }
       return problems.length
-        ? check('F17', 'Floor 5: shrinkable image grids + display-head wrap', 'fail', problems.join('; '))
-        : check('F17', 'Floor 5: shrinkable image grids + display-head wrap', 'pass', 'grid gambar bisa menyusut (minmax(0,1fr) atau min-width:0 item); display head overflow-wrap:break-word + min-width:0');
+        ? check('F05x', 'Floor 5: shrinkable image grids + display-head wrap', 'fail', problems.join('; '))
+        : check('F05x', 'Floor 5: shrinkable image grids + display-head wrap', 'pass', 'grid gambar bisa menyusut (minmax(0,1fr) atau min-width:0 item); display head overflow-wrap:break-word + min-width:0');
     },
   },
   {

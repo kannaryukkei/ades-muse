@@ -48,6 +48,9 @@
  *
  * Fase 18: U2-light is now a MACHINE check (static proxy: bright
  * signal-background elements inside the hero — the first screen);
+ * Fase 19 (resume lapis Test): U2-light di-wire ke nilai render R23r
+ * (accentPct dari qa/hallmark.json) bila ada; proxy statis hanya
+ * fallback bila hallmark belum jalan.
  * U7 is now a MACHINE check (depth layers = base + overlay kinds
  * present in the build, max 3); U8/U9 verdicts must be RECORDED by
  * the agent in qa/unslop-signoff.json (template test verdict, 5-line
@@ -202,12 +205,37 @@ function passU2(site) {
     : check('U2-gradient-text', 'No gradient on text', 'pass', 'tidak ada gradien pada teks'));
   items.push(check('U2-contrast', 'Accent >= 4.5:1 on its background', 'manual',
     'agen: ukur kontras aksen terhadap background tempat ia dipakai (target >= 4.5:1) — tidak bisa diputuskan dari CSS statis'));
-  // Fase 18: U2-light bermesin via proxy hero (lihat brightElementsInHero).
-  const bright = brightElementsInHero(site);
-  items.push(bright.count <= 1
-    ? check('U2-light', 'One light element per screen', 'pass', `${bright.count} elemen berlatar aksen di hero (maks 1) — proxy statis layar pertama`)
-    : check('U2-light', 'One light element per screen', 'fail', `${bright.count} elemen berlatar aksen di hero (${bright.found.map((f) => f.cls).join(', ')}) — maks 1 elemen terang per layar (proxy statis layar pertama)`));
+  // Fase 19 (resume lapis Test): U2-light di-wire ke nilai RENDER hallmark
+  // R23r (qa/hallmark.json → rendered.viewport1440.accentPct) — cap yang
+  // sama dengan R23r (<=5% pass, 5–8% warn, >8% fail). Stage hallmark jalan
+  // SEBELUM unslop di qa-review, jadi nilainya ada saat pipeline jalan.
+  // Bila hallmark.json belum ada (checker dijalankan sendiri), fallback ke
+  // proxy statis Fase 18 dan catat itu di detail — bukan nilai render.
+  const renderedAccent = readRenderedAccentPct(site.siteDir);
+  if (renderedAccent !== null) {
+    const status = renderedAccent > 8 ? 'fail' : renderedAccent > 5 ? 'warn' : 'pass';
+    items.push(check('U2-light', 'One light element per screen', status,
+      `aksen menutupi ${renderedAccent.toFixed(1)}% viewport pertama (R23r render, ${renderedAccent <= 8 ? 'dalam' : 'lewat'} cap 8%) — di-wire dari qa/hallmark.json`));
+  } else {
+    // Fase 18: U2-light bermesin via proxy hero (lihat brightElementsInHero).
+    const bright = brightElementsInHero(site);
+    items.push(bright.count <= 1
+      ? check('U2-light', 'One light element per screen', 'pass', `${bright.count} elemen berlatar aksen di hero (maks 1) — proxy statis layar pertama (hallmark.json belum ada; jalankan qa-hallmark dulu untuk nilai render)`)
+      : check('U2-light', 'One light element per screen', 'fail', `${bright.count} elemen berlatar aksen di hero (${bright.found.map((f) => f.cls).join(', ')}) — maks 1 elemen terang per layar (proxy statis layar pertama; hallmark.json belum ada)`));
+  }
   return items;
+}
+
+// Fase 19: baca accentPct render dari laporan hallmark (ditulis stage
+// hallmark yang jalan SEBELUM unslop di qa-review). null bila tidak ada.
+export function readRenderedAccentPct(siteDir) {
+  try {
+    const report = JSON.parse(readFileSync(join(siteDir, 'qa', 'hallmark.json'), 'utf8'));
+    const pct = report?.rendered?.viewport1440?.accentPct;
+    return typeof pct === 'number' && Number.isFinite(pct) ? pct : null;
+  } catch {
+    return null;
+  }
 }
 
 // Fase 18: U2-light bermesin (proxy statis, didokumentasikan) — hitung

@@ -59,6 +59,10 @@ Usage:
   ades iterate <contract.json> --content <content.json> --step --out <dir> [--report-dir <dir>] [--iteration <n>] [--label <name>]
   ades iterate --execute <plan.json> --acc --content <content.json> --out <dir>
   ades iterate <contract.json> --content <content.json> --explore --max-iterations <n> --out <dir> [--deploy-dir <dir>] [--label <name>]
+  ades judge <site-dir> [--install]
+  ades tools status [--json]
+  ades tools install <slug>
+  ades tools run <slug> [args...]
 
 --validate  refuse to generate unless the contract passes the structural check
             AND the repo validator (scripts/qa-creative-contract-v2.7.mjs).
@@ -75,6 +79,19 @@ iterate     Fase 12 bertahap (koreksi arah 12 Des 2026): --step MENGANALISIS
             scaffold yang belum dicoba, berhenti setelah iterasi regresi,
             tiap iterasi di-deploy ke --deploy-dir agar terlihat live.
             See docs/loop-iteration.md.
+judge       Fase 19: run the real impeccable engine binary (62-rule
+            detector) over a built site dir. Downloads the pinned
+            binary to ~/.cache/ades/tools on --install only; without
+            the binary it exits NOT_AVAILABLE (2) and never fakes a
+            pass. Writes <site>/qa/impeccable-binary.json and exits
+            0 clean / 1 findings / 2 NOT_AVAILABLE.
+tools       Fase 19: status/install/run for the external tools in
+            data/tools.json (impeccable, sloplint, lighthouse,
+            axe-core, design.md lint, unslop-snapshot, playwright,
+            web-vitals). A tool that is not installed reports
+            NOT_AVAILABLE instead of a fake pass. See
+            data/tools.json for the pinned version / commit / SHA-256
+            of each tool.
 The compiler never invents copy: missing copy renders as a visible TODO
 placeholder. The output is a scaffold starter, not a verified site — run
 qa-site / qa-commercial on it, and a stranger test, before calling it done.`;
@@ -112,6 +129,8 @@ function parseArgs(argv) {
     else if (a === '--report-dir') flags['report-dir'] = argv[++i];
     else if (a === '--iteration') flags.iteration = argv[++i];
     else if (a === '--label') flags.label = argv[++i];
+    else if (a === '--json') flags.json = true;
+    else if (a === '--install') flags.install = true;
     else if (a === '--validate') flags.validate = true;
     else if (a === '--help' || a === '-h') flags.help = true;
     else if (a.startsWith('--')) flags[a.slice(2)] = true;
@@ -329,7 +348,116 @@ function cmdIterate(positional, flags) {
   process.exit(res.status ?? 1);
 }
 
-function main() {
+// Fase 19 (Lapis CLI): run the real impeccable engine binary over a
+// built site. Normalizes the tool's raw exit codes to the ADES
+// convention (0 clean / 1 findings / 2 NOT_AVAILABLE) and writes
+// <site>/qa/impeccable-binary.json (same shape as the pipeline stage
+// scripts/qa-impeccable-binary.mjs). Never fakes a pass.
+async function cmdJudge(positional, flags) {
+  const siteDir = positional[0];
+  if (!siteDir) { console.error(usage()); process.exit(1); }
+  const { runImpeccable } = await import('../scripts/tools/impeccable.mjs');
+  const site = resolve(siteDir);
+  const result = await runImpeccable(site, { install: Boolean(flags.install) });
+  const report = {
+    tool: 'ades judge',
+    stage: 'impeccable-binary',
+    site,
+    status: result.status === 'clean' ? 'PASS' : result.status === 'findings' ? 'FAIL' : 'NOT_VERIFIED',
+    counts: { findings: result.findings?.length ?? 0, rules: 62 },
+    findings: result.findings ?? [],
+    summary: result.summary ?? result.reason ?? '',
+    reason: result.reason ?? null,
+    binary: result.binary ?? null,
+    generatedAt: new Date().toISOString(),
+  };
+  mkdirSync(join(site, 'qa'), { recursive: true });
+  writeFileSync(join(site, 'qa', 'impeccable-binary.json'), `${JSON.stringify(report, null, 2)}\n`);
+  if (result.status === 'NOT_AVAILABLE') {
+    console.log(JSON.stringify({ tool: 'impeccable', status: 'NOT_AVAILABLE', reason: result.reason }, null, 2));
+    process.exit(2);
+  }
+  if (result.status === 'error') {
+    console.error(`ades judge: ${result.reason ?? result.summary}`);
+    process.exit(1);
+  }
+  console.log(report.summary);
+  for (const f of result.findings) console.log(`  ${f.severity ?? 'warning'}  ${f.antipattern} — ${f.file ?? ''}${f.line ? `:${f.line}` : ''} — ${f.snippet ?? f.name ?? ''}`);
+  console.log(`Report: ${join(site, 'qa', 'impeccable-binary.json')}`);
+  process.exit(report.status === 'PASS' ? 0 : 1);
+}
+
+// Fase 19 (Lapis CLI): status/install/run for the external tools in
+// data/tools.json. `status` probes live availability; `install`
+// downloads the pinned tool (SHA-256 verified) into ADES_TOOLS_DIR;
+// `run` forwards to the wrapper (or the existing delegated script).
+async function cmdTools(positional, flags) {
+  const [sub, slug, ...rest] = positional;
+  const toolsIndex = await import('../scripts/tools/index.mjs');
+  const { manifest, repoRoot } = toolsIndex.loadManifest();
+  const known = manifest.tools.map((t) => t.slug).join(', ');
+  if (sub === 'status') {
+    const rows = toolsIndex.probeAvailability(manifest, repoRoot);
+    if (flags.json) {
+      console.log(JSON.stringify({ tool: 'ades tools status', generatedAt: new Date().toISOString(), tools: rows }, null, 2));
+      return;
+    }
+    console.log('ades tools status:');
+    for (const r of rows) console.log(`  ${r.installed ? 'READY  ' : 'MISSING'} ${r.slug} [${r.status}] — ${r.detail}`);
+    console.log('MISSING = tool tidak terpasang — wrapper keluar NOT_AVAILABLE (exit 2), bukan lolos.');
+    return;
+  }
+  if (sub === 'install') {
+    if (!slug) { console.error('Usage: ades tools install <slug>'); process.exit(1); }
+    const entry = toolsIndex.getTool(manifest, slug);
+    if (!entry) { console.error(`ades tools: unknown tool "${slug}". Known: ${known}`); process.exit(1); }
+    if (entry.status === 'unavailable') { console.log(`ades tools: ${slug} is unavailable — ${entry.reason}`); process.exit(2); }
+    if (slug === 'impeccable') {
+      const { installBinary } = await import('../scripts/tools/impeccable.mjs');
+      const res = await installBinary(entry);
+      console.log(`ades tools: impeccable ${res.key} installed → ${res.dest} (${res.bytes} B, sha256 verified)`);
+      return;
+    }
+    if (slug === 'sloplint') {
+      const { installScript } = await import('../scripts/tools/sloplint.mjs');
+      const res = await installScript(entry);
+      console.log(`ades tools: sloplint installed → ${res.dest} (${res.bytes} B, sha256 verified)`);
+      return;
+    }
+    if (slug === 'unslop-snapshot') {
+      const { installScript } = await import('../scripts/tools/unslop-snapshot.mjs');
+      const res = await installScript(entry);
+      console.log(`ades tools: unslop-snapshot installed → ${res.dest} (${res.bytes} B, sha256 verified)`);
+      return;
+    }
+    console.log(`ades tools: ${slug} — ${entry.install ?? 'no installer; see data/tools.json'}`);
+    return;
+  }
+  if (sub === 'run') {
+    if (!slug) { console.error('Usage: ades tools run <slug> [args...]'); process.exit(1); }
+    const entry = toolsIndex.getTool(manifest, slug);
+    if (!entry) { console.error(`ades tools: unknown tool "${slug}". Known: ${known}`); process.exit(1); }
+    if (entry.status === 'unavailable') { console.log(`ades tools: ${slug} is unavailable — ${entry.reason}`); process.exit(2); }
+    const delegated = { lighthouse: 'run-lighthouse.mjs', 'web-vitals': 'measure-web-vitals.mjs' };
+    const script = delegated[slug]
+      ? join(repoRoot, 'scripts', delegated[slug])
+      : join(repoRoot, 'scripts', 'tools', `${slug}.mjs`);
+    if (!existsSync(script)) {
+      console.error(`ades tools: wrapper tidak ditemukan: ${script}`);
+      process.exit(1);
+    }
+    const args = [...rest];
+    if (flags.output) args.push('--out', flags.output);
+    if (flags.json) args.push('--json');
+    if (flags.install) args.push('--install');
+    const res = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8', stdio: 'inherit' });
+    process.exit(res.status ?? 1);
+  }
+  console.error(usage());
+  process.exit(1);
+}
+
+async function main() {
   const { positional, flags } = parseArgs(process.argv.slice(2));
   if (flags.help || positional.length === 0) { console.log(usage()); process.exit(flags.help ? 0 : 1); }
   const [cmd, ...rest] = positional;
@@ -337,6 +465,8 @@ function main() {
   else if (cmd === 'validate') cmdValidate(rest, flags);
   else if (cmd === 'brief') cmdBrief(rest, flags);
   else if (cmd === 'iterate') cmdIterate(rest, flags);
+  else if (cmd === 'judge') await cmdJudge(rest, flags);
+  else if (cmd === 'tools') await cmdTools(rest, flags);
   else { console.error(`ades: unknown command "${cmd}"\n${usage()}`); process.exit(1); }
 }
 

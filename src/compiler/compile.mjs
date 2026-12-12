@@ -4039,7 +4039,7 @@ function cssFase14() {
 .hero-demo-fallback{margin-top:12px;font-size:16px}
 .hero-demo-fallback a{color:var(--c-on-dark);text-decoration:underline}
 .ledger-item{padding:16px 0;border-bottom:1px solid var(--c-muted)}
-.ledger-item .ledger-row{border-bottom:0;padding:0}
+.ledger-item .ledger-row{border-bottom:0;padding:0 0 8px}
 .ledger-item .ledger-desc{color:var(--c-muted);font-size:15px;line-height:1.6;margin:8px 0 0;max-width:68ch}
 .hero-evidence{margin-top:16px;font-size:16px;color:var(--c-muted-on-dark)}
 /* Kartu .quote/.case SELALU di atas field -> teksnya warna on-field

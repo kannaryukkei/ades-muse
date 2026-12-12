@@ -10,7 +10,9 @@
  *      must come from a dealt direction, not from a hand-edited
  *      palette/hero) → BUILD (already done by the caller; this script
  *      runs on the built site dir) → D3 taste-pregate → D3 hallmark →
- *      D3 impeccable → D4 unslop → D2 ux-rules → D1 anti-default →
+ *      D3 impeccable → D3 impeccable-binary (Fase 19: real engine
+ *      binary; NOT_VERIFIED fails the run + escalates, never a
+ *      silent pass) → D4 unslop → D2 ux-rules → D1 anti-default →
  *      D5 wdg → D6 motion → rendered qa-site → commercial QA.
  *
  * Rules (orchestration.md §3):
