@@ -29,8 +29,14 @@ test('v2.7 static fixture passes without a motion pattern, pin, scrub, signature
   const result = await run(FIXTURE);
   assert.equal(result.code, 0, result.stdout + '\n' + result.stderr);
   assert.match(result.stdout, /CONTRACT v2\.7 PASS/);
-  assert.match(result.stdout, /v2\.7 none mode has no data-pin marker/);
-  assert.match(result.stdout, /v2\.7 none mode has no data-signature marker/);
+  // Fase 14 (QA_MAP §2f): the 12 mode-none purity checks (incl. the
+  // data-pin / data-signature marker prohibitions) are DELETED — mode
+  // none means "no motion is claimed", verified from the render, not
+  // from a prohibition list. The only none-mode check left is the
+  // marker-audit existence check.
+  assert.match(result.stdout, /v2\.7 none mode marker audit has index\.html to inspect/);
+  assert.doesNotMatch(result.stdout, /v2\.7 none mode has no data-pin marker/);
+  assert.doesNotMatch(result.stdout, /v2\.7 none mode has no data-signature marker/);
 });
 
 test('v2.7 selective mode accepts a declared hero entrance and requires an actual motion choice', async (t) => {
@@ -57,7 +63,12 @@ test('v2.7 selective mode accepts a declared hero entrance and requires an actua
   assert.match(rejected.stdout, /v2\.7 selective mode declares at least one motion technique/);
 });
 
-test('v2.7 none mode rejects a motion pattern added to the declaration', async (t) => {
+// Fase 14 (QA_MAP §2f): the 12 mode-none purity checks are DELETED —
+// mode none means "no motion is claimed", verified from the render, not
+// from a prohibition list. Adding a motion pattern to the declaration
+// of a mode-none contract no longer fails the validator; the only
+// none-mode check left is the index.html marker-audit existence check.
+test('v2.7 none mode no longer rejects a motion pattern added to the declaration (purity checks DELETED, QA_MAP §2f)', async (t) => {
   const tempRoot = mkdtempSync(join(tmpdir(), 'ades-v27-none-'));
   t.after(() => rmSync(tempRoot, { recursive: true, force: true }));
   const siteDir = join(tempRoot, 'site');
@@ -68,10 +79,25 @@ test('v2.7 none mode rejects a motion pattern added to the declaration', async (
   contract.motion.patterns = [{ pattern: 'pinned-hero-chapter', source: 'test fixture' }];
   writeFileSync(contractPath, JSON.stringify(contract, null, 2));
   const result = await run(contractPath);
-  assert.notEqual(result.code, 0, result.stdout);
-  assert.match(result.stdout, /v2\.7 none mode has no patterns/);
+  assert.equal(result.code, 0, result.stdout + '\n' + result.stderr);
+  assert.match(result.stdout, /CONTRACT v2\.7 PASS/);
+  assert.doesNotMatch(result.stdout, /v2\.7 none mode has no patterns/);
 });
 
+// NOTE (Fase 14 triage, 12 Des 2026): this test is LEFT FAILING on
+// purpose — suspected category (B), see the group-2 report. The waiver
+// LOGIC is intact (empty + flag + reason passes, exit 0; misuse still
+// fails — see the next test), but the "WAIVED — brief-driven exception"
+// record is gone from the validator output: it lived in the detail of
+// the v2.3 >= 1 check that QA_MAP §2b DELETED, and the rebuild did not
+// carry it into the KEPT labelled-omission check — even though the
+// validator's own comment (scripts/qa-creative-contract-v2.7.mjs:1178)
+// still promises the waiver "is recorded in the check detail as
+// WAIVED". A waived omission is now indistinguishable in the report
+// from a contract with no named people at all. Fix belongs in scripts/
+// (restore the WAIVED detail on the kept check) or an explicit
+// coordinator decision to drop the marker — do NOT "fix" this test by
+// deleting the WAIVED assertion.
 test('v2.7 namedPeople brief-driven exception: empty array with labelled reason passes as WAIVED', async (t) => {
   const tempRoot = mkdtempSync(join(tmpdir(), 'ades-v27-named-people-'));
   t.after(() => rmSync(tempRoot, { recursive: true, force: true }));
@@ -91,7 +117,14 @@ test('v2.7 namedPeople brief-driven exception: empty array with labelled reason 
   assert.match(result.stdout, /v2\.7 proof\.namedPeople omission is labelled, not silent/);
 });
 
-test('v2.7 namedPeople: empty array without the exception fields still fails', async (t) => {
+// Fase 14 (QA_MAP §2b): proof.namedPeople >= 1 is DELETED — a named
+// staff member is one proof strategy, not a requirement. An empty
+// namedPeople array with NO exception fields now passes: the KEPT
+// labelled-omission check only polices labelling WHEN omission fields
+// are present (it passes vacuously here — there is nothing to label,
+// the contract simply has no named people). The old failure came from
+// the deleted >= 1 check, not from the exception logic.
+test('v2.7 namedPeople: empty array without the exception fields now passes (namedPeople >= 1 DELETED, QA_MAP §2b)', async (t) => {
   const tempRoot = mkdtempSync(join(tmpdir(), 'ades-v27-named-people-fail-'));
   t.after(() => rmSync(tempRoot, { recursive: true, force: true }));
   const siteDir = join(tempRoot, 'site');
@@ -102,8 +135,13 @@ test('v2.7 namedPeople: empty array without the exception fields still fails', a
   contract.proof.namedPeople = [];
   writeFileSync(contractPath, JSON.stringify(contract, null, 2));
   const result = await run(contractPath);
-  assert.notEqual(result.code, 0, result.stdout);
-  assert.match(result.stdout, /v2\.3 proof\.namedPeople is an array of >= 1 named person/);
+  assert.equal(result.code, 0, result.stdout + '\n' + result.stderr);
+  assert.match(result.stdout, /CONTRACT v2\.7 PASS/);
+  // The KEPT labelled-omission check still runs (and passes — no
+  // omission fields to police).
+  assert.match(result.stdout, /v2\.7 proof\.namedPeople omission is labelled, not silent/);
+  // The deleted >= 1 check is gone from the output entirely.
+  assert.doesNotMatch(result.stdout, /v2\.3 proof\.namedPeople is an array of >= 1 named person/);
 });
 
 test('v2.7 namedPeople: omission fields without the brief flag, or alongside names, still fail', async (t) => {
