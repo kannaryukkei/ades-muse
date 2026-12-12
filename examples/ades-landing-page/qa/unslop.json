@@ -91,13 +91,13 @@
           "id": "U3-weight",
           "name": "Heading weight 400–500 (never 700–900)",
           "status": "fail",
-          "detail": "bobot heading di luar 400–500: .hero h1 900 (baris 146); .section-head h2 900 (baris 170)"
+          "detail": "bobot heading di luar 400–500: .hero h1 900 (baris 158); .section-head h2 900 (baris 182)"
         },
         {
           "id": "U3-tracking",
           "name": "Tracking: 0 <16px, -0.02em >=40px, -0.03em >=56px",
           "status": "fail",
-          "detail": "tracking di luar aturan: .hero h1 -.02em @ clamp(2rem, 9vw, 3.5rem) (baris 146); .anno-label .06em @ 12px (baris 157); .hero-time .big -.02em @ clamp(24px,4.5vw,30px) (baris 159); .hero-time .unit .12em @ clamp(18px,2.6vw,26px) (baris 160); .process-now .12em @ 13px (baris 219); .card .note .12em @ 12px (baris 235); .card .pick .12em @ 14px (baris 237); .example-badge .08em @ 12px (baris 306); .case-kind .1em @ 13px (baris 317); .ref-card .ref-state .12em @ 13px (baris 334); .contact-block b .12em @ 14px (baris 375); .price-live .label .12em @ 14px (baris 401); .summary .sum-row span .12em @ 14px (baris 431)"
+          "detail": "tracking di luar aturan: .hero h1 -.02em @ clamp(2rem, 9vw, 3.5rem) (baris 158); .anno-label .06em @ 12px (baris 169); .hero-time .big -.02em @ clamp(24px,4.5vw,30px) (baris 171); .hero-time .unit .12em @ clamp(18px,2.6vw,26px) (baris 172); .process-now .12em @ 13px (baris 231); .card .note .12em @ 12px (baris 247); .card .pick .12em @ 14px (baris 249); .example-badge .08em @ 12px (baris 320); .case-kind .1em @ 13px (baris 331); .ref-card .ref-state .12em @ 13px (baris 348); .contact-block b .12em @ 14px (baris 411); .price-live .label .12em @ 14px (baris 437); .summary .sum-row span .12em @ 14px (baris 467)"
         },
         {
           "id": "U3-hero-size",
@@ -126,7 +126,7 @@
           "id": "U4-radius",
           "name": "Nested radii: control 8–10, card 12–16, panel 14–20",
           "status": "fail",
-          "detail": ".btn 999px (kontrol harus 8–10, baris 128); button.submit 999px (kontrol harus 8–10, baris 403); .hero-demo-load 999px (kartu/panel harus 12–20, baris 577)"
+          "detail": ".btn 999px (kontrol harus 8–10, baris 140); button.submit 999px (kontrol harus 8–10, baris 439); .hero-demo-load 999px (kartu/panel harus 12–20, baris 613)"
         },
         {
           "id": "U4-nesting",

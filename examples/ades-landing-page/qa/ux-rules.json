@@ -2,10 +2,10 @@
   "tool": "qa-ux-rules.mjs (Fase 15C D2 — ui-ux-pro-max-skill)",
   "source": "data/ux-rules.json: 240 aturan dari quick-reference.md (komit 24355cfc); 38 entri terimplementasi sebagai X01–X31",
   "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
-  "generatedAt": "2026-12-12T12:23:54.501Z",
+  "generatedAt": "2026-12-12T14:02:25.695Z",
   "counts": {
-    "pass": 23,
-    "fail": 2,
+    "pass": 24,
+    "fail": 1,
     "warn": 3,
     "na": 2,
     "not_verified": 1
@@ -34,7 +34,7 @@
       "id": "X02",
       "name": "color-accessible-pairs",
       "status": "pass",
-      "detail": "25 pasangan warna CSS memenuhi AA",
+      "detail": "24 pasangan warna CSS memenuhi AA",
       "rules": [
         {
           "ruleId": "color-accessible-pairs",
@@ -99,7 +99,7 @@
       "id": "X07",
       "name": "heading-hierarchy",
       "status": "pass",
-      "detail": "21 heading, H1 tepat 1, tanpa lompat level",
+      "detail": "25 heading, H1 tepat 1, tanpa lompat level",
       "rules": [
         {
           "ruleId": "heading-hierarchy",
@@ -112,7 +112,7 @@
       "id": "X08",
       "name": "touch-target-size",
       "status": "pass",
-      "detail": "10 target pointer diukur di 390px, semua ≥24px",
+      "detail": "16 target pointer diukur di 390px, semua ≥24px — 3 di antaranya 24–44px (di bawah rekomendasi Apple/Material 44/48)",
       "rules": [
         {
           "ruleId": "web-target-size",
@@ -130,7 +130,7 @@
       "id": "X09",
       "name": "primary-action",
       "status": "pass",
-      "detail": "2 CTA primer terisi di 11 section, maks 1 per section",
+      "detail": "2 CTA primer terisi di 12 section, maks 1 per section",
       "rules": [
         {
           "ruleId": "primary-action",
@@ -226,7 +226,7 @@
       "id": "X16",
       "name": "readable-font-size",
       "status": "fail",
-      "detail": "font body terkecil di 390px: 14px dari 43 elemen (batas 16px)",
+      "detail": "font body terkecil di 390px: 14px dari 55 elemen (batas 16px)",
       "rules": [
         {
           "ruleId": "readable-font-size",
@@ -301,8 +301,8 @@
     {
       "id": "X21",
       "name": "spacing-scale",
-      "status": "fail",
-      "detail": "28 nilai spacing bukan kelipatan 4pt: nav.main a padding: 12px 10px (ada 10px); .btn padding: 12px 22px (ada 22px); .cta padding: 12px 22px (ada 22px); .hero-facts gap: 10px 28px (ada 10px); .status padding: 6px 12px (ada 6px); .hero-cta gap: 14px (ada 14px) (+22 lagi)",
+      "status": "pass",
+      "detail": "margin/padding/gap semua kelipatan 4pt",
       "rules": [
         {
           "ruleId": "spacing-scale",
@@ -403,7 +403,7 @@
       "id": "X28",
       "name": "breakpoint-consistency",
       "status": "warn",
-      "detail": "breakpoint: 640, 860px — tidak mencakup 375 dan/atau 1440; verifikasi manual apakah base styles cukup untuk 375 dan 1440 tidak pecah",
+      "detail": "breakpoint: 640, 641, 860px — tidak mencakup 375 dan/atau 1440; verifikasi manual apakah base styles cukup untuk 375 dan 1440 tidak pecah",
       "rules": [
         {
           "ruleId": "breakpoint-consistency",

@@ -53,6 +53,12 @@
           "padTop": 144
         },
         {
+          "words": 61,
+          "height": 984.296875,
+          "perWindow": 30.5,
+          "padTop": 160
+        },
+        {
           "words": 64,
           "height": 688.5625,
           "perWindow": 64,
@@ -65,15 +71,15 @@
           "padTop": 160
         },
         {
-          "words": 118,
+          "words": 108,
           "height": 888.921875,
-          "perWindow": 118,
+          "perWindow": 108,
           "padTop": 128
         },
         {
-          "words": 132,
+          "words": 126,
           "height": 761.6875,
-          "perWindow": 132,
+          "perWindow": 126,
           "padTop": 144
         },
         {
@@ -107,13 +113,13 @@
           "padTop": 160
         }
       ],
-      "maxWordsPerWindow": 132,
+      "maxWordsPerWindow": 126,
       "signal": "#F4600C",
       "accentArea": 44066.58447265625,
       "accentCount": 3,
       "accentPct": 3.400199419186439,
       "medianH2": 40,
-      "photoFracBelowHero": 0.05141430178353164,
+      "photoFracBelowHero": 0.04601933777757619,
       "overflowX": false
     },
     "viewport1280x800": {
@@ -193,7 +199,7 @@
       "id": "F11",
       "name": "Word budget: <=450 visible words",
       "status": "fail",
-      "detail": "883 kata terlihat di halaman (anggaran hallmark: 450) — potong sebelum bicara soal rasa"
+      "detail": "881 kata terlihat di halaman (anggaran hallmark: 450) — potong sebelum bicara soal rasa"
     },
     {
       "id": "F12",
@@ -211,7 +217,7 @@
       "id": "F14",
       "name": "First CSS line is the stamp",
       "status": "pass",
-      "detail": "stamp: /* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v10, Visual Contract v2."
+      "detail": "stamp: /* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v12, Visual Contract v2."
     },
     {
       "id": "F15",
@@ -229,7 +235,7 @@
       "id": "R23",
       "name": "Accent past ~5% of viewport",
       "status": "manual",
-      "detail": "proxy statis: 9 aturan memakai #f4600c (cap kontrak: 6; penempatan tercatat: header a.cta, hero a.cta) — persentase area aksen di viewport hanya bisa diukur dari render; lihat rendered.accentPct"
+      "detail": "proxy statis: 11 aturan memakai #f4600c (cap kontrak: 6; penempatan tercatat: header a.cta, hero a.cta) — persentase area aksen di viewport hanya bisa diukur dari render; lihat rendered.accentPct"
     },
     {
       "id": "R59",
@@ -247,7 +253,7 @@
       "id": "R77",
       "name": "Every section has mass",
       "status": "pass",
-      "detail": "11 section punya massa"
+      "detail": "12 section punya massa"
     },
     {
       "id": "R78",
@@ -271,7 +277,7 @@
       "id": "F11w",
       "name": "Words per 900px window <=80 at 1440",
       "status": "fail",
-      "detail": "jendela terpadat 132 kata/900px (>80)"
+      "detail": "jendela terpadat 126 kata/900px (>80)"
     },
     {
       "id": "R23r",

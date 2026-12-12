@@ -8,9 +8,9 @@
     "license": "MIT"
   },
   "site": "examples/ades-landing-page",
-  "gate": "GATE: PASS 0 (round 1 of max 3)",
+  "gate": "GATE: PASS 0 (round 2 of max 3)",
   "gatePass": true,
-  "round": 1,
+  "round": 2,
   "counts": {
     "manual": 2,
     "pass": 13,
@@ -55,7 +55,7 @@
       "id": "T12",
       "name": "Page <= ~900 words",
       "status": "pass",
-      "detail": "879 kata di halaman (anggaran ~900)"
+      "detail": "881 kata di halaman (anggaran ~900)"
     },
     {
       "id": "T13",
@@ -85,7 +85,7 @@
       "id": "T02",
       "name": "section-height: no section taller than 1320px",
       "status": "warn",
-      "detail": "5 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)"
+      "detail": "6 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)"
     },
     {
       "id": "T04-1440",
