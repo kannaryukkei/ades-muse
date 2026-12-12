@@ -138,8 +138,8 @@
   },
   "hero": {
     "framing": "full-bleed-photo",
-    "desktopComposition": "H1 teks TERLIHAT (bukan wordmark monument): dua baris Space Grotesk di panel ink — baris 1 putih, baris 2 hijau sebagai action; foto workspace di kanan 42% dengan scrub parallax 6%, Lenis smooth scroll menggerakkan semuanya. TANPA pin — hero tidak ditahan saat scroll. Panel ink membawa numeral 24 jam, evidence line, dan satu baris CTA.",
-    "mobileComposition": "Independent composition: foto sebagai top band (18vh, full-bleed, tanpa teks di atasnya); H1 dua baris di bawah foto; numeral 24 jam, evidence line, dan CTA menumpuk di panel ink — evidence line dan CTA HARUS masuk viewport pertama 390x844. Gutter 20px di 390px.",
+    "desktopComposition": "Wordmark monument: kata ADES outline raksasa memenuhi lebar hero (H1 teks dua baris tetap di DOM tapi visually-hidden); foto workspace di kanan 42% dengan scrub parallax 6%, Lenis smooth scroll menggerakkan semuanya. TANPA pin — hero tidak ditahan saat scroll. Panel ink membawa numeral 24 jam, evidence line, dan satu baris CTA; marquee harga di bawah hero.",
+    "mobileComposition": "Independent composition: foto sebagai top band (18vh, full-bleed, tanpa teks di atasnya); wordmark ADES di bawah foto; numeral 24 jam, evidence line, dan CTA menumpuk di panel ink — evidence line dan CTA HARUS masuk viewport pertama 390x844. Gutter 20px di 390px.",
     "evidence": "Paket starter Rp1.500.000 · Lolos QA gate v2.7 sebelum live · Konsultasi 24 jam via WhatsApp",
     "visualSubject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it",
     "maxElements": 15,
@@ -415,11 +415,11 @@
     "whatChanged": "Deep green-charcoal ink is the dominant field (paper is only a secondary band); display type is Space Grotesk + Inter — no system-ui anywhere, no serif anywhere; the hero is a READABLE two-line H1 (last line green) over a full-bleed photo ground — not a 50/50 split, not the Roda photo-field hero, and not a monument wordmark (v3); Lenis smooth scroll is ON but the hero is NOT pinned (v3: pin-scale held the scroll); the section order follows the selling-sites learnings of Fase 11 (hero → proof strip → why → process → stack wall as confirmation → price → 3D scene → proof gallery → FAQ → hours → CTA echoing the process); a proof strip with four auditable numbers sits directly below the hero; every Kenapa card carries an attached checkable stat; the Roda Pagi gallery is one internal example in Flowbite device-mockup frames with a working PhotoSwipe lightbox, not a portfolio; headings use the Open Props fluid type scale (H1 fluid-3, H2 fluid-2); a \"Dibangun Dengan\" wall lists the fourteen Fase 10 players with Lucide icons on the page; the accent is leaf-green signal on dark ink — green means chat WhatsApp — not rust on cream; the photos are real licensed photos, not SVG illustrations."
   },
   "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. Risiko baru v6: strip bukti angka tepat di bawah hero bisa terasa seperti pamer — mitigasi: tiap angka ber-atribusi di proofNumbers (M5) dan hanya 4 angka; dinding \"Dibangun Dengan\" yang pindah ke bawah bisa terasa jauh — mitigasi: proof strip sudah mengisi slot bukti dini.",
-  "signatureElement": "Bukti langsung: strip 4 angka yang bisa dicek tepat di bawah hero + H1 dua baris yang terbaca (baris terakhir hijau, skala fluid Open Props) + harga Rp1.500.000 di depan (hero facts + marquee + proof strip) + satu adegan 3D three.js yang berputar + section \"Dibangun Dengan\" empat belas pemain berikon Lucide + galeri Roda Pagi yang live dan bisa diklik sampai ukuran penuh + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
+  "signatureElement": "Bukti langsung: wordmark ADES outline raksasa di hero (H1 teks tetap di DOM, visually-hidden) + strip 4 angka yang bisa dicek tepat di bawah hero + harga Rp1.500.000 di depan (hero facts + marquee + proof strip) + satu adegan 3D three.js yang berputar + section \"Dibangun Dengan\" empat belas pemain berikon Lucide + galeri Roda Pagi yang live dan bisa diklik sampai ukuran penuh + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
   "operatorApproval": {
-    "by": "Muse (operator) — contract v6 Fase 11, di-build + di-QA 12 Des 2026",
+    "by": "Muse (operator) — contract v7 Fase 12 (loop iterasi 2 ronde x 2 varian), di-build + di-QA 12 Des 2026",
     "date": "2026-12-12",
-    "version": "2.7 (Pilot 1 v6: proof strip, Kenapa ber-stat, dinding konfirmasi, penutup proses, check M1–M8 + C1 — build --validate 243/243 + validator 503/503)"
+    "version": "2.7 (Pilot 1 v7: scaffold monument — pemenang loop Fase 12, seri skor kritik 1-1 vs proof-first; wordmark ADES kembali, pin wordmark HANYA bila motion pattern pin dideklarasikan (compiler fix Fase 12: tanpa pin, proof top 798); build --validate 245/245 + validator 507/507)"
   },
   "motion": {
     "library": "gsap",
@@ -520,18 +520,18 @@
       "mitigation": "motion.revealCount dihitung ulang dari laporan build, bukan dikarang; qa-commercial check 6 (exact match) yang mengawasi."
     },
     {
-      "decision": "H1 teks TERLIHAT dua baris (bukan monument wordmark), baris 1 putih, baris 2 hijau.",
-      "rejectedAlternative": "Wordmark ADES 300px dengan pin-scale (v3 — scroll kehambat; H1 teks disembunyikan, wordmark kontras fill cuma 2,05:1, warning L7) atau H1 tiga baris dengan highlight hijau di baris terakhir (gagal validator: actionColor harus token action yang berbeda dari highlightColor, dan satu-satunya token action adalah hijau itu sendiri).",
+      "decision": "Hero kembali ke wordmark monument ADES (scaffold \"monument\", pemenang loop Fase 12) — H1 teks tetap di DOM (visually-hidden, untuk aksesibilitas), wordmark outline raksasa yang terlihat; TANPA pin-scale.",
+      "rejectedAlternative": "H1 teks TERLIHAT dua baris (v5/v6) atau wordmark v3 dengan pin-scale (scroll kehambat; H1 disembunyikan, kontras fill cuma 2,05:1, warning L7).",
       "reasonClass": "original",
-      "reason": "Satu loud element yang terbaca: H1 adalah pesannya, bukan labelnya. Dua baris mengikuti aturan two-tone Fase 2 (baris 1 putih, baris 2 hijau — persis pola Roda Pagi yang dirancang compiler untuk H1 2-baris) dan lolos L3: putih #FFFFFF kontras 2,53:1 vs hijau #7FB069 (ambang 1,25). Tidak ada baris polos, jadi tidak ada yang menenggelamkan highlight.",
-      "cost": "H1 kehilangan frasa \"sebelum live\" (tiga baris menjadi dua).",
-      "mitigation": "Frasa lengkap \"Lolos QA gate v2.7 sebelum live\" tetap ada di heroFacts, satu baris di bawah H1, dan di metaDescription."
+      "reason": "Loop Fase 12 menantang bentuk v6 dengan scaffold proof-first; skor kritik seri 1-1 (satu minor: gambar lazy di bawah fold) dan monument menang tie-break ronde. Wordmark v7 tidak memakai pin (tidak ada motion pattern pin; tidak ada data-pin di HTML), jadi keberatan v3 soal scroll tidak berlaku; warning L7 soal kontras fill wordmark tetap muncul (dekoratif, aria-hidden) dan dicatat di laporan Fase 12. Verdict rasa tetap milik user + stranger test (belum jalan).",
+      "cost": "H1 dua baris yang terbaca (v5/v6) hilang dari pandangan — pengunjung pertama melihat kata ADES raksasa, bukan pesannya; pesan harus dibaca dari numeral + evidence line + proof strip.",
+      "mitigation": "H1 teks tetap di DOM (visually-hidden, terbaca screen reader + mesin pencari); pesan \"Satu halaman. Lolos QA.\" tetap tersampaikan lewat hero facts, numeral 24 jam, dan marquee harga tepat di bawah hero. Bila verdict HP/stranger test bilang wordmark membingungkan, scaffold bisa diganti ke proof-first tanpa mengubah konten (kontrak yang sama, satu field)."
     }
   ],
   "precommitmentPredictions": [
     {
       "dimension": "perception",
-      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling. The readable two-line H1 + proof strip + marquee price band carry the offer.",
+      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling. The giant ADES wordmark + proof strip + marquee price band carry the offer.",
       "viewport": "1440px desktop hero, first viewport",
       "passSignal": "Stranger 5-second test: the visitor names the business kind and the 24-hour consultation. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
     },
@@ -539,7 +539,7 @@
       "dimension": "responsive",
       "claim": "At 390px the hero re-composes (photo top band, readable H1 below) with zero horizontal overflow and the evidence line plus CTA inside the first viewport.",
       "viewport": "390x844 mobile hero",
-      "passSignal": "MEASURED after the v6 build (Playwright, 390x844) — hero CTA top 748 / bottom 796, inside the first viewport; zero horizontal overflow (scrollWidth 390). STATUS: VERIFIED — measured 12 Des 2026."
+      "passSignal": "MEASURED after the v7 build (Playwright, 390x844) — hero CTA top 726 / bottom 774, inside the first viewport; zero horizontal overflow (scrollWidth 390). Wordmark hero, no pin-spacer: proof strip top 798 at 1440px (v6: 839). STATUS: VERIFIED — measured 12 Des 2026."
     },
     {
       "dimension": "comprehension",
@@ -683,6 +683,10 @@
     {
       "pattern": "case-study-with-numbers",
       "source": "Fase 11: Stripe, Vercel, Framer, Webflow"
+    },
+    {
+      "pattern": "monument-wordmark-hero",
+      "source": "Fase 12: Pangkas Senja"
     }
   ],
   "colorRoles": {
@@ -754,5 +758,6 @@
       "resource": "web-vitals",
       "use": "QA performa halaman ini — LCP/CLS/INP build nyata diukur dengan web-vitals saat QA; bukan runtime halaman."
     }
-  ]
+  ],
+  "scaffold": "monument"
 }
