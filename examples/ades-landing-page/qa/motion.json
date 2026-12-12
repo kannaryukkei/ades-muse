@@ -1,0 +1,110 @@
+{
+  "tool": "qa-motion.mjs",
+  "stage": "D6-motion",
+  "source": {
+    "repo": "emilkowalski/emilkowalski-skills",
+    "skill": "motion",
+    "runtime": "gsap (executor, unchanged)"
+  },
+  "site": "examples/ades-landing-page",
+  "note": "Canonical tokens: data/motion-policy.json. compile.mjs does NOT read that file yet (outside scope) — this script checks the contract + built HTML/CSS against it.",
+  "counts": {
+    "manual": 5,
+    "pass": 6,
+    "warn": 1,
+    "fail": 2,
+    "deviation": 1
+  },
+  "checks": [
+    {
+      "id": "M01",
+      "name": "Frequency gate (>=100/day = no animation)",
+      "status": "manual",
+      "detail": "frekuensi pemakaian tidak dideklarasikan di kontrak — bila halaman ini dipakai >=100×/hari, semua animasi harus dihapus"
+    },
+    {
+      "id": "M02",
+      "name": "Every animation has a named purpose",
+      "status": "manual",
+      "detail": "11 aturan transisi/animasi tanpa momen bernama di kontrak — agen: sebutkan tujuan tiap animasi dalam satu kalimat, hapus yang tak punya tujuan"
+    },
+    {
+      "id": "M03",
+      "name": "Never ease-in on UI",
+      "status": "pass",
+      "detail": "tidak ada ease-in pada transisi/animasi UI (ease-out masuk, ease-in-out bergerak, ease hover, linear konstan)"
+    },
+    {
+      "id": "M04",
+      "name": "Duration budget: UI <=300ms",
+      "status": "warn",
+      "detail": "reveal 600ms lolos allowance marketing emilkowalski (0.5–0.6 dtk) TAPI melebihi cap entrance unslop (300–500ms) — konflik lintas tahap untuk pemilik compiler"
+    },
+    {
+      "id": "M05",
+      "name": "Only transform / opacity (+ clip-path, height accordion)",
+      "status": "pass",
+      "detail": "transisi hanya memakai transform/opacity (+ clip-path/height)"
+    },
+    {
+      "id": "M06",
+      "name": "Never scale(0)",
+      "status": "pass",
+      "detail": "tidak ada scale(0) — entrance mulai dari scale(0.9–0.97) + opacity 0"
+    },
+    {
+      "id": "M07",
+      "name": "Press feedback: scale(0.97) @ ~160ms",
+      "status": "pass",
+      "detail": ":active memakai scale(0.97)"
+    },
+    {
+      "id": "M08",
+      "name": "Hover transitions exist and use ease",
+      "status": "pass",
+      "detail": "8 aturan :hover, semua dengan transition di selector dasar"
+    },
+    {
+      "id": "M09",
+      "name": "One entrance per container, stagger 30–80ms",
+      "status": "manual",
+      "detail": "reveal dipicu scroll (start 'top 88%', once) — simultaneity hanya bisa diputuskan di render. 8 container dengan >1 elemen .reveal (bukti-angka: 10, kenapa-ades: 5, cara-kerja: 4). Agen: scroll pelan — apakah dua elemen dalam satu container pernah beranimasi bersamaan tanpa stagger? Stagger: 30–80ms, total produk UI <~300ms, hero/marketing 100–150ms."
+    },
+    {
+      "id": "M10",
+      "name": "Animations are interruptible",
+      "status": "manual",
+      "detail": "agen: mulai sebuah animasi lalu picu kebalikannya di tengah jalan — apakah ia berbalik dengan mulus, atau menunggu selesai / melompat? (butuh interaksi live)"
+    },
+    {
+      "id": "M11",
+      "name": "Two-phase gesture (track 1:1, release spring)",
+      "status": "manual",
+      "detail": "agen: geser lalu lepas — fase track harus 1:1 tanpa easing, fase release spring ber-velocity; dismiss 40–50% atau velocity >~0.11; rubber-band di ujung"
+    },
+    {
+      "id": "M12",
+      "name": "Mobile: 100svh/100dvh, input >=16px, touch-action, hover gate",
+      "status": "fail",
+      "detail": "hero tidak memakai 100svh; shell tidak memakai 100dvh; hover tidak di-gate @media (hover: hover) and (pointer: fine)"
+    },
+    {
+      "id": "M13",
+      "name": "Reduced-motion: softer variant, not zero",
+      "status": "deviation",
+      "detail": "DEVIATION (bukan FAIL): reduced-motion mematikan animasi total (CSS transition:none + guard JS early-return) — emilkowalski minta varian lebih lembut (opacity-only), tapi mematikan total adalah pilihan yang bisa dipertahankan"
+    },
+    {
+      "id": "M14",
+      "name": "Layout shift: img dims, font size-adjust + preload, skeleton",
+      "status": "fail",
+      "detail": "fallback font tanpa size-adjust; font tidak di-preload"
+    },
+    {
+      "id": "M15",
+      "name": "GSAP token conformance",
+      "status": "pass",
+      "detail": "reveal 34 elemen — kanon: y:24, 0.6s, power2.out, start 'top 88%', once (verifikasi nilai di build, bukan di kontrak); parallax 0% — sesuai kanon (tanpa parallax)"
+    }
+  ]
+}
