@@ -75,6 +75,46 @@ function sectionBodies(site) {
   return out;
 }
 
+/**
+ * Fase 17 (checker correction, F09): does the HTML contain a card
+ * NESTED inside another card? The original regex matched any two class
+ * attributes containing "card" within 2000 characters — including
+ * SIBLING cards in a grid (the v12 showcase: 3 sibling .showcase-card
+ * articles; Roda Pagi's 6 sibling .opt-card labels). Siblings are not
+ * card-in-card; only nesting is. This scans tags with a stack, so a
+ * card element fails only when an ANCESTOR element is also a card. A
+ * "card element" is an element with a class token exactly `card` or
+ * ending in `-card` (showcase-card, opt-card, ref-card) — a plural
+ * container (`cards`) or a grid (`card-grid`) is not a card.
+ * <script>/<style> blocks and comments are stripped first so JS/CSS
+ * text cannot fake tags.
+ */
+export function hasCardInCard(html) {
+  const clean = String(html ?? '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+  const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+  const stack = [];
+  const re = /<\/?([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g;
+  let m;
+  while ((m = re.exec(clean)) !== null) {
+    const [full, tag, attrs] = m;
+    const name = tag.toLowerCase();
+    if (full.startsWith('</')) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].name === name) { stack.length = i; break; }
+      }
+      continue;
+    }
+    const cls = /class\s*=\s*"([^"]*)"/i.exec(attrs)?.[1] ?? '';
+    const isCard = cls.split(/\s+/).some((t) => t === 'card' || t.endsWith('-card'));
+    if (isCard && stack.some((ancestor) => ancestor.isCard)) return true;
+    if (!full.endsWith('/>') && !VOID.has(name)) stack.push({ name, isCard });
+  }
+  return false;
+}
+
 /** Evaluate a CSS clamp()/min()/max() length at a viewport width (px). */
 export function evalCssLength(value, viewportPx) {
   if (typeof value !== 'string') return null;
@@ -256,8 +296,10 @@ export const FLOOR_GATES = [
       const problems = [];
       const purpleBlue = /linear-gradient\([^)]*(purple|violet|#8b5cf6|#7c3aed|#a855f7)[^)]*(blue|#3b82f6|#2563eb|#60a5fa)|linear-gradient\([^)]*(blue|#3b82f6|#2563eb)[^)]*(purple|violet|#8b5cf6|#7c3aed)/i.test(site.html);
       if (purpleBlue) problems.push('gradien ungu→biru ditemukan');
-      const cardInCard = /class\s*=\s*"[^"]*card[^"]*"[^>]*>[\s\S]{0,2000}?class\s*=\s*"[^"]*card[^"]*"/i.test(site.html);
-      if (cardInCard) problems.push('card di dalam card ditemukan');
+      // Fase 17: hasCardInCard tests NESTING, not proximity — the old
+      // regex failed any two "card" classes within 2000 chars, including
+      // sibling cards in a grid (v12 showcase, Roda Pagi opt-cards).
+      if (hasCardInCard(site.html)) problems.push('card di dalam card ditemukan');
       const text = visibleText(site.html);
       if (containsEmoji(text)) problems.push('emoji dipakai sebagai ikon/dekorasi di teks terlihat');
       return problems.length

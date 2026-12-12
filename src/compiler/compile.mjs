@@ -688,6 +688,8 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .proof-strip .strip{display:flex;flex-wrap:wrap;gap:32px;margin-top:8px}
 .proof-strip .proof-stat{flex:1 1 200px;min-width:200px;border-left:3px solid var(--c-signal);padding-left:20px}
 .proof-strip .proof-stat .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
+/* Fase 17 (brand stance): proof numbers are tabular — checkable figures must not wobble when read. */
+.ledger-price,.proof-stat .stat,.showcase-fact{font-variant-numeric:tabular-nums}
 .proof-strip .proof-stat p{color:var(--c-muted);font-size:16px}
 .dim-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;font-size:16px;font-weight:800}
 .dim-note .dim-track{flex:1;min-width:24px;height:2px;background:var(--c-text);position:relative}
@@ -780,6 +782,28 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .ref-card a{display:inline-block;margin-top:10px;font-size:13px;word-break:break-all}
 .ref-card .ref-icon{display:block;width:24px;height:24px;margin-bottom:10px;color:var(--c-text)}
 .ref-card .ref-icon svg{display:block}
+
+/* showcase (Fase 17): the proof room — live sites, no images */
+.showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.showcase-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:24px}
+.showcase-card.featured{grid-column:1/-1;padding:32px;border-left:6px solid var(--c-signal)}
+.showcase-card h3{font-size:20px;font-weight:800}
+.showcase-card.featured h3{font-size:clamp(28px,4vw,40px);font-weight:900}
+.showcase-kind{font-size:16px;color:var(--c-muted);margin-top:6px}
+.showcase-fact{font-size:20px;font-weight:900;margin-top:12px;font-variant-numeric:tabular-nums}
+.showcase-card.featured .showcase-fact{font-size:clamp(22px,3vw,28px)}
+.showcase-detail{font-size:16px;color:var(--c-muted);margin-top:8px;line-height:1.5}
+.showcase-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:16px;font-weight:800;color:var(--c-text)}
+.showcase-link svg{width:20px;height:20px;flex:none}
+/* Fase 17: the featured card is full-width — on desktop its verdict
+   fact becomes a right-hand score column so the card is not half
+   empty (first v12 screenshot: content filled only the left half).
+   Single column below 861px (mobile keeps the stacked order). */
+@media (min-width:861px){
+.showcase-card.featured{display:grid;grid-template-columns:1.15fr .85fr;column-gap:48px;align-items:center}
+.showcase-card.featured h3,.showcase-card.featured .showcase-kind,.showcase-card.featured .showcase-detail,.showcase-card.featured .showcase-link{grid-column:1}
+.showcase-card.featured .showcase-fact{grid-column:2;grid-row:1/span 4;margin-top:0;text-align:right;font-size:clamp(32px,4vw,48px)}
+}
 
 /* threejs-signature-scene (Fase 8): one WebGL stage + static fallback image */
 .three-stage{position:relative;width:100%;height:70vh;min-height:420px;border-radius:8px;overflow:hidden;background:var(--c-dark)}
@@ -1031,6 +1055,18 @@ function cssScaffold(scaffold, v) {
 .scaffold-editorial-ledger main section:nth-of-type(odd) .big-statement{color:var(--c-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .example-note,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep p,.scaffold-editorial-ledger main section:nth-of-type(odd) .hscroll-gallery figcaption{color:var(--c-muted-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num{color:var(--c-on-dark)}
+/* Fase 17 — card interiors on a dark field (phase-shift fix): a card
+   keeps a LIGHT field inside a dark section, so its text must stay
+   dark. The odd-section override above paints every h3 near-white and
+   the section color inherits near-white into cards; measured 1.12:1
+   (invisible) in the first v12 qa-site run. These rules restore
+   --c-text for exactly the elements that sit on a light card and carry
+   no explicit muted color of their own. Muted elements (.showcase-kind,
+   .showcase-detail, .case-kind, .case-timeline) keep --c-muted, which
+   already passes on the light card. The mockup-grid figcaption sits
+   directly on the dark field (not on a card) and takes --c-muted-on-dark. */
+.scaffold-editorial-ledger main section:nth-of-type(odd) .showcase-card h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .showcase-card .showcase-fact,.scaffold-editorial-ledger main section:nth-of-type(odd) .case h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .case .case-result,.scaffold-editorial-ledger main section:nth-of-type(odd) .case .case-quote,.scaffold-editorial-ledger main section:nth-of-type(odd) .case p:not(.case-kind):not(.case-timeline){color:var(--c-text)}
+.scaffold-editorial-ledger main section:nth-of-type(odd) .figures figcaption{color:var(--c-muted-on-dark)}
 `;
   }
   if (scaffold === 'narrative') {
@@ -2583,6 +2619,47 @@ ${cardsHtml || `        ${TODO(`reference cards for "${section.name}"`)}`}
   </section>`;
 }
 
+/**
+ * Showcase of live sites (Fase 17): the proof room. Three sites built
+ * with ADES, each a live link — the featured site (Senja) first, full
+ * width, biggest; the rest half-width below. No images: Senja and
+ * Arunika have no photos in the repo, and a fake screenshot would be
+ * invented proof — text + live link is the honest display.
+ * Data: content.showcase[] { name, kind, fact, detail, url, featured? }.
+ * A missing/empty showcase renders an honest TODO, never invented sites.
+ */
+function renderShowcase(ctx, section) {
+  const { content } = ctx;
+  const items = Array.isArray(content.showcase) ? content.showcase : [];
+  if (items.length === 0) ctx.placeholders.push(`showcase sites for "${section.name}" (content.showcase is empty — no sites invented)`);
+  const featured = items.find((it) => it?.featured) ?? items[0];
+  const rest = items.filter((it) => it !== featured);
+  const card = (it, isFeatured) => {
+    const url = typeof it?.url === 'string' && it.url.length > 0 ? it.url : '';
+    if (!url) ctx.placeholders.push(`showcase site "${it?.name ?? '?'}" has no live URL — link omitted, site not invented`);
+    return `        <article class="showcase-card${isFeatured ? ' featured' : ''}">
+          <h3>${escapeHtml(it?.name ?? '')}</h3>
+          ${it?.kind ? `<p class="showcase-kind">${escapeHtml(it.kind)}</p>` : ''}
+          ${it?.fact ? `<p class="showcase-fact">${escapeHtml(it.fact)}</p>` : ''}
+          ${it?.detail ? `<p class="showcase-detail">${escapeHtml(it.detail)}</p>` : ''}
+          ${url ? `<a class="showcase-link" href="${escapeAttr(url)}" target="_blank" rel="noopener">Buka situs live ${iconSvg('arrow-right')}</a>` : ''}
+        </article>`;
+  };
+  const cardsHtml = [
+    ...(featured ? [card(featured, true)] : []),
+    ...rest.map((it) => card(it, false)),
+  ].join('\n');
+  return `  <!-- ${section.name.toUpperCase()}: showcase of live sites -->
+    <section class="showcase" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section)}
+      <div class="showcase-grid">
+${cardsHtml || `        ${TODO(`showcase sites for "${section.name}"`)}`}
+      </div>
+    </div>
+  </section>`;
+}
+
 /** Shared <details> accordion items for the FAQ (Fase 10). Used by
  * renderFaq (contracts with a dedicated 'faq' section). Fase 14 (C-19):
  * the legacy use inside renderGallery is DELETED — FAQ only comes from
@@ -3773,6 +3850,7 @@ export const LAYOUT_RENDERERS = new Map([
   ['hours-statement', renderHoursStatement],
   ['cta-band', renderCtaBand],
   ['reference-grid', renderReferenceGrid],
+  ['showcase', renderShowcase],
   ['form', renderForm],
   ['service-price-ledger-by-system', renderPriceLedger],
   ['process-ledger', renderProcessLedger],

@@ -41,27 +41,31 @@ export const SCAFFOLDS = ['monument', 'proof-first', 'narrative'];
  * vocabulary is an honest failure, not a silent placement.
  */
 export const KNOWN_ROLES = [
-  'hero', 'proof', 'argument', 'voices', 'process', 'evidence', 'wall',
+  'hero', 'proof', 'showcase', 'argument', 'voices', 'process', 'evidence', 'wall',
   'price', 'scene', 'jolt', 'objection', 'info', 'closing', 'footer',
   'cases',
 ];
 
 export const SCAFFOLD_ROLE_ORDERS = {
-  // hero → proof → why → voices → process → cases → wall → price →
+  // Fase 17: 'showcase' is proof you can OPEN (live sites), not proof
+  // numbers — it sits directly after 'proof' in every scaffold, so the
+  // loop can never silently move the proof room away from the proof.
+  // hero → proof → showcase → why → voices → process → cases → wall → price →
   // 3D → jolt → FAQ → info → CTA → footer.
-  monument: ['hero', 'proof', 'argument', 'voices', 'process', 'evidence', 'wall',
+  monument: ['hero', 'proof', 'showcase', 'argument', 'voices', 'process', 'evidence', 'wall',
     'price', 'scene', 'jolt', 'objection', 'info', 'closing', 'footer'],
   // Proof is the shape: price pulled up one slot (behind process).
-  'proof-first': ['hero', 'proof', 'argument', 'voices', 'process', 'price', 'evidence',
+  'proof-first': ['hero', 'proof', 'showcase', 'argument', 'voices', 'process', 'price', 'evidence',
     'wall', 'scene', 'jolt', 'objection', 'info', 'closing', 'footer'],
   // Story first: process moves to position 2, proof is demoted
   // (trades early proof for story); jolt stays mid-page.
-  narrative: ['hero', 'process', 'argument', 'voices', 'proof', 'evidence', 'wall',
+  narrative: ['hero', 'process', 'argument', 'voices', 'proof', 'showcase', 'evidence', 'wall',
     'price', 'scene', 'jolt', 'objection', 'info', 'closing', 'footer'],
   // Fase 14 (v9) editorial-ledger: proof right after the hero, then the
   // argument, process, voices, cases, price, evidence, objections, info,
-  // closing, footer — the declared v9 order.
-  'editorial-ledger': ['hero', 'proof', 'argument', 'process', 'voices', 'cases',
+  // closing, footer — the declared v9 order. Fase 17: showcase right
+  // after proof (the proof room follows the proof numbers).
+  'editorial-ledger': ['hero', 'proof', 'showcase', 'argument', 'process', 'voices', 'cases',
     'price', 'evidence', 'objection', 'info', 'closing', 'footer'],
 };
 

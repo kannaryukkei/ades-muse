@@ -34,7 +34,7 @@ const BASE = JSON.parse(readFileSync(join(ROOT, 'examples', 'ades-landing-page',
 // Fase 14 (I-01): the loop orders by sections[].role — the live Pilot
 // contract declares none yet, so the fixture annotates its own copy.
 const ROLE_BY_NAME = {
-  Hero: 'hero', 'Bukti Angka': 'proof', 'Kenapa ADES': 'argument',
+  Hero: 'hero', 'Bukti Angka': 'proof', 'Tiga Situs, Tiga Bentuk': 'showcase', 'Kenapa ADES': 'argument',
   Testimoni: 'voices', 'Cara Kerja': 'process', 'Layanan & Harga': 'price',
   'Studi Kasus': 'evidence', 'Dibangun Dengan': 'wall', 'Adegan 3D': 'scene',
   'Contoh Nyata': 'jolt', FAQ: 'objection', 'Jam & Lokasi': 'info',
@@ -53,7 +53,7 @@ test('iterate: three scaffolds exist and each has a distinct ROLE order', () => 
   for (const s of SCAFFOLDS) {
     assert.equal(SCAFFOLD_ROLE_ORDERS[s][0], 'hero', `${s}: hero first`);
     assert.equal(SCAFFOLD_ROLE_ORDERS[s].at(-1), 'footer', `${s}: footer last`);
-    assert.equal(SCAFFOLD_ROLE_ORDERS[s].length, 14, `${s}: all 14 roles (12 + voices + evidence since Fase 13)`);
+    assert.equal(SCAFFOLD_ROLE_ORDERS[s].length, 15, `${s}: all 15 roles (14 + showcase since Fase 17 — proof you can open, directly after proof)`);
   }
 });
 

@@ -709,6 +709,35 @@ test('C1: v11 proof ledger renders rows from proofStrip (not a card grid); proof
   assert.ok(!r2.html.includes('cards-empty'), 'proof strip must not contain a cards-empty placeholder');
 });
 
+// --- Fase 17: showcase of live sites (brand stance D4 — proof you can open)
+test('Fase 17: showcase renders Senja featured first + 3 live links, no images; empty showcase is a TODO, never invented sites', () => {
+  const { html, report } = compileContract(pilotContract, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(html.includes('<section class="showcase" id="tiga-situs-tiga-bentuk"'), 'v12 must render a showcase section after Bukti Angka');
+  const show = html.split('id="tiga-situs-tiga-bentuk"')[1].split('</section>')[0];
+  assert.strictEqual((show.match(/class="showcase-card/g) ?? []).length, 3, 'showcase must render 3 site cards');
+  assert.ok(show.indexOf('Pangkas Senja') < show.indexOf('Arunika'), 'Senja must be first (featured)');
+  assert.ok(show.includes('showcase-card featured'), 'Senja card must be featured (full-width)');
+  assert.ok(!show.includes('<img'), 'showcase must not render images — Senja/Arunika have no photos in the repo; a fake screenshot would be invented proof');
+  assert.ok(show.includes('https://kannaryukkei.github.io/ades-muse/examples/pangkas-senja/'), 'Senja card must link to the live Senja site');
+  assert.ok(show.includes('https://kannaryukkei.github.io/ades-muse/examples/arunika/'), 'Arunika card must link to the live Arunika site');
+  assert.ok(show.includes('https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/'), 'Roda Pagi card must link to the live Roda Pagi site');
+  assert.ok(html.includes('font-variant-numeric:tabular-nums'), 'proof numbers (incl. showcase facts) must be tabular (brand stance D4)');
+  // Fase 17 phase-shift lock: the showcase sits on a DARK field, but its
+  // cards keep a LIGHT field — card interiors must stay --c-text, never
+  // inherit the dark section's near-white (measured 1.12:1 in v12 qa-site
+  // before this rule). The mockup-grid figcaption sits on the dark field
+  // itself and must take --c-muted-on-dark.
+  assert.ok(html.includes('section:nth-of-type(odd) .showcase-card h3'), 'dark-section card h3 must be reset to --c-text (phase-shift fix)');
+  assert.ok(html.includes('section:nth-of-type(odd) .case h3'), 'dark-section case h3 must be reset to --c-text (phase-shift fix)');
+  assert.ok(html.includes('section:nth-of-type(odd) .figures figcaption{color:var(--c-muted-on-dark)}'), 'dark-section mockup caption must take --c-muted-on-dark');
+  assert.ok(html.includes('.showcase-card.featured{display:grid'), 'featured card must be a two-column score layout on desktop (not half-empty)');
+  assert.ok(!report.placeholders.some((p) => p.includes('showcase')), 'v12 showcase must not render a placeholder');
+  const empty = JSON.parse(JSON.stringify(pilotContent));
+  empty.showcase = [];
+  const r2 = compileContract(pilotContract, empty, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(r2.report.placeholders.some((p) => p.includes('showcase sites')), 'empty showcase must be a TODO placeholder, never invented sites');
+});
+
 test('C1 regression: contracts without proofStrip keep the old behaviour (Roda Pagi)', () => {
   const { html } = compileContract(compilable(goldenContract, RODA_STEPS), goldenContent);
   assert.ok(!html.includes('<section class="proof-strip"'), 'Roda Pagi has no proofStrip and must not render a proof-strip section');
@@ -752,7 +781,7 @@ test('Fase 13: scaffold orders include Testimoni + Studi Kasus and stay order-sa
   // sections below are the live Pilot 1 sections annotated with their
   // roles (the live contract carries no roles yet — that annotation is
   // the coordinator's job; the test annotates its own fixture).
-  const ROLE_BY_NAME = { Hero: 'hero', 'Bukti Angka': 'proof', 'Kenapa ADES': 'argument', Testimoni: 'voices', 'Cara Kerja': 'process', 'Layanan & Harga': 'price', 'Studi Kasus': 'evidence', 'Dibangun Dengan': 'wall', 'Adegan 3D': 'scene', 'Contoh Nyata': 'jolt', FAQ: 'objection', 'Jam & Lokasi': 'info', 'Siap Pesan?': 'closing', Footer: 'footer' };
+  const ROLE_BY_NAME = { Hero: 'hero', 'Bukti Angka': 'proof', 'Tiga Situs, Tiga Bentuk': 'showcase', 'Kenapa ADES': 'argument', Testimoni: 'voices', 'Cara Kerja': 'process', 'Layanan & Harga': 'price', 'Studi Kasus': 'evidence', 'Dibangun Dengan': 'wall', 'Adegan 3D': 'scene', 'Contoh Nyata': 'jolt', FAQ: 'objection', 'Jam & Lokasi': 'info', 'Siap Pesan?': 'closing', Footer: 'footer' };
   const sections = pilotContract.sections.map((s) => ({ ...s, role: ROLE_BY_NAME[s.name] }));
   for (const [name, order] of Object.entries(SCAFFOLD_ROLE_ORDERS)) {
     assert.ok(order.includes('voices'), `${name}: order must include voices (Testimoni)`);
