@@ -65,6 +65,7 @@ const LAYOUT_PATTERNS = new Set([
   'price-board', 'card-grid', 'option-widget', 'steps', 'gallery', 'timetable',
   'form', 'testimonials', 'faq', 'cta-band', 'marquee', 'reference-grid',
   'editorial-split', 'single-column', 'process', 'hero', 'proof-strip',
+  'case-study',
 ]);
 
 const MOTION_VOCABULARY = new Set([
