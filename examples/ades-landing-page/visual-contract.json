@@ -138,8 +138,8 @@
   },
   "hero": {
     "framing": "full-bleed-photo",
-    "desktopComposition": "Wordmark monument: kata ADES outline raksasa memenuhi lebar hero (H1 teks dua baris tetap di DOM tapi visually-hidden); foto workspace di kanan 42% dengan scrub parallax 6%, Lenis smooth scroll menggerakkan semuanya. TANPA pin — hero tidak ditahan saat scroll. Panel ink membawa numeral 24 jam, evidence line, dan satu baris CTA; marquee harga di bawah hero.",
-    "mobileComposition": "Independent composition: foto sebagai top band (18vh, full-bleed, tanpa teks di atasnya); wordmark ADES di bawah foto; numeral 24 jam, evidence line, dan CTA menumpuk di panel ink — evidence line dan CTA HARUS masuk viewport pertama 390x844. Gutter 20px di 390px.",
+    "desktopComposition": "H1 teks TERLIHAT (bukan wordmark monument): dua baris di panel ink — baris 1 putih, baris 2 sebagai action; foto workspace di kanan 42% dengan scrub parallax 6%, Lenis smooth scroll menggerakkan semuanya. TANPA pin — hero tidak ditahan saat scroll. Panel ink membawa numeral 24 jam, evidence line, dan satu baris CTA; marquee harga di bawah hero.",
+    "mobileComposition": "Independent composition: foto sebagai top band (18vh, full-bleed, tanpa teks di atasnya); wordmark ADES di bawah foto; numeral 24 jam, evidence line, dan CTA menumpuk di panel ink — evidence line dan CTA HARUS masuk viewport pertama 390x844. Gutter 20px di 390px. (Hero mobile memakai H1 teks dua baris.)",
     "evidence": "Paket starter Rp1.500.000 · Lolos QA gate v2.7 sebelum live · Konsultasi 24 jam via WhatsApp",
     "visualSubject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it",
     "maxElements": 15,
@@ -165,7 +165,7 @@
     "liveStatus": "24 jam · konsultasi via WhatsApp",
     "actionColor": "#7FB069",
     "handoff": {
-      "kind": "marquee"
+      "kind": "static-proof"
     },
     "copy": {
       "maxWordsPerLine": 3,
@@ -231,17 +231,6 @@
       "minColumnBalance": 0.45
     },
     {
-      "name": "Dibangun Dengan",
-      "purpose": "Dinding konfirmasi SETELAH argumen (T4: logo wall sebagai konfirmasi, Webflow) — keempat belas pemain yang benar-benar menjalankan atau membentuk halaman ini, dengan tautan repo dan ikon Lucide.",
-      "visualIdea": "\"Dibangun Dengan\" wall ala Arunika (sources-wall): empat belas kartu — GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, web-vitals — masing-masing dengan ikon Lucide, komponen yang dipakai, dan tautan repo. Kartu pola bertanda \"pola diterjemahkan\", kartu QA bertanda \"QA\".",
-      "layoutPattern": "reference-grid",
-      "kicker": "DIBANGUN DENGAN",
-      "sub": "Runtime, pola, dan QA.",
-      "maxEmptyFieldRatio": 0.3,
-      "minComponents": 3,
-      "minColumnBalance": 0.45
-    },
-    {
       "name": "Layanan & Harga",
       "purpose": "Satu harga tetap + risk reversal proses (T3): konsultasi gratis, kontrak disetujui dulu baru di-build, 2 revisi termasuk. Keberatan 'mahal?' dijawab di sini, di dalam copy (S4).",
       "visualIdea": "Satu kartu layanan ala Arunika: nama, deskripsi singkat, harga Rp1.500.000 sebagai numeral terbesar di kartu, risk reversal tertulis di bawah harga, dan tombol Pilih yang mengarah ke WhatsApp.",
@@ -250,6 +239,17 @@
       "sub": "1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.",
       "maxEmptyFieldRatio": 0.4,
       "minComponents": 5,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Dibangun Dengan",
+      "purpose": "Dinding konfirmasi SETELAH argumen (T4: logo wall sebagai konfirmasi, Webflow) — keempat belas pemain yang benar-benar menjalankan atau membentuk halaman ini, dengan tautan repo dan ikon Lucide.",
+      "visualIdea": "\"Dibangun Dengan\" wall ala Arunika (sources-wall): empat belas kartu — GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, web-vitals — masing-masing dengan ikon Lucide, komponen yang dipakai, dan tautan repo. Kartu pola bertanda \"pola diterjemahkan\", kartu QA bertanda \"QA\".",
+      "layoutPattern": "reference-grid",
+      "kicker": "DIBANGUN DENGAN",
+      "sub": "Runtime, pola, dan QA.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 3,
       "minColumnBalance": 0.45
     },
     {
@@ -417,9 +417,9 @@
   "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. Risiko baru v6: strip bukti angka tepat di bawah hero bisa terasa seperti pamer — mitigasi: tiap angka ber-atribusi di proofNumbers (M5) dan hanya 4 angka; dinding \"Dibangun Dengan\" yang pindah ke bawah bisa terasa jauh — mitigasi: proof strip sudah mengisi slot bukti dini.",
   "signatureElement": "Bukti langsung: wordmark ADES outline raksasa di hero (H1 teks tetap di DOM, visually-hidden) + strip 4 angka yang bisa dicek tepat di bawah hero + harga Rp1.500.000 di depan (hero facts + marquee + proof strip) + satu adegan 3D three.js yang berputar + section \"Dibangun Dengan\" empat belas pemain berikon Lucide + galeri Roda Pagi yang live dan bisa diklik sampai ukuran penuh + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
   "operatorApproval": {
-    "by": "Muse (operator) — contract v7 Fase 12 (loop iterasi 2 ronde x 2 varian), di-build + di-QA 12 Des 2026",
+    "by": "Muse (operator) — explore pilot1-explore-1 iter-1: scaffold monument → proof-first, tanpa ACC per iterasi (mode eksplorasi, batas maks 2 iterasi)",
     "date": "2026-12-12",
-    "version": "2.7 (Pilot 1 v7: scaffold monument — pemenang loop Fase 12, seri skor kritik 1-1 vs proof-first; wordmark ADES kembali, pin wordmark HANYA bila motion pattern pin dideklarasikan (compiler fix Fase 12: tanpa pin, proof top 798); build --validate 245/245 + validator 507/507)"
+    "version": "2.7 (pilot1-explore-1 iter-1: scaffold proof-first — bentuk dieksplorasi live; keputusan akhir tetap butuh verdict operator)"
   },
   "motion": {
     "library": "gsap",
@@ -474,10 +474,7 @@
       "OGL signature scene — threejs menang tuas 3D di filter Fase 9 (aktif r187, renderer sudah ada); OGL cadangan (nyaris mati suri)."
     ],
     "mode": "selective",
-    "rationale": "GSAP reveals + centred parallax 6% + Lenis smooth scroll: halaman harus TERASA dibangun saat di-scroll, bukan cuma terlihat dibangun saat diam. Tidak ada pin di v4: pin-scale v3 menahan scroll selama +=60% dan itulah yang membuat user merasa scroll \"sangat kehambat\". ScrollTrigger tetap dipakai (scrub parallax foto hero), Lenis tetap (desktop-only, mati di touch + reduced motion). Satu adegan three.js di tengah halaman adalah momen gerak kedua setelah marquee — dengan lazy-init + pause saat offscreen (fix Fase 8) sehingga tidak membebani scroll.",
-    "persistentMotion": {
-      "kind": "marquee"
-    }
+    "rationale": "GSAP reveals + centred parallax 6% + Lenis smooth scroll: halaman harus TERASA dibangun saat di-scroll, bukan cuma terlihat dibangun saat diam. Tidak ada pin di v4: pin-scale v3 menahan scroll selama +=60% dan itulah yang membuat user merasa scroll \"sangat kehambat\". ScrollTrigger tetap dipakai (scrub parallax foto hero), Lenis tetap (desktop-only, mati di touch + reduced motion). Satu adegan three.js di tengah halaman adalah momen gerak kedua setelah marquee — dengan lazy-init + pause saat offscreen (fix Fase 8) sehingga tidak membebani scroll."
   },
   "stance": {
     "sourceTruth": "Satu-satunya bukti yang sah adalah situs yang sudah live dan lolos QA — Roda Pagi, dibangun ulang dari kontrak dan di-diff dengan HTML emas — ditambah angka QA build v5 yang sudah diukur.",
@@ -683,10 +680,6 @@
     {
       "pattern": "case-study-with-numbers",
       "source": "Fase 11: Stripe, Vercel, Framer, Webflow"
-    },
-    {
-      "pattern": "monument-wordmark-hero",
-      "source": "Fase 12: Pangkas Senja"
     }
   ],
   "colorRoles": {
@@ -759,5 +752,5 @@
       "use": "QA performa halaman ini — LCP/CLS/INP build nyata diukur dengan web-vitals saat QA; bukan runtime halaman."
     }
   ],
-  "scaffold": "monument"
+  "scaffold": "proof-first"
 }
