@@ -1,0 +1,134 @@
+{
+  "tool": "copy-seo",
+  "title": "qa-copy-seo (copywriting + seo-audit)",
+  "verdict": "PASS",
+  "counts": {
+    "pass": 15,
+    "fail": 0,
+    "warn": 1,
+    "manual": 1,
+    "na": 0
+  },
+  "checks": [
+    {
+      "id": "CP01",
+      "source": "copywriting",
+      "status": "pass",
+      "detail": "tidak ada pola AI-tells yang terdeteksi",
+      "evidence": null
+    },
+    {
+      "id": "CP02",
+      "source": "copywriting",
+      "status": "pass",
+      "detail": "CTA memakai kata kerja + objek, tautan sungguhan, tidak disabled",
+      "evidence": null
+    },
+    {
+      "id": "CP03",
+      "source": "copywriting",
+      "status": "pass",
+      "detail": "eyebrow di 0 tempat (maks 2)",
+      "evidence": null
+    },
+    {
+      "id": "CP04",
+      "source": "copywriting",
+      "status": "pass",
+      "detail": "tidak ada klaim absolut tanpa angka/bukti di kalimat yang sama",
+      "evidence": null
+    },
+    {
+      "id": "CP05",
+      "source": "copywriting",
+      "status": "pass",
+      "detail": "0 momen punchy (maks 2)",
+      "evidence": null
+    },
+    {
+      "id": "CP06",
+      "source": "copywriting",
+      "status": "manual",
+      "detail": "three-question gate per baris (bisa dibayangkan? falsifiable? swap test) + decompose-and-lock — tidak bisa diputuskan statik; jalankan sebagai stranger test pada H1/subhead/tiap heading section",
+      "evidence": null
+    },
+    {
+      "id": "CP07",
+      "source": "copywriting",
+      "status": "pass",
+      "detail": "H1 spesifik: \"Jangan percaya kami.\n        Percaya angkanya.\"",
+      "evidence": null
+    },
+    {
+      "id": "SE01",
+      "source": "seo-audit",
+      "status": "pass",
+      "detail": "title 57 karakter",
+      "evidence": null
+    },
+    {
+      "id": "SE02",
+      "source": "seo-audit",
+      "status": "pass",
+      "detail": "meta description 157 karakter",
+      "evidence": null
+    },
+    {
+      "id": "SE03",
+      "source": "seo-audit",
+      "status": "pass",
+      "detail": "tepat 1 H1",
+      "evidence": null
+    },
+    {
+      "id": "SE04",
+      "source": "seo-audit",
+      "status": "pass",
+      "detail": "keyword \"jangan\" ada di 100 kata pertama",
+      "evidence": null
+    },
+    {
+      "id": "SE05",
+      "source": "seo-audit",
+      "status": "pass",
+      "detail": "4 gambar semua ber-alt + nama deskriptif",
+      "evidence": null
+    },
+    {
+      "id": "SE06",
+      "source": "seo-audit",
+      "status": "pass",
+      "detail": "semua anchor internal menunjuk id yang ada",
+      "evidence": null
+    },
+    {
+      "id": "SE07",
+      "source": "seo-audit",
+      "status": "pass",
+      "detail": "hierarki heading logis: 1→2→2→2→3→3→3→2→2→3→3→3→2→3→2→2→2→2→3→3→3",
+      "evidence": null
+    },
+    {
+      "id": "SE08",
+      "source": "seo-audit",
+      "status": "warn",
+      "detail": "link canonical tidak ada",
+      "evidence": null
+    },
+    {
+      "id": "SE09",
+      "source": "seo-audit",
+      "status": "pass",
+      "detail": "JSON-LD ada di HTML statis — keberadaan di DOM render tetap diverifikasi qa-site (Playwright)",
+      "evidence": null
+    },
+    {
+      "id": "SE10",
+      "source": "seo-audit",
+      "status": "pass",
+      "detail": "info kontak (email/tel/WA/alamat) ada",
+      "evidence": null
+    }
+  ],
+  "generatedAt": "2026-12-12T11:16:21.062Z"
+}
