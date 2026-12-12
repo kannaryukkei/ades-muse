@@ -1,6 +1,6 @@
 {
   "tool": "qa-commercial.mjs",
-  "schemaVersion": 2.2,
+  "schemaVersion": "2.7",
   "ctaSource": "hero.primaryCTA.label",
   "rendered": true,
   "renderError": null,
@@ -9,46 +9,6 @@
       "name": "hero evidence text appears in the rendered hero",
       "ok": true,
       "detail": "\"Senin–Sabtu 08.00–17.00, Minggu tutup · 6 kursi tunggu · Kopi Rp15.000\""
-    },
-    {
-      "name": "hero element count 7 <= maxElements 7 (1440px)",
-      "ok": true,
-      "detail": "7 visible hero elements at 1440px"
-    },
-    {
-      "name": "hero element count 7 <= maxElements 7 (390px)",
-      "ok": true,
-      "detail": "7 visible hero elements at 390px"
-    },
-    {
-      "name": "section \"hero\" word count 48 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "48 words"
-    },
-    {
-      "name": "section \"services\" word count 105 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "105 words"
-    },
-    {
-      "name": "section \"steps on-dark\" word count 75 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "75 words"
-    },
-    {
-      "name": "section \"workshop\" word count 34 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "34 words"
-    },
-    {
-      "name": "section \"hours on-dark\" word count 36 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "36 words"
-    },
-    {
-      "name": "section \"order\" word count 157 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "157 words"
     },
     {
       "name": "primary CTA text appears in the rendered hero",
@@ -61,16 +21,185 @@
       "detail": "visual present in hero"
     },
     {
-      "name": "rendered .reveal count 21 == motion.revealCount 21",
-      "ok": true,
-      "detail": "21 .reveal elements in the render"
-    },
-    {
       "name": "hero renders the declared hero asset (workshop.jpg)",
       "ok": true,
       "detail": "hero img src ends with \"workshop.jpg\""
+    },
+    {
+      "name": "v2.5 (17) scrub actually scrubs: a scrubbed element moves between two scroll positions",
+      "ok": true,
+      "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -24.8662) -> matrix(1.06, 0, 0, 1.06, 0, 24.8662); opacity 1 -> 1"
     }
   ],
-  "passed": 13,
-  "total": 13
+  "passed": 5,
+  "total": 5,
+  "v23": {
+    "active": true,
+    "reason": "v2.4 gates active (v2.5 gates active (v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE) — v2.4 gates run as part of v2.5) — v2.3 gates run as part of v2.4",
+    "checks": []
+  },
+  "v24": {
+    "active": true,
+    "reason": "v2.5 gates active (v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE) — v2.4 gates run as part of v2.5",
+    "checks": [
+      {
+        "id": 16,
+        "name": "photo-type/dominance (diagnostic)",
+        "status": "info",
+        "detail": "photoType interior; photo area 1.12 of the hero (photo-dominant at the old 0.5 line — informational only)"
+      }
+    ],
+    "measurements": {
+      "loudElements": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Sepeda kembali\n        jalan h",
+          "fontSizePx": 84,
+          "fontWeight": 900,
+          "bgSaturation": 0,
+          "bgLightness": 0,
+          "areaFrac": 0.131,
+          "ancestorLoud": false
+        }
+      ],
+      "perceivedHeroElements1440": 15,
+      "perceivedHeroElements390": 15,
+      "signalElements": [
+        {
+          "tag": "a",
+          "cls": "cta",
+          "text": "Booking servis",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "span",
+          "cls": "status",
+          "text": "Buka sekarang — tutup 17.00",
+          "via": "bg",
+          "inHero": true,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "a",
+          "cls": "cta",
+          "text": "Booking servis",
+          "via": "bg",
+          "inHero": true,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "span",
+          "cls": "day",
+          "text": "Minggu",
+          "via": "fg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "button",
+          "cls": "submit",
+          "text": "Booking servis",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "strong",
+          "cls": "",
+          "text": "Rp150.000",
+          "via": "fg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "i",
+          "cls": "",
+          "text": "",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        }
+      ],
+      "signalHex": "#FF7A2F",
+      "signalCap": 6,
+      "photoAreaFrac": 1.12,
+      "photoType": "interior"
+    }
+  },
+  "v25": {
+    "active": true,
+    "reason": "v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE",
+    "checks": [
+      {
+        "id": 17,
+        "name": "scrub actually scrubs: a scrubbed element moves between two scroll positions",
+        "status": "pass",
+        "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -24.8662) -> matrix(1.06, 0, 0, 1.06, 0, 24.8662); opacity 1 -> 1"
+      },
+      {
+        "id": 18,
+        "name": "pin actually pins: a pinned element holds its viewport position across its pin range",
+        "status": "not_applicable",
+        "detail": "no pin pattern selected in Visual Contract v2.7"
+      }
+    ],
+    "measurements": {
+      "scrub": {
+        "patternDeclared": true,
+        "present": true,
+        "before": {
+          "transform": "matrix(1.06, 0, 0, 1.06, 0, -24.8662)",
+          "opacity": "1"
+        },
+        "after": {
+          "transform": "matrix(1.06, 0, 0, 1.06, 0, 24.8662)",
+          "opacity": "1"
+        },
+        "changed": true
+      },
+      "pin": {
+        "patternDeclared": false,
+        "present": false,
+        "samples": [],
+        "held": false
+      },
+      "budget": {
+        "pinned": 0,
+        "webgl": 0,
+        "horizontal": 0,
+        "caps": {
+          "maxPinnedSections": 0,
+          "maxWebGL": 0,
+          "maxHorizontalSections": 0
+        }
+      },
+      "maxScroll": 5028,
+      "scrollError": null
+    }
+  },
+  "v26": {
+    "active": true,
+    "reason": "v2.7 continuity gate applies only when a pin is selected",
+    "checks": [
+      {
+        "id": 20,
+        "name": "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit",
+        "status": "not_applicable",
+        "detail": "no pin selected in Visual Contract v2.7; there is no pin continuity behavior to measure"
+      }
+    ],
+    "measurements": {
+      "pins": []
+    }
+  }
 }
