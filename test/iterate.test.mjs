@@ -26,7 +26,7 @@ test('iterate: three scaffolds exist and each has a distinct section order', () 
   for (const s of SCAFFOLDS) {
     assert.equal(SCAFFOLD_ORDERS[s][0], 'Hero', `${s}: hero first`);
     assert.equal(SCAFFOLD_ORDERS[s].at(-1), 'Footer', `${s}: footer last`);
-    assert.equal(SCAFFOLD_ORDERS[s].length, 12, `${s}: all 12 sections`);
+    assert.equal(SCAFFOLD_ORDERS[s].length, 14, `${s}: all 14 sections (12 + Testimoni + Studi Kasus since Fase 13)`);
   }
 });
 
