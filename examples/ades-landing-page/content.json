@@ -40,7 +40,7 @@
   }
  ],
  "faqCta": {
-  "label": "Masih ada pertanyaan? Chat WhatsApp",
+  "label": "Tanya lewat WhatsApp",
   "url": "https://wa.me/6281246027946"
  },
  "footer": {
@@ -64,7 +64,7 @@
     "title": "Layanan"
    }
   ],
-  "credits": "<p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai empat belas pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, dan web-vitals. HyperUI/Flowbite/Open Props dipakai sebagai pola yang diterjemahkan ke CSS vanilla (bukan runtime); web-vitals + Playwright hanya jalan saat QA, bukan di halaman. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Belum ada testimoni klien — ADES belum punya klien berbayar; yang ada contoh internal Roda Pagi dan angka QA di atas. Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>",
+  "credits": "<p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai empat belas pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, dan web-vitals. HyperUI/Flowbite/Open Props dipakai sebagai pola yang diterjemahkan ke CSS vanilla (bukan runtime); web-vitals + Playwright hanya jalan saat QA, bukan di halaman. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Belum ada testimoni klien — ADES belum punya klien berbayar; yang ada contoh internal Roda Pagi dan angka QA di atas. Gambar hero: tangkapan layar Roda Pagi (contoh internal ADES yang live), bukan foto stok dan bukan foto ADES.</p>",
   "credit": "Dibangun dengan GSAP, ScrollTrigger, Lenis, Google Fonts, Open Props, Playwright, web-vitals."
  },
  "gallery": {
@@ -156,7 +156,7 @@
   "Lolos QA gate v2.7",
   "Konsultasi 24 jam"
  ],
- "metaDescription": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Hero halaman ini: Roda Pagi yang live. Testimoni & studi kasus di sini adalah contoh ilustrasi.",
+ "metaDescription": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Chat WhatsApp 24 jam.",
  "nav": [
   {
    "href": "#bukti-angka",
@@ -420,7 +420,7 @@
   }
  ],
  "timezone": "Asia/Jakarta",
- "title": "ADES — Jasa pembuatan landing page, Online",
+ "title": "ADES — Jasa pembuatan landing page satu halaman, lolos QA",
  "caseStudies": [
   {
    "name": "Kopi Langit",
