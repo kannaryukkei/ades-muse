@@ -31,9 +31,27 @@
     "test": "node --test test/*.test.mjs",
     "qa:v27": "node scripts/qa-creative-contract-v2.7.mjs",
     "qa:v27:fixture": "node scripts/qa-creative-contract-v2.7.mjs test/fixtures/v27-static-site/visual-contract.json",
-    "qa:v27:static": "node scripts/qa-creative-contract-v2.7.mjs test/fixtures/v27-static-site/visual-contract.json && node scripts/qa-site.mjs test/fixtures/v27-static-site && node scripts/qa-commercial.mjs test/fixtures/v27-static-site"
+    "qa:v27:static": "node scripts/qa-creative-contract-v2.7.mjs test/fixtures/v27-static-site/visual-contract.json && node scripts/qa-site.mjs test/fixtures/v27-static-site && node scripts/qa-commercial.mjs test/fixtures/v27-static-site",
+    "direction": "node scripts/direction.mjs",
+    "direction:apply": "node scripts/apply-direction.mjs",
+    "tokens": "node scripts/tokens.mjs",
+    "qa:anti-default": "node scripts/qa-anti-default.mjs",
+    "qa:ux-rules": "node scripts/qa-ux-rules.mjs",
+    "qa:direction": "node scripts/qa-anti-default.mjs",
+    "qa:taste": "node scripts/qa-taste-pregate.mjs",
+    "qa:hallmark": "node scripts/qa-hallmark.mjs",
+    "qa:unslop": "node scripts/qa-unslop.mjs",
+    "qa:wdg": "node scripts/qa-wdg.mjs",
+    "qa:motion": "node scripts/qa-motion.mjs",
+    "qa:review": "node scripts/qa-review.mjs",
+    "qa:copy-seo": "node scripts/qa-copy-seo.mjs examples/roda-pagi",
+    "qa:components": "node scripts/qa-components.mjs examples/roda-pagi",
+    "qa:security": "node scripts/qa-security.mjs examples/roda-pagi",
+    "qa:runtime": "node scripts/qa-runtime.mjs examples/roda-pagi",
+    "qa:w3": "node scripts/qa-w3.mjs examples/roda-pagi",
+    "code-review": "node scripts/code-review-gate.mjs",
+    "lighthouse": "node scripts/run-lighthouse.mjs"
   },
   "type": "module",
   "version": "2.7.0"
 }
-
