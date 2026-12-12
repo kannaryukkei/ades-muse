@@ -21,6 +21,20 @@
  *   10. slop-id        (Fase 19 resume lapis Test: detektor slop Bahasa
  *                      Indonesia — arsitektur skor berbobot cc-polymath
  *                      20/30/50, frasa Indonesia; v13 skor 10 PASS)
+ *   11. trade-dress    (Fase 23 K15: guard trade-dress craft-anything —
+ *                      referensi harus tercatat sumber+izinnya, Deep/
+ *                      MCP/rebuild dilarang; NOT_APPLICABLE bila run
+ *                      ini tidak mendeklarasikan referensi)
+ *   12. fidelity       (Fase 23 K15: stage QA fidelity S8, web_pixels_compare
+ *                      via craft-anything; ambang similarity diputus
+ *                      operator per proyek di qa/fidelity-config.json;
+ *                      NOT_APPLICABLE bila tidak dikonfigurasi)
+ *
+ * Sebuah stage berstatus NOT_APPLICABLE (tidak ada yang perlu dicek
+ * pada run ini — mis. tidak ada referensi/fidelity yang dikonfigurasi)
+ * dicatat eksplisit di review.json dan TIDAK menggagalkan verdict:
+ * itu ketiadaan objek cek, bukan lolos diam-diam. Yang menggagalkan
+ * adalah FAIL dan NOT_VERIFIED (tahap tidak jalan).
  *
  * Fase 18 (Pekerja C): ux-rules and anti-default used to run ONLY when
  * the operator remembered to run them — they were not in STAGES at
@@ -67,6 +81,8 @@ const STAGES = [
   { id: 'motion', script: 'qa-motion.mjs', args: () => [] },
   { id: 'skill-rules', script: 'qa-skill-rules.mjs', args: () => [] },
   { id: 'slop-id', script: 'qa-slop-id.mjs', args: () => [] },
+  { id: 'trade-dress', script: 'qa-trade-dress.mjs', args: () => [] },
+  { id: 'fidelity', script: 'qa-fidelity.mjs', args: () => [] },
 ];
 
 function readJsonIfExists(path) {
@@ -94,6 +110,19 @@ export function runReview(siteDir, round = 1) {
     const counts = report?.counts ?? null;
     let status = 'pass';
     let detail = '';
+    // Fase 23 K15: a stage that exits 0 AND writes a report with
+    // status NOT_APPLICABLE has nothing to check on this run (e.g.
+    // no reference declared, no fidelity configured) — recorded
+    // explicitly as not_applicable, never as a pass, and it does not
+    // fail the verdict (absence of a check object, not a silent pass).
+    if (res.status === 0 && report?.status === 'NOT_APPLICABLE') {
+      results.push({
+        stage: stage.id, script: stage.script, status: 'not_applicable',
+        exitCode: 0, counts, detail: report?.reason ?? 'tidak berlaku untuk run ini',
+        stdout: (res.stdout ?? '').trim().split('\n').slice(-6).join('\n'),
+      });
+      continue;
+    }
     // Fase 19: a stage that exits 2 AND writes a report with status
     // NOT_VERIFIED is a stage that could not run (tool missing) —
     // recorded as not_verified, never as a pass or a silent fail.
@@ -131,7 +160,7 @@ export function runReview(siteDir, round = 1) {
       stdout: (res.stdout ?? '').trim().split('\n').slice(-6).join('\n'),
     });
   }
-  const failed = results.filter((r) => r.status !== 'pass');
+  const failed = results.filter((r) => r.status !== 'pass' && r.status !== 'not_applicable');
   return { siteDir, round, verdict: failed.length ? 'FAIL' : 'PASS', results };
 }
 
@@ -149,7 +178,7 @@ if (isMain) {
   const outPath = join(resolve(siteDir), 'qa', 'review.json');
   const { mkdirSync, writeFileSync } = await import('node:fs');
   mkdirSync(join(resolve(siteDir), 'qa'), { recursive: true });
-  writeFileSync(outPath, `${JSON.stringify({ tool: 'qa-review.mjs', stages: ['taste-pregate', 'hallmark', 'impeccable', 'impeccable-binary', 'unslop', 'ux-rules', 'anti-default', 'wdg', 'motion', 'skill-rules', 'slop-id'], site: siteDir, round, verdict, results }, null, 2)}\n`);
+  writeFileSync(outPath, `${JSON.stringify({ tool: 'qa-review.mjs', stages: ['taste-pregate', 'hallmark', 'impeccable', 'impeccable-binary', 'unslop', 'ux-rules', 'anti-default', 'wdg', 'motion', 'skill-rules', 'slop-id', 'trade-dress', 'fidelity'], site: siteDir, round, verdict, results }, null, 2)}\n`);
   console.log(`\nREVIEW ${verdict} (round ${round})`);
   for (const r of results) {
     const c = r.counts ? ` — ${JSON.stringify(r.counts)}` : '';
