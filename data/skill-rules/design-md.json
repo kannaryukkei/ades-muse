@@ -1,0 +1,63 @@
+{
+  "slug": "design-md",
+  "repo": "arumwu/design-md-skill",
+  "skillPath": "skills/design-md/SKILL.md",
+  "upstreamCommit": "a2c267673ec9dc166a8b769f3dae391f8640894f",
+  "license": "MIT",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 168 baris; indeks 74 sistem desain brand nyata (referensi). Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-DM-01",
+      "source": {
+        "repo": "arumwu/design-md-skill",
+        "rule": "SKILL.md DESIGN.md format"
+      },
+      "checkKind": "manual",
+      "appliesTo": "referensi",
+      "check": "Format DESIGN.md per brand: token + spesifikasi komponen + Do/Don't + Known Gaps.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-DM-02",
+      "source": {
+        "repo": "arumwu/design-md-skill",
+        "rule": "SKILL.md index"
+      },
+      "checkKind": "manual",
+      "appliesTo": "referensi",
+      "check": "Indeks 74 sistem desain brand nyata sebagai referensi palet — referensi, bukan aturan.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-DM-03",
+      "source": {
+        "repo": "arumwu/design-md-skill",
+        "rule": "SKILL.md Known Gaps"
+      },
+      "checkKind": "manual",
+      "appliesTo": "laporan QA",
+      "check": "Praktik Known Gaps (kejujuran batas ekstraksi) sebagai pola laporan QA — sudah dipakai ADES.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-DM-04",
+      "source": {
+        "repo": "arumwu/design-md-skill",
+        "rule": "SKILL.md trade dress"
+      },
+      "checkKind": "manual",
+      "appliesTo": "referensi",
+      "check": "Jangan salin identitas/trade dress brand mentah; referensi hanya memberi makan arah, bukan ditempel.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

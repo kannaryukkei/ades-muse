@@ -1,0 +1,102 @@
+{
+  "slug": "code-review-and-quality",
+  "repo": "addyosmani/agent-skills",
+  "skillPath": "skills/code-review-and-quality/SKILL.md",
+  "upstreamCommit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+  "license": "MIT",
+  "totalRulesUpstream": 6,
+  "totalRulesUpstreamNote": "CR01-CR06 di scripts/code-review-gate.mjs (objek: diff kode ADES, bukan halaman tamu).",
+  "rules": [
+    {
+      "id": "SK-CR-01",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md change size"
+      },
+      "checkKind": "static",
+      "appliesTo": "diff",
+      "check": "Ukuran change: ~100 baris bagus, ~300 masih oke bila satu perubahan logis, ~1000 pecah.",
+      "checker": "code-review-gate.mjs",
+      "mapsTo": "CR01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CR-02",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md secret grep"
+      },
+      "checkKind": "static",
+      "appliesTo": "diff",
+      "check": "Grep secret di staged diff — hanya NAMA FILE + NAMA POLA yang dilaporkan, TIDAK PERNAH nilai secret (OWASP A06:2025).",
+      "checker": "code-review-gate.mjs",
+      "mapsTo": "CR02",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CR-03",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md TDD Iron Law (via superpowers)"
+      },
+      "checkKind": "static",
+      "appliesTo": "diff skrip",
+      "check": "Tiap skrip QA/compiler baru/ubah wajib punya test pendamping (nama skrip disebut di test corpus). Cek baru harus gagal dulu di output lama.",
+      "checker": "code-review-gate.mjs",
+      "mapsTo": "CR03",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CR-04",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md dependency discipline"
+      },
+      "checkKind": "static",
+      "appliesTo": "diff dependensi",
+      "check": "Satu dependensi per change; review diff lockfile (package.json berubah tanpa lockfile = FAIL bila dependensi berubah); jangan npm audit fix --force otomatis; install-script gate.",
+      "checker": "code-review-gate.mjs",
+      "mapsTo": "CR04",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CR-05",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md OWASP spot-check"
+      },
+      "checkKind": "static",
+      "appliesTo": "diff",
+      "check": "OWASP spot-check atas diff: eval / innerHTML / document.write / new Function = pola berbahaya.",
+      "checker": "code-review-gate.mjs",
+      "mapsTo": "CR05",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CR-06",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md verification of verification"
+      },
+      "checkKind": "static",
+      "appliesTo": "ref review",
+      "check": "Verifikasi verifikasi: checkout bersih + git rev-parse HEAD cocok dengan ref yang di-review; ref itu dicatat di laporan.",
+      "checker": "code-review-gate.mjs",
+      "mapsTo": "CR06",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CR-07",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md mutation testing (audit §C3)"
+      },
+      "checkKind": "manual",
+      "appliesTo": "test",
+      "check": "KEKURANGAN JUJUR: uji mutasi (balik satu kondisi, jalankan suite, kembalikan — mutasi yang tetap hijau = test case hilang) disebut audit sebagai CR03, tetapi TIDAK terimplementasi di code-review-gate.mjs; yang jalan adalah CR03 test pendamping. Aturan ini MANUAL sampai mutasi diimplementasi.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "find-skills",
+  "repo": "vercel-labs/skills",
+  "skillPath": "skills/find-skills/SKILL.md",
+  "upstreamCommit": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
+  "license": "MIT",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 141 baris; prosedur operator. Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-FIND-01",
+      "source": {
+        "repo": "vercel-labs/skills",
+        "rule": "SKILL.md leaderboard"
+      },
+      "checkKind": "manual",
+      "appliesTo": "intake registry",
+      "check": "Cek leaderboard skills.sh untuk kebutuhan kemampuan baru.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-FIND-02",
+      "source": {
+        "repo": "vercel-labs/skills",
+        "rule": "SKILL.md find/add"
+      },
+      "checkKind": "manual",
+      "appliesTo": "intake registry",
+      "check": "npx skills find/add untuk kandidat.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-FIND-03",
+      "source": {
+        "repo": "vercel-labs/skills",
+        "rule": "SKILL.md verify"
+      },
+      "checkKind": "manual",
+      "appliesTo": "intake registry",
+      "check": "Verifikasi kualitas sebelum merekomendasikan skill ke ADES.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

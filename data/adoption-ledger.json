@@ -1,0 +1,1410 @@
+{
+  "generated": "2026-12-13",
+  "source": "Fase 19: adoption-cli.json + adoption-skill.json + adoption-test.fixed.json (perbaikan 2 record rusak di adoption-test.json asli — lihat catatan di ADOPTION_LEDGER.md)",
+  "summary": {
+    "total": 73,
+    "cli": {
+      "adopted": 8,
+      "not_adopted": 65
+    },
+    "skill": {
+      "adopted": 27,
+      "not_adopted": 46
+    },
+    "test": {
+      "adopted": 32,
+      "not_adopted": 41
+    },
+    "adoptedInAnyLayer": 46,
+    "adoptedInNoLayer": 27
+  },
+  "records": [
+    {
+      "slug": "agent-browser",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — cadangan; hanya pola cek a11y-tree yang dicatat, tool tidak diadopsi (driver yang dieksekusi tetap Playwright)."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — tool verifikasi via accessibility tree (Apache-2.0); tidak ada SKILL.md; cadangan; pola a11y-tree tidak diadopsi sebagai cek (Playwright sudah mencakup)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. KANDIDAT LEMAH: pola verifikasi via accessibility tree; qa-site.mjs sudah menulis snapshot aria 390/1440 (artefak, bukan vonis); vonis atas tree belum dibangun; tumpang tindih dengan axe-core floor."
+      }
+    },
+    {
+      "slug": "ai-seo",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — cadangan seo-audit; cek qa.geo-* belum ada. Tidak ada tool CLI yang bisa di-wrap."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/ai-seo/SKILL.md + data/skill-rules/ai-seo.json",
+        "reason": "RE-EVALUASI Fase 19: diadopsi sebagai skill + aturan JSON (SKILL.md di-vendor verbatim, MIT); 5 aturan, semua MANUAL; tetap cadangan seo-audit; cek qa.geo-* belum dibangun."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. KANDIDAT: cek GEO qa.geo-* sebagai cadangan SE01-SE10; spesifikasi cek GEO belum ditulis — butuh tanding sub-tuas dulu."
+      }
+    },
+    {
+      "slug": "awesome-design-md",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — referensi prinsip saja, bukan aturan dan bukan tool. Satu-satunya perintah yang disebutnya (npx @google/design.md lint) dicatat di record design-md."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "RE-EVALUASI Fase 19: tetap TIDAK diadopsi sebagai skill. Tidak ada SKILL.md upstream (koleksi 134 DESIGN.md per brand); aturan antar-brand saling bertentangan (Stripe: pill; Linear: jangan pill) dan hanya benar di dalam brand itu; risiko trade dress bila dipakai mentah. Yang dipakai ADES hanya praktik Known Gaps sebagai pola laporan QA."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Spesifikasi komponen brand-spesifik, Do/Don't antar-brand bertentangan (mis. pill vs jangan-pill); bukan aturan universal; risiko trade dress bila dipakai mentah."
+      }
+    },
+    {
+      "slug": "axe-core",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "adopted",
+        "as": "ades tools run axe + scripts/tools/axe.mjs",
+        "reason": "Paket npm MPL-2.0, sudah dependensi ADES (4.14.1); wrapper menjalankan axe.run sungguhan via Playwright (inject axe.min.js). Sudah dipakai juga di scripts/qa-site.mjs sebagai lantai a11y."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — tool/lantai a11y (MPL-2.0, QA-only, jangan bundle ke halaman tamu); tidak ada SKILL.md upstream."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-site.mjs (axe-core floor, tanpa id bernomor)",
+        "reason": "Lantai a11y: axe-core di-inject dari node_modules di qa-site.mjs, dilaporkan sebagai floor bukan verdict."
+      }
+    },
+    {
+      "slug": "baoyu-infographic",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 — raster di luar scope situs satu halaman; tanpa satu pun aset infografik di build mana pun."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 (tetap): raster di luar scope situs satu halaman; tanpa satu pun aset infografik di build mana pun."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK: raster di luar scope situs satu halaman; tanpa satu pun aset infografik di build mana pun."
+      }
+    },
+    {
+      "slug": "browser-act",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 — skor 3, fitur anti-bot (stealth, pemecah CAPTCHA) tak relevan untuk QA situs sendiri + berisiko ToS, vendor belum matang."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 (tetap): skor 3; fitur anti-bot (stealth, pemecah CAPTCHA, isolasi fingerprint) tak relevan untuk QA situs sendiri + berisiko ToS; vendor <1 thn, 0 rilis."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK: skor 3; fitur anti-bot tak relevan + berisiko ToS; vendor <1 thn, 0 rilis."
+      }
+    },
+    {
+      "slug": "browser-use",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — planned-only + redundan dengan Playwright; TIDAK terpasang. Driver yang dieksekusi tetap Playwright; cek ditandai NOT VERIFIED bila tool tak ada."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — tool QA browser (MIT); tidak ada SKILL.md; planned-only + redundan dengan Playwright; cek qa.browser-review TIDAK terpasang."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Planned-only; redundan dengan Playwright; live-inspection sudah dijalankan qa-site.mjs — tidak ada cek sendiri."
+      }
+    },
+    {
+      "slug": "canvas-design",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — metode arah visual (philosophy-first) dengan output PNG/PDF, bukan HTML. Naik ke pipeline hanya bila satu pilot membuktikan arahnya dipakai di hero nyata."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/canvas-design/SKILL.md + data/skill-rules/canvas-design.json",
+        "reason": "RE-EVALUASI Fase 19: diadopsi sebagai skill + aturan JSON (SKILL.md di-vendor verbatim, Apache-2.0); 3 aturan, semua MANUAL (philosophy-first). Naik ke pipeline hanya bila satu pilot membuktikan arah visualnya dipakai di hero nyata (belum)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Metode arah visual; naik ke pipeline hanya bila satu pilot membuktikan arah visualnya dipakai di hero nyata — belum ada pilot."
+      }
+    },
+    {
+      "slug": "caveman",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (untuk saat ini) Fase 15 — HELD, klaim hemat token tidak terukur (Fase 8); jangan dipaksakan jadi juara."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (untuk saat ini) Fase 15 (tetap): HELD, klaim hemat token tidak terukur (Fase 8); kategori Minimalisme tetap kosong; jangan dipaksakan jadi juara."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (HELD): klaim hemat token tidak terukur (Fase 8); kategori Minimalisme tetap kosong."
+      }
+    },
+    {
+      "slug": "cc-polymath",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE + detektor DITOLAK mentah (hanya Inggris, false negative 0/100 atas copy Indonesia v9). Skrip yang ada hanya Python (detect_slop.py / clean_slop.py), bukan CLI yang bisa di-wire; arsitektur skor berbobot saja yang dicatat."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/cc-polymath/SKILL.md + data/skill-rules/cc-polymath.json",
+        "reason": "RE-EVALUASI Fase 19: diadopsi sebagai skill + aturan JSON (SKILL.md + text/design-patterns di-vendor verbatim, MIT). Detektor Inggrisnya TETAP tidak dipakai mentah sebagai vonis (false negative 0/100 atas copy Indonesia v9); yang diadopsi: arsitektur skor berbobot + ambang 20/30/50 + pola regex sebagai SK-CCP-* dengan caveat bahasa tercatat. Detektor Indonesia tetap ANTRE."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. KANDIDAT (kekurangan jujur): detektor hanya Inggris (skor 0/100 false negative total atas copy Indonesia v9); detektor Indonesia (arsitektur skor berbobot + ambang 20/30/50) belum dibangun — rekomendasi 6 Fase 19, masih terbuka."
+      }
+    },
+    {
+      "slug": "cloudflare-security-audit-skill",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Skill (kontrak temuan + verdict tiga-keadaan), bukan tool CLI. Sudah di-port sebagai scripts/qa-security.mjs (SC01–SC07)."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/cloudflare-security-audit-skill/SKILL.md + data/skill-rules/cloudflare-security-audit-skill.json",
+        "reason": "SKILL.md di-vendor verbatim (MIT); 6 aturan JSON (3 dengan record di qa-security.mjs: SC06 diff-review/second-check, SC07 OSV; kontrak temuan + verdict + execution safety MANUAL)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-security.mjs SC01-SC07",
+        "reason": "Kontrak temuan 6 syarat + verdict tiga-keadaan confirmed/needs_validation/rejected; severity hanya untuk confirmed."
+      }
+    },
+    {
+      "slug": "code-review-and-quality",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Tidak ada CLI eksternal — gate pra-merge sudah di-port sebagai scripts/code-review-gate.mjs (CR01–CR06, uji mutasi)."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/code-review-and-quality/SKILL.md + data/skill-rules/code-review-and-quality.json",
+        "reason": "SKILL.md di-vendor verbatim (MIT); 7 aturan JSON (6 executable via CR01-CR06; uji mutasi MANUAL — tidak terimplementasi di code-review-gate.mjs, kekurangan jujur)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-security.mjs (secret grep, OWASP Top 10:2025) + scripts/code-review-gate.mjs CR01-CR06 (pra-merge, bukan qa-*)",
+        "reason": "Cek secret di staged diff (SECRET_PATTERNS di qa-security.mjs) + uji mutasi CR03 + checklist OWASP; CR01-CR06 objeknya diff kode, bukan halaman."
+      }
+    },
+    {
+      "slug": "content-strategy",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — butuh audit mendalam dulu; tanpa aturan eksekusi terverifikasi dan tanpa tool."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/content-strategy/SKILL.md + data/skill-rules/content-strategy.json",
+        "reason": "RE-EVALUASI Fase 19: diadopsi sebagai skill + aturan JSON (SKILL.md di-vendor verbatim, MIT); 3 aturan, semua MANUAL; audit mendalam atas isinya BELUM dilakukan — tidak ada aturan eksekusi terverifikasi (kekurangan jujur)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Tanpa aturan eksekusi terverifikasi; butuh audit mendalam dulu."
+      }
+    },
+    {
+      "slug": "copywriting",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Protokol copy, bukan tool CLI. Sudah di-port sebagai cek CP01–CP07 di scripts/qa-copy-seo.mjs."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/copywriting/SKILL.md + data/skill-rules/copywriting.json",
+        "reason": "SKILL.md + references/ai-tells.md di-vendor verbatim (MIT); 8 aturan JSON (4 executable: CP01/CP03/CP04 + daftar CTA generik baru; three-question gate tetap MANUAL via CP06)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-copy-seo.mjs CP01-CP07",
+        "reason": "Protokol copy: AI-tells blacklist, CTA generik terlarang, eyebrow maks 2 tempat, klaim harus didukung; CP06 (three-question gate) MANUAL / stranger test."
+      }
+    },
+    {
+      "slug": "daisyui",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Pustaka token/komponen CSS (cadangan token), bukan tool CLI."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — sistem komponen/token alternatif (MIT); tidak ada SKILL.md; token alternatif + cek pencampuran sistem."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-components.mjs CM01-CM08",
+        "reason": "Satu sistem komponen per proyek (CM01: shadcn vs daisyUI jangan campur); token alternatif."
+      }
+    },
+    {
+      "slug": "design-md",
+      "class": "antre",
+      "cli": {
+        "status": "adopted",
+        "as": "ades tools run design-md-lint + scripts/tools/design-md-lint.mjs",
+        "reason": "ANTRE dinilai ulang: tool lint-nya (@google/design.md 0.5.0, Apache-2.0) bermanfaat dan terbukti jalan via npx — diadopsi sebagai wrapper lint. Indeks 74 brand-nya TETAP antre (upstream belum terverifikasi) — wrapper hanya menjalankan lint, bukan mengimpor indeks."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/design-md/SKILL.md + data/skill-rules/design-md.json",
+        "reason": "RE-EVALUASI Fase 19: diadopsi sebagai skill + aturan JSON (SKILL.md di-vendor verbatim, MIT); 4 aturan, semua MANUAL. Status PENDING Fase 15 kini terangkat untuk file skill-nya (upstream arumwu/design-md-skill terverifikasi ada, SKILL.md 168 baris); indeks 74 brand tetap referensi, bukan aturan."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Pustaka referensi (74 sistem desain); antre sampai upstream voltagen/awesome-design-md terverifikasi — bukan aturan."
+      }
+    },
+    {
+      "slug": "emilkowalski-skills",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Nol tooling/test di repo asal (otoritas aturan saja). M01–M15 sudah di-port sebagai scripts/qa-motion.mjs + data/motion-policy.json."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/emilkowalski-skills/emil-design-eng/SKILL.md + data/skill-rules/emilkowalski-skills.json",
+        "reason": "Pemenang D6 (otoritas aturan gerak). 8 file skill di-vendor verbatim (MIT); 15 aturan JSON (8 executable statis M03-M07/M12-M16; 7 manual: frekuensi, tujuan, interupsi, stagger, gesture, hold, spring). gsap tetap runtime executor, bukan penilai."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-motion.mjs M01-M18",
+        "reason": "Otoritas aturan gerak D6; M16 transform-origin, M17 hold, M18 spring ditambah Fase 18."
+      }
+    },
+    {
+      "slug": "find-skills",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Prosedur operator intake registry (cek leaderboard skills.sh → npx skills find/add → verifikasi). CLI 'skills' milik registry eksternal; operator menjalankannya langsung bila perlu, bukan bagian pipeline QA."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/find-skills/SKILL.md + data/skill-rules/find-skills.json",
+        "reason": "SKILL.md di-vendor verbatim (MIT); 3 aturan JSON, semua MANUAL (prosedur intake registry operator)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Prosedur operator (intake registry via skills.sh, npx skills find/add); dokumen saja, bukan cek."
+      }
+    },
+    {
+      "slug": "firecrawl",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "AGPL-3.0: metode/API saja, JANGAN salin kode. Riset Step 2 memakai metode (referensi sebagai markdown bersih) — tidak ada wrapper CLI yang di-wire."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — tool/API riset (AGPL-3.0); tidak ada SKILL.md; hanya metode/API yang dipakai (referensi dibaca sebagai markdown bersih sebelum arah dipilih) — JANGAN salin kode (AGPL)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Metode/API riset Step 2 saja (AGPL-3.0: jangan salin kode); bukan cek — tidak ada yang bisa dieksekusi sebagai qa."
+      }
+    },
+    {
+      "slug": "flowbite",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Pattern library (hanya bagian gratis/MIT), bukan tool CLI. Pola hero jumbotron + proof-screenshots dipakai compiler."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — pattern library (MIT, hanya bagian gratis; Blocks Pro EULA TIDAK dipakai); tidak ada SKILL.md; pola hero jumbotron + proof-screenshots + nav cadangan sudah di pattern library."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-runtime.mjs RT09",
+        "reason": "Hero jumbotron (eyebrow + H1 + sub + CTA + visual bukti); hanya bagian gratis/MIT; cek bentuk = warning."
+      }
+    },
+    {
+      "slug": "frontend-design",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Tidak ada dukungan tooling di repo asal (audit Fase 15 §6). Daftar veto anti-default sudah di-port sebagai scripts/qa-anti-default.mjs + data/anti-default-veto.json."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/frontend-design/SKILL.md + data/skill-rules/frontend-design.json",
+        "reason": "Veto D1 (putusan user 12 Des ~16:45). SKILL.md + LICENSE.txt di-vendor verbatim (Apache-2.0); 15 aturan JSON (5 executable: V1-V8 + single-word-accent warn baru)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-anti-default.mjs V1-V8",
+        "reason": "Daftar veto anti-default D1 (21 sinyal); V1/V2 atas palet yang dipatok brief = warn, bukan fail."
+      }
+    },
+    {
+      "slug": "google-fonts",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Vendor font (file font + METADATA.pb), bukan tool CLI. Font di-vendor; cek OFL/maks-2-keluarga di qa-components.mjs."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — vendor font (OFL per keluarga); tidak ada SKILL.md; pairing display+body + cek (tiap keluarga wajib OFL-1.1; maks 2 keluarga; utamakan variable font)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-components.mjs CM01-CM08 (CM06)",
+        "reason": "Maks 2 keluarga, wajib OFL-1.1, utamakan variable font."
+      }
+    },
+    {
+      "slug": "grill-me",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Prosedur wawancara pra-brief Step 1, bukan tool CLI. Tidak ada perintah yang bisa di-wrap."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/grill-me/SKILL.md + data/skill-rules/grill-me.json",
+        "reason": "SKILL.md (7 baris, pointer) + skill pendamping grilling-SKILL.md di-vendor verbatim (MIT); 4 aturan JSON, semua MANUAL (prosedur wawancara Step 1, BUKAN QA)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Prosedur wawancara pra-brief Step 1 (BUKAN QA); tidak ada cek."
+      }
+    },
+    {
+      "slug": "gsap",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Runtime animasi JS (GreenSock Standard License), bukan tool CLI — tidak ada perintah yang dijalankan. Di-vendor sebagai file runtime via registry; geraknya dinilai qa-motion.mjs, bukan oleh gsap sendiri."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — vendor runtime animasi (GreenSock Standard License, gratis dipakai, jangan dijual sebagai produk sendiri); tidak ada SKILL.md; sudah satu-satunya runtime animasi yang dieksekusi ADES; aturannya dipegang emilkowalski."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-motion.mjs M15 + scripts/qa-runtime.mjs RT01",
+        "reason": "Runtime executor (bukan penilai); dinilai lewat konformansi token M15 + ease kanonis RT01."
+      }
+    },
+    {
+      "slug": "gstack",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — setup berat (Git+Bun+build browser); klaim efikasi 78,9% self-reported. Hanya polanya (review adversarial + ship berbukti) yang dicatat; tooling tidak diadopsi."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/gstack/SKILL.md + data/skill-rules/gstack.json",
+        "reason": "RE-EVALUASI Fase 19: diadopsi sebagai skill + aturan JSON (SKILL.md + design-review/SKILL.md di-vendor verbatim, MIT); 4 aturan, semua MANUAL/proses (review adversarial, ship berbukti). Tooling-nya TIDAK diadopsi (setup berat Git+Bun+build browser; klaim efikasi 78,9% self-reported)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Pola review adversarial + ship berbukti prosedural (JUDGE/SHIP); setup berat, klaim 78,9% self-reported — bukan cek mesin."
+      }
+    },
+    {
+      "slug": "hallmark",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "adopted",
+        "as": "ades tools run sloplint + scripts/tools/sloplint.mjs",
+        "reason": "sloplint.mjs (Node zero-dep, MIT) diunduh saat runtime dari komit yang di-pin + verifikasi SHA-256; 9 FAIL atas fixture slop terbukti jalan. Tier render (--render) tidak di-wrap — lihat sloplint-render di data/tools.json."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/hallmark/SKILL.md + data/skill-rules/hallmark.json",
+        "reason": "Pemenang D3 (review rasa). SKILL.md + gates.md di-vendor verbatim (MIT); 25 aturan JSON (23 executable, termasuk Floor 5 F17 yang sudah di-qa-hallmark.mjs + gate 68 baru)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-hallmark.mjs F01-F17 + R23/R59/R69/R77/R78/R83/R32 + rendered F11w/R23r/R78r/R83r + Finish F1-F26 (qa/finish-intake.json)",
+        "reason": "Gate rasa D3; Floor 5 (F17) + Finish intake F1-F26 ditambah Fase 18; Ledger 32 tetap NOTE (bukan gate, by design)."
+      }
+    },
+    {
+      "slug": "hook-generator",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 — duplikatif copywriting, clickbait LinkedIn, skor terlemah (3). Tidak diadopsi diam-diam."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 (tetap): duplikatif copywriting, clickbait LinkedIn, skor terlemah (3). Tidak diadopsi; tidak ada file skill/aturan."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK: duplikatif copywriting; clickbait LinkedIn; skor terlemah (3)."
+      }
+    },
+    {
+      "slug": "humanizer",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (untuk saat ini) Fase 15 — provenance sebagai 'repo video' tidak terverifikasi (Fase 8). Jangan masuk mesin sampai terverifikasi."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (untuk saat ini) Fase 15 (tetap): provenance sebagai repo video tidak terverifikasi (Fase 8); jangan masuk mesin sampai terverifikasi."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK: provenance sebagai 'repo video' tidak terverifikasi (Fase 8)."
+      }
+    },
+    {
+      "slug": "hyperframes",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — belum pernah dijalankan; perlu pilot. Toolchain berat (Puppeteer+FFmpeg) untuk video MP4 handover, bukan QA halaman."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — tool video MP4 deterministik (Apache-2.0, Puppeteer+FFmpeg); tidak ada SKILL.md; kandidat opsional handover; belum pernah dijalankan; perlu pilot."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Tooling handover video (Puppeteer+FFmpeg, MP4 opsional); belum pernah dijalankan/pilot — bukan cek."
+      }
+    },
+    {
+      "slug": "hyperui",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Pola compiler (urutan section + pricing) + llms.txt/MCP server. MCP server tidak di-wire — ADES tidak menjalankan MCP server hyperui; pola dipakai compiler."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — pattern library (MIT); tidak ada SKILL.md; pola urutan section + pricing sudah di pattern library + scaffold."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-runtime.mjs RT06",
+        "reason": "Urutan section kanonis SaaS (header→hero→stats→features→pricing→footer); cek bentuk = warning (Fase 14)."
+      }
+    },
+    {
+      "slug": "impeccable",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "adopted",
+        "as": "ades judge <site-dir> + scripts/tools/impeccable.mjs",
+        "reason": "Binary Rust prebuilt (engine-v0.1.46) diunduh saat runtime + verifikasi SHA-256; detect --json 62 rule terbukti jalan di VM ini. Stage pipeline: scripts/qa-impeccable-binary.mjs."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/impeccable/SKILL.md + data/skill-rules/impeccable.json",
+        "reason": "Pemenang D3 (metodologi). SKILL.src.md di-vendor sebagai SKILL.md + rubric + craft-floor (Apache-2.0); 24 aturan JSON (17 executable: 10 port Fase 18 + 6 baru Fase 19 + cream-palette). Binary Rust TIDAK di-vendor; skor Nielsen TIDAK diadopsi sebagai verdict (putusan D3)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-impeccable.mjs IMP-01-IMP-10",
+        "reason": "Port statis 10/62 rule detektor (Fase 18); binary Rust tidak di-vendor; skor Nielsen /40 TIDAK diadopsi sebagai verdict (putusan duel D3, tercatat sebagai keputusan bukan gap)."
+      }
+    },
+    {
+      "slug": "lenis",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Runtime smooth-scroll, bukan tool CLI. Di-vendor sebagai runtime; probe (bukan wrapper) sudah ada: scripts/probe-lenis.mjs."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — vendor smooth-scroll; tidak ada SKILL.md; default kanonis (duration 1.2s, lerp 0.1, respectReducedMotion true) sudah dipakai; upgrade 1.1.18 ke 1.3.30 tetap ANTRE."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-runtime.mjs RT03 (+ M15)",
+        "reason": "Default kanonis duration 1.2s, lerp 0.1, syncTouch tetap false."
+      }
+    },
+    {
+      "slug": "lighthouse",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "adopted",
+        "as": "ades tools run lighthouse + scripts/tools/lighthouse.mjs",
+        "reason": "Paket npm Apache-2.0 (13.8.0); wrapper mendelegasikan ke scripts/run-lighthouse.mjs yang sudah ada. Run penuh terbukti jalan di VM ini (CHROME_PATH ke chrome-headless-shell Playwright)."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — tool eksekusi performa/SEO (Apache-2.0); tidak ada SKILL.md; ambangnya sudah jadi target angka ADES."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Skor Lighthouse BUKAN verdict (orchestration.md §4.2); tidak ada qa-lighthouse.mjs; run nyata belum terverifikasi pernah jalan (§5.2); ambang LCP/CLS/INP diukur via web-vitals (RT10)."
+      }
+    },
+    {
+      "slug": "lucide",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Set ikon SVG (aset), bukan tool CLI. SVG di-vendor; larangan emoji + satu-set-ikon dicek qa-components.mjs."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — set ikon SVG (ISC); tidak ada SKILL.md; sudah satu-satunya set ikon ADES (24x24, stroke currentColor width 2); larangan emoji."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-components.mjs CM01-CM08 (CM03-CM05)",
+        "reason": "Satu-satunya set ikon; SVG 24×24 stroke currentColor width 2; tanpa emoji."
+      }
+    },
+    {
+      "slug": "magic-ui",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Pola CSS murni (marquee), bukan tool CLI. Pola dipakai compiler; cek marquee di qa-runtime.mjs."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — pattern library CSS murni (MIT); tidak ada SKILL.md; hanya marquee yang dipakai (border-beam/dot-pattern TIDAK terbukti di compiler)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-runtime.mjs RT05",
+        "reason": "Marquee hanya CSS (track ganda, pause on hover, mati di reduced-motion); border-beam/dot-pattern TIDAK terbukti di compiler."
+      }
+    },
+    {
+      "slug": "motion",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — cadangan pola feel saja (BUKAN runtime): tidak ada kode Motion yang diimpor. Tidak ada tool yang bisa di-wrap."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — library animasi (MIT, motiondivision/motion); tidak ada SKILL.md; tetap cadangan POLA (spring Reveal & stagger antar-kartu kanonis 80ms); TIDAK ada kode Motion yang diimpor — kontrak motion.library hanya boleh gsap."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Pola feel (Spring Reveal & Stagger 80ms) sebagai cadangan; bagian spring/stagger sudah tercakup M18 + M09; library-nya runtime, bukan checker; kontrak motion.library hanya boleh 'gsap'."
+      }
+    },
+    {
+      "slug": "obsidian-markdown",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 — format catatan vault, tanpa kaitan dengan desain/QA situs."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 (tetap): format catatan vault; tanpa kaitan dengan desain/QA situs."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK: format catatan vault; tanpa kaitan dengan desain/QA situs."
+      }
+    },
+    {
+      "slug": "ogl",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (sebagai runtime baru) Fase 15 — nyaris dorman (komit terakhir Apr 2025), tanpa renderer, slot WebGL sudah dipegang Three.js."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (sebagai runtime baru) Fase 15 (tetap): nyaris dorman (komit terakhir Apr 2025), tanpa renderer, slot WebGL sudah terisi Three.js. Pola shader-plane-behind-hero tetap tercatat sebagai pola saja (bukan adopsi skill)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK sebagai runtime baru: nyaris dorman (komit terakhir Apr 2025), tanpa renderer, slot WebGL sudah terisi Three.js; pola shader-plane-behind-hero tercatat di data/patterns/ogl-shader-signature.json (pola saja, bukan cek)."
+      }
+    },
+    {
+      "slug": "onlook",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — hanya pola checklist Visual Edit Review yang dicatat; aplikasi Electron berat tidak dieksekusi."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — aplikasi Electron Visual Edit Review (Apache-2.0); tidak ada SKILL.md; hanya pola checklist pra-rilis; tidak dieksekusi."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Pola checklist Visual Edit Review saja (aplikasi Electron berat, tidak dieksekusi); prosedural pra-rilis, butuh mata manusia — bukan cek mesin."
+      }
+    },
+    {
+      "slug": "open-props",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Token CSS murni (tanpa build step), bukan tool CLI. Dipakai sebagai default token compiler (cssFor)."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — token CSS murni (MIT); tidak ada SKILL.md; skala tipografi fluid terverifikasi byte-per-byte (H1 = fluid-3, H2 = fluid-2) sudah jadi default token compiler."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-runtime.mjs RT07",
+        "reason": "H1 = fluid-3 clamp(2rem, 9vw, 3.5rem); token default compiler (cssFor)."
+      }
+    },
+    {
+      "slug": "pdf",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Utilitas pendukung pra-Step 1 (ekstrak teks/tabel PDF, OCR). Tidak ada perintah CLI yang di-wire ke pipeline — ekstraksi dilakukan operator/manual saat intake."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/pdf/SKILL.md + data/skill-rules/pdf.json",
+        "reason": "SKILL.md di-vendor verbatim (Apache-2.0); 3 aturan JSON, semua MANUAL (utilitas intake: ekstrak teks/tabel, OCR, gabung/pisah — relevansi ADES hanya baca brief klien PDF)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Utilitas pendukung pra-Step 1 (baca brief PDF); bukan cek."
+      }
+    },
+    {
+      "slug": "penpot",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Pola proses handoff (aplikasi desain, bukan CLI QA). Checklist handoff token dipakai sebagai gerbang Step 3→5; aplikasinya tidak dieksekusi."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — tool desain (MPL-2.0); tidak ada SKILL.md; hanya pola proses handoff token (gerbang Step 3 ke 5: token disepakati dulu sebelum build)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Pola proses handoff token (gerbang Step 3→5), bukan daftar cek bernomor; tidak ada qa-penpot."
+      }
+    },
+    {
+      "slug": "photoswipe",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Runtime lightbox (ESM), bukan tool CLI. Di-vendor sebagai runtime; interaksi galeri dicek qa-runtime.mjs."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — vendor runtime lightbox (MIT); tidak ada SKILL.md; sudah di-vendor + cek interaksi galeri Step 6."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-runtime.mjs RT08",
+        "reason": "Lightbox ESM impor dinamis (core 54 KB + lightbox 14 KB + CSS 7 KB); swipe/zoom/keyboard/aria jadi cek."
+      }
+    },
+    {
+      "slug": "playwright",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "adopted",
+        "as": "ades tools run playwright + scripts/tools/playwright.mjs",
+        "reason": "Paket npm Apache-2.0, sudah dependensi ADES (1.65.1); wrapper berupa probe status (versi + cache browser). Eksekusi nyatanya adalah semua gate render (qa-site.mjs dkk.) — driver, bukan gate."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — driver test browser (Apache-2.0); tidak ada SKILL.md; sudah driver tunggal semua gate render ADES."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "driver semua cek render — scripts/qa-site.mjs, scripts/qa-review-shared.mjs",
+        "reason": "Driver tunggal review browser (bukan cek bernomor); mengeksekusi cek render T01/T02/T04/T23/T24, F11w, R23r, R78r, R83r, X08/X14/X16."
+      }
+    },
+    {
+      "slug": "playwright-cli",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — cadangan Playwright; selama driver Playwright langsung dipakai gate render, CLI hemat-token ini belum dibutuhkan. Pola rekam-sesi QA dicatat, tool tidak di-wire."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — CLI tool (Apache-2.0); tidak ada SKILL.md; cadangan Playwright; pola rekam sesi QA lalu generate kode test Playwright belum dibutuhkan ADES."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Cadangan driver hemat token; tidak ada cek sendiri; Playwright tetap driver."
+      }
+    },
+    {
+      "slug": "ponytail",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Disiplin minimal-code (ladder 7 rung), bukan tool CLI. Dipakai sebagai gate proses Step 5."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/ponytail/SKILL.md + data/skill-rules/ponytail.json",
+        "reason": "SKILL.md di-vendor verbatim (MIT); 3 aturan JSON, semua MANUAL (ladder 7 rung; klaim benchmark -53% code TIDAK dipakai)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Ladder 7 rung sebelum kode baru (disiplin proses Step 5); bukan cek qa-*.mjs."
+      }
+    },
+    {
+      "slug": "radix-primitives",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Pustaka primitif unstyled (lapisan a11y di bawah shadcn), bukan tool CLI."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — primitif a11y unstyled (MIT); tidak ada SKILL.md; lapisan a11y di bawah shadcn."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-components.mjs CM01-CM08",
+        "reason": "Lapisan a11y di bawah shadcn (data-state, Accordion, Radio Group)."
+      }
+    },
+    {
+      "slug": "react-bits",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — pola efek saja (skor 3, tanpa bukti render); Commons Clause melarang salin verbatim. Tidak ada tool CLI."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — pattern library efek (MIT + Commons Clause: jangan salin verbatim); tidak ada SKILL.md; tetap ANTRE: skor 3 + tanpa bukti render; HANYA bila ada bukti render di pilot."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Pola efek saja; Commons Clause (jangan salin verbatim); klaim spotlight tidak terbukti ter-render; butuh bukti render pilot."
+      }
+    },
+    {
+      "slug": "remotion-best-practices",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (pending) Fase 15 — lisensi tak terverifikasi + framework komersial; idiom motion bertentangan dengan animasi web. Bila video dibutuhkan, pakai hyperframes."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (pending) Fase 15 (tetap): lisensi tak terverifikasi + framework komersial; idiom motion bertentangan dengan animasi web; bila video dibutuhkan, pakai hyperframes."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK: lisensi tak terverifikasi + framework komersial; idiom motion bertentangan dengan animasi web."
+      }
+    },
+    {
+      "slug": "screenshot-to-code",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Metode bedah referensi (struktur layout/hierarki sebelum coding), bukan tool CLI yang di-wire. Aturan anti-plagiarisme identitas masuk QA."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — tool bedah referensi (MIT); tidak ada SKILL.md; metode bedah screenshot dipakai Step 2 + aturan QA anti-plagiarisme identitas."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Metode bedah referensi Step 2 (struktur layout/hierarki/komponen); bukan cek; larangan salin identitas referensi prosedural."
+      }
+    },
+    {
+      "slug": "scroll-craft",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE — cadangan pola scrollytelling (renderProcess) saja; jangan vendor (repo muda, maintainer tunggal). Tidak ada tool CLI."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — pola scrollytelling (MIT, repo muda, maintainer tunggal); tidak ada SKILL.md; tetap cadangan pola (renderProcess: panel sticky + angka berganti + rel progres, IntersectionObserver + CSS); jangan vendor."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Pola saja (renderProcess di compiler); repo muda, maintainer tunggal — jangan vendor; bukan cek."
+      }
+    },
+    {
+      "slug": "scrolltrigger",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Paket gsap (pin/scrub runtime), bukan tool CLI. Di-vendor sebagai runtime; pin gate di qa-runtime.mjs."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — bagian paket GSAP (pin/scrub); tidak ada SKILL.md tersendiri; nilai pin kanonis + pin gate sudah di-cek."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-runtime.mjs RT02/RT02b",
+        "reason": "Pin + scrub harus berpasangan; nilai pin kanonis (end +=60%, scale 1,0→0,3, desktop ≥1021px)."
+      }
+    },
+    {
+      "slug": "security-and-hardening",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Panduan tulis aman (subset statis), bukan tool CLI. Subset sudah dipakai via scripts/qa-security.mjs."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/security-and-hardening/SKILL.md + data/skill-rules/security-and-hardening.json",
+        "reason": "SKILL.md di-vendor verbatim (MIT); 5 aturan JSON (3 executable via SC01/SC02/SC04/SC05; STRIDE penuh DITOLAK sebagai cek wajib halaman statis — putusan tercatat)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-security.mjs SC01-SC07",
+        "reason": "Subset situs statis (output encoding + header keamanan + audit dependensi); STRIDE penuh DITOLAK sebagai cek wajib halaman statis."
+      }
+    },
+    {
+      "slug": "security-best-practices",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (sementara) Fase 15 — LICENSE.txt belum dibaca, provenance ambigu vs openai/skills. Jangan masuk mesin sampai lisensi terverifikasi."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (sementara) Fase 15 (tetap): LICENSE.txt belum dibaca, provenance ambigu vs openai/skills."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (sementara — pending): LICENSE.txt belum dibaca, provenance ambigu vs openai/skills; duplikat Cloudflare + security-and-hardening."
+      }
+    },
+    {
+      "slug": "seo-audit",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Tidak ada tool di repo asal — ambang berangka saja. Sudah di-port sebagai cek SE01–SE10 di scripts/qa-copy-seo.mjs."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/seo-audit/SKILL.md + data/skill-rules/seo-audit.json",
+        "reason": "SKILL.md di-vendor verbatim (MIT); 10 aturan JSON (9 executable via SE01-SE10; schema-from-DOM tetap MANUAL via SE09)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-copy-seo.mjs SE01-SE10",
+        "reason": "Ambang on-page (title 50–60, meta 150–160, tepat 1 H1, alt semua gambar) + CWV LCP/INP/CLS; schema harus dari DOM render, bukan HTML mentah."
+      }
+    },
+    {
+      "slug": "shadcn-ui",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Pola komponen (copy-paste, owned), bukan runtime. CLI shadcn menginstal komponen React — tidak relevan untuk compiler HTML statis ADES. Cek CM01–CM08 di qa-components.mjs."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — pattern library komponen copy-paste (MIT); tidak ada SKILL.md; pola sudah di-cek (satu sistem komponen per proyek; focus-visible + disabled wajib)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-components.mjs CM01-CM08",
+        "reason": "Champion komponen (62 komponen new-york-v4 dibaca); pola copy-paste, bukan runtime dependency."
+      }
+    },
+    {
+      "slug": "skill-creator",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Meta pengembangan ADES (eval loop untuk cek/pola baru), bukan tool CLI pipeline."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/skill-creator/SKILL.md + data/skill-rules/skill-creator.json",
+        "reason": "SKILL.md di-vendor verbatim (Apache-2.0); 4 aturan JSON, semua MANUAL (meta pengembangan ADES: progressive disclosure, eval loop, description optimization)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Meta pengembangan ADES (eval loop + SKILL.md baru); prosedur META, bukan cek."
+      }
+    },
+    {
+      "slug": "skill-scanner",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (untuk saat ini) Fase 15 — lisensi NOASSERTION + best-effort saja (scan bersih ≠ aman); pending, jangan diusulkan masuk mesin."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (untuk saat ini) Fase 15 (tetap): lisensi NOASSERTION + best-effort saja (scan bersih tidak sama dengan aman); jangan masuk mesin sampai status berubah."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK: lisensi NOASSERTION + best-effort saja (scan bersih ≠ aman)."
+      }
+    },
+    {
+      "slug": "storybook",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Pattern-only (katalog komponen sebagai handover packet Step 7). CLI Storybook tidak dijalankan — ADES tidak memakai Storybook sebagai dependensi runtime."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — tool dokumentasi komponen; tidak ada SKILL.md; pola katalog komponen per nama+fungsi+STATE dipakai Step 7 handover (pattern-only, bukan dependensi runtime)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Katalog komponen handover Step 7 (pola dokumentasi); bukan cek QA."
+      }
+    },
+    {
+      "slug": "superpowers",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Metodologi build (TDD Iron Law, verification-before-completion), bukan tool CLI. Dipakai sebagai gate proses Step 5/6/7."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/superpowers/using-superpowers/SKILL.md + data/skill-rules/superpowers.json",
+        "reason": "4 file SKILL.md di-vendor verbatim (MIT); 5 aturan JSON, semua MANUAL (metodologi proses: TDD Iron Law, verification-before-completion, writing-plans, systematic-debugging)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Metodologi build (TDD Iron Law + verification-before-completion); diwujudkan di luar qa-*.mjs: uji mutasi CR03 di scripts/code-review-gate.mjs + eskalasi scripts/orchestrate.mjs — bukan cek qa-*.mjs."
+      }
+    },
+    {
+      "slug": "tabler-icons",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Set ikon SVG alternatif (cadangan Lucide), bukan tool CLI."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — set ikon alternatif (MIT, 6.500+ ikon); tidak ada SKILL.md; cadangan Lucide; cek satu-set-ikon."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-components.mjs CM01-CM08 (CM05)",
+        "reason": "Cadangan Lucide; satu set ikon per proyek (CM05 gagal bila Lucide + Tabler tercampur)."
+      }
+    },
+    {
+      "slug": "tailwindcss",
+      "class": "antre",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE (tetap cadangan) — hanya disiplin penamaan token utility-first sebagai konvensi cssFor; runtime TIDAK pernah diimpor. Sub-tuasnya sudah dipegang open-props."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — framework CSS (MIT); tidak ada SKILL.md; sub-tuasnya sudah dipegang open-props; runtime TIDAK pernah diimpor; hanya disiplin penamaan token utility-first sebagai konvensi cssFor."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "ANTRE. Penasihat token saja (konvensi penamaan utility-first di cssFor); runtime TIDAK pernah diimpor; tidak ada yang bisa dicek di CSS vanilla ADES."
+      }
+    },
+    {
+      "slug": "taste-skill",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan tool CLI eksternal: checker upstream (consistency.mjs, copy-lint.mjs) sudah di-port sebagai scripts/qa-taste-pregate.mjs + qa-copy-seo.mjs; wrapper eksternal tidak dijalankan."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/taste-skill/SKILL.md + data/skill-rules/taste-skill.json",
+        "reason": "Pemenang D1. SKILL.md + copy.md + gate.md di-vendor verbatim (MIT); 25 aturan kunci diterjemahkan ke JSON (21 executable)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-taste-pregate.mjs T01-T24",
+        "reason": "Pre-gate deterministik D3; T15–T24 (10 id consistency: reduced-motion, heading-order, skip-link, focus-visible, lang, page-meta, img-alt, a11y-name, tap-size, off-viewport) ditambah Fase 18."
+      }
+    },
+    {
+      "slug": "threejs",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Runtime ESM 3D, bukan tool CLI. Di-vendor sebagai runtime (three.module.js + three.core.js); cek __ades3d di qa-runtime.mjs."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — vendor 3D (MIT); tidak ada SKILL.md; sudah satu slot WebGL per build + rotasi signature pelan + cek __ades3d."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-runtime.mjs RT04",
+        "reason": "Satu slot WebGL per build; rotasi signature ≤0,4 rad/detik; TorusKnot hardcode = FAIL."
+      }
+    },
+    {
+      "slug": "trailofbits-skills",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Reference-only (CC BY-SA 4.0: atribusi wajib, jangan salin verbatim). Pola inventaris supply-chain dipakai sebagai sub-cek SC01 di qa-security.mjs; tidak ada CLI yang di-wrap."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "data/skill-rules/trailofbits-skills.json (tanpa SKILL.md — lihat reason)",
+        "reason": "Diadopsi sebagai aturan JSON PARAFRASA + pemetaan ke SC01; file SKILL.md TIDAK di-vendor verbatim sesuai kebijakan tercatat ADES (CC BY-SA 4.0: atribusi wajib, jangan salin verbatim — orchestration.md §1.3 G4). Hanya LICENSE yang disimpan."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-security.mjs SC01",
+        "reason": "Inventaris + risiko dependensi CDN/npm (CC BY-SA 4.0, atribusi tercatat)."
+      }
+    },
+    {
+      "slug": "ui-ux-pro-max-skill",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "CLI upstream (uipro v2.5.0) hanya installer skill untuk coding assistant, bukan runner QA/desain. Generator token + 141 aturan sudah di-port sebagai scripts/tokens.mjs + qa-ux-rules.mjs."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/ui-ux-pro-max-skill/SKILL.md + data/skill-rules/ui-ux-pro-max-skill.json",
+        "reason": "Pemenang D2. SKILL.md + quick-reference.md (141 aturan) + pro-rules.md di-vendor verbatim (MIT); 22 aturan kunci JSON (20 executable via X01-X31)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-ux-rules.mjs X01-X31",
+        "reason": "38 aturan terimplementasi dari 240 (88 manual, 74 na, 40 conditional); X08/X14/X16 diukur render 390×844."
+      }
+    },
+    {
+      "slug": "uiverse-galaxy",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 — dorman sejak 2024-09-02 (>2 tahun tanpa komit/rilis, Fase 8); satu-satunya rejected di registry."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 (tetap): dorman sejak 2024-09-02 (>2 tahun tanpa komit/rilis, Fase 8); satu-satunya rejected di registry."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK: dorman sejak 2024-09-02 (>2 tahun tanpa komit/rilis, Fase 8)."
+      }
+    },
+    {
+      "slug": "unslop",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "adopted",
+        "as": "ades tools run unslop-snapshot + scripts/tools/unslop-snapshot.mjs",
+        "reason": "snapshot.mjs (CC BY 4.0, atribusi wajib) diunduh saat runtime dari komit yang di-pin + verifikasi SHA-256; butuh Playwright/Chrome. story.mjs (pipeline video) tidak di-wrap — bukan QA."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/unslop/SKILL.md + data/skill-rules/unslop.json",
+        "reason": "Pemenang D4. SKILL.md + signs.md + tokens.md di-vendor verbatim (CC BY 4.0, atribusi Damir Sokolovsky wajib); 15 aturan JSON (11 executable: U1-U6 + U2 + 3 regex signs baru). Koreksi: SKILL.md 237 baris pada komit audit, bukan ~600 seperti tulis audit Fase 15."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-unslop.mjs U1-U9",
+        "reason": "9 pass; U7/U8/U9 bermesin sejak Fase 18 (U7 hitung lapis, U8 template test via sign-off, U9 proses); U2-light proxy statis (bukan dari R23r accentPct — sisa terbuka)."
+      }
+    },
+    {
+      "slug": "vercel-react-best-practices",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (untuk saat ini) Fase 15 — MIT hanya di frontmatter skill, tanpa file LICENSE di repo (Fase 8). Jangan masuk mesin sampai lisensi terverifikasi."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK (untuk saat ini) Fase 15 (tetap): MIT hanya di frontmatter skill, tanpa file LICENSE di repo (Fase 8); jangan masuk mesin sampai lisensi terverifikasi."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK: MIT hanya di frontmatter skill, tanpa file LICENSE di repo (Fase 8)."
+      }
+    },
+    {
+      "slug": "web-design-guidelines",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Tidak ada tool di repo asal — hanya references/command.md (~104 aturan). Aturan sudah di-port sebagai scripts/qa-wdg.mjs."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/web-design-guidelines/SKILL.md + data/skill-rules/web-design-guidelines.json",
+        "reason": "Pemenang D5. SKILL.md + command.md (~104 aturan) di-vendor verbatim; lisensi MIT hanya klaim README (tanpa file LICENSE — caveat tercatat); 15 aturan kunci JSON (13 executable via qa-wdg.mjs; 2 manual: i18n hardcoded + copy active voice)."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-wdg.mjs (104 aturan)",
+        "reason": "QA kepatuhan render D5; 61 automated atas v12 (59%); 31 na (aturan React/Tailwind/SSR) + 12 manual."
+      }
+    },
+    {
+      "slug": "web-vitals",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "adopted",
+        "as": "ades tools run web-vitals + scripts/tools/web-vitals.mjs",
+        "reason": "Iife 5.3.0 sudah di-vendor di repo (scripts/vendor/web-vitals.iife.js); wrapper mendelegasikan ke scripts/measure-web-vitals.mjs yang sudah ada. Satu-satunya pengukur performa nyata."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill — library ukur performa (Apache-2.0); tidak ada SKILL.md; sudah satu-satunya pengukur performa nyata (LCP/CLS/INP field data via Playwright); tidak ada script yang di-emit ke halaman."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-runtime.mjs RT10 (+ scripts/measure-web-vitals.mjs)",
+        "reason": "Pengukur LCP/CLS/INP via Playwright; RT10 memverifikasi laporan terakhir tercatat (manual bila belum ada laporan); web-vitals TIDAK di-emit ke halaman."
+      }
+    },
+    {
+      "slug": "webapp-testing",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Metode review browser (prosedur), bukan tool. Sudah menjadi prosedur baku Step 6; driver yang dieksekusi adalah Playwright."
+      },
+      "skill": {
+        "status": "adopted",
+        "as": "skills/webapp-testing/SKILL.md + data/skill-rules/webapp-testing.json",
+        "reason": "SKILL.md di-vendor verbatim (Apache-2.0); 4 aturan JSON, semua MANUAL (prosedur Step 6 — reconnaissance-then-action, networkidle, static fast path, helper server black box)."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Metode review browser (recon-then-action, wajib networkidle); prosedur Step 6 di atas driver Playwright — pola harness dipakai qa-site.mjs, tanpa id cek sendiri."
+      }
+    },
+    {
+      "slug": "youtube-thumbnail",
+      "class": "ditolak",
+      "cli": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 — lisensi tidak ada + repo mati sejak Apr 2026 (1★, 0 fork) + butuh Gemini API berbayar; tidak relevan dengan situs statis."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK Fase 15 (tetap): lisensi tidak ada + repo mati sejak Apr 2026 (1 bintang, 0 fork) + butuh Gemini API berbayar."
+      },
+      "test": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "DITOLAK: lisensi tidak ada + repo mati sejak Apr 2026 (1★, 0 fork) + butuh Gemini API berbayar."
+      }
+    }
+  ]
+}

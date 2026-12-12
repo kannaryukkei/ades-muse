@@ -1,0 +1,50 @@
+{
+  "slug": "content-strategy",
+  "repo": "coreyhaines31/marketingskills",
+  "skillPath": "skills/content-strategy/SKILL.md",
+  "upstreamCommit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+  "license": "MIT",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 444 baris; audit Fase 15: tanpa aturan eksekusi terverifikasi dari isi (ANTRE — butuh audit mendalam dulu). Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-CONT-01",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md topic pillars"
+      },
+      "checkKind": "manual",
+      "appliesTo": "konten",
+      "check": "Pilar topik sebagai penasihat Step 1/Step 3. Tanpa ambang terverifikasi — MANUAL.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-CONT-02",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md calendar + prioritization"
+      },
+      "checkKind": "manual",
+      "appliesTo": "konten",
+      "check": "Kalender + prioritisasi konten sebagai penasihat. Tanpa ambang terverifikasi — MANUAL.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-CONT-03",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "audit Fase 15 §C2 (kekurangan jujur)"
+      },
+      "checkKind": "manual",
+      "appliesTo": "—",
+      "check": "KEKURANGAN JUJUR: tidak ada satu pun aturan eksekusi dari skill ini yang terverifikasi dari isinya pada Fase 15; butuh audit mendalam dulu sebelum satu pun aturannya bisa jadi cek.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

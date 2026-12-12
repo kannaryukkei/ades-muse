@@ -1,0 +1,128 @@
+{
+  "slug": "cc-polymath",
+  "repo": "rand/cc-polymath",
+  "skillPath": "skills/cc-polymath/SKILL.md",
+  "upstreamCommit": "baa2df114416570f5e0e2961143d20e3716a2fc8",
+  "license": "MIT",
+  "totalRulesUpstream": 54,
+  "totalRulesUpstreamNote": "~47 pola regex (5 kategori) + 7 operasi clean_slop.py (audit cc-polymath.md). Detektor hanya Inggris; ambang operasional SKILL.md: skor maks 30, review manual >20, auto-reject >50.",
+  "rules": [
+    {
+      "id": "SK-CCP-01",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/references/text-patterns.md HIGH_RISK_PHRASES"
+      },
+      "checkKind": "regex",
+      "appliesTo": "copy",
+      "check": "10 frasa high-risk (delve into, dive deep into, unpack, navigate the complexities, in the ever-evolving landscape, in today's fast-paced world, in today's digital age, at the end of the day, it's important/worth noting that): tiap kemunculan dihitung (bobot 15 di skor).",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CCP-02",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/references/text-patterns.md BUZZWORDS"
+      },
+      "checkKind": "regex",
+      "appliesTo": "copy",
+      "check": "14 buzzword (synergistic, holistic approach, paradigm shift, game-changer, revolutionary, cutting-edge, next-generation, world-class, best-in-class, leverage, utilize, empower, unlock potential, drive innovation): tiap kemunculan dihitung (bobot 5 di skor).",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CCP-03",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/references/text-patterns.md META_COMMENTARY"
+      },
+      "checkKind": "regex",
+      "appliesTo": "copy",
+      "check": "6 pola meta-commentary (in this article, we will ... dan sejenis) + paragraf pembuka mengandung in this ... (will|we) = temuan Opening meta-commentary (bobot 10 di skor).",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CCP-04",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/references/text-patterns.md HEDGE_WORDS"
+      },
+      "checkKind": "regex",
+      "appliesTo": "copy",
+      "check": "9 hedge words (may or may not, could potentially, might possibly, it appears/seems that, one could argue, some might say, to a certain extent, generally speaking): tiap kemunculan dihitung (bobot 6 di skor).",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CCP-05",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/SKILL.md struktur: Excessive transitions"
+      },
+      "checkKind": "regex",
+      "appliesTo": "copy",
+      "check": ">30% baris non-kosong diawali kata transisi (however/furthermore/moreover/additionally/nevertheless/consequently/therefore) = temuan Excessive transitions (bobot 20 di skor).",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CCP-06",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/scripts/detect_slop.py skor + ambang"
+      },
+      "checkKind": "static",
+      "appliesTo": "copy",
+      "check": "Skor slop = high_risk x15 + medium_risk x8 + buzzwords x5 + meta_commentary x10 + hedging x6 + struktur x20, dinormalisasi per 1000 kata, cap 100. Band: 0-20 low, 20-40 moderate, 40-60 high, 60+ severe. Operasional: review manual >20, auto-reject >50. Checker menghitung skor dari teks terlihat halaman.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CCP-07",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/references/text-patterns.md MEDIUM_RISK_PHRASES"
+      },
+      "checkKind": "regex",
+      "appliesTo": "copy",
+      "check": "8 frasa medium-risk (furthermore, moreover, in essence, essentially, fundamentally, ultimately, that being said, however, it is important to): dihitung (bobot 8 di skor); WARN bila ada kemunculan — warn tidak pernah menggagalkan gate.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-CCP-08",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/scripts/clean_slop.py 7 operasi"
+      },
+      "checkKind": "manual",
+      "appliesTo": "copy",
+      "check": "7 operasi pembersih teks (hapus high-risk, sederhanakan frase bertele-tele, hapus meta-commentary, kurangi hedging, bersihkan buzzword, perbaiki qualifier redundan, hapus intensifier kosong). Operasi pembersih, bukan cek — MANUAL.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-CCP-09",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "SKILL.md batasan + audit Fase 15"
+      },
+      "checkKind": "manual",
+      "appliesTo": "copy Indonesia",
+      "check": "BATAS BAHASA: detektor hanya Inggris — skor 0/100 false negative total atas copy Indonesia v9. Aturan SK-CCP-01..07 TIDAK boleh dipakai sebagai vonis atas copy Indonesia; detektor Indonesia belum dibangun (tetap ANTRE).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

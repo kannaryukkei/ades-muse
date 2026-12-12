@@ -1,0 +1,141 @@
+{
+  "slug": "seo-audit",
+  "repo": "coreyhaines31/marketingskills",
+  "skillPath": "skills/seo-audit/SKILL.md",
+  "upstreamCommit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+  "license": "MIT",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 219 baris; ambang on-page berangka + CWV + peringatan schema. Jumlah aturan bernama tidak dihitung audit — total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-SEO-01",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: title"
+      },
+      "checkKind": "static",
+      "appliesTo": "title",
+      "check": "Title 50-60 karakter.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "SE01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-SEO-02",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: meta description"
+      },
+      "checkKind": "static",
+      "appliesTo": "meta",
+      "check": "Meta description 150-160 karakter.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "SE02",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-SEO-03",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: H1"
+      },
+      "checkKind": "static",
+      "appliesTo": "heading",
+      "check": "Tepat 1 H1 per halaman.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "SE03",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-SEO-04",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: keyword"
+      },
+      "checkKind": "static",
+      "appliesTo": "copy",
+      "check": "Keyword di 100 kata pertama halaman.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "SE04",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-SEO-05",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: alt"
+      },
+      "checkKind": "static",
+      "appliesTo": "gambar",
+      "check": "Alt semua gambar + nama file deskriptif.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "SE05",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-SEO-06",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: broken links"
+      },
+      "checkKind": "static",
+      "appliesTo": "tautan",
+      "check": "Tanpa broken internal link.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "SE06",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-SEO-07",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: heading hierarchy"
+      },
+      "checkKind": "static",
+      "appliesTo": "heading",
+      "check": "Hierarki heading tanpa lompat.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "SE07",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-SEO-08",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: canonical"
+      },
+      "checkKind": "static",
+      "appliesTo": "dokumen",
+      "check": "Canonical ada (warn bila absen).",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "SE08",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-SEO-09",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md Schema Markup Detection Limitation"
+      },
+      "checkKind": "manual",
+      "appliesTo": "schema",
+      "check": "Cek schema harus dari DOM render, bukan HTML mentah: JSON-LD yang di-inject JS tidak terlihat di HTML statis — klaim No schema found dari HTML mentah adalah temuan palsu. SE09 memberi MANUAL bila JSON-LD tidak ada di HTML statis.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "SE09",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-SEO-10",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md CWV + E-E-A-T"
+      },
+      "checkKind": "render",
+      "appliesTo": "performa/kontak",
+      "check": "CWV LCP <2,5 / INP <200 / CLS <0,1 + info kontak (email/tel/WA/alamat) ada (SE10). Ambang CWV butuh ukur field/lab — checker SE10 hanya memeriksa kontak; CWV dicatat di sini sebagai render tanpa executor per-ambang.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "SE10",
+      "machineVerdict": true
+    }
+  ]
+}

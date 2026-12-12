@@ -1,0 +1,336 @@
+{
+  "slug": "hallmark",
+  "repo": "Nutlope/hallmark",
+  "skillPath": "skills/hallmark/SKILL.md",
+  "upstreamCommit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+  "license": "MIT",
+  "totalRulesUpstream": 88,
+  "totalRulesUpstreamNote": "88 gate (16 Floor + 14 Reflex + 26 Finish + 32 Ledger) di references/gates.md.",
+  "rules": [
+    {
+      "id": "SK-HALL-01",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 1 + gates.md 48"
+      },
+      "checkKind": "static",
+      "appliesTo": "warna/font",
+      "check": "Semua warna/font lewat token :root; tanpa literal di luar blok token.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-02",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 2 + gates.md 10a"
+      },
+      "checkKind": "static",
+      "appliesTo": "animasi",
+      "check": "Tanpa transition: all; tanpa animasi width/height/top/left.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F02",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-03",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 3 + gates.md 38i"
+      },
+      "checkKind": "static",
+      "appliesTo": "heading",
+      "check": "Tanpa satu kata italic di dalam heading roman.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F03",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-04",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 4 + gates.md 34"
+      },
+      "checkKind": "static",
+      "appliesTo": "overflow",
+      "check": "overflow-x: clip di html+body; tanpa hidden / 100vw; tanpa scroll horizontal 320-1920.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F04",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-05",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 5"
+      },
+      "checkKind": "static",
+      "appliesTo": "grid gambar",
+      "check": "Grid gambar minmax(0, 1fr); display head overflow-wrap: break-word + min-width: 0.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F05x",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-06",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 6 + gates.md 26a"
+      },
+      "checkKind": "static",
+      "appliesTo": "fokus",
+      "check": "Tiap elemen interaktif punya :focus-visible instan; ring >=3:1.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F05",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-07",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 7"
+      },
+      "checkKind": "static",
+      "appliesTo": "gerak",
+      "check": "Tiap animasi punya fallback prefers-reduced-motion; konten terlihat saat script mati.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F15",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-08",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 8 + gates.md 46a"
+      },
+      "checkKind": "static",
+      "appliesTo": "bukti",
+      "check": "Tanpa metrik/testimoni/logo-wall/case-study karangan. Pengecualian tertulis ADES: contoh ber-label Contoh — ilustrasi, bukan klien nyata diizinkan.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F06",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-09",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 9 + gates.md 54/67"
+      },
+      "checkKind": "static",
+      "appliesTo": "label",
+      "check": "Tanpa eyebrow; tanpa label tracked-caps (<=15px, uppercase/small-caps, tracking >0.03em).",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F07",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-10",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 10"
+      },
+      "checkKind": "static",
+      "appliesTo": "meta string",
+      "check": "Tanpa meta string gabung middle-dot, panah menempel teks link, status dot dekoratif.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F08",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-11",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 11 + gates.md 2a"
+      },
+      "checkKind": "static",
+      "appliesTo": "gradien/kartu/ikon",
+      "check": "Tanpa gradien ungu-biru, card-dalam-card, emoji sebagai ikon, jendela browser/OS gambar tangan.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F09",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-12",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 12 + gates.md 44b"
+      },
+      "checkKind": "render",
+      "appliesTo": "hero",
+      "check": "Headline + satu kalimat + aksi utama hero terlihat di 1280x800 tanpa scroll. Diukur render.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F10",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-13",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 13 + gates.md 58"
+      },
+      "checkKind": "static",
+      "appliesTo": "kata",
+      "check": "Sekitar 80 kata per layar; hero maks 2 blok teks sebelum aksi; halaman maks 450 kata terlihat.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F11/F12",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-14",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 14"
+      },
+      "checkKind": "static",
+      "appliesTo": "container",
+      "check": "Container capped dan centred; di 1920 gutter membesar, measure tidak.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F13",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-15",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 15"
+      },
+      "checkKind": "static",
+      "appliesTo": "CSS",
+      "check": "Baris pertama CSS adalah stamp Hallmark.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F14",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-16",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 16"
+      },
+      "checkKind": "static",
+      "appliesTo": "gate",
+      "check": "F16 roll-up: 0 Floor FAIL (sloplint --render bersih).",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "F16",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-17",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md gate 23"
+      },
+      "checkKind": "render",
+      "appliesTo": "aksen",
+      "check": "Aksen >~5% viewport tanpa posture tercatat = Reflex; render gagal >8%.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "R23",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-18",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md gate 59 + 78"
+      },
+      "checkKind": "render",
+      "appliesTo": "section/heading",
+      "check": "Median h2 di bawah hero >=40px di 1440; gap antar-section >=120px (64px bila paper berubah) dan tidak semua gap sama.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "R78/R59",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-19",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md gate 83"
+      },
+      "checkKind": "render",
+      "appliesTo": "foto",
+      "check": "Foto menutupi maks sekitar sepertiga halaman di bawah hero (45% pada bentuk Photographic/Portfolio Grid).",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "R83",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-20",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md gate 68"
+      },
+      "checkKind": "static",
+      "appliesTo": "slot",
+      "check": "Maks 5 data-slot kosong. BARU di Fase 19 (belum ada di qa-hallmark.mjs).",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-21",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md gate 69"
+      },
+      "checkKind": "static",
+      "appliesTo": "fakta",
+      "check": "Fakta yang sama tidak muncul di >=4 section.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "R69",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-22",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md §4 Finish F1-F26"
+      },
+      "checkKind": "manual",
+      "appliesTo": "finish",
+      "check": "Finish F1-F26 dijawab reviewer (pass/fail/na + catatan) di qa/finish-intake.json; dijawab, tidak pernah blocking. Vonis butuh reviewer.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-HALL-23",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/macrostructures.md fingerprint + gates.md 32"
+      },
+      "checkKind": "static",
+      "appliesTo": "komposisi",
+      "check": "Fingerprint 6 sumbu berbagi maks 3 sumbu dengan salah satu dari 3 build terakhir.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": "R32",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-HALL-24",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md §3 pre-emit critique"
+      },
+      "checkKind": "manual",
+      "appliesTo": "arah",
+      "check": "Kritik pra-emit 6 sumbu (P/H/E/S/R/V) 1-5; sumbu <3 revisi dulu; sumbu terlemah dinamai + diperbaiki. Jangan mengarang kelemahan.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-HALL-25",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md §2 waiver"
+      },
+      "checkKind": "static",
+      "appliesTo": "waiver",
+      "check": "Waiver Reflex: alasan >=24 karakter, bukan boilerplate, guard bisa di-derive ulang; waiver yang menyebut Floor DITOLAK; gate yang sama di-waive 3 build berurutan = house style.",
+      "checker": "qa-hallmark.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    }
+  ]
+}

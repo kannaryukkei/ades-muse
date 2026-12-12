@@ -1,0 +1,63 @@
+{
+  "slug": "grill-me",
+  "repo": "mattpocock/skills",
+  "skillPath": "skills/grill-me/SKILL.md",
+  "upstreamCommit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+  "license": "MIT",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 7 baris (pointer) + grilling-SKILL.md 30 baris. Prosedur wawancara Step 1, BUKAN QA. Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-GRILL-01",
+      "source": {
+        "repo": "mattpocock/skills",
+        "rule": "skills/productivity/grilling/SKILL.md frontier rounds"
+      },
+      "checkKind": "manual",
+      "appliesTo": "wawancara",
+      "check": "Ronde = frontier: tanya hanya yang prasyaratnya terjawab.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-GRILL-02",
+      "source": {
+        "repo": "mattpocock/skills",
+        "rule": "skills/productivity/grilling/SKILL.md ungrillable"
+      },
+      "checkKind": "manual",
+      "appliesTo": "wawancara",
+      "check": "Deteksi ungrillable menjadi prototipe sekali pakai.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-GRILL-03",
+      "source": {
+        "repo": "mattpocock/skills",
+        "rule": "skills/productivity/grilling/SKILL.md I don't know"
+      },
+      "checkKind": "manual",
+      "appliesTo": "wawancara",
+      "check": "\"I don't know\" jawaban sah.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-GRILL-04",
+      "source": {
+        "repo": "mattpocock/skills",
+        "rule": "skills/productivity/grilling/SKILL.md failure mode"
+      },
+      "checkKind": "manual",
+      "appliesTo": "wawancara",
+      "check": "Mode gagal: pasif (pewawancara pasif = wawancara gagal).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

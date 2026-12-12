@@ -1,0 +1,297 @@
+{
+  "slug": "ui-ux-pro-max-skill",
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "skillPath": "skills/ui-ux-pro-max-skill/SKILL.md",
+  "upstreamCommit": "24355cfcc5296872bd9ebda9fe523f8b92230075",
+  "license": "MIT",
+  "totalRulesUpstream": 141,
+  "totalRulesUpstreamNote": "141 aturan di references/quick-reference.md (audit); data/ux-rules.json ADES berisi 240 entri karena quick-reference juga memuat app-interface.csv — selisih 141 vs 240 open item tercatat (Fase 18 §5).",
+  "rules": [
+    {
+      "id": "SK-UX-01",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 color-contrast"
+      },
+      "checkKind": "static",
+      "appliesTo": "teks",
+      "check": "Kontras teks normal >=4.5:1, teks besar 3:1; pasangan dark-mode diuji terpisah, tidak diasumsikan dari light-mode.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-02",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §6 color-accessible-pairs"
+      },
+      "checkKind": "static",
+      "appliesTo": "warna",
+      "check": "Pasangan warna yang dipakai lolos ambang aksesibel.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X02",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-03",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 focus-states"
+      },
+      "checkKind": "static",
+      "appliesTo": "fokus keyboard",
+      "check": "Focus ring 2-4px terlihat; sticky UI/overlay/banner tidak boleh menyembunyikan kontrol yang sedang fokus.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X03",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-04",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 alt-text"
+      },
+      "checkKind": "static",
+      "appliesTo": "gambar",
+      "check": "Semua gambar punya alt bermakna.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X04",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-05",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 aria-labels"
+      },
+      "checkKind": "static",
+      "appliesTo": "kontrol",
+      "check": "Kontrol tanpa teks punya nama aksesibel.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X05",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-06",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 skip-links"
+      },
+      "checkKind": "static",
+      "appliesTo": "navigasi",
+      "check": "Skip link ke konten utama ada.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X06",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-07",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 heading-hierarchy"
+      },
+      "checkKind": "static",
+      "appliesTo": "heading",
+      "check": "Hierarki heading tanpa lompat.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X07",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-08",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §2 touch-target-size"
+      },
+      "checkKind": "render",
+      "appliesTo": "target sentuh",
+      "check": "Target sentuh >=44x44pt (iOS) / 48x48dp (Android); web minimum 24x24 CSS px; jarak antar target >=8px. Diukur render 390px.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X08",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-09",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §4 primary-action"
+      },
+      "checkKind": "static",
+      "appliesTo": "CTA",
+      "check": "Satu layar, satu CTA primer; aksi sekunder subordinat secara visual.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X09",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-10",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/pro-rules.md + quick-reference.md §4 no-emoji-icons"
+      },
+      "checkKind": "regex",
+      "appliesTo": "ikon",
+      "check": "Emoji sebagai ikon struktural ditolak; pakai SVG satu keluarga, satu stroke-width per lapis visual.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X10",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-11",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §4 number-tabular"
+      },
+      "checkKind": "static",
+      "appliesTo": "angka",
+      "check": "Angka tabular (font-variant-numeric: tabular-nums) di kolom angka.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X11",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-12",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §5 line-length"
+      },
+      "checkKind": "static",
+      "appliesTo": "teks body",
+      "check": "Panjang baris maks 75 karakter (kontrak spacing.maxLineLengthChars).",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X12",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-13",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §5 viewport-meta"
+      },
+      "checkKind": "static",
+      "appliesTo": "viewport",
+      "check": "Meta viewport benar; zoom tidak dimatikan.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X13",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-14",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §5 horizontal-scroll"
+      },
+      "checkKind": "render",
+      "appliesTo": "layout mobile",
+      "check": "Tanpa horizontal scroll di 390px. Diukur render.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X14",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-15",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §3 image-dimension"
+      },
+      "checkKind": "static",
+      "appliesTo": "gambar",
+      "check": "Gambar punya width+height eksplisit (mencegah CLS).",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X18",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-16",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §7 reduced-motion"
+      },
+      "checkKind": "static",
+      "appliesTo": "gerak",
+      "check": "Menghormati prefers-reduced-motion.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X19",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-17",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §5 spacing-scale"
+      },
+      "checkKind": "static",
+      "appliesTo": "spasi",
+      "check": "Spasi kelipatan skala 4px; hal yang sama ukurannya sama.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X21",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-18",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §7 duration-timing"
+      },
+      "checkKind": "static",
+      "appliesTo": "animasi",
+      "check": "Satu durasi/easing untuk semua transisi ditolak; exit sekitar 60-70% durasi enter; stagger 30-50ms/item; animasi interruptible dan tidak memblokir input.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X30",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-19",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §8 form"
+      },
+      "checkKind": "static",
+      "appliesTo": "form",
+      "check": "Label terlihat (bukan placeholder saja); error spesifik di bawah field + aria-describedby; validasi inline saat blur, bukan keystroke; submit gagal fokus ke error summary, nilai input dipertahankan. Tanpa form = na.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X23/X24",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-20",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "SKILL.md Query Contract"
+      },
+      "checkKind": "manual",
+      "appliesTo": "pencarian pola",
+      "check": "Pencarian 0 hasil setelah 1x retry dengan query lebih sempit = nyatakan tidak ada match; jangan fabrikasi; jangan persist output tak terverifikasi. Aturan proses.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-UX-21",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 color-not-only"
+      },
+      "checkKind": "static",
+      "appliesTo": "status/warna",
+      "check": "Warna bukan satu-satunya pembawa makna; tambah ikon/teks; chart: pola/tekstur + label langsung.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X20",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UX-22",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "SKILL.md §2c density dial"
+      },
+      "checkKind": "manual",
+      "appliesTo": "layout aplikasi",
+      "check": "Kepadatan tinggi / query internal-tool memilih app-shell dan menyingkirkan style blur-heavy. Butuh penilaian konteks produk.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "slug": "ai-seo",
+  "repo": "coreyhaines31/marketingskills",
+  "skillPath": "skills/ai-seo/SKILL.md",
+  "upstreamCommit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+  "license": "MIT",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 442 baris; status ANTRE Fase 15 (cadangan seo-audit). Cek qa.geo-* belum dibangun.",
+  "rules": [
+    {
+      "id": "SK-AISEO-01",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md Step 3: Content Extractability Check"
+      },
+      "checkKind": "manual",
+      "appliesTo": "konten",
+      "check": "Tabel extractability: konten harus bisa diekstrak mesin AI (jawaban di awal section).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-AISEO-02",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md bot-access check"
+      },
+      "checkKind": "manual",
+      "appliesTo": "bot",
+      "check": "Bot-access check: discovery vs training vs retrieval — halaman prioritas harus ada di indeks mesin yang dipakai user.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-AISEO-03",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md Pillar 1: Structure"
+      },
+      "checkKind": "manual",
+      "appliesTo": "passage",
+      "check": "Pillar 1: AI mengekstrak passage, bukan halaman. Tiap klaim kunci harus berdiri sebagai pernyataan mandiri; passage jawaban kunci 40-60 kata (heuristik umum, bukan optimum terukur).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-AISEO-04",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md topical cluster"
+      },
+      "checkKind": "manual",
+      "appliesTo": "topik",
+      "check": "AI search mengipasi tiap query ke query terkait — tutupi cluster topikal penuh, bukan satu halaman.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-AISEO-05",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md ranking vs cited"
+      },
+      "checkKind": "manual",
+      "appliesTo": "struktur",
+      "check": "Traditional SEO = ranking; AI SEO = cited. Ranking kuat tetap memprediksi visibilitas AI — struktur adalah lapisan di atas SEO, bukan pengganti.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "slug": "web-design-guidelines",
+  "repo": "vercel-labs/agent-skills",
+  "skillPath": "skills/web-design-guidelines/SKILL.md",
+  "upstreamCommit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+  "license": "MIT (klaim README saja)",
+  "totalRulesUpstream": 104,
+  "totalRulesUpstreamNote": "~104 aturan dalam 16 kategori (audit) — implementasi qa-wdg.mjs melaporkan 17 kategori (Anti-patterns dan Content Handling terpisah).",
+  "rules": [
+    {
+      "id": "SK-WDG-01",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Accessibility"
+      },
+      "checkKind": "static",
+      "appliesTo": "tombol ikon",
+      "check": "Tombol hanya-ikon wajib punya aria-label.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "A11Y-01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-02",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Accessibility + Anti-patterns"
+      },
+      "checkKind": "static",
+      "appliesTo": "elemen interaktif",
+      "check": "Elemen interaktif berupa div/span dengan click handler = FAIL; ganti button (aksi) atau a (navigasi).",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "A11Y-04",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-03",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Focus States"
+      },
+      "checkKind": "static",
+      "appliesTo": "fokus",
+      "check": "Tanpa outline: none / outline-none tanpa pengganti focus-visible; pakai :focus-visible, bukan :focus.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "FOCUS-01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-04",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Forms"
+      },
+      "checkKind": "static",
+      "appliesTo": "form",
+      "check": "Form control wajib label/aria-label + autocomplete + name bermakna; error inline di samping field + fokus ke error pertama saat submit.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "FORM-01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-05",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Animation + Anti-patterns"
+      },
+      "checkKind": "static",
+      "appliesTo": "animasi",
+      "check": "Tanpa transition: all — daftarkan properti secara eksplisit.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "ANIM-02",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-06",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Animation"
+      },
+      "checkKind": "static",
+      "appliesTo": "gerak",
+      "check": "Animasi/motion menghormati prefers-reduced-motion; hanya transform/opacity; autoplay >5 dtk wajib kontrol pause/stop/hide.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "ANIM-01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-07",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Images"
+      },
+      "checkKind": "static",
+      "appliesTo": "gambar",
+      "check": "img wajib width+height eksplisit (CLS); below-fold loading=lazy; above-fold kritis priority/fetchpriority=high.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "IMG-01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-08",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Performance"
+      },
+      "checkKind": "static",
+      "appliesTo": "list",
+      "check": "List >50 item dirender sekaligus = FAIL; virtualisasi atau content-visibility: auto.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "PERF-01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-09",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Typography"
+      },
+      "checkKind": "regex",
+      "appliesTo": "tipografi",
+      "check": "Pakai elipsis ... (U+2026) bukan ..., curly quotes bukan straight quotes; loading state berakhiran ...; tabular-nums untuk kolom angka.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "TYPO-01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-10",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Content Handling"
+      },
+      "checkKind": "static",
+      "appliesTo": "konten panjang",
+      "check": "Container teks menangani konten panjang (truncate / line-clamp-* / break-words); flex child wajib min-w-0; empty state wajib ditangani.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "CONTENT-01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-11",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Safe Areas & Layout"
+      },
+      "checkKind": "static",
+      "appliesTo": "layout",
+      "check": "Layout full-bleed wajib env(safe-area-inset-*) untuk notch; flex/grid, bukan pengukuran JS untuk layout.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "SAFE-01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-12",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Dark Mode & Theming"
+      },
+      "checkKind": "static",
+      "appliesTo": "tema gelap",
+      "check": "Tema gelap wajib color-scheme: dark di html dan meta theme-color yang cocok dengan background.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "DARK-01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-WDG-13",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Locale & i18n"
+      },
+      "checkKind": "manual",
+      "appliesTo": "tanggal/angka",
+      "check": "Tanggal/angka/currency pakai Intl.DateTimeFormat / Intl.NumberFormat, bukan format hardcoded; bahasa dari Accept-Language, bukan IP. Vonis butuh penilai (pola tanggal hardcoded sulit dibedakan dari konten).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-WDG-14",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Content & Copy"
+      },
+      "checkKind": "manual",
+      "appliesTo": "copy",
+      "check": "Active voice; Title Case untuk heading/button (Chicago style); numeral untuk count (8 deployments, bukan eight); error menyertakan langkah perbaikan; second person, hindari first person. Vonis butuh penilai bahasa.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-WDG-15",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Anti-patterns"
+      },
+      "checkKind": "static",
+      "appliesTo": "meta viewport",
+      "check": "Anti-pattern keras (langsung FAIL): user-scalable=no / maximum-scale=1; onPaste+preventDefault; GIF animasi padahal video cocok; gesture-only tanpa alternatif tap/click/keyboard.",
+      "checker": "qa-wdg.mjs",
+      "mapsTo": "AP-01",
+      "machineVerdict": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "gstack",
+  "repo": "garrytan/gstack",
+  "skillPath": "skills/gstack/SKILL.md",
+  "upstreamCommit": "04fe900d96099ed9b5c499d22cf945ba72ff229b",
+  "license": "MIT",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 194 baris + design-review/SKILL.md 1.057 baris. Status ANTRE (setup berat). Hanya pola yang diadopsi, bukan tooling. Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-GS-01",
+      "source": {
+        "repo": "garrytan/gstack",
+        "rule": "SKILL.md adversarial review"
+      },
+      "checkKind": "manual",
+      "appliesTo": "review",
+      "check": "Review adversarial terpisah dari QA penulis.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-GS-02",
+      "source": {
+        "repo": "garrytan/gstack",
+        "rule": "SKILL.md ship with evidence"
+      },
+      "checkKind": "manual",
+      "appliesTo": "ship",
+      "check": "Ship hanya dengan bukti terlampir (pola Step 7 ADES).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-GS-03",
+      "source": {
+        "repo": "garrytan/gstack",
+        "rule": "SKILL.md setup + audit Fase 15 §C4"
+      },
+      "checkKind": "manual",
+      "appliesTo": "tooling",
+      "check": "KEKURANGAN JUJUR: tooling gstack TIDAK diadopsi (setup berat Git+Bun+build browser; klaim efikasi 78,9% self-reported).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-GS-04",
+      "source": {
+        "repo": "garrytan/gstack",
+        "rule": "design-review/SKILL.md"
+      },
+      "checkKind": "manual",
+      "appliesTo": "review",
+      "check": "Prosedur design review gstack sebagai referensi prosedur review Step 6 ADES.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

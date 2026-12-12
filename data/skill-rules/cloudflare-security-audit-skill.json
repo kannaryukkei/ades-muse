@@ -1,0 +1,89 @@
+{
+  "slug": "cloudflare-security-audit-skill",
+  "repo": "cloudflare/security-audit-skill",
+  "skillPath": "skills/cloudflare-security-audit-skill/SKILL.md",
+  "upstreamCommit": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+  "license": "MIT",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 278 baris; kontrak temuan + verdict tiga-keadaan + diff-review + second check. Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-CF-01",
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md finding contract"
+      },
+      "checkKind": "manual",
+      "appliesTo": "temuan",
+      "check": "Kontrak temuan (6 syarat): tanpa principal ber-trust-rendah + input/aksi + kontrol yang dimaksud + boundary yang dilanggar + principal/sumber daya terdampak + hasil konkret teramati = BUKAN temuan. Vonis butuh penilai.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-CF-02",
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md verdict tiga-keadaan"
+      },
+      "checkKind": "manual",
+      "appliesTo": "temuan",
+      "check": "Verdict tiga-keadaan confirmed / needs_validation / rejected; severity HANYA untuk confirmed; needs_validation bukan temuan low-confidence, TIDAK PUNYA severity, tidak menggagalkan run tapi dicatat sebagai hutang verifikasi.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-CF-03",
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md diff-review mode"
+      },
+      "checkKind": "manual",
+      "appliesTo": "diff",
+      "check": "Diff-review mode: cacat di baseline TIDAK dilaporkan ulang. Dicatat sebagai record SC06 (manual) di qa-security.mjs.",
+      "checker": "qa-security.mjs",
+      "mapsTo": "SC06",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-CF-04",
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md second check verifier"
+      },
+      "checkKind": "manual",
+      "appliesTo": "temuan",
+      "check": "Second check verifier segar (1 agen per 10 temuan); varian search tiap temuan medium+. Dicatat bersama SC06.",
+      "checker": "qa-security.mjs",
+      "mapsTo": "SC06",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-CF-05",
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md SC07 OSV gate"
+      },
+      "checkKind": "manual",
+      "appliesTo": "dependensi",
+      "check": "Dependency check OSV mengirim nama+versi paket publik keluar — WAJIB minta persetujuan dulu; jalankan hanya bila ada perubahan dependensi. Dicatat sebagai record SC07 (manual).",
+      "checker": "qa-security.mjs",
+      "mapsTo": "SC07",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-CF-06",
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md execution safety"
+      },
+      "checkKind": "manual",
+      "appliesTo": "eksekusi",
+      "check": "Universal execution safety: sandbox OS-enforced, tanpa network eksternal, target read-only. Aturan proses.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

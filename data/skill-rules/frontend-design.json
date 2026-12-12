@@ -1,0 +1,206 @@
+{
+  "slug": "frontend-design",
+  "repo": "anthropics/skills",
+  "skillPath": "skills/frontend-design/SKILL.md",
+  "upstreamCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "license": "Apache-2.0",
+  "totalRulesUpstream": 15,
+  "totalRulesUpstreamNote": "15 aturan keputusan yang bisa diekstrak (audit frontend-design.md §5) dari satu file SKILL.md 71 baris; 5 klaster kalibrasi anti-default.",
+  "rules": [
+    {
+      "id": "SK-FED-01",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Process: the brief wins"
+      },
+      "checkKind": "manual",
+      "appliesTo": "brief",
+      "check": "Brief yang menetapkan arah visual eksplisit diikuti persis kata-katanya, termasuk bila brief meminta salah satu default. Vonis butuh penilai (membandingkan brief vs build).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-FED-02",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Process: kalibrasi anti-default 1-5"
+      },
+      "checkKind": "static",
+      "appliesTo": "arah visual",
+      "check": "Sumbu visual yang dibiarkan bebas oleh brief JANGAN diisi salah satu dari 5 klaster default: krem #F4F1EA + terakota #D97757; near-black + asam; broadsheet; SaaS-card kit; template chrome.",
+      "checker": "qa-anti-default.mjs",
+      "mapsTo": "V1-V5",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-FED-03",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Process: dua-pass"
+      },
+      "checkKind": "manual",
+      "appliesTo": "rencana",
+      "check": "Sebelum menulis kode: hasilkan dulu rencana — palet 4-6 hex bernama + typeface dan perannya + konsep layout (prosa + ASCII wireframe) + prinsip keunikan. Aturan proses.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-FED-04",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Process: review rencana"
+      },
+      "checkKind": "manual",
+      "appliesTo": "rencana",
+      "check": "Rencana yang terbaca seperti output default untuk prompt serupa direvisi bagian itu + dicatat apa yang diubah dan mengapa, sebelum build. Aturan proses.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-FED-05",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: hero"
+      },
+      "checkKind": "manual",
+      "appliesTo": "hero",
+      "check": "Hero dibuka dengan hal paling karakteristik dari dunia subjek; pola big number + small label + supporting stats + gradient accent hanya bila benar-benar terbaik. Vonis butuh penilai.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-FED-06",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: typeface"
+      },
+      "checkKind": "static",
+      "appliesTo": "tipografi",
+      "check": "Pakai 1-2 keluarga typeface; bila 2 harus jelas berbeda. Decidable statis (hitung keluarga font di CSS) tapi BELUM ada checker yang menjalankannya — checker null, bukan executable.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-FED-07",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: line length"
+      },
+      "checkKind": "render",
+      "appliesTo": "teks body",
+      "check": "Panjang baris default <80 karakter; serif boleh sedikit lebih panjang + line-height sedikit lebih besar dari sans-serif. Butuh ukur render — belum ada checker.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-FED-08",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: tells"
+      },
+      "checkKind": "regex",
+      "appliesTo": "headline/label",
+      "check": "Larangan: aksen hanya satu kata/frasa di headline (italic/bold/warna berbeda); all caps untuk label; label tipografi yang tidak perlu di atas konten. WARN saja (bukan FAIL) — ADES memakai H1 two-tone per baris (putusan Fase 2). BARU di Fase 19.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-FED-09",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: numbering"
+      },
+      "checkKind": "static",
+      "appliesTo": "marker",
+      "check": "Marker bernomor (01/02/03) hanya bila konten benar-benar urutan (stepped process/timeline) — periksa dulu kontennya urutan atau bukan.",
+      "checker": "qa-anti-default.mjs",
+      "mapsTo": "V6",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-FED-10",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Restraint: spend boldness"
+      },
+      "checkKind": "static",
+      "appliesTo": "boldness",
+      "check": "Spend boldness in one place: satu elemen memorable, sisanya tenang dan disiplin; potong dekorasi yang tidak melayani brief.",
+      "checker": "qa-anti-default.mjs",
+      "mapsTo": "V7",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-FED-11",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: motion"
+      },
+      "checkKind": "static",
+      "appliesTo": "motion",
+      "check": "Motion non-triggered-user hemat dan deliberat: satu momen orkestrasi (satu page-load sequence atau satu reveal) lebih baik daripada efek tersebar; fade-and-slide-up di tiap section + hover transition di tiap card adalah default generik.",
+      "checker": "qa-anti-default.mjs",
+      "mapsTo": "V8",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-FED-12",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md More on writing: copy"
+      },
+      "checkKind": "manual",
+      "appliesTo": "copy/CTA",
+      "check": "Active voice default; CTA menyebut persis apa yang terjadi (Save changes, bukan Submit); satu nama aksi konsisten di seluruh flow (tombol Publish -> toast Published). Vonis butuh penilai.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-FED-13",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md More on writing: error/empty"
+      },
+      "checkKind": "manual",
+      "appliesTo": "error/empty state",
+      "check": "Error menjelaskan apa yang salah + cara memperbaiki, tanpa minta maaf dan tidak vague; empty state adalah undangan bertindak. Vonis butuh penilai.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-FED-14",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Restraint and self-critique"
+      },
+      "checkKind": "manual",
+      "appliesTo": "restraint",
+      "check": "Hampir selesai: terapkan spend boldness in one place — hapus satu dekorasi yang tidak melayani brief (before leaving the house, remove one accessory). Aturan proses.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-FED-15",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Restraint: quality floor"
+      },
+      "checkKind": "manual",
+      "appliesTo": "kualitas",
+      "check": "Quality floor tanpa pengumuman: responsif sampai mobile, visible keyboard focus, reduced motion dihormati, aksesibel secara visual, palet harmonis; kritik diri dengan screenshot bila lingkungan mendukung.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

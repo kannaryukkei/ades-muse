@@ -1,0 +1,50 @@
+{
+  "slug": "canvas-design",
+  "repo": "anthropics/skills",
+  "skillPath": "skills/canvas-design/SKILL.md",
+  "upstreamCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "license": "Apache-2.0",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 129 baris; status ANTRE (PLANNED). Output PNG/PDF, bukan HTML. Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-CAN-01",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md philosophy-first"
+      },
+      "checkKind": "manual",
+      "appliesTo": "arah visual",
+      "check": "Philosophy-first: filosofi desain tertulis dulu, baru bentuk/ruang/warna/komposisi.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-CAN-02",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md philosophy to form"
+      },
+      "checkKind": "manual",
+      "appliesTo": "arah visual",
+      "check": "Filosofi diterjemahkan ke bentuk, ruang, warna, komposisi hero.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-CAN-03",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md output"
+      },
+      "checkKind": "manual",
+      "appliesTo": "output",
+      "check": "BATAS: output PNG/PDF, bukan HTML — metode arah visual hero saja; naik ke pipeline hanya bila satu pilot membuktikan arah visualnya dipakai di hero nyata (belum).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

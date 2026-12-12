@@ -1,0 +1,63 @@
+{
+  "slug": "trailofbits-skills",
+  "repo": "trailofbits/skills",
+  "skillPath": null,
+  "upstreamCommit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+  "license": "CC BY-SA 4.0",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "Skill yang dipakai: plugins/supply-chain-risk-auditor (122 baris). Aturan di bawah ini PARAFRASA pola, bukan salinan verbatim (kebijakan tercatat CC BY-SA). Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-TB-01",
+      "source": {
+        "repo": "trailofbits/skills",
+        "rule": "supply-chain-risk-auditor: inventory + risk"
+      },
+      "checkKind": "static",
+      "appliesTo": "dependensi",
+      "check": "Inventaris + risiko dependensi CDN/npm yang dimuat halaman; dependensi eksternal wajib ter-pin versi.",
+      "checker": "qa-security.mjs",
+      "mapsTo": "SC01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TB-02",
+      "source": {
+        "repo": "trailofbits/skills",
+        "rule": "supply-chain-risk-auditor: advisories + abandonment"
+      },
+      "checkKind": "manual",
+      "appliesTo": "dependensi",
+      "check": "Pola referensi: version-matched advisories untuk dependensi langsung + lockfile tree; upstream yang ditinggalkan/diarsipkan; konsentrasi publisher npm; eksekusi install-time script. Vonis butuh penilai/audit dependensi.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-TB-03",
+      "source": {
+        "repo": "trailofbits/skills",
+        "rule": "CC BY-SA 4.0 (kebijakan tercatat)"
+      },
+      "checkKind": "manual",
+      "appliesTo": "lisensi",
+      "check": "CC BY-SA 4.0: atribusi wajib; ADES tidak menyalin verbatim (orchestration.md §1.3 G4) — file SKILL.md tidak di-vendor; aturan ini parafrasa.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-TB-04",
+      "source": {
+        "repo": "trailofbits/skills",
+        "rule": "audit Fase 15 §C4 (scope)"
+      },
+      "checkKind": "manual",
+      "appliesTo": "scope",
+      "check": "Hanya inventaris + risiko supply-chain (reference-only); bukan audit keamanan penuh.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "copywriting",
+  "repo": "coreyhaines31/marketingskills",
+  "skillPath": "skills/copywriting/SKILL.md",
+  "upstreamCommit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+  "license": "MIT",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 380 baris; jumlah aturan bernama tidak dihitung audit (protokol, bukan daftar bernomor). Total upstream dinyatakan null — jangan dikutip sebagai angka.",
+  "rules": [
+    {
+      "id": "SK-COPY-01",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md The three-question gate"
+      },
+      "checkKind": "manual",
+      "appliesTo": "copy per baris",
+      "check": "Three-question gate per baris: (1) bisa dibayangkan? (2) falsifiable? (3) swap test — kompetitor bisa menulis kalimat yang sama persis? 2 dari 3 = pertajam, <=1 = tulis ulang / tandai [NEED: ...]. Vonis butuh penilai (CP06 MANUAL di qa-copy-seo.mjs).",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "CP06",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-COPY-02",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md Decompose and lock"
+      },
+      "checkKind": "manual",
+      "appliesTo": "copy",
+      "check": "Decompose-and-lock: pecah ke unit bernama (headline, subhead, CTA, tiap section); 2-3 kandidat per unit; kunci yang terbaik; baca keseluruhan sekali untuk flow.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-COPY-03",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md Diagnosis A/B/C"
+      },
+      "checkKind": "manual",
+      "appliesTo": "copy",
+      "check": "Diagnose A/B/C sebelum menulis; garis yang sudah bekerja di-lock dari awal (Situation B).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-COPY-04",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md klaim harus didukung"
+      },
+      "checkKind": "static",
+      "appliesTo": "klaim",
+      "check": "Klaim harus didukung + 4 jalan penyelundupan klaim ditutup; klaim absolut tanpa angka/bukti di kalimat yang sama = FAIL.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "CP04",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-COPY-05",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "references/ai-tells.md Ban list"
+      },
+      "checkKind": "static",
+      "appliesTo": "copy",
+      "check": "Blacklist AI-tells (references/ai-tells.md): delve, tapestry, testament to, realm, embark, beacon, multifaceted, paradigm, synergy, myriad, plethora, meticulous, intricate, utilize, leverage (sebagai kata kerja), supercharge, turbocharge, game-changer, ever-evolving landscape, plays a crucial role. Ganti kata dengan fakta, bukan sinonim.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "CP01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-COPY-06",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md CTA Copy Guidelines: Weak CTAs"
+      },
+      "checkKind": "regex",
+      "appliesTo": "CTA",
+      "check": "CTA generik terlarang: Submit, Sign Up, Learn More, Click Here, Get Started. Formula: [Action Verb] + [What They Get] + [Qualifier]. BARU di Fase 19 (CP02 memeriksa kata kerja+objek; aturan ini memeriksa daftar generik eksplisit).",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-COPY-07",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md formula headline 5 keluarga"
+      },
+      "checkKind": "manual",
+      "appliesTo": "headline",
+      "check": "Formula headline 5 keluarga (tersimpan data/patterns/copywriting-headline-formulas.json). Keanggotaan formula butuh penilai — MANUAL.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-COPY-08",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md eyebrow"
+      },
+      "checkKind": "static",
+      "appliesTo": "eyebrow",
+      "check": "Eyebrow hanya 2 tempat: di atas H1 hero + di feature section.",
+      "checker": "qa-copy-seo.mjs",
+      "mapsTo": "CP03",
+      "machineVerdict": true
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "pdf",
+  "repo": "anthropics/skills",
+  "skillPath": "skills/pdf/SKILL.md",
+  "upstreamCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "license": "Apache-2.0",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 314 baris; utilitas pendukung pra-Step 1. Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-PDF-01",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md extract text/tables"
+      },
+      "checkKind": "manual",
+      "appliesTo": "intake",
+      "check": "Ekstrak teks/tabel dari brief klien PDF.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-PDF-02",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md OCR"
+      },
+      "checkKind": "manual",
+      "appliesTo": "intake",
+      "check": "OCR untuk PDF hasil scan.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-PDF-03",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md merge/split"
+      },
+      "checkKind": "manual",
+      "appliesTo": "intake",
+      "check": "Gabung/pisah PDF. Satu-satunya relevansi ADES: baca brief klien PDF.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

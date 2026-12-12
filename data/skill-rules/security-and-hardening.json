@@ -1,0 +1,76 @@
+{
+  "slug": "security-and-hardening",
+  "repo": "addyosmani/agent-skills",
+  "skillPath": "skills/security-and-hardening/SKILL.md",
+  "upstreamCommit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+  "license": "MIT",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 216 baris; hanya subset situs statis yang diadopsi. Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-SEC-01",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md STRIDE per boundary"
+      },
+      "checkKind": "manual",
+      "appliesTo": "arsitektur",
+      "check": "Peta trust boundary + STRIDE per boundary — lensa cepat, bukan seremoni. Vonis butuh penilai.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-SEC-02",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md output encoding"
+      },
+      "checkKind": "static",
+      "appliesTo": "output",
+      "check": "Output encoding: tanpa inline event handler / javascript: URL; tanpa sink output tak ter-encode (innerHTML/document.write/eval).",
+      "checker": "qa-security.mjs",
+      "mapsTo": "SC02/SC04",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-SEC-03",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md Headers, CORS, and responses"
+      },
+      "checkKind": "static",
+      "appliesTo": "header",
+      "check": "Security headers di tiap respons (CSP default-src self dan diperketat; HSTS; X-Frame-Options; X-Content-Type-Options). SC05 WARN bila tidak ada bukti di situs statis — atur di deploy, bukan di halaman.",
+      "checker": "qa-security.mjs",
+      "mapsTo": "SC05",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-SEC-04",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md dependencies + supply chain"
+      },
+      "checkKind": "static",
+      "appliesTo": "dependensi",
+      "check": "Audit dependensi: inventaris + risiko dependensi CDN/npm yang dimuat halaman.",
+      "checker": "qa-security.mjs",
+      "mapsTo": "SC01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-SEC-05",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "audit Fase 15 §C4 (putusan)"
+      },
+      "checkKind": "manual",
+      "appliesTo": "scope",
+      "check": "PUTUSAN TERCATAT: STRIDE penuh DITOLAK sebagai cek wajib halaman statis — hanya bila proyek punya form/backend. Aturan ini adalah catatan putusan, bukan cek.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

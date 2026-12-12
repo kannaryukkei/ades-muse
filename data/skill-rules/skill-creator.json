@@ -1,0 +1,63 @@
+{
+  "slug": "skill-creator",
+  "repo": "anthropics/skills",
+  "skillPath": "skills/skill-creator/SKILL.md",
+  "upstreamCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "license": "Apache-2.0",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 485 baris; meta pengembangan ADES. Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-SC-01",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md progressive disclosure"
+      },
+      "checkKind": "manual",
+      "appliesTo": "skill baru",
+      "check": "Progressive disclosure 3 level (SKILL.md <500 baris).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-SC-02",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md eval loop"
+      },
+      "checkKind": "manual",
+      "appliesTo": "skill/cek baru",
+      "check": "Eval loop untuk cek QA/pola baru: with-skill vs baseline + asersi objektif + benchmark + analyst pass.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-SC-03",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md description optimization"
+      },
+      "checkKind": "manual",
+      "appliesTo": "deskripsi skill",
+      "check": "Description optimization (20 query trigger) agar skill terpanggil pada pertanyaan yang tepat.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-SC-04",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md writing skills"
+      },
+      "checkKind": "manual",
+      "appliesTo": "skill baru",
+      "check": "Menulis SKILL.md baru yang ringkas untuk kemampuan baru ADES.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

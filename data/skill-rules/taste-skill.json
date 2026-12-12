@@ -1,0 +1,336 @@
+{
+  "slug": "taste-skill",
+  "repo": "Leonxlnx/taste-skill",
+  "skillPath": "skills/taste-skill/SKILL.md",
+  "upstreamCommit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+  "license": "MIT",
+  "totalRulesUpstream": 74,
+  "totalRulesUpstreamNote": "44 cek bernama consistency.mjs + ~30 id copy-lint (audit taste-skill.md; daftar 44 id yang dienumerasi di audit yang sama berisi 47 id — selisih belum terjelaskan, Fase 18 §5).",
+  "rules": [
+    {
+      "id": "SK-TASTE-01",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs hero-screen"
+      },
+      "checkKind": "render",
+      "appliesTo": "hero",
+      "check": "Hero berakhir tepat di fold (toleransi 1px); konten hero antara nav dan 24px di atas fold; tidak ada konten section lain di layar pertama.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-02",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs section-height"
+      },
+      "checkKind": "render",
+      "appliesTo": "section",
+      "check": "Section (selain hero) tingginya 1-2 layar di 1440x900; section tetangga mengintip maks 8px ke layar.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T02",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-03",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs one-section"
+      },
+      "checkKind": "render",
+      "appliesTo": "section",
+      "check": "Satu layar menampilkan satu section; section lain mengintip maks 8px (24px WARN) tanpa heading utuh.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T11",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-04",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/copy.md aturan 1"
+      },
+      "checkKind": "static",
+      "appliesTo": "h1",
+      "check": "H1 menyebut kategori dalam 2-8 kata. MANUAL bila H1 di-pin brief sebagai mood line (putusan brief-wins: T04 yang menentukan).",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T03",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-05",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/copy.md aturan 2"
+      },
+      "checkKind": "render",
+      "appliesTo": "layar pertama",
+      "check": "Layar pertama memuat satu fakta keras: angka, tempat, harga, atau tanggal.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T04",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-06",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/copy.md aturan 4-5"
+      },
+      "checkKind": "render",
+      "appliesTo": "aksi/CTA",
+      "check": "Tombol = kata kerja + objek (1-5 kata); maks 2 aksi di hero; aksi utama muncul maks 2x dalam satu layar.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T10",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-07",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "copy-lint.mjs copy-two-fragment"
+      },
+      "checkKind": "static",
+      "appliesTo": "heading",
+      "check": "Maks 2 heading dua-fragmen per halaman (budget device retorika).",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T05",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-08",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "copy-lint.mjs copy-residue"
+      },
+      "checkKind": "static",
+      "appliesTo": "copy",
+      "check": "Tidak ada copy yang mendeskripsikan versi lain (residu).",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T06",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-09",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/copy.md aturan 4"
+      },
+      "checkKind": "static",
+      "appliesTo": "tombol",
+      "check": "Tombol = kata kerja + objek, 1-5 kata. MANUAL bila kata pertama tidak ada di daftar kata kerja ADES.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T07",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-10",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/copy.md No invented proof"
+      },
+      "checkKind": "static",
+      "appliesTo": "bukti/testimoni",
+      "check": "Tidak ada bukti karangan (review, rating, testimoni, statistik, jumlah pelanggan, nama klien) tanpa sumber; contoh ber-label Contoh — ilustrasi, bukan klien nyata diizinkan (putusan user 12 Des 2026).",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T09",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-11",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs count-text"
+      },
+      "checkKind": "static",
+      "appliesTo": "halaman",
+      "check": "Halaman maks sekitar 900 kata.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T12",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-12",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "copy-lint.mjs copy-virtue"
+      },
+      "checkKind": "static",
+      "appliesTo": "copy",
+      "check": "Maks 5 kata virtue per halaman (adaptasi ADES: pola tanpa X).",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T13",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-13",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "copy-lint.mjs copy-contrast"
+      },
+      "checkKind": "static",
+      "appliesTo": "copy",
+      "check": "Maks 5 frame kontras per halaman (adaptasi ADES: X, bukan Y / dulu, belakangan).",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T14",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-14",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/gate.md hero-enter + moment-none"
+      },
+      "checkKind": "static",
+      "appliesTo": "hero/momen",
+      "check": "Hero masuk sekali saat load (data-enter) + satu dealt moment per halaman (dua bila halaman panjang); WARN gate dinaikkan jadi FAIL.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T08",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-15",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs reduced-motion"
+      },
+      "checkKind": "static",
+      "appliesTo": "gerak",
+      "check": "Gerak punya fallback prefers-reduced-motion.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T15",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-16",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs heading-order"
+      },
+      "checkKind": "static",
+      "appliesTo": "heading",
+      "check": "Tepat satu h1, tanpa lompat level heading.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T16",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-17",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs skip-link"
+      },
+      "checkKind": "static",
+      "appliesTo": "navigasi",
+      "check": "Ada skip link ke konten utama.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T17",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-18",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs lang + page-meta + img-alt"
+      },
+      "checkKind": "static",
+      "appliesTo": "dokumen/gambar",
+      "check": "Atribut html lang dideklarasikan; title + meta description ada; tiap img punya alt non-kosong.",
+      "checker": "qa-taste-pregate.mjs",
+      "mapsTo": "T19/T20/T21",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-19",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "SKILL.md house rule 9 + consistency.mjs street-number/postcode/coordinates"
+      },
+      "checkKind": "regex",
+      "appliesTo": "alamat",
+      "check": "Alamat: jalan + distrik saja. FAIL bila ada koordinat (lat/long desimal) di copy; WARN bila ada nomor rumah/kode pos (taste melarang; ADES mengizinkan alamat bisnis lengkap bila brief membutuhkannya — dicatat warn, bukan fail).",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-20",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "SKILL.md house rule 9 + consistency.mjs phone-number/company-number"
+      },
+      "checkKind": "regex",
+      "appliesTo": "kontak",
+      "check": "Tanpa nomor telepon format asli / nomor registrasi/VAT di copy. WARN saja: kontak WA publik ADES diizinkan; temuan dicatat, bukan vonis.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-21",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs form-send + form-fields"
+      },
+      "checkKind": "static",
+      "appliesTo": "form",
+      "check": "Bila ada form: ada tombol kirim + tiap field berlabel; tanpa form = na.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-TASTE-22",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs visual-empty"
+      },
+      "checkKind": "manual",
+      "appliesTo": "visual",
+      "check": "Visual >=120x80px yang menampilkan <6 warna / hanya gradien halus / gambar rusak = FAIL. Butuh analisis piksel render — belum ada checker.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-TASTE-23",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs empty-area"
+      },
+      "checkKind": "manual",
+      "appliesTo": "section",
+      "check": "Section >35% kosong di dalam container = WARN, >50% = FAIL. Butuh ukur area render — belum ada checker.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-TASTE-24",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs collide + tap-size + off-viewport"
+      },
+      "checkKind": "manual",
+      "appliesTo": "mobile 390/320",
+      "check": "Di 390px: tanpa tabrakan elemen, target >=32px dengan tetangga >=8px, tanpa konten melewati layar di 320px. Butuh ukur geometri render — belum ada checker.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-TASTE-25",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/gate.md ronde + waiver"
+      },
+      "checkKind": "manual",
+      "appliesTo": "pipeline QA",
+      "check": "Gate maks 3 ronde; waiver maks 5 + alasan >=12 karakter; waiver kit-edited/checker-gaming ditolak. Aturan proses — ditegakkan disiplin pipeline, bukan checker halaman.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

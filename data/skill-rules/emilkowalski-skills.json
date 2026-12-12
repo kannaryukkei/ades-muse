@@ -1,0 +1,206 @@
+{
+  "slug": "emilkowalski-skills",
+  "repo": "emilkowalski/skills",
+  "skillPath": "skills/emilkowalski-skills/emil-design-eng/SKILL.md",
+  "upstreamCommit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+  "license": "MIT",
+  "totalRulesUpstream": 15,
+  "totalRulesUpstreamNote": "15 aturan keputusan yang bisa diekstrak (audit emilkowalski-skills.md). Repo asal NOL tooling/test — yang masuk pipeline adalah aturan + checklist review, bukan runner otomatis.",
+  "rules": [
+    {
+      "id": "SK-EM-01",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/animate/SKILL.md §1 gate frekuensi"
+      },
+      "checkKind": "manual",
+      "appliesTo": "animasi",
+      "check": "Elemen yang dipakai >=100x/hari = tanpa animasi, selamanya; puluhan x/hari = hapus atau perkecil drastis; hanya modal/drawer/toast/rare yang boleh beranimasi standar. Frekuensi tak dideklarasikan di kontrak v12 — vonis MANUAL (M01).",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M01",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-EM-02",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/animate/SKILL.md §2 tujuan"
+      },
+      "checkKind": "manual",
+      "appliesTo": "animasi",
+      "check": "Setiap animasi harus bernama tujuannya (Feedback / Spatial consistency / State indication / Preventing a jarring change / Explanation / Delight-di-tier-jarang); bila tak bisa dinamai, jangan bangun. Vonis MANUAL (M02).",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M02",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-EM-03",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/review-animations/STANDARDS.md easing"
+      },
+      "checkKind": "static",
+      "appliesTo": "easing",
+      "check": "Masuk/keluar ease-out (cubic-bezier(0.23, 1, 0.32, 1)); bergerak/morph ease-in-out (cubic-bezier(0.77, 0, 0.175, 1)); hover ease; konstan linear. Tidak pernah ease-in pada UI.",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M03",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-EM-04",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/review-animations/STANDARDS.md durasi"
+      },
+      "checkKind": "static",
+      "appliesTo": "durasi",
+      "check": "Animasi UI <=300ms; press 100-160, tooltip 125-200, dropdown 150-250, modal/drawer 200-500; toast Sonner 400ms ease. Durasi >300ms di luar pengecualian = temuan.",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M04",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-EM-05",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/review-animations/STANDARDS.md scale"
+      },
+      "checkKind": "static",
+      "appliesTo": "scale/press",
+      "check": "Jangan pernah scale(0); entrance mulai scale(0.9-0.97) + opacity: 0; press feedback scale(0.97) pada :active, transition transform 160ms ease-out.",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M06/M07",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-EM-06",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/animate/SKILL.md §4 properti"
+      },
+      "checkKind": "static",
+      "appliesTo": "properti",
+      "check": "Hanya animasikan transform + opacity (+ clip-path sebagai pengecualian; height ditoleransi hanya untuk accordion). transition: all dan animasi width/height/margin/padding/top/left = temuan.",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M05",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-EM-07",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/animate/SKILL.md §4 transform-origin"
+      },
+      "checkKind": "static",
+      "appliesTo": "popover/dropdown",
+      "check": "Popover/dropdown/tooltip: transform-origin di trigger, bukan center; modal dikecualikan (center benar).",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M16",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-EM-08",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/interrupt-ui/SKILL.md + animate §6"
+      },
+      "checkKind": "manual",
+      "appliesTo": "interupsi",
+      "check": "Elemen yang bisa dipicu cepat (toast/toggle) wajib transisi CSS (atau spring), bukan keyframes; entry tanpa JS pakai @starting-style; state berubah saat klik, bukan saat animasi selesai. Butuh interaksi live — MANUAL (M10).",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M10",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-EM-09",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/choreograph/SKILL.md"
+      },
+      "checkKind": "manual",
+      "appliesTo": "koreografi",
+      "check": "Satu entrance per container; stagger 30-80ms antar item, total <~300ms, delay non-seragam; tanpa stagger pada UI frekuensi tinggi; exit serentak + lebih pendek; jangan blokir interaksi. Simultaneity hanya bisa diputuskan di render — MANUAL (M09).",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M09",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-EM-10",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/gestures/SKILL.md"
+      },
+      "checkKind": "manual",
+      "appliesTo": "gesture",
+      "check": "Dua fase: TRACK 1:1 tanpa easing (tulis transform langsung, tanpa state per move); RELEASE spring ber-velocity; dismiss bila jarak ~40-50% ATAU velocity >~0.11; rubber-band di tepi. Butuh interaksi live — MANUAL (M11).",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M11",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-EM-11",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/gestures/SKILL.md hold"
+      },
+      "checkKind": "manual",
+      "appliesTo": "hold/konfirmasi",
+      "check": "Hold/konfirmasi: fase deliberatif lambat + linear (2s), respons sistem cepat ease-out 200ms; timing simetris pada press-release = temuan. Tanpa interaksi hold di build = na (M17).",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M17",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-EM-12",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/review-animations/STANDARDS.md spring"
+      },
+      "checkKind": "manual",
+      "appliesTo": "spring",
+      "check": "Spring default critically damped (bounce 0 / damping 1.0); bounce 0.1-0.3 hanya untuk interaksi bermomentum; { spring, duration: 0.5, bounce: 0.2 }. Nilai bounce/stiffness dibaca dari konfigurasi GSAP, bukan token kubik — MANUAL (M18).",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M18",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-EM-13",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/animate/SKILL.md §7 reduced motion"
+      },
+      "checkKind": "static",
+      "appliesTo": "reduced-motion",
+      "check": "Reduced motion: varian lebih lembut (opacity/warna tetap, hilangkan perpindahan posisi), bukan nol. ADES MENYIMPANG SENGAJA: nol gerak saat prefers-reduced-motion — dicatat deviation oleh M13, bukan FAIL.",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M13",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-EM-14",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/mobile-native/SKILL.md"
+      },
+      "checkKind": "static",
+      "appliesTo": "mobile",
+      "check": "Hero min-height: 100svh, shell 100dvh (bukan 100vh); font input >=16px; touch-action: manipulation pada elemen tappable; hover di-gate @media (hover: hover) and (pointer: fine).",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M12",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-EM-15",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/fix-layout-shift/CATALOG.md"
+      },
+      "checkKind": "static",
+      "appliesTo": "layout shift",
+      "check": "Ukuran akhir diketahui sebelum konten tiba: width/height pada img, fallback font bermetrik cocok (size-adjust + preload), skeleton seukuran konten, table-layout: fixed + tabular-nums.",
+      "checker": "qa-motion.mjs",
+      "mapsTo": "M14",
+      "machineVerdict": true
+    }
+  ]
+}

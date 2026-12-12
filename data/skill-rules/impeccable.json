@@ -1,0 +1,323 @@
+{
+  "slug": "impeccable",
+  "repo": "pbakaus/impeccable",
+  "skillPath": "skills/impeccable/SKILL.md",
+  "upstreamCommit": "66b4191885c0b9bbda07247e85fc13d55e624470",
+  "license": "Apache-2.0",
+  "totalRulesUpstream": 62,
+  "totalRulesUpstreamNote": "62 rule detektor antipattern bernama (registry crates/foundation/src/, dihitung audit impeccable.md). Daftar id TIDAK ada di file SKILL.md yang di-vendor (SKILL.src.md hanya merutekan ke detect); id dikutip dari audit yang menghitung registry. Skor Nielsen /40 dan audit 5 dimensi /20 TIDAK diadopsi sebagai verdict (putusan duel D3).",
+  "rules": [
+    {
+      "id": "SK-IMP-01",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Refuse: nested cards"
+      },
+      "checkKind": "static",
+      "appliesTo": "kartu",
+      "check": "Card di dalam card selalu salah (nested-cards).",
+      "checker": "qa-impeccable.mjs",
+      "mapsTo": "IMP-01",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-02",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Refuse: kicker"
+      },
+      "checkKind": "static",
+      "appliesTo": "heading",
+      "check": "Kicker/eyebrow di atas heading dihapus (ban: no brief earns it back).",
+      "checker": "qa-impeccable.mjs",
+      "mapsTo": "IMP-02",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-03",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Refuse: gradient text"
+      },
+      "checkKind": "static",
+      "appliesTo": "teks",
+      "check": "Teks gradien diganti bobot/ukuran (gradient-text).",
+      "checker": "qa-impeccable.mjs",
+      "mapsTo": "IMP-03",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-04",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: marquee"
+      },
+      "checkKind": "static",
+      "appliesTo": "marquee",
+      "check": "Tidak ada pita marquee di halaman.",
+      "checker": "qa-impeccable.mjs",
+      "mapsTo": "IMP-04",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-05",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: skipped-heading"
+      },
+      "checkKind": "static",
+      "appliesTo": "heading",
+      "check": "Level heading tidak melompat (h1 -> h3).",
+      "checker": "qa-impeccable.mjs",
+      "mapsTo": "IMP-05",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-06",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: tiny-text"
+      },
+      "checkKind": "static",
+      "appliesTo": "teks",
+      "check": "Tidak ada teks live di bawah 12px (tiny-text).",
+      "checker": "qa-impeccable.mjs",
+      "mapsTo": "IMP-06",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-07",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Verify: kontras"
+      },
+      "checkKind": "static",
+      "appliesTo": "kontras",
+      "check": "Kontras body/placeholder >=4.5:1, large >=3:1 (low-contrast). Pasangan yang kontrak nyatakan dropped tidak dihitung.",
+      "checker": "qa-impeccable.mjs",
+      "mapsTo": "IMP-07",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-08",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: hero-eyebrow-chip"
+      },
+      "checkKind": "static",
+      "appliesTo": "hero",
+      "check": "Tidak ada pill/chip/badge/status dekoratif di dalam hero. Live [role=status] fungsional dikecualikan (adaptasi ADES, orchestration.md §3.4 baris 21).",
+      "checker": "qa-impeccable.mjs",
+      "mapsTo": "IMP-08",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-09",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: ai-color-palette"
+      },
+      "checkKind": "static",
+      "appliesTo": "palet",
+      "check": "Palet AI generik (cream field + aksen terracotta): satu sinyal = warn, keduanya = fail.",
+      "checker": "qa-impeccable.mjs",
+      "mapsTo": "IMP-09",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-10",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: em-dash-overuse"
+      },
+      "checkKind": "static",
+      "appliesTo": "copy",
+      "check": "Em-dash berlebihan: >40 em-dash di copy terlihat = fail (adaptasi ADES: copy Indonesia memakai — sebagai pemisah klausa; warn 11-40).",
+      "checker": "qa-impeccable.mjs",
+      "mapsTo": "IMP-10",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-11",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: all-caps-body"
+      },
+      "checkKind": "static",
+      "appliesTo": "teks body",
+      "check": "Body text all-caps ditolak. BARU di Fase 19.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-12",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Verify: display max 6rem"
+      },
+      "checkKind": "static",
+      "appliesTo": "display/h1",
+      "check": "Display >6rem diperbaiki (oversized-h1). BARU di Fase 19.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-13",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Verify: body measure 65-75ch"
+      },
+      "checkKind": "static",
+      "appliesTo": "teks body",
+      "check": "Body measure di luar 65-75ch diperbaiki (line-length). Proxy statis: max-width wadah teks body dalam ch. BARU di Fase 19.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-14",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Refuse: section numbers"
+      },
+      "checkKind": "static",
+      "appliesTo": "label section",
+      "check": "Section numbers (01/02/03) kecuali urutan membawa informasi yang dibutuhkan. WARN (urutan tidak bisa diputuskan statis). BARU di Fase 19.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-15",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: broken-image"
+      },
+      "checkKind": "static",
+      "appliesTo": "gambar",
+      "check": "Gambar rusak/hilang: img tanpa src, src kosong, atau src # = temuan. (Status 404 butuh render — tidak dicakup.) BARU di Fase 19.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-16",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: flat-type-hierarchy"
+      },
+      "checkKind": "static",
+      "appliesTo": "hierarki tipe",
+      "check": "Hierarki tipe datar: h1/h2/h3 berukuran sama = temuan. BARU di Fase 19.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-17",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: cream-palette"
+      },
+      "checkKind": "static",
+      "appliesTo": "palet",
+      "check": "Cream palette (warm cream ground + high-contrast serif + terracotta/signal-red accent) sebagai saturated look. Dicakup IMP-09 (ai-color-palette) — satu executor, dua sumber.",
+      "checker": "qa-impeccable.mjs",
+      "mapsTo": "IMP-09",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-IMP-18",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: dark-glow + radial-halo"
+      },
+      "checkKind": "manual",
+      "appliesTo": "shadow/glow",
+      "check": "Glow/halo berwarna zero-offset ditolak; shadows carry offset + soft blur. Butuh penilaian apakah shadow dekoratif vs fungsional — MANUAL.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-IMP-19",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: icon-tile-stack"
+      },
+      "checkKind": "manual",
+      "appliesTo": "grid kartu",
+      "check": "Grid kartu ikon+heading+teks berukuran sama sebagai struktur halaman ditolak. Butuh penilaian layout — MANUAL.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-IMP-20",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/critique.md Assessment Orchestration"
+      },
+      "checkKind": "manual",
+      "appliesTo": "review",
+      "check": "Kritik dual-agent: Assessment A (review desain) terisolasi dari B (detektor+browser); A selesai dulu; inline wajib banner DEGRADED single-context di baris pertama.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-IMP-21",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/critique-rubric.md Nielsen"
+      },
+      "checkKind": "manual",
+      "appliesTo": "skor",
+      "check": "Skor Nielsen 10 heuristik 0-4, total /40 + band (36-40 Excellent ... 0-11 Critical); heuristik <4 menyebut finding penaik skor. TIDAK dipakai sebagai verdict (putusan duel D3 — 23/40 Acceptable atas v8 membantah verdict user sampah).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-IMP-22",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/critique-rubric.md persona + cognitive load"
+      },
+      "checkKind": "manual",
+      "appliesTo": "review",
+      "check": "5 persona (Alex/Jordan/Sam/Riley/Casey) + red flag spesifik; checklist cognitive load 8 item; <=4 opsi terlihat di tiap titik keputusan (5-7 waspada, 8+ overload).",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-IMP-23",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "SKILL.md The brief wins"
+      },
+      "checkKind": "manual",
+      "appliesTo": "brief",
+      "check": "Brief yang di-pin mengalahkan peringatan saturated-pattern; mengarahkan brief yang jelas ke selera sendiri adalah kegagalan.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-IMP-24",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/new-work.md §5 direction contract"
+      },
+      "checkKind": "manual",
+      "appliesTo": "arah",
+      "check": "Direction contract 6 blok (THESIS/OWN-WORLD/STORY/FIRST VIEWPORT/FORM/FINISH); satu blok pun berbunyi seperti mood = arah belum diputuskan, jangan build.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

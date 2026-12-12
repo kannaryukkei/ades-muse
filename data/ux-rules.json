@@ -1,1 +1,1941 @@
-{"$schema": "ades-ux-rules", "version": 1, "source": {"repo": "nextlevelbuilder/ui-ux-pro-max-skill, MIT, v2.15.0, komit 24355cfc", "file": ".claude/skills/ui-ux-pro-max/references/quick-reference.md", "fetched": "2026-12-12 (via skilld.dev, file ditandatangani pada komit 24355cf — komit yang sama dengan yang diaudit Fase 15)", "countDiscrepancy": "PERHATIAN — SELISIH HITUNGAN YANG BELUM TERJELASKAN. Audit Fase 15 mencatat 141 aturan di quick-reference.md; file yang diambil 12 Des 2026 berisi 240 aturan dalam 10 kategori yang sama. Kemungkinan penyebab: (a) audit menghitung ux-guidelines.csv saja (141), sementara quick-reference.md juga memuat aturan dari app-interface.csv (aturan map-*, chip-*, dan tambahan WCAG 2.2 seperti focus-not-obscured, web-target-size); atau (b) file tumbuh setelah audit. File ini mencatat APA ADANYA yang diambil (240 entri, bisa dihitung ulang dari file ini) dan TIDAK mengklaim '141'. Hutang: bandingkan ux-guidelines.csv baris-per-baris untuk menjelaskan selisihnya sebelum ada yang mengutip angka 141 dari file ini.", "audit": "audit/ui-ux-pro-max-skill.md + duels/D2-pola-token.md (Fase 15 Bagian A/B)", "note": "Status ADES per aturan: implemented = dicek mesin oleh scripts/qa-ux-rules.mjs (check X..); manual = butuh penilai agen/manusia, dicatat sebagai MANUAL bukan lolos; na = tidak berlaku untuk situs statis satu halaman ADES (dicatat alasannya); conditional = berlaku hanya bila build punya form (v9 tidak punya form). Aturan animasi (kategori 7) dimiliki D6 qa-motion (M01–M15) — di sini hanya dicatat, tidak diduplikasi, kecuali X30 (keseragaman durasi)."}, "rules": [{"id": "color-contrast", "category": 1, "priority": "CRITICAL", "rule": "Kontras teks normal min 4.5:1; teks besar 3:1.", "status": "implemented", "check": "X01"}, {"id": "focus-states", "category": 1, "priority": "CRITICAL", "rule": "Focus ring terlihat pada semua elemen interaktif (2–4px).", "status": "implemented", "check": "X03"}, {"id": "alt-text", "category": 1, "priority": "CRITICAL", "rule": "Alt deskriptif untuk gambar bermakna.", "status": "implemented", "check": "X04"}, {"id": "aria-labels", "category": 1, "priority": "CRITICAL", "rule": "aria-label untuk tombol ikon-saja.", "status": "implemented", "check": "X05"}, {"id": "icon-context", "category": 1, "priority": "CRITICAL", "rule": "Ikon dekoratif di samping teks disembunyikan dari accessibility tree; ikon bermakna butuh alternatif teks; kontrol ikon butuh nama aksesibel + state.", "status": "manual", "note": "Perlu baca maksud tiap ikon — tidak bisa diputuskan dari statik."}, {"id": "keyboard-nav", "category": 1, "priority": "CRITICAL", "rule": "Urutan tab cocok dengan urutan visual; dukungan keyboard penuh.", "status": "manual", "note": "Butuh uji tab live di browser."}, {"id": "form-labels", "category": 1, "priority": "CRITICAL", "rule": "Label memakai atribut for.", "status": "implemented", "check": "X23", "note": "Kondisional: na bila build tidak punya form."}, {"id": "skip-links", "category": 1, "priority": "CRITICAL", "rule": "Skip link ke konten utama untuk pengguna keyboard.", "status": "implemented", "check": "X06"}, {"id": "heading-hierarchy", "category": 1, "priority": "CRITICAL", "rule": "H1→H6 berurutan, tanpa lompat level.", "status": "implemented", "check": "X07"}, {"id": "color-not-only", "category": 1, "priority": "CRITICAL", "rule": "Jangan sampaikan info hanya lewat warna (tambah ikon/teks).", "status": "manual", "note": "Perlu nilai apakah tiap pembeda warna punya pembeda non-warna."}, {"id": "dynamic-type", "category": 1, "priority": "CRITICAL", "rule": "Dukung penskalaan teks sistem; hindari pemotongan saat teks membesar.", "status": "manual", "note": "Butuh uji render dengan teks diperbesar."}, {"id": "reduced-motion", "category": 1, "priority": "CRITICAL", "rule": "Hormati prefers-reduced-motion; kurangi/matikan animasi bila diminta.", "status": "implemented", "check": "X19"}, {"id": "voiceover-sr", "category": 1, "priority": "CRITICAL", "rule": "accessibilityLabel/Hint bermakna; urutan baca logis untuk VoiceOver/screen reader.", "status": "manual", "note": "Butuh uji screen reader."}, {"id": "escape-routes", "category": 1, "priority": "CRITICAL", "rule": "Sediakan batal/kembali di modal dan flow multi-langkah.", "status": "manual", "note": "v9: hanya accordion FAQ — nilai manual apakah tiap dialog bisa ditutup."}, {"id": "keyboard-shortcuts", "category": 1, "priority": "CRITICAL", "rule": "Pertahankan shortcut sistem dan a11y; sediakan alternatif keyboard untuk drag-and-drop.", "status": "na", "note": "Situs statis satu halaman ADES tidak punya shortcut/drag."}, {"id": "focus-not-obscured", "category": 1, "priority": "CRITICAL", "rule": "UI sticky/overlay/banner tidak boleh menyembunyikan kontrol yang sedang fokus (WCAG 2.2 AA).", "status": "manual", "note": "Butuh uji fokus live dengan header sticky."}, {"id": "focus-not-obscured-enhanced", "category": 1, "priority": "CRITICAL", "rule": "Seluruh komponen yang fokus tetap terlihat (WCAG 2.2 AAA).", "status": "manual", "note": "Butuh uji fokus live."}, {"id": "focus-appearance", "category": 1, "priority": "CRITICAL", "rule": "Verifikasi luas area indikator fokus dan kontras state 3:1; fokus terlihat saja tidak cukup (WCAG 2.2 AAA).", "status": "manual", "note": "Butuh ukur render indikator fokus."}, {"id": "dragging-alternative", "category": 1, "priority": "CRITICAL", "rule": "Setiap aksi drag butuh alternatif single-pointer dan keyboard (WCAG 2.2 AA).", "status": "na", "note": "Tidak ada drag di situs ADES."}, {"id": "web-target-size", "category": 1, "priority": "CRITICAL", "rule": "Target pointer web min 24×24 CSS px atau pengecualian terdokumentasi (WCAG 2.2 AA).", "status": "implemented", "check": "X08"}, {"id": "consistent-help", "category": 1, "priority": "CRITICAL", "rule": "Mekanisme bantuan yang berulang tetap pada urutan relatif yang sama di semua halaman (WCAG 2.2 A).", "status": "manual", "note": "Satu halaman — hanya relevan bila ada >1 mekanisme bantuan."}, {"id": "redundant-entry", "category": 1, "priority": "CRITICAL", "rule": "Pakai ulang info yang sudah diberikan dalam proses yang sama, kecuali pengulangan memang esensial (WCAG 2.2 A).", "status": "na", "note": "Tidak ada proses multi-langkah di situs satu halaman ADES."}, {"id": "accessible-authentication", "category": 1, "priority": "CRITICAL", "rule": "Izinkan password manager dan paste; sediakan jalur autentikasi non-kognitif (WCAG 2.2 AA).", "status": "na", "note": "Tidak ada autentikasi di situs statis ADES."}, {"id": "auto-rotation-controls", "category": 1, "priority": "CRITICAL", "rule": "Carousel/konten bergerak butuh kontrol pause/stop dan berhenti saat fokus atau reduced motion.", "status": "na", "note": "Tidak ada carousel di v9; berlaku bila pola carousel dipakai."}, {"id": "contextual-live-badge-updates", "category": 1, "priority": "CRITICAL", "rule": "Umumkan perubahan hitungan/status sebagai frasa kontekstual lengkap tanpa memindah fokus; satu live region yang tepat.", "status": "na", "note": "Tidak ada badge hitungan live di situs statis ADES."}, {"id": "touch-target-size", "category": 2, "priority": "CRITICAL", "rule": "Min 44×44pt (Apple) / 48×48dp (Material); perluas hit area bila visual lebih kecil.", "status": "implemented", "check": "X08", "note": "X08 gagalkan <24px (WCAG 2.2 AA web); 24–44px dicatat warn (target Apple/Material)."}, {"id": "touch-spacing", "category": 2, "priority": "CRITICAL", "rule": "Jarak min 8px/8dp antar target sentuh.", "status": "manual", "note": "Butuh ukur jarak antar target di render 390."}, {"id": "hover-vs-tap", "category": 2, "priority": "CRITICAL", "rule": "Interaksi primer memakai klik/tap; jangan hanya andalkan hover.", "status": "manual", "note": "Perlu nilai apakah ada aksi yang hanya terjadi di hover."}, {"id": "loading-buttons", "category": 2, "priority": "CRITICAL", "rule": "Nonaktifkan tombol selama operasi async; tampilkan spinner/progres.", "status": "na", "note": "Tidak ada operasi async bertombol di situs statis ADES."}, {"id": "error-feedback", "category": 2, "priority": "CRITICAL", "rule": "Pesan error jelas di dekat masalah.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "cursor-pointer", "category": 2, "priority": "CRITICAL", "rule": "cursor-pointer pada semua elemen yang bisa diklik (Web).", "status": "manual", "note": "Cek statik rapuh (cursor bisa diwarisi/dari UA); nilai manual di render."}, {"id": "gesture-conflicts", "category": 2, "priority": "CRITICAL", "rule": "Hindari swipe horizontal pada konten utama; utamakan scroll vertikal.", "status": "manual", "note": "v9: galeri horizontal-scroll adalah pola yang dideklarasikan — nilai manual apakah mengganggu scroll utama."}, {"id": "tap-delay", "category": 2, "priority": "CRITICAL", "rule": "touch-action: manipulation untuk mengurangi delay 300ms (Web).", "status": "implemented", "check": "X25"}, {"id": "standard-gestures", "category": 2, "priority": "CRITICAL", "rule": "Pakai gesture standar platform secara konsisten; jangan definisi ulang (swipe-back, pinch-zoom).", "status": "na", "note": "Situs web statis — tidak ada gesture kustom."}, {"id": "system-gestures", "category": 2, "priority": "CRITICAL", "rule": "Jangan blokir gesture sistem (Control Center, back swipe).", "status": "na", "note": "Situs web statis — tidak ada gesture kustom."}, {"id": "press-feedback", "category": 2, "priority": "CRITICAL", "rule": "Feedback visual saat ditekan (ripple/highlight; state layer MD).", "status": "manual", "note": "Butuh uji tekan live; statik hanya bisa melihat ada/tidaknya :active."}, {"id": "haptic-feedback", "category": 2, "priority": "CRITICAL", "rule": "Haptic untuk konfirmasi dan aksi penting; jangan berlebihan.", "status": "na", "note": "Web statis — tidak ada API haptic yang dipakai ADES."}, {"id": "gesture-alternative", "category": 2, "priority": "CRITICAL", "rule": "Jangan andalkan interaksi gesture-saja; selalu sediakan kontrol terlihat untuk aksi kritis.", "status": "na", "note": "Tidak ada interaksi gesture di situs ADES."}, {"id": "safe-area-awareness", "category": 2, "priority": "CRITICAL", "rule": "Jauhkan target sentuh primer dari notch, Dynamic Island, gesture bar, dan tepi layar.", "status": "manual", "note": "Butuh ukur render 390 dengan safe-area."}, {"id": "no-precision-required", "category": 2, "priority": "CRITICAL", "rule": "Hindari tap yang butuh presisi piksel pada ikon kecil atau tepi tipis.", "status": "manual", "note": "Penilaian visual atas target kecil di render."}, {"id": "swipe-clarity", "category": 2, "priority": "CRITICAL", "rule": "Aksi swipe harus menunjukkan affordance/hint yang jelas (chevron, label, tutorial).", "status": "na", "note": "Tidak ada aksi swipe di v9."}, {"id": "drag-threshold", "category": 2, "priority": "CRITICAL", "rule": "Pakai ambang gerakan sebelum drag dimulai agar tidak terseret tak sengaja.", "status": "na", "note": "Tidak ada drag di situs ADES."}, {"id": "image-optimization", "category": 3, "priority": "HIGH", "rule": "WebP/AVIF, gambar responsif (srcset/sizes), lazy load aset non-kritis.", "status": "implemented", "check": "X17"}, {"id": "image-dimension", "category": 3, "priority": "HIGH", "rule": "Deklarasikan width/height atau aspect-ratio untuk mencegah layout shift (CLS).", "status": "implemented", "check": "X18"}, {"id": "font-loading", "category": 3, "priority": "HIGH", "rule": "font-display: swap/optional agar tidak ada teks tak terlihat (FOIT); sediakan ruang untuk mengurangi layout shift.", "status": "implemented", "check": "X26"}, {"id": "font-preload", "category": 3, "priority": "HIGH", "rule": "Preload hanya font kritis; jangan preload semua varian.", "status": "manual", "note": "Perlu nilai daftar preload vs font yang benar dipakai."}, {"id": "critical-css", "category": 3, "priority": "HIGH", "rule": "Prioritaskan CSS above-the-fold (inline critical CSS atau stylesheet yang dimuat awal).", "status": "manual", "note": "Build ADES inline semua CSS — nilai manual apakah itu sudah mencakup critical CSS."}, {"id": "lazy-loading", "category": 3, "priority": "HIGH", "rule": "Lazy load komponen non-hero via dynamic import / pemisahan rute.", "status": "implemented", "check": "X17", "note": "Untuk situs statis: loading=lazy pada media di bawah fold."}, {"id": "bundle-splitting", "category": 3, "priority": "HIGH", "rule": "Pisah kode per rute/fitur untuk mengurangi load awal dan TTI.", "status": "na", "note": "Situs statis satu halaman — tidak ada bundel JS aplikasi."}, {"id": "third-party-scripts", "category": 3, "priority": "HIGH", "rule": "Muat script pihak ketiga async/defer; audit dan hapus yang tak perlu.", "status": "manual", "note": "Daftar script src dari HTML, nilai manual satu per satu."}, {"id": "reduce-reflows", "category": 3, "priority": "HIGH", "rule": "Hindari baca/tulis layout berulang; batch DOM reads lalu writes.", "status": "na", "note": "Tidak ada JS aplikasi berat di situs statis ADES."}, {"id": "content-jumping", "category": 3, "priority": "HIGH", "rule": "Sediakan ruang untuk konten async agar tidak ada lompatan layout (CLS).", "status": "manual", "note": "Butuh ukur CLS render; iframe demo v9 adalah kandidat."}, {"id": "lazy-load-below-fold", "category": 3, "priority": "HIGH", "rule": "loading=lazy untuk gambar dan media berat di bawah fold.", "status": "implemented", "check": "X17"}, {"id": "virtualize-lists", "category": 3, "priority": "HIGH", "rule": "Virtualisasi daftar 50+ item untuk efisiensi memori dan scroll.", "status": "na", "note": "Tidak ada daftar 50+ item di situs satu halaman ADES."}, {"id": "main-thread-budget", "category": 3, "priority": "HIGH", "rule": "Kerja per frame di bawah ~16ms untuk 60fps; pindah tugas berat dari main thread.", "status": "manual", "note": "Butuh ukur performa render."}, {"id": "progressive-loading", "category": 3, "priority": "HIGH", "rule": "Skeleton/shimmer untuk operasi >1 dtk, bukan spinner blokir yang lama.", "status": "manual", "note": "Butuh nilai loading state tiap konten async."}, {"id": "input-latency", "category": 3, "priority": "HIGH", "rule": "Latensi input di bawah ~100ms untuk tap/scroll.", "status": "manual", "note": "Butuh ukur interaksi live."}, {"id": "tap-feedback-speed", "category": 3, "priority": "HIGH", "rule": "Feedback visual dalam 100ms setelah tap.", "status": "manual", "note": "Butuh ukur interaksi live."}, {"id": "debounce-throttle", "category": 3, "priority": "HIGH", "rule": "Debounce/throttle untuk event frekuensi tinggi (scroll, resize, input).", "status": "na", "note": "Tidak ada handler event frekuensi tinggi di situs statis ADES."}, {"id": "offline-support", "category": 3, "priority": "HIGH", "rule": "Pesan state offline dan fallback dasar (PWA/mobile).", "status": "na", "note": "Situs statis GitHub Pages — di luar scope ADES."}, {"id": "network-fallback", "category": 3, "priority": "HIGH", "rule": "Mode terdegradasi untuk jaringan lambat (gambar resolusi rendah, animasi lebih sedikit).", "status": "manual", "note": "Nilai manual: apakah build punya fallback bila aset gagal."}, {"id": "style-match", "category": 4, "priority": "HIGH", "rule": "Cocokkan gaya dengan jenis produk (pakai --design-system untuk rekomendasi).", "status": "manual", "note": "Keputusan arah — milik tahap D1 (direction.mjs), bukan cek."}, {"id": "consistency", "category": 4, "priority": "HIGH", "rule": "Satu gaya yang sama di semua halaman.", "status": "manual", "note": "Satu halaman — nilai konsistensi internal antar section."}, {"id": "no-emoji-icons", "category": 4, "priority": "HIGH", "rule": "Pakai ikon SVG (Heroicons, Lucide), bukan emoji.", "status": "implemented", "check": "X10"}, {"id": "color-palette-from-product", "category": 4, "priority": "HIGH", "rule": "Pilih palet dari produk/industri (cari --domain color).", "status": "manual", "note": "Keputusan arah — milik tahap D1 (deal palet per trade)."}, {"id": "effects-match-style", "category": 4, "priority": "HIGH", "rule": "Shadow, blur, radius selaras dengan gaya yang dipilih (glass/flat/clay).", "status": "manual", "note": "Penilaian konsistensi efek terhadap gaya yang dideklarasikan."}, {"id": "platform-adaptive", "category": 4, "priority": "HIGH", "rule": "Hormati idiom platform (iOS HIG vs Material): navigasi, kontrol, tipografi, motion.", "status": "manual", "note": "Web statis — nilai manual idiom web vs native yang tercampur."}, {"id": "state-clarity", "category": 4, "priority": "HIGH", "rule": "State hover/pressed/disabled berbeda secara visual tapi tetap dalam gaya (state layer Material).", "status": "manual", "note": "Butuh uji state live per komponen."}, {"id": "elevation-consistent", "category": 4, "priority": "HIGH", "rule": "Skala elevasi/shadow konsisten untuk kartu, sheet, modal; hindari nilai shadow acak.", "status": "manual", "note": "Daftar nilai shadow dari CSS, nilai manual keseragamannya."}, {"id": "dark-mode-pairing", "category": 4, "priority": "HIGH", "rule": "Rancang varian terang/gelap bersamaan agar brand, kontras, dan gaya konsisten.", "status": "implemented", "check": "X27", "note": "X27 memeriksa data/ux-tokens.json punya tema terang turunan dari palet gelap."}, {"id": "icon-style-consistent", "category": 4, "priority": "HIGH", "rule": "Satu set/bahasa visual ikon (stroke width, corner radius) di seluruh produk.", "status": "manual", "note": "Perlu inventaris ikon yang dipakai build."}, {"id": "system-controls", "category": 4, "priority": "HIGH", "rule": "Utamakan kontrol native/sistem daripada kustom penuh; kustom hanya bila branding menuntut.", "status": "manual", "note": "Nilai manual tiap kontrol kustom vs native."}, {"id": "blur-purpose", "category": 4, "priority": "HIGH", "rule": "Blur untuk menandai dismissal latar (modal, sheet), bukan sebagai dekorasi.", "status": "manual", "note": "Nilai manual tiap pemakaian blur/backdrop-filter."}, {"id": "primary-action", "category": 4, "priority": "HIGH", "rule": "Tiap layar hanya satu CTA primer; aksi sekunder subordinat secara visual.", "status": "implemented", "check": "X09"}, {"id": "viewport-meta", "category": 5, "priority": "HIGH", "rule": "width=device-width initial-scale=1 (jangan pernah menonaktifkan zoom).", "status": "implemented", "check": "X13"}, {"id": "mobile-first", "category": 5, "priority": "HIGH", "rule": "Rancang mobile-first, lalu naik ke tablet dan desktop.", "status": "manual", "note": "Tidak bisa dibuktikan dari build jadi — nilai dari urutan media query."}, {"id": "breakpoint-consistency", "category": 5, "priority": "HIGH", "rule": "Breakpoint sistematis (mis. 375/768/1024/1440).", "status": "implemented", "check": "X28"}, {"id": "readable-font-size", "category": 5, "priority": "HIGH", "rule": "Min 16px teks body di mobile (menghindari auto-zoom iOS).", "status": "implemented", "check": "X16"}, {"id": "line-length-control", "category": 5, "priority": "HIGH", "rule": "Mobile 35–60 karakter per baris; desktop 60–75 karakter.", "status": "implemented", "check": "X12"}, {"id": "horizontal-scroll", "category": 5, "priority": "HIGH", "rule": "Tanpa horizontal scroll di mobile; konten muat dalam lebar viewport.", "status": "implemented", "check": "X14"}, {"id": "spacing-scale", "category": 5, "priority": "HIGH", "rule": "Sistem spacing bertahap 4pt/8dp (Material Design).", "status": "implemented", "check": "X21"}, {"id": "touch-density", "category": 5, "priority": "HIGH", "rule": "Spacing komponen nyaman untuk sentuh: tidak sesak, tidak menyebabkan salah tap.", "status": "manual", "note": "Penilaian visual kerapatan di render 390."}, {"id": "container-width", "category": 5, "priority": "HIGH", "rule": "Max-width konsisten di desktop (max-w-6xl/7xl).", "status": "manual", "note": "Nilai manual konsistensi lebar kontainer antar section."}, {"id": "z-index-management", "category": 5, "priority": "HIGH", "rule": "Skala z-index berlapis yang didefinisikan (mis. 0/10/20/40/100/1000).", "status": "implemented", "check": "X22"}, {"id": "fixed-element-offset", "category": 5, "priority": "HIGH", "rule": "Navbar/bottom bar fixed harus menyisakan padding aman untuk konten di bawahnya.", "status": "manual", "note": "Butuh ukur apakah konten tertutup bar fixed di render."}, {"id": "scroll-behavior", "category": 5, "priority": "HIGH", "rule": "Hindari region scroll bersarang yang mengganggu scroll utama.", "status": "manual", "note": "v9: iframe demo adalah region scroll bersarang yang dideklarasikan — nilai manual."}, {"id": "viewport-units", "category": 5, "priority": "HIGH", "rule": "Utamakan min-h-dvh daripada 100vh di mobile.", "status": "implemented", "check": "X15"}, {"id": "orientation-support", "category": 5, "priority": "HIGH", "rule": "Layout tetap terbaca dan bisa dioperasikan dalam mode landscape.", "status": "manual", "note": "Butuh uji render landscape."}, {"id": "content-priority", "category": 5, "priority": "HIGH", "rule": "Tampilkan konten inti dulu di mobile; lipat/sembunyikan konten sekunder.", "status": "manual", "note": "Penilaian urutan konten di render 390."}, {"id": "visual-hierarchy", "category": 5, "priority": "HIGH", "rule": "Bangun hierarki lewat ukuran, spacing, kontras — bukan warna saja.", "status": "manual", "note": "Penilaian hierarki visual di render."}, {"id": "compact-label-overflow", "category": 5, "priority": "HIGH", "rule": "Pilih badge/status tag/filter chip dari semantiknya; jaga label esensial tetap tersedia dan ungkapkan pemotongan ke pengguna pointer dan keyboard.", "status": "na", "note": "Tidak ada koleksi chip/badge yang meluber di v9."}, {"id": "chip-collection-reflow", "category": 5, "priority": "HIGH", "rule": "Wrap koleksi sebelum mengecilkan label; jadikan ringkasan overflow '+n' sebagai disclosure yang bisa dioperasikan, bukan menyembunyikan nilai.", "status": "na", "note": "Tidak ada koleksi chip di v9."}, {"id": "line-height", "category": 6, "priority": "MEDIUM", "rule": "Line-height 1.5–1.75 untuk teks body.", "status": "implemented", "check": "X29"}, {"id": "line-length", "category": 6, "priority": "MEDIUM", "rule": "Batasi 65–75 karakter per baris.", "status": "implemented", "check": "X12"}, {"id": "font-pairing", "category": 6, "priority": "MEDIUM", "rule": "Cocokkan kepribadian font heading/body.", "status": "manual", "note": "Keputusan arah — milik tahap D1 (deal pairing)."}, {"id": "font-scale", "category": 6, "priority": "MEDIUM", "rule": "Skala tipe konsisten (mis. 12 14 16 18 24 32).", "status": "manual", "note": "Nilai manual skala yang dipakai build vs skala yang dideklarasikan kontrak."}, {"id": "contrast-readability", "category": 6, "priority": "MEDIUM", "rule": "Teks lebih gelap di atas latar terang (mis. slate-900 di atas putih).", "status": "implemented", "check": "X01"}, {"id": "text-styles-system", "category": 6, "priority": "MEDIUM", "rule": "Pakai sistem tipe platform: iOS 11 gaya Dynamic Type / Material 5 peran tipe (display, headline, title, body, label).", "status": "manual", "note": "Web ADES tidak memakai sistem tipe iOS/Material — nilai manual padanannya."}, {"id": "weight-hierarchy", "category": 6, "priority": "MEDIUM", "rule": "Pakai font-weight untuk memperkuat hierarki: heading tebal (600–700), body regular (400), label medium (500).", "status": "manual", "note": "Nilai manual bobot yang dipakai tiap tingkat hierarki."}, {"id": "color-semantic", "category": 6, "priority": "MEDIUM", "rule": "Definisikan token warna semantik (primary, secondary, error, surface, on-surface), bukan hex mentah di komponen (sistem warna Material).", "status": "implemented", "check": "X20"}, {"id": "color-dark-mode", "category": 6, "priority": "MEDIUM", "rule": "Dark mode memakai varian tonal yang tidak jenuh / lebih terang, bukan warna terbalik; uji kontras terpisah.", "status": "implemented", "check": "X27"}, {"id": "color-accessible-pairs", "category": 6, "priority": "MEDIUM", "rule": "Pasangan foreground/background harus memenuhi 4.5:1 (AA) atau 7:1 (AAA); verifikasi dengan tool.", "status": "implemented", "check": "X02"}, {"id": "color-not-decorative-only", "category": 6, "priority": "MEDIUM", "rule": "Warna fungsional (merah error, hijau sukses) harus menyertakan ikon/teks; hindari makna hanya-warna.", "status": "manual", "note": "Perlu nilai tiap pemakaian warna fungsional."}, {"id": "truncation-strategy", "category": 6, "priority": "MEDIUM", "rule": "Utamakan wrapping daripada pemotongan; bila memotong pakai elipsis dan sediakan teks penuh via tooltip/expand.", "status": "manual", "note": "Perlu nilai tiap teks yang terpotong di render."}, {"id": "letter-spacing", "category": 6, "priority": "MEDIUM", "rule": "Hormati letter-spacing default per platform; hindari tracking ketat pada teks body.", "status": "manual", "note": "Nilai manual tracking label/body vs default platform."}, {"id": "number-tabular", "category": 6, "priority": "MEDIUM", "rule": "Pakai angka tabular/monospaced untuk kolom data, harga, dan timer agar tidak ada layout shift.", "status": "implemented", "check": "X11"}, {"id": "whitespace-balance", "category": 6, "priority": "MEDIUM", "rule": "Pakai whitespace dengan sengaja untuk mengelompokkan yang terkait dan memisahkan section; hindari kekacauan visual.", "status": "manual", "note": "Penilaian visual keseimbangan ruang."}, {"id": "heading-line-balance", "category": 6, "priority": "MEDIUM", "rule": "Pakai balanced wrapping pada heading pendek sebagai heuristik progresif yang dikontrol user-agent; jaga wrapping alami tetap terbaca dan jangan pernah memaksa kata terakhir menempel dengan nonbreaking space.", "status": "manual", "note": "Cek text-wrap: balance ada/tidak — tapi verdict butuh nilai render, jadi manual."}, {"id": "long-token-wrapping", "category": 6, "priority": "MEDIUM", "rule": "Biarkan URL, ID, dan konten pengguna reflow dengan overflow-wrap: anywhere dan flex/grid child yang bisa menyusut; jangan pakai word-break: break-all pada prosa normal.", "status": "manual", "note": "Nilai manual tiap URL/ID panjang di render 390."}, {"id": "duration-timing", "category": 7, "priority": "MEDIUM", "rule": "Pilih token motion bersama dari jarak, kompleksitas, platform, dan konteks pengguna; uji feedback tetap responsif, jangan perlakukan satu rentang durasi sebagai universal.", "status": "implemented", "check": "X30", "note": "X30 hanya memeriksa keseragaman (satu durasi untuk semua transisi = tolak). Anggaran durasi milik D6 qa-motion M04."}, {"id": "transform-performance", "category": 7, "priority": "MEDIUM", "rule": "Pakai transform/opacity saja; hindari menganimasikan width/height/top/left.", "status": "manual", "note": "Dimiliki D6 qa-motion M05 — lihat laporan D6, tidak diduplikasi di sini."}, {"id": "loading-states", "category": 7, "priority": "MEDIUM", "rule": "Cocokkan feedback dengan perkiraan tunggu dan panduan platform/komponen; hindari indikator yang berkedip untuk kerja nyaris-instan maupun tunggu lama tanpa penjelasan.", "status": "manual", "note": "Dimiliki D6 (M04/M10) sebagai checklist; tidak ada runner di D2."}, {"id": "excessive-motion", "category": 7, "priority": "MEDIUM", "rule": "Animasikan maks 1–2 elemen kunci per tampilan.", "status": "manual", "note": "Dimiliki D6 qa-motion (M02/M09) — lihat laporan D6."}, {"id": "easing", "category": 7, "priority": "MEDIUM", "rule": "Deselerasi saat tiba, akselerasi saat pergi, linear hanya untuk gerak laju-konstan atau rotasi.", "status": "manual", "note": "Dimiliki D6 qa-motion M03 — lihat laporan D6."}, {"id": "motion-meaning", "category": 7, "priority": "MEDIUM", "rule": "Setiap animasi harus mengekspresikan hubungan sebab-akibat, bukan sekadar dekoratif.", "status": "manual", "note": "Dimiliki D6 qa-motion M02 — lihat laporan D6."}, {"id": "state-transition", "category": 7, "priority": "MEDIUM", "rule": "Perubahan state (hover/active/expand/collapse/modal) harus beranimasi halus, bukan snap.", "status": "manual", "note": "Dimiliki D6 qa-motion M08 — lihat laporan D6."}, {"id": "continuity", "category": 7, "priority": "MEDIUM", "rule": "Transisi halaman/layar menjaga kontinuitas spasial (shared element, directional slide).", "status": "manual", "note": "Situs satu halaman — tidak ada transisi antar-layar; na dalam praktik, dicatat manual."}, {"id": "parallax-subtle", "category": 7, "priority": "MEDIUM", "rule": "Parallax hemat; harus menghormati reduced-motion dan tidak menyebabkan disorientasi.", "status": "manual", "note": "Dimiliki D6 qa-motion; v9 parallaxPct 0 — na dalam praktik."}, {"id": "spring-physics", "category": 7, "priority": "MEDIUM", "rule": "Utamakan kurva spring/fisika daripada linear atau cubic-bezier untuk rasa natural.", "status": "manual", "note": "Dimiliki D6 (otoritas aturan gerak); ADES memakai GSAP power easings — ketegangan ini dicatat di docs/qa/token-compiler-spec.md."}, {"id": "exit-faster-than-enter", "category": 7, "priority": "MEDIUM", "rule": "Animasi keluar lebih pendek dari masuk (~60–70% durasi enter) agar terasa responsif.", "status": "manual", "note": "Dimiliki D6 qa-motion (data/motion-policy.json) — lihat laporan D6."}, {"id": "stagger-sequence", "category": 7, "priority": "MEDIUM", "rule": "Stagger entrance item list/grid 30–50ms per item; hindari sekaligus atau terlalu lambat.", "status": "manual", "note": "Dimiliki D6 qa-motion (M09) — lihat laporan D6."}, {"id": "shared-element-transition", "category": 7, "priority": "MEDIUM", "rule": "Pakai transisi shared element/hero untuk kontinuitas visual antar layar.", "status": "manual", "note": "Situs satu halaman — na dalam praktik."}, {"id": "interruptible", "category": 7, "priority": "MEDIUM", "rule": "Animasi harus bisa diinterupsi; tap/gesture pengguna membatalkan animasi yang berjalan seketika.", "status": "manual", "note": "Dimiliki D6 qa-motion M10 — lihat laporan D6."}, {"id": "no-blocking-animation", "category": 7, "priority": "MEDIUM", "rule": "Jangan pernah blokir input pengguna selama animasi; UI harus tetap interaktif.", "status": "manual", "note": "Dimiliki D6 qa-motion M10 — lihat laporan D6."}, {"id": "fade-crossfade", "category": 7, "priority": "MEDIUM", "rule": "Pakai crossfade untuk penggantian konten dalam kontainer yang sama.", "status": "manual", "note": "Dimiliki D6; tidak ada penggantian konten dalam kontainer di v9."}, {"id": "scale-feedback", "category": 7, "priority": "MEDIUM", "rule": "Scale halus (0.95–1.05) saat ditekan untuk kartu/tombol yang bisa ditekan; kembalikan saat dilepas.", "status": "manual", "note": "Dimiliki D6 qa-motion M07 — lihat laporan D6."}, {"id": "gesture-feedback", "category": 7, "priority": "MEDIUM", "rule": "Drag, swipe, dan pinch harus memberi respons visual real-time yang mengikuti jari.", "status": "manual", "note": "Tidak ada gesture drag/swipe/pinch di situs ADES."}, {"id": "hierarchy-motion", "category": 7, "priority": "MEDIUM", "rule": "Pakai arah translate/scale untuk mengekspresikan hierarki: masuk dari bawah = lebih dalam, keluar ke atas = kembali.", "status": "manual", "note": "Dimiliki D6; penilaian arah gerak butuh render."}, {"id": "motion-consistency", "category": 7, "priority": "MEDIUM", "rule": "Satukan token durasi/easing secara global; semua animasi berbagi ritme dan rasa yang sama.", "status": "manual", "note": "Dimiliki D6 (data/motion-policy.json: satu easing PER PERAN) — lihat laporan D6."}, {"id": "opacity-threshold", "category": 7, "priority": "MEDIUM", "rule": "Elemen yang memudar jangan berlama-lama di bawah opacity 0.2; memudar penuh atau tetap terlihat.", "status": "manual", "note": "Dimiliki D6; butuh ukur keyframe opacity."}, {"id": "modal-motion", "category": 7, "priority": "MEDIUM", "rule": "Modal/sheet beranimasi dari sumber pemicunya (scale+fade atau slide-in) untuk konteks spasial.", "status": "manual", "note": "Tidak ada modal di v9."}, {"id": "navigation-direction", "category": 7, "priority": "MEDIUM", "rule": "Navigasi maju beranimasi ke kiri/atas; mundur ke kanan/bawah — jaga arah tetap konsisten secara logis.", "status": "manual", "note": "Situs satu halaman — na dalam praktik."}, {"id": "layout-shift-avoid", "category": 7, "priority": "MEDIUM", "rule": "Animasi tidak boleh menyebabkan reflow layout atau CLS; pakai transform untuk perubahan posisi.", "status": "manual", "note": "Dimiliki D6 qa-motion M14 — lihat laporan D6."}, {"id": "cancellable-state-transitions", "category": 7, "priority": "MEDIUM", "rule": "Perubahan state cepat harus membatalkan/mengganti micro-interaction sebelumnya dengan aman, menetapkan state akhir baru secara eksplisit, dan tidak pernah bergantung pada event animation-end untuk kebenaran.", "status": "manual", "note": "Dimiliki D6; butuh uji interaksi live."}, {"id": "input-labels", "category": 8, "priority": "MEDIUM", "rule": "Label terlihat per input (bukan placeholder saja).", "status": "implemented", "check": "X23", "note": "Kondisional: na bila build tidak punya form."}, {"id": "error-placement", "category": 8, "priority": "MEDIUM", "rule": "Tampilkan error spesifik di bawah field terkait dan hubungkan dengan aria-describedby.", "status": "implemented", "check": "X24", "note": "Kondisional: na bila build tidak punya form; bila ada form tapi belum ada error, status manual."}, {"id": "submit-feedback", "category": 8, "priority": "MEDIUM", "rule": "Loading lalu state sukses/error saat submit.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form — cek manual bila build punya form."}, {"id": "ime-composition-enter", "category": 8, "priority": "MEDIUM", "rule": "Untuk shortcut Enter kustom di web, batalkan default Enter yang ditangani sebelum guard isComposing/229; pisahkan konfirmasi IME dari submit, pertahankan kebijakan newline/modifier, dan sediakan tombol submit eksplisit.", "status": "conditional", "note": "Berlaku bila ada form dengan shortcut Enter kustom; v9 tidak punya form."}, {"id": "required-indicators", "category": 8, "priority": "MEDIUM", "rule": "Tandai field wajib (mis. asterisk).", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "empty-states", "category": 8, "priority": "MEDIUM", "rule": "Pesan dan aksi yang membantu saat tidak ada konten.", "status": "conditional", "note": "Berlaku bila ada daftar/konten yang bisa kosong; v9 tidak punya."}, {"id": "toast-dismiss", "category": 8, "priority": "MEDIUM", "rule": "Toast auto-dismiss dalam 3–5 dtk.", "status": "conditional", "note": "Berlaku bila ada toast; v9 tidak punya toast."}, {"id": "confirmation-dialogs", "category": 8, "priority": "MEDIUM", "rule": "Konfirmasi sebelum aksi destruktif.", "status": "conditional", "note": "Berlaku bila ada aksi destruktif; v9 tidak punya."}, {"id": "input-helper-text", "category": 8, "priority": "MEDIUM", "rule": "Sediakan helper text persisten di bawah input kompleks, bukan hanya placeholder.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "disabled-states", "category": 8, "priority": "MEDIUM", "rule": "Elemen disabled memakai opacity berkurang (0.38–0.5) + perubahan cursor + atribut semantik.", "status": "conditional", "note": "Berlaku bila ada elemen disabled; v9 tidak punya."}, {"id": "progressive-disclosure", "category": 8, "priority": "MEDIUM", "rule": "Ungkap opsi kompleks secara progresif; jangan membanjiri pengguna di awal.", "status": "conditional", "note": "Berlaku bila ada form/options kompleks; v9 tidak punya."}, {"id": "inline-validation", "category": 8, "priority": "MEDIUM", "rule": "Validasi saat blur (bukan keystroke); tampilkan error hanya setelah pengguna selesai mengisi.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "input-type-keyboard", "category": 8, "priority": "MEDIUM", "rule": "Pakai tipe input semantik (email, tel, number) untuk memicu keyboard mobile yang tepat.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "password-toggle", "category": 8, "priority": "MEDIUM", "rule": "Sediakan toggle tampil/sembunyi untuk field password.", "status": "conditional", "note": "Berlaku bila ada field password; v9 tidak punya."}, {"id": "autofill-support", "category": 8, "priority": "MEDIUM", "rule": "Pakai atribut autocomplete/textContentType agar sistem bisa autofill.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "undo-support", "category": 8, "priority": "MEDIUM", "rule": "Izinkan undo untuk aksi destruktif atau bulk (mis. toast 'Undo delete').", "status": "conditional", "note": "Berlaku bila ada aksi destruktif/bulk; v9 tidak punya."}, {"id": "success-feedback", "category": 8, "priority": "MEDIUM", "rule": "Konfirmasi aksi selesai dengan feedback visual singkat (checkmark, toast, kilas warna).", "status": "conditional", "note": "Berlaku bila ada aksi yang diselesaikan pengguna; v9 tidak punya."}, {"id": "error-recovery", "category": 8, "priority": "MEDIUM", "rule": "Pesan error harus menyertakan jalur pemulihan yang jelas (retry, edit, link bantuan).", "status": "conditional", "note": "Berlaku bila ada error yang bisa dialami pengguna; v9 tidak punya."}, {"id": "multi-step-progress", "category": 8, "priority": "MEDIUM", "rule": "Flow multi-langkah menampilkan indikator langkah atau progress bar; izinkan navigasi kembali.", "status": "conditional", "note": "Berlaku bila ada flow multi-langkah; v9 tidak punya."}, {"id": "form-autosave", "category": 8, "priority": "MEDIUM", "rule": "Form panjang harus auto-save draft untuk mencegah kehilangan data saat tertutup tak sengaja.", "status": "conditional", "note": "Berlaku bila ada form panjang; v9 tidak punya form."}, {"id": "sheet-dismiss-confirm", "category": 8, "priority": "MEDIUM", "rule": "Konfirmasi sebelum menutup sheet/modal dengan perubahan yang belum disimpan.", "status": "conditional", "note": "Berlaku bila ada sheet/modal dengan editan; v9 tidak punya."}, {"id": "error-clarity", "category": 8, "priority": "MEDIUM", "rule": "Pesan error harus menyatakan penyebab + cara memperbaiki (bukan hanya 'Invalid input').", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "field-grouping", "category": 8, "priority": "MEDIUM", "rule": "Kelompokkan field terkait secara logis (fieldset/legend atau pengelompokan visual).", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "read-only-distinction", "category": 8, "priority": "MEDIUM", "rule": "State read-only harus berbeda secara visual dan semantik dari disabled.", "status": "conditional", "note": "Berlaku bila ada field read-only; v9 tidak punya."}, {"id": "focus-management", "category": 8, "priority": "MEDIUM", "rule": "Setelah submit gagal dengan banyak error, fokus ke ringkasan error; tanpa ringkasan, fokus ke field invalid pertama.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "error-summary", "category": 8, "priority": "MEDIUM", "rule": "Letakkan ringkasan yang bisa difokus di atas setelah submit gagal, tautkan tiap item ke field invalidnya, dan pertahankan error inline tiap field.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "touch-friendly-input", "category": 8, "priority": "MEDIUM", "rule": "Tinggi input mobile ≥44px untuk memenuhi syarat target sentuh.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "destructive-emphasis", "category": 8, "priority": "MEDIUM", "rule": "Aksi destruktif memakai warna danger semantik (merah) dan dipisah secara visual dari aksi primer.", "status": "conditional", "note": "Berlaku bila ada aksi destruktif; v9 tidak punya."}, {"id": "toast-accessibility", "category": 8, "priority": "MEDIUM", "rule": "Toast tidak boleh mencuri fokus; pakai aria-live='polite' untuk pengumuman screen reader.", "status": "conditional", "note": "Berlaku bila ada toast; v9 tidak punya toast."}, {"id": "aria-live-errors", "category": 8, "priority": "MEDIUM", "rule": "Error form memakai region aria-live atau role='alert' untuk memberi tahu screen reader.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "contrast-feedback", "category": 8, "priority": "MEDIUM", "rule": "Warna state error dan sukses harus memenuhi kontras 4.5:1.", "status": "conditional", "note": "Berlaku bila ada state error/sukses; v9 tidak punya."}, {"id": "timeout-feedback", "category": 8, "priority": "MEDIUM", "rule": "Timeout request harus menampilkan feedback jelas dengan opsi retry.", "status": "conditional", "note": "Berlaku bila ada request yang bisa timeout; v9 tidak punya."}, {"id": "error-clears-on-fix", "category": 8, "priority": "MEDIUM", "rule": "Hapus pesan error, styling error, dan aria-invalid sebuah field begitu nilainya valid; begitu field menampilkan error, cek ulang saat input, dan buang item ringkasan yang basi saat resubmit.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "no-premature-validation", "category": 8, "priority": "MEDIUM", "rule": "Jangan tandai field sebelum pengguna mengisi dan meninggalkannya; laporkan field wajib yang kosong saat submit.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "keep-input-on-error", "category": 8, "priority": "MEDIUM", "rule": "Submit yang gagal menampilkan lagi form dengan semua nilai yang dimasukkan, yang lolos maupun yang gagal; jangan pernah reset atau mengosongkannya.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "submit-not-pre-disabled", "category": 8, "priority": "MEDIUM", "rule": "Biarkan submit aktif dan tunjukkan apa yang harus diperbaiki saat diklik; nonaktifkan hanya saat request sedang berjalan, dengan idempotency key.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "unsaved-changes-guard", "category": 8, "priority": "MEDIUM", "rule": "Tanyakan sebelum pergi, menutup, atau membatalkan dengan editan yang belum disimpan — dan jangan pernah bila tidak ada yang berubah.", "status": "conditional", "note": "Berlaku bila ada editan yang bisa hilang; v9 tidak punya."}, {"id": "forgiving-formats", "category": 8, "priority": "MEDIUM", "rule": "Trim whitespace, abaikan spasi, hyphen, dan bracket pada angka dan kode, dan terima aksen dan apostrof pada nama.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "allow-paste", "category": 8, "priority": "MEDIUM", "rule": "Jangan pernah blokir paste, termasuk field password, konfirmasi, dan kode sekali pakai.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "persistent-errors", "category": 8, "priority": "MEDIUM", "rule": "Error bertahan sampai diperbaiki atau ditutup; toast auto-dismiss hanya untuk konfirmasi non-kritis.", "status": "conditional", "note": "Berlaku bila ada form; v9 tidak punya form."}, {"id": "dialog-focus", "category": 8, "priority": "MEDIUM", "rule": "Pindah fokus ke dalam modal saat dibuka, tahan Tab di dalamnya, tutup dengan Escape, dan kembalikan fokus ke pembuka saat ditutup (WAI-ARIA APG).", "status": "conditional", "note": "Berlaku bila ada modal/dialog; v9 tidak punya modal."}, {"id": "bottom-nav-limit", "category": 9, "priority": "HIGH", "rule": "Navigasi bawah maks 5 item; pakai label dengan ikon.", "status": "na", "note": "Situs web satu halaman — tidak ada bottom nav."}, {"id": "drawer-usage", "category": 9, "priority": "HIGH", "rule": "Pakai drawer/sidebar untuk navigasi sekunder, bukan aksi primer.", "status": "na", "note": "Tidak ada drawer di situs ADES."}, {"id": "back-behavior", "category": 9, "priority": "HIGH", "rule": "Navigasi kembali harus bisa diprediksi dan konsisten; pertahankan scroll/state.", "status": "na", "note": "Satu halaman — tidak ada navigasi kembali antar-layar."}, {"id": "deep-linking", "category": 9, "priority": "HIGH", "rule": "Semua layar kunci harus bisa dicapai via deep link/URL untuk dibagikan dan notifikasi.", "status": "na", "note": "Satu halaman — anchor section sudah cukup; tidak ada layar kunci terpisah."}, {"id": "tab-bar-ios", "category": 9, "priority": "HIGH", "rule": "iOS: pakai Tab Bar bawah untuk navigasi tingkat atas.", "status": "na", "note": "Aturan aplikasi iOS native — bukan web."}, {"id": "top-app-bar-android", "category": 9, "priority": "HIGH", "rule": "Android: pakai Top App Bar dengan ikon navigasi untuk struktur primer.", "status": "na", "note": "Aturan aplikasi Android native — bukan web."}, {"id": "nav-label-icon", "category": 9, "priority": "HIGH", "rule": "Item navigasi harus punya ikon DAN label teks; nav ikon-saja merusak discoverability.", "status": "manual", "note": "Nav ADES hanya teks — nilai manual apakah itu cukup (tanpa ikon, bukan ikon-saja)."}, {"id": "nav-state-active", "category": 9, "priority": "HIGH", "rule": "Lokasi saat ini harus disorot secara visual (warna, bobot, indikator) di navigasi.", "status": "manual", "note": "Satu halaman dengan anchor — nilai manual apakah section aktif ditandai."}, {"id": "nav-hierarchy", "category": 9, "priority": "HIGH", "rule": "Nav primer (tab/bottom bar) vs nav sekunder (drawer/settings) harus terpisah jelas.", "status": "manual", "note": "Satu nav header + link footer — nilai manual pemisahannya."}, {"id": "modal-escape", "category": 9, "priority": "HIGH", "rule": "Modal dan sheet harus menawarkan affordance tutup/dismiss yang jelas; swipe-down untuk dismiss di mobile.", "status": "manual", "note": "Tidak ada modal di v9; accordion FAQ dinilai manual affordance bukanya."}, {"id": "search-accessible", "category": 9, "priority": "HIGH", "rule": "Pencarian harus mudah dicapai (top bar atau tab); sediakan query terbaru/yang disarankan.", "status": "na", "note": "Tidak ada pencarian di situs satu halaman ADES."}, {"id": "breadcrumb-web", "category": 9, "priority": "HIGH", "rule": "Web: pakai breadcrumb untuk hierarki dalam 3+ level sebagai bantuan orientasi.", "status": "na", "note": "Satu halaman — tidak ada hierarki dalam."}, {"id": "state-preservation", "category": 9, "priority": "HIGH", "rule": "Navigasi kembali harus memulihkan posisi scroll, state filter, dan input.", "status": "na", "note": "Satu halaman — tidak ada navigasi antar-layar."}, {"id": "gesture-nav-support", "category": 9, "priority": "HIGH", "rule": "Dukung navigasi gesture sistem (swipe-back iOS, predictive back Android) tanpa konflik.", "status": "na", "note": "Web statis — tidak ada navigasi gesture kustom."}, {"id": "tab-badge", "category": 9, "priority": "HIGH", "rule": "Pakai badge pada item nav dengan hemat untuk menandai belum dibaca/tertunda; bersihkan setelah dikunjungi.", "status": "na", "note": "Tidak ada tab/badge nav di situs ADES."}, {"id": "overflow-menu", "category": 9, "priority": "HIGH", "rule": "Bila aksi melebihi ruang yang ada, pakai menu overflow/more daripada memadatkan.", "status": "na", "note": "Tidak ada menu aksi yang meluber di v9."}, {"id": "bottom-nav-top-level", "category": 9, "priority": "HIGH", "rule": "Bottom nav hanya untuk layar tingkat atas; jangan pernah menyarangkan sub-navigasi di dalamnya.", "status": "na", "note": "Tidak ada bottom nav."}, {"id": "adaptive-navigation", "category": 9, "priority": "HIGH", "rule": "Layar besar (≥1024px) lebih suka sidebar; layar kecil memakai nav bawah/atas.", "status": "manual", "note": "Satu header sticky di semua lebar — nilai manual apakah itu adaptif."}, {"id": "back-stack-integrity", "category": 9, "priority": "HIGH", "rule": "Jangan pernah me-reset navigation stack secara diam-diam atau melompat ke home tanpa diduga.", "status": "na", "note": "Satu halaman — tidak ada stack navigasi."}, {"id": "navigation-consistency", "category": 9, "priority": "HIGH", "rule": "Penempatan navigasi harus tetap sama di semua halaman; jangan berubah per jenis halaman.", "status": "manual", "note": "Satu halaman — nilai konsistensi header vs footer."}, {"id": "avoid-mixed-patterns", "category": 9, "priority": "HIGH", "rule": "Jangan campur Tab + Sidebar + Bottom Nav pada level hierarki yang sama.", "status": "manual", "note": "Satu pola nav — nilai manual apakah ada pola kedua yang tercampur."}, {"id": "modal-vs-navigation", "category": 9, "priority": "HIGH", "rule": "Modal tidak boleh dipakai untuk flow navigasi primer; itu merusak jalur pengguna.", "status": "manual", "note": "Tidak ada modal navigasi di v9."}, {"id": "focus-on-route-change", "category": 9, "priority": "HIGH", "rule": "Setelah transisi halaman, pindah fokus ke region konten utama untuk pengguna screen reader.", "status": "na", "note": "Tidak ada transisi rute (SPA) di situs statis ADES."}, {"id": "persistent-nav", "category": 9, "priority": "HIGH", "rule": "Navigasi inti harus tetap bisa dicapai dari halaman dalam; jangan sembunyikan seluruhnya di sub-flow.", "status": "manual", "note": "Header sticky v9 — nilai manual apakah nav tetap terjangkau."}, {"id": "destructive-nav-separation", "category": 9, "priority": "HIGH", "rule": "Aksi berbahaya (hapus akun, logout) harus dipisah secara visual dan spasial dari item nav normal.", "status": "na", "note": "Tidak ada aksi berbahaya di situs ADES."}, {"id": "empty-nav-state", "category": 9, "priority": "HIGH", "rule": "Bila destinasi nav tidak tersedia, jelaskan mengapa, bukan menyembunyikannya diam-diam.", "status": "na", "note": "Tidak ada destinasi nav yang tidak tersedia di v9."}, {"id": "chart-type", "category": 10, "priority": "LOW", "rule": "Cocokkan jenis chart dengan jenis data (tren → line, perbandingan → bar, proporsi → pie/donut).", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "color-guidance", "category": 10, "priority": "LOW", "rule": "Pakai palet warna yang aksesibel; hindari pasangan merah/hijau saja untuk pengguna buta warna.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "data-table", "category": 10, "priority": "LOW", "rule": "Sediakan alternatif tabel untuk aksesibilitas; chart saja tidak ramah screen reader.", "status": "manual", "note": "Ledger ADES adalah presentasi data itu sendiri — nilai manual apakah ledger terbaca sebagai data oleh screen reader."}, {"id": "pattern-texture", "category": 10, "priority": "LOW", "rule": "Lengkapi warna dengan pola, tekstur, atau bentuk agar data bisa dibedakan tanpa warna.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "legend-visible", "category": 10, "priority": "LOW", "rule": "Selalu tampilkan legend; posisikan dekat chart, bukan terpisah di bawah fold scroll.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "tooltip-on-interact", "category": 10, "priority": "LOW", "rule": "Sediakan tooltip/label data saat hover (Web) atau tap (mobile) yang menampilkan nilai persis.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "axis-labels", "category": 10, "priority": "LOW", "rule": "Beri label sumbu dengan satuan dan skala yang terbaca; hindari label terpotong atau miring di mobile.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "responsive-chart", "category": 10, "priority": "LOW", "rule": "Chart harus reflow atau menyederhanakan diri di layar kecil (mis. bar horizontal, tick lebih sedikit).", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "empty-data-state", "category": 10, "priority": "LOW", "rule": "Tampilkan empty state yang bermakna saat tidak ada data ('No data yet' + panduan), bukan chart kosong.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "loading-chart", "category": 10, "priority": "LOW", "rule": "Pakai skeleton atau shimmer placeholder saat data chart dimuat; jangan tampilkan frame sumbu kosong.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "animation-optional", "category": 10, "priority": "LOW", "rule": "Animasi entrance chart harus menghormati prefers-reduced-motion; data harus terbaca segera.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "large-dataset", "category": 10, "priority": "LOW", "rule": "Untuk 1000+ titik data, agregasi atau sampling; sediakan drill-down daripada me-render semuanya.", "status": "na", "note": "Tidak ada dataset besar di v9."}, {"id": "number-formatting", "category": 10, "priority": "LOW", "rule": "Pakai format angka, tanggal, dan mata uang yang sadar locale pada sumbu dan label.", "status": "implemented", "check": "X31"}, {"id": "touch-target-chart", "category": 10, "priority": "LOW", "rule": "Elemen chart interaktif (titik, segmen) harus punya area tap ≥44pt atau membesar saat disentuh.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "no-pie-overuse", "category": 10, "priority": "LOW", "rule": "Hindari pie/donut untuk >5 kategori; ganti ke bar chart agar jelas.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "contrast-data", "category": 10, "priority": "LOW", "rule": "Garis/batang data vs latar ≥3:1; label teks data ≥4.5:1.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "legend-interactive", "category": 10, "priority": "LOW", "rule": "Legend sebaiknya bisa diklik untuk toggle visibilitas seri.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "direct-labeling", "category": 10, "priority": "LOW", "rule": "Untuk dataset kecil, beri label nilai langsung pada chart untuk mengurangi gerakan mata.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "tooltip-keyboard", "category": 10, "priority": "LOW", "rule": "Konten tooltip harus bisa dicapai keyboard dan tidak hanya mengandalkan hover.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "sortable-table", "category": 10, "priority": "LOW", "rule": "Tabel data harus mendukung sorting dengan aria-sort yang menunjukkan state sort saat ini.", "status": "na", "note": "Tidak ada tabel data di v9."}, {"id": "axis-readability", "category": 10, "priority": "LOW", "rule": "Tick sumbu tidak boleh sesak; jaga spacing terbaca, auto-skip di layar kecil.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "data-density", "category": 10, "priority": "LOW", "rule": "Batasi kepadatan informasi per chart untuk menghindari cognitive overload; pisah ke beberapa chart bila perlu.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "trend-emphasis", "category": 10, "priority": "LOW", "rule": "Tekankan tren data daripada dekorasi; hindari gradien/shadow berat yang mengaburkan data.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "gridline-subtle", "category": 10, "priority": "LOW", "rule": "Grid line harus low-contrast (mis. gray-200) agar tidak bersaing dengan data.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "focusable-elements", "category": 10, "priority": "LOW", "rule": "Elemen chart interaktif (titik, batang, slice) harus bisa dinavigasi keyboard.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "screen-reader-summary", "category": 10, "priority": "LOW", "rule": "Sediakan ringkasan teks atau aria-label yang menjelaskan insight kunci chart untuk screen reader.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "error-state-chart", "category": 10, "priority": "LOW", "rule": "Gagal muat data harus menampilkan pesan error dengan aksi retry, bukan chart rusak/kosong.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "export-option", "category": 10, "priority": "LOW", "rule": "Untuk produk data-heavy, tawarkan ekspor CSV/gambar dari data chart.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "drill-down-consistency", "category": 10, "priority": "LOW", "rule": "Interaksi drill-down harus menjaga jalur kembali dan breadcrumb hierarki yang jelas.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "time-scale-clarity", "category": 10, "priority": "LOW", "rule": "Chart time series harus memberi label granularitas waktu (hari/minggu/bulan) dengan jelas dan mengizinkan pergantian.", "status": "na", "note": "Tidak ada chart di v9."}, {"id": "map-attribution", "category": 10, "priority": "LOW", "rule": "Jaga atribusi tile dan data peta web (dan logo Mapbox bila memakai tile Mapbox) tetap terlihat saat dimuat; jangan sembunyikan dengan CSS.", "status": "na", "note": "Tidak ada peta di v9."}, {"id": "map-text-alternative", "category": 10, "priority": "LOW", "rule": "Namai region peta dan tambahkan ringkasan teks plus daftar fitur atau tabel yang mengikuti filter.", "status": "na", "note": "Tidak ada peta di v9."}, {"id": "map-keyboard-no-drag", "category": 10, "priority": "LOW", "rule": "Arrow key untuk pan, +/- untuk zoom, marker bisa difokus, tombol zoom dan input pencarian/koordinat agar tidak perlu drag.", "status": "na", "note": "Tidak ada peta di v9."}, {"id": "map-not-color-alone", "category": 10, "priority": "LOW", "rule": "Status dan kategori peta butuh ikon, bentuk, pola, atau label selain hue; pakai skema aman-buta-warna.", "status": "na", "note": "Tidak ada peta di v9."}, {"id": "normalized-choropleth", "category": 10, "priority": "LOW", "rule": "Fill choropleth menampilkan rate atau densitas, bukan hitungan mentah; tampilkan total dengan simbol proporsional.", "status": "na", "note": "Tidak ada peta di v9."}, {"id": "map-color-ramps", "category": 10, "priority": "LOW", "rule": "Ramp sekuensial atau uniform secara perseptual, tanpa rainbow; lightness mengikuti basemap; basemap redup, data paling kuat.", "status": "na", "note": "Tidak ada peta di v9."}, {"id": "map-popup-text", "category": 10, "priority": "LOW", "rule": "Render atribut fitur di popup sebagai teks (setDOMContent/setText), bukan HTML yang diinterpolasi (XSS).", "status": "na", "note": "Tidak ada peta di v9."}, {"id": "map-clustering", "category": 10, "priority": "LOW", "rule": "Cluster titik padat pada zoom rendah dengan hitungan; sajikan geodata besar sebagai vector tile, bukan GeoJSON raksasa.", "status": "na", "note": "Tidak ada peta di v9."}, {"id": "map-reduced-motion", "category": 10, "priority": "LOW", "rule": "Jaga camera flight peta tetap non-esensial dan lewati loop animasi peta kustom saat prefers-reduced-motion.", "status": "na", "note": "Tidak ada peta di v9."}]}
+{
+ "$schema": "ades-ux-rules",
+ "version": 1,
+ "source": {
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill, MIT, v2.15.0, komit 24355cfc",
+  "file": ".claude/skills/ui-ux-pro-max/references/quick-reference.md",
+  "fetched": "2026-12-12 (via skilld.dev, file ditandatangani pada komit 24355cf — komit yang sama dengan yang diaudit Fase 15)",
+  "countDiscrepancy": "SELESAI (Fase 19, resume lapis Test, 13 Des 2026 — diverifikasi dari file upstream @24355cfc). 141 = baris data ux-guidelines.csv (142 baris total = 1 header + 141 data; angka audit Fase 15). 240 = entri quick-reference.md yang dipakai ADES (gabungan beberapa CSV: ux-guidelines 141 + app-interface.csv 32 baris data + 67 dari CSV lain). Kedua angka benar untuk sumbernya masing-masing; penyebut kapasitas = 240.",
+  "audit": "audit/ui-ux-pro-max-skill.md + duels/D2-pola-token.md (Fase 15 Bagian A/B)",
+  "note": "Status ADES per aturan: implemented = dicek mesin oleh scripts/qa-ux-rules.mjs (check X..); manual = butuh penilai agen/manusia, dicatat sebagai MANUAL bukan lolos; na = tidak berlaku untuk situs statis satu halaman ADES (dicatat alasannya); conditional = berlaku hanya bila build punya form (v9 tidak punya form). Aturan animasi (kategori 7) dimiliki D6 qa-motion (M01–M15) — di sini hanya dicatat, tidak diduplikasi, kecuali X30 (keseragaman durasi)."
+ },
+ "rules": [
+  {
+   "id": "color-contrast",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Kontras teks normal min 4.5:1; teks besar 3:1.",
+   "status": "implemented",
+   "check": "X01"
+  },
+  {
+   "id": "focus-states",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Focus ring terlihat pada semua elemen interaktif (2–4px).",
+   "status": "implemented",
+   "check": "X03"
+  },
+  {
+   "id": "alt-text",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Alt deskriptif untuk gambar bermakna.",
+   "status": "implemented",
+   "check": "X04"
+  },
+  {
+   "id": "aria-labels",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "aria-label untuk tombol ikon-saja.",
+   "status": "implemented",
+   "check": "X05"
+  },
+  {
+   "id": "icon-context",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Ikon dekoratif di samping teks disembunyikan dari accessibility tree; ikon bermakna butuh alternatif teks; kontrol ikon butuh nama aksesibel + state.",
+   "status": "manual",
+   "note": "Perlu baca maksud tiap ikon — tidak bisa diputuskan dari statik."
+  },
+  {
+   "id": "keyboard-nav",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Urutan tab cocok dengan urutan visual; dukungan keyboard penuh.",
+   "status": "manual",
+   "note": "Butuh uji tab live di browser."
+  },
+  {
+   "id": "form-labels",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Label memakai atribut for.",
+   "status": "implemented",
+   "check": "X23",
+   "note": "Kondisional: na bila build tidak punya form."
+  },
+  {
+   "id": "skip-links",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Skip link ke konten utama untuk pengguna keyboard.",
+   "status": "implemented",
+   "check": "X06"
+  },
+  {
+   "id": "heading-hierarchy",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "H1→H6 berurutan, tanpa lompat level.",
+   "status": "implemented",
+   "check": "X07"
+  },
+  {
+   "id": "color-not-only",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Jangan sampaikan info hanya lewat warna (tambah ikon/teks).",
+   "status": "manual",
+   "note": "Perlu nilai apakah tiap pembeda warna punya pembeda non-warna."
+  },
+  {
+   "id": "dynamic-type",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Dukung penskalaan teks sistem; hindari pemotongan saat teks membesar.",
+   "status": "manual",
+   "note": "Butuh uji render dengan teks diperbesar."
+  },
+  {
+   "id": "reduced-motion",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Hormati prefers-reduced-motion; kurangi/matikan animasi bila diminta.",
+   "status": "implemented",
+   "check": "X19"
+  },
+  {
+   "id": "voiceover-sr",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "accessibilityLabel/Hint bermakna; urutan baca logis untuk VoiceOver/screen reader.",
+   "status": "manual",
+   "note": "Butuh uji screen reader."
+  },
+  {
+   "id": "escape-routes",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Sediakan batal/kembali di modal dan flow multi-langkah.",
+   "status": "manual",
+   "note": "v9: hanya accordion FAQ — nilai manual apakah tiap dialog bisa ditutup."
+  },
+  {
+   "id": "keyboard-shortcuts",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Pertahankan shortcut sistem dan a11y; sediakan alternatif keyboard untuk drag-and-drop.",
+   "status": "na",
+   "note": "Situs statis satu halaman ADES tidak punya shortcut/drag."
+  },
+  {
+   "id": "focus-not-obscured",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "UI sticky/overlay/banner tidak boleh menyembunyikan kontrol yang sedang fokus (WCAG 2.2 AA).",
+   "status": "manual",
+   "note": "Butuh uji fokus live dengan header sticky."
+  },
+  {
+   "id": "focus-not-obscured-enhanced",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Seluruh komponen yang fokus tetap terlihat (WCAG 2.2 AAA).",
+   "status": "manual",
+   "note": "Butuh uji fokus live."
+  },
+  {
+   "id": "focus-appearance",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Verifikasi luas area indikator fokus dan kontras state 3:1; fokus terlihat saja tidak cukup (WCAG 2.2 AAA).",
+   "status": "manual",
+   "note": "Butuh ukur render indikator fokus."
+  },
+  {
+   "id": "dragging-alternative",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Setiap aksi drag butuh alternatif single-pointer dan keyboard (WCAG 2.2 AA).",
+   "status": "na",
+   "note": "Tidak ada drag di situs ADES."
+  },
+  {
+   "id": "web-target-size",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Target pointer web min 24×24 CSS px atau pengecualian terdokumentasi (WCAG 2.2 AA).",
+   "status": "implemented",
+   "check": "X08"
+  },
+  {
+   "id": "consistent-help",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Mekanisme bantuan yang berulang tetap pada urutan relatif yang sama di semua halaman (WCAG 2.2 A).",
+   "status": "manual",
+   "note": "Satu halaman — hanya relevan bila ada >1 mekanisme bantuan."
+  },
+  {
+   "id": "redundant-entry",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Pakai ulang info yang sudah diberikan dalam proses yang sama, kecuali pengulangan memang esensial (WCAG 2.2 A).",
+   "status": "na",
+   "note": "Tidak ada proses multi-langkah di situs satu halaman ADES."
+  },
+  {
+   "id": "accessible-authentication",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Izinkan password manager dan paste; sediakan jalur autentikasi non-kognitif (WCAG 2.2 AA).",
+   "status": "na",
+   "note": "Tidak ada autentikasi di situs statis ADES."
+  },
+  {
+   "id": "auto-rotation-controls",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Carousel/konten bergerak butuh kontrol pause/stop dan berhenti saat fokus atau reduced motion.",
+   "status": "na",
+   "note": "Tidak ada carousel di v9; berlaku bila pola carousel dipakai."
+  },
+  {
+   "id": "contextual-live-badge-updates",
+   "category": 1,
+   "priority": "CRITICAL",
+   "rule": "Umumkan perubahan hitungan/status sebagai frasa kontekstual lengkap tanpa memindah fokus; satu live region yang tepat.",
+   "status": "na",
+   "note": "Tidak ada badge hitungan live di situs statis ADES."
+  },
+  {
+   "id": "touch-target-size",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Min 44×44pt (Apple) / 48×48dp (Material); perluas hit area bila visual lebih kecil.",
+   "status": "implemented",
+   "check": "X08",
+   "note": "X08 gagalkan <24px (WCAG 2.2 AA web); 24–44px dicatat warn (target Apple/Material)."
+  },
+  {
+   "id": "touch-spacing",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Jarak min 8px/8dp antar target sentuh.",
+   "status": "manual",
+   "note": "Butuh ukur jarak antar target di render 390."
+  },
+  {
+   "id": "hover-vs-tap",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Interaksi primer memakai klik/tap; jangan hanya andalkan hover.",
+   "status": "manual",
+   "note": "Perlu nilai apakah ada aksi yang hanya terjadi di hover."
+  },
+  {
+   "id": "loading-buttons",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Nonaktifkan tombol selama operasi async; tampilkan spinner/progres.",
+   "status": "na",
+   "note": "Tidak ada operasi async bertombol di situs statis ADES."
+  },
+  {
+   "id": "error-feedback",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Pesan error jelas di dekat masalah.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "cursor-pointer",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "cursor-pointer pada semua elemen yang bisa diklik (Web).",
+   "status": "manual",
+   "note": "Cek statik rapuh (cursor bisa diwarisi/dari UA); nilai manual di render."
+  },
+  {
+   "id": "gesture-conflicts",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Hindari swipe horizontal pada konten utama; utamakan scroll vertikal.",
+   "status": "manual",
+   "note": "v9: galeri horizontal-scroll adalah pola yang dideklarasikan — nilai manual apakah mengganggu scroll utama."
+  },
+  {
+   "id": "tap-delay",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "touch-action: manipulation untuk mengurangi delay 300ms (Web).",
+   "status": "implemented",
+   "check": "X25"
+  },
+  {
+   "id": "standard-gestures",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Pakai gesture standar platform secara konsisten; jangan definisi ulang (swipe-back, pinch-zoom).",
+   "status": "na",
+   "note": "Situs web statis — tidak ada gesture kustom."
+  },
+  {
+   "id": "system-gestures",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Jangan blokir gesture sistem (Control Center, back swipe).",
+   "status": "na",
+   "note": "Situs web statis — tidak ada gesture kustom."
+  },
+  {
+   "id": "press-feedback",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Feedback visual saat ditekan (ripple/highlight; state layer MD).",
+   "status": "manual",
+   "note": "Butuh uji tekan live; statik hanya bisa melihat ada/tidaknya :active."
+  },
+  {
+   "id": "haptic-feedback",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Haptic untuk konfirmasi dan aksi penting; jangan berlebihan.",
+   "status": "na",
+   "note": "Web statis — tidak ada API haptic yang dipakai ADES."
+  },
+  {
+   "id": "gesture-alternative",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Jangan andalkan interaksi gesture-saja; selalu sediakan kontrol terlihat untuk aksi kritis.",
+   "status": "na",
+   "note": "Tidak ada interaksi gesture di situs ADES."
+  },
+  {
+   "id": "safe-area-awareness",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Jauhkan target sentuh primer dari notch, Dynamic Island, gesture bar, dan tepi layar.",
+   "status": "manual",
+   "note": "Butuh ukur render 390 dengan safe-area."
+  },
+  {
+   "id": "no-precision-required",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Hindari tap yang butuh presisi piksel pada ikon kecil atau tepi tipis.",
+   "status": "manual",
+   "note": "Penilaian visual atas target kecil di render."
+  },
+  {
+   "id": "swipe-clarity",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Aksi swipe harus menunjukkan affordance/hint yang jelas (chevron, label, tutorial).",
+   "status": "na",
+   "note": "Tidak ada aksi swipe di v9."
+  },
+  {
+   "id": "drag-threshold",
+   "category": 2,
+   "priority": "CRITICAL",
+   "rule": "Pakai ambang gerakan sebelum drag dimulai agar tidak terseret tak sengaja.",
+   "status": "na",
+   "note": "Tidak ada drag di situs ADES."
+  },
+  {
+   "id": "image-optimization",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "WebP/AVIF, gambar responsif (srcset/sizes), lazy load aset non-kritis.",
+   "status": "implemented",
+   "check": "X17"
+  },
+  {
+   "id": "image-dimension",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Deklarasikan width/height atau aspect-ratio untuk mencegah layout shift (CLS).",
+   "status": "implemented",
+   "check": "X18"
+  },
+  {
+   "id": "font-loading",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "font-display: swap/optional agar tidak ada teks tak terlihat (FOIT); sediakan ruang untuk mengurangi layout shift.",
+   "status": "implemented",
+   "check": "X26"
+  },
+  {
+   "id": "font-preload",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Preload hanya font kritis; jangan preload semua varian.",
+   "status": "manual",
+   "note": "Perlu nilai daftar preload vs font yang benar dipakai."
+  },
+  {
+   "id": "critical-css",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Prioritaskan CSS above-the-fold (inline critical CSS atau stylesheet yang dimuat awal).",
+   "status": "manual",
+   "note": "Build ADES inline semua CSS — nilai manual apakah itu sudah mencakup critical CSS."
+  },
+  {
+   "id": "lazy-loading",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Lazy load komponen non-hero via dynamic import / pemisahan rute.",
+   "status": "implemented",
+   "check": "X17",
+   "note": "Untuk situs statis: loading=lazy pada media di bawah fold."
+  },
+  {
+   "id": "bundle-splitting",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Pisah kode per rute/fitur untuk mengurangi load awal dan TTI.",
+   "status": "na",
+   "note": "Situs statis satu halaman — tidak ada bundel JS aplikasi."
+  },
+  {
+   "id": "third-party-scripts",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Muat script pihak ketiga async/defer; audit dan hapus yang tak perlu.",
+   "status": "manual",
+   "note": "Daftar script src dari HTML, nilai manual satu per satu."
+  },
+  {
+   "id": "reduce-reflows",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Hindari baca/tulis layout berulang; batch DOM reads lalu writes.",
+   "status": "na",
+   "note": "Tidak ada JS aplikasi berat di situs statis ADES."
+  },
+  {
+   "id": "content-jumping",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Sediakan ruang untuk konten async agar tidak ada lompatan layout (CLS).",
+   "status": "manual",
+   "note": "Butuh ukur CLS render; iframe demo v9 adalah kandidat."
+  },
+  {
+   "id": "lazy-load-below-fold",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "loading=lazy untuk gambar dan media berat di bawah fold.",
+   "status": "implemented",
+   "check": "X17"
+  },
+  {
+   "id": "virtualize-lists",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Virtualisasi daftar 50+ item untuk efisiensi memori dan scroll.",
+   "status": "na",
+   "note": "Tidak ada daftar 50+ item di situs satu halaman ADES."
+  },
+  {
+   "id": "main-thread-budget",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Kerja per frame di bawah ~16ms untuk 60fps; pindah tugas berat dari main thread.",
+   "status": "manual",
+   "note": "Butuh ukur performa render."
+  },
+  {
+   "id": "progressive-loading",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Skeleton/shimmer untuk operasi >1 dtk, bukan spinner blokir yang lama.",
+   "status": "manual",
+   "note": "Butuh nilai loading state tiap konten async."
+  },
+  {
+   "id": "input-latency",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Latensi input di bawah ~100ms untuk tap/scroll.",
+   "status": "manual",
+   "note": "Butuh ukur interaksi live."
+  },
+  {
+   "id": "tap-feedback-speed",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Feedback visual dalam 100ms setelah tap.",
+   "status": "manual",
+   "note": "Butuh ukur interaksi live."
+  },
+  {
+   "id": "debounce-throttle",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Debounce/throttle untuk event frekuensi tinggi (scroll, resize, input).",
+   "status": "na",
+   "note": "Tidak ada handler event frekuensi tinggi di situs statis ADES."
+  },
+  {
+   "id": "offline-support",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Pesan state offline dan fallback dasar (PWA/mobile).",
+   "status": "na",
+   "note": "Situs statis GitHub Pages — di luar scope ADES."
+  },
+  {
+   "id": "network-fallback",
+   "category": 3,
+   "priority": "HIGH",
+   "rule": "Mode terdegradasi untuk jaringan lambat (gambar resolusi rendah, animasi lebih sedikit).",
+   "status": "manual",
+   "note": "Nilai manual: apakah build punya fallback bila aset gagal."
+  },
+  {
+   "id": "style-match",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Cocokkan gaya dengan jenis produk (pakai --design-system untuk rekomendasi).",
+   "status": "manual",
+   "note": "Keputusan arah — milik tahap D1 (direction.mjs), bukan cek."
+  },
+  {
+   "id": "consistency",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Satu gaya yang sama di semua halaman.",
+   "status": "manual",
+   "note": "Satu halaman — nilai konsistensi internal antar section."
+  },
+  {
+   "id": "no-emoji-icons",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Pakai ikon SVG (Heroicons, Lucide), bukan emoji.",
+   "status": "implemented",
+   "check": "X10"
+  },
+  {
+   "id": "color-palette-from-product",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Pilih palet dari produk/industri (cari --domain color).",
+   "status": "manual",
+   "note": "Keputusan arah — milik tahap D1 (deal palet per trade)."
+  },
+  {
+   "id": "effects-match-style",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Shadow, blur, radius selaras dengan gaya yang dipilih (glass/flat/clay).",
+   "status": "manual",
+   "note": "Penilaian konsistensi efek terhadap gaya yang dideklarasikan."
+  },
+  {
+   "id": "platform-adaptive",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Hormati idiom platform (iOS HIG vs Material): navigasi, kontrol, tipografi, motion.",
+   "status": "manual",
+   "note": "Web statis — nilai manual idiom web vs native yang tercampur."
+  },
+  {
+   "id": "state-clarity",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "State hover/pressed/disabled berbeda secara visual tapi tetap dalam gaya (state layer Material).",
+   "status": "manual",
+   "note": "Butuh uji state live per komponen."
+  },
+  {
+   "id": "elevation-consistent",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Skala elevasi/shadow konsisten untuk kartu, sheet, modal; hindari nilai shadow acak.",
+   "status": "manual",
+   "note": "Daftar nilai shadow dari CSS, nilai manual keseragamannya."
+  },
+  {
+   "id": "dark-mode-pairing",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Rancang varian terang/gelap bersamaan agar brand, kontras, dan gaya konsisten.",
+   "status": "implemented",
+   "check": "X27",
+   "note": "X27 memeriksa data/ux-tokens.json punya tema terang turunan dari palet gelap."
+  },
+  {
+   "id": "icon-style-consistent",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Satu set/bahasa visual ikon (stroke width, corner radius) di seluruh produk.",
+   "status": "manual",
+   "note": "Perlu inventaris ikon yang dipakai build."
+  },
+  {
+   "id": "system-controls",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Utamakan kontrol native/sistem daripada kustom penuh; kustom hanya bila branding menuntut.",
+   "status": "manual",
+   "note": "Nilai manual tiap kontrol kustom vs native."
+  },
+  {
+   "id": "blur-purpose",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Blur untuk menandai dismissal latar (modal, sheet), bukan sebagai dekorasi.",
+   "status": "manual",
+   "note": "Nilai manual tiap pemakaian blur/backdrop-filter."
+  },
+  {
+   "id": "primary-action",
+   "category": 4,
+   "priority": "HIGH",
+   "rule": "Tiap layar hanya satu CTA primer; aksi sekunder subordinat secara visual.",
+   "status": "implemented",
+   "check": "X09"
+  },
+  {
+   "id": "viewport-meta",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "width=device-width initial-scale=1 (jangan pernah menonaktifkan zoom).",
+   "status": "implemented",
+   "check": "X13"
+  },
+  {
+   "id": "mobile-first",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Rancang mobile-first, lalu naik ke tablet dan desktop.",
+   "status": "manual",
+   "note": "Tidak bisa dibuktikan dari build jadi — nilai dari urutan media query."
+  },
+  {
+   "id": "breakpoint-consistency",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Breakpoint sistematis (mis. 375/768/1024/1440).",
+   "status": "implemented",
+   "check": "X28"
+  },
+  {
+   "id": "readable-font-size",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Min 16px teks body di mobile (menghindari auto-zoom iOS).",
+   "status": "implemented",
+   "check": "X16"
+  },
+  {
+   "id": "line-length-control",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Mobile 35–60 karakter per baris; desktop 60–75 karakter.",
+   "status": "implemented",
+   "check": "X12"
+  },
+  {
+   "id": "horizontal-scroll",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Tanpa horizontal scroll di mobile; konten muat dalam lebar viewport.",
+   "status": "implemented",
+   "check": "X14"
+  },
+  {
+   "id": "spacing-scale",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Sistem spacing bertahap 4pt/8dp (Material Design).",
+   "status": "implemented",
+   "check": "X21"
+  },
+  {
+   "id": "touch-density",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Spacing komponen nyaman untuk sentuh: tidak sesak, tidak menyebabkan salah tap.",
+   "status": "manual",
+   "note": "Penilaian visual kerapatan di render 390."
+  },
+  {
+   "id": "container-width",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Max-width konsisten di desktop (max-w-6xl/7xl).",
+   "status": "manual",
+   "note": "Nilai manual konsistensi lebar kontainer antar section."
+  },
+  {
+   "id": "z-index-management",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Skala z-index berlapis yang didefinisikan (mis. 0/10/20/40/100/1000).",
+   "status": "implemented",
+   "check": "X22"
+  },
+  {
+   "id": "fixed-element-offset",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Navbar/bottom bar fixed harus menyisakan padding aman untuk konten di bawahnya.",
+   "status": "manual",
+   "note": "Butuh ukur apakah konten tertutup bar fixed di render."
+  },
+  {
+   "id": "scroll-behavior",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Hindari region scroll bersarang yang mengganggu scroll utama.",
+   "status": "manual",
+   "note": "v9: iframe demo adalah region scroll bersarang yang dideklarasikan — nilai manual."
+  },
+  {
+   "id": "viewport-units",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Utamakan min-h-dvh daripada 100vh di mobile.",
+   "status": "implemented",
+   "check": "X15"
+  },
+  {
+   "id": "orientation-support",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Layout tetap terbaca dan bisa dioperasikan dalam mode landscape.",
+   "status": "manual",
+   "note": "Butuh uji render landscape."
+  },
+  {
+   "id": "content-priority",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Tampilkan konten inti dulu di mobile; lipat/sembunyikan konten sekunder.",
+   "status": "manual",
+   "note": "Penilaian urutan konten di render 390."
+  },
+  {
+   "id": "visual-hierarchy",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Bangun hierarki lewat ukuran, spacing, kontras — bukan warna saja.",
+   "status": "manual",
+   "note": "Penilaian hierarki visual di render."
+  },
+  {
+   "id": "compact-label-overflow",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Pilih badge/status tag/filter chip dari semantiknya; jaga label esensial tetap tersedia dan ungkapkan pemotongan ke pengguna pointer dan keyboard.",
+   "status": "na",
+   "note": "Tidak ada koleksi chip/badge yang meluber di v9."
+  },
+  {
+   "id": "chip-collection-reflow",
+   "category": 5,
+   "priority": "HIGH",
+   "rule": "Wrap koleksi sebelum mengecilkan label; jadikan ringkasan overflow '+n' sebagai disclosure yang bisa dioperasikan, bukan menyembunyikan nilai.",
+   "status": "na",
+   "note": "Tidak ada koleksi chip di v9."
+  },
+  {
+   "id": "line-height",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Line-height 1.5–1.75 untuk teks body.",
+   "status": "implemented",
+   "check": "X29"
+  },
+  {
+   "id": "line-length",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Batasi 65–75 karakter per baris.",
+   "status": "implemented",
+   "check": "X12"
+  },
+  {
+   "id": "font-pairing",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Cocokkan kepribadian font heading/body.",
+   "status": "manual",
+   "note": "Keputusan arah — milik tahap D1 (deal pairing)."
+  },
+  {
+   "id": "font-scale",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Skala tipe konsisten (mis. 12 14 16 18 24 32).",
+   "status": "manual",
+   "note": "Nilai manual skala yang dipakai build vs skala yang dideklarasikan kontrak."
+  },
+  {
+   "id": "contrast-readability",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Teks lebih gelap di atas latar terang (mis. slate-900 di atas putih).",
+   "status": "implemented",
+   "check": "X01"
+  },
+  {
+   "id": "text-styles-system",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Pakai sistem tipe platform: iOS 11 gaya Dynamic Type / Material 5 peran tipe (display, headline, title, body, label).",
+   "status": "manual",
+   "note": "Web ADES tidak memakai sistem tipe iOS/Material — nilai manual padanannya."
+  },
+  {
+   "id": "weight-hierarchy",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Pakai font-weight untuk memperkuat hierarki: heading tebal (600–700), body regular (400), label medium (500).",
+   "status": "manual",
+   "note": "Nilai manual bobot yang dipakai tiap tingkat hierarki."
+  },
+  {
+   "id": "color-semantic",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Definisikan token warna semantik (primary, secondary, error, surface, on-surface), bukan hex mentah di komponen (sistem warna Material).",
+   "status": "implemented",
+   "check": "X20"
+  },
+  {
+   "id": "color-dark-mode",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Dark mode memakai varian tonal yang tidak jenuh / lebih terang, bukan warna terbalik; uji kontras terpisah.",
+   "status": "implemented",
+   "check": "X27"
+  },
+  {
+   "id": "color-accessible-pairs",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Pasangan foreground/background harus memenuhi 4.5:1 (AA) atau 7:1 (AAA); verifikasi dengan tool.",
+   "status": "implemented",
+   "check": "X02"
+  },
+  {
+   "id": "color-not-decorative-only",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Warna fungsional (merah error, hijau sukses) harus menyertakan ikon/teks; hindari makna hanya-warna.",
+   "status": "manual",
+   "note": "Perlu nilai tiap pemakaian warna fungsional."
+  },
+  {
+   "id": "truncation-strategy",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Utamakan wrapping daripada pemotongan; bila memotong pakai elipsis dan sediakan teks penuh via tooltip/expand.",
+   "status": "manual",
+   "note": "Perlu nilai tiap teks yang terpotong di render."
+  },
+  {
+   "id": "letter-spacing",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Hormati letter-spacing default per platform; hindari tracking ketat pada teks body.",
+   "status": "manual",
+   "note": "Nilai manual tracking label/body vs default platform."
+  },
+  {
+   "id": "number-tabular",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Pakai angka tabular/monospaced untuk kolom data, harga, dan timer agar tidak ada layout shift.",
+   "status": "implemented",
+   "check": "X11"
+  },
+  {
+   "id": "whitespace-balance",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Pakai whitespace dengan sengaja untuk mengelompokkan yang terkait dan memisahkan section; hindari kekacauan visual.",
+   "status": "manual",
+   "note": "Penilaian visual keseimbangan ruang."
+  },
+  {
+   "id": "heading-line-balance",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Pakai balanced wrapping pada heading pendek sebagai heuristik progresif yang dikontrol user-agent; jaga wrapping alami tetap terbaca dan jangan pernah memaksa kata terakhir menempel dengan nonbreaking space.",
+   "status": "manual",
+   "note": "Cek text-wrap: balance ada/tidak — tapi verdict butuh nilai render, jadi manual."
+  },
+  {
+   "id": "long-token-wrapping",
+   "category": 6,
+   "priority": "MEDIUM",
+   "rule": "Biarkan URL, ID, dan konten pengguna reflow dengan overflow-wrap: anywhere dan flex/grid child yang bisa menyusut; jangan pakai word-break: break-all pada prosa normal.",
+   "status": "manual",
+   "note": "Nilai manual tiap URL/ID panjang di render 390."
+  },
+  {
+   "id": "duration-timing",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Pilih token motion bersama dari jarak, kompleksitas, platform, dan konteks pengguna; uji feedback tetap responsif, jangan perlakukan satu rentang durasi sebagai universal.",
+   "status": "implemented",
+   "check": "X30",
+   "note": "X30 hanya memeriksa keseragaman (satu durasi untuk semua transisi = tolak). Anggaran durasi milik D6 qa-motion M04."
+  },
+  {
+   "id": "transform-performance",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Pakai transform/opacity saja; hindari menganimasikan width/height/top/left.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion M05 — lihat laporan D6, tidak diduplikasi di sini."
+  },
+  {
+   "id": "loading-states",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Cocokkan feedback dengan perkiraan tunggu dan panduan platform/komponen; hindari indikator yang berkedip untuk kerja nyaris-instan maupun tunggu lama tanpa penjelasan.",
+   "status": "manual",
+   "note": "Dimiliki D6 (M04/M10) sebagai checklist; tidak ada runner di D2."
+  },
+  {
+   "id": "excessive-motion",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Animasikan maks 1–2 elemen kunci per tampilan.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion (M02/M09) — lihat laporan D6."
+  },
+  {
+   "id": "easing",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Deselerasi saat tiba, akselerasi saat pergi, linear hanya untuk gerak laju-konstan atau rotasi.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion M03 — lihat laporan D6."
+  },
+  {
+   "id": "motion-meaning",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Setiap animasi harus mengekspresikan hubungan sebab-akibat, bukan sekadar dekoratif.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion M02 — lihat laporan D6."
+  },
+  {
+   "id": "state-transition",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Perubahan state (hover/active/expand/collapse/modal) harus beranimasi halus, bukan snap.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion M08 — lihat laporan D6."
+  },
+  {
+   "id": "continuity",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Transisi halaman/layar menjaga kontinuitas spasial (shared element, directional slide).",
+   "status": "manual",
+   "note": "Situs satu halaman — tidak ada transisi antar-layar; na dalam praktik, dicatat manual."
+  },
+  {
+   "id": "parallax-subtle",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Parallax hemat; harus menghormati reduced-motion dan tidak menyebabkan disorientasi.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion; v9 parallaxPct 0 — na dalam praktik."
+  },
+  {
+   "id": "spring-physics",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Utamakan kurva spring/fisika daripada linear atau cubic-bezier untuk rasa natural.",
+   "status": "manual",
+   "note": "Dimiliki D6 (otoritas aturan gerak); ADES memakai GSAP power easings — ketegangan ini dicatat di docs/qa/token-compiler-spec.md."
+  },
+  {
+   "id": "exit-faster-than-enter",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Animasi keluar lebih pendek dari masuk (~60–70% durasi enter) agar terasa responsif.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion (data/motion-policy.json) — lihat laporan D6."
+  },
+  {
+   "id": "stagger-sequence",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Stagger entrance item list/grid 30–50ms per item; hindari sekaligus atau terlalu lambat.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion (M09) — lihat laporan D6."
+  },
+  {
+   "id": "shared-element-transition",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Pakai transisi shared element/hero untuk kontinuitas visual antar layar.",
+   "status": "manual",
+   "note": "Situs satu halaman — na dalam praktik."
+  },
+  {
+   "id": "interruptible",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Animasi harus bisa diinterupsi; tap/gesture pengguna membatalkan animasi yang berjalan seketika.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion M10 — lihat laporan D6."
+  },
+  {
+   "id": "no-blocking-animation",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Jangan pernah blokir input pengguna selama animasi; UI harus tetap interaktif.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion M10 — lihat laporan D6."
+  },
+  {
+   "id": "fade-crossfade",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Pakai crossfade untuk penggantian konten dalam kontainer yang sama.",
+   "status": "manual",
+   "note": "Dimiliki D6; tidak ada penggantian konten dalam kontainer di v9."
+  },
+  {
+   "id": "scale-feedback",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Scale halus (0.95–1.05) saat ditekan untuk kartu/tombol yang bisa ditekan; kembalikan saat dilepas.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion M07 — lihat laporan D6."
+  },
+  {
+   "id": "gesture-feedback",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Drag, swipe, dan pinch harus memberi respons visual real-time yang mengikuti jari.",
+   "status": "manual",
+   "note": "Tidak ada gesture drag/swipe/pinch di situs ADES."
+  },
+  {
+   "id": "hierarchy-motion",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Pakai arah translate/scale untuk mengekspresikan hierarki: masuk dari bawah = lebih dalam, keluar ke atas = kembali.",
+   "status": "manual",
+   "note": "Dimiliki D6; penilaian arah gerak butuh render."
+  },
+  {
+   "id": "motion-consistency",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Satukan token durasi/easing secara global; semua animasi berbagi ritme dan rasa yang sama.",
+   "status": "manual",
+   "note": "Dimiliki D6 (data/motion-policy.json: satu easing PER PERAN) — lihat laporan D6."
+  },
+  {
+   "id": "opacity-threshold",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Elemen yang memudar jangan berlama-lama di bawah opacity 0.2; memudar penuh atau tetap terlihat.",
+   "status": "manual",
+   "note": "Dimiliki D6; butuh ukur keyframe opacity."
+  },
+  {
+   "id": "modal-motion",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Modal/sheet beranimasi dari sumber pemicunya (scale+fade atau slide-in) untuk konteks spasial.",
+   "status": "manual",
+   "note": "Tidak ada modal di v9."
+  },
+  {
+   "id": "navigation-direction",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Navigasi maju beranimasi ke kiri/atas; mundur ke kanan/bawah — jaga arah tetap konsisten secara logis.",
+   "status": "manual",
+   "note": "Situs satu halaman — na dalam praktik."
+  },
+  {
+   "id": "layout-shift-avoid",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Animasi tidak boleh menyebabkan reflow layout atau CLS; pakai transform untuk perubahan posisi.",
+   "status": "manual",
+   "note": "Dimiliki D6 qa-motion M14 — lihat laporan D6."
+  },
+  {
+   "id": "cancellable-state-transitions",
+   "category": 7,
+   "priority": "MEDIUM",
+   "rule": "Perubahan state cepat harus membatalkan/mengganti micro-interaction sebelumnya dengan aman, menetapkan state akhir baru secara eksplisit, dan tidak pernah bergantung pada event animation-end untuk kebenaran.",
+   "status": "manual",
+   "note": "Dimiliki D6; butuh uji interaksi live."
+  },
+  {
+   "id": "input-labels",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Label terlihat per input (bukan placeholder saja).",
+   "status": "implemented",
+   "check": "X23",
+   "note": "Kondisional: na bila build tidak punya form."
+  },
+  {
+   "id": "error-placement",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Tampilkan error spesifik di bawah field terkait dan hubungkan dengan aria-describedby.",
+   "status": "implemented",
+   "check": "X24",
+   "note": "Kondisional: na bila build tidak punya form; bila ada form tapi belum ada error, status manual."
+  },
+  {
+   "id": "submit-feedback",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Loading lalu state sukses/error saat submit.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form — cek manual bila build punya form."
+  },
+  {
+   "id": "ime-composition-enter",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Untuk shortcut Enter kustom di web, batalkan default Enter yang ditangani sebelum guard isComposing/229; pisahkan konfirmasi IME dari submit, pertahankan kebijakan newline/modifier, dan sediakan tombol submit eksplisit.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form dengan shortcut Enter kustom; v9 tidak punya form."
+  },
+  {
+   "id": "required-indicators",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Tandai field wajib (mis. asterisk).",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "empty-states",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Pesan dan aksi yang membantu saat tidak ada konten.",
+   "status": "conditional",
+   "note": "Berlaku bila ada daftar/konten yang bisa kosong; v9 tidak punya."
+  },
+  {
+   "id": "toast-dismiss",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Toast auto-dismiss dalam 3–5 dtk.",
+   "status": "conditional",
+   "note": "Berlaku bila ada toast; v9 tidak punya toast."
+  },
+  {
+   "id": "confirmation-dialogs",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Konfirmasi sebelum aksi destruktif.",
+   "status": "conditional",
+   "note": "Berlaku bila ada aksi destruktif; v9 tidak punya."
+  },
+  {
+   "id": "input-helper-text",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Sediakan helper text persisten di bawah input kompleks, bukan hanya placeholder.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "disabled-states",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Elemen disabled memakai opacity berkurang (0.38–0.5) + perubahan cursor + atribut semantik.",
+   "status": "conditional",
+   "note": "Berlaku bila ada elemen disabled; v9 tidak punya."
+  },
+  {
+   "id": "progressive-disclosure",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Ungkap opsi kompleks secara progresif; jangan membanjiri pengguna di awal.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form/options kompleks; v9 tidak punya."
+  },
+  {
+   "id": "inline-validation",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Validasi saat blur (bukan keystroke); tampilkan error hanya setelah pengguna selesai mengisi.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "input-type-keyboard",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Pakai tipe input semantik (email, tel, number) untuk memicu keyboard mobile yang tepat.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "password-toggle",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Sediakan toggle tampil/sembunyi untuk field password.",
+   "status": "conditional",
+   "note": "Berlaku bila ada field password; v9 tidak punya."
+  },
+  {
+   "id": "autofill-support",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Pakai atribut autocomplete/textContentType agar sistem bisa autofill.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "undo-support",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Izinkan undo untuk aksi destruktif atau bulk (mis. toast 'Undo delete').",
+   "status": "conditional",
+   "note": "Berlaku bila ada aksi destruktif/bulk; v9 tidak punya."
+  },
+  {
+   "id": "success-feedback",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Konfirmasi aksi selesai dengan feedback visual singkat (checkmark, toast, kilas warna).",
+   "status": "conditional",
+   "note": "Berlaku bila ada aksi yang diselesaikan pengguna; v9 tidak punya."
+  },
+  {
+   "id": "error-recovery",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Pesan error harus menyertakan jalur pemulihan yang jelas (retry, edit, link bantuan).",
+   "status": "conditional",
+   "note": "Berlaku bila ada error yang bisa dialami pengguna; v9 tidak punya."
+  },
+  {
+   "id": "multi-step-progress",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Flow multi-langkah menampilkan indikator langkah atau progress bar; izinkan navigasi kembali.",
+   "status": "conditional",
+   "note": "Berlaku bila ada flow multi-langkah; v9 tidak punya."
+  },
+  {
+   "id": "form-autosave",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Form panjang harus auto-save draft untuk mencegah kehilangan data saat tertutup tak sengaja.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form panjang; v9 tidak punya form."
+  },
+  {
+   "id": "sheet-dismiss-confirm",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Konfirmasi sebelum menutup sheet/modal dengan perubahan yang belum disimpan.",
+   "status": "conditional",
+   "note": "Berlaku bila ada sheet/modal dengan editan; v9 tidak punya."
+  },
+  {
+   "id": "error-clarity",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Pesan error harus menyatakan penyebab + cara memperbaiki (bukan hanya 'Invalid input').",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "field-grouping",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Kelompokkan field terkait secara logis (fieldset/legend atau pengelompokan visual).",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "read-only-distinction",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "State read-only harus berbeda secara visual dan semantik dari disabled.",
+   "status": "conditional",
+   "note": "Berlaku bila ada field read-only; v9 tidak punya."
+  },
+  {
+   "id": "focus-management",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Setelah submit gagal dengan banyak error, fokus ke ringkasan error; tanpa ringkasan, fokus ke field invalid pertama.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "error-summary",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Letakkan ringkasan yang bisa difokus di atas setelah submit gagal, tautkan tiap item ke field invalidnya, dan pertahankan error inline tiap field.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "touch-friendly-input",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Tinggi input mobile ≥44px untuk memenuhi syarat target sentuh.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "destructive-emphasis",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Aksi destruktif memakai warna danger semantik (merah) dan dipisah secara visual dari aksi primer.",
+   "status": "conditional",
+   "note": "Berlaku bila ada aksi destruktif; v9 tidak punya."
+  },
+  {
+   "id": "toast-accessibility",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Toast tidak boleh mencuri fokus; pakai aria-live='polite' untuk pengumuman screen reader.",
+   "status": "conditional",
+   "note": "Berlaku bila ada toast; v9 tidak punya toast."
+  },
+  {
+   "id": "aria-live-errors",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Error form memakai region aria-live atau role='alert' untuk memberi tahu screen reader.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "contrast-feedback",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Warna state error dan sukses harus memenuhi kontras 4.5:1.",
+   "status": "conditional",
+   "note": "Berlaku bila ada state error/sukses; v9 tidak punya."
+  },
+  {
+   "id": "timeout-feedback",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Timeout request harus menampilkan feedback jelas dengan opsi retry.",
+   "status": "conditional",
+   "note": "Berlaku bila ada request yang bisa timeout; v9 tidak punya."
+  },
+  {
+   "id": "error-clears-on-fix",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Hapus pesan error, styling error, dan aria-invalid sebuah field begitu nilainya valid; begitu field menampilkan error, cek ulang saat input, dan buang item ringkasan yang basi saat resubmit.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "no-premature-validation",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Jangan tandai field sebelum pengguna mengisi dan meninggalkannya; laporkan field wajib yang kosong saat submit.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "keep-input-on-error",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Submit yang gagal menampilkan lagi form dengan semua nilai yang dimasukkan, yang lolos maupun yang gagal; jangan pernah reset atau mengosongkannya.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "submit-not-pre-disabled",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Biarkan submit aktif dan tunjukkan apa yang harus diperbaiki saat diklik; nonaktifkan hanya saat request sedang berjalan, dengan idempotency key.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "unsaved-changes-guard",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Tanyakan sebelum pergi, menutup, atau membatalkan dengan editan yang belum disimpan — dan jangan pernah bila tidak ada yang berubah.",
+   "status": "conditional",
+   "note": "Berlaku bila ada editan yang bisa hilang; v9 tidak punya."
+  },
+  {
+   "id": "forgiving-formats",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Trim whitespace, abaikan spasi, hyphen, dan bracket pada angka dan kode, dan terima aksen dan apostrof pada nama.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "allow-paste",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Jangan pernah blokir paste, termasuk field password, konfirmasi, dan kode sekali pakai.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "persistent-errors",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Error bertahan sampai diperbaiki atau ditutup; toast auto-dismiss hanya untuk konfirmasi non-kritis.",
+   "status": "conditional",
+   "note": "Berlaku bila ada form; v9 tidak punya form."
+  },
+  {
+   "id": "dialog-focus",
+   "category": 8,
+   "priority": "MEDIUM",
+   "rule": "Pindah fokus ke dalam modal saat dibuka, tahan Tab di dalamnya, tutup dengan Escape, dan kembalikan fokus ke pembuka saat ditutup (WAI-ARIA APG).",
+   "status": "conditional",
+   "note": "Berlaku bila ada modal/dialog; v9 tidak punya modal."
+  },
+  {
+   "id": "bottom-nav-limit",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Navigasi bawah maks 5 item; pakai label dengan ikon.",
+   "status": "na",
+   "note": "Situs web satu halaman — tidak ada bottom nav."
+  },
+  {
+   "id": "drawer-usage",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Pakai drawer/sidebar untuk navigasi sekunder, bukan aksi primer.",
+   "status": "na",
+   "note": "Tidak ada drawer di situs ADES."
+  },
+  {
+   "id": "back-behavior",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Navigasi kembali harus bisa diprediksi dan konsisten; pertahankan scroll/state.",
+   "status": "na",
+   "note": "Satu halaman — tidak ada navigasi kembali antar-layar."
+  },
+  {
+   "id": "deep-linking",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Semua layar kunci harus bisa dicapai via deep link/URL untuk dibagikan dan notifikasi.",
+   "status": "na",
+   "note": "Satu halaman — anchor section sudah cukup; tidak ada layar kunci terpisah."
+  },
+  {
+   "id": "tab-bar-ios",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "iOS: pakai Tab Bar bawah untuk navigasi tingkat atas.",
+   "status": "na",
+   "note": "Aturan aplikasi iOS native — bukan web."
+  },
+  {
+   "id": "top-app-bar-android",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Android: pakai Top App Bar dengan ikon navigasi untuk struktur primer.",
+   "status": "na",
+   "note": "Aturan aplikasi Android native — bukan web."
+  },
+  {
+   "id": "nav-label-icon",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Item navigasi harus punya ikon DAN label teks; nav ikon-saja merusak discoverability.",
+   "status": "manual",
+   "note": "Nav ADES hanya teks — nilai manual apakah itu cukup (tanpa ikon, bukan ikon-saja)."
+  },
+  {
+   "id": "nav-state-active",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Lokasi saat ini harus disorot secara visual (warna, bobot, indikator) di navigasi.",
+   "status": "manual",
+   "note": "Satu halaman dengan anchor — nilai manual apakah section aktif ditandai."
+  },
+  {
+   "id": "nav-hierarchy",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Nav primer (tab/bottom bar) vs nav sekunder (drawer/settings) harus terpisah jelas.",
+   "status": "manual",
+   "note": "Satu nav header + link footer — nilai manual pemisahannya."
+  },
+  {
+   "id": "modal-escape",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Modal dan sheet harus menawarkan affordance tutup/dismiss yang jelas; swipe-down untuk dismiss di mobile.",
+   "status": "manual",
+   "note": "Tidak ada modal di v9; accordion FAQ dinilai manual affordance bukanya."
+  },
+  {
+   "id": "search-accessible",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Pencarian harus mudah dicapai (top bar atau tab); sediakan query terbaru/yang disarankan.",
+   "status": "na",
+   "note": "Tidak ada pencarian di situs satu halaman ADES."
+  },
+  {
+   "id": "breadcrumb-web",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Web: pakai breadcrumb untuk hierarki dalam 3+ level sebagai bantuan orientasi.",
+   "status": "na",
+   "note": "Satu halaman — tidak ada hierarki dalam."
+  },
+  {
+   "id": "state-preservation",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Navigasi kembali harus memulihkan posisi scroll, state filter, dan input.",
+   "status": "na",
+   "note": "Satu halaman — tidak ada navigasi antar-layar."
+  },
+  {
+   "id": "gesture-nav-support",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Dukung navigasi gesture sistem (swipe-back iOS, predictive back Android) tanpa konflik.",
+   "status": "na",
+   "note": "Web statis — tidak ada navigasi gesture kustom."
+  },
+  {
+   "id": "tab-badge",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Pakai badge pada item nav dengan hemat untuk menandai belum dibaca/tertunda; bersihkan setelah dikunjungi.",
+   "status": "na",
+   "note": "Tidak ada tab/badge nav di situs ADES."
+  },
+  {
+   "id": "overflow-menu",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Bila aksi melebihi ruang yang ada, pakai menu overflow/more daripada memadatkan.",
+   "status": "na",
+   "note": "Tidak ada menu aksi yang meluber di v9."
+  },
+  {
+   "id": "bottom-nav-top-level",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Bottom nav hanya untuk layar tingkat atas; jangan pernah menyarangkan sub-navigasi di dalamnya.",
+   "status": "na",
+   "note": "Tidak ada bottom nav."
+  },
+  {
+   "id": "adaptive-navigation",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Layar besar (≥1024px) lebih suka sidebar; layar kecil memakai nav bawah/atas.",
+   "status": "manual",
+   "note": "Satu header sticky di semua lebar — nilai manual apakah itu adaptif."
+  },
+  {
+   "id": "back-stack-integrity",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Jangan pernah me-reset navigation stack secara diam-diam atau melompat ke home tanpa diduga.",
+   "status": "na",
+   "note": "Satu halaman — tidak ada stack navigasi."
+  },
+  {
+   "id": "navigation-consistency",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Penempatan navigasi harus tetap sama di semua halaman; jangan berubah per jenis halaman.",
+   "status": "manual",
+   "note": "Satu halaman — nilai konsistensi header vs footer."
+  },
+  {
+   "id": "avoid-mixed-patterns",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Jangan campur Tab + Sidebar + Bottom Nav pada level hierarki yang sama.",
+   "status": "manual",
+   "note": "Satu pola nav — nilai manual apakah ada pola kedua yang tercampur."
+  },
+  {
+   "id": "modal-vs-navigation",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Modal tidak boleh dipakai untuk flow navigasi primer; itu merusak jalur pengguna.",
+   "status": "manual",
+   "note": "Tidak ada modal navigasi di v9."
+  },
+  {
+   "id": "focus-on-route-change",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Setelah transisi halaman, pindah fokus ke region konten utama untuk pengguna screen reader.",
+   "status": "na",
+   "note": "Tidak ada transisi rute (SPA) di situs statis ADES."
+  },
+  {
+   "id": "persistent-nav",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Navigasi inti harus tetap bisa dicapai dari halaman dalam; jangan sembunyikan seluruhnya di sub-flow.",
+   "status": "manual",
+   "note": "Header sticky v9 — nilai manual apakah nav tetap terjangkau."
+  },
+  {
+   "id": "destructive-nav-separation",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Aksi berbahaya (hapus akun, logout) harus dipisah secara visual dan spasial dari item nav normal.",
+   "status": "na",
+   "note": "Tidak ada aksi berbahaya di situs ADES."
+  },
+  {
+   "id": "empty-nav-state",
+   "category": 9,
+   "priority": "HIGH",
+   "rule": "Bila destinasi nav tidak tersedia, jelaskan mengapa, bukan menyembunyikannya diam-diam.",
+   "status": "na",
+   "note": "Tidak ada destinasi nav yang tidak tersedia di v9."
+  },
+  {
+   "id": "chart-type",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Cocokkan jenis chart dengan jenis data (tren → line, perbandingan → bar, proporsi → pie/donut).",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "color-guidance",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Pakai palet warna yang aksesibel; hindari pasangan merah/hijau saja untuk pengguna buta warna.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "data-table",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Sediakan alternatif tabel untuk aksesibilitas; chart saja tidak ramah screen reader.",
+   "status": "manual",
+   "note": "Ledger ADES adalah presentasi data itu sendiri — nilai manual apakah ledger terbaca sebagai data oleh screen reader."
+  },
+  {
+   "id": "pattern-texture",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Lengkapi warna dengan pola, tekstur, atau bentuk agar data bisa dibedakan tanpa warna.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "legend-visible",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Selalu tampilkan legend; posisikan dekat chart, bukan terpisah di bawah fold scroll.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "tooltip-on-interact",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Sediakan tooltip/label data saat hover (Web) atau tap (mobile) yang menampilkan nilai persis.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "axis-labels",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Beri label sumbu dengan satuan dan skala yang terbaca; hindari label terpotong atau miring di mobile.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "responsive-chart",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Chart harus reflow atau menyederhanakan diri di layar kecil (mis. bar horizontal, tick lebih sedikit).",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "empty-data-state",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Tampilkan empty state yang bermakna saat tidak ada data ('No data yet' + panduan), bukan chart kosong.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "loading-chart",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Pakai skeleton atau shimmer placeholder saat data chart dimuat; jangan tampilkan frame sumbu kosong.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "animation-optional",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Animasi entrance chart harus menghormati prefers-reduced-motion; data harus terbaca segera.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "large-dataset",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Untuk 1000+ titik data, agregasi atau sampling; sediakan drill-down daripada me-render semuanya.",
+   "status": "na",
+   "note": "Tidak ada dataset besar di v9."
+  },
+  {
+   "id": "number-formatting",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Pakai format angka, tanggal, dan mata uang yang sadar locale pada sumbu dan label.",
+   "status": "implemented",
+   "check": "X31"
+  },
+  {
+   "id": "touch-target-chart",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Elemen chart interaktif (titik, segmen) harus punya area tap ≥44pt atau membesar saat disentuh.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "no-pie-overuse",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Hindari pie/donut untuk >5 kategori; ganti ke bar chart agar jelas.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "contrast-data",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Garis/batang data vs latar ≥3:1; label teks data ≥4.5:1.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "legend-interactive",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Legend sebaiknya bisa diklik untuk toggle visibilitas seri.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "direct-labeling",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Untuk dataset kecil, beri label nilai langsung pada chart untuk mengurangi gerakan mata.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "tooltip-keyboard",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Konten tooltip harus bisa dicapai keyboard dan tidak hanya mengandalkan hover.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "sortable-table",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Tabel data harus mendukung sorting dengan aria-sort yang menunjukkan state sort saat ini.",
+   "status": "na",
+   "note": "Tidak ada tabel data di v9."
+  },
+  {
+   "id": "axis-readability",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Tick sumbu tidak boleh sesak; jaga spacing terbaca, auto-skip di layar kecil.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "data-density",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Batasi kepadatan informasi per chart untuk menghindari cognitive overload; pisah ke beberapa chart bila perlu.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "trend-emphasis",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Tekankan tren data daripada dekorasi; hindari gradien/shadow berat yang mengaburkan data.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "gridline-subtle",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Grid line harus low-contrast (mis. gray-200) agar tidak bersaing dengan data.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "focusable-elements",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Elemen chart interaktif (titik, batang, slice) harus bisa dinavigasi keyboard.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "screen-reader-summary",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Sediakan ringkasan teks atau aria-label yang menjelaskan insight kunci chart untuk screen reader.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "error-state-chart",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Gagal muat data harus menampilkan pesan error dengan aksi retry, bukan chart rusak/kosong.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "export-option",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Untuk produk data-heavy, tawarkan ekspor CSV/gambar dari data chart.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "drill-down-consistency",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Interaksi drill-down harus menjaga jalur kembali dan breadcrumb hierarki yang jelas.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "time-scale-clarity",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Chart time series harus memberi label granularitas waktu (hari/minggu/bulan) dengan jelas dan mengizinkan pergantian.",
+   "status": "na",
+   "note": "Tidak ada chart di v9."
+  },
+  {
+   "id": "map-attribution",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Jaga atribusi tile dan data peta web (dan logo Mapbox bila memakai tile Mapbox) tetap terlihat saat dimuat; jangan sembunyikan dengan CSS.",
+   "status": "na",
+   "note": "Tidak ada peta di v9."
+  },
+  {
+   "id": "map-text-alternative",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Namai region peta dan tambahkan ringkasan teks plus daftar fitur atau tabel yang mengikuti filter.",
+   "status": "na",
+   "note": "Tidak ada peta di v9."
+  },
+  {
+   "id": "map-keyboard-no-drag",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Arrow key untuk pan, +/- untuk zoom, marker bisa difokus, tombol zoom dan input pencarian/koordinat agar tidak perlu drag.",
+   "status": "na",
+   "note": "Tidak ada peta di v9."
+  },
+  {
+   "id": "map-not-color-alone",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Status dan kategori peta butuh ikon, bentuk, pola, atau label selain hue; pakai skema aman-buta-warna.",
+   "status": "na",
+   "note": "Tidak ada peta di v9."
+  },
+  {
+   "id": "normalized-choropleth",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Fill choropleth menampilkan rate atau densitas, bukan hitungan mentah; tampilkan total dengan simbol proporsional.",
+   "status": "na",
+   "note": "Tidak ada peta di v9."
+  },
+  {
+   "id": "map-color-ramps",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Ramp sekuensial atau uniform secara perseptual, tanpa rainbow; lightness mengikuti basemap; basemap redup, data paling kuat.",
+   "status": "na",
+   "note": "Tidak ada peta di v9."
+  },
+  {
+   "id": "map-popup-text",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Render atribut fitur di popup sebagai teks (setDOMContent/setText), bukan HTML yang diinterpolasi (XSS).",
+   "status": "na",
+   "note": "Tidak ada peta di v9."
+  },
+  {
+   "id": "map-clustering",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Cluster titik padat pada zoom rendah dengan hitungan; sajikan geodata besar sebagai vector tile, bukan GeoJSON raksasa.",
+   "status": "na",
+   "note": "Tidak ada peta di v9."
+  },
+  {
+   "id": "map-reduced-motion",
+   "category": 10,
+   "priority": "LOW",
+   "rule": "Jaga camera flight peta tetap non-esensial dan lewati loop animasi peta kustom saat prefers-reduced-motion.",
+   "status": "na",
+   "note": "Tidak ada peta di v9."
+  }
+ ]
+}

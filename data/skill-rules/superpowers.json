@@ -1,0 +1,76 @@
+{
+  "slug": "superpowers",
+  "repo": "obra/superpowers",
+  "skillPath": "skills/superpowers/using-superpowers/SKILL.md",
+  "upstreamCommit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "license": "MIT",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "4 file SKILL.md (65 + 330 + 120 + 283 baris). Metodologi proses — semua aturan manual. Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-SP-01",
+      "source": {
+        "repo": "obra/superpowers",
+        "rule": "skills/test-driven-development/SKILL.md The Iron Law"
+      },
+      "checkKind": "manual",
+      "appliesTo": "kode baru",
+      "check": "TDD Iron Law: NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST. Cek QA baru harus gagal dulu di output lama. Ditegakkan CR03 (test pendamping) + disiplin fase — bukan vonis halaman.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-SP-02",
+      "source": {
+        "repo": "obra/superpowers",
+        "rule": "skills/verification-before-completion/SKILL.md"
+      },
+      "checkKind": "manual",
+      "appliesTo": "klaim",
+      "check": "Verification-before-completion: klaim tanpa bukti segar = pelanggaran proses.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-SP-03",
+      "source": {
+        "repo": "obra/superpowers",
+        "rule": "skills/writing-plans/SKILL.md (via using-superpowers)"
+      },
+      "checkKind": "manual",
+      "appliesTo": "rencana",
+      "check": "Writing-plans untuk executor buta-konteks: rencana tertulis sebelum eksekusi.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-SP-04",
+      "source": {
+        "repo": "obra/superpowers",
+        "rule": "skills/systematic-debugging/SKILL.md"
+      },
+      "checkKind": "manual",
+      "appliesTo": "debug",
+      "check": "Systematic-debugging: larangan fix tanpa root cause.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-SP-05",
+      "source": {
+        "repo": "obra/superpowers",
+        "rule": "skills/using-superpowers/SKILL.md"
+      },
+      "checkKind": "manual",
+      "appliesTo": "sub-skill",
+      "check": "Subagent-driven development + dispatching parallel agents: kapan memakai tiap sub-skill.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}

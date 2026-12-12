@@ -1,0 +1,206 @@
+{
+  "slug": "unslop",
+  "repo": "heydamir/unslop",
+  "skillPath": "skills/unslop/SKILL.md",
+  "upstreamCommit": "896748a3220f50b16070b065941d9abba9e9b4f3",
+  "license": "CC BY 4.0",
+  "totalRulesUpstream": 9,
+  "totalRulesUpstreamNote": "9 pass (U1-U9) + katalog signs.md + tokens.md. Repo asal TANPA detektor/skor otomatis — semua aturan dioperasionalkan manual oleh agen; ADES menjalankannya sebagai checklist runner.",
+  "rules": [
+    {
+      "id": "SK-UNSL-01",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §1 grid & spacing"
+      },
+      "checkKind": "static",
+      "appliesTo": "spasi",
+      "check": "Grid 4px; padding panel kompak ~16, kartu 20-24, tepi halaman 24-32; baris nav 32-36 gap 2-4; hero 96-128px dari nav ke headline (desktop), 48-64 (mobile).",
+      "checker": "qa-unslop.mjs",
+      "mapsTo": "U1",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UNSL-02",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §2 color"
+      },
+      "checkKind": "static",
+      "appliesTo": "warna",
+      "check": "Satu ramp netral; 3 peran teks saja; 1 aksen kontras >=4.5:1; border hairline = warna teks ramp pada opasitas 6-10%; tanpa gradien antar-hue, gradient text, glow berwarna, blob.",
+      "checker": "qa-unslop.mjs",
+      "mapsTo": "U2",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UNSL-03",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §5 typography"
+      },
+      "checkKind": "static",
+      "appliesTo": "tipografi",
+      "check": "1 keluarga UI + maks 1 partner; bobot 400/500 (600 sesekali); tanpa 700-900 pada heading; sentence case; tracking 0 di bawah 16px, -0.02em >=40px, -0.03em >=56px; hero 56-72 desktop / 36-44 mobile.",
+      "checker": "qa-unslop.mjs",
+      "mapsTo": "U3",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UNSL-04",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §7 detail"
+      },
+      "checkKind": "static",
+      "appliesTo": "radius",
+      "check": "Radius bersarang (inner = outer - padding, min 4); kontrol 8-10, kartu 12-16, panel 14-20.",
+      "checker": "qa-unslop.mjs",
+      "mapsTo": "U4",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UNSL-05",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §9 motion"
+      },
+      "checkKind": "static",
+      "appliesTo": "gerak",
+      "check": "Satu easing cubic-bezier(0.22, 1, 0.36, 1); durasi hover 120-180ms, menu 160-220ms, entrance 300-500ms, stagger 40-60ms maks 6 item; maks 1 entrance saat load; tanpa transition-all, hover:scale, spring bouncy, animate-pulse/ping pada hal yang bukan live.",
+      "checker": "qa-unslop.mjs",
+      "mapsTo": "U5",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UNSL-06",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §6 layout"
+      },
+      "checkKind": "static",
+      "appliesTo": "hero/layout",
+      "check": "Hero terkuat = scene edge-to-edge + headline di ruang kosong + product view naik dari tepi bawah; maks 1 aksi primer + 1 sekunder; teks mobile >=11px; konten fluid cap 1440-1600.",
+      "checker": "qa-unslop.mjs",
+      "mapsTo": "U6",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UNSL-07",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §7 depth"
+      },
+      "checkKind": "manual",
+      "appliesTo": "kedalaman",
+      "check": "Kedalaman maks 3 lapis; depth dari step permukaan + hairline 6-10%, bukan glow/blob. Vonis butuh penilai.",
+      "checker": "qa-unslop.mjs",
+      "mapsTo": "U7",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-UNSL-08",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md Direction + Checklist"
+      },
+      "checkKind": "manual",
+      "appliesTo": "direction",
+      "check": "Direction 5 baris (Product, Character, World, Moments, Signature) ditunjukkan ke user + menunggu jawaban sebelum mengedit. Tes template: ganti nama produk — bila layar tetap cocok, direction gagal.",
+      "checker": "qa-unslop.mjs",
+      "mapsTo": "U8",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-UNSL-09",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md Run it"
+      },
+      "checkKind": "manual",
+      "appliesTo": "proses",
+      "check": "Mode kerja dari audit: banyak tanda di >=3 kelompok = full 9 pass; sedikit tanda = polish mode; tanpa tanda = katakan terus terang + maks 2-3 perbaikan kecil, hanya bila user setuju.",
+      "checker": "qa-unslop.mjs",
+      "mapsTo": "U9",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-UNSL-10",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §4 copy + references/signs.md"
+      },
+      "checkKind": "regex",
+      "appliesTo": "copy",
+      "check": "Tanpa kata hype: supercharge, seamless, unlock, magic, revolutionize, game-changing. BARU di Fase 19.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UNSL-11",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §4 copy + references/signs.md"
+      },
+      "checkKind": "regex",
+      "appliesTo": "headline",
+      "check": "Tanpa headline sapaan (Welcome back, ...!); tanpa tanda seru di teks antarmuka; perubahan selalu berbanding (+12% vs last month). BARU di Fase 19.",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UNSL-12",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §1 spacing + references/signs.md"
+      },
+      "checkKind": "regex",
+      "appliesTo": "spasi",
+      "check": "Tanpa nilai spasi arbitrer (mis. mt-[13px], py-[11px]); spasi kelipatan skala 4px; hal yang sama ukurannya sama. BARU di Fase 19. PENGECUALIAN TERCATAT (Fase 19 resume): .visually-hidden margin:-1px dikecualikan — bagian baku pola clip a11y, TERBUKTI load-bearing (margin:0 menimbulkan 2 MAJOR overlap baru di qa-site v14).",
+      "checker": "qa-skill-rules.mjs",
+      "mapsTo": null,
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UNSL-13",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §3 icons + references/signs.md"
+      },
+      "checkKind": "regex",
+      "appliesTo": "ikon",
+      "check": "Emoji sebagai ikon/dekorasi/label menjadi ikon garis satu set (16/18px, stroke 1.5, warna peran teks) atau dihapus.",
+      "checker": "qa-ux-rules.mjs",
+      "mapsTo": "X10",
+      "machineVerdict": true
+    },
+    {
+      "id": "SK-UNSL-14",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md What good looks like"
+      },
+      "checkKind": "manual",
+      "appliesTo": "aksen",
+      "check": "Satu elemen terang per layar; chrome diam; kekayaan masuk ke konten, bukan ke chrome. Vonis butuh penilai (U2-light MANUAL di qa-unslop.mjs).",
+      "checker": "qa-unslop.mjs",
+      "mapsTo": "U2",
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-UNSL-15",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §2 + references/signs.md Surfaces"
+      },
+      "checkKind": "static",
+      "appliesTo": "permukaan",
+      "check": "Tanpa gradient text di heading/angka/logo; tanpa glow berwarna / blob radial / glass card highlight putih + shadow berwarna.",
+      "checker": "qa-unslop.mjs",
+      "mapsTo": "U2",
+      "machineVerdict": true
+    }
+  ]
+}

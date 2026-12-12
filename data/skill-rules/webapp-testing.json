@@ -1,0 +1,63 @@
+{
+  "slug": "webapp-testing",
+  "repo": "anthropics/skills",
+  "skillPath": "skills/webapp-testing/SKILL.md",
+  "upstreamCommit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "license": "Apache-2.0",
+  "totalRulesUpstream": null,
+  "totalRulesUpstreamNote": "SKILL.md 95 baris; prosedur, bukan tool. Driver yang dieksekusi adalah Playwright. Total dinyatakan null.",
+  "rules": [
+    {
+      "id": "SK-WT-01",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md reconnaissance-then-action"
+      },
+      "checkKind": "manual",
+      "appliesTo": "review browser",
+      "check": "Reconnaissance-then-action: kenali dulu, baru bertindak.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-WT-02",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md networkidle"
+      },
+      "checkKind": "manual",
+      "appliesTo": "review browser",
+      "check": "Wajib tunggu networkidle sebelum inspect DOM.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-WT-03",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md static fast path"
+      },
+      "checkKind": "manual",
+      "appliesTo": "review browser",
+      "check": "Jalur cepat HTML statis bila render tidak dibutuhkan.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    },
+    {
+      "id": "SK-WT-04",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md helper server black box"
+      },
+      "checkKind": "manual",
+      "appliesTo": "review browser",
+      "check": "Helper server sebagai black box.",
+      "checker": null,
+      "mapsTo": null,
+      "machineVerdict": false
+    }
+  ]
+}
