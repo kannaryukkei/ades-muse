@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture bersih D1/D2</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1512; --paper:#F7F2E8; --orange:#F4600C; --steel:#6B5D4F; --white:#FFFFFF;
+  --c-bg:#F7F2E8; --c-text:#1A1512; --c-dark:#1A1512; --c-surface:#2A211A;
+  --c-field:#FFFFFF; --c-muted:#6B5D4F; --c-signal:#F4600C; --c-on-dark:#FFFFFF; --c-on-signal:#1A1512;
+}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;touch-action:manipulation}
+h1{font-size:32px;line-height:1.2;margin:0 0 16px}
+h2{font-size:24px;margin:32px 0 12px}
+p{margin:0 0 16px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);padding:12px 16px;z-index:3}
+.skip-link:focus{left:8px}
+:focus-visible{outline:3px solid var(--c-text);outline-offset:2px}
+header.site{padding:16px 20px;display:flex;gap:16px;z-index:2}
+.hero{padding:32px 20px}
+.cta{display:inline-block;background:var(--c-signal);color:var(--c-on-signal);padding:12px 20px}
+.num{font-feature-settings:"tnum";font-variant-numeric:tabular-nums}
+.foot{background:var(--c-dark);color:var(--c-on-dark);padding:24px 20px}
+.card{background:var(--c-field);color:var(--c-text);padding:16px;margin:0 0 16px}
+.card + .card{margin-top:16px}
+img{max-width:100%}
+@media (min-width:375px){.hero{padding:32px 24px}}
+@media (min-width:768px){.hero{padding:48px 32px}}
+@media (min-width:1024px){.hero{padding:48px 64px}}
+@media (min-width:1440px){.hero{padding:64px 80px}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+a{transition:color 300ms}
+button{transition:background-color 300ms}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#utama">Lewati ke konten utama</a>
+<header class="site"><a href="/">Beranda</a><a class="cta" href="#harga">Lihat harga</a></header>
+<main id="utama">
+<section class="hero">
+<h1>Jasa pembuatan landing page untuk usaha kecil</h1>
+<p>Paket starter <span class="num">Rp1.500.000</span> — satu harga, satu halaman, live dalam seminggu.</p>
+<img src="assets/hero.png" alt="Contoh landing page usaha kecil di desktop" width="1440" height="900" fetchpriority="high">
+<a class="cta" href="#harga">Pesan sekarang</a>
+</section>
+<section class="proof">
+<h2>Bukti yang bisa dicek</h2>
+<p>Semua angka di halaman ini bisa diverifikasi dari sumbernya.</p>
+<div class="card"><h2>Kartu pertama</h2><p>Isi kartu pertama yang berbeda.</p></div>
+<div class="card"><h2>Kartu kedua</h2><p>Isi kartu kedua yang sama sekali lain.</p></div>
+<img src="assets/bukti.png" alt="Tangkapan layar bukti pembayaran" width="800" height="600" loading="lazy">
+</section>
+</main>
+<footer class="foot"><p>Kontak via WhatsApp, setiap hari.</p></footer>
+</body>
+</html>
