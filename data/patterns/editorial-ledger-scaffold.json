@@ -1,0 +1,20 @@
+{
+  "name": "editorial-ledger-scaffold",
+  "what": "A scaffold, not a section: full-bleed alternating dark/paper fields (odd sections on the dark brand field), fluid 1240px wrap (not the uniform 1120px), 88px section rhythm (not 72px), varied section heads (giant numeral / statement / none). The page reads like an editorial ledger, not a SaaS template.",
+  "whenToUse": "When the content is proof-led (numbers, process, price) and the design must stay out of the way: the alternation gives rhythm without cards, marquees, or 3D.",
+  "whenNotToUse": "Do not use when the brand needs a photo-led or monumental hero (use full-bleed-photo / monument-wordmark framings instead); do not apply the alternation globally — it is scoped to this scaffold only (R4: the unscoped version broke Senja/Arunika contrast).",
+  "prevents": "The Roda Pagi form (1120px wrap, 72px rhythm, kicker+sub heads on every section) that every ADES site inherited by default, and scaffold bleed (one site's field rules painting another site's sections dark).",
+  "sourceSite": "Pilot 1 v9 (ADES landing page) — whole page",
+  "sourceUrl": "https://kannaryukkei.github.io/ades-muse/examples/ades-landing-page/ (live after Fase 14 push; local build in repo examples/ades-landing-page/)",
+  "measurements": {
+    "wrapMaxWidthPx": 1240,
+    "sectionPaddingPx": 88,
+    "sections": 12,
+    "status": "VERIFIED — Rendered in Pilot 1 v9 (editorial-ledger), 12 Des 2026 — Playwright/Chromium, build structural 96/96 + validator 259/259, qa-site 0 CRITICAL / 10 MAJOR (Google Fonts tunnel only) / 10 MINOR, qa-commercial 4/4; screenshots workspace/ades-phase14/proof/v9-1440-hero.png, v9-1440-full.png, v9-390-hero.png (binary upload to data/patterns/renders/ pending, user-side)",
+    "verifiedViewport": "1440 + 390 widths, Playwright/Chromium 12 Des 2026"
+  },
+  "renders": {
+    "1440": "workspace/ades-phase14/proof/v9-1440-full.png — captured 12 Des 2026 (Playwright/Chromium, smoke build); binary upload to data/patterns/renders/ pending",
+    "390": "workspace/ades-phase14/proof/v9-390-hero.png — captured 12 Des 2026 (Playwright/Chromium, smoke build); binary upload to data/patterns/renders/ pending"
+  }
+}
