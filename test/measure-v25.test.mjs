@@ -14,7 +14,11 @@
 //   D (qa-site): the WebGL fallback <img> removed — gate (b) must FAIL,
 //      (a) and the scroll pass must still PASS.
 //   E (qa-commercial): data-horizontal added to the WebGL band (1 > cap 0)
-//      — check (19) must FAIL, (17)/(18) must still PASS.
+//      — check (19) used to FAIL, (17)/(18) still PASS. Fase 14 (QA_MAP
+//      §1): (19) motion budget is DELETED — a horizontal section where
+//      the old budget allowed none is form, not a defect — so variant E
+//      now PASSES qa-commercial; the budget is still measured (horizontal
+//      1 against the old cap 0) as a diagnostic record.
 //   F (qa-site): a scroll-triggered tween moves LAYOUT (the pin-wrap's
 //      marginTop 500 -> 0) instead of a transform — the scroll pass CLS
 //      gate must FAIL. Note the scrub itself is NOT the negative control
@@ -255,11 +259,14 @@ test('integration: fixture site PASSES both scripts with --v25', { timeout: 2400
   const comm = runScript('qa-commercial.mjs', dir, ['--v25']);
   assert.equal(comm.status, 0, `qa-commercial --v25 failed:\n${comm.stdout}\n${comm.stderr}`);
   assert.match(comm.stdout, /COMMERCIAL PASS/);
-  assert.match(comm.stdout, /v2\.5 gates: 3\/3 passed/);
+  // Fase 14 (QA_MAP §1): check (19) motion budget is DELETED, so the
+  // v2.5 gates are 2/2, not 3/3 — only the KEEP behaviour checks (17)
+  // scrub and (18) pin remain.
+  assert.match(comm.stdout, /v2\.5 gates: 2\/2 passed/);
   const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
   assert.equal(commercial.schemaVersion, '2.5');
   assert.equal(commercial.v25.active, true);
-  assert.equal(commercial.v25.checks.length, 3);
+  assert.equal(commercial.v25.checks.length, 2);
   assert.ok(commercial.v25.checks.every((c) => c.status === 'pass'));
   const m = commercial.v25.measurements;
   assert.equal(m.scrub.changed, true);
@@ -267,6 +274,8 @@ test('integration: fixture site PASSES both scripts with --v25', { timeout: 2400
   assert.notEqual(m.scrub.after.transform, m.scrub.before.transform);
   assert.equal(m.pin.held, true);
   assert.equal(m.pin.samples.length, 1);
+  // The budget is still measured (as a diagnostic record) even though
+  // the (19) gate is gone.
   assert.deepEqual(m.budget, { pinned: 1, webgl: 1, horizontal: 0, caps: { maxPinnedSections: 1, maxWebGL: 1, maxHorizontalSections: 0 } });
 });
 
@@ -278,7 +287,10 @@ test('integration: variant A FAILS qa-commercial check (17) scrub — and only t
   assert.notEqual(comm.status, 0, 'variant A unexpectedly passed qa-commercial');
   assert.match(out, /FAIL {2}v2\.5 \(17\) scrub actually scrubs/);
   assert.match(out, /PASS {2}v2\.5 \(18\) pin actually pins/);
-  assert.match(out, /PASS {2}v2\.5 \(19\) motion budget/);
+  // Fase 14 (QA_MAP §1): check (19) motion budget is DELETED, so there
+  // is no (19) line at all — the gate count is 1/2, not 1/3.
+  assert.match(out, /v2\.5 gates: 1\/2 passed/);
+  assert.doesNotMatch(out, /v2\.5 \(19\)/);
   const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
   assert.equal(commercial.v25.measurements.scrub.changed, false);
   assert.equal(commercial.v25.measurements.pin.held, true);
@@ -292,7 +304,10 @@ test('integration: variant B FAILS qa-commercial check (18) pin — and only tha
   assert.notEqual(comm.status, 0, 'variant B unexpectedly passed qa-commercial');
   assert.match(out, /FAIL {2}v2\.5 \(18\) pin actually pins/);
   assert.match(out, /PASS {2}v2\.5 \(17\) scrub actually scrubs/);
-  assert.match(out, /PASS {2}v2\.5 \(19\) motion budget/);
+  // Fase 14 (QA_MAP §1): check (19) motion budget is DELETED, so there
+  // is no (19) line at all — the gate count is 1/2, not 1/3.
+  assert.match(out, /v2\.5 gates: 1\/2 passed/);
+  assert.doesNotMatch(out, /v2\.5 \(19\)/);
   const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
   assert.equal(commercial.v25.measurements.pin.held, false);
   assert.equal(commercial.v25.measurements.scrub.changed, true);
@@ -330,16 +345,21 @@ test('integration: variant D FAILS qa-site gate (b) WebGL fallback — (a) and t
   assert.equal(qa.v25.scrollPass.pass, true);
 });
 
-test('integration: variant E FAILS qa-commercial check (19) motion budget — and only that one', { timeout: 180000 }, () => {
+// Fase 14 (QA_MAP §1): check (19) motion budget is DELETED — a
+// horizontal section where the old budget allowed none is form, not a
+// defect. Variant E now PASSES qa-commercial; the budget measurement
+// still records horizontal 1 against the old cap 0 as a diagnostic.
+test('integration: variant E now PASSES qa-commercial — (19) motion budget is DELETED (QA_MAP §1)', { timeout: 180000 }, () => {
   const dir = copyToTemp(fixtureDir);
   makeVariantE(dir);
   const comm = runScript('qa-commercial.mjs', dir, ['--v25']);
   const out = `${comm.stdout}\n${comm.stderr}`;
-  assert.notEqual(comm.status, 0, 'variant E unexpectedly passed qa-commercial');
-  assert.match(out, /FAIL {2}v2\.5 \(19\) motion budget/);
-  assert.match(out, /horizontal 1 <= 0/);
+  assert.equal(comm.status, 0, `variant E unexpectedly failed qa-commercial:\n${out}`);
+  assert.match(out, /COMMERCIAL PASS/);
+  assert.match(out, /v2\.5 gates: 2\/2 passed/);
   assert.match(out, /PASS {2}v2\.5 \(17\) scrub actually scrubs/);
   assert.match(out, /PASS {2}v2\.5 \(18\) pin actually pins/);
+  assert.doesNotMatch(out, /v2\.5 \(19\)/);
   const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
   assert.equal(commercial.v25.measurements.budget.horizontal, 1);
   assert.equal(commercial.v25.measurements.budget.caps.maxHorizontalSections, 0);
