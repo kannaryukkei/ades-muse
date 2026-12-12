@@ -1,0 +1,1193 @@
+{
+  "tool": "Fase 19 ADES — lapis skill",
+  "generatedAt": "2026-12-12T17:31:08.052Z",
+  "generatedBy": "gen.mjs (work-skill/, bukan bagian repo)",
+  "note": "Semua file skill di bawah ini salinan VERBATIM upstream pada komit yang tercatat (sha256 bisa diverifikasi ulang terhadap raw.githubusercontent.com/<repo>/<commit>/<path>), kecuali trailofbits-skills yang sengaja tidak di-vendor verbatim (kebijakan tercatat). File lisensi disimpan verbatim di samping skill-nya; bila upstream tidak punya file lisensi, license.file = null dan caveat dicatat.",
+  "skills": [
+    {
+      "slug": "taste-skill",
+      "name": "taste-skill",
+      "upstream": {
+        "repo": "Leonxlnx/taste-skill",
+        "url": "https://github.com/Leonxlnx/taste-skill",
+        "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+        "commitShort": "952435f6",
+        "version": "2.5.1",
+        "skillPath": "skills/taste-skill/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "Leonxlnx (2026)",
+        "file": "skills/taste-skill/LICENSE"
+      },
+      "attribution": "taste-skill oleh Leonxlnx, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/taste-skill/SKILL.md",
+          "upstreamPath": "skills/taste-skill/SKILL.md",
+          "why": "Instruksi utama: 9 house rules, klasifikasi kind, deal, gate.",
+          "sha256": "0c7a5852a5217be79cab422c6d58329b776f0c25bd6da8a7a01707ce75be6206",
+          "lines": 381,
+          "bytes": 30970
+        },
+        {
+          "path": "skills/taste-skill/references/copy.md",
+          "upstreamPath": "skills/taste-skill/references/copy.md",
+          "why": "Sumber aturan copy (H1 2-8 kata, fakta keras, budget kata, copy-lint).",
+          "sha256": "607520bc4213e06e6635f4fa44915d3fb5482b5b2e3779faa0a5c9d2abcc9e69",
+          "lines": 193,
+          "bytes": 14747
+        },
+        {
+          "path": "skills/taste-skill/references/gate.md",
+          "upstreamPath": "skills/taste-skill/references/gate.md",
+          "why": "Sumber aturan gate beronde, waiver, anti-gaming.",
+          "sha256": "14946f5ad6b4abdf6dad65a693b2eeb98912e8253b9c4f10da0840e4efafc651",
+          "lines": 204,
+          "bytes": 13183
+        },
+        {
+          "path": "skills/taste-skill/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+          "lines": 21,
+          "bytes": 1065
+        }
+      ],
+      "rulesFile": "data/skill-rules/taste-skill.json"
+    },
+    {
+      "slug": "ui-ux-pro-max-skill",
+      "name": "ui-ux-pro-max-skill",
+      "upstream": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "commit": "24355cfcc5296872bd9ebda9fe523f8b92230075",
+        "commitShort": "24355cfc",
+        "version": "2.15.0",
+        "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "Next Level Builder (2024)",
+        "file": "skills/ui-ux-pro-max-skill/LICENSE"
+      },
+      "attribution": "ui-ux-pro-max-skill oleh Next Level Builder, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/ui-ux-pro-max-skill/SKILL.md",
+          "upstreamPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+          "why": "Router + workflow pencarian + generator design system + kontrak query.",
+          "sha256": "e395a1377174ffd6e2aa00a63e7e16df6afe6fcb32c2210bbac2b60117e4e0fd",
+          "lines": 245,
+          "bytes": 18653
+        },
+        {
+          "path": "skills/ui-ux-pro-max-skill/references/quick-reference.md",
+          "upstreamPath": ".claude/skills/ui-ux-pro-max/references/quick-reference.md",
+          "why": "Sumber 141 aturan UX berkode (10 kategori) — sumber utama aturan JSON.",
+          "sha256": "96abf9945ed3f0b14a304d45a4d0a1453cce37f8130977caad0940415167eb3c",
+          "lines": 288,
+          "bytes": 27960
+        },
+        {
+          "path": "skills/ui-ux-pro-max-skill/references/pro-rules.md",
+          "upstreamPath": ".claude/skills/ui-ux-pro-max/references/pro-rules.md",
+          "why": "Aturan pro app mobile/native + Pre-Delivery Checklist.",
+          "sha256": "a70245dd2ddd295d363cb162269aa692fae82ace82f435caf91ef79f5433565f",
+          "lines": 125,
+          "bytes": 11250
+        },
+        {
+          "path": "skills/ui-ux-pro-max-skill/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+          "lines": 21,
+          "bytes": 1075
+        }
+      ],
+      "rulesFile": "data/skill-rules/ui-ux-pro-max-skill.json"
+    },
+    {
+      "slug": "hallmark",
+      "name": "hallmark",
+      "upstream": {
+        "repo": "Nutlope/hallmark",
+        "url": "https://github.com/Nutlope/hallmark",
+        "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+        "commitShort": "04977e15",
+        "version": "2.0.0",
+        "skillPath": "skills/hallmark/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "Hallmark contributors (2026)",
+        "file": "skills/hallmark/LICENSE"
+      },
+      "attribution": "hallmark oleh Nutlope, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/hallmark/SKILL.md",
+          "upstreamPath": "skills/hallmark/SKILL.md",
+          "why": "Alur 8 langkah: Floor 16 aturan, deal tema, build, sweep.",
+          "sha256": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3",
+          "lines": 154,
+          "bytes": 18239
+        },
+        {
+          "path": "skills/hallmark/references/gates.md",
+          "upstreamPath": "skills/hallmark/references/gates.md",
+          "why": "Sumber 88 gate bernomor (Floor/Reflex/Finish/Ledger) + tier + waiver — sumber utama aturan JSON.",
+          "sha256": "63ad234a1acab5e081dfe8ecf2331518a43cbf42760dc5c6ababfb24d7b3e50c",
+          "lines": 243,
+          "bytes": 39061
+        },
+        {
+          "path": "skills/hallmark/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d",
+          "lines": 21,
+          "bytes": 1078
+        }
+      ],
+      "rulesFile": "data/skill-rules/hallmark.json"
+    },
+    {
+      "slug": "unslop",
+      "name": "unslop",
+      "upstream": {
+        "repo": "heydamir/unslop",
+        "url": "https://github.com/heydamir/unslop",
+        "commit": "896748a3220f50b16070b065941d9abba9e9b4f3",
+        "commitShort": "896748a3",
+        "version": null,
+        "skillPath": "skills/unslop/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "CC BY 4.0",
+        "holder": "Damir Sokolovsky (@heydamir)",
+        "file": "skills/unslop/LICENSE"
+      },
+      "attribution": "unslop oleh Damir Sokolovsky (@heydamir), CC BY 4.0 — atribusi wajib bila mengutip/mengadaptasi. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/unslop/SKILL.md",
+          "upstreamPath": "skills/unslop/SKILL.md",
+          "why": "Workflow audit, direction 5 baris, 9 pass perbaikan, checklist. CATATAN: file ini 237 baris pada komit audit — audit Fase 15 menulis ~600 baris, angka itu salah (lihat laporan).",
+          "sha256": "722481fe9782dcfb28f66620a208a105c53c22560d6fc609cdde5dee3f43962d",
+          "lines": 237,
+          "bytes": 32353
+        },
+        {
+          "path": "skills/unslop/references/signs.md",
+          "upstreamPath": "skills/unslop/references/signs.md",
+          "why": "Katalog tanda slop + perbaikan per kelompok — sumber aturan regex JSON.",
+          "sha256": "ed051b2ed17758145ff5563a3b20fbc9203380f882130b1f25bf6c2e22b69120",
+          "lines": 122,
+          "bytes": 8711
+        },
+        {
+          "path": "skills/unslop/references/tokens.md",
+          "upstreamPath": "skills/unslop/references/tokens.md",
+          "why": "Nilai eksak: spasi, ramp netral + hex, aksen, skala tipe, radius, durasi.",
+          "sha256": "97d932a6a8908cd820f6c56479e9dc12a05b2bf5e61c4db069a80cbb4adb30fc",
+          "lines": 139,
+          "bytes": 6782
+        },
+        {
+          "path": "skills/unslop/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi CC BY 4.0 upstream.",
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+          "lines": 396,
+          "bytes": 18657
+        }
+      ],
+      "rulesFile": "data/skill-rules/unslop.json"
+    },
+    {
+      "slug": "web-design-guidelines",
+      "name": "web-design-guidelines",
+      "upstream": {
+        "repo": "vercel-labs/agent-skills",
+        "url": "https://github.com/vercel-labs/agent-skills",
+        "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "commitShort": "18e8440f",
+        "version": "1.1.0",
+        "skillPath": "skills/web-design-guidelines/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT (klaim README saja)",
+        "holder": "Vercel",
+        "file": null
+      },
+      "attribution": "web-design-guidelines oleh Vercel. Lisensi: klaim MIT hanya satu baris di README repo induk; TIDAK ADA file LICENSE di repo (audit Fase 15 §1/§6) — caveat lisensi tercatat; aturan di JSON diparafrasa sebagai cek ADES.",
+      "files": [
+        {
+          "path": "skills/web-design-guidelines/SKILL.md",
+          "upstreamPath": "skills/web-design-guidelines/SKILL.md",
+          "why": "Orkestrator 4 langkah + pin snapshot + SHA-256 command.md (d246b026, terverifikasi cocok).",
+          "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
+          "lines": 51,
+          "bytes": 2077
+        },
+        {
+          "path": "skills/web-design-guidelines/references/command.md",
+          "upstreamPath": "skills/web-design-guidelines/references/command.md",
+          "why": "Seluruh isi aturan: ~104 butir dalam 16 kategori + anti-pattern — sumber utama aturan JSON.",
+          "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
+          "lines": 191,
+          "bytes": 8055
+        }
+      ],
+      "rulesFile": "data/skill-rules/web-design-guidelines.json"
+    },
+    {
+      "slug": "emilkowalski-skills",
+      "name": "emilkowalski-skills",
+      "upstream": {
+        "repo": "emilkowalski/skills",
+        "url": "https://github.com/emilkowalski/skills",
+        "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
+        "commitShort": "8191efe1",
+        "version": null,
+        "skillPath": "skills/emil-design-eng/SKILL.md (skill utama; 21 skill di repo)",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "Emil Kowalski (2026)",
+        "file": "skills/emilkowalski-skills/LICENSE"
+      },
+      "attribution": "emilkowalski-skills oleh Emil Kowalski, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/emilkowalski-skills/emil-design-eng/SKILL.md",
+          "upstreamPath": "skills/emil-design-eng/SKILL.md",
+          "why": "Skill utama: filosofi + framework keputusan animasi + komponen.",
+          "sha256": "890c640904144ceb5ebc6cd6ba82453fb2f35f9df2b3dec14930c42a2f11e4d7",
+          "lines": 674,
+          "bytes": 27822
+        },
+        {
+          "path": "skills/emilkowalski-skills/animate/SKILL.md",
+          "upstreamPath": "skills/animate/SKILL.md",
+          "why": "Membangun satu animasi dari nol: gate frekuensi, tujuan, easing, interupsi.",
+          "sha256": "ed1e7bf7433aa59516eeca9bd76f55fd2feb8ff9c40fcb04ee679a135ba571a6",
+          "lines": 209,
+          "bytes": 12088
+        },
+        {
+          "path": "skills/emilkowalski-skills/review-animations/SKILL.md",
+          "upstreamPath": "skills/review-animations/SKILL.md",
+          "why": "Review ketat animasi yang sudah ada.",
+          "sha256": "2528efb498ee4740a33039c2101b5aa2b800deeb969bf87c28fb20daac062b1a",
+          "lines": 113,
+          "bytes": 8253
+        },
+        {
+          "path": "skills/emilkowalski-skills/review-animations/STANDARDS.md",
+          "upstreamPath": "skills/review-animations/STANDARDS.md",
+          "why": "Tabel nilai acuan (frekuensi/easing/durasi/spring) yang wajib dikutip verbatim — sumber utama aturan JSON.",
+          "sha256": "2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e",
+          "lines": 188,
+          "bytes": 10347
+        },
+        {
+          "path": "skills/emilkowalski-skills/choreograph/SKILL.md",
+          "upstreamPath": "skills/choreograph/SKILL.md",
+          "why": "Koordinasi banyak elemen bergerak: stagger, relasi, interupsi sekuens.",
+          "sha256": "1f8de7bc468529709fee8ff8be25c0228012b4780f332cb04071b44262c7d2f6",
+          "lines": 170,
+          "bytes": 15632
+        },
+        {
+          "path": "skills/emilkowalski-skills/gestures/SKILL.md",
+          "upstreamPath": "skills/gestures/SKILL.md",
+          "why": "Drag/swipe/sheet: fase track 1:1 vs release fisika, dismissal velocity.",
+          "sha256": "a5eed4d371a44e9e1f530dd266d8ba047dafb6f1a5a4b17b1e4bd842a6c5ed9f",
+          "lines": 113,
+          "bytes": 9469
+        },
+        {
+          "path": "skills/emilkowalski-skills/mobile-native/SKILL.md",
+          "upstreamPath": "skills/mobile-native/SKILL.md",
+          "why": "Aturan HP: 100svh/100dvh, font input >=16px, tap lag, hover gate.",
+          "sha256": "a0dd9059ed4a18a3c0cb4f18eb09d0008d184aa30329e4dc7ef17312e04ee860",
+          "lines": 314,
+          "bytes": 16870
+        },
+        {
+          "path": "skills/emilkowalski-skills/fix-layout-shift/SKILL.md",
+          "upstreamPath": "skills/fix-layout-shift/SKILL.md",
+          "why": "Rekam + perbaiki layout shift (img berdimensi, fallback font, skeleton).",
+          "sha256": "c21a7b2edf1628baf16bdb55daee5f170d4d7aae77c82244aa3f04f58fae366c",
+          "lines": 174,
+          "bytes": 14501
+        },
+        {
+          "path": "skills/emilkowalski-skills/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
+          "lines": 21,
+          "bytes": 1070
+        }
+      ],
+      "rulesFile": "data/skill-rules/emilkowalski-skills.json"
+    },
+    {
+      "slug": "frontend-design",
+      "name": "frontend-design",
+      "upstream": {
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "commitShort": "c82f95bc",
+        "version": null,
+        "skillPath": "skills/frontend-design/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "holder": "Anthropic",
+        "file": "skills/frontend-design/LICENSE.txt"
+      },
+      "attribution": "frontend-design oleh Anthropic, Apache License 2.0. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/frontend-design/SKILL.md",
+          "upstreamPath": "skills/frontend-design/SKILL.md",
+          "why": "Seluruh isi skill (71 baris): persona, prinsip, proses dua-pass, kalibrasi anti-default 5 klaster, copywriting.",
+          "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+          "lines": 71,
+          "bytes": 9390
+        },
+        {
+          "path": "skills/frontend-design/LICENSE.txt",
+          "upstreamPath": "skills/frontend-design/LICENSE.txt",
+          "why": "Teks lengkap Apache License 2.0 upstream.",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "lines": 177,
+          "bytes": 10174
+        }
+      ],
+      "rulesFile": "data/skill-rules/frontend-design.json"
+    },
+    {
+      "slug": "impeccable",
+      "name": "impeccable",
+      "upstream": {
+        "repo": "pbakaus/impeccable",
+        "url": "https://github.com/pbakaus/impeccable",
+        "commit": "66b4191885c0b9bbda07247e85fc13d55e624470",
+        "commitShort": "66b41918",
+        "version": null,
+        "skillPath": "skill/SKILL.src.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "holder": "pbakaus",
+        "file": "skills/impeccable/LICENSE"
+      },
+      "attribution": "impeccable oleh pbakaus, Apache License 2.0. File SKILL.md di ADES adalah salinan verbatim upstream skill/SKILL.src.md (nama dipertahankan di manifest agar jejak upstream tidak hilang).",
+      "files": [
+        {
+          "path": "skills/impeccable/SKILL.md",
+          "upstreamPath": "skill/SKILL.src.md",
+          "why": "Pintu masuk skill (70 baris): prinsip inti, mode, 25 command, routing, The brief wins.",
+          "sha256": "bfb2bc885b3a882fe637cea2acb3cfc1ab2303ddee2fddea2a528ef21e10c3a7",
+          "lines": 70,
+          "bytes": 8165
+        },
+        {
+          "path": "skills/impeccable/reference/critique-rubric.md",
+          "upstreamPath": "skill/reference/critique-rubric.md",
+          "why": "Skor Nielsen 10 heuristik 0-4 + band, cognitive load 8 item, 5 persona + red flag.",
+          "sha256": "ba070404e3f61c62b40c25a5d096b803825408de12a0fbb559b1587c89692866",
+          "lines": 496,
+          "bytes": 19937
+        },
+        {
+          "path": "skills/impeccable/reference/craft-floor.md",
+          "upstreamPath": "skill/reference/craft-floor.md",
+          "why": "Daftar Verify + Refuse (kontras, measure, kicker, gradient text, nested cards) — sumber aturan detektor JSON.",
+          "sha256": "8f184179717245090e3176177011be0c43c51d0c1dae89e1b3bc1805e3e17216",
+          "lines": 53,
+          "bytes": 6481
+        },
+        {
+          "path": "skills/impeccable/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks Apache License 2.0 upstream.",
+          "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+          "lines": 191,
+          "bytes": 10766
+        }
+      ],
+      "rulesFile": "data/skill-rules/impeccable.json",
+      "notes": "Daftar 62 id rule detektor TIDAK ada di file-file di atas (hidup di registry Rust crates/foundation/src/); JSON mengutipnya lewat audit Fase 15 (audit/impeccable.md) yang menghitung 62 id dari registry itu. Binary Rust TIDAK di-vendor."
+    },
+    {
+      "slug": "cc-polymath",
+      "name": "cc-polymath (anti-slop saja)",
+      "upstream": {
+        "repo": "rand/cc-polymath",
+        "url": "https://github.com/rand/cc-polymath",
+        "commit": "baa2df114416570f5e0e2961143d20e3716a2fc8",
+        "commitShort": "baa2df11",
+        "version": null,
+        "skillPath": "skills/anti-slop/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "rand (2025)",
+        "file": "skills/cc-polymath/LICENSE"
+      },
+      "attribution": "cc-polymath (bagian anti-slop) oleh rand, MIT. File di bawah ini salinan verbatim dari komit di atas. Yang diaudit Fase 15 HANYA skills/anti-slop/ — bagian lain repo (2.163 file) TIDAK diaudit.",
+      "files": [
+        {
+          "path": "skills/cc-polymath/SKILL.md",
+          "upstreamPath": "skills/anti-slop/SKILL.md",
+          "why": "Definisi slop, workflow detect lalu clean, target prioritas, 4 skenario, batasan.",
+          "sha256": "0eb7a7e70e625d42c91bc8fe10e3fbcbf0afd1f6443cc80dca22a224d570c761",
+          "lines": 418,
+          "bytes": 11788
+        },
+        {
+          "path": "skills/cc-polymath/references/text-patterns.md",
+          "upstreamPath": "skills/anti-slop/references/text-patterns.md",
+          "why": "Katalog pola slop bahasa (5 kategori regex + ambang skor) — sumber aturan regex JSON.",
+          "sha256": "2b4a9d9852a586a129bc8576b61b3ed3b68270fd513b0b1bd6df529566e8f251",
+          "lines": 202,
+          "bytes": 5591
+        },
+        {
+          "path": "skills/cc-polymath/references/design-patterns.md",
+          "upstreamPath": "skills/anti-slop/references/design-patterns.md",
+          "why": "Pola slop desain (gradien generik, palet, tipografi, layout template, animasi).",
+          "sha256": "5fd3f1dde49d4edc60ed8dfb1d9b2ba8555c0392dc0a66afc0544b3cecab9609",
+          "lines": 342,
+          "bytes": 10036
+        },
+        {
+          "path": "skills/cc-polymath/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "201b08c9c696ac0df218d4971b6e2457796975e4086cd10770ba43eca9709429",
+          "lines": 21,
+          "bytes": 1061
+        }
+      ],
+      "rulesFile": "data/skill-rules/cc-polymath.json",
+      "notes": "Detektor hanya Inggris (skor 0/100 false negative total atas copy Indonesia v9, Fase 15); aturan SK-CCP-* membawa caveat itu dan TIDAK boleh jadi vonis atas copy Indonesia."
+    },
+    {
+      "slug": "copywriting",
+      "name": "copywriting",
+      "upstream": {
+        "repo": "coreyhaines31/marketingskills",
+        "url": "https://github.com/coreyhaines31/marketingskills",
+        "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "commitShort": "64d38bd2",
+        "version": "2.4.1",
+        "skillPath": "skills/copywriting/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "marketingskills",
+        "file": "skills/copywriting/LICENSE"
+      },
+      "attribution": "copywriting dari coreyhaines31/marketingskills, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/copywriting/SKILL.md",
+          "upstreamPath": "skills/copywriting/SKILL.md",
+          "why": "Protokol copy: diagnose A/B/C, decompose-and-lock, three-question gate, formula headline/CTA.",
+          "sha256": "209ca5af0bd4ee9564167ceb2d7e30f7a04da9da5a95c6f533a664469475a3c1",
+          "lines": 380,
+          "bytes": 18615
+        },
+        {
+          "path": "skills/copywriting/references/ai-tells.md",
+          "upstreamPath": "skills/copywriting/references/ai-tells.md",
+          "why": "Daftar banned AI-tells + self-check — sumber aturan CP01/SK-COPY-05.",
+          "sha256": "42b841f27084ffcb6bcb770e4a2d5efd614fe7987842725404d10fcbbceea903",
+          "lines": 310,
+          "bytes": 21032
+        },
+        {
+          "path": "skills/copywriting/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT repo induk (dipakai bersama seo-audit, ai-seo, content-strategy).",
+          "sha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+          "lines": 21,
+          "bytes": 1069
+        }
+      ],
+      "rulesFile": "data/skill-rules/copywriting.json"
+    },
+    {
+      "slug": "seo-audit",
+      "name": "seo-audit",
+      "upstream": {
+        "repo": "coreyhaines31/marketingskills",
+        "url": "https://github.com/coreyhaines31/marketingskills",
+        "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "commitShort": "64d38bd2",
+        "version": "2.3.1",
+        "skillPath": "skills/seo-audit/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "marketingskills",
+        "file": "skills/copywriting/LICENSE"
+      },
+      "attribution": "seo-audit dari coreyhaines31/marketingskills, MIT. File lisensi dipakai bersama: skills/copywriting/LICENSE.",
+      "files": [
+        {
+          "path": "skills/seo-audit/SKILL.md",
+          "upstreamPath": "skills/seo-audit/SKILL.md",
+          "why": "Ambang on-page berangka + CWV + peringatan schema harus dari DOM render.",
+          "sha256": "050b9f238dc28061f76dc6645cd43b628f3adbc9de53983d6cc1d55a9692fcde",
+          "lines": 219,
+          "bytes": 13012
+        }
+      ],
+      "rulesFile": "data/skill-rules/seo-audit.json"
+    },
+    {
+      "slug": "ai-seo",
+      "name": "ai-seo",
+      "upstream": {
+        "repo": "coreyhaines31/marketingskills",
+        "url": "https://github.com/coreyhaines31/marketingskills",
+        "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "commitShort": "64d38bd2",
+        "version": null,
+        "skillPath": "skills/ai-seo/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "marketingskills",
+        "file": "skills/copywriting/LICENSE"
+      },
+      "attribution": "ai-seo dari coreyhaines31/marketingskills, MIT. File lisensi dipakai bersama: skills/copywriting/LICENSE.",
+      "files": [
+        {
+          "path": "skills/ai-seo/SKILL.md",
+          "upstreamPath": "skills/ai-seo/SKILL.md",
+          "why": "Optimasi AI search: tabel extractability, bot-access check, Pillar 1 (passage 40-60 kata). Status ANTRE Fase 15 — tetap cadangan seo-audit.",
+          "sha256": "7349f8b38c0b49b10e104b215b08c257ab225ca45c144feb8da6bb9ccb57961c",
+          "lines": 442,
+          "bytes": 34688
+        }
+      ],
+      "rulesFile": "data/skill-rules/ai-seo.json"
+    },
+    {
+      "slug": "content-strategy",
+      "name": "content-strategy",
+      "upstream": {
+        "repo": "coreyhaines31/marketingskills",
+        "url": "https://github.com/coreyhaines31/marketingskills",
+        "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+        "commitShort": "64d38bd2",
+        "version": null,
+        "skillPath": "skills/content-strategy/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "marketingskills",
+        "file": "skills/copywriting/LICENSE"
+      },
+      "attribution": "content-strategy dari coreyhaines31/marketingskills, MIT. File lisensi dipakai bersama: skills/copywriting/LICENSE.",
+      "files": [
+        {
+          "path": "skills/content-strategy/SKILL.md",
+          "upstreamPath": "skills/content-strategy/SKILL.md",
+          "why": "Pilar topik + kalender + prioritisasi. Status ANTRE — audit mendalam belum dilakukan; tidak ada aturan eksekusi terverifikasi (kekurangan jujur).",
+          "sha256": "475d3c462eaa7475cba34da991f0ecd4596abb2502309c385cd5fd5deb3ba0c9",
+          "lines": 444,
+          "bytes": 19040
+        }
+      ],
+      "rulesFile": "data/skill-rules/content-strategy.json"
+    },
+    {
+      "slug": "code-review-and-quality",
+      "name": "code-review-and-quality",
+      "upstream": {
+        "repo": "addyosmani/agent-skills",
+        "url": "https://github.com/addyosmani/agent-skills",
+        "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+        "commitShort": "57d90c8b",
+        "version": null,
+        "skillPath": "skills/code-review-and-quality/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "addyosmani/agent-skills",
+        "file": "skills/code-review-and-quality/LICENSE"
+      },
+      "attribution": "code-review-and-quality dari addyosmani/agent-skills, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/code-review-and-quality/SKILL.md",
+          "upstreamPath": "skills/code-review-and-quality/SKILL.md",
+          "why": "Review 5 sumbu + label severitas, ambang change 100/300/1000 baris, uji mutasi, disiplin dependensi, OWASP Top 10:2025.",
+          "sha256": "56a436f56ccc9863081f57ea779f7a8c5b043eab13c3031240d23582d849313d",
+          "lines": 403,
+          "bytes": 21762
+        },
+        {
+          "path": "skills/code-review-and-quality/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT repo induk (dipakai bersama security-and-hardening).",
+          "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+          "lines": 21,
+          "bytes": 1068
+        }
+      ],
+      "rulesFile": "data/skill-rules/code-review-and-quality.json",
+      "notes": "Uji mutasi (audit §C3) TIDAK terimplementasi di scripts/code-review-gate.mjs — yang jalan adalah CR03 test pendamping; mutasi dicatat manual (SK-CR-07)."
+    },
+    {
+      "slug": "security-and-hardening",
+      "name": "security-and-hardening",
+      "upstream": {
+        "repo": "addyosmani/agent-skills",
+        "url": "https://github.com/addyosmani/agent-skills",
+        "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+        "commitShort": "57d90c8b",
+        "version": null,
+        "skillPath": "skills/security-and-hardening/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "addyosmani/agent-skills",
+        "file": "skills/code-review-and-quality/LICENSE"
+      },
+      "attribution": "security-and-hardening dari addyosmani/agent-skills, MIT. File lisensi dipakai bersama: skills/code-review-and-quality/LICENSE.",
+      "files": [
+        {
+          "path": "skills/security-and-hardening/SKILL.md",
+          "upstreamPath": "skills/security-and-hardening/SKILL.md",
+          "why": "Peta trust boundary + STRIDE per boundary; kontrol tiga tier; header keamanan; checklist sign-off.",
+          "sha256": "61eb8050566ffab5ab0f891c247cacae615f685b83f0d9e02283561761ea692b",
+          "lines": 216,
+          "bytes": 17595
+        }
+      ],
+      "rulesFile": "data/skill-rules/security-and-hardening.json",
+      "notes": "Hanya subset situs statis yang diadopsi (output encoding + header + audit dependensi); STRIDE penuh DITOLAK sebagai cek wajib halaman statis (putusan Fase 15)."
+    },
+    {
+      "slug": "cloudflare-security-audit-skill",
+      "name": "cloudflare-security-audit-skill",
+      "upstream": {
+        "repo": "cloudflare/security-audit-skill",
+        "url": "https://github.com/cloudflare/security-audit-skill",
+        "commit": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+        "commitShort": "b76cf16b",
+        "version": null,
+        "skillPath": "skills/security-audit/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "Cloudflare",
+        "file": "skills/cloudflare-security-audit-skill/LICENSE"
+      },
+      "attribution": "cloudflare-security-audit-skill oleh Cloudflare, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/cloudflare-security-audit-skill/SKILL.md",
+          "upstreamPath": "skills/security-audit/SKILL.md",
+          "why": "Kontrak temuan, verdict tiga-keadaan, diff-review mode, second check, variant search, OSV gate.",
+          "sha256": "84a0ca736d4079141e148b9b5710b84f72b3c7c8428f279d8602b045bfd08ffc",
+          "lines": 278,
+          "bytes": 37237
+        },
+        {
+          "path": "skills/cloudflare-security-audit-skill/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "e598e694aa506650c7192d5ea3be0e50aca0d356ea00551c53429f0b01eb6391",
+          "lines": 21,
+          "bytes": 1078
+        }
+      ],
+      "rulesFile": "data/skill-rules/cloudflare-security-audit-skill.json"
+    },
+    {
+      "slug": "trailofbits-skills",
+      "name": "trailofbits-skills",
+      "upstream": {
+        "repo": "trailofbits/skills",
+        "url": "https://github.com/trailofbits/skills",
+        "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+        "commitShort": "c8b88217",
+        "version": null,
+        "skillPath": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "CC BY-SA 4.0",
+        "holder": "Trail of Bits",
+        "file": "skills/trailofbits-skills/LICENSE"
+      },
+      "attribution": "trailofbits-skills oleh Trail of Bits, CC BY-SA 4.0 — atribusi wajib. SESUAI kebijakan tercatat ADES (orchestration.md §1.3 G4: jangan salin verbatim), file SKILL.md TIDAK di-vendor; yang diadopsi adalah aturan JSON parafrasa + pemetaan ke SC01.",
+      "files": [
+        {
+          "path": "skills/trailofbits-skills/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi CC BY-SA 4.0 upstream (427 baris). File SKILL.md sengaja TIDAK disimpan — lihat atribusi.",
+          "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+          "lines": 427,
+          "bytes": 20131
+        }
+      ],
+      "rulesFile": "data/skill-rules/trailofbits-skills.json",
+      "notes": "Satu-satunya skill dari 27 yang file SKILL.md-nya tidak di-vendor verbatim (kebijakan tercatat, bukan keterbatasan teknis)."
+    },
+    {
+      "slug": "superpowers",
+      "name": "superpowers",
+      "upstream": {
+        "repo": "obra/superpowers",
+        "url": "https://github.com/obra/superpowers",
+        "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "commitShort": "522986da",
+        "version": null,
+        "skillPath": "skills/using-superpowers/SKILL.md (+ 3 sub-skill di bawah)",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "obra",
+        "file": "skills/superpowers/LICENSE"
+      },
+      "attribution": "superpowers oleh obra, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/superpowers/using-superpowers/SKILL.md",
+          "upstreamPath": "skills/using-superpowers/SKILL.md",
+          "why": "Pintu masuk: kapan memakai tiap sub-skill.",
+          "sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba",
+          "lines": 65,
+          "bytes": 3192
+        },
+        {
+          "path": "skills/superpowers/test-driven-development/SKILL.md",
+          "upstreamPath": "skills/test-driven-development/SKILL.md",
+          "why": "TDD Iron Law: NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST.",
+          "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+          "lines": 330,
+          "bytes": 9578
+        },
+        {
+          "path": "skills/superpowers/verification-before-completion/SKILL.md",
+          "upstreamPath": "skills/verification-before-completion/SKILL.md",
+          "why": "Klaim tanpa bukti segar = pelanggaran proses.",
+          "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "lines": 120,
+          "bytes": 3646
+        },
+        {
+          "path": "skills/superpowers/systematic-debugging/SKILL.md",
+          "upstreamPath": "skills/systematic-debugging/SKILL.md",
+          "why": "Larangan fix tanpa root cause.",
+          "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+          "lines": 283,
+          "bytes": 9536
+        },
+        {
+          "path": "skills/superpowers/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+          "lines": 21,
+          "bytes": 1070
+        }
+      ],
+      "rulesFile": "data/skill-rules/superpowers.json"
+    },
+    {
+      "slug": "ponytail",
+      "name": "ponytail",
+      "upstream": {
+        "repo": "DietrichGebert/ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+        "commitShort": "4b36f09c",
+        "version": null,
+        "skillPath": "skills/ponytail/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "DietrichGebert",
+        "file": "skills/ponytail/LICENSE"
+      },
+      "attribution": "ponytail oleh DietrichGebert, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/ponytail/SKILL.md",
+          "upstreamPath": "skills/ponytail/SKILL.md",
+          "why": "Ladder 7 rung sebelum kode/komponen/pola baru; smallest complete change; reuse-first.",
+          "sha256": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509",
+          "lines": 52,
+          "bytes": 3496
+        },
+        {
+          "path": "skills/ponytail/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
+          "lines": 21,
+          "bytes": 1071
+        }
+      ],
+      "rulesFile": "data/skill-rules/ponytail.json",
+      "notes": "Klaim benchmark -53% code TIDAK dipakai (putusan Fase 15)."
+    },
+    {
+      "slug": "skill-creator",
+      "name": "skill-creator",
+      "upstream": {
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "commitShort": "c82f95bc",
+        "version": null,
+        "skillPath": "skills/skill-creator/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "holder": "Anthropic",
+        "file": "skills/skill-creator/LICENSE.txt"
+      },
+      "attribution": "skill-creator oleh Anthropic, Apache License 2.0. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/skill-creator/SKILL.md",
+          "upstreamPath": "skills/skill-creator/SKILL.md",
+          "why": "Meta pengembangan ADES: progressive disclosure 3 level, eval loop with-skill vs baseline, description optimization.",
+          "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+          "lines": 485,
+          "bytes": 33168
+        },
+        {
+          "path": "skills/skill-creator/LICENSE.txt",
+          "upstreamPath": "skills/skill-creator/LICENSE.txt",
+          "why": "Teks Apache License 2.0 per-skill upstream (repo induk tanpa LICENSE root).",
+          "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+          "lines": 202,
+          "bytes": 11345
+        }
+      ],
+      "rulesFile": "data/skill-rules/skill-creator.json"
+    },
+    {
+      "slug": "webapp-testing",
+      "name": "webapp-testing",
+      "upstream": {
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "commitShort": "c82f95bc",
+        "version": null,
+        "skillPath": "skills/webapp-testing/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "holder": "Anthropic",
+        "file": "skills/webapp-testing/LICENSE.txt"
+      },
+      "attribution": "webapp-testing oleh Anthropic, Apache License 2.0. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/webapp-testing/SKILL.md",
+          "upstreamPath": "skills/webapp-testing/SKILL.md",
+          "why": "Metode review browser: reconnaissance-then-action, wajib networkidle, jalur cepat HTML statis, helper server black box.",
+          "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+          "lines": 96,
+          "bytes": 3913
+        },
+        {
+          "path": "skills/webapp-testing/LICENSE.txt",
+          "upstreamPath": "skills/webapp-testing/LICENSE.txt",
+          "why": "Teks Apache License 2.0 per-skill upstream.",
+          "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+          "lines": 202,
+          "bytes": 11345
+        }
+      ],
+      "rulesFile": "data/skill-rules/webapp-testing.json"
+    },
+    {
+      "slug": "canvas-design",
+      "name": "canvas-design",
+      "upstream": {
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "commitShort": "c82f95bc",
+        "version": null,
+        "skillPath": "skills/canvas-design/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "holder": "Anthropic",
+        "file": "skills/canvas-design/LICENSE.txt"
+      },
+      "attribution": "canvas-design oleh Anthropic, Apache License 2.0. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/canvas-design/SKILL.md",
+          "upstreamPath": "skills/canvas-design/SKILL.md",
+          "why": "Metode arah visual philosophy-first (PLANNED di Fase 15; ANTRE). Output PNG/PDF, bukan HTML.",
+          "sha256": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+          "lines": 130,
+          "bytes": 11939
+        },
+        {
+          "path": "skills/canvas-design/LICENSE.txt",
+          "upstreamPath": "skills/canvas-design/LICENSE.txt",
+          "why": "Teks Apache License 2.0 per-skill upstream.",
+          "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+          "lines": 202,
+          "bytes": 11345
+        }
+      ],
+      "rulesFile": "data/skill-rules/canvas-design.json"
+    },
+    {
+      "slug": "pdf",
+      "name": "pdf",
+      "upstream": {
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills",
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "commitShort": "c82f95bc",
+        "version": null,
+        "skillPath": "skills/pdf/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "Apache-2.0",
+        "holder": "Anthropic",
+        "file": "skills/pdf/LICENSE.txt"
+      },
+      "attribution": "pdf oleh Anthropic, Apache License 2.0. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/pdf/SKILL.md",
+          "upstreamPath": "skills/pdf/SKILL.md",
+          "why": "Utilitas intake brief: ekstrak teks/tabel PDF, OCR, gabung/pisah.",
+          "sha256": "d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee",
+          "lines": 314,
+          "bytes": 8058
+        },
+        {
+          "path": "skills/pdf/LICENSE.txt",
+          "upstreamPath": "skills/pdf/LICENSE.txt",
+          "why": "Teks Apache License 2.0 per-skill upstream.",
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "lines": 202,
+          "bytes": 11357
+        }
+      ],
+      "rulesFile": "data/skill-rules/pdf.json"
+    },
+    {
+      "slug": "grill-me",
+      "name": "grill-me",
+      "upstream": {
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills",
+        "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+        "commitShort": "8497ce43",
+        "version": null,
+        "skillPath": "skills/productivity/grill-me/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "mattpocock",
+        "file": "skills/grill-me/LICENSE"
+      },
+      "attribution": "grill-me oleh mattpocock, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/grill-me/SKILL.md",
+          "upstreamPath": "skills/productivity/grill-me/SKILL.md",
+          "why": "Pointer skill (7 baris): memanggil Skill tool dengan grilling. Substansi prosedur ada di file pendamping grilling-SKILL.md.",
+          "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+          "lines": 7,
+          "bytes": 157
+        },
+        {
+          "path": "skills/grill-me/grilling-SKILL.md",
+          "upstreamPath": "skills/productivity/grilling/SKILL.md",
+          "why": "Skill pendamping yang memuat prosedur grilling (ronde = frontier, deteksi ungrillable, I don't know jawaban sah). Disimpan dengan nama yang menjaga jejak upstream.",
+          "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
+          "lines": 30,
+          "bytes": 1921
+        },
+        {
+          "path": "skills/grill-me/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+          "lines": 21,
+          "bytes": 1068
+        }
+      ],
+      "rulesFile": "data/skill-rules/grill-me.json"
+    },
+    {
+      "slug": "find-skills",
+      "name": "find-skills",
+      "upstream": {
+        "repo": "vercel-labs/skills",
+        "url": "https://github.com/vercel-labs/skills",
+        "commit": "d6a9216cb6f70efaec9906aa923dd4a3d4b1f5a3",
+        "commitShort": "d6a9216c",
+        "version": null,
+        "skillPath": "skills/find-skills/SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "Vercel",
+        "file": "skills/find-skills/LICENSE"
+      },
+      "attribution": "find-skills dari vercel-labs/skills, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/find-skills/SKILL.md",
+          "upstreamPath": "skills/find-skills/SKILL.md",
+          "why": "Prosedur intake registry: cek leaderboard skills.sh, npx skills find/add, verifikasi kualitas sebelum merekomendasikan.",
+          "sha256": "c00eeea0e13e74fe4a9d84ba0a8542205a1b736d65f13134fe1a6647eb14976f",
+          "lines": 141,
+          "bytes": 5472
+        },
+        {
+          "path": "skills/find-skills/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca",
+          "lines": 21,
+          "bytes": 1069
+        }
+      ],
+      "rulesFile": "data/skill-rules/find-skills.json"
+    },
+    {
+      "slug": "design-md",
+      "name": "design-md",
+      "upstream": {
+        "repo": "arumwu/design-md-skill",
+        "url": "https://github.com/arumwu/design-md-skill",
+        "commit": "a2c267673ec9dc166a8b769f3dae391f8640894f",
+        "commitShort": "a2c26767",
+        "version": null,
+        "skillPath": "SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "arumwu",
+        "file": "skills/design-md/LICENSE"
+      },
+      "attribution": "design-md oleh arumwu, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/design-md/SKILL.md",
+          "upstreamPath": "SKILL.md",
+          "why": "Skill indeks sistem desain brand (format DESIGN.md: token + Do/Don't + Known Gaps). Status ANTRE Fase 15 (pending verifikasi upstream) — file skill-nya kini terverifikasi ada.",
+          "sha256": "ae575489b9a3581867639d6b6a74faf52799b004063e0ff395504a9dccdba0e7",
+          "lines": 168,
+          "bytes": 11972
+        },
+        {
+          "path": "skills/design-md/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "a8944aafea08faa27057c482b7237af4d1d1cd56bbf9e1975add50e0006af800",
+          "lines": 21,
+          "bytes": 1063
+        }
+      ],
+      "rulesFile": "data/skill-rules/design-md.json"
+    },
+    {
+      "slug": "gstack",
+      "name": "gstack",
+      "upstream": {
+        "repo": "garrytan/gstack",
+        "url": "https://github.com/garrytan/gstack",
+        "commit": "04fe900d96099ed9b5c499d22cf945ba72ff229b",
+        "commitShort": "04fe900d",
+        "version": null,
+        "skillPath": "SKILL.md",
+        "fetchedAt": "2026-12-13"
+      },
+      "license": {
+        "id": "MIT",
+        "holder": "garrytan",
+        "file": "skills/gstack/LICENSE"
+      },
+      "attribution": "gstack oleh garrytan, MIT. File di bawah ini salinan verbatim dari komit di atas.",
+      "files": [
+        {
+          "path": "skills/gstack/SKILL.md",
+          "upstreamPath": "SKILL.md",
+          "why": "Pintu masuk gstack: review adversarial + ship hanya dengan bukti terlampir. Tooling-nya TIDAK diadopsi (setup berat).",
+          "sha256": "c26acb34343652f411cc0b0ea9641f70b963f765e9f1459ad4a2cef08f5ba5fa",
+          "lines": 194,
+          "bytes": 15954
+        },
+        {
+          "path": "skills/gstack/design-review/SKILL.md",
+          "upstreamPath": "design-review/SKILL.md",
+          "why": "Prosedur design review gstack (1.057 baris) — referensi prosedur review Step 6.",
+          "sha256": "a56627bdd6e77c29667727cd9fa99e65466cbadb2987a3fdcd98fa5c330be9b8",
+          "lines": 1057,
+          "bytes": 77950
+        },
+        {
+          "path": "skills/gstack/LICENSE",
+          "upstreamPath": "LICENSE",
+          "why": "Teks lisensi MIT upstream.",
+          "sha256": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c",
+          "lines": 21,
+          "bytes": 1066
+        }
+      ],
+      "rulesFile": "data/skill-rules/gstack.json",
+      "notes": "Klaim efikasi 78,9% self-reported (Fase 15); setup berat (Git+Bun+build browser) — hanya POLA yang diadopsi, bukan tooling."
+    }
+  ]
+}
