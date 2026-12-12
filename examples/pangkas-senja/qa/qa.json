@@ -1,0 +1,5830 @@
+{
+  "site": "/home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja",
+  "date": "2026-12-12T02:24:45.524Z",
+  "rendered": true,
+  "widths": {
+    "320": {
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "section",
+          "text": "Foto ilustrasi berlisensi — bukan foto Pangkas Senja. PANGKAS SE",
+          "right": 320,
+          "scrollWidth": 556,
+          "clientWidth": 320
+        },
+        {
+          "element": "div",
+          "text": "PANGKAS SENJA — PRAWIROTAMAN, YOGYAKARTA PANGKAS SENJA, BARBERSH",
+          "right": 320,
+          "scrollWidth": 556,
+          "clientWidth": 320
+        },
+        {
+          "element": "p",
+          "text": "SENJA",
+          "right": 320,
+          "scrollWidth": 556,
+          "clientWidth": 320
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "PANGKAS SENJA, BARBERSHOP DI PRAWIROTAMAN, YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 3043,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "PANGKAS SENJA,",
+          "right": 21,
+          "scrollWidth": 1476,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "BARBERSHOP DI PRAWIROTAMAN,",
+          "right": 21,
+          "scrollWidth": 3043,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 1197,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "failedRequests": [
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+      ],
+      "externalRequests": []
+    },
+    "360": {
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "section",
+          "text": "Foto ilustrasi berlisensi — bukan foto Pangkas Senja. PANGKAS SE",
+          "right": 360,
+          "scrollWidth": 556,
+          "clientWidth": 360
+        },
+        {
+          "element": "div",
+          "text": "PANGKAS SENJA — PRAWIROTAMAN, YOGYAKARTA PANGKAS SENJA, BARBERSH",
+          "right": 360,
+          "scrollWidth": 556,
+          "clientWidth": 360
+        },
+        {
+          "element": "p",
+          "text": "SENJA",
+          "right": 360,
+          "scrollWidth": 556,
+          "clientWidth": 360
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "PANGKAS SENJA, BARBERSHOP DI PRAWIROTAMAN, YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 3043,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "PANGKAS SENJA,",
+          "right": 21,
+          "scrollWidth": 1476,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "BARBERSHOP DI PRAWIROTAMAN,",
+          "right": 21,
+          "scrollWidth": 3043,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 1197,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "failedRequests": [
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+      ],
+      "externalRequests": []
+    },
+    "390": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "section",
+          "text": "Foto ilustrasi berlisensi — bukan foto Pangkas Senja. PANGKAS SE",
+          "right": 390,
+          "scrollWidth": 556,
+          "clientWidth": 390
+        },
+        {
+          "element": "div",
+          "text": "PANGKAS SENJA — PRAWIROTAMAN, YOGYAKARTA PANGKAS SENJA, BARBERSH",
+          "right": 390,
+          "scrollWidth": 556,
+          "clientWidth": 390
+        },
+        {
+          "element": "p",
+          "text": "SENJA",
+          "right": 390,
+          "scrollWidth": 556,
+          "clientWidth": 390
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "PANGKAS SENJA, BARBERSHOP DI PRAWIROTAMAN, YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 3043,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "PANGKAS SENJA,",
+          "right": 21,
+          "scrollWidth": 1476,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "BARBERSHOP DI PRAWIROTAMAN,",
+          "right": 21,
+          "scrollWidth": 3043,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 1197,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "failedRequests": [
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND"
+      ],
+      "externalRequests": []
+    },
+    "640": {
+      "innerWidth": 640,
+      "scrollWidth": 640,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "h1#hero-title",
+          "text": "PANGKAS SENJA, BARBERSHOP DI PRAWIROTAMAN, YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 3043,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "PANGKAS SENJA,",
+          "right": 21,
+          "scrollWidth": 1476,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "BARBERSHOP DI PRAWIROTAMAN,",
+          "right": 21,
+          "scrollWidth": 3043,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 1197,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "failedRequests": [
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_ABORTED",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND"
+      ],
+      "externalRequests": []
+    },
+    "768": {
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "h1#hero-title",
+          "text": "PANGKAS SENJA, BARBERSHOP DI PRAWIROTAMAN, YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 3375,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "PANGKAS SENJA,",
+          "right": 21,
+          "scrollWidth": 1637,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "BARBERSHOP DI PRAWIROTAMAN,",
+          "right": 21,
+          "scrollWidth": 3375,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 1327,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "failedRequests": [
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND"
+      ],
+      "externalRequests": []
+    },
+    "900": {
+      "innerWidth": 900,
+      "scrollWidth": 900,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "h1#hero-title",
+          "text": "PANGKAS SENJA, BARBERSHOP DI PRAWIROTAMAN, YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 3956,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "PANGKAS SENJA,",
+          "right": 21,
+          "scrollWidth": 1919,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "BARBERSHOP DI PRAWIROTAMAN,",
+          "right": 21,
+          "scrollWidth": 3956,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 1556,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "failedRequests": [
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_ABORTED",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_ABORTED",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_ABORTED",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_FILE_NOT_FOUND"
+      ],
+      "externalRequests": []
+    },
+    "1024": {
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "h1#hero-title",
+          "text": "PANGKAS SENJA, BARBERSHOP DI PRAWIROTAMAN, YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 4501,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "PANGKAS SENJA,",
+          "right": 21,
+          "scrollWidth": 2183,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "BARBERSHOP DI PRAWIROTAMAN,",
+          "right": 21,
+          "scrollWidth": 4501,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "YOGYAKARTA",
+          "right": 21,
+          "scrollWidth": 1770,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "failedRequests": [
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_FILE_NOT_FOUND"
+      ],
+      "externalRequests": []
+    },
+    "1280": {
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "PANGKAS SENJA — PRAWIROTAMAN, YOGYAKARTA PANGKAS SENJA, BARBERSH",
+          "right": 1200,
+          "scrollWidth": 1200,
+          "clientWidth": 1120
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "PANGKAS SENJA, BARBERSHOP DI PRAWIROTAMAN, YOGYAKARTA",
+          "right": 101,
+          "scrollWidth": 5626,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "PANGKAS SENJA,",
+          "right": 101,
+          "scrollWidth": 2729,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "BARBERSHOP DI PRAWIROTAMAN,",
+          "right": 101,
+          "scrollWidth": 5626,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "YOGYAKARTA",
+          "right": 101,
+          "scrollWidth": 2212,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "failedRequests": [
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_FILE_NOT_FOUND"
+      ],
+      "externalRequests": []
+    },
+    "1440": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "PANGKAS SENJA — PRAWIROTAMAN, YOGYAKARTA PANGKAS SENJA, BARBERSH",
+          "right": 1280,
+          "scrollWidth": 1280,
+          "clientWidth": 1120
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "PANGKAS SENJA, BARBERSHOP DI PRAWIROTAMAN, YOGYAKARTA",
+          "right": 181,
+          "scrollWidth": 6329,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "PANGKAS SENJA,",
+          "right": 181,
+          "scrollWidth": 3070,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "BARBERSHOP DI PRAWIROTAMAN,",
+          "right": 181,
+          "scrollWidth": 6329,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "YOGYAKARTA",
+          "right": 181,
+          "scrollWidth": 2489,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "failedRequests": [
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_FILE_NOT_FOUND"
+      ],
+      "externalRequests": []
+    },
+    "1920": {
+      "innerWidth": 1920,
+      "scrollWidth": 1920,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "div",
+          "text": "PANGKAS SENJA — PRAWIROTAMAN, YOGYAKARTA PANGKAS SENJA, BARBERSH",
+          "right": 1520,
+          "scrollWidth": 1520,
+          "clientWidth": 1120
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "PANGKAS SENJA, BARBERSHOP DI PRAWIROTAMAN, YOGYAKARTA",
+          "right": 421,
+          "scrollWidth": 6762,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "PANGKAS SENJA,",
+          "right": 421,
+          "scrollWidth": 3280,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "BARBERSHOP DI PRAWIROTAMAN,",
+          "right": 421,
+          "scrollWidth": 6762,
+          "clientWidth": 1
+        },
+        {
+          "element": "span",
+          "text": "YOGYAKARTA",
+          "right": 421,
+          "scrollWidth": 2659,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "failedRequests": [
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_FILE_NOT_FOUND",
+        "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_FILE_NOT_FOUND"
+      ],
+      "externalRequests": []
+    }
+  },
+  "images": [
+    {
+      "tag": "img",
+      "src": "assets/hero.jpg",
+      "naturalWidth": 0,
+      "loaded": false,
+      "loading": "eager"
+    },
+    {
+      "tag": "img",
+      "src": "assets/barber-bimo.jpg",
+      "naturalWidth": 0,
+      "loaded": false,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/barber-arka.jpg",
+      "naturalWidth": 0,
+      "loaded": false,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/barber-dimas.jpg",
+      "naturalWidth": 0,
+      "loaded": false,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/gallery-clipper.jpg",
+      "naturalWidth": 0,
+      "loaded": false,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/gallery-cukur.jpg",
+      "naturalWidth": 0,
+      "loaded": false,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/gallery-peralatan.jpg",
+      "naturalWidth": 0,
+      "loaded": false,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/gallery-kursi.jpg",
+      "naturalWidth": 0,
+      "loaded": false,
+      "loading": "lazy"
+    },
+    {
+      "tag": "svg",
+      "src": "(inline svg)",
+      "naturalWidth": 24,
+      "loaded": true
+    }
+  ],
+  "contrast": {
+    "pairs": [
+      {
+        "text": "Lewati ke konten utama",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ADES v2.7 — Demo, bukan situs nyata",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pangkas Senja",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 20,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Senja",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 20,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Layanan",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Barber",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Galeri",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "FAQ",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking potong",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            178,
+            62,
+            15
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.85,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto ilustrasi berlisensi — bukan foto Pangkas Senja.",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 12,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "PANGKAS SENJA — PRAWIROTAMAN, YOGYAKARTA",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "SENJA",
+        "color": "rgba(233, 163, 25, 0.9)",
+        "fontSizePx": 374.4,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 8.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "09.00",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 30,
+        "fontWeight": 700,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "WIB · buka Selasa–Minggu",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 26,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Empat kursi, tiga barber bernama, harga di depan, di Prawiro",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Mulai Rp30rb",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp30rb",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "3 barber · 4 kursi",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "3 barber",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sejak 2019",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "2019",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Buka sekarang — tutup 20.00",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            178,
+            62,
+            15
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.85,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking potong",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            178,
+            62,
+            15
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.85,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "LAYANAN & HARGA",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga di depan.",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lima layanan, harga tetap. Yang di papan, itu yang dibayar.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Layanan",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong Reguler",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong klasik rapi, 30 menit.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Populer",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp45.000",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong + Cuci",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong dan cuci rambut, 45 menit.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp65.000",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cukur Jenggot",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rapikan jenggot, straight razor, 20 menit.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp30.000",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong Anak",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Anak di bawah 12 tahun, 30 menit.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp35.000",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Paket Senja",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong + cuci + cukur + styling, 60 menit, layanan terlama.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Paling laris",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp95.000",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking potong",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "BARBER — SEJAK 2019",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih orangnya.",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Satu kursi, satu barber yang pegang dari awal sampai cermin.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bimo",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong klasik",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong klasik, rapi tanpa ribet. Kalau bingung mau potong ap",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pegang: Potong Reguler, Potong Anak",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih Bimo",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Arka",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Fade modern",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Fade modern, taper, mid fade, textured crop. Buat yang mau k",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pegang: Potong + Cuci, Paket Senja",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih Arka",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Dimas",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cukur jenggot",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cukur jenggot, straight razor dan rapikan garis jenggot. Dim",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pegang: Cukur Jenggot, Paket Senja",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih Dimas",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "DI DALAM KURSI",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Di dalam kursi",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Empat sudut yang sama di setiap kursi kami. Foto berlisensi,",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto: Clipper di tangan barber.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto: Straight razor di garis jenggot.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto: Gunting, clipper, pisau cukur.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto: Empat kursi, ruang tunggu.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "PROSES POTONG",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Proses potong",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Konsultasi dulu, clipper kemudian. Urutannya tidak pernah di",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "01",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Konsultasi",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Gaya dan panjang rambut dibicarakan dulu, sebelum clipper ja",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "02",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong utama",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Clipper dan gunting, sampai bentuknya jadi.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "03",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Detail",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Garis rambut dirapikan, jenggot dicek.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "04",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Finishing",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cuci, styling, dan cek akhir di cermin.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "BOOKING POTONG",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking potong",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lima langkah, dua menit. Harga kelihatan di setiap langkah, ",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.22,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "1 · Layanan",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong Reguler",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp45.000 · 30 menit",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong + Cuci",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp65.000 · 45 menit",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cukur Jenggot",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp30.000 · 20 menit",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong Anak",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp35.000 · 30 menit",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Paket Senja",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp95.000 · 60 menit",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "2 · Barber",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Siapa saja",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Yang sedang kosong",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "B · Bimo",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong klasik",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "A · Arka",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Fade modern",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "D · Dimas",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cukur jenggot",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "3 · Tanggal",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Senin tutup — pilih hari Selasa–Minggu. Pesan sebelum 10.00 ",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "4 · Jam",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "09.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "10.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "11.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "12.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "13.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "14.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "15.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "16.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "17.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "18.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "19.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "5 · Nama",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kirim booking",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            178,
+            62,
+            15
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.85,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Form demo — tidak ada data yang dikirim atau disimpan.",
+        "color": "rgb(110, 75, 50)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.73,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ringkasan booking",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Layanan",
+        "color": "rgb(173, 154, 140)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.46,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong Reguler",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Barber",
+        "color": "rgb(173, 154, 140)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.46,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Siapa saja",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tanggal",
+        "color": "rgb(173, 154, 140)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.46,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "—",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jam",
+        "color": "rgb(173, 154, 140)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.46,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "09.00",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Nama",
+        "color": "rgb(173, 154, 140)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.46,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "—",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Total bayar di tempat",
+        "color": "rgb(173, 154, 140)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.46,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp45.000",
+        "color": "rgb(197, 110, 75)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.74,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "3 dari 5 data terisi.",
+        "color": "rgb(173, 154, 140)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.46,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bayar di tempat. Slot terakhir 19.00, layanan selesai sebelu",
+        "color": "rgb(173, 154, 140)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.46,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Selasa – Minggu",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "09.00 – 20.00",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Senin",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tutup",
+        "color": "rgb(38, 22, 14)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            246,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.29,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "JAM & LOKASI",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Senin tutup.",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Selasa–Minggu 09.00–20.00, Senin tutup.",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Senin",
+        "color": "rgb(197, 110, 75)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.74,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tutup",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 28,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Selasa – Minggu",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "09.00 – 20.00",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 28,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Alamat barbershop",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 18,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jl. Prawirotaman No. 14, Yogyakarta",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking terakhir 19.00, layanan selesai sebelum tutup 20.00.",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 18,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking potong",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "POTONG HARI INI?",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong hari ini?",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jam 19.00 terakhir, booking dua menit, bayar di tempat.",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking dua menit · bayar di tempat · kursi ditahan.",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking potong",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            178,
+            62,
+            15
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.85,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lihat harga",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pangkas Senja",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Barbershop di Jl. Prawirotaman No. 14, Yogyakarta. Sejak 201",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jam buka",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Selasa – Minggu: 09.00 – 20.00",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Senin: Tutup",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Layanan",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong Reguler — Rp45.000",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong + Cuci — Rp65.000",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Paket Senja — Rp95.000",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto di situs ini adalah foto berlisensi yang dipakai sebaga",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "bukan foto Pangkas Senja",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ADES v2.7 — Demo, bukan situs nyata. Tidak ada data yang dik",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            38,
+            22,
+            14
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.45,
+        "pass": true,
+        "verified": true
+      }
+    ],
+    "fails": 0,
+    "unverifiedImageBackground": 0
+  },
+  "layout": {
+    "gutter": {
+      "brand": {
+        "text": "Pangkas Senja",
+        "leftPx": 20
+      },
+      "kicker": {
+        "text": "PANGKAS SENJA — PRAWIROTAMAN, YOGYAKARTA",
+        "leftPx": 20
+      },
+      "h1": {
+        "text": "Pangkas Senja,\n        barbershop di Pra",
+        "leftPx": 20
+      }
+    },
+    "overlaps": [],
+    "touchTargets": [
+      {
+        "tag": "a",
+        "label": "Pangkas Senja",
+        "widthPx": 168,
+        "heightPx": 44,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Booking potong",
+        "widthPx": 174,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "button",
+        "label": "",
+        "widthPx": 48,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Booking potong",
+        "widthPx": 194,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Booking potong",
+        "widthPx": 202,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Pilih Bimo",
+        "widthPx": 298,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Pilih Arka",
+        "widthPx": 298,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Pilih Dimas",
+        "widthPx": 298,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Potong Reguler",
+        "widthPx": 148,
+        "heightPx": 117,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Potong + Cuci",
+        "widthPx": 148,
+        "heightPx": 117,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Cukur Jenggot",
+        "widthPx": 148,
+        "heightPx": 94,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Potong Anak",
+        "widthPx": 148,
+        "heightPx": 94,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Paket Senja",
+        "widthPx": 148,
+        "heightPx": 94,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Siapa saja",
+        "widthPx": 148,
+        "heightPx": 94,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Bimo",
+        "widthPx": 148,
+        "heightPx": 94,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Arka",
+        "widthPx": 148,
+        "heightPx": 73,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Dimas",
+        "widthPx": 148,
+        "heightPx": 73,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "",
+        "widthPx": 306,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "09.00",
+        "widthPx": 95,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "10.00",
+        "widthPx": 95,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "11.00",
+        "widthPx": 95,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "12.00",
+        "widthPx": 95,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "13.00",
+        "widthPx": 95,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "14.00",
+        "widthPx": 95,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "15.00",
+        "widthPx": 95,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "16.00",
+        "widthPx": 95,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "17.00",
+        "widthPx": 95,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "18.00",
+        "widthPx": 95,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "19.00",
+        "widthPx": 95,
+        "heightPx": 51,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Nama Anda",
+        "widthPx": 306,
+        "heightPx": 49,
+        "pass": true
+      },
+      {
+        "tag": "button",
+        "label": "Kirim booking",
+        "widthPx": 306,
+        "heightPx": 52,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Booking potong",
+        "widthPx": 202,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Booking potong",
+        "widthPx": 202,
+        "heightPx": 48,
+        "pass": true
+      }
+    ],
+    "lineLength": []
+  },
+  "axe": {
+    "violations": [],
+    "error": null
+  },
+  "form": {
+    "present": true,
+    "steps": [
+      {
+        "step": "empty submit",
+        "input": "(nothing filled)",
+        "output": "Belum lengkap\n            Tanggal belum diisi.Nama belum diisi.",
+        "result": "pass",
+        "detail": ""
+      },
+      {
+        "step": "invalid input (name only, no items)",
+        "input": "name=Ratna, no items",
+        "output": "form pre-selects its options by default — \"no items\" does not apply",
+        "result": "not_applicable",
+        "detail": "defaults pre-checked (radio/select); the empty-submit step above already covers the no-input case"
+      },
+      {
+        "step": "closed-day (Senin)",
+        "input": "date=2026-12-14 (Senin)",
+        "output": "Belum lengkap\n            Kami tutup hari Senin — pilih hari lain.",
+        "result": "pass",
+        "detail": "hero mentions Senin-closed: true"
+      },
+      {
+        "step": "open-day control",
+        "input": "date=2026-12-13 (working day)",
+        "output": "Booking tercatat (demo)\n            Layanan: Potong Reguler · Barber: Siapa saja · Tanggal: Minggu, 13 Desember 2026 · Jam: 09.00 · Nama: Ratna — total Rp45.000 Dijadwalkan pada tanggal tersebut. Bayar di tempat. Slot terakhir 19.00, layanan selesai sebelum tutup 20.00. Senin tutup, tanggal Senin di",
+        "result": "pass",
+        "detail": "no select in form"
+      },
+      {
+        "step": "multi-item totals",
+        "input": "form structure not recognised for a totals check (no qty inputs + select)",
+        "output": "form structure not recognised for a totals check (no qty inputs + select)",
+        "result": "not_verified"
+      }
+    ]
+  },
+  "blockedExternal": {
+    "widths": {
+      "390": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "overflow": false,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "heroVisible": true,
+        "heroDefinition": "h1",
+        "formPresent": true,
+        "fallbackLocalRequests": [
+          "index.html",
+          "hero.jpg",
+          "gsap.min.js",
+          "ScrollTrigger.min.js",
+          "lenis.min.js",
+          "barber-bimo.jpg",
+          "barber-arka.jpg",
+          "barber-dimas.jpg",
+          "gallery-clipper.jpg"
+        ]
+      },
+      "1440": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "overflow": false,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "heroVisible": true,
+        "heroDefinition": "h1",
+        "formPresent": true,
+        "fallbackLocalRequests": [
+          "index.html",
+          "hero.jpg",
+          "gsap.min.js",
+          "ScrollTrigger.min.js",
+          "lenis.min.js",
+          "barber-bimo.jpg",
+          "barber-arka.jpg",
+          "barber-dimas.jpg",
+          "gallery-clipper.jpg",
+          "gallery-cukur.jpg",
+          "gallery-peralatan.jpg",
+          "gallery-kursi.jpg"
+        ]
+      }
+    },
+    "fallbackRequests": [
+      "index.html",
+      "hero.jpg",
+      "gsap.min.js",
+      "ScrollTrigger.min.js",
+      "lenis.min.js",
+      "barber-bimo.jpg",
+      "barber-arka.jpg",
+      "barber-dimas.jpg",
+      "gallery-clipper.jpg",
+      "gallery-cukur.jpg",
+      "gallery-peralatan.jpg",
+      "gallery-kursi.jpg"
+    ]
+  },
+  "v23": {
+    "active": true,
+    "reason": "v2.4 gates active (v2.5 gates active (contract schemaVersion 2.7 and no --v25 flag) — v2.4 gates run as part of v2.5) — v2.3 gates run as part of v2.4",
+    "thresholds": {
+      "minHoverRules": 0,
+      "minTransitionRules": 0,
+      "displayWeight": 900,
+      "labelLetterSpacingEm": 0.12,
+      "maxEmptyFieldRatio": 0.5,
+      "minComponents": 3
+    },
+    "missingContractFields": [],
+    "cssCounts": {
+      "hover": 6,
+      "transition": 6
+    },
+    "springEasing": false,
+    "persistentMotion": false,
+    "statefulWidget": "option-grid",
+    "h1Weight": 900,
+    "sections": [
+      {
+        "name": "hero hero-framing-monument-wordmark",
+        "kicker": {
+          "text": "PANGKAS SENJA — PRAWIROTAMAN, YOGYAKARTA",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:2|grid:0|img:1|list:0|form:0|first:block",
+        "emptyFieldRatio": 0,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "image",
+          "gallery-figure",
+          "button",
+          "kicker",
+          "stat"
+        ],
+        "componentCount": 5,
+        "minComponents": 5
+      },
+      {
+        "name": "Harga di depan.",
+        "kicker": {
+          "text": "LAYANAN & HARGA",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:4|grid:0|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.15,
+        "maxEmptyFieldRatio": 0.4,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "divider",
+          "price-row",
+          "button"
+        ],
+        "componentCount": 5,
+        "minComponents": 5
+      },
+      {
+        "name": "Pilih orangnya.",
+        "kicker": {
+          "text": "BARBER — SEJAK 2019",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:3|grid:1|img:1|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.22,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "divider",
+          "image",
+          "button"
+        ],
+        "componentCount": 5,
+        "minComponents": 3
+      },
+      {
+        "name": "Di dalam kursi",
+        "kicker": {
+          "text": "DI DALAM KURSI",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:4|grid:1|img:1|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.13,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "divider",
+          "image",
+          "gallery-figure"
+        ],
+        "componentCount": 5,
+        "minComponents": 4
+      },
+      {
+        "name": "Proses potong",
+        "kicker": {
+          "text": "PROSES POTONG",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:3|grid:0|img:0|list:1|form:0|first:block",
+        "emptyFieldRatio": 0.19,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "divider"
+        ],
+        "componentCount": 3,
+        "minComponents": 3
+      },
+      {
+        "name": "Booking potong",
+        "kicker": {
+          "text": "BOOKING POTONG",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:2|grid:1|img:0|list:0|form:1|first:block",
+        "emptyFieldRatio": 0.15,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "option-grid",
+          "form-field",
+          "button",
+          "price-row"
+        ],
+        "componentCount": 6,
+        "minComponents": 5
+      },
+      {
+        "name": "Senin tutup.",
+        "kicker": {
+          "text": "JAM & LOKASI",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:4|grid:1|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.22,
+        "maxEmptyFieldRatio": 0.4,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "price-row",
+          "divider",
+          "button"
+        ],
+        "componentCount": 5,
+        "minComponents": 5
+      },
+      {
+        "name": "Potong hari ini?",
+        "kicker": {
+          "text": "POTONG HARI INI?",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.4,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "badge",
+          "price-row",
+          "button"
+        ],
+        "componentCount": 5,
+        "minComponents": 3
+      }
+    ]
+  },
+  "v24": {
+    "active": true,
+    "reason": "v2.5 gates active (contract schemaVersion 2.7 and no --v25 flag) — v2.4 gates run as part of v2.5",
+    "thresholds": {
+      "minColumnBalance": 0.45
+    },
+    "missingContractFields": [],
+    "sections": [
+      {
+        "name": "hero hero-framing-monument-wordmark",
+        "rows": [],
+        "worstBalance": null,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Harga di depan.",
+        "rows": [],
+        "worstBalance": null,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Pilih orangnya.",
+        "rows": [
+          {
+            "balance": 1,
+            "heights": [
+              444,
+              444,
+              444
+            ]
+          }
+        ],
+        "worstBalance": 1,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Di dalam kursi",
+        "rows": [
+          {
+            "balance": 0.85,
+            "heights": [
+              413,
+              353
+            ]
+          },
+          {
+            "balance": 0.85,
+            "heights": [
+              413,
+              353
+            ]
+          }
+        ],
+        "worstBalance": 0.85,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Proses potong",
+        "rows": [],
+        "worstBalance": null,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Booking potong",
+        "rows": [
+          {
+            "balance": 0.73,
+            "heights": [
+              888,
+              651
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              73,
+              73,
+              73
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              73,
+              73
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              73,
+              73,
+              73
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              51,
+              51,
+              51,
+              51,
+              51,
+              51
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              51,
+              51,
+              51,
+              51,
+              51
+            ]
+          }
+        ],
+        "worstBalance": 0.73,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Senin tutup.",
+        "rows": [
+          {
+            "balance": 0.65,
+            "heights": [
+              121,
+              185
+            ]
+          }
+        ],
+        "worstBalance": 0.65,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Potong hari ini?",
+        "rows": [
+          {
+            "balance": 1,
+            "heights": [
+              50,
+              50
+            ]
+          }
+        ],
+        "worstBalance": 1,
+        "minColumnBalance": 0.45
+      }
+    ],
+    "summaryOrder": {
+      "applicable": true,
+      "section": "#pesan",
+      "summaryTop": 6209,
+      "actionTop": 8098,
+      "pass": true,
+      "detail": "summary top 6209px is above the booking action top 8098px"
+    }
+  },
+  "v25": {
+    "active": true,
+    "reason": "contract schemaVersion 2.7 and no --v25 flag",
+    "thresholds": {
+      "lenisEnabled": true,
+      "webglLibrary": "none"
+    },
+    "missingContractFields": [],
+    "lenisReducedMotion": {
+      "applicable": true,
+      "hasLenisClass": false,
+      "lenisLoaded": true,
+      "scrollImmediate": true,
+      "target": 500,
+      "scrollY": 500,
+      "jsErrors": [
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+        "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+      ],
+      "pass": true,
+      "detail": "no lenis class on <html> (Lenis library loaded but not initialised); scrollTo(0, 500) landed immediately (scrollY 500)"
+    },
+    "webglFallback": {
+      "applicable": false,
+      "fallbackPresent": null,
+      "fallbackVisible": null,
+      "canvasPresent": null,
+      "canvasVisible": null,
+      "webglAvailable": null,
+      "jsErrors": [],
+      "pass": null,
+      "detail": "motion.webgl.library is \"none\" — no WebGL to fall back from"
+    },
+    "scrollPass": {
+      "cls": 0,
+      "clsMeasured": true,
+      "maxOverflowPx": 0,
+      "overflowSteps": [],
+      "steps": 20,
+      "pass": true,
+      "detail": "CLS 0 over 20 scroll steps (must be < 0.1); max horizontal overflow 0px"
+    }
+  },
+  "renderedAudit": {
+    "active": false,
+    "reason": "rendered-audit gates need --rendered-audit (opt-in until fixtures meet the floors — see docs/qa/rendered-audit.md)",
+    "widths": {},
+    "contrastMinSamples": 20,
+    "mobileNav": null,
+    "focusedContrast": []
+  },
+  "findings": [
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 320px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 320px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 320px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 320px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 320px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 320px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 320px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 320px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 360px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 360px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 360px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 360px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 360px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 360px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 360px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 360px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 390px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 390px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 390px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 390px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 390px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 390px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 390px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 390px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 390px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 390px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 640px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 640px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 640px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 640px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 640px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 640px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 640px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_ABORTED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 640px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 640px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 640px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 640px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 640px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 640px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 768px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 768px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 768px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 768px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 768px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 768px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 768px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 768px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 768px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 768px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_ABORTED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_ABORTED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_ABORTED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 900px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1024px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1024px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1024px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1024px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1024px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1024px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1024px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1024px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1280px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1280px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1280px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1280px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1280px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1280px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1280px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1280px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1440px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1440px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1440px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1440px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1440px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1440px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1440px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1440px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1920px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/hero.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1920px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-bimo.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1920px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-arka.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1920px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/barber-dimas.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1920px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-clipper.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1920px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-cukur.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1920px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-peralatan.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "requests",
+      "message": "failed request at 1920px",
+      "evidence": "file:///home/hatch/workspace/ades-phase14/repo/examples/pangkas-senja/assets/gallery-kursi.jpg — net::ERR_FILE_NOT_FOUND"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "images",
+      "message": "image not loaded: assets/hero.jpg",
+      "evidence": "naturalWidth=0 — still unloaded after a full scroll pass, so this is a failed image, not a lazy one (loading=\"eager\")"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "images",
+      "message": "image not loaded: assets/barber-bimo.jpg",
+      "evidence": "naturalWidth=0 — still unloaded after a full scroll pass, so this is a failed image, not a lazy one (loading=\"lazy\")"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "images",
+      "message": "image not loaded: assets/barber-arka.jpg",
+      "evidence": "naturalWidth=0 — still unloaded after a full scroll pass, so this is a failed image, not a lazy one (loading=\"lazy\")"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "images",
+      "message": "image not loaded: assets/barber-dimas.jpg",
+      "evidence": "naturalWidth=0 — still unloaded after a full scroll pass, so this is a failed image, not a lazy one (loading=\"lazy\")"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "images",
+      "message": "image not loaded: assets/gallery-clipper.jpg",
+      "evidence": "naturalWidth=0 — still unloaded after a full scroll pass, so this is a failed image, not a lazy one (loading=\"lazy\")"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "images",
+      "message": "image not loaded: assets/gallery-cukur.jpg",
+      "evidence": "naturalWidth=0 — still unloaded after a full scroll pass, so this is a failed image, not a lazy one (loading=\"lazy\")"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "images",
+      "message": "image not loaded: assets/gallery-peralatan.jpg",
+      "evidence": "naturalWidth=0 — still unloaded after a full scroll pass, so this is a failed image, not a lazy one (loading=\"lazy\")"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "images",
+      "message": "image not loaded: assets/gallery-kursi.jpg",
+      "evidence": "naturalWidth=0 — still unloaded after a full scroll pass, so this is a failed image, not a lazy one (loading=\"lazy\")"
+    },
+    {
+      "severity": "MINOR",
+      "area": "form",
+      "message": "totals check could not be performed",
+      "evidence": "form structure not recognised for a totals check (no qty inputs + select)"
+    }
+  ],
+  "summary": {
+    "rendered": true,
+    "critical": 0,
+    "major": 140,
+    "minor": 1,
+    "contrastFails": 0,
+    "contrastUnverifiedImageBackground": 0,
+    "renderedAudit": "NOT_APPLICABLE",
+    "overflowWidths": [],
+    "axeViolations": 0,
+    "verdict": "FAIL"
+  },
+  "static": {
+    "indexExists": true,
+    "externalReferences": [
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "formPresent": true
+  }
+}
