@@ -1,5 +1,5 @@
 {
-  "_meta": "Brief v6 — Fase 11 (di-build 12 Des 2026; izin eksekusi user 05:47). Perubahan dari v5: FAQ ke-5 soal garansi (jawaban jujur: tidak ada money-back); kenapa kartu 2–4 membawa stat berangka; riskReversal + testimonials + proofNumbers ditambahkan sebagai data baru untuk check M3–M5. Fakta hanya dari brief v5 + keputusan yang sudah ada; tidak ada yang dikarang.",
+  "_meta": "Brief v7 — Fase 12 (di-build 12 Des 2026; loop iterasi 2 ronde x 2 varian). Perubahan dari v6: scaffold \"monument\" (pemenang loop, seri skor 1-1 vs proof-first) — wordmark ADES kembali sebagai hero, tanpa pin-scale; H1 teks tetap di DOM (visually-hidden). Fakta hanya dari brief v6 + keputusan loop; tidak ada yang dikarang.",
   "business": {
     "address": "Online — seluruh Indonesia",
     "city": "Online",
