@@ -63,6 +63,12 @@ Usage:
   ades tools status [--json]
   ades tools install <slug>
   ades tools run <slug> [args...]
+  ades run --interview <file> [--confirm <brief>] [--contract <kontrak>] [--out <dir>]
+    (Fase 21: runner pipeline ujung-ke-ujung — wawancara -> brief ->
+    konfirmasi operator -> stack -> direction -> contract -> build ->
+    judge -> deploy -> handover. Berhenti setelah parse bila belum ada
+    --confirm. --contract = kontrak yang sudah dilengkapi operator
+    (TODO draft sudah diisi). Laporan INPUT/OUTPUT/PROSES per tahap di runs/<id>/.)
 
 --validate  refuse to generate unless the contract passes the structural check
             AND the repo validator (scripts/qa-creative-contract-v2.7.mjs).
@@ -129,6 +135,15 @@ function parseArgs(argv) {
     else if (a === '--report-dir') flags['report-dir'] = argv[++i];
     else if (a === '--iteration') flags.iteration = argv[++i];
     else if (a === '--label') flags.label = argv[++i];
+    else if (a === '--interview') flags.interview = argv[++i];
+    else if (a === '--confirm') flags.confirm = argv[++i];
+    else if (a === '--contract') flags.contract = argv[++i];
+    else if (a === '--pin-palette') flags['pin-palette'] = argv[++i];
+    else if (a === '--pin-hero') flags['pin-hero'] = argv[++i];
+    else if (a === '--pin-type') flags['pin-type'] = argv[++i];
+    else if (a === '--pin-moment') flags['pin-moment'] = argv[++i];
+    else if (a === '--run-id') flags['run-id'] = argv[++i];
+    else if (a === '--stop-after') flags['stop-after'] = argv[++i];
     else if (a === '--json') flags.json = true;
     else if (a === '--install') flags.install = true;
     else if (a === '--validate') flags.validate = true;
@@ -457,6 +472,30 @@ async function cmdTools(positional, flags) {
   process.exit(1);
 }
 
+// Fase 21: runner pipeline ujung-ke-ujung. Hanya meneruskan ke
+// scripts/run-pipeline.mjs; semua logika dan gate ada di sana.
+function cmdRun(positional, flags) {
+  if (!flags.interview && !flags.confirm) { console.error(usage()); process.exit(1); }
+  const script = join(REPO_ROOT_HINT, 'scripts', 'run-pipeline.mjs');
+  if (!existsSync(script)) {
+    console.error('ades run: scripts/run-pipeline.mjs not found — cannot run the pipeline.');
+    process.exit(1);
+  }
+  const args = [script];
+  if (flags.interview) args.push('--interview', flags.interview);
+  if (flags.confirm) args.push('--confirm', flags.confirm);
+  if (flags.contract) args.push('--contract', flags.contract);
+  if (flags['pin-palette']) args.push('--pin-palette', flags['pin-palette']);
+  if (flags['pin-hero']) args.push('--pin-hero', flags['pin-hero']);
+  if (flags['pin-type']) args.push('--pin-type', flags['pin-type']);
+  if (flags['pin-moment']) args.push('--pin-moment', flags['pin-moment']);
+  if (flags.output) args.push('--out', flags.output);
+  if (flags['run-id']) args.push('--run-id', flags['run-id']);
+  if (flags['stop-after']) args.push('--stop-after', flags['stop-after']);
+  const res = spawnSync(process.execPath, args, { encoding: 'utf8', stdio: 'inherit' });
+  process.exit(res.status ?? 1);
+}
+
 async function main() {
   const { positional, flags } = parseArgs(process.argv.slice(2));
   if (flags.help || positional.length === 0) { console.log(usage()); process.exit(flags.help ? 0 : 1); }
@@ -465,6 +504,7 @@ async function main() {
   else if (cmd === 'validate') cmdValidate(rest, flags);
   else if (cmd === 'brief') cmdBrief(rest, flags);
   else if (cmd === 'iterate') cmdIterate(rest, flags);
+  else if (cmd === 'run') cmdRun(rest, flags);
   else if (cmd === 'judge') await cmdJudge(rest, flags);
   else if (cmd === 'tools') await cmdTools(rest, flags);
   else { console.error(`ades: unknown command "${cmd}"\n${usage()}`); process.exit(1); }

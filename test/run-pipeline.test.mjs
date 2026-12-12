@@ -1,0 +1,245 @@
+/**
+ * run-pipeline.test.mjs — Fase 21 (Pekerja B): test runner pipeline.
+ *
+ * STUB: semua tool Pekerja A di sini adalah STUB LOKAL yang ditulis
+ * test ini sendiri ke direktori sementara (bukan file asli):
+ *   - parse-interview.mjs, stack-resolve.mjs, interview-questions.json,
+ *     orchestrate-fail.mjs (orkestrator palsu yang selalu FAIL).
+ * Mereka diaktifkan lewat ADES_TOOL_DIR / ADES_ORCHESTRATE — hook yang
+ * dicatat eksplisit di laporan tiap run (stub:true). Tanpa hook itu,
+ * tool yang hilang = BLOCKED, bukan lolos (test 4).
+ *
+ * Catatan: direktori run SEMENTARA dibuat DI DALAM repo (bukan /tmp),
+ * karena validator kontrak menemukan data/patterns + data/resources
+ * dengan berjalan naik dari direktori kontrak (findUp) — run di luar
+ * repo gagal validasi karena alasan lokasi, bukan karena kontrak.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const RUNNER = join(ROOT, 'scripts', 'run-pipeline.mjs');
+const CLI = join(ROOT, 'bin', 'ades.mjs');
+const PILOT_BRIEF = join(ROOT, 'examples', 'ades-landing-page', 'brief.json');
+const PILOT_CONTRACT = join(ROOT, 'examples', 'ades-landing-page', 'visual-contract.json');
+const CANONICAL_QUESTIONS = join(ROOT, 'data', 'interview-questions.json');
+
+const QUESTIONS_STUB = {
+  version: 'stub-1',
+  _note: 'STUB TEST — bukan file asli Pekerja A (data/interview-questions.json).',
+  questions: [
+    { id: 'q-business-name', question: 'Nama bisnisnya apa?', briefField: 'business.name', required: true },
+    { id: 'q-business-kind', question: 'Bisnis ini bergerak di bidang apa?', briefField: 'business.kind', required: true },
+    { id: 'q-city', question: 'Di kota mana bisnis ini?', briefField: 'business.city', required: false },
+    { id: 'q-services', question: 'Apa saja layanan/produk dan harganya?', briefField: 'services', required: true },
+    { id: 'q-hours', question: 'Hari dan jam buka?', briefField: 'hours', required: false },
+    { id: 'q-contact', question: 'Kontak yang bisa dihubungi klien?', briefField: 'contact', required: true },
+  ],
+};
+
+const PARSE_STUB = `#!/usr/bin/env node
+// STUB TEST — bukan scripts/parse-interview.mjs asli (Pekerja A).
+import { readFileSync, writeFileSync } from 'node:fs';
+const text = readFileSync(process.argv[2], 'utf8');
+const out = process.argv[process.argv.indexOf('--out') + 1];
+const lines = text.split('\\n');
+const pick = (id) => { for (const l of lines) { const m = new RegExp('^\\\\s*' + id + '\\\\s*[:=]\\\\s*(.+?)\\\\s*$').exec(l); if (m) return m[1].trim(); } return undefined; };
+const name = pick('q-business-name') || 'Bisnis Contoh';
+writeFileSync(out, JSON.stringify({ business: { name, kind: pick('q-business-kind') || 'service', city: pick('q-city') || '' }, content: { h1Lines: ['Layanan terbaik', 'di kota kami'] }, services: [{ name: 'Layanan A', priceIdr: 100000 }], hours: { openDays: 'Senin-Sabtu', openTime: '09:00', closeTime: '17:00', closedDay: 'Minggu' }, contact: { whatsapp: pick('q-contact') || '' } }, null, 2) + '\\n');
+`;
+
+const STACK_STUB = `#!/usr/bin/env node
+// STUB TEST — bukan scripts/stack-resolve.mjs asli (Pekerja A).
+import { writeFileSync } from 'node:fs';
+const out = process.argv[process.argv.indexOf('--out') + 1];
+writeFileSync(out, JSON.stringify({ core: ['static-site'], modules: [], off: ['crm', 'payments'] }, null, 2) + '\\n');
+`;
+
+const ORCHESTRATE_FAIL_STUB = `#!/usr/bin/env node
+// STUB TEST — orkestrator palsu yang selalu FAIL. Bukan scripts/orchestrate.mjs asli.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+const site = process.argv[2];
+mkdirSync(join(site, 'qa'), { recursive: true });
+writeFileSync(join(site, 'qa', 'orchestration.json'), JSON.stringify({ tool: 'STUB orchestrate-fail', verdict: 'FAIL', escalations: ['STUB: judge selalu gagal (test eskalasi)'] }, null, 2) + '\\n');
+console.log('STUB ORCHESTRATE FAIL');
+process.exit(1);
+`;
+
+function makeWork(t, { questions = true, parse = true, stack = true, orchestrateFail = false } = {}) {
+  const base = mkdtempSync(join(ROOT, '.tmp-run-pipeline-'));
+  t.after(() => rmSync(base, { recursive: true, force: true }));
+  const toolDir = join(base, 'tools');
+  mkdirSync(toolDir, { recursive: true });
+  if (questions) writeFileSync(join(toolDir, 'interview-questions.json'), `${JSON.stringify(QUESTIONS_STUB, null, 2)}\n`);
+  if (parse) writeFileSync(join(toolDir, 'parse-interview.mjs'), PARSE_STUB);
+  if (stack) writeFileSync(join(toolDir, 'stack-resolve.mjs'), STACK_STUB);
+  if (orchestrateFail) writeFileSync(join(toolDir, 'orchestrate-fail.mjs'), ORCHESTRATE_FAIL_STUB);
+  const runsRoot = join(base, 'runs');
+  mkdirSync(runsRoot, { recursive: true });
+  return { base, toolDir, runsRoot };
+}
+
+function runPipeline(args, env = {}) {
+  return spawnSync(process.execPath, [RUNNER, ...args], { encoding: 'utf8', env: { ...process.env, ...env } });
+}
+
+function readStep(runDir, n, name) {
+  return JSON.parse(readFileSync(join(runDir, `step-${n}-${name}.json`), 'utf8'));
+}
+
+test('intake memetakan jawaban ke daftar pertanyaan baku; parse BERHENTI tanpa --confirm', { timeout: 60000 }, (t) => {
+  const { toolDir, runsRoot } = makeWork(t);
+  const interview = join(toolDir, 'wawancara.txt');
+  writeFileSync(interview, 'q-business-name: Bengkel Maju\nq-business-kind: bengkel motor\nq-services: servis ringan Rp150000; ganti oli Rp80000\n');
+  const r = runPipeline(['--interview', interview, '--out', runsRoot, '--run-id', 't1'], { ADES_TOOL_DIR: toolDir });
+  assert.equal(r.status, 10, `harus exit 10 AWAITING_CONFIRMATION: ${r.stdout}\n${r.stderr}`);
+  const runDir = join(runsRoot, 't1');
+  const s1 = readStep(runDir, 1, 'intake');
+  assert.equal(s1.status, 'PASS');
+  assert.deepEqual(s1.output.answered, ['q-business-name', 'q-business-kind', 'q-services']);
+  assert.deepEqual(s1.output.unanswered, ['q-city', 'q-hours', 'q-contact']);
+  assert.deepEqual(s1.output.unansweredRequired, ['q-contact']);
+  assert.equal(s1.input.mappingAvailable, true);
+  const s2 = readStep(runDir, 2, 'parse');
+  assert.equal(s2.status, 'WAITING');
+  assert.deepEqual(s2.output.unansweredQuestions, ['q-city', 'q-hours', 'q-contact']);
+  assert.ok(existsSync(join(runDir, 'brief.json')), 'brief hasil parse harus ditulis');
+  const cq = JSON.parse(readFileSync(join(runDir, 'clarifying-questions.json'), 'utf8'));
+  assert.deepEqual(cq.unansweredQuestionIds, ['q-city', 'q-hours', 'q-contact']);
+  assert.equal(cq.answered, false);
+  assert.ok(!existsSync(join(runDir, 'step-3-stack.json')), 'tidak boleh lanjut ke stack tanpa konfirmasi');
+  assert.match(readFileSync(join(runDir, 'OPERATOR_SUMMARY.md'), 'utf8'), /AWAITING_CONFIRMATION/);
+});
+
+test('intake tanpa daftar pertanyaan baku mencatat mapping tidak tersedia (tidak menebak)', { timeout: 60000 }, (t) => {
+  // Bila Pekerja A sudah menulis data/interview-questions.json, daftar
+  // kanonik itulah yang dipakai — test menyesuaikan, bukan gagal.
+  const { toolDir, runsRoot } = makeWork(t, { questions: false });
+  const interview = join(toolDir, 'wawancara.txt');
+  writeFileSync(interview, 'q-business-name: Bengkel Maju\n');
+  const r = runPipeline(['--interview', interview, '--out', runsRoot, '--run-id', 't2'], { ADES_TOOL_DIR: toolDir });
+  assert.equal(r.status, 10, `harus exit 10: ${r.stdout}\n${r.stderr}`);
+  const s1 = readStep(join(runsRoot, 't2'), 1, 'intake');
+  if (existsSync(CANONICAL_QUESTIONS)) {
+    assert.equal(s1.input.mappingAvailable, true, 'daftar kanonik sudah ada — intake harus memakainya');
+  } else {
+    assert.equal(s1.input.mappingAvailable, false);
+    assert.deepEqual(s1.output.answered, []);
+    assert.match(JSON.stringify(s1.process.notes), /belum ada/);
+  }
+});
+
+test('lanjut dengan --confirm: stack/direction/contract + laporan 3 hal lengkap per tahap', { timeout: 120000 }, (t) => {
+  const { toolDir, runsRoot } = makeWork(t);
+  const r = runPipeline([
+    '--confirm', PILOT_BRIEF, '--contract', PILOT_CONTRACT,
+    '--out', runsRoot, '--run-id', 't3', '--stop-after', 'contract',
+  ], { ADES_TOOL_DIR: toolDir });
+  assert.equal(r.status, 12, `harus exit 12 STOPPED_AT: ${r.stdout}\n${r.stderr}`);
+  const runDir = join(runsRoot, 't3');
+  for (const [n, name] of [[1, 'intake'], [2, 'parse'], [3, 'stack'], [4, 'direction'], [5, 'contract']]) {
+    const s = readStep(runDir, n, name);
+    assert.ok(s.input !== undefined && s.input !== null, `step ${n} harus punya input`);
+    assert.ok(s.output !== undefined && s.output !== null, `step ${n} harus punya output`);
+    assert.ok(s.process !== undefined, `step ${n} harus punya proses`);
+    assert.ok(Array.isArray(s.process.commands), `step ${n} proses.commands harus array`);
+    assert.ok(Array.isArray(s.process.rules) && s.process.rules.length > 0, `step ${n} proses.rules tidak boleh kosong`);
+    assert.ok(['PASS', 'SKIPPED'].includes(s.status), `step ${n} harus PASS/SKIPPED, dapat ${s.status}`);
+  }
+  const s2 = readStep(runDir, 2, 'parse');
+  assert.equal(s2.status, 'SKIPPED', 'parse dilewati bila --confirm diberikan');
+  const s3 = readStep(runDir, 3, 'stack');
+  assert.deepEqual(s3.output.core, ['static-site']);
+  const s5 = readStep(runDir, 5, 'contract');
+  assert.ok(s5.output.directionApplied, 'kontrak harus punya directionApplied dari apply-direction');
+  assert.ok(!existsSync(join(runDir, 'step-6-build.json')), 'harus berhenti di --stop-after contract');
+});
+
+test('tool Pekerja A hilang tanpa override → BLOCKED, bukan lolos diam-diam', { timeout: 60000 }, (t) => {
+  const { runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
+  const interview = join(runsRoot, 'wawancara.txt');
+  writeFileSync(interview, 'Nama bisnis: Bengkel Maju\n');
+  const env = { ...process.env };
+  delete env.ADES_TOOL_DIR;
+  delete env.ADES_ORCHESTRATE;
+  const r = spawnSync(process.execPath, [RUNNER, '--interview', interview, '--out', runsRoot, '--run-id', 't4'], { encoding: 'utf8', env });
+  // Bila file Pekerja A sudah ada di clone ini, run tidak lagi BLOCKED
+  // di parse — test menyesuaikan dengan keadaan repo yang sebenarnya.
+  const runDir = join(runsRoot, 't4');
+  const s2 = readStep(runDir, 2, 'parse');
+  if (!existsSync(join(ROOT, 'scripts', 'parse-interview.mjs'))) {
+    assert.equal(r.status, 11, `harus exit 11 BLOCKED: ${r.stdout}\n${r.stderr}`);
+    assert.equal(s2.status, 'NOT_VERIFIED');
+  } else {
+    assert.ok([10, 11].includes(r.status));
+  }
+});
+
+test('ades run: CLI meneruskan ke runner dan berhenti setelah parse', { timeout: 60000 }, (t) => {
+  const { toolDir, runsRoot } = makeWork(t);
+  const interview = join(toolDir, 'wawancara.txt');
+  writeFileSync(interview, 'q-business-name: Bengkel Maju\nq-business-kind: bengkel motor\n');
+  const r = spawnSync(process.execPath, [CLI, 'run', '--interview', interview, '--out', runsRoot, '--run-id', 't5'], { encoding: 'utf8', env: { ...process.env, ADES_TOOL_DIR: toolDir } });
+  assert.equal(r.status, 10, `ades run harus exit 10: ${r.stdout}\n${r.stderr}`);
+  assert.ok(existsSync(join(runsRoot, 't5', 'step-2-parse.json')));
+});
+
+test('draft tanpa --contract gagal di tahap contract (gate tidak dilonggarkan)', { timeout: 120000 }, (t) => {
+  const { toolDir, runsRoot } = makeWork(t);
+  const r = runPipeline([
+    '--confirm', PILOT_BRIEF, '--out', runsRoot, '--run-id', 't6', '--stop-after', 'contract',
+  ], { ADES_TOOL_DIR: toolDir });
+  assert.equal(r.status, 1, `draft mentah harus gagal di contract: ${r.stdout}\n${r.stderr}`);
+  const s5 = readStep(join(runsRoot, 't6'), 5, 'contract');
+  assert.equal(s5.status, 'FAIL');
+  assert.match(JSON.stringify(s5.process.notes), /apply-direction/);
+});
+
+test('judge gagal 3 ronde lalu eskalasi (bukan lolos diam-diam)', { timeout: 120000 }, (t) => {
+  const { toolDir, runsRoot } = makeWork(t, { orchestrateFail: true });
+  const r = runPipeline([
+    '--confirm', PILOT_BRIEF, '--contract', PILOT_CONTRACT,
+    '--pin-hero', 'editorial-asymmetric', '--pin-type', 'fraunces-inter',
+    '--out', runsRoot, '--run-id', 't7',
+  ], { ADES_TOOL_DIR: toolDir, ADES_ORCHESTRATE: join(toolDir, 'orchestrate-fail.mjs') });
+  assert.equal(r.status, 1, `harus exit 1 ESCALATED: ${r.stdout}\n${r.stderr}`);
+  const runDir = join(runsRoot, 't7');
+  const s7 = readStep(runDir, 7, 'judge');
+  assert.equal(s7.status, 'FAIL');
+  assert.equal(s7.rounds.length, 3, 'maksimal 3 ronde judge');
+  assert.ok(s7.rounds.every((x) => x.judge?.verdict === 'FAIL'));
+  assert.match(readFileSync(join(runDir, 'OPERATOR_SUMMARY.md'), 'utf8'), /ESCALATED/);
+  assert.ok(!existsSync(join(runDir, 'step-8-deploy.json')), 'tidak boleh lanjut ke deploy setelah eskalasi');
+  assert.ok(!existsSync(join(runDir, 'HANDOVER.md')), 'tidak boleh ada handover setelah eskalasi');
+});
+
+test('intake: jawaban format "Q<n>:" terpetakan ke pertanyaan baku (REGRESI Fase 21)', async () => {
+  const { parseInterviewAnswers } = await import('../scripts/run-pipeline.mjs');
+  const { answers } = parseInterviewAnswers('Q1: Kopi Senja\nQ5: 0812-3456-7890\nQ23: tidak\n');
+  assert.equal(answers.Q1, 'Kopi Senja');
+  assert.equal(answers.Q5, '0812-3456-7890');
+  assert.equal(answers.Q23, 'tidak');
+});
+
+test('direction: re-run situs yang sudah di-deal memakai lagi file direction-nya (REGRESI Fase 21)', { timeout: 60000 }, (t) => {
+  const { runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
+  const r = runPipeline([
+    '--confirm', PILOT_BRIEF, '--contract', PILOT_CONTRACT,
+    '--pin-hero', 'editorial-asymmetric', '--pin-type', 'fraunces-inter', '--pin-moment', 'scroll-progress',
+    '--out', runsRoot, '--run-id', 't-reuse', '--stop-after', 'direction',
+  ]);
+  assert.equal(r.status, 12, `harus exit 12 STOPPED_AT: ${r.stdout}\n${r.stderr}`);
+  const runDir = join(runsRoot, 't-reuse');
+  const s4 = readStep(runDir, 4, 'direction');
+  assert.equal(s4.status, 'PASS');
+  assert.match(JSON.stringify(s4.process.decisions), /Reuse deal/);
+  assert.equal(s4.output.deal?.hero?.id, 'editorial-asymmetric');
+  assert.equal(s4.output.deal?.typePairing?.id, 'fraunces-inter');
+  assert.equal(s4.output.deal?.moment?.id, 'scroll-progress');
+});
