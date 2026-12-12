@@ -6,11 +6,13 @@
  * replace the repo validator — `ades build --validate` runs BOTH this check and
  * the repo validator against the generated site. Node stdlib only, zero deps.
  *
- * Deliberately STRICTER than the repo validator in one place: the repo validator
- * only checks "no unexpected TOP-LEVEL field", but the schema forbids extra keys
- * in every sub-object too (additionalProperties: false). This validator flags
- * extra keys anywhere (e.g. colorRoles.signalElements in the Fase 1 Roda Pagi
- * contract) so a contract that passes here also survives a future AJV check.
+ * Fase 14 (2026-12-12, QA_MAP §2/§3): the form gates are gone — closed
+ * enums, caps, mandatory techniques and the exact-keys / additionalProperties
+ * rules were DELETEd or DEMOTEd to warnings (see the per-site notes, each
+ * citing its QA_MAP section). Unknown fields are warnings now, in BOTH this
+ * validator and the repo validator. What stays hard: the universal gates
+ * (contrast, working CTA/anchors, real files, reduced-motion, honest
+ * declarations) and declaration-vs-declaration consistency.
  *
  * Usage: validateContract(contract, { contractDir, assetsManifest, patternsDir, resourcesDir })
  * Fase 6A: optional `resources` — registry slugs validated against
@@ -22,23 +24,28 @@
  * and a declared font dependency (-> google-fonts). Checked only when
  * BOTH opts.patternsDir and opts.resourcesDir are supplied, like the
  * declared-resources check.
- *   -> { ok, passes, failures: [{ check, detail }], total }
+ *   -> { ok, passes, failures: [{ check, detail }], warnings: [{ check, detail }], total }
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { contrastRatio, contrastPasses, hexFromLabel } from './contrast.mjs';
-import { isHex, sectionId, wordCount } from './util.mjs';
+import { isHex, sectionId } from './util.mjs';
 
 // Fase 6A: `resources` is the only OPTIONAL top-level field (schema v2.7).
-// Everything else at the top level must be exactly the 32 required keys.
+// Fase 14 (QA_MAP §3): the "exactly the 32 required keys" rule is gone —
+// unknown top-level fields are warnings now, not failures (see the top-level
+// check in validateContract). REQUIRED_TOP_LEVEL is kept as the known-keys
+// list (and as an export) for that warning.
 // Fase 12: `scaffold` joins it — an OPTIONAL top-level field naming which
 // of the three page shapes the compiler renders ("monument" |
 // "proof-first" | "narrative"). Absent = "monument" (the historic shape).
 // It is optional, never required: Roda Pagi / Senja / Arunika contracts
-// without it still validate exactly as before.
-export const OPTIONAL_TOP_LEVEL = ['resources', 'scaffold'];
+// without it still validate exactly as before. Fase 14 (QA_MAP §2f): the
+// scaffold value itself is declared freely now — the three names above are
+// the shapes the compiler knows, not a closed enum.
+export const OPTIONAL_TOP_LEVEL = ['resources', 'scaffold', 'form']; // 'form': C-20 form steps (compiler reads contract.form.steps); 'scaffold': C-01 (declared freely, not an enum gate)
 
-export const SCAFFOLDS = ['monument', 'proof-first', 'narrative'];
+export const SCAFFOLDS = ['monument', 'proof-first', 'narrative', 'editorial-ledger']; // informational only (Fase 14 §2f: scaffold is declared freely, not an enum gate)
 
 export const REQUIRED_TOP_LEVEL = [
   'aestheticRisk', 'antiDefault', 'banList', 'brief', 'colorRoles', 'external',
@@ -49,56 +56,47 @@ export const REQUIRED_TOP_LEVEL = [
   'stance', 'text', 'thesis', 'type', 'visitorJob',
 ];
 
-const HERO_REQUIRED = [
-  'framing', 'desktopComposition', 'mobileComposition', 'evidence', 'visualSubject',
-  'maxElements', 'visualAssetPath', 'visualAssetType', 'visualAssetPurpose',
-  'primaryCTA', 'h1Lines', 'highlightedLine', 'highlightColor', 'liveStatus',
-  'actionColor', 'handoff', 'copy', 'focalPoint', 'photo',
-];
+// Fase 14 (QA_MAP §3): HERO_REQUIRED deleted with the hero 19-field check below.
 
-const SECTION_REQUIRED = [
-  'name', 'purpose', 'visualIdea', 'layoutPattern', 'kicker', 'sub',
-  'maxEmptyFieldRatio', 'minComponents', 'minColumnBalance',
-];
+// Fase 14 (QA_MAP §3): SECTION_REQUIRED deleted with the per-section 9-field check below.
 
-const LAYOUT_PATTERNS = new Set([
-  'price-board', 'card-grid', 'option-widget', 'steps', 'gallery', 'timetable',
-  'form', 'testimonials', 'faq', 'cta-band', 'marquee', 'reference-grid',
-  'editorial-split', 'single-column', 'process', 'hero', 'proof-strip',
-  'case-study',
-]);
+// Fase 14 (QA_MAP §2b): LAYOUT_PATTERNS deleted with the layoutPattern enum below.
 
-const MOTION_VOCABULARY = new Set([
-  'zoom-through', 'pop-in', 'liquid-transition', 'count-up', 'particles',
-  'mask-transition', 'kinetic-typography', 'shape-morph', 'shape-transition',
-  'typewriter', 'flip', 'liquid-motion', 'line-draw', 'overshoot-easing', 'light-sweep',
-]);
+// Fase 14 (QA_MAP §2e): MOTION_VOCABULARY deleted with the vocabulary enum below.
 
 export function validateContract(c, opts = {}) {
   const failures = [];
   const passes = [];
+  const warnings = [];
+  // Fase 14 (QA_MAP §0/§2): DEMOTE — a warning is recorded in `warnings`,
+  // never in `failures`, and never changes `ok`. Only hard gates use check().
+  const warn = (name, detail = '') => {
+    warnings.push({ check: name, detail: String(detail ?? '') });
+  };
   const check = (name, ok, detail = '') => {
     (ok ? passes : failures).push({ check: name, detail: String(detail ?? '') });
   };
   const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
   const hasMin = (v, n) => typeof v === 'string' && v.length >= n;
 
-  // --- top level: exact 32 keys (+ optional resources, Fase 6A; schema additionalProperties: false) ---
+  // --- top level (Fase 14, QA_MAP §3) ---
+  // DELETE the exact-32-keys hard gate + the additionalProperties:false
+  // rule: an unknown top-level field is an extension, not a failure
+  // (field tak dikenal = warning). Missing keys are still caught by the
+  // per-area checks below (a missing hero fails the hero checks, a missing
+  // palette fails the palette checks, ...); the fields whose gates were
+  // deleted outright (patterns, rhythm, text, external) no longer fail
+  // when absent — that is the intended effect of deleting their gates,
+  // not a silent pass.
   if (!isObj(c)) {
-    return { ok: false, passes: [], failures: [{ check: 'contract is an object', detail: `got ${typeof c}` }], total: 1 };
+    return { ok: false, passes: [], failures: [{ check: 'contract is an object', detail: `got ${typeof c}` }], warnings: [], total: 1 };
   }
   const keys = Object.keys(c);
-  const missing = REQUIRED_TOP_LEVEL.filter((k) => !(k in c));
   const extra = keys.filter((k) => !REQUIRED_TOP_LEVEL.includes(k) && !OPTIONAL_TOP_LEVEL.includes(k));
-  check('top-level keys: exactly the 32 required v2.7 keys (+ optional resources)', missing.length === 0 && extra.length === 0,
-    missing.length ? `missing: ${missing.join(', ')}` : extra.length ? `extra: ${extra.join(', ')}` : '32/32 (+resources)');
+  for (const k of extra) warn(`unknown top-level field (extension, not a failure): ${k}`, 'field baru, belum dikenali validator');
   check('schemaVersion is exactly 2.7', c.schemaVersion === 2.7, `schemaVersion=${c.schemaVersion}`);
-  // Fase 12: scaffold, when declared, must be one of the three shapes
-  // the compiler knows how to render. An unknown scaffold is a hard
-  // fail — silently rendering the default shape would hide a typo.
-  check('scaffold (optional): monument | proof-first | narrative',
-    c.scaffold === undefined || SCAFFOLDS.includes(c.scaffold),
-    `scaffold=${c.scaffold ?? '(absent → monument)'}`);
+  // Fase 14 (QA_MAP §2f): DELETE the scaffold closed enum — the scaffold
+  // is declared freely (monument/proof-first/narrative/editorial/...).
 
   // --- palette + contrast (recomputed, never trusted) ---
   const tokens = Array.isArray(c.palette?.tokens) ? c.palette.tokens : [];
@@ -133,42 +131,47 @@ export function validateContract(c, opts = {}) {
   check('colorRoles: signalHex is the hex of a signal-role token',
     signalTokens.some((t) => String(t.hex).toUpperCase() === String(c.colorRoles?.signalHex ?? '').toUpperCase()),
     `signalHex=${c.colorRoles?.signalHex}`);
-  check('colorRoles: at most 2 signal roles, >= 1 brand, >= 1 background',
-    signalTokens.length <= 2 && roleValues.includes('brand') && roleValues.includes('background'),
-    `signal=${signalTokens.length}, roles=${[...new Set(roleValues)].join(',')}`);
-  check('colorRoles: signalMaxElements is 1..6 (system cap 6)',
-    Number.isInteger(c.colorRoles?.signalMaxElements) && c.colorRoles.signalMaxElements >= 1 && c.colorRoles.signalMaxElements <= 6,
-    `signalMaxElements=${c.colorRoles?.signalMaxElements}`);
-  check('colorRoles: no extra keys (schema additionalProperties: false)',
-    Object.keys(c.colorRoles ?? {}).sort().join(',') === 'roles,signalHex,signalMaxElements',
-    `keys=${Object.keys(c.colorRoles ?? {}).join(',')}`);
+  // Fase 14 (QA_MAP §2c/§3): DELETE the "at most 2 signal roles" cap — a
+  // palette with 3 signal colours is not a defect. KEEP: ≥1 brand and
+  // ≥1 background (a palette needs a voice and a field).
+  check('colorRoles: >= 1 brand, >= 1 background',
+    roleValues.includes('brand') && roleValues.includes('background'),
+    `roles=${[...new Set(roleValues)].join(',')}`);
+  // Fase 14 (QA_MAP §2c/§3): DELETE signalMaxElements 1–6 — the system cap
+  // 6 was calibrated from three sites, not perception.
+  // Fase 14 (QA_MAP §3): DELETE additionalProperties:false for colorRoles —
+  // extra keys (e.g. signalElements) are a warning, not a fail.
+  for (const k of Object.keys(c.colorRoles ?? {})) {
+    if (!['roles', 'signalHex', 'signalMaxElements', 'signalPlacements'].includes(k)) warn(`colorRoles: unknown key (extension, not a failure): ${k}`, 'field baru, belum dikenali validator');
+  }
 
   // --- hero ---
   const hero = isObj(c.hero) ? c.hero : {};
-  const heroMissing = HERO_REQUIRED.filter((k) => !(k in hero));
-  check('hero: all 19 required fields present', heroMissing.length === 0,
-    heroMissing.length ? `missing: ${heroMissing.join(', ')}` : '19/19');
-  check('hero.framing is a known framing', ['full-bleed-photo', 'immersive-image', 'editorial-asymmetric', 'text-led', 'interaction-led'].includes(hero.framing), `framing=${hero.framing}`);
-  check('hero.desktopComposition differs from mobileComposition',
-    hasMin(hero.desktopComposition, 10) && hasMin(hero.mobileComposition, 10) && hero.desktopComposition !== hero.mobileComposition, '');
-  check('hero.maxElements is 1..20', Number.isInteger(hero.maxElements) && hero.maxElements >= 1 && hero.maxElements <= 20, `maxElements=${hero.maxElements}`);
-  const h1Lines = Array.isArray(hero.h1Lines) ? hero.h1Lines : [];
-  check('hero.h1Lines has >= 2 lines', h1Lines.length >= 2, `${h1Lines.length} lines`);
-  const maxWords = hero.copy?.maxWordsPerLine;
-  check('hero: every h1 line is <= copy.maxWordsPerLine words',
-    Number.isInteger(maxWords) && maxWords >= 1 && maxWords <= 5
-    && h1Lines.every((l) => wordCount(l) <= maxWords),
-    h1Lines.map((l) => `${wordCount(l)}w`).join(', '));
-  check('hero.highlightedLine is a valid line index',
-    Number.isInteger(hero.highlightedLine) && hero.highlightedLine >= 0 && hero.highlightedLine < h1Lines.length,
-    `highlightedLine=${hero.highlightedLine}`);
-  check('hero.highlightColor is a palette token', tokenByHex.has(String(hero.highlightColor ?? '').toUpperCase()), `highlightColor=${hero.highlightColor}`);
-  check('hero.actionColor is a palette token whose role mentions "action"',
-    tokenByHex.has(String(hero.actionColor ?? '').toUpperCase())
-    && /action/i.test(String(tokenByHex.get(String(hero.actionColor ?? '').toUpperCase())?.role ?? '')),
-    `actionColor=${hero.actionColor}`);
-  check('hero.actionColor differs from highlightColor',
-    String(hero.actionColor ?? '').toUpperCase() !== String(hero.highlightColor ?? '').toUpperCase(), '');
+  // Fase 14 (QA_MAP §3): DELETE the hero 19-field requirement. What stays
+  // required is only what the design actually needs: H1 text, a primary
+  // CTA, and a visual / hero description.
+  // Fase 14 (v9, V1): h1Lines boleh string (legacy) atau objek { text, tone }
+  // (C-04 compiler) — keduanya adalah "H1 text ada".
+  const h1LineText = (l) => (typeof l === 'string' ? l : (l?.text ?? ''));
+  const hasH1 = Array.isArray(hero.h1Lines) && hero.h1Lines.length >= 1
+    && hero.h1Lines.every((l) => typeof h1LineText(l) === 'string' && h1LineText(l).trim().length > 0);
+  const hasCTA = isObj(hero.primaryCTA) && typeof hero.primaryCTA.destination === 'string' && hero.primaryCTA.destination.length > 0;
+  const hasVisual = hasMin(hero.visualSubject, 1) || hasMin(hero.visualAssetPath, 1);
+  check('hero: H1 text, primary CTA, and visual/description are present (§3: only these stay required)',
+    hasH1 && hasCTA && hasVisual,
+    !hasH1 ? 'no H1 text (h1Lines)' : !hasCTA ? 'no primaryCTA destination' : 'no visualSubject / visualAssetPath');
+  // Fase 14 (QA_MAP §2a): DELETE the hero.framing closed enum — framing is declared freely.
+  // Fase 14 (QA_MAP §2a): DELETE "desktop ≠ mobile" — a mobile layout that stacks desktop is legitimate.
+  // Fase 14 (QA_MAP §2a): DELETE hero.maxElements — the crowding budget is a Roda Pagi element budget, not a quality gate.
+  // Fase 14 (QA_MAP §2b/§2c): DELETE h1Lines ≥2 and the per-line ≤
+  // maxWordsPerLine word check — an H1 may be one mood sentence and a
+  // line may be longer than 5 words. (H1 presence itself is gated by the
+  // minimal hero check above; H1 honesty by copy.kind below, KEPT.)
+  // Fase 14 (QA_MAP §2b): DELETE highlightedLine — no H1 line is required to be highlighted.
+  // Fase 14 (QA_MAP §2b): DELETE highlightColor token — a highlight may use any means, not a palette token.
+  // Fase 14 (QA_MAP §2b): DELETE both actionColor checks — a CTA need not
+  // use a dedicated "action" token, and need not differ from highlightColor.
+  // CTA contrast is gated by the universal contrast checks (KEPT).
   // Fase 3C (2026-12-11): the H1's kind must be DECLARED — "promise" or
   // "mood". A mood H1 attests false explicitly (a declaration, not a
   // failure) and must carry a moodNote saying why it is not a promise and
@@ -187,18 +190,20 @@ export function validateContract(c, opts = {}) {
     hero.copy?.kind === 'mood'
       ? `moodNote=${typeof hero.copy?.moodNote === 'string' ? `${hero.copy.moodNote.trim().length} chars` : 'missing'} — say why the H1 is not a promise and where the checkable claims live (heroSub / evidence / rules)`
       : 'kind is not "mood" — no mood note required');
-  check('hero.focalPoint: loud element is h1, maxLoudElements is 1',
-    hero.focalPoint?.loudElement === 'h1' && hero.focalPoint?.maxLoudElements === 1, '');
-  check('hero.photo.photoType is a known type with evidence >= 10 chars',
-    ['humanMoment', 'interior', 'product', 'illustration', 'other'].includes(hero.photo?.photoType)
-    && hasMin(hero.photo?.evidence, 10), `photoType=${hero.photo?.photoType}`);
-  check('hero.evidence is 10..140 chars', typeof hero.evidence === 'string' && hero.evidence.length >= 10 && hero.evidence.length <= 140,
-    `${(hero.evidence ?? '').length} chars`);
-  check('hero.handoff.kind is none|static-proof|marquee|ticker',
-    ['none', 'static-proof', 'marquee', 'ticker'].includes(hero.handoff?.kind), `handoff=${hero.handoff?.kind}`);
+  // Fase 14 (QA_MAP §2c): DELETE focalPoint — "exactly 1 loud element and
+  // it must be the H1" is an Arunika focus budget (judged from the render).
+  // Fase 14 (QA_MAP §2c): DELETE hero.photo.photoType closed enum — any
+  // photo type may be declared. KEEP (a) the evidence: what the photo shows.
+  // Fase 14 (v9, V2): KEEP ini berlaku untuk foto yang dideklarasikan —
+  // hero tanpa foto (mis. framing demo-led) tidak punya evidence untuk dicek.
+  check('hero.photo.evidence describes what the photo shows (>= 10 chars)',
+    !hero.photo || hasMin(hero.photo?.evidence, 10), `evidence=${(hero.photo?.evidence ?? '').length} chars`);
+  // Fase 14 (QA_MAP §2a): hero.evidence 10–140 chars DEMOTED to a warning.
+  if (!(typeof hero.evidence === 'string' && hero.evidence.length >= 10 && hero.evidence.length <= 140)) warn('hero.evidence is 10..140 chars', `${(hero.evidence ?? '').length} chars`);
+  // Fase 14 (QA_MAP §2f): DELETE the handoff.kind closed enum — the handoff is declared freely.
   if (isObj(hero.primaryCTA)) {
     const dest = hero.primaryCTA.destination ?? '';
-    const sectionIds = new Set((Array.isArray(c.sections) ? c.sections : []).map((s) => sectionId(s.name)));
+    const sectionIds = new Set((Array.isArray(c.sections) ? c.sections : []).map((s) => sectionId(s)));
     sectionIds.add('utama');
     check('hero.primaryCTA destination anchor exists in the build',
       typeof dest === 'string' && (dest.startsWith('#') ? sectionIds.has(dest.slice(1)) : /^https?:\/\//.test(dest)),
@@ -208,29 +213,29 @@ export function validateContract(c, opts = {}) {
   // --- sections ---
   const sections = Array.isArray(c.sections) ? c.sections : [];
   check('sections has >= 1 entry', sections.length >= 1, `${sections.length} sections`);
+  // Fase 14 (QA_MAP §3): DELETE the per-section 9-field requirement +
+  // layoutPattern enum (18), minComponents ≥3, maxEmptyFieldRatio 0–0.6,
+  // minColumnBalance 0.4–0.9. A section is declared with a name + content
+  // (purpose/visualIdea) — kicker/sub/minComponents are not requirements.
+  // (Mirrors the surviving v2.2 per-section presence check in the repo
+  // validator, QA_MAP §2a.)
   sections.forEach((s, i) => {
-    const miss = SECTION_REQUIRED.filter((k) => !(k in s));
-    check(`sections[${i}] "${s?.name ?? '?'}": all 9 required fields`, miss.length === 0,
-      miss.length ? `missing: ${miss.join(', ')}` : '');
-    check(`sections[${i}] layoutPattern is a known pattern`, LAYOUT_PATTERNS.has(s?.layoutPattern), `layoutPattern=${s?.layoutPattern}`);
-    check(`sections[${i}] minComponents >= 3`, Number.isInteger(s?.minComponents) && s.minComponents >= 3, `minComponents=${s?.minComponents}`);
-    check(`sections[${i}] maxEmptyFieldRatio is 0..0.6`, typeof s?.maxEmptyFieldRatio === 'number' && s.maxEmptyFieldRatio >= 0 && s.maxEmptyFieldRatio <= 0.6, '');
-    check(`sections[${i}] minColumnBalance is 0.4..0.9`, typeof s?.minColumnBalance === 'number' && s.minColumnBalance >= 0.4 && s.minColumnBalance <= 0.9, '');
+    check(`sections[${i}] "${s?.name ?? '?'}": has a name and content (purpose/visualIdea)`,
+      isObj(s) && hasMin(s?.name, 1) && (hasMin(s?.purpose, 3) || hasMin(s?.visualIdea, 5)),
+      isObj(s) ? `name="${s?.name ?? '?'}"` : 'not an object');
   });
-  for (let i = 1; i < sections.length; i++) {
-    check(`sections[${i - 1}] and [${i}] do not share a layoutPattern`,
-      sections[i - 1]?.layoutPattern !== sections[i]?.layoutPattern,
-      `${sections[i - 1]?.layoutPattern} vs ${sections[i]?.layoutPattern}`);
-  }
+  // Fase 14 (QA_MAP §2b): DELETE the adjacent-different-layoutPattern rule —
+  // two adjacent sections may share a layout.
   const ideas = sections.map((s) => s?.visualIdea);
-  check('sections: visualIdea is distinct per section', new Set(ideas).size === ideas.length, '');
+  // Fase 14 (QA_MAP §2a): visualIdea distinct DEMOTED to a warning — deliberate repetition as rhythm is legitimate.
+  if (new Set(ideas).size !== ideas.length) warn('sections: visualIdea is distinct per section', 'two sections share a visual idea');
 
   // --- proof / rhythm ---
   const proof = isObj(c.proof) ? c.proof : {};
-  check('proof.galleryMin >= 4', Number.isInteger(proof.galleryMin) && proof.galleryMin >= 4, `galleryMin=${proof.galleryMin}`);
-  check('proof.faqMin >= 4', Number.isInteger(proof.faqMin) && proof.faqMin >= 4, `faqMin=${proof.faqMin}`);
-  check('proof.processSection is a real section name',
-    sections.some((s) => s?.name === proof.processSection), `processSection=${proof.processSection}`);
+  // Fase 14 (QA_MAP §2b): DELETE proof.galleryMin ≥4, proof.faqMin ≥4, and
+  // proof.processSection — the 4/4 proof package and process-as-closer are
+  // Senja/Arunika shapes, not trust itself. (namedPeople format + the
+  // labelled-omission exception below are KEPT.)
   if (Array.isArray(proof.namedPeople) && proof.namedPeople.length > 0) {
     check('proof.namedPeople entries have name + specialty >= 3 chars',
       proof.namedPeople.every((p) => hasMin(p?.name, 1) && hasMin(p?.specialty, 3)), '');
@@ -239,23 +244,27 @@ export function validateContract(c, opts = {}) {
       proof.namedPeopleForbiddenByBrief === true && hasMin(proof.namedPeopleOmissionReason, 20),
       'namedPeople is empty: needs namedPeopleForbiddenByBrief=true + omission reason >= 20 chars');
   }
+  // Fase 14 (v9, V3): jolt adalah strategi drama OPSIONAL — halaman tanpa
+  // jolt sah (repo validator: "a page without a jolt is legitimate"; L8
+  // dihapus sebagai hard rule). Hanya jolt yang dideklarasikan yang dicek.
   const jolt = isObj(c.rhythm?.jolt) ? c.rhythm.jolt : {};
   const joltIdx = sections.findIndex((s) => s?.name === jolt.section);
+  const noJolt = !jolt.kind && !jolt.section;
   check('rhythm.jolt.section is a section in the middle third',
-    ['marquee', 'dark-slab', 'gallery'].includes(jolt.kind) && joltIdx >= Math.floor(sections.length / 3)
-    && joltIdx <= Math.ceil((2 * sections.length) / 3) - 1,
+    noJolt || (['marquee', 'dark-slab', 'gallery'].includes(jolt.kind) && joltIdx >= Math.floor(sections.length / 3)
+    && joltIdx <= Math.ceil((2 * sections.length) / 3) - 1),
     `jolt=${jolt.kind} @ "${jolt.section}" (index ${joltIdx} of ${sections.length})`);
 
   // --- type / text / spacing ---
   const type = isObj(c.type) ? c.type : {};
-  check('type.families has 1..2 entries', Array.isArray(type.families) && type.families.length >= 1 && type.families.length <= 2, '');
+  // Fase 14 (QA_MAP §2a): type families 1–2 DEMOTED to a warning — a 3-family design may be harmonious.
+  if (!(Array.isArray(type.families) && type.families.length >= 1 && type.families.length <= 2)) warn('type.families has 1..2 entries', `${Array.isArray(type.families) ? type.families.length : 0} families declared`);
   check('type.scale.basePx > 0 and ratio > 1', type.scale?.basePx > 0 && type.scale?.ratio > 1, '');
   check('type.bodyMinPx >= 15 and labelMinPx >= 11', type.bodyMinPx >= 15 && type.labelMinPx >= 11, '');
-  check('type.displayWeight >= 800', Number.isInteger(type.displayWeight) && type.displayWeight >= 800, `displayWeight=${type.displayWeight}`);
-  check('type.label is uppercase with letter-spacing >= 0.12em',
-    type.label?.uppercase === true && typeof type.label?.letterSpacingEm === 'number' && type.label.letterSpacingEm >= 0.12,
-    `letterSpacingEm=${type.label?.letterSpacingEm}`);
-  check('text.maxWordsPerSection is 20..300', typeof c.text?.maxWordsPerSection === 'number' && c.text.maxWordsPerSection >= 20 && c.text.maxWordsPerSection <= 300, '');
+  // Fase 14 (QA_MAP §2b): DELETE displayWeight ≥800 — elegant 700 display type is legitimate.
+  // Fase 14 (QA_MAP §2b): DELETE the label gear (uppercase + tracking
+  // ≥0.12em) — Arunika typography, not universal hierarchy.
+  // Fase 14 (QA_MAP §2a): DELETE text.maxWordsPerSection — a word cap per section is not a readability measure.
   check('spacing.minSideGutterPx >= 16 and maxLineLengthChars <= 90',
     c.spacing?.minSideGutterPx >= 16 && c.spacing?.maxLineLengthChars > 0 && c.spacing?.maxLineLengthChars <= 90, '');
 
@@ -301,8 +310,12 @@ export function validateContract(c, opts = {}) {
 
   // --- motion (task-led, v2.7) ---
   const motion = isObj(c.motion) ? c.motion : {};
-  check('motion.mode is none|selective', ['none', 'selective'].includes(motion.mode), `mode=${motion.mode}`);
-  check('motion.rationale explains the choice (>= 20 chars)', hasMin(motion.rationale, 20), '');
+  // Fase 14 (QA_MAP §2f): motion.mode enum OPENED — any mode may be declared
+  // (none/selective/rich/...). What is gated is consistency between the
+  // declared mode and the techniques used, not the value itself.
+  check('motion.mode is declared (any mode)', typeof motion.mode === 'string' && motion.mode.length > 0, `mode=${motion.mode}`);
+  // Fase 14 (QA_MAP §2f): motion.rationale ≥20 DEMOTED to a warning.
+  if (!hasMin(motion.rationale, 20)) warn('motion.rationale explains the choice (>= 20 chars)', 'no rationale recorded for the motion choice');
   check('motion.reducedMotion is exactly true', motion.reducedMotion === true, '');
   check('motion.parallaxPct is 0..10', Number.isInteger(motion.parallaxPct) && motion.parallaxPct >= 0 && motion.parallaxPct <= 10, '');
   check('motion.parallaxOversizePct >= parallaxPct',
@@ -316,29 +329,21 @@ export function validateContract(c, opts = {}) {
     (motion.webgl?.library === 'none' && motion.webgl?.fallback === 'none')
     || (motion.webgl?.library !== 'none' && motion.webgl?.fallback === 'static-image'),
     `webgl=${motion.webgl?.library}/${motion.webgl?.fallback}`);
-  check('motion.budget values are in range',
-    Number.isInteger(motion.budget?.maxPinnedSections) && motion.budget.maxPinnedSections >= 0 && motion.budget.maxPinnedSections <= 2
-    && Number.isInteger(motion.budget?.maxWebGL) && motion.budget.maxWebGL >= 0 && motion.budget.maxWebGL <= 1
-    && Number.isInteger(motion.budget?.maxHorizontalSections) && motion.budget.maxHorizontalSections >= 0 && motion.budget.maxHorizontalSections <= 1
-    && Number.isInteger(motion.budget?.maxInteractionsPerSection) && motion.budget.maxInteractionsPerSection >= 0 && motion.budget.maxInteractionsPerSection <= 1
-    && Number.isInteger(motion.budget?.maxSignatureElements) && motion.budget.maxSignatureElements >= 0 && motion.budget.maxSignatureElements <= 1, '');
-  check('motion.rejected has >= 1 entry', Array.isArray(motion.rejected) && motion.rejected.length >= 1, '');
+  // Fase 14 (QA_MAP §2d/§2e): DELETE the motion.budget range caps
+  // (pin 0–2, WebGL 0–1, horizontal 0–1, interactions/section 0–1,
+  // signature 0–1) — spectacle caps, not quality gates. The signature
+  // budget CONSISTENCY check below stays (KEEP): when a signature is used,
+  // its budget must match.
+  // Fase 14 (QA_MAP §2e): motion.rejected DEMOTED to a warning — recording rejections is good process, not a requirement.
+  if (!(Array.isArray(motion.rejected) && motion.rejected.length >= 1)) warn('motion.rejected has >= 1 entry', 'no rejected effects recorded');
   const vocab = Array.isArray(motion.vocabulary) ? motion.vocabulary : [];
-  check('motion.vocabulary names are from the v2.7 effect list',
-    vocab.every((v) => MOTION_VOCABULARY.has(v)), vocab.filter((v) => !MOTION_VOCABULARY.has(v)).join(','));
-  (Array.isArray(motion.interactions) ? motion.interactions : []).forEach((x, i) => {
-    check(`motion.interactions[${i}] effect is in the declared vocabulary`,
-      vocab.includes(x?.effect) && sections.some((s) => s?.name === x?.section), `effect=${x?.effect}`);
-  });
-  if (motion.mode === 'none') {
-    check('motion.mode none: no techniques declared at all',
-      (motion.patterns ?? []).length === 0 && vocab.length === 0 && (motion.interactions ?? []).length === 0
-      && motion.signature === null && motion.library === 'none' && (motion.files ?? []).length === 0
-      && motion.heroLoadInMs === 0 && motion.revealCount === 0 && motion.parallaxPct === 0
-      && motion.lenis?.enabled === false && motion.webgl?.library === 'none' && motion.cssScrollDriven === false
-      && motion.budget?.maxPinnedSections === 0 && motion.budget?.maxWebGL === 0 && motion.budget?.maxHorizontalSections === 0
-      && motion.budget?.maxInteractionsPerSection === 0 && motion.budget?.maxSignatureElements === 0, '');
-  } else if (motion.mode === 'selective') {
+  // Fase 14 (QA_MAP §2e): DELETE the vocabulary enum — any effect name is legitimate; no effect list is a gate.
+  // Fase 14 (QA_MAP §2e): DELETE the per-interaction effect-in-vocabulary
+  // check with the vocabulary it depended on.
+  // Fase 14 (QA_MAP §2f): DELETE the mode-none purity check — mode none
+  // means "no motion is claimed", verified from the render, not from a
+  // prohibition list. The selective consistency checks below are KEPT.
+  if (motion.mode === 'selective') {
     const declared = (motion.patterns ?? []).length > 0 || vocab.length > 0 || (motion.interactions ?? []).length > 0
       || motion.signature !== null || motion.heroLoadInMs > 0 || motion.revealCount > 0 || motion.parallaxPct > 0
       || motion.lenis?.enabled === true || motion.webgl?.library !== 'none' || motion.cssScrollDriven === true;
@@ -350,18 +355,10 @@ export function validateContract(c, opts = {}) {
   }
   // patterns exist in the library (only when a patterns dir is supplied)
   const patterns = Array.isArray(c.patterns) ? c.patterns : [];
-  check('patterns has >= 3 entries with unique kebab-case names',
-    patterns.length >= 3 && new Set(patterns.map((p) => p?.pattern)).size === patterns.length
-    && patterns.every((p) => /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(p?.pattern ?? '') && hasMin(p?.source, 1)), '');
-  if (opts.patternsDir) {
-    let known = new Set();
-    try {
-      for (const f of readdirSync(opts.patternsDir)) if (f.endsWith('.json')) known.add(f.replace(/\.json$/, ''));
-    } catch { /* dir missing -> every pattern fails below */ }
-    patterns.forEach((p, i) => {
-      check(`patterns[${i}] "${p?.pattern}" exists in data/patterns/`, known.has(p?.pattern), known.size === 0 ? 'patterns dir missing or empty' : '');
-    });
-  }
+  // Fase 14 (QA_MAP §2c/§3): DELETE patterns ≥3 + kebab-case + source —
+  // mining named patterns is a method, not a quality gate.
+  // Fase 14 (QA_MAP §2c/§3): DELETE the per-pattern exists-in-library
+  // check — a pattern need not already exist in data/patterns/.
 
   // --- resources (Fase 6A): declared registry resources, license-verified only ---
   const resources = Array.isArray(c.resources) ? c.resources : null;
@@ -430,28 +427,42 @@ export function validateContract(c, opts = {}) {
   }
 
   // --- decisions / predictions / approval / misc prose ---
-  check('majorDecisions has 3..5 entries with all fields',
-    Array.isArray(c.majorDecisions) && c.majorDecisions.length >= 3 && c.majorDecisions.length <= 5
+  // Fase 14 (QA_MAP §2a/§3): MajorDecisions count 3–5 DEMOTED to a warning;
+  // the per-decision format stays a hard gate.
+  check('majorDecisions entries have all fields',
+    Array.isArray(c.majorDecisions)
     && c.majorDecisions.every((d) => hasMin(d?.decision, 5) && hasMin(d?.rejectedAlternative, 5)
       && ['timeless', 'trend', 'original', 'novel'].includes(d?.reasonClass) && hasMin(d?.reason, 5) && hasMin(d?.cost, 5) && hasMin(d?.mitigation, 5)), '');
-  check('precommitmentPredictions has 2..3 entries with a VERIFIED-status passSignal',
-    Array.isArray(c.precommitmentPredictions) && c.precommitmentPredictions.length >= 2 && c.precommitmentPredictions.length <= 3
+  if (Array.isArray(c.majorDecisions) && (c.majorDecisions.length < 3 || c.majorDecisions.length > 5)) {
+    warn('majorDecisions has 3..5 entries', `${c.majorDecisions.length} major decision(s) recorded — fewer than 3 recorded decisions is noted, not failed`);
+  }
+  // Fase 14 (QA_MAP §2a/§3): Predictions count 2–3 DEMOTED to a warning;
+  // the per-prediction format (dimension + VERIFIED-status passSignal) stays.
+  check('precommitmentPredictions entries have a VERIFIED-status passSignal',
+    Array.isArray(c.precommitmentPredictions)
     && c.precommitmentPredictions.every((p) => ['perception', 'comprehension', 'responsive'].includes(p?.dimension)
       && hasMin(p?.claim, 5) && hasMin(p?.viewport, 5) && hasMin(p?.passSignal, 5) && /VERIFIED/i.test(p.passSignal)), '');
+  if (Array.isArray(c.precommitmentPredictions) && (c.precommitmentPredictions.length < 2 || c.precommitmentPredictions.length > 3)) {
+    warn('precommitmentPredictions has 2..3 entries', `${c.precommitmentPredictions.length} pre-render prediction(s) recorded`);
+  }
   check('operatorApproval has by/date/version',
     hasMin(c.operatorApproval?.by, 1) && /^\d{4}-\d{2}-\d{2}$/.test(c.operatorApproval?.date ?? '') && hasMin(c.operatorApproval?.version, 1), '');
+  // Fase 14 (QA_MAP §2a): prose minimum lengths (≥10 / non-empty) DEMOTED
+  // to warnings — "arah terlalu pendek untuk dinilai", not a fail.
   for (const k of ['thesis', 'loadBearingIdea', 'aestheticRisk']) {
-    check(`${k} is >= 10 chars`, hasMin(c[k], 10), '');
+    if (!hasMin(c[k], 10)) warn(`${k} is >= 10 chars`, 'arah terlalu pendek untuk dinilai');
   }
   for (const k of ['brief', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo', 'hardestConstraint', 'signatureElement']) {
-    check(`${k} is non-empty`, hasMin(c[k], k === 'brief' ? 1 : 3), '');
+    if (!hasMin(c[k], k === 'brief' ? 1 : 3)) warn(`${k} is non-empty`, 'arah terlalu pendek untuk dinilai');
   }
-  check('banList has >= 1 entry', Array.isArray(c.banList) && c.banList.length >= 1, '');
-  check('antiDefault has genericDefault + whatChanged (>= 10 chars)',
-    hasMin(c.antiDefault?.genericDefault, 10) && hasMin(c.antiDefault?.whatChanged, 10), '');
+  // Fase 14 (QA_MAP §3): BanList as process DEMOTED to a warning when empty.
+  if (!(Array.isArray(c.banList) && c.banList.length >= 1)) warn('banList has >= 1 entry', 'no ban list recorded');
+  // Fase 14 (QA_MAP §3): AntiDefault as process DEMOTED to a warning when
+  // missing/short — the generic-default + what-changed record is process.
+  if (!(hasMin(c.antiDefault?.genericDefault, 10) && hasMin(c.antiDefault?.whatChanged, 10))) warn('antiDefault has genericDefault + whatChanged (>= 10 chars)', 'anti-default intent too short to judge');
   check('stance has sourceTruth >= 10 chars + evidence class + for/against',
     hasMin(c.stance?.sourceTruth, 10) && ['USER-PROVIDED', 'VERIFIED', 'INFERRED'].includes(c.stance?.sourceTruthEvidence)
     && hasMin(c.stance?.for, 5) && hasMin(c.stance?.against, 5), '');
 
-  return { ok: failures.length === 0, passes, failures, total: passes.length + failures.length };
+  return { ok: failures.length === 0, passes, failures, warnings, total: passes.length + failures.length };
 }
