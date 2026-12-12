@@ -6,21 +6,21 @@
     "commit": "4f0e8f8",
     "license": "MIT"
   },
-  "site": "examples/ades-landing-page",
-  "mode": "light",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/runs/pilot-e2e-5/site",
+  "mode": "no slop",
   "note": "Unslop has no detector and no automatic score. This is a checklist runner: deterministic sub-checks are measured, judgement calls are MANUAL items for the agent. MANUAL never fails the gate.",
   "counts": {
-    "pass": 16,
-    "manual": 7,
-    "fail": 3,
-    "warn": 1
+    "pass": 17,
+    "warn": 3,
+    "manual": 7
   },
   "passes": [
     {
       "id": "U1",
       "name": "grid & spacing",
       "counts": {
-        "pass": 2,
+        "pass": 1,
+        "warn": 1,
         "manual": 1
       },
       "items": [
@@ -33,8 +33,8 @@
         {
           "id": "U1-scale",
           "name": "Space tokens on the 4/8/16/32/48/64 scale",
-          "status": "pass",
-          "detail": "nilai spacing memakai skala token"
+          "status": "warn",
+          "detail": "2 nilai di luar skala token: .wrap padding:20px (baris 95); .wrap padding:20px (baris 95)"
         },
         {
           "id": "U1-judgement",
@@ -48,15 +48,16 @@
       "id": "U2",
       "name": "color",
       "counts": {
-        "pass": 3,
-        "manual": 1
+        "pass": 2,
+        "manual": 1,
+        "warn": 1
       },
       "items": [
         {
           "id": "U2-accent",
           "name": "One accent color",
           "status": "pass",
-          "detail": "aksen #7FB069, 2 penempatan (maks 6)"
+          "detail": "aksen #7FB069, 0 penempatan (maks 6)"
         },
         {
           "id": "U2-gradient-text",
@@ -73,8 +74,8 @@
         {
           "id": "U2-light",
           "name": "One light element per screen",
-          "status": "pass",
-          "detail": "aksen menutupi 3.1% viewport pertama (R23r render, dalam cap 8%) — di-wire dari qa/hallmark.json"
+          "status": "warn",
+          "detail": "aksen menutupi 6.4% viewport pertama (R23r render, dalam cap 8%) — di-wire dari qa/hallmark.json"
         }
       ]
     },
@@ -82,28 +83,27 @@
       "id": "U3",
       "name": "typography",
       "counts": {
-        "fail": 2,
-        "pass": 1,
+        "pass": 3,
         "manual": 1
       },
       "items": [
         {
           "id": "U3-weight",
           "name": "Heading weight 400–500 (never 700–900)",
-          "status": "fail",
-          "detail": "bobot heading di luar 400–500: .hero h1 900 (baris 157); .section-head h2 900 (baris 181)"
+          "status": "pass",
+          "detail": "semua bobot heading 400–500"
         },
         {
           "id": "U3-tracking",
           "name": "Tracking: 0 <16px, -0.02em >=40px, -0.03em >=56px",
-          "status": "fail",
-          "detail": "tracking di luar aturan: .hero h1 -.02em @ clamp(2rem, 9vw, 3.5rem) (baris 157); .anno-label .06em @ 12px (baris 168); .hero-time .big -.02em @ clamp(24px,4.5vw,30px) (baris 170); .hero-time .unit .12em @ clamp(18px,2.6vw,26px) (baris 171); .process-now .12em @ 13px (baris 230); .card .note .12em @ 12px (baris 253); .card .pick .12em @ 14px (baris 255); .example-badge .08em @ 12px (baris 326); .case-kind .1em @ 13px (baris 337); .ref-card .ref-state .12em @ 13px (baris 354); .contact-block b .12em @ 14px (baris 417); .price-live .label .12em @ 14px (baris 443); .summary .sum-row span .12em @ 14px (baris 473)"
+          "status": "pass",
+          "detail": "tracking mengikuti aturan ukuran"
         },
         {
           "id": "U3-hero-size",
           "name": "Hero 56–72 desktop / 36–44 mobile",
           "status": "pass",
-          "detail": "hero clamp(2.5rem,8vw,3.5rem), clamp(2rem, 9vw, 3.5rem), clamp(2rem, 9vw, 3.5rem) (mobile)"
+          "detail": "hero clamp(2.5rem,8vw,3.5rem), clamp(40px, 7vw, 84px), clamp(40px, 7vw, 84px) (mobile)"
         },
         {
           "id": "U3-scale",
@@ -117,16 +117,15 @@
       "id": "U4",
       "name": "radii & shadows",
       "counts": {
-        "fail": 1,
-        "manual": 1,
-        "pass": 1
+        "pass": 2,
+        "manual": 1
       },
       "items": [
         {
           "id": "U4-radius",
           "name": "Nested radii: control 8–10, card 12–16, panel 14–20",
-          "status": "fail",
-          "detail": ".btn 999px (kontrol harus 8–10, baris 139); button.submit 999px (kontrol harus 8–10, baris 445); .hero-demo-load 999px (kartu/panel harus 12–20, baris 661)"
+          "status": "pass",
+          "detail": "radius kontrol/kartu/panel dalam rentang"
         },
         {
           "id": "U4-nesting",
@@ -201,7 +200,7 @@
           "id": "U6-titled-image",
           "name": "Max 1 image with a title per screen",
           "status": "warn",
-          "detail": "7 gambar berjudul di halaman"
+          "detail": "6 gambar berjudul di halaman"
         },
         {
           "id": "U6-real-text",
@@ -243,13 +242,13 @@
           "id": "U8-template",
           "name": "Template test: change the product name — the screen still fits",
           "status": "pass",
-          "detail": "sign-off tercatat (qa/unslop-signoff.json): pass — Ganti nama produk/klien di kepala: H1 'Landing page yang hidup. Angkanya bisa dicek.' + foto Roda Pagi + harga Rp1.500.000 + validator 467/467 — layar ini tidak"
+          "detail": "sign-off tercatat (qa/unslop-signoff.json): pass — Ganti nama produk/klien di kepala: H1 '1 landing page. Lolos QA sebelum live.' + strip bukti (Rp1.500.000, 2 revisi, 7–14 hari, QA gate v2.7) + foto Roda Pagi +"
         },
         {
           "id": "U8-direction",
           "name": "Direction in 5 lines, not a picture of the idea",
           "status": "pass",
-          "detail": "direction 5 baris tercatat: \"Jasa pembuatan landing page yang buktiny\" / \"H1 serif Fraunces dua baris: janji deliv\" / \"Sinyal hijau-daun di atas arang hijau; s\" / \"Kolom foto editorial: tangkapan layar pr\" / \"Satu momen gerak: smooth-scroll Lenis; t\""
+          "detail": "direction 5 baris tercatat: \"Jasa pembuatan landing page yang buktiny\" / \"H1 dua baris: janji deliverable ('1 land\" / \"Sinyal hijau-daun di atas arang hijau; s\" / \"Foto kerja editorial sebagai band di baw\" / \"Satu momen gerak: hero load-in GSAP 550m\""
         }
       ]
     },
@@ -264,7 +263,7 @@
           "id": "U9-process",
           "name": "2+ directions, user picks one, refine, polish",
           "status": "pass",
-          "detail": "sign-off tercatat: 16 arah dipertimbangkan, dipilih oleh operator — 16 deal dijalankan scripts/direction.mjs (seed 1–16) pada brief yang sama; seed 7 dipilih karena tuple-nya baru (registry-proof|editorial-asymmetric|scroll-prog"
+          "detail": "sign-off tercatat: 2 arah dipertimbangkan, dipilih oleh operator — 2 deal dijalankan scripts/direction.mjs pada brief yang sama: deal pilot-e2e-4 (seed 1775980172, paper #F6F4EE, motion none — judge ESCALATED) dan re-deal pilot"
         }
       ]
     }

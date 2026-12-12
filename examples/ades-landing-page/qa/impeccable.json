@@ -8,10 +8,9 @@
     "rulesPorted": "10/62",
     "note": "Port statis 10 rule detektor; binary Rust TIDAK di-vendor; skor Nielsen /40 TIDAK diadopsi sebagai verdict (putusan duel D3). Metodologi dual-agent + 5 persona + cognitive load tetap prosedural di docs/qa/review-procedure.md."
   },
-  "site": "examples/ades-landing-page",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/runs/pilot-e2e-5/site",
   "counts": {
-    "pass": 8,
-    "warn": 2
+    "pass": 10
   },
   "checks": [
     {
@@ -42,7 +41,7 @@
       "id": "IMP-05",
       "name": "skipped-heading: no skipped levels, exactly one h1",
       "status": "pass",
-      "detail": "25 heading, 1× h1, tanpa loncat level"
+      "detail": "24 heading, 1× h1, tanpa loncat level"
     },
     {
       "id": "IMP-06",
@@ -65,14 +64,14 @@
     {
       "id": "IMP-09",
       "name": "ai-color-palette: not the generic cream+terracotta palette",
-      "status": "warn",
-      "detail": "field #F6F4EE dekat krem default #F4F1EA (aksen bukan terakota)"
+      "status": "pass",
+      "detail": "palet bukan krem+terakota generik"
     },
     {
       "id": "IMP-10",
       "name": "em-dash-overuse: at most 40 em-dashes in visible copy",
-      "status": "warn",
-      "detail": "28× em-dash di copy terlihat (batas ADES-ADAPT 40; repo Inggris memakai ambang lebih rendah)"
+      "status": "pass",
+      "detail": "5× em-dash di copy terlihat (batas ADES-ADAPT 40; repo Inggris memakai ambang lebih rendah)"
     }
   ]
 }

@@ -6,12 +6,11 @@
     "skill": "motion",
     "runtime": "gsap (executor, unchanged)"
   },
-  "site": "examples/ades-landing-page",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/runs/pilot-e2e-5/site",
   "note": "Canonical tokens: data/motion-policy.json. Fase 18: compile.mjs reads that file at build time (checkMotionPolicy, warning-level); this script is the hard gate (M15).",
   "counts": {
     "manual": 5,
-    "pass": 9,
-    "warn": 1,
+    "pass": 10,
     "deviation": 1,
     "na": 2
   },
@@ -37,8 +36,8 @@
     {
       "id": "M04",
       "name": "Duration budget: UI <=300ms",
-      "status": "warn",
-      "detail": "reveal 600ms lolos allowance marketing emilkowalski (0.5–0.6 dtk) TAPI melebihi cap entrance unslop (300–500ms) — konflik lintas tahap untuk pemilik compiler"
+      "status": "pass",
+      "detail": "semua durasi UI dalam anggaran (press 100–160, hover <=300, modal/drawer <=500)"
     },
     {
       "id": "M05",
@@ -98,13 +97,13 @@
       "id": "M14",
       "name": "Layout shift: img dims, font size-adjust + preload, skeleton",
       "status": "pass",
-      "detail": "img berdimensi, fallback font size-adjust + preload"
+      "detail": "img berdimensi; tanpa webfont (system-ui) — sub-cek font tidak berlaku"
     },
     {
       "id": "M15",
       "name": "GSAP token conformance",
       "status": "pass",
-      "detail": "reveal 1 elemen — kanon: y:24, 0.6s, power2.out, start 'top 88%', once (verifikasi nilai di build, bukan di kontrak); parallax 0% — sesuai kanon (tanpa parallax)"
+      "detail": "parallax 0% — sesuai kanon (tanpa parallax)"
     },
     {
       "id": "M16",

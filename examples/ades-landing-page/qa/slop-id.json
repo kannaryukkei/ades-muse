@@ -2,11 +2,10 @@
   "tool": "qa-slop-id.mjs",
   "status": "PASS",
   "counts": {
-    "pass": 5,
-    "warn": 2
+    "pass": 7
   },
-  "score": 10,
-  "words": 894,
+  "score": 0,
+  "words": 449,
   "thresholds": {
     "warn": 20,
     "fail": 30
@@ -30,14 +29,8 @@
       "id": "ID-meta",
       "name": "Meta-commentary (bicara soal halaman itu sendiri)",
       "weight": 8,
-      "points": 8,
-      "hits": [
-        {
-          "phrase": "di halaman ini",
-          "count": 1,
-          "points": 8
-        }
-      ]
+      "points": 0,
+      "hits": []
     },
     {
       "id": "ID-hedge",
@@ -70,8 +63,8 @@
     {
       "id": "ID-meta",
       "name": "Meta-commentary (bicara soal halaman itu sendiri)",
-      "status": "warn",
-      "detail": "8 poin dari \"di halaman ini\" ×1 — informatif, vonis di ID-score"
+      "status": "pass",
+      "detail": "tidak ada temuan"
     },
     {
       "id": "ID-hedge",
@@ -88,15 +81,15 @@
     {
       "id": "ID-emdash",
       "name": "Em-dash <= 2 per 100 kata",
-      "status": "warn",
-      "detail": "28 em-dash atas 894 kata (3.13/100 kata)"
+      "status": "pass",
+      "detail": "5 em-dash atas 449 kata (1.11/100 kata)"
     },
     {
       "id": "ID-score",
       "name": "Skor slop Indonesia < 20 (ambang 20/30/50 cc-polymath)",
       "status": "pass",
-      "detail": "skor 10 atas 894 kata — bukan slop"
+      "detail": "skor 0 atas 449 kata — bukan slop"
     }
   ],
-  "generatedAt": "2026-12-12T18:20:29.889Z"
+  "generatedAt": "2026-12-12T23:27:35.804Z"
 }

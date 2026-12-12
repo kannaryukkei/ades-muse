@@ -7,10 +7,10 @@
     "commit": "04977e15",
     "license": "MIT"
   },
-  "site": "examples/ades-landing-page",
-  "verdict": "FIX",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/runs/pilot-e2e-5/site",
+  "verdict": "SHIP",
   "floor": {
-    "fail": 2,
+    "fail": 0,
     "total": 17
   },
   "reflex": {
@@ -29,7 +29,7 @@
       "bodyComposition": "ledger",
       "dividerLanguage": "dotted-rule",
       "buttonVoice": "uppercase-tracked",
-      "imageTreatment": "screenshot",
+      "imageTreatment": "photo",
       "revealPattern": "fade-slide"
     },
     "comparedAgainst": []
@@ -41,98 +41,98 @@
       "heroFits1280x800": null,
       "sections": [
         {
-          "words": 63,
+          "words": 38,
           "height": 900,
-          "perWindow": 63,
+          "perWindow": 38,
           "padTop": 88
         },
         {
-          "words": 26,
+          "words": 17,
           "height": 549.21875,
-          "perWindow": 26,
+          "perWindow": 17,
           "padTop": 144
         },
         {
-          "words": 61,
-          "height": 984.296875,
-          "perWindow": 30.5,
+          "words": 31,
+          "height": 870.15625,
+          "perWindow": 31,
           "padTop": 160
         },
         {
-          "words": 64,
-          "height": 720.5625,
-          "perWindow": 64,
+          "words": 29,
+          "height": 726.9375,
+          "perWindow": 29,
           "padTop": 120
         },
         {
-          "words": 39,
+          "words": 27,
           "height": 582.375,
-          "perWindow": 39,
+          "perWindow": 27,
           "padTop": 160
         },
         {
-          "words": 108,
-          "height": 888.640625,
-          "perWindow": 108,
+          "words": 47,
+          "height": 637.578125,
+          "perWindow": 47,
           "padTop": 128
         },
         {
-          "words": 126,
-          "height": 761.6875,
-          "perWindow": 126,
+          "words": 47,
+          "height": 668.59375,
+          "perWindow": 47,
           "padTop": 144
-        },
-        {
-          "words": 40,
-          "height": 610.9375,
-          "perWindow": 40,
-          "padTop": 160
         },
         {
           "words": 33,
-          "height": 1251.578125,
-          "perWindow": 16.5,
+          "height": 703.28125,
+          "perWindow": 33,
+          "padTop": 160
+        },
+        {
+          "words": 15,
+          "height": 956.484375,
+          "perWindow": 7.5,
           "padTop": 120
         },
         {
-          "words": 30,
-          "height": 918.78125,
-          "perWindow": 15,
+          "words": 41,
+          "height": 1152.78125,
+          "perWindow": 20.5,
           "padTop": 128
         },
         {
-          "words": 19,
+          "words": 15,
           "height": 523.0625,
-          "perWindow": 19,
+          "perWindow": 15,
           "padTop": 144
         },
         {
-          "words": 18,
-          "height": 555.96875,
-          "perWindow": 18,
+          "words": 10,
+          "height": 512.78125,
+          "perWindow": 10,
           "padTop": 160
         }
       ],
-      "maxWordsPerWindow": 126,
+      "maxWordsPerWindow": 47,
       "signal": "#7FB069",
-      "accentArea": 39824.1845703125,
-      "accentCount": 3,
-      "accentPct": 3.072853747709298,
+      "accentArea": 83191.85620117188,
+      "accentCount": 4,
+      "accentPct": 6.419124706880545,
       "medianH2": 40,
-      "photoFracBelowHero": 0.04585631646902805,
+      "photoFracBelowHero": 0.14119601328903655,
       "overflowX": false
     },
     "viewport1280x800": {
-      "heroBottom": 805.046875,
+      "heroBottom": 800,
       "ctaVisible": true,
       "h1Visible": true
     }
   },
   "counts": {
-    "pass": 23,
-    "fail": 3,
+    "pass": 25,
     "manual": 1,
-    "not_verified": 1
+    "not_verified": 1,
+    "warn": 1
   },
   "checks": [
     {
@@ -204,8 +204,8 @@
     {
       "id": "F11",
       "name": "Word budget: <=450 visible words",
-      "status": "fail",
-      "detail": "894 kata terlihat di halaman (anggaran hallmark: 450) — potong sebelum bicara soal rasa"
+      "status": "pass",
+      "detail": "449 kata terlihat (anggaran 450)"
     },
     {
       "id": "F12",
@@ -223,7 +223,7 @@
       "id": "F14",
       "name": "First CSS line is the stamp",
       "status": "pass",
-      "detail": "stamp: /* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v14, Visual Contract v2."
+      "detail": "stamp: /* ADES · ADES — landing page ADES (Pilot 1 pilot-e2e-4, Fase 22): kontrak lengk"
     },
     {
       "id": "F15",
@@ -234,14 +234,14 @@
     {
       "id": "F16",
       "name": "sloplint --render clean (roll-up: 0 Floor FAIL)",
-      "status": "fail",
-      "detail": "1 Floor FAIL terbuka — perbaiki dulu"
+      "status": "pass",
+      "detail": "semua Floor gate lolos"
     },
     {
       "id": "R23",
       "name": "Accent past ~5% of viewport",
       "status": "manual",
-      "detail": "proxy statis: 8 aturan memakai #7fb069 (cap kontrak: 6; penempatan tercatat: header a.cta, hero a.cta) — persentase area aksen di viewport hanya bisa diukur dari render; lihat rendered.accentPct"
+      "detail": "proxy statis: 8 aturan memakai #7fb069 (cap kontrak: 6; penempatan tercatat: tidak ada) — persentase area aksen di viewport hanya bisa diukur dari render; lihat rendered.accentPct"
     },
     {
       "id": "R59",
@@ -282,14 +282,14 @@
     {
       "id": "F11w",
       "name": "Words per 900px window <=80 at 1440",
-      "status": "fail",
-      "detail": "jendela terpadat 126 kata/900px (>80)"
+      "status": "pass",
+      "detail": "jendela terpadat 47 kata/900px"
     },
     {
       "id": "R23r",
       "name": "Accent render coverage <=8%",
-      "status": "pass",
-      "detail": "aksen menutupi 3.1% viewport pertama (3 elemen)"
+      "status": "warn",
+      "detail": "aksen menutupi 6.4% viewport pertama (4 elemen)"
     },
     {
       "id": "R78r",
@@ -301,7 +301,7 @@
       "id": "R83r",
       "name": "Photos <=1/3 of page below hero (rendered)",
       "status": "pass",
-      "detail": "foto menutupi 5% halaman di bawah hero"
+      "detail": "foto menutupi 14% halaman di bawah hero"
     }
   ],
   "finish": {
@@ -316,7 +316,7 @@
       {
         "id": "F1",
         "status": "pass",
-        "note": "Tidak ada straight quotes di prose terlihat (grep text node: 0)."
+        "note": "0 straight quotes di prose terlihat (text node: 0 double, 0 single). Kutipan memakai curly ‘’/“” dari compiler (case-quote) dan FAQ."
       },
       {
         "id": "F2",
@@ -326,17 +326,17 @@
       {
         "id": "F3",
         "status": "fail",
-        "note": "h1,h2{text-wrap:balance} ada di CSS built (baris 544) — gate melarang balance pada display heads."
+        "note": "h1,h2{text-wrap:balance} ada di CSS built (1 aturan) — gate melarang balance pada display heads. Sama seperti v15."
       },
       {
         "id": "F4",
         "status": "pass",
-        "note": "Satu resep filled-primary (.cta/.btn), 3 pemakaian (header, hero, pita CTA) — tidak ada dua tombol filled berdampingan."
+        "note": "Satu resep filled-primary (.cta signal + .btn dark), pemakaian di header/hero/layanan/pita CTA — tidak ada dua tombol filled berdampingan (hero: .cta + .ghost outlined)."
       },
       {
         "id": "F5",
         "status": "pass",
-        "note": "border-radius:50% hanya di .eye-toggle (kontrol) dan .anno-dot (penanda) — bukan ikon di dalam koin berwarna."
+        "note": "border-radius:50% ada di 2 aturan CSS (.eye-toggle 48px + .anno-dot 14px) tapi keduanya dead rule — tidak ada elemennya di body framing evidence-strip; tidak ada ikon di dalam koin berwarna yang dirender."
       },
       {
         "id": "F6",
@@ -346,17 +346,17 @@
       {
         "id": "F7",
         "status": "pass",
-        "note": "6× border-radius:999px, semuanya kontrol/tag/badge (.btn/.cta/.ghost/.status/submit/.hero-demo-load) — kategori yang dikecualikan."
+        "note": "1× border-radius:999px, hanya .status (pill badge) — kategori yang dikecualikan (kontrol/tag/badge)."
       },
       {
         "id": "F8",
         "status": "pass",
-        "note": "Satu pola koreografi scroll (Lenis smooth-scroll + satu reveal)."
+        "note": "Tidak ada koreografi scroll: Lenis mati, reveal 0. Satu-satunya gerak ber-JS adalah hero load-in GSAP 550ms (3 gsap.from: H1/strip/CTA) + galeri horizontal scroll-snap native — satu pola gerak."
       },
       {
         "id": "F9",
         "status": "pass",
-        "note": "Tidak ada avatar / URL stok berkata-kunci orang (grep avatar/unsplash/pexels/randomuser: 0)."
+        "note": "Tidak ada avatar / URL stok berkata-kunci orang (grep avatar/unsplash/pexels/randomuser di src/href: 0). Foto hero lokal assets/hero.jpg."
       },
       {
         "id": "F10",
@@ -366,17 +366,17 @@
       {
         "id": "F11",
         "status": "pass",
-        "note": "Underline hanya default (footer/nav/demo-fallback) — tanpa thickness >2px atau offset >0,25em."
+        "note": "Underline hanya default/none (text-decoration:none di link/button) — tanpa thickness >2px atau offset >0,25em."
       },
       {
         "id": "F12",
         "status": "fail",
-        "note": "Probe 1440: 5 flex row tinggi tak sama tanpa align-items:center (.quotes 190/160/194; .ledger-row ×3 dengan leader 2px; .ledger-row 53/43/2/26). Di 390: 3 (.quotes, .ledger-row, .cta-row 57/61)."
+        "note": "Probe 1440: flex row tinggi tak sama (.showcase-grid 217/226/226; ledger per-section sama: 59/59/59, 34/34/34/34, 59/59/59; quotes 158/158; cta-row 61/61; cases 239/239; pstep 155/155/155). Di 390: ledger Layanan 166/59/59, showcase-grid 254/226/226, quotes 209/180, cta-row 57/61, cases 257/223."
       },
       {
         "id": "F13",
         "status": "fail",
-        "note": "Fraunces memegang 2 peran: display H1 (900) + nav (600). Wajah outlier membawa lebih dari satu peran."
+        "note": "system-ui memegang semua peran: display H1/H2 (500) + body + nav. Satu wajah, banyak peran — konsekuensi keputusan system-ui yang dipaksa binary overused-font. Sama seperti v15."
       },
       {
         "id": "F14",
@@ -386,17 +386,17 @@
       {
         "id": "F15",
         "status": "pass",
-        "note": "Section-head: 1 centred vs 7 left-aligned; satu resep container; satu gaya tombol primer."
+        "note": "Section-head: 0 centred vs 8 left-aligned; satu resep container; satu gaya tombol primer."
       },
       {
         "id": "F16",
         "status": "fail",
-        "note": "Tidak ada ::selection, caret-color, atau scrollbar-color di CSS built (grep: 0)."
+        "note": "Tidak ada ::selection, caret-color, atau scrollbar-color di CSS built (grep: 0). Sama seperti v15."
       },
       {
         "id": "F17",
         "status": "pass",
-        "note": "Tidak ada text sliver di 1440 (probe: 0). Catatan: satu blockquote di 390 selebar 14,5ch × 4 baris — gate ini hanya 1440."
+        "note": "Tidak ada text sliver di 1440 maupun 390 (probe: 0 elemen teks terlihat berlebar <=2px)."
       },
       {
         "id": "F18",
@@ -406,17 +406,17 @@
       {
         "id": "F19",
         "status": "fail",
-        "note": "5 bobot dipakai berjalan (400/600/700/800/900) — lebih dari 3."
+        "note": "5 bobot dipakai berjalan (500/600/700/800/900) — lebih dari 3."
       },
       {
         "id": "F20",
         "status": "pass",
-        "note": "Tidak ada baris terakhir grid yang yatim (probe: 0)."
+        "note": "Tidak ada baris terakhir grid yang yatim (probe 1440: showcase-grid [1,2], cases [2], quotes stacked [1,1]; 390: semua 1-per-baris)."
       },
       {
         "id": "F21",
         "status": "pass",
-        "note": "T16 taste-pregate: 25 heading, 1× h1, tanpa loncat level."
+        "note": "1× h1, 11× h2, 12× h3, 0× h4 — tanpa loncat level."
       },
       {
         "id": "F22",
@@ -426,24 +426,24 @@
       {
         "id": "F23",
         "status": "pass",
-        "note": "lang='id', <title>, dan meta description ada."
+        "note": "lang='id', <title> 'ADES, landing page 1 halaman, lolos QA', dan meta description ada."
       },
       {
         "id": "F24",
         "status": "pass",
-        "note": "Shadow terlebar 32px blur dengan spread 0 (bukan spread negatif) — bukan kasus gate ini."
+        "note": "Shadow terlebar 32px blur dengan spread 0 (0 12px 32px) — bukan spread negatif; ring 0 0 0 5px bukan shadow."
       },
       {
         "id": "F25",
         "status": "pass",
-        "note": "Tidak ada konten ≥40 kata yang hilang di 375 (nav dikecualikan); tidak ada tabel yang membuka dengan 2+ kolom off-screen."
+        "note": "Tidak ada konten ≥40 kata yang hilang di 375 (probe: 0; yang terdeteksi hanya <script>, bukan konten)."
       },
       {
         "id": "F26",
         "status": "fail",
-        "note": "Probe: 7 paragraf/head berakhir satu kata di baris terakhir pada 1440, 13 pada 390 — termasuk H2 yang berakhir stub 'template.' di 390. Caveat: probe memakai fallback font (Google Fonts diblokir tunnel di VM); bungkus bisa bergeser bila Fraunces termuat."
+        "note": "Probe: 2 spot di 1440 (pstep '…tujuan halaman.' + big-statement '…via WhatsApp' berakhir 1 kata); 5 spot di 375/390 (H2 'Kenapa bukan template.', pstep, 2× example-note berakhir 'nyata', big-statement)."
       }
     ]
   },
-  "finishReview": "fix/rebuild — ada Floor FAIL atau Reflex terbuka; finish review oleh reviewer di konteks segar harus menyebut kata pertama recapture/rebuild/fix/ship"
+  "finishReview": "ship — 0 Floor FAIL + 0 Reflex terbuka (finish review tetap ditulis reviewer di konteks segar; lihat docs/qa/review-procedure.md)"
 }

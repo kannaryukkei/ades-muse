@@ -3,19 +3,16 @@
   "source": "data/anti-default-veto.json",
   "verdict": "VETO PASS",
   "counts": {
-    "warn": 2,
-    "pass": 6
+    "pass": 7,
+    "warn": 1
   },
   "checks": [
     {
       "id": "V1",
       "name": "cream-serif-terracotta",
-      "status": "warn",
-      "detail": "field #F6F4EE dalam jarak 9 dari krem default #F4F1EA; display memakai serif \"Fraunces\"",
-      "signals": [
-        "field #F6F4EE dalam jarak 9 dari krem default #F4F1EA",
-        "display memakai serif \"Fraunces\""
-      ],
+      "status": "pass",
+      "detail": "tidak ada sinyal klaster 1",
+      "signals": [],
       "pinnedByBrief": true
     },
     {
@@ -51,9 +48,9 @@
       "id": "V5",
       "name": "template-chrome",
       "status": "warn",
-      "detail": "eyebrow all-caps tracked-out: 13 selector (.brand, .btn, .cta, .ghost, …)",
+      "detail": "eyebrow all-caps tracked-out: 12 selector (.brand, .btn, .cta, .ghost, …)",
       "signals": [
-        "eyebrow all-caps tracked-out: 13 selector (.brand, .btn, .cta, .ghost, …)"
+        "eyebrow all-caps tracked-out: 12 selector (.brand, .btn, .cta, .ghost, …)"
       ]
     },
     {
@@ -69,9 +66,8 @@
       "id": "V7",
       "name": "boldness-everywhere",
       "status": "pass",
-      "detail": "elemen berani: H1 weight 900 raksasa; 3 CTA terisi signal",
+      "detail": "elemen berani: 3 CTA terisi signal",
       "signals": [
-        "H1 weight 900 raksasa",
         "3 CTA terisi signal"
       ]
     },
@@ -79,8 +75,8 @@
       "id": "V8",
       "name": "scattered-motion",
       "status": "pass",
-      "detail": "1 reveal — dalam batas satu momen orkestrasi",
-      "revealCount": 1
+      "detail": "0 reveal — dalam batas satu momen orkestrasi",
+      "revealCount": 0
     }
   ],
   "pinnedPaletteNote": "Palet berasal dari kontrak (brief) — V1/V2 hanya diagnosis (warn), bukan fail: \"the brief's own words always win\"."

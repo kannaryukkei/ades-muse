@@ -1,16 +1,15 @@
 {
   "tool": "qa-ux-rules.mjs (Fase 15C D2 — ui-ux-pro-max-skill)",
   "source": "data/ux-rules.json: 240 aturan dari quick-reference.md (komit 24355cfc); 38 entri terimplementasi sebagai X01–X31",
-  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
-  "generatedAt": "2026-12-12T18:20:29.001Z",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/runs/pilot-e2e-5/site",
+  "generatedAt": "2026-12-12T23:27:34.949Z",
   "counts": {
-    "pass": 24,
-    "fail": 1,
-    "warn": 3,
-    "na": 2,
+    "pass": 23,
+    "warn": 4,
+    "na": 3,
     "not_verified": 1
   },
-  "verdict": "FAIL",
+  "verdict": "PASS",
   "checks": [
     {
       "id": "X01",
@@ -99,7 +98,7 @@
       "id": "X07",
       "name": "heading-hierarchy",
       "status": "pass",
-      "detail": "25 heading, H1 tepat 1, tanpa lompat level",
+      "detail": "24 heading, H1 tepat 1, tanpa lompat level",
       "rules": [
         {
           "ruleId": "heading-hierarchy",
@@ -112,7 +111,7 @@
       "id": "X08",
       "name": "touch-target-size",
       "status": "pass",
-      "detail": "15 target pointer diukur di 390px, semua ≥24px — 3 di antaranya 24–44px (di bawah rekomendasi Apple/Material 44/48)",
+      "detail": "12 target pointer diukur di 390px, semua ≥24px — 3 di antaranya 24–44px (di bawah rekomendasi Apple/Material 44/48)",
       "rules": [
         {
           "ruleId": "web-target-size",
@@ -225,8 +224,8 @@
     {
       "id": "X16",
       "name": "readable-font-size",
-      "status": "fail",
-      "detail": "font body terkecil di 390px: 14px dari 54 elemen (batas 16px)",
+      "status": "pass",
+      "detail": "font body terkecil di 390px: 16px dari 42 elemen (batas 16px)",
       "rules": [
         {
           "ruleId": "readable-font-size",
@@ -371,8 +370,8 @@
     {
       "id": "X26",
       "name": "font-loading",
-      "status": "pass",
-      "detail": "font-display: swap (display=swap) — tidak ada FOIT",
+      "status": "na",
+      "detail": "tidak ada webfont — cek tidak berlaku",
       "rules": [
         {
           "ruleId": "font-loading",
@@ -442,8 +441,8 @@
     {
       "id": "X31",
       "name": "number-formatting",
-      "status": "pass",
-      "detail": "6 jumlah Rp berformat id-ID (titik ribuan)",
+      "status": "warn",
+      "detail": "format bukan id-ID: Rp1.500.000, (id-ID: Rp1.500.000)",
       "rules": [
         {
           "ruleId": "number-formatting",

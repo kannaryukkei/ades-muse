@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2.7,
-  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v14, Visual Contract v2.7 — Fase 19: pipeline repo-driven (impeccable binary, skill-rules, detektor slop Indonesia) + perbaikan temuan pipeline baru",
-  "brief": "Jasa pembuatan landing page, Online — seluruh Indonesia. Konsultasi 24 jam setiap hari via WhatsApp, tidak ada hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000. v8 (Fase 13): arah baru dari nol — hero menampilkan produk asli (tangkapan layar Roda Pagi yang live, bukan foto stok), identitas hijau-daun sinyal, copy berani; testimoni + studi kasus adalah CONTOH FIKTIF berlabel atas izin user 12 Des 2026 (tidak pernah disajikan sebagai klien nyata); bukti nyata tetap Roda Pagi, angka QA build v5, dan harga final.",
-  "thesis": "Website yang menunjukkan produknya, bukan stok foto: hero-nya tangkapan layar Roda Pagi yang live, buktinya angka yang bisa dicek, lalu 3 situs live yang bisa dibuka — Senja featured — dan suaranya testimoni + studi kasus contoh yang diberi label jelas — bukan janji.",
-  "feeling": "Berani, jujur, bisa dicek — hero hijau-daun sinyal di atas arang hijau, produk asli di depan, bukti angka tepat di bawah hero, lalu ruang bukti gelap berisi 3 situs live (Senja paling besar), lalu suara contoh yang diberi label.",
-  "visitorJob": "Lihat produknya (Roda Pagi yang live), baca bukti + contohnya, lalu pesan paket starter.",
+  "project": "ADES — landing page ADES (Pilot 1 pilot-e2e-4, Fase 22): kontrak lengkap dari draft run-2026-12-12-22-26-55-kp9i — hero evidence-strip + galeri horizontal-scroll, BUKAN operator-approved",
+  "brief": "Jasa pembuatan landing page, Online. Online — seluruh Indonesia Setiap hari 00.00–24.00, Tidak ada — buka setiap hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000. v15 (Fase 22): hero menampilkan strip bukti, galeri Roda Pagi horizontal-scroll; testimoni + studi kasus adalah CONTOH FIKTIF berlabel atas izin user 12 Des 2026 (tidak pernah disajikan sebagai klien nyata); bukti nyata tetap Roda Pagi, angka QA build v5, dan harga final.",
+  "thesis": "Website yang membuktikan dirinya sendiri: landing page ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien.",
+  "feeling": "Tegas, jujur, bisa dicek — tidak ada janji yang tidak bisa dibuktikan.",
+  "visitorJob": "Paham apa itu ADES, lihat bukti nyatanya (Roda Pagi), lalu pesan paket starter.",
   "primaryAction": "Chat WhatsApp +62 812-4602-7946 untuk memesan paket starter — konsultasi 24 jam.",
-  "mustNotDo": "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar; jangan mengarang alamat, jam kerja, garansi uang kembali, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946). Testimoni + studi kasus fiktif BOLEH dipakai hanya sebagai CONTOH berlabel 'Contoh' yang terlihat di halaman (izin user 12 Des 2026) — jangan pernah menyajikannya sebagai klien/testimoni nyata, jangan hapus labelnya. Jangan memakai foto stok laptop sebagai hero; jangan memakai pin-scale hero atau wordmark monument — scroll tidak boleh ditahan.",
-  "hardestConstraint": "Menjual ADES tanpa mengarang bukti nyata: tidak ada testimoni nyata, tidak ada daftar klien, tidak ada klaim tier business, tidak ada garansi uang kembali — hanya Roda Pagi (contoh internal), angka paket starter yang sudah final, dan angka QA build v5 yang sudah diukur. Testimoni + studi kasus fiktif diizinkan user sebagai CONTOH berlabel — label 'Contoh' harus terlihat di halaman, dan FAQ menjelaskan bahwa keduanya ilustrasi. Hero harus menampilkan produk asli (tangkapan layar Roda Pagi), bukan foto stok. Plus: hero mobile 390px harus memuat CTA di dalam viewport pertama; adegan 3D harus punya fallback statis bila WebGL mati.",
+  "mustNotDo": "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar atau testimoni; jangan mengarang alamat, jam kerja, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946). Testimoni + studi kasus fiktif BOLEH dipakai hanya sebagai CONTOH berlabel 'Contoh — ilustrasi, bukan klien nyata' yang terlihat di halaman (izin user 12 Des 2026) — jangan pernah menyajikannya sebagai klien/testimoni nyata, jangan hapus labelnya.",
+  "hardestConstraint": "Menjual ADES tanpa mengarang bukti apa pun: tidak ada testimoni, tidak ada daftar klien, tidak ada klaim tier business — hanya Roda Pagi (contoh internal) dan angka paket starter yang sudah final.",
   "palette": {
     "tokens": [
       {
@@ -23,7 +23,7 @@
       {
         "name": "paper",
         "hex": "#F5F5F5",
-        "role": "Light field — services and form bands; text on dark fields."
+        "role": "Light field — services and form bands; text on dark fields. (Koreksi operator run pilot-e2e-5: #F6F4EE di-flag binary impeccable cream-palette di run pilot-e2e-4; #F5F5F5 adalah paper live v15 yang CLEAN menurut probe.)"
       },
       {
         "name": "orange",
@@ -154,48 +154,47 @@
     ],
     "scale": {
       "basePx": 16,
-      "ratio": 1.4,
-      "h1": "clamp(2rem, 9vw, 3.5rem)",
-      "h2": "clamp(1.5rem, 6vw, 2.5rem)",
-      "display": "clamp(2rem, 9vw, 3.5rem)"
+      "ratio": 1.25,
+      "h1": "clamp(40px, 7vw, 84px)",
+      "h2": "clamp(28px, 4vw, 40px)",
+      "display": "clamp(56px, 10vw, 120px)"
     },
     "bodyMinPx": 16,
     "labelMinPx": 12,
     "displayWeight": 500,
     "label": {
       "uppercase": true,
-      "letterSpacingEm": 0.05
+      "letterSpacingEm": 0.12
     }
   },
   "hero": {
-    "framing": "editorial-asymmetric",
-    "desktopComposition": "Editorial-asymmetric: kolom copy kiri (H1 serif Fraunces dua baris paper di atas field ink; satu baris fakta di bawah H1: kategori + validator 467/467; satu baris CTA primer WhatsApp + sekunder ke Bukti Angka) + kolom foto kanan (tangkapan layar Roda Pagi 1440px sebagai foto editorial, bukan iframe); kolom copy lebih lebar dari kolom foto; H1 56px.",
-    "mobileComposition": "Independent composition: H1 serif dua baris di atas (clearance 56px dari header fixed); baris fakta; CTA primer + sekunder menumpuk dan tetap masuk viewport pertama 390x844; foto Roda Pagi di bawah CTA (bukan iframe, bukan tombol muat demo) setinggi 148px; evidence hero hanya tampil di desktop (fakta yang sama ada di heroSub + facts row) — hero mobile tepat 844px (diukur). Gutter 20px di 390px.",
-    "evidence": "Roda Pagi live, contoh internal.",
-    "visualSubject": "Kolom foto editorial: tangkapan layar Roda Pagi (contoh internal live) di samping kolom copy — produk asli ADES, bukan stok foto, bukan iframe.",
-    "visualAssetPath": "assets/roda-pagi-desktop.png",
-    "visualAssetType": "screenshot of live site (internal example)",
-    "visualAssetPurpose": "Foto editorial di hero: tangkapan layar Roda Pagi yang sama dengan situs live yang ditautkan di galeri/showcase. Produk asli ADES, bukan stok foto.",
+    "framing": "evidence-strip",
+    "desktopComposition": "Evidence-strip: H1 janji dua baris di atas field ink, strip bukti 4 fakta yang bisa dicek (harga, revisi, waktu, QA) tepat di bawah H1, baris CTA primer WhatsApp + sekunder ke Contoh Nyata, pill live kecil di bawah CTA; foto hero (laptop berkode, Unsplash, ilustrasi) sebagai band di bawah CTA, bukan fokus — kepercayaan dibawa strip, bukan foto. Tanpa sub (F12: maks 2 blok sebelum CTA) dan tanpa numeral waktu besar.",
+    "mobileComposition": "Independent composition: H1 dua baris di atas (clearance 56px dari header fixed); strip bukti 4 fakta membungkus; CTA primer + sekunder menumpuk dan tetap masuk viewport pertama 390x844; pill live di bawah CTA; foto hero sebagai band 20vh di bawah CTA. Gutter 20px di 390px.",
+    "evidence": "Paket starter Rp1.500.000 | 2 putaran revisi | 7–14 hari kerja | Lolos QA gate v2.7",
+    "visualSubject": "Hero evidence-strip: H1 janji + strip 4 fakta yang bisa dicek + pill live + CTA; foto band di bawah CTA adalah laptop dengan kode di layarnya di atas meja kerja putih yang terang — foto ilustrasi Unsplash, bukan foto ADES.",
+    "maxElements": 15,
+    "visualAssetPath": "assets/hero.jpg",
+    "visualAssetType": "licensed photograph (Unsplash)",
+    "visualAssetPurpose": "Foto band hero di bawah CTA: laptop dengan kode di layar sebagai suasana kerja — ilustrasi, bukan bukti. Bukti yang bisa dicek adalah strip 4 fakta di hero + Roda Pagi yang live.",
     "primaryCTA": {
       "label": "Pesan paket starter",
       "destination": "https://wa.me/6281246027946",
-      "expectedResult": "Opens WhatsApp chat with ADES (+62 812-4602-7946) to order the starter package — consultation 24 hours, no form, no data collected on this page.",
-      "placement": "Hero, in the CTA row directly under the fact line (heroSub), above the demo frame"
+      "expectedResult": "Membuka chat WhatsApp dengan ADES (+62 812-4602-7946) untuk memesan paket starter — konsultasi setiap hari, tanpa form, tanpa data yang dikumpulkan di halaman ini.",
+      "placement": "Hero, in the CTA row directly under the evidence line"
     },
     "secondaryCTA": {
-      "label": "Lihat angka QA",
-      "destination": "#bukti-angka"
+      "label": "Lihat contoh Roda Pagi",
+      "destination": "#contoh-nyata"
     },
     "h1Lines": [
-      {
-        "text": "Landing page yang hidup.",
-        "tone": "plain"
-      },
-      {
-        "text": "Angkanya bisa dicek.",
-        "tone": "plain"
-      }
+      "1 landing page.",
+      "Lolos QA sebelum live."
     ],
+    "highlightedLine": 0,
+    "highlightColor": "#7FB069",
+    "liveStatus": "00.00 WIB · buka setiap hari",
+    "actionColor": "#7FB069",
     "handoff": {
       "kind": "none"
     },
@@ -203,11 +202,15 @@
       "maxWordsPerLine": 4,
       "kind": "promise",
       "promisesAttested": true,
-      "promiseNote": "H1 adalah janji atas deliverable yang bisa dicek, bukan jaminan hasil: 'Landing page yang hidup. Angkanya bisa dicek.' menjanjikan halaman yang live + angka QA yang bisa diverifikasi pengunjung di halaman ini sendiri (Roda Pagi live, validator 467/467, harga Rp1.500.000, 2 revisi, 7-14 hari kerja di heroSub/Bukti Angka/Layanan). Bukan menjamin hasil penjualan untuk setiap klien. maxWordsPerLine 4 (bukan 3): sintaks Indonesia butuh relativizer 'yang' di baris 1; tetap satu klausa pendek per baris. Ronde 2: baris 2 diubah dari tone 'action' (hijau sinyal) ke 'plain' (paper) — judge D3 R23r FAIL: aksen hijau menutupi 9,1% viewport pertama (baris H1 hijau sendiri 5,7%); tanpa baris hijau, aksen tinggal ~3,4% (2 CTA + pill status) dan R23r lolos. Dua-nada H1 dikorbankan demi gate; perubahan terlihat tetap ada (serif Fraunces + kata baru + palet hijau)."
+      "promiseNote": "H1 adalah janji atas deliverable yang bisa dicek, bukan jaminan hasil: '1 landing page. Lolos QA sebelum live.' menjanjikan 1 landing page yang lolos QA gate v2.7 sebelum diserahkan — dicek di halaman ini (Roda Pagi live, harga Rp1.500.000, 2 revisi, 7-14 hari kerja). maxWordsPerLine 4 (bukan 3): baris 2 butuh 4 kata."
+    },
+    "focalPoint": {
+      "loudElement": "h1",
+      "maxLoudElements": 1
     },
     "photo": {
       "photoType": "other",
-      "evidence": "Roda Pagi desktop screenshot, 1440x900 — tangkapan layar situs contoh internal ADES yang live di GitHub Pages; dipakai sebagai foto editorial di kolom kanan hero v13 (v9-v12 dipakai sebagai poster facade demo iframe). Bukan situs klien, bukan stok foto."
+      "evidence": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it. Unsplash — photo-1498050108023-c5249f4df085 Unsplash License — free for commercial use, no attribution required. Illustrative photo, NOT a photo of ADES."
     }
   },
   "text": {
@@ -216,8 +219,8 @@
   "sections": [
     {
       "name": "Hero",
-      "purpose": "State the offer in one glance — H1 serif dua baris + foto editorial Roda Pagi di hero: halaman yang hidup, angkanya bisa dicek.",
-      "visualIdea": "Kolom copy kiri + kolom foto kanan di atas field ink; H1 Fraunces dua baris (baris 2 hijau sinyal), baris fakta, CTA. Tanpa foto panel 42%, tanpa numeral, tanpa pill status, tanpa facts row, tanpa iframe demo.",
+      "purpose": "State the offer in one glance — H1 janji dua baris + strip 4 fakta yang bisa dicek + CTA; pill live di bawah CTA; foto hanya band pendukung di bawah CTA.",
+      "visualIdea": "H1 dua baris di atas field ink; strip bukti 4 fakta; baris CTA; pill live di bawah CTA; foto band di bawah CTA. Tanpa sub (F12) dan tanpa numeral waktu besar, tanpa facts row terpisah.",
       "layoutPattern": "hero",
       "role": "hero",
       "gapPx": 120,
@@ -246,8 +249,7 @@
       "gapPx": 160,
       "head": {
         "style": "statement",
-        "title": "3 situs, 3 bentuk.",
-        "sub": "Buka ketiganya, bukan mockup."
+        "title": "3 situs."
       },
       "contentKey": "showcase"
     },
@@ -278,8 +280,8 @@
     },
     {
       "name": "Testimoni",
-      "purpose": "Rhythm break + trust: tiga testimoni named + hasil terukur (T1, S3) — semuanya contoh ilustrasi berlabel, karena tidak ada klien nyata.",
-      "visualIdea": "Tiga kutipan editorial bertumpuk penuh lebar — bukan grid kartu — nama, peran, organisasi, hasil terukur di bawah kutipan, badge 'Contoh'.",
+      "purpose": "Rhythm break + trust: dua testimoni named + hasil terukur (T1, S3) — semuanya contoh ilustrasi berlabel \"Contoh — ilustrasi, bukan klien nyata\", karena tidak ada klien nyata.",
+      "visualIdea": "Dua kutipan editorial bertumpuk penuh lebar — bukan grid kartu — nama, peran, organisasi, hasil terukur di bawah kutipan, badge 'Contoh — ilustrasi, bukan klien nyata'.",
       "layoutPattern": "testimonials",
       "role": "voices",
       "gapPx": 128,
@@ -289,14 +291,14 @@
     },
     {
       "name": "Studi Kasus",
-      "purpose": "Bukti hasil yang lebih dalam dari kutipan: tiga studi kasus contoh dengan angka hasil (T7) — berlabel jelas, bukan klien nyata.",
-      "visualIdea": "Tiga studi kasus sebagai baris ledger: nama, jenis, detail, hasil besar berangka, badge 'Studi kasus contoh'.",
+      "purpose": "Bukti hasil yang lebih dalam dari kutipan: dua studi kasus contoh dengan angka hasil (T7) — berlabel jelas \"Contoh — ilustrasi, bukan klien nyata\", bukan klien nyata.",
+      "visualIdea": "Dua studi kasus sebagai baris ledger: nama, jenis, detail, hasil besar berangka, badge 'Studi kasus contoh — ilustrasi, bukan klien nyata'.",
       "layoutPattern": "case-study",
       "role": "cases",
       "gapPx": 144,
       "head": {
         "style": "statement",
-        "title": "3 contoh, 3 angka."
+        "title": "2 contoh."
       }
     },
     {
@@ -313,20 +315,20 @@
     },
     {
       "name": "Contoh Nyata",
-      "purpose": "Show the real proof: Roda Pagi, the internal example built with ADES, live on GitHub Pages — desktop and mobile. Satu contoh, bukan portofolio. Keberatan 'apakah buktinya nyata?' dijawab di sini (S8).",
-      "visualIdea": "Tiga screenshot Roda Pagi (desktop hero, mobile hero, desktop price board) dalam galeri mockup-grid (mockup laptop + phone) + lightbox PhotoSwipe — satu momen gerak halaman ini (deal D1).",
+      "purpose": "Show the real proof: Roda Pagi, the internal example built with ADES, live on GitHub Pages — desktop and mobile. Satu contoh, bukan portofolio. Satu-satunya momen gerak halaman ini: galeri horizontal scroll-snap (momen deal Fase 22).",
+      "visualIdea": "Tiga screenshot Roda Pagi (desktop hero, mobile hero, desktop price board) dalam galeri horizontal scroll-snap bernomor — geser, tanpa JS, tanpa lightbox.",
       "layoutPattern": "gallery",
-      "galleryForm": "mockup-grid",
       "role": "evidence",
       "gapPx": 120,
       "head": {
         "style": "none"
-      }
+      },
+      "galleryForm": "horizontal-scroll"
     },
     {
       "name": "FAQ",
-      "purpose": "Answer the real objections (what ADES is, the price, how to order, when to consult, is there a money-back guarantee) as a native accordion — keberatan operasional sebagai penutup.",
-      "visualIdea": "FAQ accordion: pertanyaan + jawaban singkat yang hanya memakai fakta di halaman ini — termasuk jawaban jujur 'tidak ada garansi uang kembali'.",
+      "purpose": "Answer the real objections (what ADES is, the price, how to order, when to consult, is there a money-back guarantee, are the testimonials real) as a native accordion — keberatan operasional sebagai penutup, termasuk pengungkapan bahwa testimoni + studi kasus adalah contoh ilustrasi.",
+      "visualIdea": "FAQ accordion: pertanyaan + jawaban singkat yang hanya memakai fakta di halaman ini — termasuk jawaban jujur 'tidak ada garansi uang kembali' dan 'testimoni + studi kasus adalah contoh, bukan klien nyata'.",
       "layoutPattern": "faq",
       "role": "objection",
       "gapPx": 128,
@@ -355,48 +357,49 @@
       "gapPx": 160,
       "head": {
         "style": "statement",
-        "title": "Ceritakan, setujui, lalu live."
+        "title": "Ceritakan, lalu live."
       }
     },
     {
       "name": "Footer",
       "purpose": "Provenance satu baris + batasan jujur + kontak. Bukan section dinding.",
-      "visualIdea": "Footer ink: tiga kolom pendek (identitas, konsultasi, layanan) + satu baris provenance \"Dibangun dengan GSAP, Playwright, dst.\" + batasan: belum ada testimoni klien; tier business belum dijual.",
+      "visualIdea": "Footer ink: tiga kolom pendek (identitas, konsultasi, layanan) + satu baris provenance + batasan: belum ada testimoni klien; tier business belum dijual.",
       "layoutPattern": "single-column",
       "role": "footer",
+      "gapPx": 0,
       "head": {
         "style": "none"
       }
     }
   ],
   "spacing": {
-    "minSideGutterPx": 24,
+    "minSideGutterPx": 20,
     "maxLineLengthChars": 68
   },
   "imagery": [
+    {
+      "source": "Unsplash — photo-1498050108023-c5249f4df085",
+      "rights": "Unsplash License — free for commercial use, no attribution required. Illustrative photo, NOT a photo of ADES.",
+      "kind": "photo",
+      "crop": "1400x932 landscape, used as band below the CTA (desktop) / band below the CTA (mobile)",
+      "localFile": "assets/hero.jpg",
+      "loadEvidence": "File sudah ada di repo (examples/ades-landing-page/assets/hero.jpg, 1400x932, 159876 byte, md5 1d1e6181e7be2b15bc6022d10e53dbf8) — disalin ke runs/pilot-e2e-4/contract/assets/hero.jpg untuk build lokal. Tidak perlu unduh, tidak perlu upload user.",
+      "role": "hero",
+      "assetType": "licensed photograph (Unsplash)",
+      "subject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it",
+      "purpose": "Foto band hero di bawah CTA: suasana kerja — ilustrasi, bukan bukti. Bukti yang bisa dicek adalah strip 4 fakta di hero + Roda Pagi yang live."
+    },
     {
       "source": "Roda Pagi live — https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/ (screenshot 11 Des 2026)",
       "rights": "Screenshot of the ADES internal example, live on GitHub Pages — not a client site, not a stock photo.",
       "kind": "photo",
       "crop": "1440x900 desktop viewport",
       "localFile": "assets/roda-pagi-desktop.png",
-      "loadEvidence": "Playwright 2026-12-11: naturalWidth > 0 at 1440; images 4/4 loaded",
-      "role": "hero",
-      "assetType": "screenshot of live site",
-      "subject": "Roda Pagi hero on desktop: 'Sepeda kembali jalan hari ini.' — the product ADES builds, shown as the hero.",
-      "purpose": "The hero image: the actual product, not a stock photo — the visitor sees what ADES builds before reading a word."
-    },
-    {
-      "source": "Roda Pagi live — https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/ (screenshot 11 Des 2026)",
-      "rights": "Screenshot of the ADES internal example, live on GitHub Pages — not a client site, not a testimonial.",
-      "kind": "photo",
-      "crop": "1440x900 desktop viewport",
-      "localFile": "assets/roda-pagi-desktop.png",
-      "loadEvidence": "Playwright 2026-12-11: naturalWidth > 0 at 1440; images 4/4 loaded",
+      "loadEvidence": "Playwright 2026-12-11: naturalWidth > 0 at 1440; images 4/4 loaded (catatan v15, dipakai ulang).",
       "role": "proof",
       "assetType": "screenshot of live site",
-      "subject": "Roda Pagi hero on desktop: 'Sepeda kembali jalan hari ini.' with workshop photo",
-      "purpose": "Proof figure: the live Roda Pagi example, desktop hero."
+      "subject": "Roda Pagi hero on desktop: 'Sepeda kembali jalan hari ini.' — the product ADES builds, shown as the hero.",
+      "purpose": "Proof figure 01 di galeri horizontal-scroll Contoh Nyata: Roda Pagi desktop."
     },
     {
       "source": "Roda Pagi live — https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/ (screenshot 11 Des 2026)",
@@ -404,11 +407,11 @@
       "kind": "photo",
       "crop": "390x844 mobile viewport",
       "localFile": "assets/roda-pagi-mobile.png",
-      "loadEvidence": "Playwright 2026-12-11: naturalWidth > 0 at 1440; images 4/4 loaded",
+      "loadEvidence": "Playwright 2026-12-11: naturalWidth > 0 at 1440; images 4/4 loaded (catatan v15, dipakai ulang).",
       "role": "proof",
       "assetType": "screenshot of live site",
       "subject": "Roda Pagi hero on mobile: photo top band, ink panel below",
-      "purpose": "Proof figure: the live Roda Pagi example, mobile hero."
+      "purpose": "Proof figure 02 di galeri horizontal-scroll Contoh Nyata: Roda Pagi mobile."
     },
     {
       "source": "Roda Pagi live — https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/ (screenshot 11 Des 2026)",
@@ -416,18 +419,18 @@
       "kind": "photo",
       "crop": "1440x900 desktop viewport",
       "localFile": "assets/roda-pagi-harga.png",
-      "loadEvidence": "Playwright 2026-12-11: naturalWidth > 0 at 1440; images 4/4 loaded",
+      "loadEvidence": "Playwright 2026-12-11: naturalWidth > 0 at 1440; images 4/4 loaded (catatan v15, dipakai ulang).",
       "role": "proof",
       "assetType": "screenshot of live site",
       "subject": "Roda Pagi price board on desktop: 'Harga jelas sebelum sepeda disentuh.', Tune-up dasar Rp150.000",
-      "purpose": "Proof figure: the live Roda Pagi example, desktop price board."
+      "purpose": "Proof figure 03 di galeri horizontal-scroll Contoh Nyata: papan harga Roda Pagi."
     }
   ],
   "interactions": [
     {
       "name": "Chat WhatsApp (primary conversion)",
       "purpose": "Primary conversion: tap any “Pesan paket starter” CTA and a WhatsApp chat with ADES (+62 812-4602-7946) opens — consultation 24 hours. No form, no data collected on this page.",
-      "expectedBehaviour": "Every CTA labelled “Pesan paket starter” (header, hero, price board, hours) links to https://wa.me/6281246027946. Tapping opens the chat; nothing is submitted or stored on this page.",
+      "expectedBehaviour": "Every CTA labelled “Pesan paket starter” (header, hero, price board, hours, closing band) links to https://wa.me/6281246027946. Tapping opens the chat; nothing is submitted or stored on this page.",
       "reducedMotion": "No motion in the CTA. Focus moves naturally to the chat app."
     },
     {
@@ -437,72 +440,54 @@
       "reducedMotion": "Anchor jumps are instant (scroll-behavior: auto under reduced motion)."
     },
     {
-      "name": "Galeri bukti (lightbox PhotoSwipe)",
-      "purpose": "Bukti yang bisa diperiksa: klik screenshot Roda Pagi di device-mockup membuka lightbox PhotoSwipe ukuran penuh (1440×900 / 390×844), dengan navigasi prev/next, counter, zoom, dan Esc untuk menutup.",
-      "expectedBehaviour": "Klik figure mana pun membuka lightbox dengan gambar itu ukuran penuh; tombol × / Esc menutup dan kembali ke figure yang sama; tanpa JS, figure tetap tampil sebagai screenshot ber-caption (lightbox adalah progressive enhancement).",
-      "reducedMotion": "Animasi buka/tutup zoom dimatikan (showHideAnimationType none, zoom off); lightbox tetap berfungsi."
+      "name": "Galeri horizontal (scroll-snap, tanpa JS)",
+      "purpose": "Bukti yang bisa diperiksa: geser tiga screenshot Roda Pagi secara horizontal — scroll-snap native, tanpa JS, bisa keyboard (tabindex + region) dan touch.",
+      "expectedBehaviour": "Geser/scroll horizontal menggerakkan panel 78vw dengan snap per panel; caption bernomor 01–03; tanpa JS galeri tetap tampil sebagai tiga figure berurutan.",
+      "reducedMotion": "Tidak ada animasi gerak: scroll-snap native mengikuti scroll pengguna; tidak ada autoplay."
     }
   ],
   "banList": [
-    "Cream-paper dominant page field",
-    "Georgia or any serif display type",
-    "Symmetric 50/50 two-column hero (text left / photo card right)",
-    "Card grids for hours",
-    "Dotted-leader price ledger",
-    "Terracotta / rust as the dominant accent",
+    "Meniru situs contoh mana pun — termasuk Roda Pagi, Pangkas Senja, dan Arunika (bentuk, urutan, palet, maupun copy)",
     "Generic AI-default fingerprints: all-caps eyebrow + middle-dot meta line, numbered 01/02/03 markers on non-sequences, fade-and-slide on every section, italic accent word in the headline",
+    "Any invented commercial fact (testimonials, ratings, contact number, extra services, scarcity claims without a source)",
     "Presenting a licensed photo as a photo of this business — every photo is captioned as illustrative",
     "Long paragraphs: no section over 160 visible words",
-    "Expert annotation dots on the illustrative stock hero photo — the photo is not ADES work, so there is nothing expert to annotate",
-    "Pinned hero / pin-scale wordmark — scrolling must never be held (v3 verdict: scroll sangat kehambat)",
-    "Monument wordmark as a replacement for readable H1 text — the H1 must be visible text in v4",
-    "Testimoni tanpa nama + jabatan + perusahaan + hasil terukur — kutipan anonim tidak dipakai (T1)",
-    "Angka klaim tanpa atribusi/sumber — tanpa sumber itu hanya slogan (T2)",
-    "Any invented commercial fact presented as real (testimonials, ratings, contact number, extra services, scarcity claims without a source) — fictional examples are allowed ONLY with a visible 'Contoh' label (user permission 12 Des 2026)",
-    "Stock laptop photo as the hero — the hero must show the real product (Roda Pagi screenshot)"
+    "Testimoni/studi kasus fiktif tanpa label 'Contoh — ilustrasi, bukan klien nyata' yang terlihat — karangan tanpa label adalah FAIL."
   ],
   "antiDefault": {
-    "genericDefault": "Cream paper page, Georgia serif headline with an italic accent word, two-column hero with text on the left and a small photo in a rounded card on the right, services in a card grid with icons, rust/terracotta accents, numbered 01–04 steps.",
-    "whatChanged": "Warm ink #1A1512 is the dominant field (paper is only a secondary band) with a signal-orange #F4600C accent — not the leaf green of v4–v7; display type is Space Grotesk + Inter — no system-ui anywhere, no serif anywhere; the hero is a READABLE two-line H1 (last line orange) over the Roda Pagi screenshot band — the real product, not a stock photo, not a 50/50 split, and not a monument wordmark (v3); Lenis smooth scroll is ON but the hero is NOT pinned (v3: pin-scale held the scroll); the section order follows the selling-sites learnings of Fase 11 (hero → proof strip → process → why → voices → cases → wall → price → 3D → gallery → FAQ → CTA); testimonials + case studies are labelled fictional examples, never presented as real clients."
+    "genericDefault": "Meniru situs contoh atau template generik tanpa keputusan desain sendiri: bentuk, urutan, dan palet yang sama dengan situs yang sudah ada.",
+    "whatChanged": "Hero evidence-strip, bukan editorial dua kolom v15: H1 janji dua baris + strip 4 fakta yang bisa dicek tepat di bawah sub + pill live kecil — foto hanya band pendukung di bawah CTA, bukan kolom foto. Satu-satunya momen gerak adalah galeri horizontal scroll-snap (tanpa JS, tanpa lightbox), bukan mockup-grid + PhotoSwipe v15. Section tetap ledger penuh lebar; harga tetap ledger satu paket Rp1.500.000; testimoni + studi kasus adalah contoh fiktif berlabel, bukan klaim klien. Tidak ada pin, parallax, WebGL, atau reveal."
   },
-  "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. Risiko baru v8: hero tangkapan layar bisa terasa seperti galeri, bukan hero — mitigasi: H1 dua baris yang berani di atas band foto dengan panel ink; testimoni + studi kasus contoh bisa disalahbaca sebagai klien nyata — mitigasi: badge 'Contoh' di tiap kartu + catatan di tiap section + FAQ yang menjelaskan bahwa keduanya ilustrasi.",
-  "signatureElement": "Hero editorial-asymmetric: H1 serif Fraunces 'Landing page yang hidup. / Angkanya bisa dicek.' (baris 2 hijau sinyal) + foto Roda Pagi di kolom kanan + ruang bukti gelap berisi showcase 3 situs live (Senja featured, satu baris penuh).",
+  "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek.",
+  "signatureElement": "Bukti langsung di hero: strip 4 fakta yang bisa dicek (harga, revisi, waktu, QA) + Roda Pagi yang live + skor QA — ditampilkan sebagai angka, bukan klaim.",
   "operatorApproval": {
-    "by": "Muse (operator) — Fase 17 (identitas proof-first + showcase 3 situs), izin eksekusi user 12 Des ~19:23 (clone work-merge)",
-    "date": "2026-12-12",
-    "version": "2.7 (Pilot 1 v12: brand stance + showcase — Senja featured)"
+    "by": "DRAFT — not operator-approved",
+    "date": "2026-12-13",
+    "version": "2.7 draft (Fase 22 pilot-e2e-4, dilengkapi dari draft run-2026-12-12-22-26-55-kp9i)"
   },
   "motion": {
     "library": "gsap",
     "files": [
       "vendor/gsap.min.js",
-      "vendor/ScrollTrigger.min.js",
-      "vendor/lenis.min.js"
+      "vendor/ScrollTrigger.min.js"
     ],
     "heroLoadInMs": 550,
-    "revealCount": 1,
-    "revealSection": "Contoh Nyata",
-    "_revealCountNote": "Fase 16 (12 Des 2026): SATU reveal — V8 (anti-default) hanya mengizinkan satu momen orkestrasi. Budget dihabiskan di section revealSection (kepala galeri Contoh Nyata); semua elemen lain tampil statis. Hero load-in (motion.heroIntro) adalah animasi masuk hero, bukan reveal — tidak dihitung V8.",
+    "revealCount": 0,
     "parallaxPct": 0,
-    "parallaxCentred": true,
+    "parallaxCentred": false,
     "parallaxOversizePct": 0,
     "reducedMotion": true,
     "springEasing": [],
-    "patterns": [
-      {
-        "pattern": "lenis-smooth-scroll",
-        "source": "Pangkas Senja v41"
-      }
-    ],
+    "patterns": [],
     "budget": {
       "maxPinnedSections": 0,
       "maxWebGL": 0,
       "maxHorizontalSections": 0,
-      "maxInteractionsPerSection": 1,
+      "maxInteractionsPerSection": 0,
       "maxSignatureElements": 0
     },
     "lenis": {
-      "enabled": true,
+      "enabled": false,
       "disabledOnTouch": true,
       "disabledOnReducedMotion": true
     },
@@ -515,21 +500,16 @@
     "interactions": [],
     "signature": null,
     "rejected": [
-      "Pinned hero / pin-scale wordmark — v3 verdict: scroll sangat kehambat (Lenis + pin-scale). v4 menghapus pin; Lenis tetap, hero tidak ditahan.",
-      "Monument wordmark 300px sebagai pengganti H1 teks — v3; v4 memakai H1 tiga baris yang terbaca (L3: highlight hijau 2,30:1 vs kertas).",
-      "SplitText character reveal — butuh GSAP >= 3.13, sementara yang di-vendor ADES adalah 3.12.5.",
-      "Horizontal-scroll gallery — bentuk galeri yang sah di compiler (renderer scroll-snap ada sejak Fase 14 C-19), tapi deal arah D1 memilih lightbox-gallery sebagai SATU momen halaman ini; galeri horizontal bukan momen yang di-deal.",
-      "OGL signature scene — threejs menang tuas 3D di filter Fase 9 (aktif r187, renderer sudah ada); OGL cadangan (nyaris mati suri).",
-      "Marquee/ticker handoff — Fase 14: hero yang berhenti rapi sah; handoff marquee adalah bentuk Roda, bukan syarat.",
-      "Adegan 3D torus — Fase 14: spektakel tanpa peran; demo hidup Roda Pagi menggantikannya sebagai bukti gerak/produk.",
-      "Wordmark raksasa sebagai pengganti H1 teks — Fase 14: H1 v9 adalah statement satu warna.",
-      "Card-grid sebagai bentuk default section — Fase 14: section v9 adalah ledger.",
-      "\"Dibangun Dengan\" sebagai section dinding — Fase 14 (L1): provenance pindah ke footer, tidak ada yang sesudah penutup."
+      "Pinning — no sequential story needs a pinned section.",
+      "WebGL — no 3D scene declared.",
+      "Persistent ticker — prices and hours should be read at the visitor’s pace.",
+      "ScrollTrigger scrub untuk galeri — galeri deal (horizontal-scroll-gallery) dirender sebagai scroll-snap native tanpa JS; scrub GSAP adalah alternatif yang lebih berat, bukan default. Hero load-in GSAP dipakai (bukan ditolak): T08/M15 mewajibkan hero entrance + heroLoadInMs kanon 550ms.",
+      "Lightbox PhotoSwipe — satu momen per halaman sudah dipakai galeri horizontal; lightbox adalah momen v15, bukan momen deal Fase 22."
     ],
     "mode": "selective",
-    "rationale": "Satu hero load-in (550ms) + SATU reveal (kepala galeri Contoh Nyata) + Lenis smooth scroll: halaman harus terasa tenang saat di-scroll, bukan dibangun di tiap section. Tidak ada pin (v3: pin-scale menahan scroll) dan tidak ada parallax foto hero (v10: parallax 0, tidak ada foto hero). ScrollTrigger hanya menggerakkan satu reveal itu; Lenis tetap desktop-only, mati di touch + reduced motion. Momen gerak halaman ini adalah lightbox galeri PhotoSwipe (deal D1), bukan adegan 3D dan bukan marquee — keduanya ditolak Fase 14 sebagai spektakel tanpa peran.",
+    "rationale": "Satu hero load-in GSAP 550ms (kanon motion-policy) + galeri horizontal scroll-snap native: hero entrance adalah satu-satunya gerak ber-JS; tidak ada pin, parallax, WebGL, atau reveal (revealCount 0). Lenis mati agar scroll tidak ditahan (v3); galeri bekerja tanpa JS dan di touch. Anchor jump instan di bawah reduced motion.",
     "heroIntro": {
-      "selector": ".hero h1, .hero-sub, .hero-cta",
+      "selector": ".hero h1, .hero-evidence-strip, .hero-cta",
       "y": 18,
       "opacity": 0,
       "duration": 0.55,
@@ -538,94 +518,72 @@
     }
   },
   "stance": {
-    "sourceTruth": "Satu-satunya bukti yang sah adalah situs yang sudah live — Pangkas Senja, Arunika, Roda Pagi — ditambah angka QA build v5 yang sudah diukur.",
+    "sourceTruth": "Satu-satunya bukti yang sah adalah situs yang sudah live dan lolos QA — Roda Pagi, dibangun ulang dari kontrak dan di-diff dengan HTML emas.",
     "sourceTruthEvidence": "VERIFIED",
     "for": "Menunjukkan proses dan bukti yang bisa dicek: brief, kontrak, build, QA — lalu harga yang jelas.",
-    "against": "Janji kosong, testimoni karangan yang disajikan sebagai nyata, angka tanpa sumber, dan daftar klien yang tidak ada. Contoh fiktif hanya boleh tampil dengan label 'Contoh' yang terlihat."
+    "against": "Janji kosong, testimoni karangan yang disajikan sebagai nyata, angka tanpa sumber, dan daftar klien yang tidak ada. Contoh fiktif hanya boleh tampil dengan label 'Contoh — ilustrasi, bukan klien nyata' yang terlihat."
   },
-  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari brief yang sama seperti yang didapat klien. Hero-nya produk asli (Roda Pagi yang live), bukti angka tepat di bawah hero, testimoni + studi kasus contoh yang diberi label, dan penutup mengulang prosesnya.",
+  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari brief yang sama seperti yang didapat klien. Kalau prosesnya tidak meyakinkan di sini, tidak ada brosur yang bisa menutupinya.",
   "majorDecisions": [
     {
-      "decision": "v13 (Fase 18, D1 seed 7): Hero = editorial-asymmetric — kolom copy Fraunces + kolom foto Roda Pagi; demo iframe dihapus. H1 baru 'Landing page yang hidup. / Angkanya bisa dicek.' (promise, attested).",
-      "reason": "Layar pertama tidak berubah sejak v8 (H1/palet/copy inti sama) — v11 dinilai 6,15 'sama saja, belum pantas dijual'. Deal D1 dari data/direction-catalogs.json + histori (tuple baru registry-proof|editorial-asymmetric|scroll-progress) memaksa perubahan yang terlihat: serif display, palet hijau-aram, framing editorial.",
-      "mitigation": "Bukti tetap bisa dicek tanpa iframe: foto Roda Pagi + tautan live di galeri/showcase; heroSub tetap memuat validator 467/467 + harga; T03/T04 lolos (kategori 'landing page' di H1, fakta keras di heroSub).",
+      "decision": "Hero = evidence-strip (framing deal Fase 22): H1 janji dua baris + strip 4 fakta yang bisa dicek + pill live kecil + foto band di bawah CTA.",
+      "reason": "Deal arah Fase 22 (data/patterns/hero-evidence-strip.json, Roda Pagi 7/10): strip menjawab \"apakah ini bisa dipercaya?\" dalam 5 detik setelah hero tanpa janji baru, dan layar pertama harus TERLIHAT berbeda dari v15.",
+      "mitigation": "Foto tetap ada sebagai band + galeri; strip memakai fakta yang sama dengan Bukti Angka (satu rumah per fakta). Sub dihapus di run pilot-e2e-5 (F12: maks 2 blok sebelum CTA) dan pill dipindah ke bawah CTA.",
       "reasonClass": "original",
-      "cost": "Demo iframe dihapus — pengunjung tidak bisa scroll Roda Pagi di dalam hero; bukti live bergeser satu klik lebih jauh ke galeri/showcase.",
-      "rejectedAlternative": "Pertahankan demo-led dan hanya ganti H1/palet — ditolak: layar pertama harus TERLIHAT berbeda (tugas Fase 18), dan demo-led adalah identitas v8-v12 yang sama."
+      "cost": "Foto bukan lagi fokus hero; H1 \"1 landing page. Lolos QA sebelum live.\" lebih pendek dari H1 serif v15.",
+      "rejectedAlternative": "Pertahankan editorial-asymmetric v15 (kolom copy + kolom foto Roda Pagi) — ditolak: itu identitas v13–v15 yang sama, dan framing deal adalah evidence-strip."
     },
     {
-      "decision": "v8-v12 (DIGANTIKAN v13): Hero = statement + demo hidup Roda Pagi (iframe embed), bukan foto panel atau wordmark.",
-      "rejectedAlternative": "Hero foto-kanan-42% Roda, wordmark ADES raksasa, atau tangkapan layar statis sebagai band foto.",
+      "decision": "Galeri Contoh Nyata = horizontal-scroll scroll-snap (momen deal Fase 22), bukan mockup-grid + lightbox PhotoSwipe v15.",
+      "reason": "Momen deal (data/patterns/horizontal-scroll-gallery.json): scroll-snap bekerja tanpa JS dan di touch; satu momen gerak per halaman.",
+      "mitigation": "Tiga screenshot penuh lebar panel 78vw dengan caption bernomor 01–03; tanpa JS galeri tetap tampil sebagai figure berurutan.",
       "reasonClass": "original",
-      "reason": "Fase 14: grammar Roda (foto panel + wrap 1120px + kepala kicker) adalah yang membuat v1–v8 terasa sama. Demo hidup (S10) adalah satu-satunya hero yang menunjukkan produk, bukan mengklaimnya.",
-      "cost": "Iframe menambah satu request ke Pages Roda Pagi; bila diblokir, tautan fallback tampil.",
-      "mitigation": "Fallback link \"Buka Roda Pagi di tab baru\" selalu tampil di bawah iframe."
+      "cost": "Tanpa zoom lightbox ukuran penuh; tanpa mockup laptop/phone.",
+      "rejectedAlternative": "Pertahankan mockup-grid + lightbox PhotoSwipe (deal D1 v15) — ditolak: itu momen v15, bukan momen deal Fase 22."
     },
     {
-      "decision": "Section = ledger penuh lebar, field paper/ink bergantian; tanpa .wrap 1120px seragam.",
-      "rejectedAlternative": "Card-grid di mana-mana + section padding 72px seragam di atas wrap 1120px.",
+      "decision": "Primary CTA = WhatsApp langsung (https://wa.me/6281246027946), bukan anchor #siap-pesan ke section penutup.",
+      "reason": "Compiler memakai primaryCTA.destination sebagai orderHref semua tombol pesan (compile.mjs:4200); anchor membuat semua tombol pesan — termasuk tombol penutup itu sendiri — menjadi self-anchor, bukan membuka chat. primaryAction brief adalah chat WhatsApp.",
+      "mitigation": "Secondary CTA #contoh-nyata tetap anchor internal; penutup punya ghost link ke Contoh Nyata; semua tombol \"Pesan paket starter\" membuka chat yang sama.",
       "reasonClass": "original",
-      "reason": "Fase 14: card-grid + wrap seragam adalah grammar Roda. Ledger asimetris (label sempit + isi lebar) + full-bleed alternating fields adalah grammar yang berbeda.",
-      "cost": "Ledger menuntut isi yang padat dan spesifik per baris; baris kosong terlihat.",
-      "mitigation": "Tiap baris ledger membawa angka/label yang bisa dicek; baris tanpa isi tidak dirender."
+      "cost": "Hero CTA keluar dari halaman (membuka WhatsApp); validator repo tidak bisa memverifikasi anchor primer sebelum build — dengan URL, cek lolos.",
+      "rejectedAlternative": "Anchor #siap-pesan sebagai primaryCTA.destination — ditolak: tombol penutup tidak boleh menaut ke sectionnya sendiri (dead-end konversi)."
     },
     {
-      "decision": "Kepala section bervariasi: numeral raksasa / statement satu kalimat / tanpa kepala.",
-      "rejectedAlternative": "Kepala kicker UPPERCASE + tracking + H2 + sub yang sama di semua section.",
+      "decision": "Testimoni + studi kasus = contoh fiktif berlabel (2 + 2), bukan bukti nyata dan bukan dihapus.",
+      "reason": "Tidak ada klien nyata; izin user 12 Des 2026 mengizinkan contoh fiktif berlabel untuk mengisi lubang isi (suara + hasil terukur); compiler merender label penuh dari flag example:true.",
+      "mitigation": "Badge 'Contoh — ilustrasi, bukan klien nyata' di tiap kartu + catatan di tiap section + FAQ yang menjelaskan keduanya ilustrasi.",
       "reasonClass": "original",
-      "reason": "Fase 14: kepala seragam adalah stempel Roda. Variasi kepala (numeral \"01/02/03\", statement, tanpa kepala untuk galeri/testimoni/jam) memberi ritme.",
-      "cost": "Tanpa kepala, section mengandalkan isi untuk menjelaskan dirinya.",
-      "mitigation": "Section tanpa kepala hanya yang isinya self-evident (kutipan, galeri, jam sebagai statement)."
+      "cost": "Pembaca harus membedakan contoh vs bukti nyata; Roda Pagi tetap satu-satunya bukti nyata.",
+      "rejectedAlternative": "Tanpa testimoni/studi kasus sama sekali — ditolak: lubang isi yang diizinkan user untuk diisi contoh berlabel. Atau tanpa label — ditolak: karangan tanpa label adalah FAIL."
     },
     {
-      "decision": "Hapus Adegan 3D (torus) dan \"Dibangun Dengan\" sebagai section; provenance jadi satu baris footer.",
-      "rejectedAlternative": "Pertahankan torus sebagai signature + dinding 14 pemain sebagai section.",
+      "decision": "Paper #F6F4EE -> #F5F5F5 (brief dikoreksi operator di runs/pilot-e2e-5-input/brief.json).",
+      "reason": "Run pilot-e2e-4: binary impeccable mem-flag paper #F6F4EE sebagai cream-palette (1 dari 3 findings) + flat-type-hierarchy. #F5F5F5 adalah paper live v15 yang CLEAN menurut probe (keputusan yang sama seperti v15). Pin paper berasal dari desain v13, bukan pilihan klien — dikoreksi di brief agar deal + kontrak konsisten (apply-direction mengganti token dari deal).",
+      "mitigation": "Token lain tidak berubah; contrast dihitung ulang apply-direction dari token baru; highlightColor H1 ikut diganti ke sinyal #7FB069 (brief sendiri menetapkan hijau-daun untuk H1).",
       "reasonClass": "original",
-      "reason": "Fase 14 + L1: torus adalah spektakel tanpa peran (warnanya pun bukan palet ADES); dinding setelah penutup melanggar \"tidak ada yang sesudah penutup\". Bukti gerak digantikan demo hidup.",
-      "cost": "Halaman kehilangan satu elemen visual bergerak.",
-      "mitigation": "Demo iframe bisa di-scroll pengunjung — interaksi nyata, bukan animasi hiasan."
-    },
-    {
-      "decision": "Harga sebagai ledger satu paket (bukan kartu), proof menempel di deskripsi paket + CTA.",
-      "rejectedAlternative": "Price-board kartu ala Roda/Arunika atau 3-tier fiktif.",
-      "reasonClass": "original",
-      "reason": "Satu paket tidak butuh papan kartu; ledger (baris isi + harga + risk reversal + proof menempel) menyajikan harga + bukti + langkah berikut dalam satu pandangan (R3, S2).",
-      "cost": "Tidak ada kartu \"featured\" yang menonjolkan harga.",
-      "mitigation": "Harga Rp1.500.000 adalah satu-satunya angka besar di ledger harga."
-    },
-    {
-      "decision": "Showcase 3 situs live setelah Bukti Angka (Senja featured satu baris penuh, Arunika + Roda Pagi setengah lebar) sebagai ruang bukti; kartu teks + tautan live, tanpa gambar — foto Senja/Arunika tidak ada di repo, dan tangkapan layar palsu adalah karangan.",
-      "rejectedAlternative": "Portofolio sebagai klaim teks ('dipercaya 100+ klien') atau mockup tangkapan layar buatan.",
-      "reasonClass": "original",
-      "reason": "Fase 17 (brand stance D4): bukti harus bisa dibuka, bukan diklaim. Senja paling ditekankan karena verdict owner 9/10 — situs ADES terkuat. Kata dipangkas di footer/FAQ/studi kasus/testimoni agar total tetap ≤900 (T12).",
-      "cost": "Satu section gelap lagi setelah Bukti Angka (paper) — field gelap bergeser satu fase untuk semua section sesudahnya; 6 majorDecisions (batas 3–5) memicu warning.",
-      "mitigation": "Pergeseran fase dicatat sebagai deviasi di docs/qa/brand-stance.md dan diverifikasi visual lewat screenshot 1440 + 390."
+      "cost": "Paper sedikit lebih dingin dari krem v13; tidak ada perubahan layout.",
+      "rejectedAlternative": "Pertahankan #F6F4EE — ditolak: binary FAIL (gate 0 findings) dan tidak ada cara lolos tanpa ganti paper."
     }
   ],
   "precommitmentPredictions": [
     {
       "dimension": "perception",
-      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling. The serif statement H1 + Roda Pagi photo carry the offer.",
+      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page, paket starter Rp1.500.000 — within 5 seconds of the hero, without scrolling, from the H1 + evidence strip.",
       "viewport": "1440px desktop hero, first viewport",
-      "passSignal": "Stranger 5-second test: the visitor names the business kind and the 24-hour consultation. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
-    },
-    {
-      "dimension": "perception",
-      "claim": "A first-time visitor who reaches the showcase can state that ADES built three different sites — Senja is the biggest — and can open each one, because the cards are live links, not mockups.",
-      "viewport": "1440px + 390px, showcase section",
-      "passSignal": "Stranger test: the visitor names Senja as the featured site and opens at least one live link. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
+      "passSignal": "Stranger 5-second test: the visitor names the business kind and the starter price. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
     },
     {
       "dimension": "responsive",
-      "claim": "At 390px the hero re-composes (serif statement H1 + Roda Pagi photo + CTA first) with zero horizontal overflow and the CTA inside the first viewport.",
-      "viewport": "390px mobile hero",
-      "passSignal": "Playwright 390px render: no overflow-x, hero CTA top/bottom inside 844px viewport. STATUS: NOT VERIFIED — to be measured on the v13 build."
+      "claim": "At 390px the hero re-composes with zero horizontal overflow and the evidence strip plus CTA inside the first viewport.",
+      "viewport": "390x844 mobile hero",
+      "passSignal": "qa-site 390px sweep: scrollWidth equals innerWidth and evidence + CTA are above the fold. STATUS: NOT VERIFIED — not run on this draft yet."
     },
     {
       "dimension": "comprehension",
-      "claim": "A visitor who has seen Roda Pagi can tell v13 is a different page from v12: serif H1 (bukan grotesk), palet hijau-aram (bukan ink/oranye), hero editorial dua kolom (bukan demo iframe), tanpa marquee/torus/wordmark — measured by the 15-item checklist in V9_DESIGN.md §4 + perbandingan screenshot v12 vs v13.",
-      "viewport": "1440px + 390px, full page",
-      "passSignal": "Checklist 15/15 from the v13 build HTML/CSS + screenshots v12 vs v13. STATUS: NOT VERIFIED — to be measured on the v13 build."
+      "claim": "A visitor can find the Paket Starter — Landing page satu halaman price (Rp1.500.000) in the price section without touching any form.",
+      "viewport": "1440px price section",
+      "passSignal": "Stranger task test: the visitor reads the price from the price section. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
     }
   ],
   "external": {
@@ -633,10 +591,10 @@
       {
         "url": "https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/",
         "kind": "other",
-        "purpose": "Tautan ke Roda Pagi live (galeri Contoh Nyata + showcase); v9-v12 di-embed sebagai iframe di hero, v13 hanya tangkapan layar + tautan.",
+        "purpose": "Tautan ke Roda Pagi live (galeri Contoh Nyata + showcase); v15 di-embed sebagai iframe di hero, pilot-e2e-4 hanya tangkapan layar + tautan.",
         "fallback": {
           "kind": "degrades-gracefully",
-          "detail": "Bila situs Roda Pagi tidak bisa dimuat (offline/diblokir), poster tangkapan layar Roda Pagi tetap tampil di hero + tautan \"Buka Roda Pagi di tab baru\" membuka situsnya."
+          "detail": "Bila situs Roda Pagi tidak bisa dimuat (offline/diblokir), tangkapan layar Roda Pagi tetap tampil di hero + galeri, dan tautan \"Buka Roda Pagi di tab baru\" membuka situsnya."
         }
       }
     ]
@@ -644,9 +602,9 @@
   "proof": {
     "namedPeople": [],
     "namedPeopleForbiddenByBrief": true,
-    "namedPeopleOmissionReason": "Brief names no staff; naming real people would invent them — forbidden by mustNotDo. The named people on this page (testimonials + case studies) are fictional examples, each labelled 'Contoh' on the page and disclosed in the FAQ.",
-    "galleryMin": 4,
-    "faqMin": 4,
+    "namedPeopleOmissionReason": "Brief names no staff; naming people would invent them — forbidden by mustNotDo. The named people on this page (testimonials + case studies) are fictional examples, each labelled 'Contoh — ilustrasi, bukan klien nyata' on the page and disclosed in the FAQ.",
+    "galleryMin": 3,
+    "faqMin": 9,
     "processSection": "Cara Kerja",
     "placement": {
       "withinSectionsAfterHero": 2
@@ -657,48 +615,56 @@
   },
   "patterns": [
     {
+      "pattern": "hero-evidence-strip",
+      "source": "Roda Pagi (data/patterns/hero-evidence-strip.json, Fase 22 deal)"
+    },
+    {
+      "pattern": "horizontal-scroll-gallery",
+      "source": "ADES-Muse v2.5 local motion demo + Pangkas Senja v41 (Fase 22 deal moment)"
+    },
+    {
+      "pattern": "proof-ledger",
+      "source": "ADES (Fase 14: varian ledger — angka ber-atribusi sebagai baris)"
+    },
+    {
+      "pattern": "process-ledger",
+      "source": "ADES (Fase 14: varian ledger — proses horizontal bernomor)"
+    },
+    {
+      "pattern": "showcase-live-sites",
+      "source": "ADES (Fase 17: ruang bukti — 3 situs live, Senja featured; kartu teks + tautan, tanpa gambar karena foto Senja/Arunika tidak ada di repo)"
+    },
+    {
+      "pattern": "service-price-ledger-by-system",
+      "source": "ADES (Fase 14: pola mati dihidupkan — ledger harga)"
+    },
+    {
+      "pattern": "hours-statement",
+      "source": "ADES (Fase 14: jam sebagai statement, bukan timetable)"
+    },
+    {
       "pattern": "faq-accordion-objections",
       "source": "Arunika Barbershop + Pangkas Senja v41"
-    },
-    {
-      "pattern": "lenis-smooth-scroll",
-      "source": "Pangkas Senja v41"
-    },
-    {
-      "pattern": "open-props-fluid-type",
-      "source": "Open Props (--font-size-fluid-*)"
-    },
-    {
-      "pattern": "proof-attached-to-claim",
-      "source": "Fase 11: Webflow, Vercel, Shopify, Calendly, Attio"
-    },
-    {
-      "pattern": "objection-in-copy",
-      "source": "Fase 11: Stripe, Framer, Notion, Superhuman"
     },
     {
       "pattern": "dual-hero-cta",
       "source": "Fase 11: Vercel, Duolingo, Attio, Kit"
     },
     {
-      "pattern": "process-closing",
-      "source": "Fase 11: Shopify, Calendly, Duolingo"
-    },
-    {
-      "pattern": "workflow-order-sections",
-      "source": "Fase 11: Figma, Calendly, Framer, Kit"
-    },
-    {
-      "pattern": "one-section-one-objection",
-      "source": "Fase 11: Shopify"
+      "pattern": "auditable-numbers",
+      "source": "Fase 11: Stripe, Figma, Framer, Shopify"
     },
     {
       "pattern": "named-testimonial-only",
       "source": "Fase 11: Linear, Stripe, Basecamp, Webflow, Calendly"
     },
     {
-      "pattern": "auditable-numbers",
-      "source": "Fase 11: Stripe, Figma, Framer, Shopify"
+      "pattern": "testimonial-rhythm-break",
+      "source": "Fase 11: Linear, Stripe, Superhuman"
+    },
+    {
+      "pattern": "case-study-with-numbers",
+      "source": "Fase 11: Stripe, Vercel, Framer, Webflow"
     },
     {
       "pattern": "contract-first-risk-reversal",
@@ -713,40 +679,16 @@
       "source": "Fase 11: Stripe, Vercel, Framer, Duolingo, Mailchimp"
     },
     {
-      "pattern": "case-study-with-numbers",
-      "source": "Fase 11: Stripe, Vercel, Framer, Webflow"
+      "pattern": "objection-in-copy",
+      "source": "Fase 11: Stripe, Framer, Notion, Superhuman"
     },
     {
-      "pattern": "testimonial-rhythm-break",
-      "source": "Fase 11: Linear, Stripe, Superhuman"
+      "pattern": "workflow-order-sections",
+      "source": "Fase 11: Figma, Calendly, Framer, Kit"
     },
     {
-      "pattern": "showcase-live-sites",
-      "source": "ADES (Fase 17: ruang bukti — 3 situs live, Senja featured; kartu teks + tautan, tanpa gambar karena foto Senja/Arunika tidak ada di repo)"
-    },
-    {
-      "pattern": "photoswipe-lightbox-gallery",
-      "source": "ADES (Fase 16: deal D1 lightbox-gallery di-render — mockup-grid + lightbox PhotoSwipe)"
-    },
-    {
-      "pattern": "service-price-ledger-by-system",
-      "source": "ADES (Fase 14: pola mati dihidupkan — ledger harga)"
-    },
-    {
-      "pattern": "proof-ledger",
-      "source": "ADES (Fase 14: varian ledger — angka ber-atribusi sebagai baris)"
-    },
-    {
-      "pattern": "process-ledger",
-      "source": "ADES (Fase 14: varian ledger — proses horizontal bernomor)"
-    },
-    {
-      "pattern": "hours-statement",
-      "source": "ADES (Fase 14: jam sebagai statement, bukan timetable)"
-    },
-    {
-      "pattern": "demo-led-hero",
-      "source": "Fase 11 S10: hero demo hidup — demo Roda Pagi di-embed di hero"
+      "pattern": "one-section-one-objection",
+      "source": "Fase 11: Shopify"
     },
     {
       "pattern": "editorial-ledger-scaffold",
@@ -767,66 +709,33 @@
       "white": "text"
     },
     "signalHex": "#7FB069",
-    "signalMaxElements": 6,
-    "signalPlacements": [
-      "header a.cta",
-      "hero a.cta"
-    ]
+    "signalMaxElements": 6
   },
-  "resources": [
-    {
-      "resource": "gsap",
-      "use": "reveal galeri"
-    },
-    {
-      "resource": "scrolltrigger",
-      "use": "reveal galeri"
-    },
-    {
-      "resource": "lenis",
-      "use": "smooth scroll"
-    },
-    {
-      "resource": "open-props",
-      "use": "token fluid"
-    },
-    {
-      "resource": "photoswipe",
-      "use": "lightbox galeri"
-    },
-    {
-      "resource": "playwright",
-      "use": "QA rendered"
-    },
-    {
-      "resource": "web-vitals",
-      "use": "LCP/CLS/INP"
-    }
-  ],
   "scaffold": "editorial-ledger",
   "moments": [
     {
-      "id": "scroll-progress",
-      "name": "Scroll-driven progress",
-      "source": "data/patterns/css-scroll-driven-progress.json"
+      "id": "horizontal-gallery",
+      "name": "Horizontal-scroll gallery",
+      "source": "data/patterns/horizontal-scroll-gallery.json"
     }
   ],
   "directionApplied": {
-    "directionSlug": "pilot-e2e-3",
+    "directionSlug": "pilot-e2e-5",
     "directionKind": "service",
     "deal": {
-      "palette": "pinned:pilot-e2e-3",
+      "palette": "pinned:pilot-e2e-5",
       "typePairing": "system-ui",
-      "hero": "editorial-asymmetric",
-      "moment": "scroll-progress",
+      "hero": "evidence-strip",
+      "moment": "horizontal-gallery",
       "attempts": 1
     },
     "appliedAt": "2026-12-12",
     "changes": [
       "palette.tokens: [ink,slate,paper,orange,steel,white] -> [ink,slate,paper,orange,steel,white] (contrast dihitung ulang: 13 pasangan lolos, 12 di bawah 3:1 dicatat di directionApplied.droppedContrastPairs)",
-      "type.families: Fraunces + Inter -> system-ui",
-      "hero.framing: editorial-asymmetric -> editorial-asymmetric",
-      "moments: scroll-progress (direkam di kontrak; belum ada renderer binding)"
+      "hero.highlightColor: #7FB069 -> #7FB069 (mengikuti signal baru)",
+      "type.families: system-ui -> system-ui",
+      "hero.framing: evidence-strip -> evidence-strip",
+      "moments: horizontal-gallery (direkam di kontrak; belum ada renderer binding)"
     ],
     "droppedContrastPairs": [
       {
@@ -901,6 +810,670 @@
         "ratio": 2.53,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       }
-    ]
+    ],
+    "referenceLearnings": {
+      "version": 1,
+      "source": {
+        "repo": "VoltAgent/awesome-design-md",
+        "commit": "f263c872e7ca1d41581cfee762df0017ce9018cc",
+        "license": "MIT",
+        "filesRead": 134,
+        "filesUnread": [],
+        "totalLines": null,
+        "totalLinesNote": "115 record tanpa hitungan baris (batas baca-only ekstraksi) — total repo terukur saat clone: 81.344 baris"
+      },
+      "selected": [
+        {
+          "brand": "framer",
+          "source": "design-md/framer/DESIGN.md",
+          "category": "Design & Creative Tools",
+          "matchScore": 4,
+          "matchReasons": [
+            "konteks bisnis cocok: website-builder"
+          ],
+          "principles": [
+            "On dark canvases, hierarchy can be marked by surface lift (canvas → surface-1 → surface-2) instead of opacity changes on white type.",
+            "Gradients belong on individual cards, not whole sections; one or two glowing tiles per page is the spec, three is a moodboard.",
+            "Extreme negative letter-spacing (up to 5% of size) can be the brand signature; if it must soften, reduce size but keep the percentage."
+          ],
+          "guardrails": {
+            "do": 7,
+            "dont": 7
+          },
+          "tradeDressRisk": [
+            "Near-black #090909 + white pill CTAs + GT Walsheim 500 with -5.5px display tracking + Inter Variable OpenType variants + violet/magenta/orange gradient spotlight cards + single blue #0099ff signal color, as one combined system"
+          ]
+        },
+        {
+          "brand": "webflow",
+          "source": "design-md/webflow/DESIGN.md",
+          "category": "Design & Creative Tools",
+          "matchScore": 4,
+          "matchReasons": [
+            "konteks bisnis cocok: web-builder"
+          ],
+          "principles": [
+            "Chromatic accents can be a taxonomy, not decoration: one saturated fill per product category, never used as a button colour",
+            "A weight ceiling (never above 600) can read as confidence rather than timidity"
+          ],
+          "guardrails": {
+            "do": 6,
+            "dont": 4
+          },
+          "tradeDressRisk": [
+            "Near-black #080808 + five full-saturation category card fills (purple/pink/blue/orange/green) + WF Visual Sans 600 80px hero + tight 4px buttons + layered 5-stop shadows — do not copy whole"
+          ]
+        },
+        {
+          "brand": "arc",
+          "source": "design-md/arc/DESIGN.md",
+          "category": "Productivity & SaaS",
+          "matchScore": 3,
+          "matchReasons": [
+            "kategori \"Productivity & SaaS\" memetakan ke kind \"service\""
+          ],
+          "principles": [
+            "Serif for feeling, grotesque for instruction — one face for emotion, one for dates/steps/labels.",
+            "Selection marked by a dark capsule sliding inside a pale track — fill alone carries state, no hue.",
+            "Depth lives in artwork, not chrome — painted frames and browser-window drop shadows, flat UI."
+          ],
+          "guardrails": {
+            "do": 7,
+            "dont": 6
+          },
+          "tradeDressRisk": [
+            "Near-black hero band of handwritten signatures + scalloped tear into white + Exposure serif 600 tight-tracked headlines + ABC Oracle 350 copy + monochrome chrome"
+          ]
+        }
+      ],
+      "principles": [
+        {
+          "principle": "On dark canvases, hierarchy can be marked by surface lift (canvas → surface-1 → surface-2) instead of opacity changes on white type.",
+          "sources": [
+            {
+              "brand": "framer",
+              "source": "design-md/framer/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Gradients belong on individual cards, not whole sections; one or two glowing tiles per page is the spec, three is a moodboard.",
+          "sources": [
+            {
+              "brand": "framer",
+              "source": "design-md/framer/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Extreme negative letter-spacing (up to 5% of size) can be the brand signature; if it must soften, reduce size but keep the percentage.",
+          "sources": [
+            {
+              "brand": "framer",
+              "source": "design-md/framer/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Chromatic accents can be a taxonomy, not decoration: one saturated fill per product category, never used as a button colour",
+          "sources": [
+            {
+              "brand": "webflow",
+              "source": "design-md/webflow/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "A weight ceiling (never above 600) can read as confidence rather than timidity",
+          "sources": [
+            {
+              "brand": "webflow",
+              "source": "design-md/webflow/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Serif for feeling, grotesque for instruction — one face for emotion, one for dates/steps/labels.",
+          "sources": [
+            {
+              "brand": "arc",
+              "source": "design-md/arc/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Selection marked by a dark capsule sliding inside a pale track — fill alone carries state, no hue.",
+          "sources": [
+            {
+              "brand": "arc",
+              "source": "design-md/arc/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Depth lives in artwork, not chrome — painted frames and browser-window drop shadows, flat UI.",
+          "sources": [
+            {
+              "brand": "arc",
+              "source": "design-md/arc/DESIGN.md"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "CX-006",
+          "dimension": "canvas-black",
+          "positions": "true-black-ok vs near-black-only",
+          "sideA": {
+            "position": "true-black-ok",
+            "brands": [
+              "apple",
+              "hashicorp",
+              "lamborghini",
+              "resend"
+            ],
+            "examples": [
+              {
+                "brand": "apple",
+                "rule": "Keep the global nav surface-black (true black) — it's the only place pure black appears on most pages."
+              },
+              {
+                "brand": "hashicorp",
+                "rule": "Reserve #000000 (canvas) and #15181e (surface-1) as the system's two anchor surfaces. Every band of the page is one or the other."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "near-black-only",
+            "brands": [
+              "airtable",
+              "cal",
+              "cohere",
+              "composio",
+              "framer",
+              "github",
+              "linear.app",
+              "resend",
+              "revolut",
+              "spotify",
+              "squareup",
+              "supabase",
+              "v0",
+              "webflow"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Keep button-primary near-black. The brand's primary CTA is #181d26, not the link blue. Mixing them up turns a confident hero into a confused one."
+              },
+              {
+                "brand": "cal",
+                "rule": "Reserve primary (#111111) for primary CTAs and h1/h2 type. Cal.com's button is near-black, not blue."
+              }
+            ]
+          },
+          "bothSides": [
+            "resend"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-002",
+          "dimension": "cta-radius",
+          "positions": "pill vs small-radius",
+          "sideA": {
+            "position": "pill",
+            "brands": [
+              "airtable",
+              "anthropic",
+              "apple",
+              "arc",
+              "bitbucket",
+              "bugatti",
+              "cal",
+              "character",
+              "circleci",
+              "cohere",
+              "coinbase",
+              "databricks",
+              "deepseek",
+              "dji",
+              "dribbble",
+              "elevenlabs",
+              "figma",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "hashicorp",
+              "huggingface",
+              "jobright",
+              "langchain",
+              "lovable",
+              "mastercard",
+              "mercury",
+              "meta",
+              "midjourney",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mixpanel",
+              "monday",
+              "mydealz",
+              "netlify",
+              "nike",
+              "nintendo-2001",
+              "ollama",
+              "openai",
+              "oura",
+              "palantir",
+              "paypal",
+              "perplexity",
+              "pinterest",
+              "playstation",
+              "posthog",
+              "raycast",
+              "renault",
+              "resend",
+              "retool",
+              "revolut",
+              "sanity",
+              "shopify",
+              "sketch",
+              "slack",
+              "snowflake",
+              "spotify",
+              "squareup",
+              "starbucks",
+              "storybook",
+              "suno",
+              "supabase",
+              "superhuman",
+              "tailwindcss",
+              "theverge",
+              "together.ai",
+              "uber",
+              "v0",
+              "vercel",
+              "vodafone",
+              "voltagent",
+              "webflow",
+              "wise",
+              "x.ai"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Treat the pricing surface as its own dialect: keep pricing-display, pricing-card-title, and button-pricing-pill together."
+              },
+              {
+                "brand": "anthropic",
+                "rule": "Keep navigation as 28px nav-pill items with full radius and mark the current section with nav-pill-active."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "small-radius",
+            "brands": [
+              "1win",
+              "algolia",
+              "anthropic",
+              "chase",
+              "circleci",
+              "composio",
+              "expo",
+              "gemini",
+              "hashicorp",
+              "hp",
+              "huggingface",
+              "intercom",
+              "jenkins",
+              "jobright",
+              "langchain",
+              "linear.app",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mistral.ai",
+              "mydealz",
+              "nerdwallet",
+              "notion",
+              "replit",
+              "runwayml",
+              "suno",
+              "supabase",
+              "superhuman",
+              "vite"
+            ],
+            "examples": [
+              {
+                "brand": "1win",
+                "rule": "Use lg–xl radius on buttons, card radius (16px) on tiles/cards/panels, and full radius on pills and badges."
+              },
+              {
+                "brand": "algolia",
+                "rule": "Keep all buttons and cards at md radius (8px)."
+              }
+            ]
+          },
+          "bothSides": [
+            "anthropic",
+            "circleci",
+            "gemini",
+            "hashicorp",
+            "huggingface",
+            "jobright",
+            "langchain",
+            "minimax",
+            "mintlify",
+            "miro",
+            "mydealz",
+            "suno",
+            "supabase",
+            "superhuman"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-001",
+          "dimension": "cta-radius",
+          "positions": "pill vs square",
+          "sideA": {
+            "position": "pill",
+            "brands": [
+              "airtable",
+              "anthropic",
+              "apple",
+              "arc",
+              "bitbucket",
+              "bugatti",
+              "cal",
+              "character",
+              "circleci",
+              "cohere",
+              "coinbase",
+              "databricks",
+              "deepseek",
+              "dji",
+              "dribbble",
+              "elevenlabs",
+              "figma",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "hashicorp",
+              "huggingface",
+              "jobright",
+              "langchain",
+              "lovable",
+              "mastercard",
+              "mercury",
+              "meta",
+              "midjourney",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mixpanel",
+              "monday",
+              "mydealz",
+              "netlify",
+              "nike",
+              "nintendo-2001",
+              "ollama",
+              "openai",
+              "oura",
+              "palantir",
+              "paypal",
+              "perplexity",
+              "pinterest",
+              "playstation",
+              "posthog",
+              "raycast",
+              "renault",
+              "resend",
+              "retool",
+              "revolut",
+              "sanity",
+              "shopify",
+              "sketch",
+              "slack",
+              "snowflake",
+              "spotify",
+              "squareup",
+              "starbucks",
+              "storybook",
+              "suno",
+              "supabase",
+              "superhuman",
+              "tailwindcss",
+              "theverge",
+              "together.ai",
+              "uber",
+              "v0",
+              "vercel",
+              "vodafone",
+              "voltagent",
+              "webflow",
+              "wise",
+              "x.ai"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Treat the pricing surface as its own dialect: keep pricing-display, pricing-card-title, and button-pricing-pill together."
+              },
+              {
+                "brand": "anthropic",
+                "rule": "Keep navigation as 28px nav-pill items with full radius and mark the current section with nav-pill-active."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "square",
+            "brands": [
+              "airtable",
+              "aljazeera",
+              "bitbucket",
+              "bmw",
+              "character",
+              "circleci",
+              "databricks",
+              "dell-1996",
+              "deloitte",
+              "dji",
+              "ferrari",
+              "gamma",
+              "ghost",
+              "ibm",
+              "intercom",
+              "jenkins",
+              "kraken",
+              "linear.app",
+              "mastercard",
+              "mckinsey",
+              "meta",
+              "mistral.ai",
+              "monday",
+              "netlify",
+              "nike",
+              "notion",
+              "nuxt",
+              "nvidia",
+              "playstation",
+              "replicate",
+              "replit",
+              "retool",
+              "runwayml",
+              "sap",
+              "shopify",
+              "slack",
+              "spotify",
+              "squareup",
+              "storybook",
+              "stripe",
+              "supabase",
+              "superhuman",
+              "threads",
+              "together.ai",
+              "v0",
+              "vercel",
+              "vodafone",
+              "warp",
+              "wired",
+              "ysl"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Don't use rounded pill outside the pricing surface. It's a sub-system signal, not a general radius option."
+              },
+              {
+                "brand": "aljazeera",
+                "rule": "Run photography dense and square in article grids; save md radius (10px) for carousels and thumbs."
+              }
+            ]
+          },
+          "bothSides": [
+            "airtable",
+            "bitbucket",
+            "character",
+            "circleci",
+            "databricks",
+            "dji",
+            "mastercard",
+            "meta",
+            "monday",
+            "netlify",
+            "nike",
+            "playstation",
+            "retool",
+            "shopify",
+            "slack",
+            "spotify",
+            "squareup",
+            "storybook",
+            "supabase",
+            "superhuman",
+            "together.ai",
+            "v0",
+            "vercel",
+            "vodafone"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-003",
+          "dimension": "gradient-use",
+          "positions": "pro-gradient vs anti-gradient",
+          "sideA": {
+            "position": "pro-gradient",
+            "brands": [
+              "openai",
+              "stripe"
+            ],
+            "examples": [
+              {
+                "brand": "openai",
+                "rule": "Let imagery carry color. Story-card photos, hero gradient meshes, and brand-icon illustrations supply every chromatic note."
+              },
+              {
+                "brand": "stripe",
+                "rule": "Apply the gradient mesh to every marketing hero; bare-canvas heroes feel off-brand."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "anti-gradient",
+            "brands": [
+              "1win",
+              "airtable",
+              "aljazeera",
+              "apple",
+              "binance",
+              "bitbucket",
+              "bmw-m",
+              "chase",
+              "cohere",
+              "dell-1996",
+              "dribbble",
+              "elevenlabs",
+              "expo",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "huggingface",
+              "ibm",
+              "lamborghini",
+              "linear.app",
+              "mckinsey",
+              "minimax",
+              "mintlify",
+              "mixpanel",
+              "netlify",
+              "ollama",
+              "opencode.ai",
+              "paypal",
+              "playstation",
+              "prisma",
+              "raycast",
+              "renault",
+              "retool",
+              "runwayml",
+              "sap",
+              "slack",
+              "spacex",
+              "starbucks",
+              "stripe",
+              "suno",
+              "supabase",
+              "tesla",
+              "theverge",
+              "together.ai",
+              "vercel",
+              "ysl"
+            ],
+            "examples": [
+              {
+                "brand": "1win",
+                "rule": "Don't promote game-tile or bonus-banner gradient colors (the purples, reds, violets, ambers) into the UI palette — they are content, not chrome."
+              },
+              {
+                "brand": "airtable",
+                "rule": "Don't add a gradient backdrop to the hero. Airtable's hero is white, full stop."
+              }
+            ]
+          },
+          "bothSides": [
+            "stripe"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        }
+      ],
+      "posture": "Arah dari referensi (framer, webflow, arc): On dark canvases, hierarchy can be marked by surface lift (canvas → surface-1 → surface-2) instead of opacity changes on white type.; Gradients belong on individual cards, not whole sections; one or two glowing tiles per page is the spec, three is a moodboard.; Extreme negative letter-spacing (up to 5% of size) can be the brand signature; if it must soften, reduce size but keep the percentage..",
+      "tradeDressNotes": [
+        {
+          "brand": "framer",
+          "source": "design-md/framer/DESIGN.md",
+          "note": "Near-black #090909 + white pill CTAs + GT Walsheim 500 with -5.5px display tracking + Inter Variable OpenType variants + violet/magenta/orange gradient spotlight cards + single blue #0099ff signal color, as one combined system"
+        },
+        {
+          "brand": "webflow",
+          "source": "design-md/webflow/DESIGN.md",
+          "note": "Near-black #080808 + five full-saturation category card fills (purple/pink/blue/orange/green) + WF Visual Sans 600 80px hero + tight 4px buttons + layered 5-stop shadows — do not copy whole"
+        },
+        {
+          "brand": "arc",
+          "source": "design-md/arc/DESIGN.md",
+          "note": "Near-black hero band of handwritten signatures + scalloped tear into white + Exposure serif 600 tight-tracked headlines + ABC Oracle 350 copy + monochrome chrome"
+        }
+      ]
+    }
   }
 }

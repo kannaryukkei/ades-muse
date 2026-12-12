@@ -7,7 +7,7 @@
     "commit": "952435f6",
     "license": "MIT"
   },
-  "site": "examples/ades-landing-page",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/runs/pilot-e2e-5/site",
   "gate": "GATE: PASS 0 (round 1 of max 3)",
   "gatePass": true,
   "round": 1,
@@ -24,7 +24,7 @@
       "id": "T03",
       "name": "H1 names the category (2–8 words)",
       "status": "pass",
-      "detail": "H1 menyebut kategori (\"Landing page yang hidup. Angkanya bisa dicek.\", 7 kata)"
+      "detail": "H1 menyebut kategori (\"1 landing page. Lolos QA sebelum live.\", 7 kata)"
     },
     {
       "id": "T05",
@@ -54,7 +54,7 @@
       "id": "T12",
       "name": "Page <= ~900 words",
       "status": "pass",
-      "detail": "894 kata di halaman (anggaran ~900)"
+      "detail": "449 kata di halaman (anggaran ~900)"
     },
     {
       "id": "T13",
@@ -66,7 +66,7 @@
       "id": "T14",
       "name": "Contrast-frame budget 5",
       "status": "pass",
-      "detail": "4 frame kontras di copy positioning (budget 5) — ADES-ADAPT dari budget contrast Inggris repo"
+      "detail": "2 frame kontras di copy positioning (budget 5) — ADES-ADAPT dari budget contrast Inggris repo"
     },
     {
       "id": "T15",
@@ -78,7 +78,7 @@
       "id": "T16",
       "name": "heading-order",
       "status": "pass",
-      "detail": "25 heading, 1× h1, tanpa loncat level"
+      "detail": "24 heading, 1× h1, tanpa loncat level"
     },
     {
       "id": "T17",
@@ -102,7 +102,7 @@
       "id": "T20",
       "name": "page-meta",
       "status": "pass",
-      "detail": "title \"ADES — Jasa pembuatan landing page 1 hal\" + meta description ada"
+      "detail": "title \"ADES, landing page 1 halaman, lolos QA\" + meta description ada"
     },
     {
       "id": "T21",
@@ -132,7 +132,7 @@
       "id": "T02",
       "name": "section-height: no section taller than 1320px",
       "status": "warn",
-      "detail": "7 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)"
+      "detail": "5 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)"
     },
     {
       "id": "T04-1440",
@@ -174,7 +174,7 @@
       "id": "T23-390",
       "name": "tap-size: interactive targets >= 44px (390)",
       "status": "pass",
-      "detail": "target terkecil 342×44px (\"Apa itu ADES?\") di 390px"
+      "detail": "target terkecil 350×44px (\"Apa itu ADES?\") di 390px"
     },
     {
       "id": "T24-390x844",

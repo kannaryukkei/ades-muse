@@ -17,9 +17,9 @@
 }
 </script>
 
-<link rel="stylesheet" href="vendor/photoswipe.css">
+
 <style>
-/* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v14, Visual Contract v2.7 — Fase 19: pipeline repo-driven (impeccable binary, skill-rules, detektor slop Indonesia) + perbaikan temuan pipeline baru · schema v2.7 */
+/* ADES · ADES — landing page ADES (Pilot 1 pilot-e2e-4, Fase 22): kontrak lengkap dari draft run-2026-12-12-22-26-55-kp9i — hero evidence-strip + galeri horizontal-scroll, BUKAN operator-approved · schema v2.7 */
 :root{
   --ink:#1F2420;
   --slate:#2A332D;
@@ -66,7 +66,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:auto;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 /* Fase 15C (merge, hallmark F04 + WDG SAFE-02): overflow-x:clip HANYA di
    body — BUKAN di html. Terbukti A/B 12 Des: clip di html merusak reveal
    GSAP ScrollTrigger untuk galeri horizontal (figure ketiga tetap
@@ -92,7 +92,7 @@ img{display:block;max-width:100%;height:auto}
 
 .skip-link{position:absolute;left:-10000px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:16px 16px;z-index:100}
 .skip-link:focus{left:8px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left))}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left))}
 section{padding:88px 0}
 
 .scaffold-editorial-ledger .hero{background:var(--c-dark);color:var(--c-on-dark)}
@@ -125,7 +125,7 @@ section{padding:88px 0}
    56px mobile), bukan dari header in-flow. */
 header.site{background:var(--c-dark);color:var(--c-on-dark);position:fixed;top:0;left:0;right:0;z-index:20}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px;min-height:56px}
-.brand{font-weight:900;font-size:20px;letter-spacing:.05em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
+.brand{font-weight:900;font-size:20px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
 .brand b{color:var(--c-on-dark)}
 nav.main{margin-left:auto;display:flex;gap:8px}
 nav.main a{color:var(--c-on-dark);text-decoration:none;font-size:15px;font-weight:600;padding:16px 8px;min-height:44px;display:inline-flex;align-items:center;transition:opacity .15s ease}
@@ -135,23 +135,23 @@ header.site .cta{flex-shrink:0}
    price-board and hours buttons. This rule MUST precede .cta: the hero CTA
    carries both classes ("cta btn", for the v2.3 button kind), and .cta's
    orange background must win over .btn's ink one. */
-.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:.05em;padding:16px 24px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
-.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:.05em;padding:16px 24px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:.12em;padding:16px 24px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:.12em;padding:16px 24px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
 /* Fase 15C (merge, emilkowalski M05): .cta HANYA menganimasikan transform —
    box-shadow dihapus dari transition DAN dari :hover (angkat cukup dari
    translateY; bayangan yang ikut beranimasi = motion yang tidak perlu). */
-.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.05em;padding:16px 24px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.12em;padding:16px 24px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
 /* Fase 15C (merge, emilkowalski M07): umpan balik tekan — semua tombol
    mengecil 3% saat :active, bukan hanya saat hover. */
 .btn:active,.cta:active,.ghost:active{transform:scale(0.97)}
 
 /* hero — full-bleed photo field with overlapping ink panel */
 .hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden;min-height:100svh}
-.kicker{font-size:16px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--c-on-dark)}
-.hero h1{font-size:clamp(2rem, 9vw, 3.5rem);font-weight:500;text-transform:uppercase;letter-spacing:-.03em;line-height:1.05;margin:16px 0 0;max-width:16ch;overflow-wrap:break-word;min-width:0}
+.kicker{font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark)}
+.hero h1{font-size:clamp(40px, 7vw, 84px);font-weight:500;text-transform:uppercase;letter-spacing:-.03em;line-height:1.05;margin:16px 0 0;max-width:16ch;overflow-wrap:break-word;min-width:0}
 .hero h1 .line{display:block}
 .hero h1 .hl{color:var(--c-signal-on-dark)}
-.hero h1 .lead{color:}
+.hero h1 .lead{color:var(--orange)}
 .hero h1 br{display:none}
 /* Annotated hero photo (Pangkas Senja): expert dots + labels over the
    photo, toggled by the round eye button; off until the visitor opens it. */
@@ -166,13 +166,13 @@ header.site .cta{flex-shrink:0}
 .hero-sub{max-width:56ch;color:var(--c-on-dark);font-size:17px;margin-top:16px}
 .hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 32px;color:var(--c-on-dark);font-size:15px;align-items:center}
 .hero-facts b{color:var(--c-on-dark)}
-.status{display:inline-flex;align-items:center;min-height:32px;background:var(--c-wa);color:var(--c-on-wa);font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.05em;padding:8px 16px;border-radius:999px}
+.status{display:inline-flex;align-items:center;min-height:32px;background:var(--c-wa);color:var(--c-on-wa);font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.12em;padding:8px 16px;border-radius:999px}
 .hero-cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 
 /* sections */
 .section-head{margin-bottom:40px;max-width:60ch}
 .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.section-head h2{font-size:clamp(1.5rem, 6vw, 2.5rem);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0}
+.section-head h2{font-size:clamp(28px, 4vw, 40px);font-weight:500;text-transform:uppercase;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0}
 .section-head p{margin-top:8px;color:var(--c-muted)}
 .on-dark .section-head p{color:var(--c-on-dark)}
 hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
@@ -187,7 +187,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .services hr.divider{border:0;border-top:3px solid var(--c-text);margin:40px 0 0;height:0}
 .services hr.divider:first-of-type{margin-top:0}
 .services .btn{margin-top:40px}
-.svc-group h3{font-size:16px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--c-muted);margin:0 0 8px}
+.svc-group h3{font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 8px}
 .svc{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid var(--c-text);transition:transform .3s ease}
 .svc-name{font-weight:800;font-size:19px}
 .svc-desc{color:var(--c-muted);font-size:16px;margin-top:0px}
@@ -263,7 +263,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .dim-note .dim-track::before,.dim-note .dim-track::after{content:"";position:absolute;top:-8px;width:2px;height:12px;background:var(--c-text)}
 .dim-note .dim-track::before{left:0}
 .dim-note .dim-track::after{right:0}
-.dim-note .dim-label{letter-spacing:.05em;text-transform:uppercase;color:var(--c-muted);white-space:nowrap}
+.dim-note .dim-label{letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);white-space:nowrap}
 
 /* inside the workshop */
 .workshop{background:var(--c-bg)}
@@ -401,7 +401,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .hours-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
 .timetable{width:100%}
 .timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid var(--paper-25)}
-.timetable .day{font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.timetable .day{font-weight:800;text-transform:uppercase;letter-spacing:.12em}
 .timetable .time{margin-left:auto;font-size:clamp(20px,3vw,28px);font-weight:900;font-variant-numeric:tabular-nums}
 .timetable .closed .day{color:var(--c-signal-on-surface)}
 .timetable .closed .time{color:var(--c-on-dark);text-decoration:line-through}
@@ -436,7 +436,7 @@ form.booking{background:var(--c-field);border:2px solid var(--c-text);border-rad
 .price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--c-text);padding-top:16px;margin-bottom:24px}
 .price-live .label{font-weight:800;font-size:14px;letter-spacing:0}
 .price-live .value{font-size:clamp(26px,3.6vw,36px);font-weight:900}
-button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:10px;font:inherit;font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:.05em;cursor:pointer}
+button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:10px;font:inherit;font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:.12em;cursor:pointer}
 button.submit.wa{background:var(--c-wa);color:var(--c-on-wa)}
 button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .error-panel,.confirm-panel{border:2px solid var(--c-text);border-radius:16px;padding:16px 24px;margin-bottom:24px;color:var(--c-dark)}
@@ -491,7 +491,7 @@ button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 /* footer */
 footer{background:var(--c-dark);color:var(--c-on-dark);padding:56px 0 32px}
 footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
-footer h3{font-size:16px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--c-on-dark);margin-bottom:16px}
+footer h3{font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark);margin-bottom:16px}
 footer p,footer li{font-size:16px;color:var(--c-on-dark)}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin-bottom:8px}
@@ -523,6 +523,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
      wrap-nya (mobile section padding 56px tidak berlaku karena aturan
      .hero{padding-top:0} di atas untuk photo band). */
   .hero-framing-demo-led{padding-top:56px}
+  /* Fase 22: evidence-strip juga butuh clearance yang sama — hero tanpa
+     foto tidak punya photo band di atas, jadi tanpa ini H1 mobile
+     tertutup header fixed. */
+  .hero-framing-evidence-strip{padding-top:56px}
   /* Fase 18 (v13, ronde 3): framing editorial juga butuh clearance yang
      sama — tanpanya H1 mobile (y=8) tertutup header fixed (57px) dan
      qa-site menemukan 2 MAJOR overlapping text (REAL, terlihat di
@@ -556,7 +560,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
      clamp. At 390px fluid-3 computes to 35.1px, the same value the old
      clamp(34px,9vw,52px) produced there; the difference shows at
      600–640px, where the scale — not the breakpoint — decides. */
-  .hero h1{font-size:clamp(2rem, 9vw, 3.5rem)}
+  .hero h1{font-size:clamp(40px, 7vw, 84px)}
   footer .cols{grid-template-columns:1fr}
   form.booking{padding:24px}
 }
@@ -588,6 +592,25 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 .hero-framing-monument-wordmark .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
 .hero-framing-monument-wordmark .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-monument-wordmark .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-20) 0%,var(--ink-50) 100%)}
+/* Fase 22 — hero evidence-strip (Roda Pagi pattern): promise H1, strip
+   of checkable facts directly below the H1, CTA, small live pill below
+   the CTA. No hero-time numeral here by design (pattern warning: the time
+   supports the promise, it must not be the biggest element). The strip is
+   the framing's core, so it stays visible on mobile — unlike the editorial
+   evidence line, which is desktop-only (Fase 18 v13: mobile hero already
+   at 844px and the facts duplicate heroSub). Facts wrap; separators are
+   aria-hidden. Photo (if declared) is a band below the CTA, like text-led.
+   Run pilot-e2e-5 (T01): hero ended 11px past the 1440 fold and 85px past
+   the 390 fold — strip/pill margins tightened and the photo band is 28vh
+   desktop / 20vh on <=640px so the hero ends inside the first viewport. */
+.hero-framing-evidence-strip .hero-evidence-strip{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;font-size:16px;color:var(--c-on-dark);max-width:56ch}
+.hero-framing-evidence-strip .hero-evidence-fact{font-weight:700}
+.hero-framing-evidence-strip .hero-evidence-sep{color:var(--c-muted-on-dark)}
+.hero-framing-evidence-strip .hero-live{margin-top:8px}
+.hero-framing-evidence-strip .hero-photo{position:relative;width:100%;height:28vh;margin:24px 0 0;overflow:hidden}
+.hero-framing-evidence-strip .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-evidence-strip .hero-photo::after{display:none}
+@media (max-width:640px){.hero-framing-evidence-strip .hero-photo{height:20vh}}
 /* Fase 14 — horizontal-scroll gallery (scroll-snap, numbered captions) */
 .hscroll-gallery{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
 .hscroll-gallery figure{flex:0 0 78vw;max-width:900px;scroll-snap-align:start;margin:0}
@@ -641,6 +664,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 @media (max-width:360px){
   .hero-framing-editorial-asymmetric{padding-top:112px}
   .hero-framing-demo-led{padding-top:112px}
+  .hero-framing-evidence-strip{padding-top:112px}
 }
 /* Fase 14 (v9) — editorial-ledger: full-bleed alternating fields, varied
    heads, demo-led hero, generic ledger. NOTE (12 Des 2026, R4): the
@@ -727,30 +751,25 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
   </div>
 </header>
 <main id="utama" tabindex="-1">
-  <!-- HERO: editorial-asymmetric — copy column, offset photo column -->
-  <section class="hero hero-framing-editorial-asymmetric" aria-labelledby="hero-title">
-    <div class="wrap hero-editorial">
-      <div>
+  <!-- HERO: evidence-strip — promise H1 + checkable-facts strip + live pill -->
+  <section class="hero hero-framing-evidence-strip" aria-labelledby="hero-title">
+    <div class="wrap">
 
       <h1 id="hero-title">
-        <span class="line">Landing page yang hidup.</span><br>
-        <span class="line">Angkanya bisa dicek.</span>
+        <span class="line lead">1 landing page.</span><br>
+        <span class="line">Lolos QA sebelum live.</span>
       </h1>
-      <p class="hero-sub">Landing page 1 halaman. Validator 467/467. Rp1.500.000.</p>
+
+      <p class="hero-evidence-strip"><span class="hero-evidence-fact">Paket starter Rp1.500.000</span><span class="hero-evidence-sep" aria-hidden="true">|</span><span class="hero-evidence-fact">2 putaran revisi</span><span class="hero-evidence-sep" aria-hidden="true">|</span><span class="hero-evidence-fact">7–14 hari kerja</span><span class="hero-evidence-sep" aria-hidden="true">|</span><span class="hero-evidence-fact">Lolos QA gate v2.7</span></p>
       <div class="hero-cta">
         <a class="cta btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
-        <a class="ghost" href="#bukti-angka">Lihat angka QA</a>
+        <a class="ghost" href="#contoh-nyata">Lihat contoh Roda Pagi</a>
       </div>
-      <p class="hero-evidence">Roda Pagi live, contoh internal.</p>
-      </div>
-      <div>
+      <p class="hero-live"><span class="status" id="statusPill" role="status" aria-live="polite">Buka setiap hari</span></p>
     <figure class="hero-photo">
-      <img src="assets/roda-pagi-desktop.png" alt="Tangkapan layar Roda Pagi di desktop: hero bengkel motor dengan foto dan harga Rp150.000" width="1440" height="900" fetchpriority="high">
-      <figcaption>Tangkapan layar Roda Pagi.</figcaption>
+      <img src="assets/hero.jpg" alt="Laptop dengan kode di layarnya di atas meja kerja putih yang terang, monitor di belakang menampilkan halaman web" width="1400" height="932" fetchpriority="high">
+      <figcaption>Foto ilustrasi Unsplash, bukan foto ADES.</figcaption>
     </figure>
-
-      <p class="hero-facts"><span>Roda Pagi live, contoh internal.</span><span class="status" id="statusPill" role="status" aria-live="polite">Konsultasi via WhatsApp</span></p>
-      </div>
     </div>
   </section>
 
@@ -782,8 +801,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
     <section class="showcase" id="tiga-situs-tiga-bentuk" aria-labelledby="tiga-situs-tiga-bentuk-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="tiga-situs-tiga-bentuk-title">3 situs, 3 bentuk.</h2>
-        <p>Buka ketiganya, bukan mockup.</p>
+        <h2 id="tiga-situs-tiga-bentuk-title">3 situs.</h2>
       </div>
       <div class="showcase-grid">
         <article class="showcase-card featured">
@@ -797,7 +815,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
           <h3>Arunika</h3>
           <p class="showcase-kind">Surabaya</p>
           <p class="showcase-fact">Owner: 8,5/10</p>
-          <p class="showcase-detail">Harga jelas. Regular Rp55.000.</p>
+          <p class="showcase-detail">Regular Rp55.000.</p>
           <a class="showcase-link" href="https://kannaryukkei.github.io/ades-muse/examples/arunika/" target="_blank" rel="noopener">Buka situs live <svg data-lucide="arrow-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
         </article>
         <article class="showcase-card">
@@ -833,13 +851,13 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
             <div class="ledger-row">
               <span class="ledger-name">Kontrak dulu.</span>
             </div>
-            <p class="ledger-desc">Brief jadi kontrak, kamu setujui dulu.</p>
+            <p class="ledger-desc">Brief jadi kontrak dulu.</p>
           </div>
           <div class="ledger-item">
             <div class="ledger-row">
-              <span class="ledger-name">Konsultasi 24 jam</span>
+              <span class="ledger-name">Konsultasi setiap hari</span>
             </div>
-            <p class="ledger-desc">Tanya lewat WhatsApp, setiap hari.</p>
+            <p class="ledger-desc">Tanya lewat WhatsApp.</p>
           </div>
     </div>
   </section>
@@ -854,7 +872,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
           <li class="pstep">
             <div class="pstep-num">01</div>
             <h3>Ceritakan bisnismu</h3>
-            <p>Ceritakan layanan, harga, dan tujuan halaman.</p>
+            <p>Ceritakan layanan, harga, tujuan halaman.</p>
           </li>
           <li class="pstep">
             <div class="pstep-num">02</div>
@@ -877,7 +895,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
       <p class="example-note">Contoh ilustrasi, bukan kata klien nyata.</p>
       <div class="quotes">
         <figure class="quote">
-          <blockquote>&ldquo;Halaman saya menjelaskan kenapa mampir.&rdquo;</blockquote>
+          <blockquote>&ldquo;Halaman ini menjelaskan kenapa mampir.&rdquo;</blockquote>
           <figcaption><b>Rani Wijaya</b>, Owner, Kopi Langit <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span></figcaption>
           <p class="outcome">Reservasi WhatsApp 2,3×.</p>
         </figure>
@@ -894,7 +912,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
   <section class="case-studies" id="studi-kasus" aria-labelledby="studi-kasus-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="studi-kasus-title">3 contoh, 3 angka.</h2>
+        <h2 id="studi-kasus-title">2 contoh.</h2>
       </div>
       <p class="example-note">Contoh ilustrasi, bukan hasil klien nyata.</p>
       <hr class="divider" aria-hidden="true">
@@ -905,7 +923,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
           <p>Live 9 hari kerja.</p>
           
           <p class="case-result">Reservasi WhatsApp 2,3×.</p>
-          <blockquote class="case-quote">&ldquo;Halaman saya menjelaskan kenapa orang harus mampir.&rdquo;</blockquote>
+          <blockquote class="case-quote">&ldquo;Reservasi masuk sebelum buka.&rdquo;</blockquote>
           <p><span class="example-badge">Studi kasus contoh &mdash; ilustrasi, bukan klien nyata</span></p>
         </article>
         <article class="case">
@@ -930,39 +948,43 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
       <div class="ledger-group">
         <h3>Paket</h3>
           <div class="ledger-row">
-            <span class="ledger-name">Paket Starter, landing page 1 halaman</span><span class="ledger-desc">1 landing page statis untuk 1 bisnis. Brief, kontrak, build, QA, deploy. 2 revisi, 7–14 hari kerja.</span>
+            <span class="ledger-name">Paket Starter, landing page 1 halaman</span><span class="ledger-desc">1 landing page statis. Brief, kontrak, build, QA, deploy.</span>
             <span class="ledger-dots" aria-hidden="true"></span>
             <span class="ledger-price">Rp1.500.000</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-name">2 putaran revisi</span>
+            <span class="ledger-dots" aria-hidden="true"></span>
+            <span class="ledger-price">Termasuk</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-name">Pengerjaan 7–14 hari kerja</span>
+            <span class="ledger-dots" aria-hidden="true"></span>
+            <span class="ledger-price">Termasuk</span>
           </div>
       </div>
       <a class="btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
     </div>
   </section>
 
-  <!-- CONTOH NYATA: proof gallery — PhotoSwipe lightbox + Flowbite device mockups -->
+  <!-- CONTOH NYATA: horizontal-scroll gallery — scroll-snap, numbered captions -->
   <section class="workshop" id="contoh-nyata" aria-labelledby="contoh-nyata-title">
     <div class="wrap">
         <h2 id="contoh-nyata-title" class="visually-hidden">Buktinya, bukan janjinya.</h2>
       <hr class="divider" aria-hidden="true">
       <p>Roda Pagi, contoh internal ADES, live.</p>
-      <div class="figures">
-        <figure class="reveal">
-          <a class="pswp-link" href="assets/roda-pagi-desktop.png" data-pswp-width="1440" data-pswp-height="900" aria-label="Buka ukuran penuh: Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000">
-            <span class="mockup mockup-laptop"><span class="mockup-screen"><img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900" loading="lazy"></span></span><span class="mockup-base" aria-hidden="true"><span class="mockup-notch"></span></span>
-          </a>
-          <figcaption>Desktop</figcaption>
+      <div class="hscroll-gallery" tabindex="0" role="region" aria-label="Galeri contoh, geser horizontal untuk melihat semua gambar">
+        <figure>
+          <img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900" loading="lazy">
+          <figcaption><span class="fig-num">01</span> Desktop</figcaption>
         </figure>
         <figure>
-          <a class="pswp-link" href="assets/roda-pagi-mobile.png" data-pswp-width="390" data-pswp-height="844" aria-label="Buka ukuran penuh: Roda Pagi di HP: foto di atas, panel gelap di bawah">
-            <span class="mockup mockup-phone"><span class="mockup-notch" aria-hidden="true"></span><span class="mockup-btn left1" aria-hidden="true"></span><span class="mockup-btn left2" aria-hidden="true"></span><span class="mockup-btn right" aria-hidden="true"></span><span class="mockup-screen"><img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844" loading="lazy"></span></span>
-          </a>
-          <figcaption>HP</figcaption>
+          <img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844" loading="lazy">
+          <figcaption><span class="fig-num">02</span> HP</figcaption>
         </figure>
         <figure>
-          <a class="pswp-link" href="assets/roda-pagi-harga.png" data-pswp-width="1440" data-pswp-height="900" aria-label="Buka ukuran penuh: Papan harga Roda Pagi: Tune-up dasar Rp150.000">
-            <span class="mockup mockup-laptop"><span class="mockup-screen"><img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900" loading="lazy"></span></span><span class="mockup-base" aria-hidden="true"><span class="mockup-notch"></span></span>
-          </a>
-          <figcaption>Harga</figcaption>
+          <img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900" loading="lazy">
+          <figcaption><span class="fig-num">03</span> Harga</figcaption>
         </figure>
       </div>
     </div>
@@ -984,16 +1006,32 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
           <p>Rp1.500.000, 2 revisi, 7–14 hari kerja.</p>
         </details>
         <details id="faq-3">
-          <summary>Bagaimana cara memesan?</summary>
-          <p>WhatsApp +62 812-4602-7946.</p>
+          <summary>Berapa lama pengerjaannya?</summary>
+          <p>7–14 hari kerja, 2 revisi termasuk.</p>
         </details>
         <details id="faq-4">
-          <summary>Apakah ada garansi uang kembali?</summary>
-          <p>Tidak ada.</p>
+          <summary>Apa itu QA gate v2.7?</summary>
+          <p>Pemeriksaan kontrak dan build sebelum diserahkan.</p>
         </details>
         <details id="faq-5">
+          <summary>Apakah Roda Pagi itu klien ADES?</summary>
+          <p>Bukan, contoh internal.</p>
+        </details>
+        <details id="faq-6">
+          <summary>Apakah bisa multi-halaman atau toko online?</summary>
+          <p>Belum, hanya 1 landing page.</p>
+        </details>
+        <details id="faq-7">
+          <summary>Bagaimana cara memesan?</summary>
+          <p>Chat WhatsApp +62 812-4602-7946.</p>
+        </details>
+        <details id="faq-8">
+          <summary>Kapan bisa konsultasi?</summary>
+          <p>Konsultasi via WhatsApp, setiap hari.</p>
+        </details>
+        <details id="faq-9">
           <summary>Apakah testimoni dan kasusnya nyata?</summary>
-          <p>Tidak. Semua berlabel ‘Contoh’.</p>
+          <p>Tidak. Semuanya contoh, berlabel 'Contoh — ilustrasi, bukan klien nyata'.</p>
         </details>
       </div>
       <p class="faq-cta"><a class="btn" href="https://wa.me/6281246027946" target="_blank" rel="noopener">Tanya lewat WhatsApp</a></p>
@@ -1014,7 +1052,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
   <section class="cta-band on-dark" id="siap-pesan" aria-labelledby="siap-pesan-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="siap-pesan-title">Ceritakan, setujui, lalu live.</h2>
+        <h2 id="siap-pesan-title">Ceritakan, lalu live.</h2>
       </div>
       <p class="tagline">Ceritakan bisnismu.</p>
       <div class="cta-row">
@@ -1029,24 +1067,24 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
       <div class="cols">
       <div>
         <h3 translate="no">ADES</h3>
-        <p>ADES, landing page 1 halaman. WA +62 812-4602-7946.</p>
+        <p>ADES, landing page 1 halaman.</p>
       </div>
       <div>
         <h3>Konsultasi</h3>
         <ul>
-          <li>24 jam</li>
+          <li>Setiap hari</li>
         </ul>
       </div>
       <div>
         <h3>Layanan</h3>
         <ul>
-          <li>Paket Starter, 1 landing page</li>
+          <li>Paket Starter</li>
         </ul>
       </div>
       </div>
       <div class="credits">
         <p>Dibangun dengan ADES. Roda Pagi contoh internal, bukan klien berbayar.</p>
-        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)); GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)); Lenis (MIT); Open Props (MIT); PhotoSwipe (MIT); Playwright (Apache-2.0); web-vitals (Apache-2.0).</p>
+
       </div>
     </div>
   </footer>
@@ -1080,7 +1118,6 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
 </script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="vendor/lenis.min.js"></script>
 <script>
 /* Motion layer (GSAP + ScrollTrigger). Guards, in order: (1) prefers-reduced-motion → no motion at all, content stays as
    authored; (2) GSAP failed to load → no motion, content stays visible. Nothing is
@@ -1092,7 +1129,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
 
 
   /* Hero load-in (declared: motion.heroIntro). */
-  gsap.from(".hero h1, .hero-sub, .hero-cta",
+  gsap.from(".hero h1, .hero-evidence-strip, .hero-cta",
     { y: 18, opacity: 0, duration: 0.55, stagger: 0.02, ease: 'power3.out', clearProps: 'all' });
 
 
@@ -1107,68 +1144,9 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
 </script>
 
 
-<script>
-(function () {
-  "use strict";
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!window.Lenis) return;
-  var isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
-  if (isTouch) return;
-  var lenis = new Lenis({ autoRaf: false });
-  window.__lenis = lenis;
-  if (window.ScrollTrigger) {
-    lenis.on('scroll', ScrollTrigger.update);
-    if (window.gsap) {
-      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
-      gsap.ticker.lagSmoothing(0);
-    }
-  }
-  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    if (a.getAttribute('href') === '#utama') return;
-    a.addEventListener('click', function (e) {
-      var id = a.getAttribute('href');
-      if (id.length > 1) { var t = document.querySelector(id); if (t) { e.preventDefault(); lenis.scrollTo(t); } }
-    });
-  });
-})();
-</script>
 
-<script type="module">
-(function () {
-  "use strict";
-  window.__adesGallery = { ready: false, reason: null };
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var started = false;
-  function start() {
-    if (started) return;
-    started = true;
-    import("./vendor/photoswipe-lightbox.esm.min.js").then(function (mod) {
-      var PhotoSwipeLightbox = mod.default;
-      var lightbox = new PhotoSwipeLightbox({
-        gallery: ".workshop .figures",
-        children: "a.pswp-link",
-        pswpModule: function () { return import("./vendor/photoswipe.esm.min.js"); },
-        showHideAnimationType: reduced ? "none" : "zoom",
-        zoom: !reduced
-      });
-      lightbox.init();
-      window.__adesGallery.ready = true;
-    }).catch(function (err) {
-      window.__adesGallery.reason = "lightbox import failed: " + (err && err.message);
-    });
-  }
-  var gallery = document.querySelector(".workshop .figures");
-  if (!gallery) { window.__adesGallery.reason = "no gallery on page"; return; }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
-    }, { rootMargin: "600px" });
-    io.observe(gallery);
-  } else {
-    start();
-  }
-})();
-</script>
+
+
 <script>
 (function () {
   "use strict";

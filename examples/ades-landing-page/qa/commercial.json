@@ -8,7 +8,7 @@
     {
       "name": "hero evidence text appears in the rendered hero",
       "ok": true,
-      "detail": "\"Tangkapan layar Roda Pagi — contoh internal ADES yang live.\""
+      "detail": "\"Paket starter Rp1.500.000 | 2 putaran revisi | 7–14 hari kerja | Lolos QA gate v2.7\""
     },
     {
       "name": "primary CTA text appears in the rendered hero",
@@ -21,9 +21,9 @@
       "detail": "visual present in hero"
     },
     {
-      "name": "hero renders the declared hero asset (roda-pagi-desktop.png)",
+      "name": "hero renders the declared hero asset (hero.jpg)",
       "ok": true,
-      "detail": "hero img src ends with \"roda-pagi-desktop.png\""
+      "detail": "hero img src ends with \"hero.jpg\""
     }
   ],
   "passed": 4,
@@ -41,25 +41,13 @@
         "id": 16,
         "name": "photo-type/dominance (diagnostic)",
         "status": "info",
-        "detail": "photoType other; photo area 0.24 of the hero (not photo-dominant at the old 0.5 line — informational only)"
+        "detail": "photoType other; photo area 0.25 of the hero (not photo-dominant at the old 0.5 line — informational only)"
       }
     ],
     "measurements": {
-      "loudElements": [
-        {
-          "tag": "h1",
-          "cls": "",
-          "text": "Landing page yang hidup.\n     ",
-          "fontSizePx": 56,
-          "fontWeight": 900,
-          "bgSaturation": 0,
-          "bgLightness": 0,
-          "areaFrac": 0.153,
-          "ancestorLoud": false
-        }
-      ],
-      "perceivedHeroElements1440": 11,
-      "perceivedHeroElements390": 10,
+      "loudElements": [],
+      "perceivedHeroElements1440": 14,
+      "perceivedHeroElements390": 14,
       "signalElements": [
         {
           "tag": "a",
@@ -67,6 +55,15 @@
           "text": "Pesan paket starter",
           "via": "bg",
           "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "span",
+          "cls": "line",
+          "text": "1 landing page.",
+          "via": "fg",
+          "inHero": true,
           "signal": true,
           "ancestorSignal": false
         },
@@ -100,7 +97,7 @@
       ],
       "signalHex": "#7FB069",
       "signalCap": 6,
-      "photoAreaFrac": 0.24,
+      "photoAreaFrac": 0.25,
       "photoType": "other"
     }
   },
@@ -145,7 +142,7 @@
           "maxHorizontalSections": 0
         }
       },
-      "maxScroll": 8751,
+      "maxScroll": 8127,
       "scrollError": null
     }
   },

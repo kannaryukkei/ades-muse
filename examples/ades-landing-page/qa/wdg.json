@@ -8,11 +8,11 @@
     "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
     "licenseNote": "Upstream claims MIT in one README line; no LICENSE file ships in the repo (audit §6). Rules are paraphrased into ADES checks, not copied verbatim."
   },
-  "site": "examples/ades-landing-page",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/runs/pilot-e2e-5/site",
   "total": 104,
   "diagnostics": {
-    "cssRules": 426,
-    "deadCssRules": 129,
+    "cssRules": 435,
+    "deadCssRules": 150,
     "deadCssSelectors": [
       ".todo",
       ".kicker",
@@ -23,15 +23,14 @@
       ".anno-label",
       ".hero-time",
       ".hero-time .unit",
-      ".kicker-dark"
+      ".hero-sub"
     ]
   },
   "counts": {
-    "pass": 61,
-    "na": 30,
-    "manual": 12,
-    "warn": 1,
-    "automated": 62,
+    "pass": 58,
+    "na": 35,
+    "manual": 11,
+    "automated": 58,
     "hardFail": 0,
     "minorFail": 0
   },
@@ -121,7 +120,7 @@
       "id": "A11Y-09",
       "name": "Headings hierarchical + skip link",
       "status": "pass",
-      "detail": "25 heading hierarkis + skip link ada",
+      "detail": "24 heading hierarkis + skip link ada",
       "category": "Accessibility",
       "gate": "hard",
       "rule": "Headings hierarchical h1–h6; include skip link for main content",
@@ -360,8 +359,8 @@
     {
       "id": "ANIM-05",
       "name": "SVG transforms on <g> wrapper",
-      "status": "manual",
-      "detail": "ada SVG yang dianimasikan tapi transform-box: fill-box tidak ditemukan — periksa manual apakah transform menempel di <g>",
+      "status": "na",
+      "detail": "tidak ada SVG yang dianimasikan",
       "category": "Animation",
       "gate": "hard",
       "rule": "SVG: transforms on <g> wrapper with transform-box: fill-box",
@@ -570,8 +569,8 @@
     {
       "id": "PERF-05",
       "name": "Preconnect for CDN domains",
-      "status": "pass",
-      "detail": "semua domain eksternal di-preconnect (fonts.googleapis.com, fonts.gstatic.com)",
+      "status": "na",
+      "detail": "tidak ada domain eksternal yang dimuat",
       "category": "Performance",
       "gate": "hard",
       "rule": "Add <link rel=\"preconnect\"> for CDN/asset domains",
@@ -580,8 +579,8 @@
     {
       "id": "PERF-06",
       "name": "Critical fonts preload + swap",
-      "status": "pass",
-      "detail": "font kritis di-preload + font-display: swap",
+      "status": "na",
+      "detail": "tidak ada webfont yang dimuat",
       "category": "Performance",
       "gate": "hard",
       "rule": "Critical fonts: <link rel=\"preload\" as=\"font\"> with font-display: swap",
@@ -700,8 +699,8 @@
     {
       "id": "TOUCH-06",
       "name": "Gestures need tap/click/keyboard alternatives",
-      "status": "pass",
-      "detail": "gesture punya alternatif tap/click/keyboard",
+      "status": "na",
+      "detail": "tidak ada gesture kustom di halaman",
       "category": "Touch & Interaction",
       "gate": "hard",
       "rule": "Drag/swipe/pinch/path gestures need tap/click and keyboard alternatives",
@@ -851,7 +850,7 @@
       "id": "HOVER-01",
       "name": "Buttons/links need hover state",
       "status": "pass",
-      "detail": "29 elemen interaktif punya :hover",
+      "detail": "27 elemen interaktif punya :hover",
       "category": "Hover & Interactive States",
       "gate": "hard",
       "rule": "Buttons/links need hover: state",
@@ -920,8 +919,8 @@
     {
       "id": "COPY-06",
       "name": "Second person; avoid first person",
-      "status": "warn",
-      "detail": "orang pertama 4× (\"kami/saya/kita\") vs orang kedua 3× — upstream menuntut second person; H1 mood line yang sengaja memakai \"kami\" adalah keputusan brief (lihat D3 \"The brief wins\"), bukan pelanggaran otomatis",
+      "status": "pass",
+      "detail": "tidak ada orang pertama di copy",
       "category": "Content & Copy",
       "gate": "hard",
       "rule": "Second person; avoid first person",
@@ -1070,8 +1069,8 @@
     {
       "id": "AP-14",
       "name": "Gesture-only action",
-      "status": "pass",
-      "detail": "gesture punya alternatif",
+      "status": "na",
+      "detail": "tidak ada gesture kustom",
       "category": "Anti-patterns",
       "gate": "hard",
       "rule": "Gesture-only action without tap/click and keyboard alternative",
