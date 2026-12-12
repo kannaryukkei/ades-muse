@@ -1,0 +1,85 @@
+{
+  "tool": "runtime",
+  "title": "qa-runtime (gsap/scrolltrigger/lenis/threejs/magic-ui/hyperui/open-props/photoswipe/flowbite/web-vitals)",
+  "verdict": "PASS",
+  "counts": {
+    "pass": 3,
+    "fail": 0,
+    "warn": 3,
+    "manual": 1,
+    "na": 3
+  },
+  "checks": [
+    {
+      "id": "RT01",
+      "source": "gsap",
+      "status": "pass",
+      "detail": "ease kanonis: power3.out, power2.out",
+      "evidence": null
+    },
+    {
+      "id": "RT02",
+      "source": "scrolltrigger",
+      "status": "na",
+      "detail": "tidak ada pin",
+      "evidence": null
+    },
+    {
+      "id": "RT03",
+      "source": "lenis",
+      "status": "pass",
+      "detail": "lenis memakai default kanonis (duration 1.2, lerp 0.1, syncTouch false)",
+      "evidence": null
+    },
+    {
+      "id": "RT04",
+      "source": "threejs",
+      "status": "na",
+      "detail": "three.js tidak dipakai di build ini",
+      "evidence": null
+    },
+    {
+      "id": "RT05",
+      "source": "magic-ui",
+      "status": "na",
+      "detail": "tidak ada marquee di build ini",
+      "evidence": null
+    },
+    {
+      "id": "RT06",
+      "source": "hyperui",
+      "status": "pass",
+      "detail": "urutan section mengikuti kanon SaaS (hero→stats→features→pricing): bukti-angka → kenapa-ades → cara-kerja → testimoni → studi-kasus → layanan-harga → contoh-nyata → faq → jam-lokasi → siap-pesan",
+      "evidence": null
+    },
+    {
+      "id": "RT07",
+      "source": "open-props",
+      "status": "warn",
+      "detail": "H1 fluid tapi bukan fluid-3 kanonis clamp(2rem, 9vw, 3.5rem): clamp(2.5rem,8vw,5rem)",
+      "evidence": null
+    },
+    {
+      "id": "RT08",
+      "source": "photoswipe",
+      "status": "warn",
+      "detail": "galeri ada tapi tanpa PhotoSwipe — galeri interaktif harus memakai lightbox PhotoSwipe 5.4.4 yang di-vendor; galeri statis boleh turun ke markup Flowbite",
+      "evidence": null
+    },
+    {
+      "id": "RT09",
+      "source": "flowbite",
+      "status": "warn",
+      "detail": "hero jumbotron tidak lengkap (eyebrow HILANG, CTA ada, visual ada) — cek bentuk = warning (Fase 14); hanya bagian gratis/MIT Flowbite yang dipakai, Blocks Pro tidak",
+      "evidence": null
+    },
+    {
+      "id": "RT10",
+      "source": "web-vitals",
+      "status": "manual",
+      "detail": "belum ada laporan web-vitals untuk build ini — ukur LCP/CLS/INP nyata dengan scripts/measure-web-vitals.mjs (Playwright + web-vitals.iife.js 5.3.0); web-vitals TIDAK di-emit ke halaman",
+      "evidence": null
+    }
+  ],
+  "generatedAt": "2026-12-12T11:16:21.367Z"
+}
