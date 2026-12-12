@@ -11,14 +11,14 @@
       "detail": "\"Paket starter Rp1.500.000 · Lolos QA gate v2.7 sebelum live · Konsultasi 24 jam via WhatsApp\""
     },
     {
-      "name": "hero element count 13 <= maxElements 15 (1440px)",
+      "name": "hero element count 14 <= maxElements 15 (1440px)",
       "ok": true,
-      "detail": "13 perceived hero elements at 1440px (wrap-children count 8)"
+      "detail": "14 perceived hero elements at 1440px (wrap-children count 7)"
     },
     {
-      "name": "hero element count 13 <= maxElements 15 (390px)",
+      "name": "hero element count 14 <= maxElements 15 (390px)",
       "ok": true,
-      "detail": "13 perceived hero elements at 390px (wrap-children count 8)"
+      "detail": "14 perceived hero elements at 390px (wrap-children count 7)"
     },
     {
       "name": "section \"hero\" word count 66 <= maxWordsPerSection 160",
@@ -41,14 +41,14 @@
       "detail": "83 words"
     },
     {
-      "name": "section \"references\" word count 151 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "151 words"
-    },
-    {
       "name": "section \"services-cards\" word count 76 <= maxWordsPerSection 160",
       "ok": true,
       "detail": "76 words"
+    },
+    {
+      "name": "section \"references\" word count 151 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "151 words"
     },
     {
       "name": "section \"webgl\" word count 25 <= maxWordsPerSection 160",
@@ -116,9 +116,9 @@
       "detail": "CTA a.cta \"PESAN PAKET STARTER\" renders #7FB069, distinct from highlight #FFFFFF"
     },
     {
-      "name": "v2.3 (11) animated hero handoff matches the declared kind",
-      "ok": true,
-      "detail": "marquee found — next sibling of the hero"
+      "name": "v2.3 (11) static proof handoff directly follows the hero",
+      "ok": false,
+      "detail": "no [data-static-handoff], .hero-proof-strip, .hero-evidence-strip or .trust-strip immediately follows the hero"
     },
     {
       "name": "v2.3 (12) proof in the render (named people, gallery, FAQ, process)",
@@ -132,8 +132,8 @@
     },
     {
       "name": "v2.4 (14) focal-point budget: exactly 1 loud element in the hero, and it is the H1",
-      "ok": false,
-      "detail": "2 loud element(s): <h1 class=\"visually-hidden\"> \"Satu halaman.\n        Lolos QA\", <p class=\"hero-wordmark\"> \"ADES\" (max 1)"
+      "ok": true,
+      "detail": "1 loud element(s): <h1 class=\"\"> \"Satu halaman.\n        Lolos QA\" (max 1)"
     },
     {
       "name": "v2.4 (15) signal-colour usage <= cap 6",
@@ -143,12 +143,12 @@
     {
       "name": "v2.4 (16) photo-type/dominance: non-humanMoment hero is not photo-dominant",
       "ok": true,
-      "detail": "photoType other; photo area 0.47 of the hero (must be < 0.5)"
+      "detail": "photoType other; photo area 0.34 of the hero (must be < 0.5)"
     },
     {
       "name": "v2.5 (17) scrub actually scrubs: a scrubbed element moves between two scroll positions",
       "ok": true,
-      "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -18.09) -> matrix(1.06, 0, 0, 1.06, 0, 18.09); opacity 1 -> 1"
+      "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -17.7366) -> matrix(1.06, 0, 0, 1.06, 0, 17.7366); opacity 1 -> 1"
     },
     {
       "name": "v2.5 (19) motion budget: pinned / WebGL / horizontal counts fit the declared caps",
@@ -188,9 +188,9 @@
       },
       {
         "id": 11,
-        "name": "animated hero handoff matches the declared kind",
-        "status": "pass",
-        "detail": "marquee found — next sibling of the hero"
+        "name": "static proof handoff directly follows the hero",
+        "status": "fail",
+        "detail": "no [data-static-handoff], .hero-proof-strip, .hero-evidence-strip or .trust-strip immediately follows the hero"
       },
       {
         "id": 12,
@@ -213,8 +213,8 @@
       {
         "id": 14,
         "name": "focal-point budget: exactly 1 loud element in the hero, and it is the H1",
-        "status": "fail",
-        "detail": "2 loud element(s): <h1 class=\"visually-hidden\"> \"Satu halaman.\n        Lolos QA\", <p class=\"hero-wordmark\"> \"ADES\" (max 1)"
+        "status": "pass",
+        "detail": "1 loud element(s): <h1 class=\"\"> \"Satu halaman.\n        Lolos QA\" (max 1)"
       },
       {
         "id": 15,
@@ -226,7 +226,7 @@
         "id": 16,
         "name": "photo-type/dominance: non-humanMoment hero is not photo-dominant",
         "status": "pass",
-        "detail": "photoType other; photo area 0.47 of the hero (must be < 0.5)"
+        "detail": "photoType other; photo area 0.34 of the hero (must be < 0.5)"
       }
     ],
     "measurements": {
@@ -243,29 +243,18 @@
       "loudElements": [
         {
           "tag": "h1",
-          "cls": "visually-hidden",
+          "cls": "",
           "text": "Satu halaman.\n        Lolos QA",
-          "fontSizePx": 56,
+          "fontSizePx": 44,
           "fontWeight": 900,
           "bgSaturation": 0,
           "bgLightness": 0,
-          "areaFrac": 0,
-          "ancestorLoud": false
-        },
-        {
-          "tag": "p",
-          "cls": "hero-wordmark",
-          "text": "ADES",
-          "fontSizePx": 56,
-          "fontWeight": 900,
-          "bgSaturation": 0,
-          "bgLightness": 0,
-          "areaFrac": 0.126,
+          "areaFrac": 0.063,
           "ancestorLoud": false
         }
       ],
-      "perceivedHeroElements1440": 13,
-      "perceivedHeroElements390": 13,
+      "perceivedHeroElements1440": 14,
+      "perceivedHeroElements390": 14,
       "signalElements": [
         {
           "tag": "a",
@@ -273,6 +262,15 @@
           "text": "Pesan paket starter",
           "via": "bg",
           "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "span",
+          "cls": "line",
+          "text": "Lolos QA.",
+          "via": "fg",
+          "inHero": true,
           "signal": true,
           "ancestorSignal": false
         },
@@ -291,15 +289,6 @@
           "text": "Pesan paket starter",
           "via": "bg",
           "inHero": true,
-          "signal": true,
-          "ancestorSignal": false
-        },
-        {
-          "tag": "div",
-          "cls": "marquee",
-          "text": "Paket Starter · Rp1.500.0002 r",
-          "via": "bg",
-          "inHero": false,
           "signal": true,
           "ancestorSignal": false
         },
@@ -324,7 +313,7 @@
       ],
       "signalHex": "#7FB069",
       "signalCap": 6,
-      "photoAreaFrac": 0.47,
+      "photoAreaFrac": 0.34,
       "photoType": "other"
     }
   },
@@ -336,7 +325,7 @@
         "id": 17,
         "name": "scrub actually scrubs: a scrubbed element moves between two scroll positions",
         "status": "pass",
-        "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -18.09) -> matrix(1.06, 0, 0, 1.06, 0, 18.09); opacity 1 -> 1"
+        "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -17.7366) -> matrix(1.06, 0, 0, 1.06, 0, 17.7366); opacity 1 -> 1"
       },
       {
         "id": 18,
@@ -356,11 +345,11 @@
         "patternDeclared": true,
         "present": true,
         "before": {
-          "transform": "matrix(1.06, 0, 0, 1.06, 0, -18.09)",
+          "transform": "matrix(1.06, 0, 0, 1.06, 0, -17.7366)",
           "opacity": "1"
         },
         "after": {
-          "transform": "matrix(1.06, 0, 0, 1.06, 0, 18.09)",
+          "transform": "matrix(1.06, 0, 0, 1.06, 0, 17.7366)",
           "opacity": "1"
         },
         "changed": true
@@ -381,7 +370,7 @@
           "maxHorizontalSections": 0
         }
       },
-      "maxScroll": 8972,
+      "maxScroll": 8862,
       "scrollError": null
     }
   },
