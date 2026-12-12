@@ -31,7 +31,14 @@ import { isHex, sectionId, wordCount } from './util.mjs';
 
 // Fase 6A: `resources` is the only OPTIONAL top-level field (schema v2.7).
 // Everything else at the top level must be exactly the 32 required keys.
-export const OPTIONAL_TOP_LEVEL = ['resources'];
+// Fase 12: `scaffold` joins it — an OPTIONAL top-level field naming which
+// of the three page shapes the compiler renders ("monument" |
+// "proof-first" | "narrative"). Absent = "monument" (the historic shape).
+// It is optional, never required: Roda Pagi / Senja / Arunika contracts
+// without it still validate exactly as before.
+export const OPTIONAL_TOP_LEVEL = ['resources', 'scaffold'];
+
+export const SCAFFOLDS = ['monument', 'proof-first', 'narrative'];
 
 export const REQUIRED_TOP_LEVEL = [
   'aestheticRisk', 'antiDefault', 'banList', 'brief', 'colorRoles', 'external',
@@ -85,6 +92,12 @@ export function validateContract(c, opts = {}) {
   check('top-level keys: exactly the 32 required v2.7 keys (+ optional resources)', missing.length === 0 && extra.length === 0,
     missing.length ? `missing: ${missing.join(', ')}` : extra.length ? `extra: ${extra.join(', ')}` : '32/32 (+resources)');
   check('schemaVersion is exactly 2.7', c.schemaVersion === 2.7, `schemaVersion=${c.schemaVersion}`);
+  // Fase 12: scaffold, when declared, must be one of the three shapes
+  // the compiler knows how to render. An unknown scaffold is a hard
+  // fail — silently rendering the default shape would hide a typo.
+  check('scaffold (optional): monument | proof-first | narrative',
+    c.scaffold === undefined || SCAFFOLDS.includes(c.scaffold),
+    `scaffold=${c.scaffold ?? '(absent → monument)'}`);
 
   // --- palette + contrast (recomputed, never trusted) ---
   const tokens = Array.isArray(c.palette?.tokens) ? c.palette.tokens : [];
