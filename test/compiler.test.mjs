@@ -490,11 +490,20 @@ test('M2: all four v6 Kenapa cards carry a stat; one card without a number warns
   assert.ok(hasWarning(mWarnings(pilotContract, bad), 'cards without an attached checkable number'), 'stat-less card must warn M2');
 });
 
-test('M3: empty testimonials warn informatively; a testimonial without org warns', () => {
-  assert.ok(hasWarning(mWarnings(pilotContract, pilotContent), 'no named testimonials on this page'), 'v6 (testimonials []) must record the M3 fact');
+test('M3: empty testimonials warn informatively; a testimonial without org warns; examples are labelled', () => {
+  const empty = JSON.parse(JSON.stringify(pilotContent));
+  empty.testimonials = [];
+  assert.ok(hasWarning(mWarnings(pilotContract, empty), 'no named testimonials on this page'), 'empty testimonials must record the M3 fact');
   const bad = JSON.parse(JSON.stringify(pilotContent));
   bad.testimonials = [{ name: 'Budi', role: 'Owner', org: '', outcome: 'Omzet naik' }];
   assert.ok(hasWarning(mWarnings(pilotContract, bad), 'testimonials without full attribution'), 'unattributed testimonial must warn M3');
+  // Fase 13: v8 testimonials are labelled examples — the build record says
+  // so, and the render carries the badge + section note, never a bare quote.
+  assert.ok(hasWarning(mWarnings(pilotContract, pilotContent), 'labelled examples'), 'v8 example testimonials must be recorded in the build record');
+  const html = compileContract(pilotContract, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') }).html;
+  assert.ok(html.includes('Contoh &mdash; ilustrasi, bukan klien nyata'), 'example testimonial must render the Contoh badge');
+  assert.ok(html.includes('contoh ilustrasi &mdash; bukan kata-kata klien nyata'), 'testimonials section must carry the example note');
+  assert.ok(!html.includes('Contoh &mdash; ilustrasi, bukan klien nyata') || pilotContent.testimonials.every((t) => t.example === true), 'every badged testimonial must be flagged example in the content pack');
 });
 
 test('M4: empty riskReversal warns; v6 risk reversal passes', () => {
@@ -554,6 +563,40 @@ test('C1 regression: contracts without proofStrip keep the old behaviour (Roda P
   const { html } = compileContract(goldenContract, goldenContent);
   assert.ok(!html.includes('<section class="proof-strip"'), 'Roda Pagi has no proofStrip and must not render a proof-strip section');
   assert.ok(!html.includes('cards-empty'), 'Roda Pagi must not gain a cards-empty placeholder');
+});
+
+// --- Fase 13: fictional examples (labelled) + case studies + static handoff
+test('Fase 13: case-study section renders result cards with the Contoh badge; empty renders a TODO, never invented cases', () => {
+  const { html, report } = compileContract(pilotContract, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(html.includes('<section class="case-studies"'), 'v8 must render a case-studies section');
+  assert.ok(html.includes('Studi kasus contoh &mdash; ilustrasi, bukan klien nyata'), 'example case study must render the Contoh badge');
+  assert.ok(html.includes('contoh ilustrasi &mdash; bukan hasil klien nyata'), 'case-study section must carry the example note');
+  assert.ok(hasWarning(report.warnings, 'labelled examples'), 'v8 example case studies must be recorded in the build record');
+  const empty = JSON.parse(JSON.stringify(pilotContent));
+  empty.caseStudies = [];
+  const r2 = compileContract(pilotContract, empty, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(r2.report.placeholders.some((p) => p.includes('case studies')), 'empty caseStudies must be a TODO placeholder, never invented cases');
+});
+
+test('Fase 13: proof strip directly after the hero carries data-static-handoff (qa-commercial check 11)', () => {
+  const { html } = compileContract(pilotContract, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(html.includes('<section class="proof-strip" data-static-handoff'), 'v8 proof strip follows the hero and must carry the handoff marker');
+  const noProofFirst = JSON.parse(JSON.stringify(pilotContract));
+  noProofFirst.sections = [noProofFirst.sections[0], noProofFirst.sections[2], noProofFirst.sections[1], ...noProofFirst.sections.slice(3)];
+  const r2 = compileContract(noProofFirst, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(!r2.html.includes('<section class="proof-strip" data-static-handoff'), 'a proof strip NOT directly after the hero must not claim to be the handoff');
+});
+
+test('Fase 13: scaffold orders include Testimoni + Studi Kasus and stay order-safe', async () => {
+  const { SCAFFOLD_ORDERS, isOrderSafe, orderSectionsFor } = await import('../src/compiler/iterate.mjs');
+  for (const [name, order] of Object.entries(SCAFFOLD_ORDERS)) {
+    assert.ok(order.includes('Testimoni'), `${name}: order must include Testimoni`);
+    assert.ok(order.includes('Studi Kasus'), `${name}: order must include Studi Kasus`);
+    assert.strictEqual(order[0], 'Hero', `${name}: Hero first`);
+    assert.strictEqual(order[order.length - 1], 'Footer', `${name}: Footer last`);
+    const ordered = orderSectionsFor(pilotContract.sections, name).map((s) => s.name);
+    assert.ok(isOrderSafe(orderSectionsFor(pilotContract.sections, name)), `${name}: reordered v8 sections must stay order-safe (got ${ordered.join(' > ')})`);
+  }
 });
 
 test('Fase 11 regression: Roda Pagi, Senja, Arunika and Pilot 1 v6 all compile; warnings grow only by the new M-checks', () => {
