@@ -634,9 +634,12 @@ function validateV2_2(c) {
   // too; validateV2_7 owns its content checks, and the structural validator
   // (src/compiler/validate-contract.mjs) owns registry existence +
   // license-verified status. A contract without resources is unaffected.
+  // Fase 12: `scaffold` is a second OPTIONAL v2.7 top-level field
+  // (monument | proof-first | narrative); validateV2_7 owns its value
+  // check. Absent = monument, the historic shape.
   const V23_TOP_LEVEL = ['proof', 'rhythm'];
   const V24_TOP_LEVEL = ['patterns', 'colorRoles'];
-  const V27_TOP_LEVEL = ['resources'];
+  const V27_TOP_LEVEL = ['resources', 'scaffold'];
   for (const k of Object.keys(c)) check(`no unexpected top-level field: ${k}`, REQUIRED_V22.includes(k) || V23_TOP_LEVEL.includes(k) || V24_TOP_LEVEL.includes(k) || V27_TOP_LEVEL.includes(k));
   // v2.4 (THIS FILE ONLY — the frozen v2.3 validator keeps "2.2 or 2.3"):
   // validateV2_2 is the base layer for a 2.4 contract too (the dispatcher
@@ -2138,6 +2141,14 @@ function validateV2_7(c) {
       resources.every((r) => isPlainObject(r) && /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(r.resource ?? '') && nonEmptyString(r.use, 10)));
     check('v2.7 resources slugs are unique', new Set(resources.map((r) => r.resource)).size === resources.length);
   }
+
+  // --- scaffold (Fase 12, v2.7): optional page shape ---
+  // The compiler renders three genuinely different shapes; the value
+  // must name one of them. Absent = "monument" (the historic shape, so
+  // every pre-Fase-12 contract is unaffected).
+  check('v2.7 scaffold (optional): monument | proof-first | narrative',
+    c.scaffold === undefined || ['monument', 'proof-first', 'narrative'].includes(c.scaffold),
+    `scaffold=${c.scaffold ?? '(absent → monument)'}`);
 }
 
 // Version dispatch: ONE branch runs, then the process exits after the
