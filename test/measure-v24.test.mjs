@@ -7,13 +7,23 @@
 // BROKEN variants, each isolating one v2.4 gate:
 //   A (qa-commercial): H1 line 1 lengthened (wraps to 2 visual lines) +
 //      5 extra signal-colour buttons (7 > cap 6) — checks (13) and (15)
-//      must FAIL, (14) and (16) must still PASS.
+//      used to FAIL, (14) and (16) still PASS.
 //   B (qa-site): hero figure shrunk to 60px (measured row balance ~0.13–0.14) +
 //      booking summary moved below the booking action at 390px — the
-//      column-balance gate and the summary-order gate must FAIL.
+//      column-balance gate and the summary-order gate used to FAIL.
 //   C (qa-commercial): hero re-laid-out as a single column, so the
 //      illustration becomes a full-width band covering > 50% of the hero
-//      — check (16) must FAIL, (13)/(14)/(15) must still PASS.
+//      — check (16) used to FAIL, (13)/(14)/(15) still PASS.
+//
+// Fase 14 (QA_MAP §1): (13) H1-wrap and (15) signal cap are DELETED,
+// (14) focal-point is REPLACED by R-FOCUS in compile.mjs, (16) photo
+// dominance is DEMOTED to a diagnostic, and the qa-site column-balance /
+// summary-order gates are DEMOTED to diagnostics too. All three variants
+// now PASS their script — the tests below assert the new behaviour: the
+// measurements are still recorded (signal count 7, hero balance 0.14,
+// summary below the action, photo area 0.5) without failing the build.
+// The (14) replacement and the R-FOCUS result check live in the compiler,
+// not here.
 //
 // The fixture is COPIED into a temp dir before each run (fs.mkdtemp) —
 // qa output is never written into the repo fixture.
@@ -259,7 +269,9 @@ test('integration: fixture site PASSES both scripts with --v24', { timeout: 1800
   const dir = copyToTemp(fixtureDir);
   const site = runScript('qa-site.mjs', dir, ['--v24']);
   assert.equal(site.status, 0, `qa-site --v24 failed:\n${site.stdout}\n${site.stderr}`);
-  assert.match(site.stdout, /v2\.4 gates: ACTIVE/);
+  // Fase 14 (QA_MAP §1): the v2.4 gates are diagnostics now — the line
+  // says "measurements", not "gates: ACTIVE".
+  assert.match(site.stdout, /v2\.4 measurements \(diagnostics, Fase 14 — no findings\): ACTIVE/);
   assert.match(site.stdout, /QA PASS/);
   const qa = JSON.parse(readFileSync(join(dir, 'qa', 'qa.json'), 'utf8'));
   assert.equal(qa.v24.active, true);
@@ -274,14 +286,19 @@ test('integration: fixture site PASSES both scripts with --v24', { timeout: 1800
   const comm = runScript('qa-commercial.mjs', dir, ['--v24']);
   assert.equal(comm.status, 0, `qa-commercial --v24 failed:\n${comm.stdout}\n${comm.stderr}`);
   assert.match(comm.stdout, /COMMERCIAL PASS/);
-  assert.match(comm.stdout, /v2\.4 gates: 4\/4 passed/);
+  // Fase 14 (QA_MAP §1): (13)/(15) DELETED, (14) REPLACED by R-FOCUS,
+  // (16) a diagnostic — no "v2.4 gates: 4/4 passed" line any more.
+  assert.match(comm.stdout, /v2\.4 gates: REMOVED per QA_MAP §1 — no v2\.4 gating checks remain/);
   const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
   assert.equal(commercial.schemaVersion, '2.4');
   assert.equal(commercial.v24.active, true);
-  assert.equal(commercial.v24.checks.length, 4);
-  assert.ok(commercial.v24.checks.every((c) => c.status === 'pass'));
+  // Only the (16) diagnostic record remains in v24.checks.
+  assert.equal(commercial.v24.checks.length, 1);
+  assert.equal(commercial.v24.checks[0].id, 16);
+  assert.equal(commercial.v24.checks[0].status, 'info');
   const m = commercial.v24.measurements;
-  assert.deepEqual(m.h1WrapLines.map((l) => l.visualLines), [1, 1, 1]);
+  // Fase 14: h1WrapLines is gone with check (13) — the H1 wrap is no
+  // longer measured as a gate input.
   assert.equal(m.loudElements.length, 1);
   assert.equal(m.loudElements[0].tag, 'h1');
   assert.equal(m.perceivedHeroElements1440, 10);
@@ -293,50 +310,72 @@ test('integration: fixture site PASSES both scripts with --v24', { timeout: 1800
   assert.equal(m.photoType, 'illustration');
 });
 
-test('integration: variant A FAILS qa-commercial checks (13) H1-wrap and (15) signal cap — and only those', { timeout: 180000 }, () => {
+// Fase 14 (QA_MAP §1): (13) H1-wrap and (15) signal cap are DELETED — a
+// wrapping editorial H1 and a 7th signal-colour button are form, not
+// defects. Variant A now PASSES qa-commercial; the measurements still
+// record what the old gates would have failed on.
+test('integration: variant A now PASSES qa-commercial — (13) H1-wrap and (15) signal cap are DELETED (QA_MAP §1)', { timeout: 180000 }, () => {
   const dir = copyToTemp(fixtureDir);
   makeVariantA(dir);
   const comm = runScript('qa-commercial.mjs', dir, ['--v24']);
   const out = `${comm.stdout}\n${comm.stderr}`;
-  assert.notEqual(comm.status, 0, 'variant A unexpectedly passed qa-commercial');
-  assert.match(out, /FAIL {2}v2\.4 \(13\) each H1 line fits one visual line/);
-  assert.match(out, /"Potong rapi sekali," \(2 lines\)/);
-  assert.match(out, /FAIL {2}v2\.4 \(15\) signal-colour usage <= cap 6/);
-  assert.match(out, /7 element\(s\) carry signal colour #15803d \(cap 6\)/);
-  // (14) and (16) still pass: the focal point and the photo are untouched.
-  assert.match(out, /PASS {2}v2\.4 \(14\) focal-point budget/);
-  assert.match(out, /PASS {2}v2\.4 \(16\) photo-type\/dominance/);
-  // Check 2 still passes: the extra buttons are outside the hero.
-  assert.match(out, /PASS {2}hero element count 10 <= maxElements 14 \(1440px\)/);
+  assert.equal(comm.status, 0, `variant A unexpectedly failed qa-commercial:\n${out}`);
+  assert.match(out, /COMMERCIAL PASS/);
+  assert.match(out, /v2\.4 gates: REMOVED per QA_MAP §1/);
+  // No (13)/(15) failure lines exist any more.
+  assert.doesNotMatch(out, /v2\.4 \(13\)/);
+  assert.doesNotMatch(out, /v2\.4 \(15\)/);
+  const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
+  const m = commercial.v24.measurements;
+  // The measurements still show the old violations as data: 7 signal
+  // elements (old cap 6), and the lengthened H1 line 1.
+  assert.equal(m.signalElements.length, 7);
+  assert.ok(m.loudElements[0].text.includes('Potong rapi sekali'),
+    `H1 line 1 was not lengthened: ${m.loudElements[0].text}`);
+  // (16) still reports as a diagnostic, and the photo is untouched.
+  assert.equal(commercial.v24.checks[0].status, 'info');
+  assert.ok(m.photoAreaFrac < 0.5, `photo area ${m.photoAreaFrac} >= 0.5`);
+  // Check 2 is gone with the hero element-count gate (REPLACE → R-HERO):
+  // the extra buttons outside the hero no longer produce a count line.
+  assert.doesNotMatch(out, /hero element count/);
 });
 
-test('integration: variant B FAILS qa-site column balance and summary order', { timeout: 180000 }, () => {
+// Fase 14 (QA_MAP §1): the qa-site column-balance and summary-order
+// gates are DEMOTED to diagnostics (QA_MAP §4: Q46/Q47). Variant B now
+// PASSES qa-site; the diagnostics still record the imbalance and the
+// below-the-action summary.
+test('integration: variant B now PASSES qa-site — column balance and summary order are diagnostics (QA_MAP §4)', { timeout: 180000 }, () => {
   const dir = copyToTemp(fixtureDir);
   makeVariantB(dir);
   const site = runScript('qa-site.mjs', dir, ['--v24']);
   const out = `${site.stdout}\n${site.stderr}`;
-  assert.notEqual(site.status, 0, 'variant B unexpectedly passed qa-site');
-  assert.match(out, /v2\.4 section "beranda" column balance 0\.1[34] < min 0\.45/);
-  assert.match(out, /v2\.4 booking summary sits below the booking action at 390px/);
+  assert.equal(site.status, 0, `variant B unexpectedly failed qa-site:\n${out}`);
+  assert.match(out, /QA PASS/);
+  assert.match(out, /v2\.4 section "beranda": worst column balance 0\.1[34] \(reference 0\.45\)/);
+  assert.match(out, /v2\.4 summary order \(390px, diagnostic\): summary below the action \(diagnostic only, not a failure\)/);
   const qa = JSON.parse(readFileSync(join(dir, 'qa', 'qa.json'), 'utf8'));
+  assert.equal(qa.findings.length, 0, JSON.stringify(qa.findings, null, 2));
   const hero = qa.v24.sections.find((s) => s.name === 'beranda');
-  assert.ok(hero.worstBalance >= 0.1 && hero.worstBalance < 0.15, `expected the deliberately imbalanced hero row to remain below the 0.45 gate; got ${hero.worstBalance}`);
+  assert.ok(hero.worstBalance >= 0.1 && hero.worstBalance < 0.15, `expected the deliberately imbalanced hero row to remain below the 0.45 reference; got ${hero.worstBalance}`);
   assert.equal(qa.v24.summaryOrder.applicable, true);
   assert.equal(qa.v24.summaryOrder.pass, false);
 });
 
-test('integration: variant C FAILS qa-commercial check (16) photo dominance — and only that one', { timeout: 180000 }, () => {
+// Fase 14 (QA_MAP §1): (16) photo dominance is DEMOTED to a diagnostic
+// ("hero X% foto", no verdict). Variant C now PASSES qa-commercial; the
+// diagnostic still reports the band as photo-dominant at the old 0.5 line.
+test('integration: variant C now PASSES qa-commercial — (16) photo dominance is a diagnostic only (QA_MAP §1)', { timeout: 180000 }, () => {
   const dir = copyToTemp(fixtureDir);
   makeVariantC(dir);
   const comm = runScript('qa-commercial.mjs', dir, ['--v24']);
   const out = `${comm.stdout}\n${comm.stderr}`;
-  assert.notEqual(comm.status, 0, 'variant C unexpectedly passed qa-commercial');
-  assert.match(out, /FAIL {2}v2\.4 \(16\) photo-type\/dominance/);
-  assert.match(out, /photoType illustration; photo area 0\.\d+ of the hero \(must be < 0\.5\)/);
-  assert.match(out, /PASS {2}v2\.4 \(13\) each H1 line fits one visual line/);
-  assert.match(out, /PASS {2}v2\.4 \(14\) focal-point budget/);
-  assert.match(out, /PASS {2}v2\.4 \(15\) signal-colour usage/);
+  assert.equal(comm.status, 0, `variant C unexpectedly failed qa-commercial:\n${out}`);
+  assert.match(out, /COMMERCIAL PASS/);
+  assert.match(out, /INFO {2}v2\.4 \(16\) photo-type\/dominance \(diagnostic\)/);
+  assert.match(out, /photoType illustration; photo area 0\.\d+ of the hero \(photo-dominant at the old 0\.5 line — informational only\)/);
+  assert.doesNotMatch(out, /FAIL {2}v2\.4 \(16\)/);
   const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
+  assert.equal(commercial.v24.checks[0].status, 'info');
   assert.ok(commercial.v24.measurements.photoAreaFrac >= 0.5,
     `photo area ${commercial.v24.measurements.photoAreaFrac} < 0.5 — the band did not dominate`);
 });
