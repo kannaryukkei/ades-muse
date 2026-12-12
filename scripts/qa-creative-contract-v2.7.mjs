@@ -972,12 +972,17 @@ function validateV2_2(c) {
   // the blocked-external render (qa-site.mjs) proves the fallback works
   // when the CDN actually dies.
   const GENERIC_FAMILIES = ['serif', 'sans-serif', 'monospace', 'system-ui', 'cursive', 'fantasy'];
-  const EXTERNAL_KINDS = ['js', 'font', 'css', 'image', 'other'];
+  // Fase 15C (merge, WDG PERF-05): kind 'preconnect' — origin yang dihubungi
+  // lebih awal lewat <link rel="preconnect">, bukan resource yang dimuat.
+  // Satu-satunya fallback yang masuk akal: degrades-gracefully (bila origin
+  // tidak terjangkau, browser mengabaikan preconnect dan font tetap dimuat
+  // lewat stylesheet; tidak ada file lokal yang bisa menggantikannya).
+  const EXTERNAL_KINDS = ['js', 'font', 'css', 'image', 'other', 'preconnect'];
   const FALLBACK_KINDS = ['local-file', 'system-font', 'degrades-gracefully'];
   // Which fallback kind each dependency kind allows (design table,
   // §Fallback kinds). A js dependency with a system-font fallback is not
   // a fallback.
-  const FALLBACK_FITS = { js: ['local-file'], css: ['local-file'], image: ['local-file'], font: ['system-font'], other: ['degrades-gracefully'] };
+  const FALLBACK_FITS = { js: ['local-file'], css: ['local-file'], image: ['local-file'], font: ['system-font'], other: ['degrades-gracefully'], preconnect: ['degrades-gracefully'] };
   const ext = c.external;
   const deps = isPlainObject(ext) ? ext.dependencies : undefined;
   const depsArr = Array.isArray(deps) ? deps : [];
@@ -1010,7 +1015,7 @@ function validateV2_2(c) {
     check(`${label}.url is an https:// or // URL`,
       typeof url === 'string' && (/^https:\/\//i.test(url) || url.startsWith('//')),
       typeof url === 'string' ? `"${url}"` : 'missing');
-    check(`${label}.kind is js|font|css|image|other`,
+    check(`${label}.kind is js|font|css|image|other|preconnect`,
       EXTERNAL_KINDS.includes(d?.kind), `kind=${d?.kind ?? 'missing'}`);
     check(`${label}.purpose present`, nonEmptyString(d?.purpose, 3));
     const fb = d?.fallback;
@@ -1064,7 +1069,22 @@ function validateV2_2(c) {
         check(`${label}.page CSS has a generic fallback for that family`, false, 'cannot derive family name');
       } else {
         const re = new RegExp(`font-family\\s*:[^;{}]*['"]?${regexEscape(family)}['"]?[^;{}]*(?:sans-serif|serif|monospace|system-ui|cursive|fantasy)`, 'i');
-        check(`${label}.page CSS has a generic fallback for that family`, re.test(pageSrc), `family=${family}`);
+        // Fase 15C (merge, F01): font-family is tokenised — body declares
+        // font-family:var(--font-body) and the stack lives in :root.
+        // Resolve the var() to its :root value before testing.
+        let ok = re.test(pageSrc);
+        if (!ok) {
+          const varUse = [...pageSrc.matchAll(/font-family\s*:\s*var\(\s*(--[\w-]+)\s*\)/gi)];
+          for (const vu of varUse) {
+            const tokenRe = new RegExp(`${regexEscape(vu[1])}\\s*:\\s*([^;{}]+)`, 'i');
+            const tm = pageSrc.match(tokenRe);
+            if (tm) {
+              const stackRe = new RegExp(`['"]?${regexEscape(family)}['"]?[^;{}]*(?:sans-serif|serif|monospace|system-ui|cursive|fantasy)`, 'i');
+              if (stackRe.test(tm[1])) { ok = true; break; }
+            }
+          }
+        }
+        check(`${label}.page CSS has a generic fallback for that family`, ok, `family=${family}`);
       }
     }
     if (d?.kind === 'other' && fb?.kind === 'degrades-gracefully') {
