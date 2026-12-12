@@ -1,6 +1,6 @@
 {
-  "site": "/home/hatch/workspace/ades-phase14/repo/examples/ades-landing-page",
-  "date": "2026-12-12T02:23:09.339Z",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
+  "date": "2026-12-12T11:14:46.519Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -1037,14 +1037,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1289,7 +1289,7 @@
         "verified": true
       },
       {
-        "text": "Roda Pagi — live, bisa di-scroll",
+        "text": "Roda Pagi live, bisa di-scroll",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 15,
         "fontWeight": 800,
@@ -1397,14 +1397,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.7,
+        "ratio": 6.36,
         "pass": true,
         "verified": true
       },
@@ -1417,14 +1417,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1437,14 +1437,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1457,14 +1457,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1477,14 +1477,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1497,14 +1497,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1517,14 +1517,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1537,14 +1537,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1557,14 +1557,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1577,14 +1577,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1597,14 +1597,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1617,14 +1617,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1637,14 +1637,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1657,14 +1657,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1677,14 +1677,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1697,14 +1697,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1717,14 +1717,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1737,14 +1737,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1757,14 +1757,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -1777,14 +1777,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -2057,14 +2057,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.7,
+        "ratio": 6.36,
         "pass": true,
         "verified": true
       },
@@ -2077,14 +2077,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -2097,14 +2097,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -2117,14 +2117,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -2137,14 +2137,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.7,
+        "ratio": 6.36,
         "pass": true,
         "verified": true
       },
@@ -2157,14 +2157,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -2177,14 +2177,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -2197,14 +2197,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.7,
+        "ratio": 6.36,
         "pass": true,
         "verified": true
       },
@@ -2217,14 +2217,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -2237,14 +2237,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -2257,14 +2257,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.7,
+        "ratio": 6.36,
         "pass": true,
         "verified": true
       },
@@ -2317,306 +2317,6 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Rani Wijaya · Owner, Kopi Langit Contoh — ilustrasi, bukan k",
-        "color": "rgb(107, 93, 79)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.36,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Rani Wijaya",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
-        "fontWeight": 700,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Contoh — ilustrasi, bukan klien nyata",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 12,
-        "fontWeight": 700,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Reservasi WhatsApp naik 2,3× dalam tiga minggu.",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
-        "fontWeight": 700,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "“Klien tidak lagi tanya harga di chat — mereka sudah baca se",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 20,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Bimo Prasetyo · Founder, Studio Foto Cahaya Contoh — ilustra",
-        "color": "rgb(107, 93, 79)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.36,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Bimo Prasetyo",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
-        "fontWeight": 700,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Contoh — ilustrasi, bukan klien nyata",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 12,
-        "fontWeight": 700,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "42 booking dari halaman dalam bulan pertama.",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
-        "fontWeight": 700,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "“Saya kira landing page itu buat perusahaan besar. Ternyata ",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 20,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Sinta Maharani · Owner, Toko Bunga Mekar Contoh — ilustrasi,",
-        "color": "rgb(107, 93, 79)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.36,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Sinta Maharani",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
-        "fontWeight": 700,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Contoh — ilustrasi, bukan klien nyata",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 12,
-        "fontWeight": 700,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Pesanan online naik 38% dalam dua bulan.",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
-        "fontWeight": 700,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Tiga contoh, tiga angka.",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 40,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
             247,
             242,
             232
@@ -2629,7 +2329,7 @@
         "verified": true
       },
       {
-        "text": "Studi kasus di bawah ini adalah contoh ilustrasi — bukan has",
+        "text": "Rani Wijaya · Owner, Kopi Langit Contoh — ilustrasi, bukan k",
         "color": "rgb(107, 93, 79)",
         "fontSizePx": 14,
         "fontWeight": 400,
@@ -2649,10 +2349,270 @@
         "verified": true
       },
       {
-        "text": "Kopi Langit",
+        "text": "Rani Wijaya",
         "color": "rgb(26, 21, 18)",
-        "fontSizePx": 19,
-        "fontWeight": 800,
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Contoh — ilustrasi, bukan klien nyata",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 12,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Reservasi WhatsApp naik 2,3× dalam tiga minggu.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "“Klien tidak lagi tanya harga di chat — mereka sudah baca se",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bimo Prasetyo · Founder, Studio Foto Cahaya Contoh — ilustra",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bimo Prasetyo",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Contoh — ilustrasi, bukan klien nyata",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 12,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "42 booking dari halaman dalam bulan pertama.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "“Saya kira landing page itu buat perusahaan besar. Ternyata ",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sinta Maharani · Owner, Toko Bunga Mekar Contoh — ilustrasi,",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sinta Maharani",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Contoh — ilustrasi, bukan klien nyata",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 12,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pesanan online naik 38% dalam dua bulan.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tiga contoh, tiga angka.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
@@ -2665,6 +2625,46 @@
           "image": false
         },
         "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Studi kasus di bawah ini adalah contoh ilustrasi — bukan has",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kopi Langit",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -2677,14 +2677,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 6.36,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
@@ -2697,14 +2697,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -2717,14 +2717,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -2737,14 +2737,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -2757,14 +2757,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -2777,14 +2777,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 6.36,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
@@ -2797,14 +2797,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -2817,14 +2817,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -2837,14 +2837,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -2857,14 +2857,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -2877,14 +2877,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 6.36,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
@@ -2897,14 +2897,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -2917,14 +2917,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -2937,14 +2937,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            255,
-            255,
-            255
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
@@ -3097,14 +3097,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -3117,14 +3117,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -3137,14 +3137,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -3157,14 +3157,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -3177,14 +3177,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -3197,14 +3197,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -3217,14 +3217,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -3237,14 +3237,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -3389,7 +3389,7 @@
         "verified": true
       },
       {
-        "text": "Masih ada pertanyaan? Chat WhatsApp",
+        "text": "Tanya lewat WhatsApp",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 14,
         "fontWeight": 900,
@@ -3417,14 +3417,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -3437,14 +3437,14 @@
         "threshold": 3,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -3457,14 +3457,14 @@
         "threshold": 4.5,
         "background": {
           "rgb": [
-            247,
-            242,
-            232
+            255,
+            255,
+            255
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 16.23,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
@@ -3825,8 +3825,8 @@
       },
       {
         "tag": "button",
-        "label": "Roda Pagi — live, bisa di-scroll",
-        "widthPx": 263,
+        "label": "Roda Pagi live, bisa di-scroll",
+        "widthPx": 243,
         "heightPx": 44,
         "pass": true
       },
@@ -3846,9 +3846,9 @@
       },
       {
         "tag": "a",
-        "label": "Masih ada pertanyaan? Chat WhatsApp",
-        "widthPx": 350,
-        "heightPx": 62,
+        "label": "Tanya lewat WhatsApp",
+        "widthPx": 259,
+        "heightPx": 48,
         "pass": true
       },
       {
@@ -3943,8 +3943,8 @@
       "sections[].minComponents"
     ],
     "cssCounts": {
-      "hover": 6,
-      "transition": 6
+      "hover": 8,
+      "transition": 11
     },
     "springEasing": false,
     "persistentMotion": false,
@@ -4430,6 +4430,8 @@
     "indexExists": true,
     "externalReferences": [
       "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+      "https://fonts.googleapis.com",
+      "https://fonts.gstatic.com",
       "https://wa.me/6281246027946",
       "https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/"
     ],
