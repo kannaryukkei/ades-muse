@@ -1,0 +1,580 @@
+#!/usr/bin/env node
+/**
+ * direction.mjs — ADES-Muse Fase 15 Bagian C, tahap D1 (arah desain).
+ *
+ * taste-skill (Leonxlnx/taste-skill, MIT, v2.5.1, komit 952435f6) as the
+ * direction stage + frontend-design (Anthropic, Apache-2.0, komit c82f95bc)
+ * as the anti-default veto wired into the SAME stage (user decision
+ * 12 Des 2026 ~16:45).
+ *
+ * What this stage does — and what it is NOT:
+ * - It DEALS the direction (taste-skill: "Deal, never choose by taste"):
+ *   palette + type pairing + hero framing + dealt moment are drawn from
+ *   data/direction-catalogs.json with a SEEDED PRNG, checked against
+ *   data/direction-history.json so the tuple (palette, hero, moment)
+ *   differs from every earlier page of the same kind ("pages differ").
+ *   First deal stands; re-deal only on a history clash.
+ * - It WRITES the two-pass plan (frontend-design): token system (4–6
+ *   named hex), typefaces + roles, layout concept in one sentence +
+ *   ASCII wireframe, alignment, uniqueness principle, and the
+ *   uniqueness review ("would a similar prompt arrive here?") with the
+ *   changes made — BEFORE any code is written.
+ * - Its output is a CONTRACT INPUT, not a report: contractOverrides
+ *   (palette / type / hero / moments) is applied to a draft contract
+ *   by scripts/apply-direction.mjs. A direction that cannot change the
+ *   contract has failed this stage.
+ * - It does NOT judge taste. A deal can still be ugly — taste-skill has
+ *   no quality gradient ("lolos gate ≠ bagus"). The stranger test and
+ *   the user's verdict remain the quality judges.
+ *
+ * Brief wins (both repos agree, and the D1 duel proved the tension):
+ * - frontend-design: "Where the brief pins down a visual direction,
+ *   follow it exactly — the brief's own words always win."
+ * - A brief/contract that pins a palette, hero, or type pairing does
+ *   NOT get that axis re-dealt: the axis is recorded pinnedByBrief and
+ *   the deal runs on the free axes only. The veto scan
+ *   (scripts/qa-anti-default.mjs) still diagnoses a pinned axis — it
+ *   just cannot fail it (warn, pinnedByBrief).
+ * - taste-skill's "take the first deal" vs a brief that pins tokens:
+ *   ADES decision (recorded here, not in either repo) — a pinned token
+ *   is NOT a "clash" that allows a re-deal. The deal is skipped for
+ *   that axis. This resolves duel D1 §2.2.7 explicitly.
+ *
+ * Catalog content is ADES's own seed (data/direction-catalogs.json):
+ * every entry is sourced from a contract/brief/pattern already in this
+ * repo. The MECHANISM is taste-skill's; the CONTENT is not a copy of
+ * taste-skill's palettes.json/type.json (audit: ANTRE — adapt, don't
+ * copy verbatim).
+ *
+ * Usage:
+ *   node scripts/direction.mjs <brief.json|visual-contract.json>
+ *     [--history data/direction-history.json]
+ *     [--catalogs data/direction-catalogs.json]
+ *     [--out <dir>] [--record] [--kind <kind>] [--seed <n>]
+ *     [--pin-palette <id>] [--pin-hero <id>] [--pin-type <id>] [--pin-moment <id>]
+ *   Writes <out>/<slug>-direction.json. Exit 0 on a deal, 1 when no
+ *   deal is possible (catalog exhausted for this kind) or the input is
+ *   invalid, 2 on usage error.
+ *   --record appends the deal to the history file (one entry per build).
+ */
+import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve, dirname, basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const REPO = resolve(HERE, '..');
+
+export const DIRECTION_VERSION = 1;
+export const MAX_DEAL_ATTEMPTS = 50;
+
+/** cyrb53 string hash → 32-bit seed. Deterministic per input. */
+export function hashSeed(str) {
+  let h1 = 0xdeadbeef ^ 0, h2 = 0x41c6ce57 ^ 0;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0);
+}
+
+/** mulberry32 PRNG — small, deterministic, no dependencies. */
+export function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Map a free-text business kind ("Jasa pembuatan landing page",
+ * "Bengkel Sepeda", "Barbershop") to a taste-skill kind
+ * (software/gaming/tech/product/service/place) via the catalog's
+ * keyword table. First kind in catalog order whose keyword matches
+ * wins. Returns { kind, matchedKeyword } or { kind: 'service',
+ * matchedKeyword: null } (default service, recorded as such).
+ */
+export function mapKind(kindText, catalogs) {
+  const text = String(kindText ?? '').toLowerCase();
+  const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const kind of catalogs.kinds ?? []) {
+    for (const kw of catalogs.kindKeywords?.[kind] ?? []) {
+      if (!kw) continue;
+      // Whole-word match: "ai" must not match "selesai", "toko" must
+      // not match "toko online" handled by the product keyword first
+      // (catalog kind order decides).
+      const re = new RegExp(`\\b${escapeRe(kw.toLowerCase())}\\b`, 'i');
+      if (re.test(text)) {
+        return { kind, matchedKeyword: kw };
+      }
+    }
+  }
+  return { kind: 'service', matchedKeyword: null };
+}
+
+function slugify(s) {
+  return String(s ?? 'site')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 64) || 'site';
+}
+
+// One-sentence layout concept + ASCII wireframe per hero framing.
+// These are plan templates of THIS script (not repo rules): they turn
+// a dealt hero id into the frontend-design pass-1 "layout concept in
+// one sentence + ASCII wireframe". A hero id with no template gets the
+// generic concept and an explicit note — never a silently invented one.
+const HERO_PLANS = {
+  'demo-led': {
+    concept: 'Hero membuka dengan produk yang live — demo yang bisa di-scroll — di bawah satu H1 yang tenang.',
+    wireframe: [
+      '+----------------------------+',
+      '| H1 (satu baris, tenang)    |',
+      '| +------------------------+ |',
+      '| | live demo frame        | |',
+      '| +------------------------+ |',
+      '| [CTA primer]               |',
+      '+----------------------------+',
+    ].join('\n'),
+  },
+  'editorial-asymmetric': {
+    concept: 'Hero editorial asimetris: satu kolom tipe besar, satu kolom foto, tanpa simetri kartu.',
+    wireframe: [
+      '+----------------------------+',
+      '| H1 besar     | foto        |',
+      '| sub pendek   |             |',
+      '| [CTA]        |             |',
+      '+----------------------------+',
+    ].join('\n'),
+  },
+  'monument-wordmark': {
+    concept: 'Hero monumen: satu wordmark raksasa sebagai satu-satunya elemen berani, sisanya tenang.',
+    wireframe: [
+      '+----------------------------+',
+      '|  W O R D M A R K           |',
+      '|  (raksasa, satu baris)     |',
+      '|  sub satu kalimat          |',
+      '+----------------------------+',
+    ].join('\n'),
+  },
+  'full-bleed-photo': {
+    concept: 'Hero foto full-bleed: satu foto manusia/produk memenuhi layar, teks menempel di atasnya.',
+    wireframe: [
+      '+----------------------------+',
+      '|                            |',
+      '|   FOTO FULL-BLEED          |',
+      '|   H1 menempel di foto      |',
+      '|                            |',
+      '+----------------------------+',
+    ].join('\n'),
+  },
+  'evidence-strip': {
+    concept: 'Hero strip bukti: H1 pendek di atas, strip angka yang bisa dicek tepat di bawahnya.',
+    wireframe: [
+      '+----------------------------+',
+      '| H1 pendek                  |',
+      '| angka | angka | angka      |',
+      '| [CTA primer]               |',
+      '+----------------------------+',
+    ].join('\n'),
+  },
+  'photo-human-moment': {
+    concept: 'Hero momen manusia: satu foto momen nyata memimpin, tanpa tumpukan kartu di bawahnya.',
+    wireframe: [
+      '+----------------------------+',
+      '| [ foto momen manusia ]     |',
+      '| H1 di bawah foto           |',
+      '| [CTA primer]               |',
+      '+----------------------------+',
+    ].join('\n'),
+  },
+  'promise-h1': {
+    concept: 'Hero janji: H1 adalah janji yang bisa dipegang (angka/harga/waktu), tanpa hiasan lain.',
+    wireframe: [
+      '+----------------------------+',
+      '| H1 = janji + angka         |',
+      '| sub satu baris             |',
+      '| [CTA primer]               |',
+      '+----------------------------+',
+    ].join('\n'),
+  },
+  'price-strip-three': {
+    concept: 'Hero strip harga tiga: H1 pendek, tiga harga berdampingan, satu CTA.',
+    wireframe: [
+      '+----------------------------+',
+      '| H1 pendek                  |',
+      '| harga | harga | harga      |',
+      '| [CTA primer]               |',
+      '+----------------------------+',
+    ].join('\n'),
+  },
+};
+
+const GENERIC_PLAN = {
+  concept: 'Hero memakai framing yang di-deal; konsep satu kalimat belum ditulis untuk framing ini — tulis sebelum build.',
+  wireframe: [
+    '+----------------------------+',
+    '| H1                         |',
+    '| [ hero sesuai framing ]    |',
+    '| [CTA primer]               |',
+    '+----------------------------+',
+  ].join('\n'),
+};
+
+/**
+ * The uniqueness review (frontend-design pass-1 review, mechanised):
+ * would a similar prompt arrive at this dealt plan? Answered from the
+ * veto signals in data/anti-default-veto.json that fire on the dealt
+ * palette/hero — not from a feeling. A fired cluster means YES (the
+ * plan reads like the generic default) and names the compensation:
+ * redeem uniqueness elsewhere (layout, the one bold element), because
+ * the palette itself cannot be changed when the brief pins it.
+ */
+export function uniquenessReview(dealt, veto) {
+  const fired = [];
+  const hexes = Object.fromEntries(
+    (dealt.palette.tokens ?? []).map((t) => [t.name, t.hex]),
+  );
+  const brandHex = hexes.ink ?? hexes.bg ?? null;
+  // Signal token: short role "signal" (brief.json) OR prose role/roleText
+  // containing "signal"/"accent" (visual-contract.json) OR a token named
+  // orange/amber/signal/wa. Contract tokens carry prose roles, so a
+  // role === 'signal' test alone would silently find nothing (found live
+  // 12 Des: V2 did not fire on the v9 palette for exactly this reason).
+  const tokens = dealt.palette.tokens ?? [];
+  const signalToken = tokens.find((t) => t.role === 'signal')
+    ?? tokens.find((t) => /signal|accent/i.test(`${t.role ?? ''} ${t.roleText ?? ''}`))
+    ?? tokens.find((t) => ['orange', 'amber', 'signal', 'wa'].includes(String(t.name).toLowerCase()));
+  // V1: field near #F4F1EA + terracotta accent near #D97757.
+  const fieldHex = hexes.paper ?? hexes.bg ?? null;
+  const delta = (a, b) => {
+    if (!a || !b) return Infinity;
+    const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const [r1, g1, b1] = p(a); const [r2, g2, b2] = p(b);
+    return Math.abs(r1 - r2) + Math.abs(g1 - g2) + Math.abs(b1 - b2);
+  };
+  if (fieldHex && delta(fieldHex, '#F4F1EA') <= 12) {
+    fired.push({ cluster: 'V1', signal: 'fieldHexNear', detail: `field ${fieldHex} dalam jarak ${delta(fieldHex, '#F4F1EA')} dari krem default #F4F1EA` });
+  }
+  if (signalToken && delta(signalToken.hex, '#D97757') <= 24) {
+    fired.push({ cluster: 'V1', signal: 'accentHexNear', detail: `aksen ${signalToken.hex} dalam jarak ${delta(signalToken.hex, '#D97757')} dari terakota default #D97757` });
+  }
+  // V2: near-black field + one vermilion/acid accent.
+  const lum = (hex) => {
+    if (!hex) return null;
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  };
+  const hsl = (hex) => {
+    if (!hex) return null;
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    if (max === min) return { h: 0, s: 0 };
+    const d = max - min;
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    let h;
+    if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+    else if (max === g) h = ((b - r) / d + 2) * 60;
+    else h = ((r - g) / d + 4) * 60;
+    return { h, s };
+  };
+  const brandLum = lum(brandHex);
+  const sigHsl = signalToken ? hsl(signalToken.hex) : null;
+  const vermilion = sigHsl && sigHsl.s >= 0.7 && sigHsl.h >= 5 && sigHsl.h <= 35;
+  const acid = sigHsl && sigHsl.s >= 0.7 && sigHsl.h >= 70 && sigHsl.h <= 160;
+  if (brandLum !== null && brandLum <= 0.03 && (vermilion || acid)) {
+    fired.push({ cluster: 'V2', signal: 'nearBlackPlusOneAccent', detail: `brand ${brandHex} (luminansi ${brandLum.toFixed(4)}) + aksen ${signalToken.hex} (${vermilion ? 'vermilion' : 'acid'})` });
+  }
+  void veto;
+  const similarPromptWouldArriveHere = fired.length > 0;
+  return {
+    similarPromptWouldArriveHere,
+    firedClusters: fired,
+    changes: similarPromptWouldArriveHere
+      ? [
+          'Palet yang di-deal masuk klaster default — keunikan WAJIB ditebus di luar palet: layout dari framing hero yang di-deal, dan satu elemen berani (dealt moment), bukan dengan mengganti palet bila brief mematoknya.',
+          'Jangan tambah satu pun perangkat template-chrome (strip all-caps, meta string A · B · C, numeral kepala section, kartu identik) — tiap tambahan menguatkan bacaan default.',
+        ]
+      : [
+          'Tidak ada klaster anti-default yang menyala pada palet yang di-deal — rencana ini tidak terbaca seperti output default untuk prompt serupa pada sumbu palet.',
+        ],
+    why: similarPromptWouldArriveHere
+      ? 'Klaster anti-default menyala pada palet yang di-deal; rencana direvisi dengan kompensasi di atas sebelum build.'
+      : 'Tidak ada sinyal default pada palet; framing hero + momen yang di-deal adalah pembeda utamanya.',
+  };
+}
+
+/**
+ * Deal one direction. Pure except for reading the catalog/history
+ * objects passed in. Returns the direction record (without writing).
+ */
+export function dealDirection({ input, catalogs, history, opts = {} }) {
+  const isContract = typeof input?.schemaVersion === 'number';
+  const business = isContract
+    ? { name: input.project ?? 'site', kind: '' }
+    : (input.business ?? {});
+  // Kind source: brief.json -> business.kind (structured). Contract ->
+  // FIRST CLAUSE of the prose brief ("Jasa pembuatan landing page, ..."),
+  // never the whole prose: the body mentions the product/demo ("produk
+  // asli") and would mis-map a service to "product" (found live 12 Des).
+  const kindText = isContract
+    ? String(input.brief ?? '').split(/[,.—–]/)[0]
+    : (business.kind ?? '');
+  const slug = opts.slug
+    ?? (opts.inputPath ? slugify(basename(dirname(opts.inputPath))) : null)
+    ?? slugify(business.shortName ?? business.name ?? 'site');
+  const kindResult = opts.kind
+    ? { kind: opts.kind, matchedKeyword: null }
+    : mapKind(kindText, catalogs);
+  const kind = kindResult.kind;
+  const kindSource = opts.kind
+    ? '--kind flag'
+    : (kindResult.matchedKeyword
+      ? `keyword "${kindResult.matchedKeyword}" dari "${kindText}"`
+      : `default service ("${kindText}" tidak cocok keyword apa pun)`);
+
+  // Pinned axes: the brief/contract pins them, so they are NOT dealt.
+  const pinned = { palette: null, type: null, hero: null, moment: null };
+  const pinnedBy = {};
+  const briefPalette = isContract
+    ? (input.palette?.tokens ?? [])
+    : (input.palette?.tokens ?? []);
+  if (briefPalette.length > 0) {
+    pinned.palette = { id: `pinned:${slug}`, name: `Palet dari ${isContract ? 'kontrak' : 'brief'} ${slug}`, tokens: briefPalette, source: isContract ? 'visual-contract.json (pinned)' : 'brief.json (pinned)' };
+    pinnedBy.palette = isContract ? 'contract' : 'brief';
+  }
+  if (opts.pinPalette) {
+    const found = (catalogs.palettes ?? []).find((p) => p.id === opts.pinPalette);
+    if (!found) throw new Error(`--pin-palette ${opts.pinPalette} tidak ada di katalog`);
+    pinned.palette = found; pinnedBy.palette = '--pin-palette flag';
+  }
+  const briefType = isContract
+    ? (input.type?.families ?? [])
+    : [];
+  if (briefType.length > 0) {
+    pinned.type = { id: `pinned:${slug}`, display: briefType[0], text: briefType[1] ?? briefType[0], source: 'visual-contract.json (pinned)' };
+    pinnedBy.type = 'contract';
+  }
+  if (opts.pinType) {
+    const found = (catalogs.typePairings ?? []).find((p) => p.id === opts.pinType);
+    if (!found) throw new Error(`--pin-type ${opts.pinType} tidak ada di katalog`);
+    pinned.type = found; pinnedBy.type = '--pin-type flag';
+  }
+  if (isContract && input.hero?.framing) {
+    pinned.hero = { id: input.hero.framing, name: input.hero.framing, source: 'visual-contract.json (pinned)' };
+    pinnedBy.hero = 'contract';
+  }
+  if (opts.pinHero) {
+    const found = (catalogs.heroes ?? []).find((h) => h.id === opts.pinHero);
+    if (!found) throw new Error(`--pin-hero ${opts.pinHero} tidak ada di katalog`);
+    pinned.hero = found; pinnedBy.hero = '--pin-hero flag';
+  }
+  if (opts.pinMoment) {
+    const found = (catalogs.moments ?? []).find((m) => m.id === opts.pinMoment);
+    if (!found) throw new Error(`--pin-moment ${opts.pinMoment} tidak ada di katalog`);
+    pinned.moment = found; pinnedBy.moment = '--pin-moment flag';
+  }
+
+  const entries = history?.entries ?? [];
+  const sameKind = entries.filter((e) => e.kind === kind);
+  // Tuple identity: a palette pinned from a brief/contract is the SAME
+  // palette as the catalog entry whose tokens it matches exactly — so
+  // the history check compares catalog ids, not "pinned:<slug>".
+  // Otherwise a pinned palette would never clash with history and the
+  // "pages differ" check would be vacuous on that axis.
+  const paletteIdForTuple = (pal) => {
+    const sig = (toks) => (toks ?? []).map((t) => `${t.name}=${String(t.hex).toUpperCase()}`).sort().join(';');
+    const target = sig(pal.tokens);
+    const match = (catalogs.palettes ?? []).find((p) => sig(p.tokens) === target);
+    return match ? match.id : pal.id;
+  };
+  const tupleOf = (d) => `${paletteIdForTuple(d.palette)}|${d.hero.id}|${d.moment.id}`;
+  const usedTuples = new Set(sameKind.map((e) => `${e.palette}|${e.hero}|${e.moment}`));
+
+  const palettesForKind = (catalogs.palettes ?? []).filter(
+    (p) => (p.trades ?? []).includes(kind),
+  );
+  const palettePool = palettesForKind.length > 0 ? palettesForKind : (catalogs.palettes ?? []);
+  const palettePoolNote = palettesForKind.length > 0
+    ? `palet difilter trade "${kind}" (${palettesForKind.length} entri)`
+    : `tidak ada palet ber-trade "${kind}" — deal dari seluruh katalog (${(catalogs.palettes ?? []).length} entri)`;
+
+  let attempt = 0;
+  let dealt = null;
+  let clash = null;
+  for (attempt = 0; attempt < MAX_DEAL_ATTEMPTS; attempt++) {
+    const seed = hashSeed(`${slug}|${kind}|${attempt}${opts.seed ?? ''}`);
+    const rand = mulberry32(seed);
+    const pick = (arr) => arr[Math.floor(rand() * arr.length)];
+    const palette = pinned.palette ?? pick(palettePool);
+    const typePairing = pinned.type ?? pick(catalogs.typePairings ?? []);
+    const hero = pinned.hero ?? pick(catalogs.heroes ?? []);
+    const moment = pinned.moment ?? pick(catalogs.moments ?? []);
+    if (!palette || !typePairing || !hero || !moment) {
+      throw new Error('katalog tidak lengkap: palet/pairing/hero/momen ada yang kosong');
+    }
+    const candidate = { palette, typePairing, hero, moment };
+    if (usedTuples.has(tupleOf(candidate))) {
+      clash = tupleOf(candidate);
+      continue; // re-deal with the next seed — first deal stands unless it clashes with history
+    }
+    dealt = { ...candidate, seed, attempts: attempt + 1 };
+    clash = null;
+    break;
+  }
+  if (!dealt) {
+    throw new Error(
+      `tidak ada deal yang berbeda dari histori untuk kind "${kind}" setelah ${MAX_DEAL_ATTEMPTS} percobaan ` +
+      `(histori ${sameKind.length} entri, tuple terakhir berbenturan: ${clash}). ` +
+      `Tambah entri katalog atau hapus entri histori yang sudah tidak berlaku — jangan matikan pengecekan histori.`,
+    );
+  }
+
+  const heroPlan = HERO_PLANS[dealt.hero.id] ?? GENERIC_PLAN;
+  const plan = {
+    tokens: (dealt.palette.tokens ?? []).slice(0, 6).map((t) => ({ name: t.name, hex: t.hex })),
+    typefaces: {
+      display: dealt.typePairing.display,
+      text: dealt.typePairing.text,
+      roles: `display "${dealt.typePairing.display}" untuk H1/kepala section; text "${dealt.typePairing.text}" untuk body/label.`,
+    },
+    layoutConcept: heroPlan.concept,
+    asciiWireframe: heroPlan.wireframe,
+    alignment: 'left',
+    uniquenessPrinciple: `Satu elemen berani: ${dealt.moment.name}. Sisanya tenang dan disiplin — tanpa strip all-caps, tanpa numeral kepala section, tanpa kartu identik, tanpa fade di tiap section.`,
+    boldElement: dealt.moment.name,
+    avoid: [
+      'klaster anti-default V1–V5 (lihat data/anti-default-veto.json)',
+      'numeral 01/02/03 pada kepala section yang bukan urutan (V6)',
+      'fade-and-slide di tiap section — hanya satu momen orkestrasi (V8)',
+      ...(isContract ? [] : [String(input.direction?.mustNotDo ?? '')].filter(Boolean)),
+    ],
+  };
+  const review = uniquenessReview(dealt, null);
+  plan.uniquenessReview = review;
+
+  const direction = {
+    version: DIRECTION_VERSION,
+    slug,
+    kind,
+    kindSource,
+    generatedFrom: isContract ? 'visual-contract.json' : 'brief.json',
+    pinnedBy,
+    deal: {
+      seed: dealt.seed,
+      attempts: dealt.attempts,
+      palettePoolNote,
+      palette: dealt.palette,
+      typePairing: dealt.typePairing,
+      hero: dealt.hero,
+      moment: dealt.moment,
+      historyComparedAgainst: sameKind.length,
+      historyClashOnFirstDeal: dealt.attempts > 1,
+    },
+    plan,
+    contractOverrides: {
+      palette: { tokens: (dealt.palette.tokens ?? []).map((t) => ({ name: t.name, hex: t.hex, role: t.role ?? 'text', roleText: t.roleText ?? '' })) },
+      type: { families: [dealt.typePairing.display, dealt.typePairing.text].filter((v, i, a) => a.indexOf(v) === i) },
+      hero: { framing: dealt.hero.id },
+      moments: [{ id: dealt.moment.id, name: dealt.moment.name, source: dealt.moment.source }],
+    },
+    historyTuple: tupleOf(dealt),
+    paletteIdForHistory: paletteIdForTuple(dealt.palette),
+  };
+  return direction;
+}
+
+function loadJson(path) {
+  return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+function main(argv) {
+  const args = argv.slice(2);
+  const positional = [];
+  const opts = {};
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--history') opts.history = args[++i];
+    else if (a === '--catalogs') opts.catalogs = args[++i];
+    else if (a === '--out') opts.out = args[++i];
+    else if (a === '--record') opts.record = true;
+    else if (a === '--kind') opts.kind = args[++i];
+    else if (a === '--seed') opts.seed = args[++i];
+    else if (a === '--slug') opts.slug = args[++i];
+    else if (a === '--pin-palette') opts.pinPalette = args[++i];
+    else if (a === '--pin-hero') opts.pinHero = args[++i];
+    else if (a === '--pin-type') opts.pinType = args[++i];
+    else if (a === '--pin-moment') opts.pinMoment = args[++i];
+    else if (a === '--help' || a === '-h') {
+      console.log('Usage: node scripts/direction.mjs <brief.json|visual-contract.json> [--history <file>] [--catalogs <file>] [--out <dir>] [--record] [--kind <kind>] [--seed <n>] [--pin-palette <id>] [--pin-hero <id>] [--pin-type <id>] [--pin-moment <id>]');
+      process.exit(0);
+    } else if (a.startsWith('--')) {
+      console.error(`unknown flag ${a}`);
+      process.exit(2);
+    } else positional.push(a);
+  }
+  if (positional.length !== 1) {
+    console.error('Usage: node scripts/direction.mjs <brief.json|visual-contract.json> [flags]');
+    process.exit(2);
+  }
+  const inputPath = resolve(positional[0]);
+  if (!existsSync(inputPath)) {
+    console.error(`input tidak ditemukan: ${inputPath}`);
+    process.exit(1);
+  }
+  let input;
+  try {
+    input = loadJson(inputPath);
+  } catch (e) {
+    console.error(`input bukan JSON valid: ${e.message}`);
+    process.exit(1);
+  }
+  const catalogsPath = resolve(opts.catalogs ?? join(REPO, 'data', 'direction-catalogs.json'));
+  const historyPath = resolve(opts.history ?? join(REPO, 'data', 'direction-history.json'));
+  const catalogs = loadJson(catalogsPath);
+  const history = existsSync(historyPath) ? loadJson(historyPath) : { entries: [] };
+  opts.inputPath = inputPath;
+  let direction;
+  try {
+    direction = dealDirection({ input, catalogs, history, opts });
+  } catch (e) {
+    console.error(`DIRECTION FAIL: ${e.message}`);
+    process.exit(1);
+  }
+  const outDir = resolve(opts.out ?? join(REPO, 'direction'));
+  mkdirSync(outDir, { recursive: true });
+  const outPath = join(outDir, `${direction.slug}-direction.json`);
+  writeFileSync(outPath, `${JSON.stringify(direction, null, 2)}\n`);
+  if (opts.record) {
+    const entry = {
+      slug: direction.slug,
+      kind: direction.kind,
+      date: new Date().toISOString().slice(0, 10),
+      palette: direction.paletteIdForHistory,
+      typePairing: direction.deal.typePairing.id,
+      hero: direction.deal.hero.id,
+      moment: direction.deal.moment.id,
+      source: outPath,
+    };
+    history.entries = history.entries ?? [];
+    history.entries.push(entry);
+    writeFileSync(historyPath, `${JSON.stringify(history, null, 2)}\n`);
+    console.log(`history recorded: ${direction.historyTuple}`);
+  }
+  console.log(`DIRECTION: ${direction.slug} kind=${direction.kind} palette=${direction.deal.palette.id} hero=${direction.deal.hero.id} moment=${direction.deal.moment.id} attempts=${direction.deal.attempts} -> ${outPath}`);
+  if (direction.plan.uniquenessReview.similarPromptWouldArriveHere) {
+    console.log(`UNIQUENESS REVIEW: similar prompt WOULD arrive here (${direction.plan.uniquenessReview.firedClusters.map((c) => c.cluster).join(', ')}) — kompensasi dicatat di plan.uniquenessReview.changes`);
+  }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main(process.argv);
+}
