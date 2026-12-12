@@ -1,0 +1,423 @@
+{
+ "$schema": "ades-direction-catalogs",
+ "heroes": [
+  {
+   "id": "demo-led",
+   "name": "Demo-led hero",
+   "source": "examples/ades-landing-page/visual-contract.json hero.framing; data/patterns/demo-led-hero.json"
+  },
+  {
+   "id": "editorial-asymmetric",
+   "name": "Editorial asymmetric hero",
+   "source": "examples/arunika/visual-contract.json hero.framing"
+  },
+  {
+   "id": "monument-wordmark",
+   "name": "Monument wordmark hero",
+   "source": "examples/pangkas-senja/visual-contract.json hero.framing; data/patterns/monument-wordmark-hero.json"
+  },
+  {
+   "id": "full-bleed-photo",
+   "name": "Full-bleed photo hero",
+   "source": "examples/roda-pagi/visual-contract.json hero.framing; examples/registry-proof/visual-contract.json hero.framing"
+  },
+  {
+   "id": "evidence-strip",
+   "name": "Hero evidence strip",
+   "source": "data/patterns/hero-evidence-strip.json"
+  },
+  {
+   "id": "photo-human-moment",
+   "name": "Hero photo, human moment",
+   "source": "data/patterns/hero-photo-human-moment.json"
+  },
+  {
+   "id": "promise-h1",
+   "name": "Hero promise H1",
+   "source": "data/patterns/hero-promise-h1.json"
+  },
+  {
+   "id": "price-strip-three",
+   "name": "Hero price strip (three)",
+   "source": "data/patterns/hero-price-strip-three.json"
+  }
+ ],
+ "kindKeywords": {
+  "gaming": [
+   "game",
+   "gaming",
+   "esport"
+  ],
+  "place": [
+   "bengkel",
+   "barbershop",
+   "salon",
+   "resto",
+   "restoran",
+   "kafe",
+   "kopi",
+   "hotel",
+   "klinik",
+   "wisata",
+   "toko",
+   "warung",
+   "laundry"
+  ],
+  "product": [
+   "produk",
+   "toko online",
+   "e-commerce",
+   "ecommerce",
+   "brand",
+   "distributor"
+  ],
+  "service": [
+   "jasa",
+   "layanan",
+   "pembuatan",
+   "konsultasi",
+   "kursus",
+   "studio",
+   "agency",
+   "agensi"
+  ],
+  "software": [
+   "aplikasi",
+   "software",
+   "saas",
+   "platform",
+   "aplikasi web"
+  ],
+  "tech": [
+   "teknologi",
+   "ai",
+   "kecerdasan buatan",
+   "robot",
+   "artificial intelligence"
+  ]
+ },
+ "kinds": [
+  "software",
+  "gaming",
+  "tech",
+  "product",
+  "service",
+  "place"
+ ],
+ "moments": [
+  {
+   "id": "live-demo-iframe",
+   "name": "Live demo iframe (produk yang bisa di-scroll)",
+   "source": "examples/ades-landing-page/visual-contract.json hero.visualSubject — demo hidup Roda Pagi di-embed di hero"
+  },
+  {
+   "id": "scroll-progress",
+   "name": "Scroll-driven progress",
+   "source": "data/patterns/css-scroll-driven-progress.json"
+  },
+  {
+   "id": "shader-signature",
+   "name": "Shader signature (WebGL di belakang hero)",
+   "source": "data/patterns/ogl-shader-signature.json"
+  },
+  {
+   "id": "lightbox-gallery",
+   "name": "Lightbox gallery",
+   "source": "data/patterns/photoswipe-lightbox-gallery.json"
+  },
+  {
+   "id": "horizontal-gallery",
+   "name": "Horizontal-scroll gallery",
+   "source": "data/patterns/horizontal-scroll-gallery.json"
+  },
+  {
+   "id": "scrollytelling-process",
+   "name": "Sticky scrollytelling process",
+   "source": "data/patterns/sticky-scrollytelling-process.json"
+  }
+ ],
+ "palettes": [
+  {
+   "id": "ades-v9",
+   "name": "ADES v9 — ink + signal orange",
+   "source": "examples/ades-landing-page/visual-contract.json (live, head 6d9b6fb7)",
+   "tokens": [
+    {
+     "hex": "#1A1512",
+     "name": "ink",
+     "role": "brand",
+     "roleText": "Brand field — warm near-black the visitor remembers; hero scrim, dark bands, footer."
+    },
+    {
+     "hex": "#2A211A",
+     "name": "slate",
+     "role": "background",
+     "roleText": "Secondary dark field — hours band, form side column."
+    },
+    {
+     "hex": "#F7F2E8",
+     "name": "paper",
+     "role": "background",
+     "roleText": "Warm paper field — services and form bands; text on dark fields."
+    },
+    {
+     "hex": "#F4600C",
+     "name": "orange",
+     "role": "signal",
+     "roleText": "Signal-orange action accent — CTA + submit background (ink text on it), H1 second line."
+    },
+    {
+     "hex": "#6B5D4F",
+     "name": "steel",
+     "role": "text",
+     "roleText": "Secondary text on paper only (notes, captions). Never on ink."
+    },
+    {
+     "hex": "#FFFFFF",
+     "name": "white",
+     "role": "text",
+     "roleText": "Light field — booking form and field backgrounds; ink text on white."
+    }
+   ],
+   "trades": [
+    "service"
+   ]
+  },
+  {
+   "id": "roda-pagi",
+   "name": "Roda Pagi — slate + safety orange",
+   "source": "examples/roda-pagi/visual-contract.json + brief.json (roles)",
+   "tokens": [
+    {
+     "hex": "#1E2A2E",
+     "name": "ink",
+     "role": "brand",
+     "roleText": "Brand field — the dark slate the visitor remembers; hero scrim, dark bands, footer."
+    },
+    {
+     "hex": "#2A3A3F",
+     "name": "slate",
+     "role": "background",
+     "roleText": "Secondary dark field — hours band, form side column."
+    },
+    {
+     "hex": "#F7F3EC",
+     "name": "paper",
+     "role": "background",
+     "roleText": "Light field — services and form bands; text on dark fields."
+    },
+    {
+     "hex": "#FF7A2F",
+     "name": "orange",
+     "role": "signal",
+     "roleText": "Safety-orange action accent — CTA + submit background (ink text on it), status pill background."
+    },
+    {
+     "hex": "#5C6B70",
+     "name": "steel",
+     "role": "text",
+     "roleText": "Secondary text on paper only (notes, captions). Never on ink (2.66:1)."
+    },
+    {
+     "hex": "#FFFFFF",
+     "name": "white",
+     "role": "text",
+     "roleText": "Light field — booking form and field backgrounds; ink text on white (14.73:1)."
+    }
+   ],
+   "trades": [
+    "place"
+   ]
+  },
+  {
+   "id": "pangkas-senja",
+   "name": "Pangkas Senja — espresso + ember + gold",
+   "source": "examples/pangkas-senja/visual-contract.json + brief.json (roles)",
+   "tokens": [
+    {
+     "hex": "#26160E",
+     "name": "ink",
+     "role": "brand",
+     "roleText": "Brand field — espresso; hero ground, dark bands, footer."
+    },
+    {
+     "hex": "#FFF6E8",
+     "name": "paper",
+     "role": "background",
+     "roleText": "Light field — cream; services and form bands; text on dark fields."
+    },
+    {
+     "hex": "#B23E0F",
+     "name": "orange",
+     "role": "signal",
+     "roleText": "Ember action accent — primary CTA background."
+    },
+    {
+     "hex": "#6E4B32",
+     "name": "steel",
+     "role": "text",
+     "roleText": "Secondary text on cream only (7.22:1 on cream)."
+    },
+    {
+     "hex": "#FFFFFF",
+     "name": "white",
+     "role": "text",
+     "roleText": "Light field — booking form and field backgrounds; ink text on white (17.45:1)."
+    },
+    {
+     "hex": "#E9A319",
+     "name": "gold",
+     "role": "text",
+     "roleText": "Gold display text on espresso — the SENJA wordmark (8.07:1)."
+    },
+    {
+     "hex": "#E07A4F",
+     "name": "terra",
+     "role": "text",
+     "roleText": "Terra warm accent text on espresso (5.87:1). Never small text on cream (2.77:1)."
+    }
+   ],
+   "trades": [
+    "place",
+    "service"
+   ]
+  },
+  {
+   "id": "arunika",
+   "name": "Arunika — charcoal + amber",
+   "source": "examples/arunika/visual-contract.json + brief.json (roles)",
+   "tokens": [
+    {
+     "hex": "#141311",
+     "name": "bg",
+     "role": "brand",
+     "roleText": "Brand field — charcoal bg; page background, hero, dark bands."
+    },
+    {
+     "hex": "#201F1B",
+     "name": "surface",
+     "role": "background",
+     "roleText": "Secondary dark field — surface; cards and alt bands on the charcoal."
+    },
+    {
+     "hex": "#F3EFE6",
+     "name": "ink",
+     "role": "text",
+     "roleText": "Primary text on charcoal (16.18:1 on bg)."
+    },
+    {
+     "hex": "#C9C2B2",
+     "name": "ink-2",
+     "role": "text",
+     "roleText": "Secondary text on charcoal (10.47:1 on bg)."
+    },
+    {
+     "hex": "#E8A33D",
+     "name": "amber",
+     "role": "signal",
+     "roleText": "Amber action accent — H1 third line, marquee band, Premium card border."
+    },
+    {
+     "hex": "#1C1503",
+     "name": "amber-ink",
+     "role": "text",
+     "roleText": "Dark text on amber (8.41:1 on amber)."
+    },
+    {
+     "hex": "#22C064",
+     "name": "wa",
+     "role": "signal",
+     "roleText": "WhatsApp/live green — status pill and WA submit."
+    },
+    {
+     "hex": "#06230F",
+     "name": "wa-ink",
+     "role": "text",
+     "roleText": "Dark text on green (7.01:1 on wa)."
+    }
+   ],
+   "trades": [
+    "place",
+    "service"
+   ]
+  },
+  {
+   "id": "registry-proof",
+   "name": "Registry Proof — green-charcoal + leaf green",
+   "source": "examples/registry-proof/visual-contract.json + brief.json (roles)",
+   "tokens": [
+    {
+     "hex": "#1F2420",
+     "name": "ink",
+     "role": "brand",
+     "roleText": "Brand field — deep green-charcoal the visitor remembers; hero scrim, dark bands, footer."
+    },
+    {
+     "hex": "#2A332D",
+     "name": "slate",
+     "role": "background",
+     "roleText": "Secondary dark field — hours band, form side column."
+    },
+    {
+     "hex": "#F6F4EE",
+     "name": "paper",
+     "role": "background",
+     "roleText": "Light field — services and form bands; text on dark fields."
+    },
+    {
+     "hex": "#7FB069",
+     "name": "orange",
+     "role": "signal",
+     "roleText": "Leaf-green action accent — CTA + submit background (ink text on it), H1 second line. Green = chat WhatsApp."
+    },
+    {
+     "hex": "#5A655E",
+     "name": "steel",
+     "role": "text",
+     "roleText": "Secondary text on paper only (notes, captions). Never on ink."
+    },
+    {
+     "hex": "#FFFFFF",
+     "name": "white",
+     "role": "text",
+     "roleText": "Light field — booking form and field backgrounds; ink text on white."
+    }
+   ],
+   "trades": [
+    "service"
+   ]
+  }
+ ],
+ "source": {
+  "content": "ADES SENDIRI, bukan salinan katalog taste-skill. Audit Fase 15 menandai katalog palet/type taste-skill sebagai ANTRE ('mekanismenya layak ditiru, isinya perlu adaptasi ke trade Indonesia; bukan copy mentah'). Setiap entri di bawah ini diambil dari kontrak/brief/pola yang SUDAH ADA di repo ini, dengan sumber per entri. Katalog ini benih (seed) — operator boleh menambah entri baru selama tiap entri membawa sumber yang bisa dicek; entri tanpa sumber tidak masuk deal.",
+  "mechanism": "taste-skill (Leonxlnx/taste-skill, MIT, v2.5.1, commit 952435f6): 'Deal, never choose by taste' — palet, pairing tipografi, hero, momen diundi dengan histori JSON supaya 'pages differ'; ambil hasil pertama, deal ulang hanya bila berbenturan.",
+  "note": "Palet ades-v9 diambil dari visual-contract.json LIVE (ink #1A1512, orange #F4600C), BUKAN dari brief.json ades-landing-page — brief itu basi (Fase 14: isinya palet registry-proof #1F2420/#7FB069). Kontrak live adalah kebenaran."
+ },
+ "typePairings": [
+  {
+   "display": "Space Grotesk",
+   "id": "grotesk-inter",
+   "source": "examples/ades-landing-page/visual-contract.json type.families; examples/registry-proof/visual-contract.json",
+   "text": "Inter"
+  },
+  {
+   "display": "Archivo",
+   "id": "archivo-narrow",
+   "source": "examples/arunika/visual-contract.json type.families",
+   "text": "Archivo Narrow"
+  },
+  {
+   "display": "Fraunces",
+   "id": "fraunces-inter",
+   "source": "examples/pangkas-senja/visual-contract.json type.families",
+   "text": "Inter"
+  },
+  {
+   "display": "system-ui",
+   "id": "system-ui",
+   "source": "examples/roda-pagi/visual-contract.json type.families",
+   "text": "system-ui"
+  }
+ ],
+ "version": 1
+}
