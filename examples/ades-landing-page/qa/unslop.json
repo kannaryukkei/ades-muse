@@ -7,35 +7,34 @@
     "license": "MIT"
   },
   "site": "examples/ades-landing-page",
-  "mode": "heavy",
+  "mode": "light",
   "note": "Unslop has no detector and no automatic score. This is a checklist runner: deterministic sub-checks are measured, judgement calls are MANUAL items for the agent. MANUAL never fails the gate.",
   "counts": {
-    "fail": 4,
-    "warn": 3,
+    "pass": 11,
     "manual": 12,
-    "pass": 8
+    "fail": 3,
+    "warn": 1
   },
   "passes": [
     {
       "id": "U1",
       "name": "grid & spacing",
       "counts": {
-        "fail": 1,
-        "warn": 1,
+        "pass": 2,
         "manual": 1
       },
       "items": [
         {
           "id": "U1-grid",
           "name": "Spacing on the 4px grid",
-          "status": "fail",
-          "detail": "51 nilai di luar grid 4px: nav.main a padding:10px (baris 121); .btn padding:22px (baris 124); .cta padding:22px (baris 131); .anno-dot margin:-7px (baris 155)"
+          "status": "pass",
+          "detail": "semua nilai spacing kelipatan 4px"
         },
         {
           "id": "U1-scale",
           "name": "Space tokens on the 4/8/16/32/48/64 scale",
-          "status": "warn",
-          "detail": "54 nilai di luar skala token: .todo padding:12px (baris 91); .skip-link padding:12px (baris 94); .wrap padding:20px (baris 97)"
+          "status": "pass",
+          "detail": "nilai spacing memakai skala token"
         },
         {
           "id": "U1-judgement",
@@ -92,19 +91,19 @@
           "id": "U3-weight",
           "name": "Heading weight 400–500 (never 700–900)",
           "status": "fail",
-          "detail": "bobot heading di luar 400–500: .hero h1 900 (baris 145); .section-head h2 900 (baris 169)"
+          "detail": "bobot heading di luar 400–500: .hero h1 900 (baris 146); .section-head h2 900 (baris 170)"
         },
         {
           "id": "U3-tracking",
           "name": "Tracking: 0 <16px, -0.02em >=40px, -0.03em >=56px",
           "status": "fail",
-          "detail": "tracking di luar aturan: .strip .12em @ 13px (baris 114); .btn .12em @ 14px (baris 124); .cta .12em @ 14px (baris 131); .ghost .12em @ 14px (baris 136); .kicker .12em @ 14px (baris 144); .hero h1 -.02em @ clamp(2rem, 9vw, 3.5rem) (baris 145); .anno-label .06em @ 12px (baris 156); .hero-time .big -.02em @ clamp(24px,4.5vw,30px) (baris 158); .hero-time .unit .12em @ clamp(18px,2.6vw,26px) (baris 159); .status .12em @ 13px (baris 163); .svc-group h3 .12em @ 14px (baris 184); .process-now .12em @ 13px (baris 219); .card .note .12em @ 12px (baris 235); .card .pick .12em @ 14px (baris 237); .example-badge .08em @ 12px (baris 304); .case-kind .1em @ 13px (baris 315); .ref-card .ref-state .12em @ 13px (baris 330); .contact-block b .12em @ 14px (baris 372); .price-live .label .12em @ 14px (baris 398); button.submit .12em @ 15px (baris 400); .summary .sum-row span .12em @ 14px (baris 428); footer h3 .12em @ 14px (baris 455); .ledger-group h3 .12em @ 14px (baris 539)"
+          "detail": "tracking di luar aturan: .hero h1 -.02em @ clamp(2rem, 9vw, 3.5rem) (baris 146); .anno-label .06em @ 12px (baris 157); .hero-time .big -.02em @ clamp(24px,4.5vw,30px) (baris 159); .hero-time .unit .12em @ clamp(18px,2.6vw,26px) (baris 160); .process-now .12em @ 13px (baris 219); .card .note .12em @ 12px (baris 235); .card .pick .12em @ 14px (baris 237); .example-badge .08em @ 12px (baris 306); .case-kind .1em @ 13px (baris 317); .ref-card .ref-state .12em @ 13px (baris 334); .contact-block b .12em @ 14px (baris 375); .price-live .label .12em @ 14px (baris 401); .summary .sum-row span .12em @ 14px (baris 431)"
         },
         {
           "id": "U3-hero-size",
           "name": "Hero 56–72 desktop / 36–44 mobile",
           "status": "pass",
-          "detail": "hero clamp(2.5rem,8vw,5rem), clamp(2rem, 9vw, 3.5rem), clamp(2rem, 9vw, 3.5rem) (mobile)"
+          "detail": "hero clamp(2.5rem,8vw,3.5rem), clamp(2rem, 9vw, 3.5rem), clamp(2rem, 9vw, 3.5rem) (mobile)"
         },
         {
           "id": "U3-scale",
@@ -127,7 +126,7 @@
           "id": "U4-radius",
           "name": "Nested radii: control 8–10, card 12–16, panel 14–20",
           "status": "fail",
-          "detail": ".btn 999px (kontrol harus 8–10, baris 124); .card 4px (kartu/panel harus 12–20, baris 229); .card .note 999px (kartu/panel harus 12–20, baris 235); .card .card-photo 4px (kartu/panel harus 12–20, baris 236)"
+          "detail": ".btn 999px (kontrol harus 8–10, baris 128); button.submit 999px (kontrol harus 8–10, baris 403); .hero-demo-load 999px (kartu/panel harus 12–20, baris 577)"
         },
         {
           "id": "U4-nesting",
@@ -147,8 +146,7 @@
       "id": "U5",
       "name": "motion",
       "counts": {
-        "pass": 2,
-        "warn": 1,
+        "pass": 3,
         "manual": 2
       },
       "items": [
@@ -167,8 +165,8 @@
         {
           "id": "U5-entrance",
           "name": "Max 1 entrance on load",
-          "status": "warn",
-          "detail": "34 elemen .reveal dianimasikan saat load — unslop mengizinkan maks 1 entrance saat load; sisanya harus scroll-triggered"
+          "status": "pass",
+          "detail": "maks 1 entrance saat load"
         },
         {
           "id": "U5-purpose",

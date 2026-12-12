@@ -412,18 +412,45 @@ export const REFLEX_GATES = [
     id: 'R59', gate: 59, name: 'Gap under 120px between sections, or every gap the same',
     run(site) {
       const rules = allCssRules(site);
-      const paddings = [];
+      const gapOf = (d) => {
+        const v = d['padding-top'] ?? (d.padding ? d.padding.trim().split(/\s+/)[0] : null);
+        return v ? pxValues(v)[0] ?? null : null;
+      };
+      // Fase 16: gap diukur di 1440 — media yang berlaku di sana adalah
+      // tanpa media, min-width <=1440, atau max-width >=1440. Aturan
+      // per-section (section#id) mengalahkan aturan dasar `section`
+      // (spesifisitas); aturan dasar adalah fallback, bukan gap yang
+      // diterapkan. Dulu checker hanya membaca aturan `section` —
+      // sehingga gap per-section (kontrak gapPx) tidak pernah terlihat
+      // dan R59 selalu gagal dengan "semua gap sama (88px)".
+      const appliesAt1440 = (media) => {
+        if (media === null || media === undefined) return true;
+        const min = String(media).match(/min-width\s*:\s*(\d+)px/);
+        if (min) return Number(min[1]) <= 1440;
+        const max = String(media).match(/max-width\s*:\s*(\d+)px/);
+        if (max) return Number(max[1]) >= 1440;
+        return false;
+      };
+      let baseGap = null;
+      const perSection = new Map();
       for (const r of rules) {
-        // Gate 59 is measured at 1440: only unconditional rules count
-        // (the 56px mobile padding lives in a max-width:640px block).
-        if (r.media !== null) continue;
-        if (/^section$/.test(r.selector.trim()) || r.selector.trim() === 'section') {
-          const d = parseDeclarations(r.declarations);
-          // Gap = vertical padding: first value of the padding shorthand.
-          const v = d['padding-top'] ?? (d.padding ? d.padding.trim().split(/\s+/)[0] : null);
-          if (v) paddings.push(...pxValues(v));
+        if (!appliesAt1440(r.media)) continue;
+        const sel = r.selector.trim();
+        const d = parseDeclarations(r.declarations);
+        if (sel === 'section') {
+          const g = gapOf(d);
+          if (g !== null) baseGap = g;
+        } else {
+          const m = sel.match(/^section#([A-Za-z0-9_-]+)$/);
+          if (m) {
+            const g = gapOf(d);
+            if (g !== null) perSection.set(m[1], g);
+          }
         }
       }
+      const ids = [...site.html.matchAll(/<section\b[^>]*\bid\s*=\s*"([^"]+)"/gi)].map((m) => m[1]);
+      const gaps = ids.map((id) => perSection.get(id) ?? baseGap).filter((g) => g !== null && g !== undefined);
+      const paddings = gaps.length > 0 ? gaps : (baseGap !== null ? [baseGap] : []);
       if (!paddings.length) return check('R59', 'Section gaps: >=120px and varied', 'na', 'tidak ada padding section yang terukur di CSS');
       const allSame = paddings.every((p) => p === paddings[0]);
       const under120 = paddings.some((p) => p > 0 && p < 120);
@@ -469,13 +496,21 @@ export const REFLEX_GATES = [
         // across, a list/table of three rows, or a statement at the
         // section size. Static proxies for each, in order:
         const hasVisual = /<img|<video/.test(s.body);
-        const hasList = /<(ul|ol|table)/.test(s.body);
+        const hasList = /<(ul|ol|table)/.test(s.body)
+          // Fase 16: baris ledger (div.ledger-row) ADALAH daftar 3 baris
+          // — bentuknya div, bukan <ul>, tapi isinya daftar data.
+          || (s.body.match(/ledger-row/g) ?? []).length >= 3;
         const details = (s.body.match(/<details/g) ?? []).length;
         const hasSetOfThree = details >= 3
           || (s.body.match(/<article\b/g) ?? []).length >= 3
           || (s.body.match(/<li\b/g) ?? []).length >= 3;
         const hasStatement = /class\s*=\s*"[^"]*(statement|big-)[^"]*"/i.test(s.body)
           || /<blockquote/.test(s.body)
+          // Fase 16: cta-band (pita gelap selebar halaman + h2 besar +
+          // CTA) ADALAH statement seukuran section — massanya visual,
+          // bukan jumlah kata. Kelasnya ada di <section> (attrs), bukan
+          // di body.
+          || /cta-band/i.test(s.attrs)
           || (/<h2/.test(s.body) && words >= 30 && /<a\b[^>]*class\s*=\s*"[^"]*(cta|btn)[^"]*"/i.test(s.body));
         const hasMass = hasVisual || hasList || hasSetOfThree || hasStatement || words >= 60;
         return !hasMass;
@@ -622,7 +657,7 @@ export async function auditRenderedHallmark(page) {
     const sections = [...document.querySelectorAll('section')].map((s) => {
       const r = s.getBoundingClientRect();
       const words = (s.innerText ?? '').trim().split(/\s+/).filter(Boolean).length;
-      return { words, height: r.height, perWindow: words / Math.max(1, Math.ceil(r.height / 900)) };
+      return { words, height: r.height, perWindow: words / Math.max(1, Math.ceil(r.height / 900)), padTop: parseFloat(getComputedStyle(s).paddingTop) };
     });
     // Accent coverage: elements whose computed colour/background is the
     // signal hex (from :root --c-signal or the contract colour).
@@ -860,6 +895,22 @@ if (isMain) {
         f10.detail = fits
           ? 'H1 + CTA hero terlihat penuh di 1280x800 tanpa scroll'
           : `hero tidak muat di 1280x800 (hero bottom ${Math.round(heroFit.heroBottom)}px; CTA terlihat: ${heroFit.ctaVisible}; H1 terlihat: ${heroFit.h1Visible})`;
+      }
+      // Fase 16 (R59, pola yang sama seperti F10): gap diukur dari render
+      // 1440 (paddingTop tiap section) — statis hanya fallback.
+      const r59 = floorChecks.find((c) => c.id === 'R59');
+      if (r59 && rendered?.viewport1440?.sections) {
+        const pads = rendered.viewport1440.sections.map((s) => s.padTop).filter((p) => typeof p === 'number' && !Number.isNaN(p));
+        if (pads.length) {
+          const allSame = pads.every((p) => p === pads[0]);
+          const under120 = pads.some((p) => p > 0 && p < 120);
+          r59.status = (allSame || under120) ? 'fail' : 'pass';
+          r59.detail = allSame
+            ? `semua gap antar-section sama (${pads[0]}px) di render 1440`
+            : under120
+              ? `ada gap section ${Math.min(...pads.filter((p) => p > 0))}px (<120px) di render 1440`
+              : `gap section bervariasi di render 1440 (${[...new Set(pads)].join('/')}px)`;
+        }
       }
     } finally {
       await browser.close();

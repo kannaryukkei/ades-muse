@@ -11,8 +11,8 @@
   "site": "examples/ades-landing-page",
   "total": 104,
   "diagnostics": {
-    "cssRules": 386,
-    "deadCssRules": 157,
+    "cssRules": 402,
+    "deadCssRules": 144,
     "deadCssSelectors": [
       ".todo",
       ".kicker",
@@ -27,16 +27,15 @@
     ]
   },
   "counts": {
-    "pass": 53,
+    "pass": 59,
     "na": 33,
     "manual": 11,
-    "fail": 4,
-    "warn": 3,
+    "warn": 1,
     "automated": 60,
-    "hardFail": 2,
-    "minorFail": 2
+    "hardFail": 0,
+    "minorFail": 0
   },
-  "verdict": "FAIL",
+  "verdict": "PASS",
   "checks": [
     {
       "id": "A11Y-01",
@@ -422,7 +421,7 @@
       "id": "TYPO-03",
       "name": "Non-breaking spaces",
       "status": "manual",
-      "detail": "pasangan angka+satuan ditemukan (24 jam, 256 ms, 48 ms) — periksa manual apakah angka dan satuannya harus diikat &nbsp;",
+      "detail": "pasangan angka+satuan ditemukan (256 ms, 48 ms, 24 jam) — periksa manual apakah angka dan satuannya harus diikat &nbsp;",
       "category": "Typography",
       "gate": "hard",
       "rule": "Non-breaking spaces: 10 MB, brand names",
@@ -581,8 +580,8 @@
     {
       "id": "PERF-06",
       "name": "Critical fonts preload + swap",
-      "status": "fail",
-      "detail": "webfont dipakai tapi tanpa preload as=\"font\"",
+      "status": "pass",
+      "detail": "font kritis di-preload + font-display: swap",
       "category": "Performance",
       "gate": "hard",
       "rule": "Critical fonts: <link rel=\"preload\" as=\"font\"> with font-display: swap",
@@ -611,8 +610,8 @@
     {
       "id": "NAV-01",
       "name": "URL reflects state",
-      "status": "fail",
-      "detail": "8 panel ber-state (details/tab) tapi state-nya tidak tercermin di URL — refresh/berbagi link kehilangan state (duel D5 W6; pelanggaran harfiah, bukan hard fail)",
+      "status": "pass",
+      "detail": "state panel/tab disinkronkan ke URL",
       "category": "Navigation & State",
       "gate": "minor",
       "rule": "URL reflects state — filters, tabs, pagination, expanded panels in query params",
@@ -631,8 +630,8 @@
     {
       "id": "NAV-03",
       "name": "Deep-link all stateful UI",
-      "status": "fail",
-      "detail": "UI ber-state (FAQ <details>) tidak bisa di-deep-link — cacat dasar yang sama dengan NAV-01, dicatat sekali lagi karena upstream menulisnya sebagai aturan terpisah",
+      "status": "pass",
+      "detail": "UI ber-state bisa di-deep-link",
       "category": "Navigation & State",
       "gate": "minor",
       "rule": "Deep-link all stateful UI",
@@ -661,8 +660,8 @@
     {
       "id": "TOUCH-02",
       "name": "-webkit-tap-highlight-color set intentionally",
-      "status": "warn",
-      "detail": "tidak ada -webkit-tap-highlight-color — highlight tap default browser akan muncul (biasanya abu-abu)",
+      "status": "pass",
+      "detail": "tap-highlight-color diatur eksplisit",
       "category": "Touch & Interaction",
       "gate": "hard",
       "rule": "-webkit-tap-highlight-color set intentionally",
@@ -811,8 +810,8 @@
     {
       "id": "I18N-04",
       "name": "Brand names translate=\"no\"",
-      "status": "warn",
-      "detail": "nama brand/token (ADES, Roda Pagi, WhatsApp, GitHub, GSAP) tidak dibungkus translate=\"no\" — auto-translate bisa mengacaknya",
+      "status": "pass",
+      "detail": "2 elemen memakai translate=\"no\"",
       "category": "Locale & i18n",
       "gate": "hard",
       "rule": "Brand names, code tokens, identifiers: wrap with translate=\"no\"",
@@ -852,7 +851,7 @@
       "id": "HOVER-01",
       "name": "Buttons/links need hover state",
       "status": "pass",
-      "detail": "25 elemen interaktif punya :hover",
+      "detail": "28 elemen interaktif punya :hover",
       "category": "Hover & Interactive States",
       "gate": "hard",
       "rule": "Buttons/links need hover: state",
@@ -891,8 +890,8 @@
     {
       "id": "COPY-03",
       "name": "Numerals for counts",
-      "status": "fail",
-      "detail": "hitungan ditulis kata, bukan angka: satu halaman, Satu halaman, Satu harga, satu landing, Tiga langkah",
+      "status": "pass",
+      "detail": "hitungan memakai angka",
       "category": "Content & Copy",
       "gate": "hard",
       "rule": "Numerals for counts: \"8 deployments\" not \"eight\"",

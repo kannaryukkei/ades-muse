@@ -418,7 +418,7 @@ export function validateContract(c, opts = {}) {
     }
     if (c.motion?.library === 'gsap') { need('gsap', 'motion.library "gsap"'); need('scrolltrigger', 'motion.library "gsap"'); }
     if (c.motion?.lenis?.enabled === true) need('lenis', 'motion.lenis.enabled');
-    if ((c.external?.dependencies ?? []).some((d) => d?.kind === 'font')) need('google-fonts', 'external font dependency');
+    if ((c.external?.dependencies ?? []).some((d) => d?.kind === 'font' || d?.kind === 'font-file')) need('google-fonts', 'external font dependency');
     for (const [slug, via] of [...needed.entries()].sort()) {
       const rec = registry.get(slug);
       check(`required resource "${slug}" (via ${via}) exists in data/resources/`, rec !== undefined, registry.size === 0 ? 'resources dir missing or empty' : '');

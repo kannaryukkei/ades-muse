@@ -2,7 +2,7 @@
   "tool": "qa-ux-rules.mjs (Fase 15C D2 — ui-ux-pro-max-skill)",
   "source": "data/ux-rules.json: 240 aturan dari quick-reference.md (komit 24355cfc); 38 entri terimplementasi sebagai X01–X31",
   "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
-  "generatedAt": "2026-12-12T11:16:44.818Z",
+  "generatedAt": "2026-12-12T12:23:54.501Z",
   "counts": {
     "pass": 23,
     "fail": 2,

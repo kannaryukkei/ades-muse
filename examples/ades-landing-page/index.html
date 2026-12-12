@@ -4,22 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1A1512">
-<title>ADES — Jasa pembuatan landing page satu halaman, lolos QA</title>
-<meta name="description" content="ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Chat WhatsApp 24 jam.">
+<title>ADES — Jasa pembuatan landing page 1 halaman, lolos QA</title>
+<meta name="description" content="ADES — jasa pembuatan landing page 1 halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Chat WhatsApp 24 jam.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "ADES",
-  "description": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Chat WhatsApp 24 jam.",
+  "description": "ADES — jasa pembuatan landing page 1 halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Chat WhatsApp 24 jam.",
   "address": "Online — seluruh Indonesia, Online",
   "priceRange": "Rp1500000"
 }
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
+<link rel="stylesheet" href="vendor/photoswipe.css">
 <style>
 /* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v10, Visual Contract v2.7 — Fase 15C: arah D1 (deal lightbox-gallery) + review D3–D6 + wiring 44 repo · schema v2.7 */
 :root{
@@ -29,7 +31,7 @@
   --orange:#F4600C;
   --steel:#6B5D4F;
   --white:#FFFFFF;
-  --font-body:Space Grotesk, Inter,system-ui,sans-serif;
+  --font-body:Space Grotesk, 'Space Grotesk Fallback', Inter, 'Inter Fallback',system-ui,sans-serif;
   --ink-0:rgba(0,0,0,0);
   --ink-20:rgba(0,0,0,.2);
   --ink-25:rgba(0,0,0,.25);
@@ -67,6 +69,9 @@
      mengikuti tema gelap, bukan terang. */
   color-scheme:dark;
 }
+
+@font-face{font-family:'Space Grotesk Fallback';src:local('Arial'),local('Liberation Sans'),local('Arimo'),local('Helvetica Neue');size-adjust:105.15%;ascent-override:93.58%;descent-override:27.77%;line-gap-override:0%}
+@font-face{font-family:'Inter Fallback';src:local('Arial'),local('Liberation Sans'),local('Arimo'),local('Helvetica Neue');size-adjust:106.58%;ascent-override:90.89%;descent-override:22.63%;line-gap-override:0%}
 *{box-sizing:border-box}
 html{scroll-behavior:auto;scroll-padding-top:76px}
 /* Fase 15C (merge, hallmark F04 + WDG SAFE-02): overflow-x:clip HANYA di
@@ -78,8 +83,8 @@ html{scroll-behavior:auto;scroll-padding-top:76px}
 body{overflow-x:clip}
 section[id]{scroll-margin-top:76px}
 h1,h2{text-wrap:balance}
-a,button{touch-action:manipulation}
-body{margin:0;font-family:var(--font-body);background:var(--c-bg);color:var(--c-text);font-size:17px;line-height:1.55}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:var(--font-body);background:var(--c-bg);color:var(--c-text);font-size:17px;line-height:1.55;min-height:100dvh}
 h1,h2,h3{line-height:1.08;margin:0}
 p{margin:0}
 a{color:inherit}
@@ -88,18 +93,18 @@ img{display:block;max-width:100%;height:auto}
    meredup + kursor not-allowed, pasangan dari :focus-visible di atas. */
 :disabled{opacity:.55;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--c-text);outline-offset:2px;box-shadow:0 0 0 5px var(--c-bg)}
-.todo{border:2px dashed var(--c-muted);border-radius:4px;padding:12px 16px;color:var(--c-muted);font-size:14px;margin:12px 0}
+.todo{border:2px dashed var(--c-muted);border-radius:4px;padding:16px 16px;color:var(--c-muted);font-size:14px;margin:16px 0}
 .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;line-height:0}
 .hero h1.visually-hidden{line-height:0}
 
-.skip-link{position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100}
+.skip-link{position:absolute;left:-10000px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:16px 16px;z-index:100}
 .skip-link:focus{left:8px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left))}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left))}
 section{padding:88px 0}
 
 .scaffold-editorial-ledger .hero{background:var(--c-dark);color:var(--c-on-dark)}
-.scaffold-editorial-ledger .hero h1{font-size:clamp(2.5rem,8vw,5rem);max-width:20ch}
-.scaffold-editorial-ledger .hero .wrap{padding-top:56px;padding-bottom:64px}
+.scaffold-editorial-ledger .hero h1{font-size:clamp(2.5rem,8vw,3.5rem);max-width:24ch}
+.scaffold-editorial-ledger .hero .wrap{padding-top:0;padding-bottom:32px}
 .scaffold-editorial-ledger .section-head h2{font-size:clamp(1.75rem,4vw,2.5rem)}
 .scaffold-editorial-ledger main section:nth-of-type(odd){background:var(--c-dark);color:var(--c-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-name,.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-price,.scaffold-editorial-ledger main section:nth-of-type(odd) h2,.scaffold-editorial-ledger main section:nth-of-type(odd) h3{color:var(--c-on-dark)}
@@ -108,41 +113,37 @@ section{padding:88px 0}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-row{border-bottom-color:var(--c-muted-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-item{border-bottom-color:var(--c-muted-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .big-statement{color:var(--c-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .head-numeral{color:var(--c-signal-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .example-note,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep p,.scaffold-editorial-ledger main section:nth-of-type(odd) .hscroll-gallery figcaption{color:var(--c-muted-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num{color:var(--c-on-dark)}
-/* demo strip + header */
-.strip{background:var(--c-bg);color:var(--c-text);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:8px 12px}
-header.site{background:var(--c-dark);color:var(--c-on-dark);position:sticky;top:0;z-index:20}
-header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
+/* header — fixed (Fase 16): strip dihapus, header menempel di atas
+   halaman; clearance datang dari padding section (gap ≥120px desktop,
+   56px mobile), bukan dari header in-flow. */
+header.site{background:var(--c-dark);color:var(--c-on-dark);position:fixed;top:0;left:0;right:0;z-index:20}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px;min-height:56px}
 .brand{font-weight:900;font-size:20px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
 .brand b{color:var(--c-on-dark)}
-nav.main{margin-left:auto;display:flex;gap:4px}
-nav.main a{color:var(--c-on-dark);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center;transition:opacity .15s ease}
-nav.main a:hover{opacity:.75;text-decoration:underline}
+nav.main{margin-left:auto;display:flex;gap:8px}
+nav.main a{color:var(--c-on-dark);text-decoration:none;font-size:15px;font-weight:600;padding:16px 8px;min-height:44px;display:inline-flex;align-items:center;transition:opacity .15s ease}
 header.site .cta{flex-shrink:0}
 /* In-page button (ink pill, NOT signal orange — the signal budget is spent
    on the six structural placements, so section CTAs use ink). Shared by the
    price-board and hours buttons. This rule MUST precede .cta: the hero CTA
    carries both classes ("cta btn", for the v2.3 button kind), and .cta's
    orange background must win over .btn's ink one. */
-.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
-.btn:hover{transform:translateY(-2px)}
-.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:.12em;padding:16px 24px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:.12em;padding:16px 24px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
 /* Fase 15C (merge, emilkowalski M05): .cta HANYA menganimasikan transform —
    box-shadow dihapus dari transition DAN dari :hover (angkat cukup dari
    translateY; bayangan yang ikut beranimasi = motion yang tidak perlu). */
-.cta:hover{transform:translateY(-2px)}
-.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
-.ghost:hover{transform:translateY(-2px)}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.12em;padding:16px 24px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
 /* Fase 15C (merge, emilkowalski M07): umpan balik tekan — semua tombol
    mengecil 3% saat :active, bukan hanya saat hover. */
 .btn:active,.cta:active,.ghost:active{transform:scale(0.97)}
 
 /* hero — full-bleed photo field with overlapping ink panel */
-.hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden}
-.kicker{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark)}
-.hero h1{font-size:clamp(2rem, 9vw, 3.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
+.hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden;min-height:100svh}
+.kicker{font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark)}
+.hero h1{font-size:clamp(2rem, 9vw, 3.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:16px 0 0;max-width:16ch}
 .hero h1 .line{display:block}
 .hero h1 .hl{color:var(--c-signal-on-dark)}
 .hero h1 .lead{color:}
@@ -152,22 +153,22 @@ header.site .cta{flex-shrink:0}
 .eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px var(--ink-35)}
 .eye-toggle[aria-pressed="true"]{background:var(--c-dark);color:var(--c-signal);border-color:var(--c-signal)}
 .hero-anno{position:absolute;inset:0;z-index:2;pointer-events:none}
-.anno-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c-signal);border:2px solid var(--c-on-dark);box-shadow:0 0 0 4px var(--ink-25)}
-.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-on-dark);text-shadow:0 1px 6px var(--ink-60);white-space:nowrap}
-.hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:12px}
+.anno-dot{position:absolute;width:14px;height:14px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--c-signal);border:2px solid var(--c-on-dark);box-shadow:0 0 0 4px var(--ink-25)}
+.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--c-on-dark);text-shadow:0 1px 6px var(--ink-60);white-space:nowrap}
+.hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-top:16px}
 .hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--c-on-dark);line-height:.9}
 .hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--c-on-dark)}
-.hero-sub{max-width:56ch;color:var(--c-on-dark);font-size:17px;margin-top:12px}
-.hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--c-on-dark);font-size:15px;align-items:center}
+.hero-sub{max-width:56ch;color:var(--c-on-dark);font-size:17px;margin-top:16px}
+.hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 32px;color:var(--c-on-dark);font-size:15px;align-items:center}
 .hero-facts b{color:var(--c-on-dark)}
-.status{display:inline-flex;align-items:center;min-height:32px;background:var(--c-wa);color:var(--c-on-wa);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border-radius:999px}
-.hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.status{display:inline-flex;align-items:center;min-height:32px;background:var(--c-wa);color:var(--c-on-wa);font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.12em;padding:8px 16px;border-radius:999px}
+.hero-cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 
 /* sections */
-.section-head{margin-bottom:36px;max-width:60ch}
+.section-head{margin-bottom:40px;max-width:60ch}
 .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
 .section-head h2{font-size:clamp(1.5rem, 6vw, 2.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
-.section-head p{margin-top:10px;color:var(--c-muted)}
+.section-head p{margin-top:8px;color:var(--c-muted)}
 .on-dark .section-head p{color:var(--c-on-dark)}
 hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .kicker-dark{color:var(--c-text)}
@@ -178,16 +179,15 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 /* Ink rule between the service groups (a real <hr>, not a border: the
    v2.3 component-kind count reads elements, and the rule is the section's
    divider component). The first rule sits directly under the section head. */
-.services hr.divider{border:0;border-top:3px solid var(--c-text);margin:36px 0 0;height:0}
+.services hr.divider{border:0;border-top:3px solid var(--c-text);margin:40px 0 0;height:0}
 .services hr.divider:first-of-type{margin-top:0}
-.services .btn{margin-top:36px}
-.svc-group h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 4px}
-.svc{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--c-text);transition:transform .3s ease}
-.svc:hover{transform:translateX(4px)}
+.services .btn{margin-top:40px}
+.svc-group h3{font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 8px}
+.svc{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid var(--c-text);transition:transform .3s ease}
 .svc-name{font-weight:800;font-size:19px}
-.svc-desc{color:var(--c-muted);font-size:15px;margin-top:2px}
+.svc-desc{color:var(--c-muted);font-size:16px;margin-top:0px}
 .svc-price{margin-left:auto;font-size:clamp(24px,3.4vw,34px);font-weight:900;white-space:nowrap}
-.svc-note{font-size:13px;color:var(--c-muted);margin-top:4px}
+.svc-note{font-size:13px;color:var(--c-muted);margin-top:8px}
 .svc-note b{color:var(--c-text)}
 
 /* steps — photo-led */
@@ -195,58 +195,58 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .steps-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:stretch}
 .steps-photo{margin:0;border-radius:4px;overflow:hidden}
 .steps-photo img{width:100%;height:100%;object-fit:cover;min-height:320px}
-.steps-photo figcaption{background:var(--c-surface);color:var(--c-on-dark);font-size:13px;padding:10px 14px}
-.step{padding:22px 0;border-bottom:2px solid var(--c-surface)}
+.steps-photo figcaption{background:var(--c-surface);color:var(--c-on-dark);font-size:13px;padding:8px 16px}
+.step{padding:24px 0;border-bottom:2px solid var(--c-surface)}
 .step:first-child{padding-top:0}
 .step-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--c-on-dark);line-height:1}
-.step h3{font-size:20px;font-weight:800;margin:8px 0 4px;text-transform:none}
+.step h3{font-size:20px;font-weight:800;margin:8px 0 8px;text-transform:none}
 .step p{color:var(--c-on-dark);font-size:16px;max-width:52ch}
 .steps-rule{height:4px;background:var(--c-on-dark);border:0;margin:0}
 
 /* process — photo-less numbered steps (Fase 6B) */
 .process{background:var(--c-bg)}
 .process-list{list-style:none;margin:0;padding:0}
-.process-list .pstep{padding:22px 0;border-bottom:2px solid var(--c-text)}
+.process-list .pstep{padding:24px 0;border-bottom:2px solid var(--c-text)}
 .process-list .pstep:first-child{padding-top:0}
 .pstep-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--c-text);line-height:1;font-variant-numeric:tabular-nums}
-.pstep h3{font-size:20px;font-weight:800;margin:8px 0 4px}
+.pstep h3{font-size:20px;font-weight:800;margin:8px 0 8px}
 .pstep p{color:var(--c-muted);font-size:16px;max-width:52ch}
 /* sticky scrollytelling process (Arunika): big number + rail pinned left,
    steps scroll past on the right; static single column under 861px. */
 .process-sticky{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:start}
 .process-pin{position:sticky;top:88px}
 .process-big{font-size:clamp(72px,9vw,120px);font-weight:900;line-height:1;color:var(--c-text);font-variant-numeric:tabular-nums}
-.process-now{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin-top:12px}
+.process-now{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--c-muted);margin-top:16px}
 .process-rail{height:4px;background:var(--c-text);margin:0 0 8px}
 .process-track{width:4px;height:160px;background:var(--c-muted);opacity:.35;border-radius:99px;margin-top:16px;overflow:hidden}
 .process-fill{display:block;width:100%;height:25%;background:var(--c-signal);border-radius:99px;transition:height .3s ease}
 .process-steps{list-style:none;margin:0;padding:0}
-.process-steps .pstep{padding:28px 0;border-bottom:2px solid var(--c-text);min-height:180px}
+.process-steps .pstep{padding:32px 0;border-bottom:2px solid var(--c-text);min-height:180px}
 .process-steps .pstep:first-child{padding-top:0}
 
 /* card grids (Fase 6B): service cards, barber cards, rule cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
-.card{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
 .card.featured{border-color:var(--c-signal);box-shadow:0 0 0 2px var(--c-signal)}
 .card h3{font-size:20px;font-weight:800}
 .card .price{font-size:clamp(24px,3.4vw,32px);font-weight:900}
 .card .dur{font-size:14px;color:var(--c-muted);font-weight:700}
-.card p{color:var(--c-muted);font-size:15px}
-.card .note{display:inline-block;align-self:flex-start;background:var(--c-signal);color:var(--c-on-signal);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;padding:4px 10px;border-radius:999px}
-.card .card-photo{width:100%;height:220px;object-fit:cover;border-radius:4px}
-.card .pick{margin-top:auto;padding-top:12px;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.12em}
+.card p{color:var(--c-muted);font-size:16px}
+.card .note{display:inline-block;align-self:flex-start;background:var(--c-signal);color:var(--c-on-signal);font-size:12px;font-weight:800;letter-spacing:.12em;padding:8px 8px;border-radius:12px}
+.card .card-photo{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.card .pick{margin-top:auto;padding-top:16px;font-weight:800;font-size:14px;letter-spacing:.12em}
 .card .handles{font-size:14px;color:var(--c-muted)}
 .card .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
 .rules-grid .card.lead{grid-column:1 / -1}
 /* proof strip (Fase 11, C1): a horizontal stat strip, not a card grid —
    flex row with a signal rule per stat; wraps on narrow screens */
 .proof-strip .strip{display:flex;flex-wrap:wrap;gap:32px;margin-top:8px}
-.proof-strip .proof-stat{flex:1 1 200px;min-width:200px;border-left:3px solid var(--c-signal);padding-left:20px}
+.proof-strip .proof-stat{flex:1 1 200px;min-width:200px;border-left:3px solid var(--c-signal);padding-left:24px}
 .proof-strip .proof-stat .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
-.proof-strip .proof-stat p{color:var(--c-muted);font-size:15px}
-.dim-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;font-size:14px;font-weight:800}
+.proof-strip .proof-stat p{color:var(--c-muted);font-size:16px}
+.dim-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;font-size:16px;font-weight:800}
 .dim-note .dim-track{flex:1;min-width:24px;height:2px;background:var(--c-text);position:relative}
-.dim-note .dim-track::before,.dim-note .dim-track::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--c-text)}
+.dim-note .dim-track::before,.dim-note .dim-track::after{content:"";position:absolute;top:-8px;width:2px;height:12px;background:var(--c-text)}
 .dim-note .dim-track::before{left:0}
 .dim-note .dim-track::after{right:0}
 .dim-note .dim-label{letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);white-space:nowrap}
@@ -256,10 +256,9 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .figures{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
 .figures figure{margin:0}
 .figures figure img{width:100%;height:280px;object-fit:cover;border-radius:4px;transition:transform .5s ease}
-.figures figure:hover img{transform:scale(1.02)}
 .hero-photo img{will-change:transform}
 @media (prefers-reduced-motion: reduce){.svc,.cta,.figures img{transition:none}}
-.figures figcaption{font-size:13px;color:var(--c-muted);padding:10px 2px 0}
+.figures figcaption{font-size:13px;color:var(--c-muted);padding:8px 0px 0}
 
 /* Device mockups (Fase 10) — Flowbite device-mockups.md, translated from
    Tailwind utilities to vanilla CSS. The pattern is the frame, not the
@@ -282,11 +281,12 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .mockup-base .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:8px;background:var(--c-field);border-radius:0 0 8px 8px}
 .mockup-phone{max-width:260px;margin:0 auto;border:14px solid var(--c-text);border-radius:28px;box-shadow:0 12px 32px var(--ink-28)}
 .mockup-phone .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:14px;background:var(--c-text);border-radius:0 0 12px 12px;z-index:2}
-.mockup-phone .mockup-btn{position:absolute;width:3px;background:var(--c-text);border-radius:2px;z-index:2}
-.mockup-phone .mockup-btn.left1{left:-17px;top:72px;height:32px}
-.mockup-phone .mockup-btn.left2{left:-17px;top:124px;height:46px}
-.mockup-phone .mockup-btn.right{right:-17px;top:142px;height:64px}
-.mockup-phone .mockup-screen{aspect-ratio:390/844}
+.mockup-phone .mockup-btn{position:absolute;width:3px;background:var(--c-text);border-radius:8px;z-index:2}
+.mockup-phone .mockup-btn.left1{left:-16px;top:72px;height:32px}
+.mockup-phone .mockup-btn.left2{left:-16px;top:128px;height:46px}
+.mockup-phone .mockup-btn.right{right:-16px;top:144px;height:64px}
+.mockup-phone .mockup-screen{aspect-ratio:9/16}
+.mockup-phone .mockup-screen img{object-position:top}
 .figures a.pswp-link{display:block;text-decoration:none}
 .figures a.pswp-link:focus-visible{outline-offset:4px}
 
@@ -301,57 +301,60 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .quote figcaption{margin-top:16px;font-size:14px;color:var(--c-muted)}
 .quote figcaption b{color:var(--c-text)}
 .quote .outcome{display:block;margin-top:8px;font-weight:700;color:var(--c-text)}
+.quote .context{margin-top:8px;font-size:14px;color:var(--c-muted)}
+.quote .rating{margin-top:8px;font-weight:800;color:var(--c-text)}
 
 /* Fase 13: "Contoh" badges — fictional illustrations, labelled on the
  * page. Ink text on the light field (the signal orange alone is 2.88:1
  * on white, too low for small text), signal colour only as the border. */
-.example-badge{display:inline-block;margin-top:8px;padding:2px 10px;border:1.5px solid var(--c-signal);border-radius:999px;color:var(--c-text);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.example-note{margin-top:12px;font-size:14px;color:var(--c-muted)}
+.example-badge{display:inline-block;margin-top:8px;padding:0px 8px;border:1.5px solid var(--c-signal);border-radius:8px;color:var(--c-text);font-size:12px;font-weight:700;letter-spacing:.08em}
+.example-note{margin-top:16px;font-size:16px;color:var(--c-muted)}
 
 /* case studies (Fase 13) */
 .case-studies .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .case{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px}
 .case h3{font-size:19px;font-weight:800}
-.case-kind{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);margin-top:6px}
-.case p{margin-top:10px;font-size:16px;line-height:1.5}
+.case-kind{font-size:13px;letter-spacing:.1em;color:var(--c-muted);margin-top:8px}
+.case p{margin-top:8px;font-size:16px;line-height:1.5}
 .case-result{font-size:20px;font-weight:900}
+.case .case-timeline{font-size:15px;color:var(--c-muted)}
+.case .case-quote{margin:8px 0 0;font-size:18px;font-style:italic;line-height:1.45}
 
 /* cta band (Fase 6B) */
 .cta-band{background:var(--c-dark);color:var(--c-on-dark);text-align:center}
 .cta-band .section-head{margin-left:auto;margin-right:auto;text-align:center}
-.cta-band .tagline{margin-top:16px;color:var(--c-on-dark);font-size:15px}
-.cta-band .cta-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.cta-band .tagline{margin-top:16px;color:var(--c-on-dark);font-size:16px}
+.cta-band .cta-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
 
 /* reference grid (Fase 6B): the "Dibangun Dengan" wall */
-.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.ref-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:20px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.ref-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:24px}
 .ref-card h3{font-size:17px;font-weight:800}
-.ref-card .ref-component{font-size:14px;color:var(--c-muted);margin-top:6px}
-.ref-card .ref-state{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin-top:10px}
-.ref-card a{display:inline-block;margin-top:10px;font-size:13px;word-break:break-all}
-.ref-card .ref-icon{display:block;width:24px;height:24px;margin-bottom:10px;color:var(--c-text)}
+.ref-card .ref-component{font-size:16px;color:var(--c-muted);margin-top:8px}
+.ref-card .ref-state{font-size:13px;font-weight:800;letter-spacing:.12em;margin-top:8px}
+.ref-card a{display:inline-block;margin-top:8px;font-size:13px;word-break:break-all}
+.ref-card .ref-icon{display:block;width:24px;height:24px;margin-bottom:8px;color:var(--c-text)}
 .ref-card .ref-icon svg{display:block}
 
 /* threejs-signature-scene (Fase 8): one WebGL stage + static fallback image */
 .three-stage{position:relative;width:100%;height:70vh;min-height:420px;border-radius:8px;overflow:hidden;background:var(--c-dark)}
 .three-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .three-stage .three-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-.three-note{font-size:13px;color:var(--c-muted);margin-top:12px}
+.three-note{font-size:13px;color:var(--c-muted);margin-top:16px}
 
 /* faq — native <details> accordion, no JS (v2.7 proof.faqMin) */
 .faq{margin-top:40px;border-top:2px solid var(--c-text);padding-top:24px}
-.faq h3{font-size:20px;font-weight:800;margin:0 0 4px}
-.faq .lede{color:var(--c-muted);font-size:15px;margin-bottom:8px}
-.faq details{border-bottom:2px solid var(--c-text);padding:14px 0}
+.faq h3{font-size:20px;font-weight:800;margin:0 0 8px}
+.faq .lede{color:var(--c-muted);font-size:16px;margin-bottom:8px}
+.faq details{border-bottom:2px solid var(--c-text);padding:16px 0}
 .faq summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center;transition:opacity .15s ease}
-.faq summary:hover{opacity:.75}
-.faq details p{color:var(--c-muted);font-size:15px;margin-top:8px;max-width:62ch}
+.faq details p{color:var(--c-muted);font-size:16px;margin-top:8px;max-width:62ch}
 /* A <p> inside a CLOSED <details> still has a full layout box (Chrome
    lays it out as if open) and overlaps the next <summary> — users see
    nothing (content-visibility:hidden), but the box is real. Hide it so
    the layout matches what is painted. */
 .faq details:not([open]) p{display:none}
-.faq-cta{margin-top:28px}
+.faq-cta{margin-top:32px}
 /* The FAQ CTA label is long; .btn is white-space:nowrap, so at 390px
    it would overflow the viewport (measured 435px scrollWidth). Let the
    label wrap to two lines instead of widening the page. */
@@ -367,12 +370,12 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .timetable .closed .day{color:var(--c-signal-on-surface)}
 .timetable .closed .time{color:var(--c-on-dark);text-decoration:line-through}
 .address{font-size:18px}
-.address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:8px 0 12px}
+.address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:8px 0 16px}
 .maps-link,.contact-block{margin-top:16px;font-size:16px}
-.contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:.12em}
 /* Hairline paper rule closing the dark hours band (same 2px / 25% paper
    weight as the timetable row separators). */
-.hours hr.divider{border:0;border-top:2px solid var(--paper-25);margin:36px 0 0;height:0}
+.hours hr.divider{border:0;border-top:2px solid var(--paper-25);margin:40px 0 0;height:0}
 .hours .btn{margin-top:24px}
 
 /* form */
@@ -384,37 +387,37 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .order-grid.generic{grid-template-columns:1.55fr 1fr}
 .order-aside{display:flex;flex-direction:column;gap:24px;position:sticky;top:88px}
 .rules{font-size:16px}
-.rules li{margin-bottom:10px}
-.rules ul{margin:0;padding-left:20px}
+.rules li{margin-bottom:8px}
+.rules ul{margin:0;padding-left:24px}
 .mini-hours{margin-top:24px;border-top:2px solid var(--c-text);padding-top:16px;font-size:15px}
-.mini-hours .row{display:flex;justify-content:space-between;padding:6px 0}
+.mini-hours .row{display:flex;justify-content:space-between;padding:8px 0}
 .mini-hours .closed{color:var(--c-text);font-weight:800}
-form.booking{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:28px}
-.field{margin-bottom:20px}
-.field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
-.field select,.field input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--c-text);border-radius:4px;background:var(--c-field);color:var(--c-text)}
-.field .hint{font-size:13px;color:var(--c-muted);margin-top:4px}
-.price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--c-text);padding-top:16px;margin-bottom:20px}
-.price-live .label{font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em}
+form.booking{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:32px}
+.field{margin-bottom:24px}
+.field label{display:block;font-weight:800;font-size:15px;margin-bottom:8px}
+.field select,.field input{width:100%;min-height:48px;font:inherit;padding:8px 16px;border:2px solid var(--c-text);border-radius:8px;background:var(--c-field);color:var(--c-text)}
+.field .hint{font-size:13px;color:var(--c-muted);margin-top:8px}
+.price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--c-text);padding-top:16px;margin-bottom:24px}
+.price-live .label{font-weight:800;font-size:14px;letter-spacing:.12em}
 .price-live .value{font-size:clamp(26px,3.6vw,36px);font-weight:900}
-button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:.12em;cursor:pointer}
+button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:.12em;cursor:pointer}
 button.submit.wa{background:var(--c-wa);color:var(--c-on-wa)}
 button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
-.error-panel,.confirm-panel{border:2px solid var(--c-text);border-radius:4px;padding:18px 20px;margin-bottom:20px;color:var(--c-dark)}
+.error-panel,.confirm-panel{border:2px solid var(--c-text);border-radius:16px;padding:16px 24px;margin-bottom:24px;color:var(--c-dark)}
 .error-panel{background:var(--panel-error-bg)}
 .error-panel h3,.confirm-panel h3{font-size:17px;margin-bottom:8px}
-.error-panel ul{margin:0;padding-left:20px}
+.error-panel ul{margin:0;padding-left:24px}
 .confirm-panel{background:var(--panel-confirm-bg)}
-.confirm-panel p{margin-bottom:6px}
+.confirm-panel p{margin-bottom:8px}
 .confirm-panel .demo-note,.error-panel .demo-note{color:var(--c-dark)}
-.demo-note{font-size:13px;color:var(--c-muted);margin-top:14px}
+.demo-note{font-size:13px;color:var(--c-muted);margin-top:16px}
 /* option grids (Fase 6B): service / barber / time-slot pickers */
-.opt-group{border:0;margin:0 0 20px;padding:0}
+.opt-group{border:0;margin:0 0 24px;padding:0}
 .opt-group legend{font-weight:800;font-size:15px;margin-bottom:8px;padding:0}
-.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 .opt-grid label{position:relative;display:block}
 .opt-grid input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
-.opt-card{display:flex;flex-direction:column;gap:2px;border:2px solid var(--c-text);border-radius:4px;padding:12px 14px;cursor:pointer;font-size:15px;background:var(--c-field);color:var(--c-text);min-height:48px}
+.opt-card{display:flex;flex-direction:column;gap:0px;border:2px solid var(--c-text);border-radius:16px;padding:16px 16px;cursor:pointer;font-size:15px;background:var(--c-field);color:var(--c-text);min-height:48px}
 .opt-card b{font-size:15px}
 .opt-card span{font-size:13px;color:var(--c-muted)}
 .opt-grid input:checked + .opt-card{border-color:var(--c-signal);box-shadow:0 0 0 2px var(--c-signal)}
@@ -422,19 +425,19 @@ button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .slots-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
 .slots-grid .opt-card{align-items:center;justify-content:center;text-align:center;font-weight:800}
 /* live summary + completeness meter (Fase 6B) */
-.summary{border:2px solid var(--c-text);border-radius:4px;padding:20px;margin-bottom:20px;background:var(--c-bg)}
-.summary h3{font-size:17px;font-weight:800;margin-bottom:12px}
+.summary{border:2px solid var(--c-text);border-radius:4px;padding:24px;margin-bottom:24px;background:var(--c-bg)}
+.summary h3{font-size:17px;font-weight:800;margin-bottom:16px}
 .summary .sum-row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--c-muted)}
-.summary .sum-row span{color:var(--c-muted);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.summary .sum-row span{color:var(--c-muted);font-size:14px;font-weight:700;letter-spacing:.12em}
 .summary .sum-row strong{text-align:right}
-.summary .sum-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0 4px}
+.summary .sum-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0 8px}
 .summary .sum-total strong{font-size:clamp(26px,3.6vw,34px);font-weight:900}
-.meter-wrap{margin-top:14px}
+.meter-wrap{margin-top:16px}
 .meter-label{font-size:13px;color:var(--c-muted)}
 .meter{height:8px;background:var(--c-muted);opacity:.35;border-radius:99px;margin-top:8px;overflow:hidden}
 .meter i{display:block;height:100%;width:100%;background:var(--c-signal);border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 .meter i.full{background:var(--c-wa)}
-.summary .sum-note{font-size:13px;color:var(--c-muted);margin-top:14px;line-height:1.6}
+.summary .sum-note{font-size:13px;color:var(--c-muted);margin-top:16px;line-height:1.6}
 /* Dark summary panel (sticky aside): these MUST come after the base
    .summary rules above — equal specificity, later wins — or the light
    muted/steel colours win on the dark panel (2.26:1). */
@@ -452,12 +455,12 @@ button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 /* footer */
 footer{background:var(--c-dark);color:var(--c-on-dark);padding:56px 0 32px}
 footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
-footer h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark);margin-bottom:12px}
+footer h3{font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark);margin-bottom:16px}
 footer p,footer li{font-size:15px;color:var(--c-on-dark)}
 footer ul{list-style:none;margin:0;padding:0}
-footer li{margin-bottom:6px}
-footer .credits{margin-top:40px;padding-top:20px;border-top:1px solid var(--c-surface);font-size:13px;color:var(--c-on-dark)}
-footer .credits .built-with{margin-top:12px}
+footer li{margin-bottom:8px}
+footer .credits{margin-top:40px;padding-top:24px;border-top:1px solid var(--c-surface);font-size:13px;color:var(--c-on-dark)}
+footer .credits .built-with{margin-top:16px}
 footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 
 /* responsive */
@@ -472,29 +475,32 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   .process-big{font-size:4.4rem}
 }
 @media (max-width:640px){
-  header.site .wrap{gap:12px}
-  header.site .cta{padding:12px 14px;font-size:13px}
+  header.site .wrap{gap:16px}
+  header.site .cta{padding:16px 16px;font-size:13px}
   .brand{font-size:18px}
   section{padding:56px 0}
   /* Fase 6C: the generic section padding (56px top) is dead space above the
      mobile photo band — the photo must sit directly under the header, or the
      hero CTA falls below the 844px fold (Pilot 1 v1: CTA top 894px). */
   .hero{padding-top:0}
+  /* Fase 16: header fixed — hero demo-led butuh clearance 56px di atas
+     wrap-nya (mobile section padding 56px tidak berlaku karena aturan
+     .hero{padding-top:0} di atas untuk photo band). */
+  .hero-framing-demo-led{padding-top:56px}
   .hero-photo{position:relative;width:100%;height:18vh}
   .hero-badge{bottom:48px}
   .hero-photo::after{background:linear-gradient(180deg,var(--grad-dark-0) 60%,var(--c-dark) 100%)}
-  .hero .wrap{padding-top:20px;padding-bottom:20px}
+  .hero .wrap{padding-top:24px;padding-bottom:24px}
   .hero h1{margin-top:8px}
   .hero-time{margin-top:8px}
-  .hero-sub{margin-top:6px}
+  .hero-sub{margin-top:8px}
   .hero-facts{margin-top:8px;font-size:14px;gap:8px 16px}
-  .hero-cta{margin-top:16px;gap:10px}
-  .hero-cta .cta{padding:8px 18px}
+  .hero-cta{margin-top:16px;gap:8px}
+  .hero-cta .cta{padding:8px 16px}
   /* Fase 12 scaffolds on mobile: narrative keeps text first (photo band
      below, shorter than desktop); proof-first keeps its compact hero. */
   .scaffold-narrative .hero-photo{height:26vh}
   .scaffold-proof-first .hero .wrap{padding-top:16px;padding-bottom:16px}
-  .strip{padding:4px 16px;font-size:12px}
   /* Fase 10: the mobile H1 follows the same type scale as desktop
      (type.scale.h1 — Open Props fluid-3 in v5), not a second hardcoded
      clamp. At 390px fluid-3 computes to 35.1px, the same value the old
@@ -502,7 +508,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
      600–640px, where the scale — not the breakpoint — decides. */
   .hero h1{font-size:clamp(2rem, 9vw, 3.5rem)}
   footer .cols{grid-template-columns:1fr}
-  form.booking{padding:20px}
+  form.booking{padding:24px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -524,7 +530,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 .hero-framing-text-led .hero-photo{position:relative;width:100%;height:32vh;margin:24px 0 0;overflow:hidden}
 .hero-framing-text-led .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-text-led .hero-photo::after{display:none}
-.hero-framing-interaction-led .hero-demo{margin-top:24px;border:2px solid var(--c-on-dark);border-radius:8px;padding:24px}
+.hero-framing-interaction-led .hero-demo{margin-top:24px;border:2px solid var(--c-on-dark);border-radius:12px;padding:24px}
 .hero-framing-monument-wordmark .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
 .hero-framing-monument-wordmark .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-monument-wordmark .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-20) 0%,var(--ink-50) 100%)}
@@ -536,8 +542,8 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 .hscroll-gallery .fig-num{font-weight:900;margin-right:8px}
 /* Fase 14 — ledgers (price / proof) */
 .ledger-group{padding-top:8px}
-.ledger-group h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 4px}
-.ledger-row{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--c-muted)}
+.ledger-group h3{font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 8px}
+.ledger-row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--c-muted)}
 .ledger-row .ledger-name{font-weight:800;font-size:17px}
 .ledger-row .ledger-desc{color:var(--c-muted);font-size:14px}
 .ledger-row .ledger-dots{flex:1;border-bottom:2px dotted var(--c-muted);min-width:24px}
@@ -565,26 +571,25 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
    (muted text on dark). They now live in the editorial-ledger branch of
    cssScaffold() (P7b), scoped .scaffold-editorial-ledger. What stays here
    is component CSS only: renderers that fire only when declared. */
-.head-numeral{font-size:clamp(56px,10vw,120px);font-weight:900;line-height:1;color:var(--c-signal);margin:0 0 8px}
 .hero-demo-frame{margin:32px 0 24px}
 .hero-demo-facade{position:relative;border:1px solid var(--c-muted);border-radius:12px;overflow:hidden;background:var(--c-surface)}
-.hero-demo-facade img{display:block;width:100%;height:auto}
-.hero-demo-load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--c-signal);color:var(--c-on-signal);font-weight:800;font-size:15px;padding:12px 20px;min-height:44px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .25s ease}
-.hero-demo-load:hover{transform:translateX(-50%) translateY(-2px)}
-.hero-demo-frame iframe{display:block;width:100%;height:70vh;border:1px solid var(--c-muted);border-radius:12px;background:var(--c-surface)}
-.hero-demo-fallback{margin-top:12px;font-size:14px}
+.hero-demo-facade img{display:block;width:100%;height:216px;object-fit:cover;object-position:top}
+.hero-demo-load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--c-signal);color:var(--c-on-signal);font-weight:800;font-size:15px;padding:16px 24px;min-height:44px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .25s ease}
+.hero-demo-frame iframe{display:block;width:100%;height:216px;border:1px solid var(--c-muted);border-radius:12px;background:var(--c-surface)}
+.hero-demo-fallback{margin-top:16px;font-size:16px}
 .hero-demo-fallback a{color:var(--c-on-dark);text-decoration:underline}
 .ledger-item{padding:16px 0;border-bottom:1px solid var(--c-muted)}
 .ledger-item .ledger-row{border-bottom:0;padding:0}
 .ledger-item .ledger-desc{color:var(--c-muted);font-size:15px;line-height:1.6;margin:8px 0 0;max-width:68ch}
-.hero-evidence{margin-top:16px;font-size:14px;color:var(--c-muted-on-dark)}
+.hero-evidence{margin-top:16px;font-size:16px;color:var(--c-muted-on-dark)}
 /* Kartu .quote/.case SELALU di atas field -> teksnya warna on-field
    (kontras terbaik terhadap field, dihitung themeFor). Dulu --c-dark
    hardcode — benar untuk tema terang (field putih) tapi salah untuk tema
    gelap (field gelap + teks gelap). */
 .quote,.case{color:var(--c-on-field)}
 @media (max-width:860px){
-  .hero-demo-frame iframe{height:60vh}
+  .hero-demo-frame iframe{height:152px}
+  .hero-demo-facade img{height:152px}
 }
 /* Layar sempit: baris ledger membungkus (nama di atas, harga di bawah). */
 @media (max-width:640px){
@@ -596,21 +601,47 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 /* CTA di bawah ledger butuh jarak >= pergeseran reveal (gsap.from y:24):
    tanpa jarak, harga di baris terakhir yang ter-wrap menabrak CTA saat
    halaman baru dimuat (sebelum scroll) — overlap 11px di 390px. */
-.ledger .btn{margin-top:28px}
+.ledger .btn{margin-top:32px}
+
+/* Fase 16: gap per-section (kontrak gapPx) — desktop/tablet */
+@media (min-width:641px){
+section#hero{padding:120px 0}
+section#bukti-angka{padding:144px 0}
+section#kenapa-ades{padding:120px 0}
+section#cara-kerja{padding:160px 0}
+section#testimoni{padding:128px 0}
+section#studi-kasus{padding:144px 0}
+section#layanan-harga{padding:160px 0}
+section#contoh-nyata{padding:120px 0}
+section#faq{padding:128px 0}
+section#jam-lokasi{padding:144px 0}
+section#siap-pesan{padding:160px 0}
+}
+
+/* Fase 16 (M12): hover hanya di perangkat hover-capable */
+@media (hover: hover) and (pointer: fine){
+nav.main a:hover{opacity:.75;text-decoration:underline}
+.btn:hover{transform:translateY(-2px)}
+.cta:hover{transform:translateY(-2px)}
+.ghost:hover{transform:translateY(-2px)}
+.svc:hover{transform:translateX(4px)}
+.figures figure:hover img{transform:scale(1.02)}
+.faq summary:hover{opacity:.75}
+.hero-demo-load:hover{transform:translateX(-50%) translateY(-2px)}
+}
 
 </style>
 </head>
 <body class="scaffold-editorial-ledger">
 <a class="skip-link" href="#utama">Lewati ke konten utama</a>
 <header class="site">
-  <div class="strip">Dibangun dengan ADES — brief → kontrak → build → QA</div>
   <div class="wrap">
-    <a class="brand" href="#utama">ADES</a>
+    <a class="brand" href="#utama" translate="no">ADES</a>
     <nav class="main" aria-label="Navigasi utama">
       <a href="#bukti-angka">Bukti Angka</a>
       <a href="#kenapa-ades">Kenapa ADES</a>
       <a href="#cara-kerja">Cara Kerja</a>
-      <a href="#layanan-harga">Layanan &amp; Harga</a>
+      <a href="#layanan-harga">Harga</a>
       <a href="#contoh-nyata">Contoh Nyata</a>
       <a href="#faq">FAQ</a>
       <a href="#siap-pesan">Siap Pesan?</a>
@@ -620,13 +651,17 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 </header>
 <main id="utama" tabindex="-1">
   <!-- HERO: demo-led — statement H1 + live product demo embedded -->
-  <section class="hero hero-framing-demo-led" aria-labelledby="hero-title">
+  <section class="hero hero-framing-demo-led" id="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <h1 id="hero-title">
         <span class="line">Jangan percaya kami.</span><br>
         <span class="line">Percaya angkanya.</span>
       </h1>
-      <p class="hero-sub">Satu halaman. Dibangun dari brief → kontrak → build → QA. Lihat buktinya di bawah — demo hidup, bukan tangkapan layar.</p>
+      <p class="hero-sub">Jasa pembuatan landing page 1 halaman. Validator 467/467 atas build v5. Konsultasi via WhatsApp.</p>
+      <div class="hero-cta">
+        <a class="cta btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
+        <a class="ghost" href="#bukti-angka">Lihat angka QA</a>
+      </div>
       <div class="hero-demo-frame">
         <div class="hero-demo-facade" data-demo-url="https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/">
           <img src="assets/roda-pagi-desktop.png" alt="Roda Pagi desktop screenshot, 1440x900 — tangkapan layar situs contoh internal ADES yang live di GitHub Pages; dipakai sebagai poster facade demo hidup di hero. Bukan situs klien, bukan stok foto." width="1440" height="900" fetchpriority="high">
@@ -635,65 +670,30 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
         <p class="hero-demo-fallback"><a href="https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/" target="_blank" rel="noopener">Buka Roda Pagi di tab baru</a></p>
       </div>
       <script>(function(){var f=document.querySelector('.hero-demo-facade');if(!f)return;var b=f.querySelector('.hero-demo-load');if(!b)return;b.addEventListener('click',function(){var u=f.getAttribute('data-demo-url');if(!u)return;var fr=document.createElement('iframe');fr.src=u;fr.title='Demo hidup';fr.setAttribute('loading','lazy');fr.setAttribute('sandbox','allow-scripts allow-same-origin');f.replaceWith(fr);});})();</script>
-      <p class="hero-evidence">Paket starter Rp1.500.000 · Roda Pagi live — contoh nyata, bisa dibuka · Konsultasi 24 jam via WhatsApp</p>
-      <div class="hero-cta">
-        <a class="cta btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
-        <a class="ghost" href="#bukti-angka">Lihat angka QA</a>
-      </div>
+      <p class="hero-evidence">Demo hidup Roda Pagi, contoh internal ADES yang live. Buka dan scroll di dalamnya.</p>
     </div>
   </section>
 
   <!-- BUKTI ANGKA: proof ledger -->
   <section class="ledger" id="bukti-angka" aria-labelledby="bukti-angka-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="head-numeral" aria-hidden="true">01</p>
+      <div class="section-head">
         <h2 id="bukti-angka-title">Angka yang bisa dicek.</h2>
       </div>
-          <div class="ledger-row reveal">
+          <div class="ledger-row">
             <span class="ledger-name">Rp1.500.000</span>
             <span class="ledger-dots" aria-hidden="true"></span>
-            <span class="ledger-price">Paket Starter final (brief + kontrak v6).</span>
+            <span class="ledger-price">Harga tetap Paket Starter.</span>
           </div>
-          <div class="ledger-row reveal">
+          <div class="ledger-row">
             <span class="ledger-name">467/467</span>
             <span class="ledger-dots" aria-hidden="true"></span>
-            <span class="ledger-price">Validator repo atas build Pilot 1 v5, 12 Des 2026 (laporan Fase 10).</span>
+            <span class="ledger-price">Validator repo atas build v5.</span>
           </div>
-          <div class="ledger-row reveal">
-            <span class="ledger-name">223/223</span>
-            <span class="ledger-dots" aria-hidden="true"></span>
-            <span class="ledger-price">ades build --validate atas Pilot 1 v5, 12 Des 2026 (laporan Fase 10).</span>
-          </div>
-          <div class="ledger-row reveal">
+          <div class="ledger-row">
             <span class="ledger-name">LCP 256 ms</span>
             <span class="ledger-dots" aria-hidden="true"></span>
-            <span class="ledger-price">web-vitals atas build v5, Fase 10.</span>
-          </div>
-          <div class="ledger-row reveal">
-            <span class="ledger-name">CLS 0</span>
-            <span class="ledger-dots" aria-hidden="true"></span>
-            <span class="ledger-price">web-vitals atas build v5, Fase 10.</span>
-          </div>
-          <div class="ledger-row reveal">
-            <span class="ledger-name">INP 48 ms</span>
-            <span class="ledger-dots" aria-hidden="true"></span>
-            <span class="ledger-price">web-vitals atas build v5, Fase 10.</span>
-          </div>
-          <div class="ledger-row reveal">
-            <span class="ledger-name">24 jam</span>
-            <span class="ledger-dots" aria-hidden="true"></span>
-            <span class="ledger-price">Keputusan user 11 Des 2026: konsultasi 24 jam.</span>
-          </div>
-          <div class="ledger-row reveal">
-            <span class="ledger-name">2 revisi</span>
-            <span class="ledger-dots" aria-hidden="true"></span>
-            <span class="ledger-price">Paket Starter final (brief + kontrak v6).</span>
-          </div>
-          <div class="ledger-row reveal">
-            <span class="ledger-name">7–14 hari kerja</span>
-            <span class="ledger-dots" aria-hidden="true"></span>
-            <span class="ledger-price">Paket Starter final (brief + kontrak v6).</span>
+            <span class="ledger-price">CLS 0, INP 48 ms (web-vitals build v5).</span>
           </div>
     </div>
   </section>
@@ -701,32 +701,32 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- KENAPA ADES: ledger -->
   <section class="ledger" id="kenapa-ades" aria-labelledby="kenapa-ades-title">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <h2 id="kenapa-ades-title">Kenapa bukan template.</h2>
       </div>
-          <div class="ledger-item reveal">
+          <div class="ledger-item">
             <div class="ledger-row">
-              <span class="ledger-name">Harga tetap, tanpa kejutan</span><span class="ledger-dots" aria-hidden="true"></span><span class="ledger-price">Rp1.500.000 — harga tetap Paket Starter</span>
+              <span class="ledger-name">Harga tetap, tanpa kejutan</span>
             </div>
-            <p class="ledger-desc">Satu harga tetap untuk satu landing page. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan — tidak ada biaya diam-diam.</p>
+            <p class="ledger-desc">1 harga tetap untuk 1 landing page. Tambahan apa pun kamu tahu dulu.</p>
           </div>
-          <div class="ledger-item reveal">
+          <div class="ledger-item">
             <div class="ledger-row">
-              <span class="ledger-name">Bukti dulu, janji belakangan</span><span class="ledger-dots" aria-hidden="true"></span><span class="ledger-price">467/467 validator · 223/223 struktural (build v5)</span>
+              <span class="ledger-name">Bukti dulu, janji belakangan</span>
             </div>
-            <p class="ledger-desc">Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bisa dibuka, diklik, dan dicek sekarang, bukan janji di brosur.</p>
+            <p class="ledger-desc">Roda Pagi dibangun dengan ADES dan live. Bisa dibuka dan dicek sekarang.</p>
           </div>
-          <div class="ledger-item reveal">
+          <div class="ledger-item">
             <div class="ledger-row">
-              <span class="ledger-name">Kontrak dulu, baru build</span><span class="ledger-dots" aria-hidden="true"></span><span class="ledger-price">2 revisi termasuk · 7–14 hari kerja</span>
+              <span class="ledger-name">Kontrak dulu, baru build</span>
             </div>
-            <p class="ledger-desc">Brief diubah jadi kontrak desain yang kamu setujui dulu. Harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.</p>
+            <p class="ledger-desc">Brief jadi kontrak desain yang kamu setujui dulu, sebelum ada yang di-build.</p>
           </div>
-          <div class="ledger-item reveal">
+          <div class="ledger-item">
             <div class="ledger-row">
-              <span class="ledger-name">Konsultasi 24 jam</span><span class="ledger-dots" aria-hidden="true"></span><span class="ledger-price">24 jam · setiap hari · via WhatsApp</span>
+              <span class="ledger-name">Konsultasi 24 jam</span>
             </div>
-            <p class="ledger-desc">Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, setiap hari, tanpa hari tutup.</p>
+            <p class="ledger-desc">Tanya harga, proses, dan revisi lewat WhatsApp setiap hari.</p>
           </div>
     </div>
   </section>
@@ -734,25 +734,24 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- CARA KERJA: horizontal process ledger -->
   <section class="process" id="cara-kerja" aria-labelledby="cara-kerja-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="head-numeral" aria-hidden="true">02</p>
-        <h2 id="cara-kerja-title">Tiga langkah, tanpa kejutan.</h2>
+      <div class="section-head">
+        <h2 id="cara-kerja-title">3 langkah.</h2>
       </div>
       <ol class="process-ledger" tabindex="0" aria-label="Cara kerja — geser horizontal untuk melihat semua langkah">
-          <li class="pstep reveal">
+          <li class="pstep">
             <div class="pstep-num">01</div>
             <h3>Ceritakan bisnismu</h3>
-            <p>Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman. Semua fakta dicatat apa adanya — tidak ada yang dikarang.</p>
+            <p>Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman.</p>
           </li>
-          <li class="pstep reveal">
+          <li class="pstep">
             <div class="pstep-num">02</div>
             <h3>Setujui kontraknya</h3>
-            <p>Brief diubah jadi kontrak desain yang kamu setujui dulu — harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.</p>
+            <p>Brief jadi kontrak desain, disetujui dulu sebelum di-build.</p>
           </li>
-          <li class="pstep reveal">
+          <li class="pstep">
             <div class="pstep-num">03</div>
             <h3>Build, QA, lalu live</h3>
-            <p>Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deploy. Bukti QA diserahkan bersama halamannya.</p>
+            <p>Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu live.</p>
           </li>
       </ol>
     </div>
@@ -764,20 +763,22 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
         <h2 id="testimoni-title" class="visually-hidden">Kata mereka — contoh.</h2>
       <p class="example-note">Testimoni di bawah ini adalah contoh ilustrasi &mdash; bukan kata-kata klien nyata.</p>
       <div class="quotes">
-        <figure class="quote reveal">
-          <blockquote>&ldquo;Halaman saya akhirnya menjelaskan sendiri kenapa orang harus mampir — saya cuma kirim linknya, sisanya halaman yang bicara.&rdquo;</blockquote>
-          <figcaption><b>Rani Wijaya</b> &middot; Owner, Kopi Langit <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span>
-          <span class="outcome">Reservasi WhatsApp naik 2,3× dalam tiga minggu.</span></figcaption>
+        <figure class="quote">
+          <blockquote>&ldquo;Halaman saya menjelaskan kenapa orang harus mampir. Saya kirim linknya.&rdquo;</blockquote>
+          <figcaption><b>Rani Wijaya</b> &mdash; Owner, Kopi Langit <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span></figcaption>
+          <p class="outcome">Reservasi WhatsApp naik 2,3× dalam 3 minggu.</p>
+          <p class="context">Warung kopi, Yogyakarta.</p>
         </figure>
-        <figure class="quote reveal">
-          <blockquote>&ldquo;Klien tidak lagi tanya harga di chat — mereka sudah baca semuanya di halaman, lalu langsung booking.&rdquo;</blockquote>
-          <figcaption><b>Bimo Prasetyo</b> &middot; Founder, Studio Foto Cahaya <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span>
-          <span class="outcome">42 booking dari halaman dalam bulan pertama.</span></figcaption>
+        <figure class="quote">
+          <blockquote>&ldquo;Klien tidak lagi tanya harga di chat. Mereka baca halaman, lalu langsung booking.&rdquo;</blockquote>
+          <figcaption><b>Bimo Prasetyo</b> &mdash; Founder, Studio Foto Cahaya <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span></figcaption>
+          <p class="outcome">42 booking dari halaman dalam bulan pertama.</p>
         </figure>
-        <figure class="quote reveal">
-          <blockquote>&ldquo;Saya kira landing page itu buat perusahaan besar. Ternyata toko bunga saya pun punya halaman yang terlihat serius.&rdquo;</blockquote>
-          <figcaption><b>Sinta Maharani</b> &middot; Owner, Toko Bunga Mekar <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span>
-          <span class="outcome">Pesanan online naik 38% dalam dua bulan.</span></figcaption>
+        <figure class="quote">
+          <blockquote>&ldquo;Saya kira landing page itu buat perusahaan besar. Ternyata toko bunga saya pun punya halaman serius.&rdquo;</blockquote>
+          <figcaption><b>Sinta Maharani</b> &mdash; Owner, Toko Bunga Mekar <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span></figcaption>
+          <p class="outcome">Pesanan online naik 38% dalam 2 bulan.</p>
+          <p class="rating">5/5</p>
         </figure>
       </div>
     </div>
@@ -786,31 +787,37 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- STUDI KASUS: case studies -->
   <section class="case-studies" id="studi-kasus" aria-labelledby="studi-kasus-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="studi-kasus-title">Tiga contoh, tiga angka.</h2>
+      <div class="section-head">
+        <h2 id="studi-kasus-title">3 contoh, 3 angka.</h2>
       </div>
       <p class="example-note">Studi kasus di bawah ini adalah contoh ilustrasi &mdash; bukan hasil klien nyata.</p>
       <hr class="divider" aria-hidden="true">
       <div class="cases">
-        <article class="case reveal">
+        <article class="case">
           <h3>Kopi Langit</h3>
           <p class="case-kind">Landing page warung kopi, Yogyakarta</p>
-          <p>Brief → kontrak → live 9 hari kerja. Satu halaman: menu, jam buka, tombol WhatsApp.</p>
-          <p class="case-result">Reservasi WhatsApp 2,3× dalam tiga minggu.</p>
+          <p>Brief, kontrak, lalu live 9 hari kerja. Menu, jam buka, tombol WhatsApp.</p>
+          
+          <p class="case-result">Reservasi WhatsApp 2,3× dalam 3 minggu.</p>
+          <blockquote class="case-quote">&ldquo;Halaman saya menjelaskan kenapa orang harus mampir.&rdquo;</blockquote>
           <p><span class="example-badge">Studi kasus contoh &mdash; ilustrasi, bukan klien nyata</span></p>
         </article>
-        <article class="case reveal">
+        <article class="case">
           <h3>Studio Foto Cahaya</h3>
           <p class="case-kind">Landing page studio foto, Surabaya</p>
-          <p>Brief → kontrak → live 11 hari kerja. Satu halaman: paket foto, contoh hasil, tombol booking.</p>
+          <p>Brief, kontrak, lalu live 11 hari kerja. Paket foto, contoh hasil, tombol booking.</p>
+          
           <p class="case-result">42 booking dari halaman dalam bulan pertama.</p>
+          
           <p><span class="example-badge">Studi kasus contoh &mdash; ilustrasi, bukan klien nyata</span></p>
         </article>
-        <article class="case reveal">
+        <article class="case">
           <h3>Toko Bunga Mekar</h3>
           <p class="case-kind">Landing page toko bunga, Sidoarjo</p>
-          <p>Brief → kontrak → live 8 hari kerja. Satu halaman: katalog bunga, harga per buket, tombol WhatsApp.</p>
-          <p class="case-result">Pesanan online naik 38% dalam dua bulan.</p>
+          <p>1 halaman: katalog bunga, harga per buket, tombol WhatsApp.</p>
+          <p class="case-timeline">Brief, kontrak, lalu live 8 hari kerja.</p>
+          <p class="case-result">Pesanan online naik 38% dalam 2 bulan.</p>
+          
           <p><span class="example-badge">Studi kasus contoh &mdash; ilustrasi, bukan klien nyata</span></p>
         </article>
       </div>
@@ -820,14 +827,13 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- LAYANAN & HARGA: price ledger by system -->
   <section class="ledger" id="layanan-harga" aria-labelledby="layanan-harga-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="head-numeral" aria-hidden="true">03</p>
-        <h2 id="layanan-harga-title">Satu paket. Harga tetap.</h2>
+      <div class="section-head">
+        <h2 id="layanan-harga-title">1 paket, harga tetap.</h2>
       </div>
       <div class="ledger-group">
         <h3>Paket</h3>
-          <div class="ledger-row reveal">
-            <span class="ledger-name">Paket Starter — Landing page satu halaman</span><span class="ledger-desc">Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja. Konsultasi gratis 24 jam; kontrak disetujui dulu, baru di-build. Angka yang bisa dicek sebelum pesan: validator 467/467 · LCP 256 ms · CLS 0. Bukti sebelum pesan: buka Roda Pagi yang live + angka QA di atas — dicek dulu, baru chat.</span>
+          <div class="ledger-row">
+            <span class="ledger-name">Paket Starter — Landing page 1 halaman</span><span class="ledger-desc">1 landing page statis untuk 1 bisnis, 1 audiens, 1 tujuan konversi. Brief, kontrak, build, QA, deploy. Termasuk 2 revisi, selesai 7–14 hari kerja.</span>
             <span class="ledger-dots" aria-hidden="true"></span>
             <span class="ledger-price">Rp1.500.000</span>
           </div>
@@ -836,24 +842,30 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </div>
   </section>
 
-  <!-- CONTOH NYATA: horizontal-scroll gallery — scroll-snap, numbered captions -->
+  <!-- CONTOH NYATA: proof gallery — PhotoSwipe lightbox + Flowbite device mockups -->
   <section class="workshop" id="contoh-nyata" aria-labelledby="contoh-nyata-title">
     <div class="wrap">
         <h2 id="contoh-nyata-title" class="visually-hidden">Buktinya, bukan janjinya.</h2>
       <hr class="divider" aria-hidden="true">
-      <p>Roda Pagi dibangun dengan ADES, live di GitHub Pages — satu contoh internal, bukan portofolio, bukan klien.</p>
-      <div class="hscroll-gallery" tabindex="0" role="region" aria-label="Galeri contoh — geser horizontal untuk melihat semua gambar">
+      <p>Roda Pagi dibangun dengan ADES dan live. 1 contoh internal, bukan portofolio.</p>
+      <div class="figures">
         <figure class="reveal">
-          <img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900" loading="lazy">
-          <figcaption><span class="fig-num">01</span> Foto: Roda Pagi di desktop — contoh internal, live.</figcaption>
+          <a class="pswp-link" href="assets/roda-pagi-desktop.png" data-pswp-width="1440" data-pswp-height="900" aria-label="Buka ukuran penuh: Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000">
+            <span class="mockup mockup-laptop"><span class="mockup-screen"><img src="assets/roda-pagi-desktop.png" alt="Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000" width="1440" height="900" loading="lazy"></span></span><span class="mockup-base" aria-hidden="true"><span class="mockup-notch"></span></span>
+          </a>
+          <figcaption>Roda Pagi di desktop, contoh internal, live.</figcaption>
         </figure>
-        <figure class="reveal">
-          <img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844" loading="lazy">
-          <figcaption><span class="fig-num">02</span> Foto: Roda Pagi di HP — contoh internal, live.</figcaption>
+        <figure>
+          <a class="pswp-link" href="assets/roda-pagi-mobile.png" data-pswp-width="390" data-pswp-height="844" aria-label="Buka ukuran penuh: Roda Pagi di HP: foto di atas, panel gelap di bawah">
+            <span class="mockup mockup-phone"><span class="mockup-notch" aria-hidden="true"></span><span class="mockup-btn left1" aria-hidden="true"></span><span class="mockup-btn left2" aria-hidden="true"></span><span class="mockup-btn right" aria-hidden="true"></span><span class="mockup-screen"><img src="assets/roda-pagi-mobile.png" alt="Roda Pagi di HP: foto di atas, panel gelap di bawah" width="390" height="844" loading="lazy"></span></span>
+          </a>
+          <figcaption>Roda Pagi di HP, contoh internal, live.</figcaption>
         </figure>
-        <figure class="reveal">
-          <img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900" loading="lazy">
-          <figcaption><span class="fig-num">03</span> Foto: Papan harga Roda Pagi.</figcaption>
+        <figure>
+          <a class="pswp-link" href="assets/roda-pagi-harga.png" data-pswp-width="1440" data-pswp-height="900" aria-label="Buka ukuran penuh: Papan harga Roda Pagi: Tune-up dasar Rp150.000">
+            <span class="mockup mockup-laptop"><span class="mockup-screen"><img src="assets/roda-pagi-harga.png" alt="Papan harga Roda Pagi: Tune-up dasar Rp150.000" width="1440" height="900" loading="lazy"></span></span><span class="mockup-base" aria-hidden="true"><span class="mockup-notch"></span></span>
+          </a>
+          <figcaption>Papan harga Roda Pagi.</figcaption>
         </figure>
       </div>
     </div>
@@ -862,33 +874,33 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- FAQ: FAQ accordion -->
   <section class="faq-section" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="faq-title">Yang biasanya ditanyakan.</h2>
+      <div class="section-head">
+        <h2 id="faq-title">Yang ditanyakan.</h2>
       </div>
       <div class="faq">
-        <details>
+        <details id="faq-1">
           <summary>Apa itu ADES?</summary>
-          <p>ADES adalah sistem pembuat landing page satu halaman: brief diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 sebelum diserahkan.</p>
+          <p>ADES adalah sistem pembuat landing page 1 halaman: brief jadi kontrak desain, lalu di-build dan dicek QA gate v2.7 sebelum diserahkan.</p>
         </details>
-        <details>
+        <details id="faq-2">
           <summary>Berapa harganya?</summary>
-          <p>Paket starter Rp1.500.000 untuk satu landing page. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.</p>
+          <p>Paket starter Rp1.500.000 untuk 1 landing page. Termasuk 2 revisi, selesai 7–14 hari kerja.</p>
         </details>
-        <details>
+        <details id="faq-3">
           <summary>Bagaimana cara memesan?</summary>
-          <p>Chat WhatsApp ke +62 812-4602-7946. Ceritakan bisnismu, lalu brief diubah jadi kontrak desain yang kamu setujui dulu sebelum di-build.</p>
+          <p>Chat WhatsApp ke +62 812-4602-7946. Ceritakan bisnismu, lalu brief jadi kontrak yang kamu setujui dulu.</p>
         </details>
-        <details>
+        <details id="faq-4">
           <summary>Kapan bisa konsultasi?</summary>
-          <p>Konsultasi 24 jam via WhatsApp. Layanan ini online — brief, revisi, dan serah terima lewat chat.</p>
+          <p>Konsultasi 24 jam via WhatsApp. Brief, revisi, dan serah terima lewat chat.</p>
         </details>
-        <details>
+        <details id="faq-5">
           <summary>Apakah ada garansi uang kembali?</summary>
-          <p>Tidak ada garansi uang kembali. Yang ada: konsultasi gratis 24 jam, kontrak disetujui dulu, dan 2 revisi termasuk.</p>
+          <p>Tidak ada garansi uang kembali. Yang ada: konsultasi gratis, kontrak disetujui dulu, dan 2 revisi.</p>
         </details>
-        <details>
+        <details id="faq-6">
           <summary>Apakah testimoni dan studi kasus di halaman ini nyata?</summary>
-          <p>Tidak. Keduanya contoh ilustrasi — masing-masing berlabel 'Contoh'. Bukti nyatanya: Roda Pagi yang live dan angka validator 467/467.</p>
+          <p>Tidak. Keduanya contoh ilustrasi berlabel 'Contoh'. Bukti nyatanya: Roda Pagi yang live dan validator 467/467.</p>
         </details>
       </div>
       <p class="faq-cta"><a class="btn" href="https://wa.me/6281246027946" target="_blank" rel="noopener">Tanya lewat WhatsApp</a></p>
@@ -898,7 +910,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- JAM & LOKASI: hours as a statement -->
   <section class="hours-statement" id="jam-lokasi" aria-labelledby="jam-lokasi-title">
     <div class="wrap">
-        <h2 id="jam-lokasi-title" class="visually-hidden">Konsultasi 24 jam, setiap hari.</h2>
+        <h2 id="jam-lokasi-title" class="visually-hidden">Konsultasi 24 jam.</h2>
       <p class="big-statement">Senin – Minggu 24 jam — konsultasi via WhatsApp</p>
       <p class="address">Online — seluruh Indonesia</p>
       <a class="btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
@@ -908,11 +920,11 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- SIAP PESAN?: closing CTA band -->
   <section class="cta-band on-dark" id="siap-pesan" aria-labelledby="siap-pesan-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="siap-pesan-title">Ceritakan. Setujui. Live.</h2>
+      <div class="section-head">
+        <h2 id="siap-pesan-title">Ceritakan, setujui, lalu live.</h2>
       </div>
-      <p class="tagline">Ceritakan bisnismu → setujui kontraknya → live dalam 7–14 hari kerja. Bukti dulu: Roda Pagi live + validator 467/467 + LCP 256 ms. Chat WhatsApp — kontrak disetujui dulu, baru di-build.</p>
-      <div class="cta-row reveal">
+      <p class="tagline">Ceritakan bisnismu, setujui kontraknya, lalu live. Kontrak disetujui dulu.</p>
+      <div class="cta-row">
         <a class="cta btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
         <a class="ghost" href="#contoh-nyata">Lihat contohnya</a>
       </div>
@@ -923,27 +935,27 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     <div class="wrap">
       <div class="cols">
       <div>
-        <h3>ADES</h3>
-        <p>ADES — jasa pembuatan landing page satu halaman, dibangun dari brief → kontrak → build → QA. Chat WhatsApp +62 812-4602-7946.</p>
+        <h3 translate="no">ADES</h3>
+        <p>ADES, jasa pembuatan landing page 1 halaman. Chat WhatsApp +62 812-4602-7946.</p>
       </div>
       <div>
         <h3>Konsultasi</h3>
         <ul>
-          <li>Setiap hari: 24 jam via WhatsApp</li>
+          <li>Setiap hari via WhatsApp</li>
           <li>Tidak ada hari tutup</li>
         </ul>
       </div>
       <div>
         <h3>Layanan</h3>
         <ul>
-          <li>Paket Starter — Landing page satu halaman — Rp1.500.000</li>
+          <li>Paket Starter, 1 landing page</li>
           <li>Tier business belum dijual.</li>
         </ul>
       </div>
       </div>
       <div class="credits">
-        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai empat belas pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, dan web-vitals. HyperUI/Flowbite/Open Props dipakai sebagai pola yang diterjemahkan ke CSS vanilla (bukan runtime); web-vitals + Playwright hanya jalan saat QA, bukan di halaman. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Belum ada testimoni klien — ADES belum punya klien berbayar; yang ada contoh internal Roda Pagi dan angka QA di atas. Gambar hero: tangkapan layar Roda Pagi (contoh internal ADES yang live), bukan foto stok dan bukan foto ADES.</p>
-        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — Motion halaman ini — GSAP 3.12.5 dari file vendor lokal: scroll reveals (34 elemen .reveal). Tanpa pin, tanpa scrub parallax di v9.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 dari file vendor lokal: memicu scroll reveals via GSAP ticker; sinkron dengan Lenis. Tanpa pin di v9.; Lenis (MIT) — Lenis 1.1.18 (vendored) — smooth scroll seluruh halaman, di-wire ke GSAP ticker; mati di touch + reduced motion.; Google Fonts (OFL-1.1 (per font family)) — Tipografi halaman ini — Space Grotesk (display, OFL-1.1) + Inter (body, OFL-1.1) via Google Fonts CDN, dengan fallback system-ui.; Open Props (MIT) — Skala tipografi halaman ini — token fluid Open Props (H1 fluid-3, H2 fluid-2) disalin ke type.scale kontrak.; Playwright (Apache-2.0) — QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, ukur hero mobile 390px, dan screenshot v9.; web-vitals (Apache-2.0) — QA performa halaman ini — LCP/CLS/INP build nyata diukur dengan web-vitals saat QA; bukan runtime halaman..</p>
+        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7). Runtime, pola, dan QA: lihat baris Dibangun dengan di bawah. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Belum ada testimoni klien: ADES belum punya klien berbayar. Yang ada contoh internal Roda Pagi dan angka QA di atas. Gambar hero: tangkapan layar Roda Pagi, bukan foto stok.</p>
+        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — GSAP 3.12.5 lokal: 1 reveal galeri + hero load-in 550ms.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 lokal: memicu 1 reveal galeri.; Lenis (MIT) — Lenis 1.1.18 lokal: smooth scroll, mati di touch + reduced motion.; Google Fonts (OFL-1.1 (per font family)) — Google Fonts: Space Grotesk + Inter (OFL-1.1), fallback system-ui.; Open Props (MIT) — Open Props: token fluid H1/H2 disalin ke kontrak.; PhotoSwipe (MIT) — PhotoSwipe 5.4.4 lokal: lightbox galeri Contoh Nyata.; Playwright (Apache-2.0) — Playwright: QA rendered (klik, overflow, screenshot).; web-vitals (Apache-2.0) — web-vitals: LCP/CLS/INP build nyata saat QA..</p>
       </div>
     </div>
   </footer>
@@ -989,7 +1001,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 
 
   /* Hero load-in (declared: motion.heroIntro). */
-  gsap.from(".hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta",
+  gsap.from(".hero h1, .hero-sub, .hero-cta",
     { y: 18, opacity: 0, duration: 0.55, stagger: 0.02, ease: 'power3.out', clearProps: 'all' });
 
 
@@ -1030,6 +1042,59 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 })();
 </script>
 
-
+<script type="module">
+(function () {
+  "use strict";
+  window.__adesGallery = { ready: false, reason: null };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    import("./vendor/photoswipe-lightbox.esm.min.js").then(function (mod) {
+      var PhotoSwipeLightbox = mod.default;
+      var lightbox = new PhotoSwipeLightbox({
+        gallery: ".workshop .figures",
+        children: "a.pswp-link",
+        pswpModule: function () { return import("./vendor/photoswipe.esm.min.js"); },
+        showHideAnimationType: reduced ? "none" : "zoom",
+        zoom: !reduced
+      });
+      lightbox.init();
+      window.__adesGallery.ready = true;
+    }).catch(function (err) {
+      window.__adesGallery.reason = "lightbox import failed: " + (err && err.message);
+    });
+  }
+  var gallery = document.querySelector(".workshop .figures");
+  if (!gallery) { window.__adesGallery.reason = "no gallery on page"; return; }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
+    }, { rootMargin: "600px" });
+    io.observe(gallery);
+  } else {
+    start();
+  }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  function openFromHash() {
+    var id = (location.hash || '').replace(/^#/, '');
+    if (!id || id.indexOf('faq-') !== 0) return;
+    var d = document.getElementById(id);
+    if (d && d.tagName === 'DETAILS') d.open = true;
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+  document.querySelectorAll('details[id^="faq-"]').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open && history.replaceState) history.replaceState(null, '', '#' + d.id);
+    });
+  });
+})();
+</script>
 </body>
 </html>

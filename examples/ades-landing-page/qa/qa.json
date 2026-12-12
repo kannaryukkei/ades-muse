@@ -1,6 +1,6 @@
 {
   "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
-  "date": "2026-12-12T11:14:46.519Z",
+  "date": "2026-12-12T13:18:54.345Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -11,96 +11,102 @@
         {
           "element": "li",
           "text": "03 Build, QA, lalu live Kontrak di-build jadi halaman, dicek QA ",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "div",
           "text": "03",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "h3",
           "text": "Build, QA, lalu live",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "p",
-          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deplo",
-          "right": 908,
+          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu live.",
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
-          "element": "figure",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 894,
-          "scrollWidth": 275,
-          "clientWidth": 275
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 894,
-          "scrollWidth": 275,
-          "clientWidth": 275
-        },
-        {
-          "element": "figcaption",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 894,
-          "scrollWidth": 275,
-          "clientWidth": 275
-        },
-        {
-          "element": "span",
-          "text": "03",
-          "right": 635,
-          "scrollWidth": 0,
-          "clientWidth": 0
-        },
-        {
           "element": "li",
-          "text": "02 Setujui kontraknya Brief diubah jadi kontrak desain yang kamu",
-          "right": 604,
+          "text": "02 Setujui kontraknya Brief jadi kontrak desain, disetujui dulu ",
+          "right": 608,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "div",
           "text": "02",
-          "right": 604,
+          "right": 608,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "h3",
           "text": "Setujui kontraknya",
-          "right": 604,
+          "right": 608,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "p",
-          "text": "Brief diubah jadi kontrak desain yang kamu setujui dulu — harga,",
-          "right": 604,
+          "text": "Brief jadi kontrak desain, disetujui dulu sebelum di-build.",
+          "right": 608,
           "scrollWidth": 280,
           "clientWidth": 280
+        },
+        {
+          "element": "ol",
+          "text": "01 Ceritakan bisnismu Ceritakan bisnismu: layanan, harga, jam, d",
+          "right": 296,
+          "scrollWidth": 888,
+          "clientWidth": 272
+        },
+        {
+          "element": "div",
+          "text": "Kopi Langit Landing page warung kopi, Yogyakarta Brief, kontrak,",
+          "right": 296,
+          "scrollWidth": 280,
+          "clientWidth": 272
+        },
+        {
+          "element": "div",
+          "text": "PESAN PAKET STARTER LIHAT CONTOHNYA",
+          "right": 296,
+          "scrollWidth": 276,
+          "clientWidth": 272
+        },
+        {
+          "element": "span",
+          "text": "",
+          "right": 290,
+          "scrollWidth": 248,
+          "clientWidth": 232
         }
       ],
       "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
       ]
     },
     "360": {
@@ -109,98 +115,104 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "figure",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 997,
-          "scrollWidth": 310,
-          "clientWidth": 310
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 997,
-          "scrollWidth": 310,
-          "clientWidth": 310
-        },
-        {
-          "element": "figcaption",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 997,
-          "scrollWidth": 310,
-          "clientWidth": 310
-        },
-        {
           "element": "li",
           "text": "03 Build, QA, lalu live Kontrak di-build jadi halaman, dicek QA ",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "div",
           "text": "03",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "h3",
           "text": "Build, QA, lalu live",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "p",
-          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deplo",
-          "right": 908,
+          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu live.",
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
-        },
-        {
-          "element": "span",
-          "text": "03",
-          "right": 704,
-          "scrollWidth": 0,
-          "clientWidth": 0
-        },
-        {
-          "element": "figure",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 663,
-          "scrollWidth": 310,
-          "clientWidth": 310
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 663,
-          "scrollWidth": 310,
-          "clientWidth": 310
-        },
-        {
-          "element": "figcaption",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 663,
-          "scrollWidth": 310,
-          "clientWidth": 310
         },
         {
           "element": "li",
-          "text": "02 Setujui kontraknya Brief diubah jadi kontrak desain yang kamu",
-          "right": 604,
+          "text": "02 Setujui kontraknya Brief jadi kontrak desain, disetujui dulu ",
+          "right": 608,
           "scrollWidth": 280,
           "clientWidth": 280
+        },
+        {
+          "element": "div",
+          "text": "02",
+          "right": 608,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "h3",
+          "text": "Setujui kontraknya",
+          "right": 608,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "p",
+          "text": "Brief jadi kontrak desain, disetujui dulu sebelum di-build.",
+          "right": 608,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "ol",
+          "text": "01 Ceritakan bisnismu Ceritakan bisnismu: layanan, harga, jam, d",
+          "right": 336,
+          "scrollWidth": 888,
+          "clientWidth": 312
+        },
+        {
+          "element": "span",
+          "text": "",
+          "right": 310,
+          "scrollWidth": 248,
+          "clientWidth": 232
+        },
+        {
+          "element": "h2#testimoni-title",
+          "text": "Kata mereka — contoh.",
+          "right": 24,
+          "scrollWidth": 287,
+          "clientWidth": 1
+        },
+        {
+          "element": "h2#contoh-nyata-title",
+          "text": "Buktinya, bukan janjinya.",
+          "right": 24,
+          "scrollWidth": 303,
+          "clientWidth": 1
         }
       ],
       "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
       ]
     },
     "390": {
@@ -209,98 +221,104 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "figure",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 1074,
-          "scrollWidth": 335,
-          "clientWidth": 335
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 1074,
-          "scrollWidth": 335,
-          "clientWidth": 335
-        },
-        {
-          "element": "figcaption",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 1074,
-          "scrollWidth": 335,
-          "clientWidth": 335
-        },
-        {
           "element": "li",
           "text": "03 Build, QA, lalu live Kontrak di-build jadi halaman, dicek QA ",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "div",
           "text": "03",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "h3",
           "text": "Build, QA, lalu live",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "p",
-          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deplo",
-          "right": 908,
+          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu live.",
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
-        },
-        {
-          "element": "span",
-          "text": "03",
-          "right": 755,
-          "scrollWidth": 0,
-          "clientWidth": 0
-        },
-        {
-          "element": "figure",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 715,
-          "scrollWidth": 335,
-          "clientWidth": 335
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 715,
-          "scrollWidth": 335,
-          "clientWidth": 335
-        },
-        {
-          "element": "figcaption",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 715,
-          "scrollWidth": 335,
-          "clientWidth": 335
         },
         {
           "element": "li",
-          "text": "02 Setujui kontraknya Brief diubah jadi kontrak desain yang kamu",
-          "right": 604,
+          "text": "02 Setujui kontraknya Brief jadi kontrak desain, disetujui dulu ",
+          "right": 608,
           "scrollWidth": 280,
           "clientWidth": 280
+        },
+        {
+          "element": "div",
+          "text": "02",
+          "right": 608,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "h3",
+          "text": "Setujui kontraknya",
+          "right": 608,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "p",
+          "text": "Brief jadi kontrak desain, disetujui dulu sebelum di-build.",
+          "right": 608,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "ol",
+          "text": "01 Ceritakan bisnismu Ceritakan bisnismu: layanan, harga, jam, d",
+          "right": 366,
+          "scrollWidth": 888,
+          "clientWidth": 342
+        },
+        {
+          "element": "span",
+          "text": "",
+          "right": 325,
+          "scrollWidth": 248,
+          "clientWidth": 232
+        },
+        {
+          "element": "h2#testimoni-title",
+          "text": "Kata mereka — contoh.",
+          "right": 24,
+          "scrollWidth": 287,
+          "clientWidth": 1
+        },
+        {
+          "element": "h2#contoh-nyata-title",
+          "text": "Buktinya, bukan janjinya.",
+          "right": 24,
+          "scrollWidth": 303,
+          "clientWidth": 1
         }
       ],
       "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
       ]
     },
     "640": {
@@ -309,98 +327,83 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "figure",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 1719,
-          "scrollWidth": 550,
-          "clientWidth": 550
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 1719,
-          "scrollWidth": 550,
-          "clientWidth": 550
-        },
-        {
-          "element": "figcaption",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 1719,
-          "scrollWidth": 550,
-          "clientWidth": 550
-        },
-        {
-          "element": "span",
-          "text": "03",
-          "right": 1185,
-          "scrollWidth": 0,
-          "clientWidth": 0
-        },
-        {
-          "element": "figure",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1145,
-          "scrollWidth": 550,
-          "clientWidth": 550
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 1145,
-          "scrollWidth": 550,
-          "clientWidth": 550
-        },
-        {
-          "element": "figcaption",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1145,
-          "scrollWidth": 550,
-          "clientWidth": 550
-        },
-        {
           "element": "li",
           "text": "03 Build, QA, lalu live Kontrak di-build jadi halaman, dicek QA ",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "div",
           "text": "03",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "h3",
           "text": "Build, QA, lalu live",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "p",
-          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deplo",
-          "right": 908,
+          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu live.",
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "ol",
           "text": "01 Ceritakan bisnismu Ceritakan bisnismu: layanan, harga, jam, d",
-          "right": 620,
+          "right": 616,
           "scrollWidth": 888,
-          "clientWidth": 600
+          "clientWidth": 592
+        },
+        {
+          "element": "span",
+          "text": "",
+          "right": 450,
+          "scrollWidth": 248,
+          "clientWidth": 232
+        },
+        {
+          "element": "h2#testimoni-title",
+          "text": "Kata mereka — contoh.",
+          "right": 24,
+          "scrollWidth": 287,
+          "clientWidth": 1
+        },
+        {
+          "element": "h2#contoh-nyata-title",
+          "text": "Buktinya, bukan janjinya.",
+          "right": 24,
+          "scrollWidth": 303,
+          "clientWidth": 1
+        },
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Konsultasi 24 jam.",
+          "right": 24,
+          "scrollWidth": 223,
+          "clientWidth": 1
         }
       ],
       "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
       ]
     },
     "768": {
@@ -409,98 +412,83 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "figure",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 2049,
-          "scrollWidth": 660,
-          "clientWidth": 660
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 2049,
-          "scrollWidth": 660,
-          "clientWidth": 660
-        },
-        {
-          "element": "figcaption",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 2049,
-          "scrollWidth": 660,
-          "clientWidth": 660
-        },
-        {
-          "element": "span",
-          "text": "03",
-          "right": 1405,
-          "scrollWidth": 0,
-          "clientWidth": 0
-        },
-        {
-          "element": "figure",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1365,
-          "scrollWidth": 660,
-          "clientWidth": 660
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 1365,
-          "scrollWidth": 660,
-          "clientWidth": 660
-        },
-        {
-          "element": "figcaption",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1365,
-          "scrollWidth": 660,
-          "clientWidth": 660
-        },
-        {
           "element": "li",
           "text": "03 Build, QA, lalu live Kontrak di-build jadi halaman, dicek QA ",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "div",
           "text": "03",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "h3",
           "text": "Build, QA, lalu live",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "p",
-          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deplo",
-          "right": 908,
+          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu live.",
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "ol",
           "text": "01 Ceritakan bisnismu Ceritakan bisnismu: layanan, harga, jam, d",
-          "right": 748,
+          "right": 744,
           "scrollWidth": 888,
-          "clientWidth": 728
+          "clientWidth": 720
+        },
+        {
+          "element": "span",
+          "text": "",
+          "right": 514,
+          "scrollWidth": 248,
+          "clientWidth": 232
+        },
+        {
+          "element": "h2#testimoni-title",
+          "text": "Kata mereka — contoh.",
+          "right": 24,
+          "scrollWidth": 287,
+          "clientWidth": 1
+        },
+        {
+          "element": "h2#contoh-nyata-title",
+          "text": "Buktinya, bukan janjinya.",
+          "right": 24,
+          "scrollWidth": 303,
+          "clientWidth": 1
+        },
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Konsultasi 24 jam.",
+          "right": 24,
+          "scrollWidth": 223,
+          "clientWidth": 1
         }
       ],
       "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
       ]
     },
     "900": {
@@ -509,98 +497,83 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "figure",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 2174,
-          "scrollWidth": 702,
-          "clientWidth": 702
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 2174,
-          "scrollWidth": 702,
-          "clientWidth": 702
-        },
-        {
-          "element": "figcaption",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 2174,
-          "scrollWidth": 702,
-          "clientWidth": 702
-        },
-        {
-          "element": "span",
-          "text": "03",
-          "right": 1488,
-          "scrollWidth": 0,
-          "clientWidth": 0
-        },
-        {
-          "element": "figure",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1448,
-          "scrollWidth": 702,
-          "clientWidth": 702
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 1448,
-          "scrollWidth": 702,
-          "clientWidth": 702
-        },
-        {
-          "element": "figcaption",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1448,
-          "scrollWidth": 702,
-          "clientWidth": 702
-        },
-        {
           "element": "li",
           "text": "03 Build, QA, lalu live Kontrak di-build jadi halaman, dicek QA ",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "div",
           "text": "03",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "h3",
           "text": "Build, QA, lalu live",
-          "right": 908,
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "p",
-          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deplo",
-          "right": 908,
+          "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu live.",
+          "right": 912,
           "scrollWidth": 280,
           "clientWidth": 280
         },
         {
           "element": "ol",
           "text": "01 Ceritakan bisnismu Ceritakan bisnismu: layanan, harga, jam, d",
-          "right": 880,
+          "right": 876,
           "scrollWidth": 888,
-          "clientWidth": 860
+          "clientWidth": 852
+        },
+        {
+          "element": "span",
+          "text": "",
+          "right": 818,
+          "scrollWidth": 248,
+          "clientWidth": 232
+        },
+        {
+          "element": "h2#testimoni-title",
+          "text": "Kata mereka — contoh.",
+          "right": 24,
+          "scrollWidth": 287,
+          "clientWidth": 1
+        },
+        {
+          "element": "h2#contoh-nyata-title",
+          "text": "Buktinya, bukan janjinya.",
+          "right": 24,
+          "scrollWidth": 303,
+          "clientWidth": 1
+        },
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Konsultasi 24 jam.",
+          "right": 24,
+          "scrollWidth": 223,
+          "clientWidth": 1
         }
       ],
       "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
       ]
     },
     "1024": {
@@ -609,91 +582,48 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "figure",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 2464,
-          "scrollWidth": 799,
-          "clientWidth": 799
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 2464,
-          "scrollWidth": 799,
-          "clientWidth": 799
-        },
-        {
-          "element": "figcaption",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 2464,
-          "scrollWidth": 799,
-          "clientWidth": 799
-        },
-        {
           "element": "span",
-          "text": "03",
-          "right": 1682,
-          "scrollWidth": 0,
-          "clientWidth": 0
-        },
-        {
-          "element": "figure",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1641,
-          "scrollWidth": 799,
-          "clientWidth": 799
-        },
-        {
-          "element": "img",
           "text": "",
-          "right": 1641,
-          "scrollWidth": 799,
-          "clientWidth": 799
-        },
-        {
-          "element": "figcaption",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1641,
-          "scrollWidth": 799,
-          "clientWidth": 799
-        },
-        {
-          "element": "div",
-          "text": "01 Foto: Roda Pagi di desktop — contoh internal, live. 02 Foto: ",
-          "right": 1004,
-          "scrollWidth": 2444,
-          "clientWidth": 984
+          "right": 914,
+          "scrollWidth": 248,
+          "clientWidth": 232
         },
         {
           "element": "h2#testimoni-title",
           "text": "Kata mereka — contoh.",
-          "right": 20,
-          "scrollWidth": 298,
+          "right": 24,
+          "scrollWidth": 287,
           "clientWidth": 1
         },
         {
           "element": "h2#contoh-nyata-title",
           "text": "Buktinya, bukan janjinya.",
-          "right": 20,
-          "scrollWidth": 326,
+          "right": 24,
+          "scrollWidth": 303,
           "clientWidth": 1
         },
         {
           "element": "h2#jam-lokasi-title",
-          "text": "Konsultasi 24 jam, setiap hari.",
-          "right": 20,
-          "scrollWidth": 382,
+          "text": "Konsultasi 24 jam.",
+          "right": 24,
+          "scrollWidth": 223,
           "clientWidth": 1
         }
       ],
       "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
       ]
     },
     "1280": {
@@ -702,91 +632,48 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "figure",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 2788,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 2788,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "figcaption",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 2788,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
           "element": "span",
-          "text": "03",
-          "right": 1904,
-          "scrollWidth": 0,
-          "clientWidth": 0
-        },
-        {
-          "element": "figure",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1864,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "img",
           "text": "",
-          "right": 1864,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "figcaption",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1864,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "div",
-          "text": "01 Foto: Roda Pagi di desktop — contoh internal, live. 02 Foto: ",
-          "right": 1240,
-          "scrollWidth": 2748,
-          "clientWidth": 1200
+          "right": 1101,
+          "scrollWidth": 248,
+          "clientWidth": 232
         },
         {
           "element": "h2#testimoni-title",
           "text": "Kata mereka — contoh.",
-          "right": 40,
-          "scrollWidth": 298,
+          "right": 44,
+          "scrollWidth": 287,
           "clientWidth": 1
         },
         {
           "element": "h2#contoh-nyata-title",
           "text": "Buktinya, bukan janjinya.",
-          "right": 40,
-          "scrollWidth": 326,
+          "right": 44,
+          "scrollWidth": 303,
           "clientWidth": 1
         },
         {
           "element": "h2#jam-lokasi-title",
-          "text": "Konsultasi 24 jam, setiap hari.",
-          "right": 40,
-          "scrollWidth": 382,
+          "text": "Konsultasi 24 jam.",
+          "right": 44,
+          "scrollWidth": 223,
           "clientWidth": 1
         }
       ],
       "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
       ]
     },
     "1440": {
@@ -795,91 +682,48 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "figure",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 2868,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 2868,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "figcaption",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 2868,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
           "element": "span",
-          "text": "03",
-          "right": 1984,
-          "scrollWidth": 0,
-          "clientWidth": 0
-        },
-        {
-          "element": "figure",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1944,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "img",
           "text": "",
-          "right": 1944,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "figcaption",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 1944,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "div",
-          "text": "01 Foto: Roda Pagi di desktop — contoh internal, live. 02 Foto: ",
-          "right": 1320,
-          "scrollWidth": 2748,
-          "clientWidth": 1200
+          "right": 1181,
+          "scrollWidth": 248,
+          "clientWidth": 232
         },
         {
           "element": "h2#testimoni-title",
           "text": "Kata mereka — contoh.",
-          "right": 120,
-          "scrollWidth": 298,
+          "right": 124,
+          "scrollWidth": 287,
           "clientWidth": 1
         },
         {
           "element": "h2#contoh-nyata-title",
           "text": "Buktinya, bukan janjinya.",
-          "right": 120,
-          "scrollWidth": 326,
+          "right": 124,
+          "scrollWidth": 303,
           "clientWidth": 1
         },
         {
           "element": "h2#jam-lokasi-title",
-          "text": "Konsultasi 24 jam, setiap hari.",
-          "right": 120,
-          "scrollWidth": 382,
+          "text": "Konsultasi 24 jam.",
+          "right": 124,
+          "scrollWidth": 223,
           "clientWidth": 1
         }
       ],
       "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
       ]
     },
     "1920": {
@@ -888,91 +732,48 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "figure",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 3108,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 3108,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "figcaption",
-          "text": "03 Foto: Papan harga Roda Pagi.",
-          "right": 3108,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
           "element": "span",
-          "text": "03",
-          "right": 2224,
-          "scrollWidth": 0,
-          "clientWidth": 0
-        },
-        {
-          "element": "figure",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 2184,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "img",
           "text": "",
-          "right": 2184,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "figcaption",
-          "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-          "right": 2184,
-          "scrollWidth": 900,
-          "clientWidth": 900
-        },
-        {
-          "element": "div",
-          "text": "01 Foto: Roda Pagi di desktop — contoh internal, live. 02 Foto: ",
-          "right": 1560,
-          "scrollWidth": 2748,
-          "clientWidth": 1200
+          "right": 1421,
+          "scrollWidth": 248,
+          "clientWidth": 232
         },
         {
           "element": "h2#testimoni-title",
           "text": "Kata mereka — contoh.",
-          "right": 360,
-          "scrollWidth": 298,
+          "right": 364,
+          "scrollWidth": 287,
           "clientWidth": 1
         },
         {
           "element": "h2#contoh-nyata-title",
           "text": "Buktinya, bukan janjinya.",
-          "right": 360,
-          "scrollWidth": 326,
+          "right": 364,
+          "scrollWidth": 303,
           "clientWidth": 1
         },
         {
           "element": "h2#jam-lokasi-title",
-          "text": "Konsultasi 24 jam, setiap hari.",
-          "right": 360,
-          "scrollWidth": 382,
+          "text": "Konsultasi 24 jam.",
+          "right": 364,
+          "scrollWidth": 223,
           "clientWidth": 1
         }
       ],
       "consoleErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
-        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
       ]
     }
   },
@@ -1020,26 +821,6 @@
             26,
             21,
             18
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Dibangun dengan ADES — brief → kontrak → build → QA",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
           ],
           "source": "opaque background-color",
           "image": false
@@ -1129,7 +910,7 @@
         "verified": true
       },
       {
-        "text": "Layanan & Harga",
+        "text": "Harga",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 15,
         "fontWeight": 600,
@@ -1211,7 +992,7 @@
       {
         "text": "Pesan paket starter",
         "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 900,
         "size": "normal",
         "threshold": 4.5,
@@ -1231,7 +1012,7 @@
       {
         "text": "Jangan percaya kami.",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 80,
+        "fontSizePx": 56,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -1251,7 +1032,7 @@
       {
         "text": "Percaya angkanya.",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 80,
+        "fontSizePx": 56,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -1269,10 +1050,50 @@
         "verified": true
       },
       {
-        "text": "Satu halaman. Dibangun dari brief → kontrak → build → QA. Li",
+        "text": "Jasa pembuatan landing page 1 halaman. Validator 467/467 ata",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 17,
         "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            26,
+            21,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pesan paket starter",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            244,
+            96,
+            12
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.63,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lihat angka QA",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
@@ -1311,7 +1132,7 @@
       {
         "text": "Buka Roda Pagi di tab baru",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
@@ -1329,9 +1150,9 @@
         "verified": true
       },
       {
-        "text": "Paket starter Rp1.500.000 · Roda Pagi live — contoh nyata, b",
+        "text": "Demo hidup Roda Pagi, contoh internal ADES yang live. Buka d",
         "color": "rgb(144, 134, 123)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
@@ -1345,66 +1166,6 @@
           "image": false
         },
         "ratio": 5.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Pesan paket starter",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            244,
-            96,
-            12
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.63,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Lihat angka QA",
-        "color": "rgb(255, 255, 255)",
-        "fontSizePx": 14,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            26,
-            21,
-            18
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "01",
-        "color": "rgb(107, 93, 79)",
-        "fontSizePx": 120,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.36,
         "pass": true,
         "verified": true
       },
@@ -1449,7 +1210,7 @@
         "verified": true
       },
       {
-        "text": "Paket Starter final (brief + kontrak v6).",
+        "text": "Harga tetap Paket Starter.",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 17,
         "fontWeight": 900,
@@ -1489,47 +1250,7 @@
         "verified": true
       },
       {
-        "text": "Validator repo atas build Pilot 1 v5, 12 Des 2026 (laporan F",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "223/223",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "ades build --validate atas Pilot 1 v5, 12 Des 2026 (laporan ",
+        "text": "Validator repo atas build v5.",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 17,
         "fontWeight": 900,
@@ -1569,207 +1290,7 @@
         "verified": true
       },
       {
-        "text": "web-vitals atas build v5, Fase 10.",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "CLS 0",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "web-vitals atas build v5, Fase 10.",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "INP 48 ms",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "web-vitals atas build v5, Fase 10.",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "24 jam",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Keputusan user 11 Des 2026: konsultasi 24 jam.",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "2 revisi",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Paket Starter final (brief + kontrak v6).",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "7–14 hari kerja",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Paket Starter final (brief + kontrak v6).",
+        "text": "CLS 0, INP 48 ms (web-vitals build v5).",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 17,
         "fontWeight": 900,
@@ -1829,27 +1350,7 @@
         "verified": true
       },
       {
-        "text": "Rp1.500.000 — harga tetap Paket Starter",
-        "color": "rgb(255, 255, 255)",
-        "fontSizePx": 17,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            26,
-            21,
-            18
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Satu harga tetap untuk satu landing page. Kalau ada tambahan",
+        "text": "1 harga tetap untuk 1 landing page. Tambahan apa pun kamu ta",
         "color": "rgb(144, 134, 123)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -1889,27 +1390,7 @@
         "verified": true
       },
       {
-        "text": "467/467 validator · 223/223 struktural (build v5)",
-        "color": "rgb(255, 255, 255)",
-        "fontSizePx": 17,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            26,
-            21,
-            18
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bi",
+        "text": "Roda Pagi dibangun dengan ADES dan live. Bisa dibuka dan dic",
         "color": "rgb(144, 134, 123)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -1949,27 +1430,7 @@
         "verified": true
       },
       {
-        "text": "2 revisi termasuk · 7–14 hari kerja",
-        "color": "rgb(255, 255, 255)",
-        "fontSizePx": 17,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            26,
-            21,
-            18
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Brief diubah jadi kontrak desain yang kamu setujui dulu. Har",
+        "text": "Brief jadi kontrak desain yang kamu setujui dulu, sebelum ad",
         "color": "rgb(144, 134, 123)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -2009,27 +1470,7 @@
         "verified": true
       },
       {
-        "text": "24 jam · setiap hari · via WhatsApp",
-        "color": "rgb(255, 255, 255)",
-        "fontSizePx": 17,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            26,
-            21,
-            18
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, se",
+        "text": "Tanya harga, proses, dan revisi lewat WhatsApp setiap hari.",
         "color": "rgb(144, 134, 123)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -2049,27 +1490,7 @@
         "verified": true
       },
       {
-        "text": "02",
-        "color": "rgb(107, 93, 79)",
-        "fontSizePx": 120,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.36,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Tiga langkah, tanpa kejutan.",
+        "text": "3 langkah.",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 40,
         "fontWeight": 900,
@@ -2189,7 +1610,7 @@
         "verified": true
       },
       {
-        "text": "Brief diubah jadi kontrak desain yang kamu setujui dulu — ha",
+        "text": "Brief jadi kontrak desain, disetujui dulu sebelum di-build.",
         "color": "rgb(107, 93, 79)",
         "fontSizePx": 16,
         "fontWeight": 400,
@@ -2249,7 +1670,7 @@
         "verified": true
       },
       {
-        "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-d",
+        "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu live",
         "color": "rgb(107, 93, 79)",
         "fontSizePx": 16,
         "fontWeight": 400,
@@ -2291,7 +1712,7 @@
       {
         "text": "Testimoni di bawah ini adalah contoh ilustrasi — bukan kata-",
         "color": "rgb(144, 134, 123)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
@@ -2309,7 +1730,7 @@
         "verified": true
       },
       {
-        "text": "“Halaman saya akhirnya menjelaskan sendiri kenapa orang haru",
+        "text": "“Halaman saya menjelaskan kenapa orang harus mampir. Saya ki",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 20,
         "fontWeight": 400,
@@ -2329,7 +1750,7 @@
         "verified": true
       },
       {
-        "text": "Rani Wijaya · Owner, Kopi Langit Contoh — ilustrasi, bukan k",
+        "text": "Rani Wijaya — Owner, Kopi Langit Contoh — ilustrasi, bukan k",
         "color": "rgb(107, 93, 79)",
         "fontSizePx": 14,
         "fontWeight": 400,
@@ -2389,9 +1810,9 @@
         "verified": true
       },
       {
-        "text": "Reservasi WhatsApp naik 2,3× dalam tiga minggu.",
+        "text": "Reservasi WhatsApp naik 2,3× dalam 3 minggu.",
         "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
+        "fontSizePx": 17,
         "fontWeight": 700,
         "size": "normal",
         "threshold": 4.5,
@@ -2409,7 +1830,27 @@
         "verified": true
       },
       {
-        "text": "“Klien tidak lagi tanya harga di chat — mereka sudah baca se",
+        "text": "Warung kopi, Yogyakarta.",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "“Klien tidak lagi tanya harga di chat. Mereka baca halaman, ",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 20,
         "fontWeight": 400,
@@ -2429,7 +1870,7 @@
         "verified": true
       },
       {
-        "text": "Bimo Prasetyo · Founder, Studio Foto Cahaya Contoh — ilustra",
+        "text": "Bimo Prasetyo — Founder, Studio Foto Cahaya Contoh — ilustra",
         "color": "rgb(107, 93, 79)",
         "fontSizePx": 14,
         "fontWeight": 400,
@@ -2491,7 +1932,7 @@
       {
         "text": "42 booking dari halaman dalam bulan pertama.",
         "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
+        "fontSizePx": 17,
         "fontWeight": 700,
         "size": "normal",
         "threshold": 4.5,
@@ -2529,7 +1970,7 @@
         "verified": true
       },
       {
-        "text": "Sinta Maharani · Owner, Toko Bunga Mekar Contoh — ilustrasi,",
+        "text": "Sinta Maharani — Owner, Toko Bunga Mekar Contoh — ilustrasi,",
         "color": "rgb(107, 93, 79)",
         "fontSizePx": 14,
         "fontWeight": 400,
@@ -2589,9 +2030,9 @@
         "verified": true
       },
       {
-        "text": "Pesanan online naik 38% dalam dua bulan.",
+        "text": "Pesanan online naik 38% dalam 2 bulan.",
         "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
+        "fontSizePx": 17,
         "fontWeight": 700,
         "size": "normal",
         "threshold": 4.5,
@@ -2609,7 +2050,27 @@
         "verified": true
       },
       {
-        "text": "Tiga contoh, tiga angka.",
+        "text": "5/5",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "3 contoh, 3 angka.",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 40,
         "fontWeight": 900,
@@ -2631,7 +2092,7 @@
       {
         "text": "Studi kasus di bawah ini adalah contoh ilustrasi — bukan has",
         "color": "rgb(107, 93, 79)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
@@ -2689,7 +2150,7 @@
         "verified": true
       },
       {
-        "text": "Brief → kontrak → live 9 hari kerja. Satu halaman: menu, jam",
+        "text": "Brief, kontrak, lalu live 9 hari kerja. Menu, jam buka, tomb",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 16,
         "fontWeight": 400,
@@ -2709,10 +2170,30 @@
         "verified": true
       },
       {
-        "text": "Reservasi WhatsApp 2,3× dalam tiga minggu.",
+        "text": "Reservasi WhatsApp 2,3× dalam 3 minggu.",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 16,
         "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "“Halaman saya menjelaskan kenapa orang harus mampir.”",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 18,
+        "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
@@ -2789,7 +2270,7 @@
         "verified": true
       },
       {
-        "text": "Brief → kontrak → live 11 hari kerja. Satu halaman: paket fo",
+        "text": "Brief, kontrak, lalu live 11 hari kerja. Paket foto, contoh ",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 16,
         "fontWeight": 400,
@@ -2889,7 +2370,7 @@
         "verified": true
       },
       {
-        "text": "Brief → kontrak → live 8 hari kerja. Satu halaman: katalog b",
+        "text": "1 halaman: katalog bunga, harga per buket, tombol WhatsApp.",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 16,
         "fontWeight": 400,
@@ -2909,7 +2390,27 @@
         "verified": true
       },
       {
-        "text": "Pesanan online naik 38% dalam dua bulan.",
+        "text": "Brief, kontrak, lalu live 8 hari kerja.",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pesanan online naik 38% dalam 2 bulan.",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 16,
         "fontWeight": 900,
@@ -2949,27 +2450,7 @@
         "verified": true
       },
       {
-        "text": "03",
-        "color": "rgb(144, 134, 123)",
-        "fontSizePx": 120,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            26,
-            21,
-            18
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Satu paket. Harga tetap.",
+        "text": "1 paket, harga tetap.",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 40,
         "fontWeight": 900,
@@ -2991,7 +2472,7 @@
       {
         "text": "Paket",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
@@ -3009,7 +2490,7 @@
         "verified": true
       },
       {
-        "text": "Paket Starter — Landing page satu halaman",
+        "text": "Paket Starter — Landing page 1 halaman",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 17,
         "fontWeight": 800,
@@ -3029,7 +2510,7 @@
         "verified": true
       },
       {
-        "text": "Satu landing page statis untuk satu bisnis, satu audiens, sa",
+        "text": "1 landing page statis untuk 1 bisnis, 1 audiens, 1 tujuan ko",
         "color": "rgb(144, 134, 123)",
         "fontSizePx": 14,
         "fontWeight": 400,
@@ -3071,7 +2552,7 @@
       {
         "text": "Pesan paket starter",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 900,
         "size": "normal",
         "threshold": 4.5,
@@ -3109,7 +2590,7 @@
         "verified": true
       },
       {
-        "text": "Roda Pagi dibangun dengan ADES, live di GitHub Pages — satu ",
+        "text": "Roda Pagi dibangun dengan ADES dan live. 1 contoh internal, ",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 17,
         "fontWeight": 400,
@@ -3129,9 +2610,9 @@
         "verified": true
       },
       {
-        "text": "01 Foto: Roda Pagi di desktop — contoh internal, live.",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
+        "text": "Roda Pagi di desktop, contoh internal, live.",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 13,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
@@ -3144,34 +2625,14 @@
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 6.36,
         "pass": true,
         "verified": true
       },
       {
-        "text": "01",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "02 Foto: Roda Pagi di HP — contoh internal, live.",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
+        "text": "Roda Pagi di HP, contoh internal, live.",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 13,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
@@ -3184,34 +2645,14 @@
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 6.36,
         "pass": true,
         "verified": true
       },
       {
-        "text": "02",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "03 Foto: Papan harga Roda Pagi.",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
+        "text": "Papan harga Roda Pagi.",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 13,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
@@ -3224,32 +2665,12 @@
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 18.1,
+        "ratio": 6.36,
         "pass": true,
         "verified": true
       },
       {
-        "text": "03",
-        "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
-        "fontWeight": 900,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 18.1,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Yang biasanya ditanyakan.",
+        "text": "Yang ditanyakan.",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 40,
         "fontWeight": 900,
@@ -3391,7 +2812,7 @@
       {
         "text": "Tanya lewat WhatsApp",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 900,
         "size": "normal",
         "threshold": 4.5,
@@ -3409,7 +2830,7 @@
         "verified": true
       },
       {
-        "text": "Konsultasi 24 jam, setiap hari.",
+        "text": "Konsultasi 24 jam.",
         "color": "rgb(26, 21, 18)",
         "fontSizePx": 25.5,
         "fontWeight": 700,
@@ -3471,7 +2892,7 @@
       {
         "text": "Pesan paket starter",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 900,
         "size": "normal",
         "threshold": 4.5,
@@ -3489,7 +2910,7 @@
         "verified": true
       },
       {
-        "text": "Ceritakan. Setujui. Live.",
+        "text": "Ceritakan, setujui, lalu live.",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 40,
         "fontWeight": 900,
@@ -3509,9 +2930,9 @@
         "verified": true
       },
       {
-        "text": "Ceritakan bisnismu → setujui kontraknya → live dalam 7–14 ha",
+        "text": "Ceritakan bisnismu, setujui kontraknya, lalu live. Kontrak d",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 15,
+        "fontSizePx": 16,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
@@ -3531,7 +2952,7 @@
       {
         "text": "Pesan paket starter",
         "color": "rgb(26, 21, 18)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 900,
         "size": "normal",
         "threshold": 4.5,
@@ -3551,7 +2972,7 @@
       {
         "text": "Lihat contohnya",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
@@ -3571,7 +2992,7 @@
       {
         "text": "ADES",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
@@ -3589,7 +3010,7 @@
         "verified": true
       },
       {
-        "text": "ADES — jasa pembuatan landing page satu halaman, dibangun da",
+        "text": "ADES, jasa pembuatan landing page 1 halaman. Chat WhatsApp +",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -3611,7 +3032,7 @@
       {
         "text": "Konsultasi",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
@@ -3629,7 +3050,7 @@
         "verified": true
       },
       {
-        "text": "Setiap hari: 24 jam via WhatsApp",
+        "text": "Setiap hari via WhatsApp",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -3671,7 +3092,7 @@
       {
         "text": "Layanan",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 14,
+        "fontSizePx": 16,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
@@ -3689,7 +3110,7 @@
         "verified": true
       },
       {
-        "text": "Paket Starter — Landing page satu halaman — Rp1.500.000",
+        "text": "Paket Starter, 1 landing page",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -3729,7 +3150,7 @@
         "verified": true
       },
       {
-        "text": "Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) m",
+        "text": "Halaman ini dibangun dengan ADES (compiler + QA gate v2.7). ",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -3749,7 +3170,7 @@
         "verified": true
       },
       {
-        "text": "Belum ada testimoni klien — ADES belum punya klien berbayar;",
+        "text": "Belum ada testimoni klien: ADES belum punya klien berbayar. ",
         "color": "rgb(255, 255, 255)",
         "fontSizePx": 15,
         "fontWeight": 400,
@@ -3796,7 +3217,7 @@
     "gutter": {
       "brand": {
         "text": "ADES",
-        "leftPx": 20
+        "leftPx": 24
       },
       "kicker": {
         "text": "(not found)",
@@ -3804,7 +3225,7 @@
       },
       "h1": {
         "text": "Jangan percaya kami.\n        Percaya ang",
-        "leftPx": 20
+        "leftPx": 24
       }
     },
     "overlaps": [],
@@ -3812,57 +3233,57 @@
       {
         "tag": "a",
         "label": "ADES",
-        "widthPx": 55,
+        "widthPx": 62,
         "heightPx": 44,
         "pass": true
       },
       {
         "tag": "a",
         "label": "Pesan paket starter",
-        "widthPx": 204,
+        "widthPx": 224,
+        "heightPx": 52,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Pesan paket starter",
+        "widthPx": 263,
         "heightPx": 48,
         "pass": true
       },
       {
         "tag": "button",
         "label": "Roda Pagi live, bisa di-scroll",
-        "widthPx": 243,
-        "heightPx": 44,
+        "widthPx": 251,
+        "heightPx": 49,
         "pass": true
       },
       {
         "tag": "a",
         "label": "Pesan paket starter",
-        "widthPx": 226,
-        "heightPx": 48,
-        "pass": true
-      },
-      {
-        "tag": "a",
-        "label": "Pesan paket starter",
-        "widthPx": 234,
-        "heightPx": 48,
+        "widthPx": 279,
+        "heightPx": 57,
         "pass": true
       },
       {
         "tag": "a",
         "label": "Tanya lewat WhatsApp",
-        "widthPx": 259,
-        "heightPx": 48,
+        "widthPx": 295,
+        "heightPx": 54,
         "pass": true
       },
       {
         "tag": "a",
         "label": "Pesan paket starter",
-        "widthPx": 234,
-        "heightPx": 48,
+        "widthPx": 279,
+        "heightPx": 57,
         "pass": true
       },
       {
         "tag": "a",
         "label": "Pesan paket starter",
-        "widthPx": 234,
-        "heightPx": 48,
+        "widthPx": 279,
+        "heightPx": 57,
         "pass": true
       }
     ],
@@ -3895,6 +3316,7 @@
         "formPresent": false,
         "fallbackLocalRequests": [
           "index.html",
+          "photoswipe.css",
           "roda-pagi-desktop.png",
           "gsap.min.js",
           "ScrollTrigger.min.js",
@@ -3912,6 +3334,7 @@
         "formPresent": false,
         "fallbackLocalRequests": [
           "index.html",
+          "photoswipe.css",
           "roda-pagi-desktop.png",
           "gsap.min.js",
           "ScrollTrigger.min.js",
@@ -3921,6 +3344,7 @@
     },
     "fallbackRequests": [
       "index.html",
+      "photoswipe.css",
       "roda-pagi-desktop.png",
       "gsap.min.js",
       "ScrollTrigger.min.js",
@@ -3952,14 +3376,14 @@
     "h1Weight": 900,
     "sections": [
       {
-        "name": "hero hero-framing-demo-led",
+        "name": "hero",
         "kicker": null,
         "signature": "children:5|grid:0|img:1|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.2,
+        "emptyFieldRatio": 0.32,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
-          "image",
-          "button"
+          "button",
+          "image"
         ],
         "componentCount": 2,
         "minComponents": 3
@@ -3967,8 +3391,8 @@
       {
         "name": "Angka yang bisa dicek.",
         "kicker": null,
-        "signature": "children:10|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.23,
+        "signature": "children:4|grid:0|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.56,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
           "heading",
@@ -3981,7 +3405,7 @@
         "name": "Kenapa bukan template.",
         "kicker": null,
         "signature": "children:5|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.27,
+        "emptyFieldRatio": 0.37,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
           "heading",
@@ -3991,10 +3415,10 @@
         "minComponents": 3
       },
       {
-        "name": "Tiga langkah, tanpa kejutan.",
+        "name": "3 langkah.",
         "kicker": null,
         "signature": "children:2|grid:0|img:0|list:1|form:0|first:block",
-        "emptyFieldRatio": 0.31,
+        "emptyFieldRatio": 0.58,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
           "heading"
@@ -4006,7 +3430,7 @@
         "name": "Kata mereka — contoh.",
         "kicker": null,
         "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.21,
+        "emptyFieldRatio": 0.3,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
           "heading",
@@ -4018,10 +3442,10 @@
         "minComponents": 3
       },
       {
-        "name": "Tiga contoh, tiga angka.",
+        "name": "3 contoh, 3 angka.",
         "kicker": null,
         "signature": "children:4|grid:1|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.32,
+        "emptyFieldRatio": 0.41,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
           "heading",
@@ -4032,10 +3456,10 @@
         "minComponents": 3
       },
       {
-        "name": "Satu paket. Harga tetap.",
+        "name": "1 paket, harga tetap.",
         "kicker": null,
         "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.33,
+        "emptyFieldRatio": 0.52,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
           "heading",
@@ -4048,7 +3472,7 @@
       {
         "name": "Buktinya, bukan janjinya.",
         "kicker": null,
-        "signature": "children:4|grid:0|img:1|list:0|form:0|first:block",
+        "signature": "children:4|grid:1|img:1|list:0|form:0|first:block",
         "emptyFieldRatio": 0.19,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
@@ -4061,10 +3485,10 @@
         "minComponents": 3
       },
       {
-        "name": "Yang biasanya ditanyakan.",
+        "name": "Yang ditanyakan.",
         "kicker": null,
         "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.24,
+        "emptyFieldRatio": 0.28,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
           "heading",
@@ -4075,10 +3499,10 @@
         "minComponents": 3
       },
       {
-        "name": "Konsultasi 24 jam, setiap hari.",
+        "name": "Konsultasi 24 jam.",
         "kicker": null,
         "signature": "children:4|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.44,
+        "emptyFieldRatio": 0.55,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
           "heading",
@@ -4089,10 +3513,10 @@
         "minComponents": 3
       },
       {
-        "name": "Ceritakan. Setujui. Live.",
+        "name": "Ceritakan, setujui, lalu live.",
         "kicker": null,
         "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.47,
+        "emptyFieldRatio": 0.58,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
           "heading",
@@ -4116,17 +3540,17 @@
     ],
     "sections": [
       {
-        "name": "hero hero-framing-demo-led",
+        "name": "hero",
         "rows": [
           {
-            "balance": 0.96,
+            "balance": 0.93,
             "heights": [
-              48,
-              50
+              57,
+              61
             ]
           }
         ],
-        "worstBalance": 0.96,
+        "worstBalance": 0.93,
         "minColumnBalance": 0.45
       },
       {
@@ -4142,18 +3566,18 @@
         "minColumnBalance": 0.45
       },
       {
-        "name": "Tiga langkah, tanpa kejutan.",
+        "name": "3 langkah.",
         "rows": [
           {
-            "balance": 0.86,
+            "balance": 1,
             "heights": [
-              181,
-              181,
-              156
+              135,
+              135,
+              135
             ]
           }
         ],
-        "worstBalance": 0.86,
+        "worstBalance": 1,
         "minColumnBalance": 0.45
       },
       {
@@ -4163,69 +3587,60 @@
         "minColumnBalance": 0.45
       },
       {
-        "name": "Tiga contoh, tiga angka.",
+        "name": "3 contoh, 3 angka.",
         "rows": [
           {
-            "balance": 1,
+            "balance": 0.78,
             "heights": [
               279,
-              279,
-              279
+              219,
+              225
             ]
           }
         ],
-        "worstBalance": 1,
+        "worstBalance": 0.78,
         "minColumnBalance": 0.45
       },
       {
-        "name": "Satu paket. Harga tetap.",
+        "name": "1 paket, harga tetap.",
         "rows": [
           {
-            "balance": 0.83,
+            "balance": 0.81,
             "heights": [
-              105,
-              87
+              53,
+              43
             ]
           }
         ],
-        "worstBalance": 0.83,
+        "worstBalance": 0.81,
         "minColumnBalance": 0.45
       },
       {
         "name": "Buktinya, bukan janjinya.",
-        "rows": [
-          {
-            "balance": 1,
-            "heights": [
-              642,
-              642,
-              642
-            ]
-          }
-        ],
-        "worstBalance": 1,
-        "minColumnBalance": 0.45
-      },
-      {
-        "name": "Yang biasanya ditanyakan.",
         "rows": [],
         "worstBalance": null,
         "minColumnBalance": 0.45
       },
       {
-        "name": "Konsultasi 24 jam, setiap hari.",
+        "name": "Yang ditanyakan.",
         "rows": [],
         "worstBalance": null,
         "minColumnBalance": 0.45
       },
       {
-        "name": "Ceritakan. Setujui. Live.",
+        "name": "Konsultasi 24 jam.",
+        "rows": [],
+        "worstBalance": null,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Ceritakan, setujui, lalu live.",
         "rows": [
           {
             "balance": 1,
             "heights": [
-              50,
-              50
+              61,
+              61
             ]
           }
         ],
@@ -4258,6 +3673,8 @@
       "target": 500,
       "scrollY": 500,
       "jsErrors": [
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+        "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "pass": true,
@@ -4279,9 +3696,9 @@
       "clsMeasured": true,
       "maxOverflowPx": 0,
       "overflowSteps": [],
-      "steps": 22,
+      "steps": 21,
       "pass": true,
-      "detail": "CLS 0 over 22 scroll steps (must be < 0.1); max horizontal overflow 0px"
+      "detail": "CLS 0 over 21 scroll steps (must be < 0.1); max horizontal overflow 0px"
     }
   },
   "renderedAudit": {
@@ -4300,6 +3717,30 @@
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 320px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 320px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 320px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 320px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 320px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
@@ -4310,6 +3751,30 @@
       "area": "console",
       "message": "console error at 360px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 360px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 360px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 360px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 360px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MINOR",
@@ -4324,10 +3789,46 @@
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 390px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 390px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 390px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
       "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 390px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 390px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 640px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 640px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MAJOR",
@@ -4342,6 +3843,30 @@
       "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 640px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 640px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 768px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 768px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
       "severity": "MAJOR",
       "area": "console",
       "message": "console error at 768px",
@@ -4354,10 +3879,46 @@
       "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 768px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 768px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
       "severity": "MAJOR",
       "area": "console",
       "message": "console error at 900px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 900px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 900px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 900px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MINOR",
@@ -4372,10 +3933,46 @@
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 1024px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
       "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 1024px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 1024px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1280px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MAJOR",
@@ -4390,6 +3987,30 @@
       "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 1280px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 1280px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1440px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
       "severity": "MAJOR",
       "area": "console",
       "message": "console error at 1440px",
@@ -4402,6 +4023,30 @@
       "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 1440px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 1440px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1920px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
       "severity": "MAJOR",
       "area": "console",
       "message": "console error at 1920px",
@@ -4412,13 +4057,25 @@
       "area": "requests",
       "message": "failed external request at 1920px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
       "evidence": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 1920px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 1920px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
     }
   ],
   "summary": {
     "rendered": true,
     "critical": 0,
-    "major": 10,
-    "minor": 10,
+    "major": 30,
+    "minor": 30,
     "contrastFails": 0,
     "contrastUnverifiedImageBackground": 0,
     "renderedAudit": "NOT_APPLICABLE",
@@ -4430,6 +4087,8 @@
     "indexExists": true,
     "externalReferences": [
       "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+      "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+      "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
       "https://fonts.googleapis.com",
       "https://fonts.gstatic.com",
       "https://wa.me/6281246027946",

@@ -10,11 +10,11 @@
   "site": "examples/ades-landing-page",
   "verdict": "FIX",
   "floor": {
-    "fail": 6,
+    "fail": 2,
     "total": 16
   },
   "reflex": {
-    "open": 2,
+    "open": 0,
     "total": 7,
     "waived": 0,
     "rejectedWaivers": []
@@ -37,83 +37,94 @@
   "rendered": {
     "viewport1440": {
       "viewportWidth": 1440,
-      "heroBottom": 1648.640625,
+      "heroBottom": 900,
       "heroFits1280x800": null,
       "sections": [
         {
-          "words": 61,
-          "height": 1556.5,
-          "perWindow": 30.5
+          "words": 50,
+          "height": 900,
+          "perWindow": 50,
+          "padTop": 120
         },
         {
-          "words": 96,
-          "height": 855.28125,
-          "perWindow": 96
+          "words": 26,
+          "height": 549.21875,
+          "perWindow": 26,
+          "padTop": 144
         },
         {
-          "words": 120,
-          "height": 716.5625,
-          "perWindow": 120
-        },
-        {
-          "words": 69,
-          "height": 661.15625,
-          "perWindow": 69
-        },
-        {
-          "words": 128,
-          "height": 764.53125,
-          "perWindow": 128
-        },
-        {
-          "words": 132,
-          "height": 641.390625,
-          "perWindow": 132
-        },
-        {
-          "words": 96,
-          "height": 626.671875,
-          "perWindow": 96
-        },
-        {
-          "words": 46,
-          "height": 894.03125,
-          "perWindow": 46
-        },
-        {
-          "words": 31,
-          "height": 848.375,
-          "perWindow": 31
-        },
-        {
-          "words": 21,
-          "height": 402.265625,
-          "perWindow": 21
+          "words": 64,
+          "height": 688.5625,
+          "perWindow": 64,
+          "padTop": 120
         },
         {
           "words": 39,
-          "height": 375.375,
-          "perWindow": 39
+          "height": 582.375,
+          "perWindow": 39,
+          "padTop": 160
+        },
+        {
+          "words": 118,
+          "height": 888.921875,
+          "perWindow": 118,
+          "padTop": 128
+        },
+        {
+          "words": 132,
+          "height": 761.6875,
+          "perWindow": 132,
+          "padTop": 144
+        },
+        {
+          "words": 40,
+          "height": 610.9375,
+          "perWindow": 40,
+          "padTop": 160
+        },
+        {
+          "words": 33,
+          "height": 1251.578125,
+          "perWindow": 16.5,
+          "padTop": 120
+        },
+        {
+          "words": 30,
+          "height": 918.78125,
+          "perWindow": 15,
+          "padTop": 128
+        },
+        {
+          "words": 19,
+          "height": 523.0625,
+          "perWindow": 19,
+          "padTop": 144
+        },
+        {
+          "words": 18,
+          "height": 555.96875,
+          "perWindow": 18,
+          "padTop": 160
         }
       ],
       "maxWordsPerWindow": 132,
       "signal": "#F4600C",
-      "accentArea": 11232,
-      "accentCount": 1,
-      "accentPct": 0.8666666666666666,
+      "accentArea": 44066.58447265625,
+      "accentCount": 3,
+      "accentPct": 3.400199419186439,
       "medianH2": 40,
-      "photoFracBelowHero": 0.15645538230801515,
+      "photoFracBelowHero": 0.05141430178353164,
       "overflowX": false
     },
     "viewport1280x800": {
-      "heroBottom": 1648.640625,
-      "ctaVisible": false,
+      "heroBottom": 898.671875,
+      "ctaVisible": true,
       "h1Visible": true
     }
   },
   "counts": {
-    "pass": 16,
-    "fail": 9,
+    "pass": 22,
+    "fail": 3,
     "manual": 1,
     "not_verified": 1
   },
@@ -152,20 +163,19 @@
       "id": "F06",
       "name": "No invented proof",
       "status": "pass",
-      "detail": "3 section bukti diperiksa — contoh berlabel \"Contoh\" diizinkan (pengecualian tertulis ADES, putusan user 12 Des 2026)"
+      "detail": "2 section bukti diperiksa — contoh berlabel \"Contoh\" diizinkan (pengecualian tertulis ADES, putusan user 12 Des 2026)"
     },
     {
       "id": "F07",
       "name": "No eyebrow / tracked-caps labels",
-      "status": "fail",
-      "detail": "label tracked-caps ditemukan: .strip (baris 114) +12 lagi",
-      "line": 114
+      "status": "pass",
+      "detail": "tidak ada eyebrow / label tracked-caps (≤15px, uppercase, tracking >0.03em)"
     },
     {
       "id": "F08",
       "name": "No middle-dot meta strings",
-      "status": "fail",
-      "detail": "meta string gabung \"·\" ditemukan: \"…gi di tab baru Paket starter Rp1.500.000 · Roda Pagi live — contoh nyata, bisa dibuka…\" — tulis sebagai kalimat biasa"
+      "status": "pass",
+      "detail": "tidak ada string meta gabung middle-dot"
     },
     {
       "id": "F09",
@@ -176,20 +186,20 @@
     {
       "id": "F10",
       "name": "Hero fits 1280x800 without scrolling",
-      "status": "fail",
-      "detail": "hero tidak muat di 1280x800 (hero bottom 1649px; CTA terlihat: false; H1 terlihat: true)"
+      "status": "pass",
+      "detail": "H1 + CTA hero terlihat penuh di 1280x800 tanpa scroll"
     },
     {
       "id": "F11",
       "name": "Word budget: <=450 visible words",
       "status": "fail",
-      "detail": "1310 kata terlihat di halaman (anggaran hallmark: 450) — potong sebelum bicara soal rasa"
+      "detail": "883 kata terlihat di halaman (anggaran hallmark: 450) — potong sebelum bicara soal rasa"
     },
     {
       "id": "F12",
       "name": "Hero: <=2 text blocks before actions",
-      "status": "fail",
-      "detail": "3 blok teks sebelum aksi hero (maks 2) — hero terlalu banyak bicara sebelum menjual"
+      "status": "pass",
+      "detail": "2 blok teks sebelum aksi hero"
     },
     {
       "id": "F13",
@@ -213,25 +223,25 @@
       "id": "F16",
       "name": "sloplint --render clean (roll-up: 0 Floor FAIL)",
       "status": "fail",
-      "detail": "5 Floor FAIL terbuka — perbaiki dulu"
+      "detail": "1 Floor FAIL terbuka — perbaiki dulu"
     },
     {
       "id": "R23",
       "name": "Accent past ~5% of viewport",
       "status": "manual",
-      "detail": "proxy statis: 11 aturan memakai #f4600c (cap kontrak: 6; penempatan tercatat: header a.cta, hero a.cta) — persentase area aksen di viewport hanya bisa diukur dari render; lihat rendered.accentPct"
+      "detail": "proxy statis: 9 aturan memakai #f4600c (cap kontrak: 6; penempatan tercatat: header a.cta, hero a.cta) — persentase area aksen di viewport hanya bisa diukur dari render; lihat rendered.accentPct"
     },
     {
       "id": "R59",
       "name": "Section gaps: >=120px and varied",
-      "status": "fail",
-      "detail": "semua gap antar-section sama (88px) — gate 59 kena harfiah (\"every gap the same\")"
+      "status": "pass",
+      "detail": "gap section bervariasi (120/144/160/128px)"
     },
     {
       "id": "R69",
       "name": "Same fact in >=4 sections",
-      "status": "fail",
-      "detail": "fakta yang sama di >=4 section: \"24 jam\" (6×), \"500.000\" (5×), \"467/467\" (5×) — satu rumah per fakta"
+      "status": "pass",
+      "detail": "tidak ada fakta yang berulang di >=4 section"
     },
     {
       "id": "R77",
@@ -267,7 +277,7 @@
       "id": "R23r",
       "name": "Accent render coverage <=8%",
       "status": "pass",
-      "detail": "aksen menutupi 0.9% viewport pertama (1 elemen)"
+      "detail": "aksen menutupi 3.4% viewport pertama (3 elemen)"
     },
     {
       "id": "R78r",
@@ -279,7 +289,7 @@
       "id": "R83r",
       "name": "Photos <=1/3 of page below hero (rendered)",
       "status": "pass",
-      "detail": "foto menutupi 16% halaman di bawah hero"
+      "detail": "foto menutupi 5% halaman di bawah hero"
     }
   ],
   "finishReview": "fix/rebuild — ada Floor FAIL atau Reflex terbuka; finish review oleh reviewer di konteks segar harus menyebut kata pertama recapture/rebuild/fix/ship"

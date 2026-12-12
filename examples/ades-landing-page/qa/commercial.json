@@ -8,7 +8,7 @@
     {
       "name": "hero evidence text appears in the rendered hero",
       "ok": true,
-      "detail": "\"Paket starter Rp1.500.000 · Roda Pagi live — contoh nyata, bisa dibuka · Konsultasi 24 jam via WhatsApp\""
+      "detail": "\"Demo hidup Roda Pagi, contoh internal ADES yang live. Buka dan scroll di dalamnya.\""
     },
     {
       "name": "primary CTA text appears in the rendered hero",
@@ -41,7 +41,7 @@
         "id": 16,
         "name": "photo-type/dominance (diagnostic)",
         "status": "info",
-        "detail": "photoType other; photo area 0.45 of the hero (not photo-dominant at the old 0.5 line — informational only)"
+        "detail": "photoType other; photo area 0.22 of the hero (not photo-dominant at the old 0.5 line — informational only)"
       }
     ],
     "measurements": {
@@ -50,11 +50,11 @@
           "tag": "h1",
           "cls": "",
           "text": "Jangan percaya kami.\n        P",
-          "fontSizePx": 80,
+          "fontSizePx": 56,
           "fontWeight": 900,
           "bgSaturation": 0,
           "bgLightness": 0,
-          "areaFrac": 0.119,
+          "areaFrac": 0.081,
           "ancestorLoud": false
         }
       ],
@@ -67,6 +67,15 @@
           "text": "Pesan paket starter",
           "via": "bg",
           "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "a",
+          "cls": "cta",
+          "text": "Pesan paket starter",
+          "via": "bg",
+          "inHero": true,
           "signal": true,
           "ancestorSignal": false
         },
@@ -84,15 +93,6 @@
           "cls": "cta",
           "text": "Pesan paket starter",
           "via": "bg",
-          "inHero": true,
-          "signal": true,
-          "ancestorSignal": false
-        },
-        {
-          "tag": "a",
-          "cls": "cta",
-          "text": "Pesan paket starter",
-          "via": "bg",
           "inHero": false,
           "signal": true,
           "ancestorSignal": false
@@ -100,7 +100,7 @@
       ],
       "signalHex": "#F4600C",
       "signalCap": 6,
-      "photoAreaFrac": 0.45,
+      "photoAreaFrac": 0.22,
       "photoType": "other"
     }
   },
@@ -145,7 +145,7 @@
           "maxHorizontalSections": 0
         }
       },
-      "maxScroll": 8083,
+      "maxScroll": 7805,
       "scrollError": null
     }
   },

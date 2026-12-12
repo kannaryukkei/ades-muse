@@ -8,21 +8,21 @@
     "motion"
   ],
   "site": "examples/ades-landing-page",
-  "round": 1,
+  "round": 8,
   "verdict": "FAIL",
   "results": [
     {
       "stage": "taste-pregate",
       "script": "qa-taste-pregate.mjs",
       "status": "fail",
-      "exitCode": 1,
+      "exitCode": 2,
       "counts": {
-        "fail": 7,
-        "pass": 8,
-        "manual": 1
+        "manual": 2,
+        "pass": 13,
+        "warn": 1
       },
-      "detail": "exit 1",
-      "stdout": "  FAIL T01-1440x900: hero berakhir 1649px, fold 900px (selisih 749px, toleransi ±1px)\n  FAIL T02: 1 section >1320px di 1440 (section ke-1) — pecah jadi dua section\n  FAIL T04-1440: layar pertama tanpa satu pun fakta keras (angka, tempat, harga, tanggal)\n  FAIL T01-390x844: hero berakhir 1041px, fold 844px (selisih 197px, toleransi ±1px)\n  Perbaiki lalu jalankan lagi dengan --round 2.\nReport: examples/ades-landing-page/qa/taste-pregate.json"
+      "detail": "exit 2",
+      "stdout": ""
     },
     {
       "stage": "hallmark",
@@ -30,13 +30,13 @@
       "status": "fail",
       "exitCode": 1,
       "counts": {
-        "pass": 16,
-        "fail": 9,
+        "pass": 22,
+        "fail": 3,
         "manual": 1,
         "not_verified": 1
       },
       "detail": "exit 1",
-      "stdout": "  FAIL F12: 3 blok teks sebelum aksi hero (maks 2) — hero terlalu banyak bicara sebelum menjual\n  FAIL F16: 5 Floor FAIL terbuka — perbaiki dulu\n  FAIL R59: semua gap antar-section sama (88px) — gate 59 kena harfiah (\"every gap the same\")\n  FAIL R69: fakta yang sama di >=4 section: \"24 jam\" (6×), \"500.000\" (5×), \"467/467\" (5×) — satu rumah per fakta\n  FAIL F11w: jendela terpadat 132 kata/900px (>80)\nReport: examples/ades-landing-page/qa/hallmark.json"
+      "stdout": "HALLMARK FIX — Floor 2 FAIL / 16 · Reflex terbuka 0 · waivers dipakai 0 · ditolak 0\n  FAIL F11: 883 kata terlihat di halaman (anggaran hallmark: 450) — potong sebelum bicara soal rasa\n  FAIL F16: 1 Floor FAIL terbuka — perbaiki dulu\n  FAIL F11w: jendela terpadat 132 kata/900px (>80)\nReport: examples/ades-landing-page/qa/hallmark.json"
     },
     {
       "stage": "unslop",
@@ -44,46 +44,44 @@
       "status": "fail",
       "exitCode": 1,
       "counts": {
-        "fail": 4,
-        "warn": 3,
+        "pass": 11,
         "manual": 12,
-        "pass": 8
+        "fail": 3,
+        "warn": 1
       },
       "detail": "exit 1",
-      "stdout": "  U5 motion: PASS 2 · FAIL 0 · MANUAL 2 · WARN 1\n  U6 layout: PASS 2 · FAIL 0 · MANUAL 1 · WARN 1\n  U7 depth: PASS 0 · FAIL 0 · MANUAL 1\n  U8 direction: PASS 0 · FAIL 0 · MANUAL 2\n  U9 process: PASS 0 · FAIL 0 · MANUAL 1\nReport: examples/ades-landing-page/qa/unslop.json"
+      "stdout": "  U5 motion: PASS 3 · FAIL 0 · MANUAL 2\n  U6 layout: PASS 2 · FAIL 0 · MANUAL 1 · WARN 1\n  U7 depth: PASS 0 · FAIL 0 · MANUAL 1\n  U8 direction: PASS 0 · FAIL 0 · MANUAL 2\n  U9 process: PASS 0 · FAIL 0 · MANUAL 1\nReport: examples/ades-landing-page/qa/unslop.json"
     },
     {
       "stage": "wdg",
       "script": "qa-wdg.mjs",
-      "status": "fail",
-      "exitCode": 1,
+      "status": "pass",
+      "exitCode": 0,
       "counts": {
-        "pass": 53,
+        "pass": 59,
         "na": 33,
         "manual": 11,
-        "fail": 4,
-        "warn": 3,
+        "warn": 1,
         "automated": 60,
-        "hardFail": 2,
-        "minorFail": 2
+        "hardFail": 0,
+        "minorFail": 0
       },
-      "detail": "exit 1",
-      "stdout": "index.html - [COPY-06] orang pertama 6× (\"kami/saya/kita\") vs orang kedua 3× — upstream menuntut second person; H1 mood line yang sengaja memakai \"kami\" adalah keputusan brief (lihat D3 \"The brief wins\"), bukan pelanggaran otomatis (WARN)\n\nWDG 53/104 pass · 2 hard fail · 2 minor fail · 11 manual · 33 n/a (60 automated of 104)\nVerdict: FAIL\n\nReport: examples/ades-landing-page/qa/wdg.json"
+      "detail": "",
+      "stdout": "index.html - [COPY-06] orang pertama 6× (\"kami/saya/kita\") vs orang kedua 3× — upstream menuntut second person; H1 mood line yang sengaja memakai \"kami\" adalah keputusan brief (lihat D3 \"The brief wins\"), bukan pelanggaran otomatis (WARN)\n\nWDG 59/104 pass · 0 hard fail · 0 minor fail · 11 manual · 33 n/a (60 automated of 104)\nVerdict: PASS\n\nReport: examples/ades-landing-page/qa/wdg.json"
     },
     {
       "stage": "motion",
       "script": "qa-motion.mjs",
-      "status": "fail",
-      "exitCode": 1,
+      "status": "pass",
+      "exitCode": 0,
       "counts": {
         "manual": 5,
-        "pass": 6,
+        "pass": 8,
         "warn": 1,
-        "fail": 2,
         "deviation": 1
       },
-      "detail": "exit 1",
-      "stdout": "MOTION FAIL — 2 fail, 1 warn, 5 manual, 1 deviation, 0 na\n  FAIL M12: hero tidak memakai 100svh; shell tidak memakai 100dvh; hover tidak di-gate @media (hover: hover) and (pointer: fine)\n  FAIL M14: fallback font tanpa size-adjust; font tidak di-preload\n  WARN M04: reveal 600ms lolos allowance marketing emilkowalski (0.5–0.6 dtk) TAPI melebihi cap entrance unslop (300–500ms) — konflik lintas tahap untuk pemilik compiler\n  DEVIATION M13: DEVIATION (bukan FAIL): reduced-motion mematikan animasi total (CSS transition:none + guard JS early-return) — emilkowalski minta varian lebih lembut (opacity-only), tapi mematikan\nReport: examples/ades-landing-page/qa/motion.json"
+      "detail": "",
+      "stdout": "MOTION PASS — 0 fail, 1 warn, 5 manual, 1 deviation, 0 na\n  WARN M04: reveal 600ms lolos allowance marketing emilkowalski (0.5–0.6 dtk) TAPI melebihi cap entrance unslop (300–500ms) — konflik lintas tahap untuk pemilik compiler\n  DEVIATION M13: DEVIATION (bukan FAIL): reduced-motion mematikan animasi total (CSS transition:none + guard JS early-return) — emilkowalski minta varian lebih lembut (opacity-only), tapi mematikan\nReport: examples/ades-landing-page/qa/motion.json"
     }
   ]
 }

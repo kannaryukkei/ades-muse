@@ -1,11 +1,10 @@
 {
   "stage": "D1 anti-default veto (frontend-design)",
   "source": "data/anti-default-veto.json",
-  "verdict": "VETO FAIL 4",
+  "verdict": "VETO PASS",
   "counts": {
-    "warn": 3,
-    "pass": 1,
-    "fail": 4
+    "warn": 4,
+    "pass": 4
   },
   "checks": [
     {
@@ -41,71 +40,48 @@
     {
       "id": "V4",
       "name": "saas-card-kit",
-      "status": "fail",
-      "detail": "3× <figure.quote reveal> identik, 3× <article.case reveal> identik; gradient wash dekoratif di 4 aturan",
+      "status": "pass",
+      "detail": "gradient wash dekoratif di 4 aturan — hanya 1 sinyal: kemiripan, bukan vonis",
       "signals": [
-        "3× <figure.quote reveal> identik, 3× <article.case reveal> identik",
         "gradient wash dekoratif di 4 aturan"
       ],
-      "identicalGroups": [
-        {
-          "key": "figure.quote reveal",
-          "count": 3,
-          "childSig": "span.example-badge|span.outcome"
-        },
-        {
-          "key": "article.case reveal",
-          "count": 3,
-          "childSig": "p.case-kind|p.case-result|span.example-badge"
-        }
-      ]
+      "identicalGroups": []
     },
     {
       "id": "V5",
       "name": "template-chrome",
-      "status": "fail",
-      "detail": "eyebrow all-caps tracked-out: 22 selector (.strip, .brand, .btn, .cta, …); meta string \"A · B · C\": 2× (\" yang di-build. Konsultasi 24 jam 24 jam · setiap hari · via…\"); label \"WORD — fragment\": 2× (\"ADES — b\")",
+      "status": "warn",
+      "detail": "eyebrow all-caps tracked-out: 13 selector (.brand, .btn, .cta, .ghost, …)",
       "signals": [
-        "eyebrow all-caps tracked-out: 22 selector (.strip, .brand, .btn, .cta, …)",
-        "meta string \"A · B · C\": 2× (\" yang di-build. Konsultasi 24 jam 24 jam · setiap hari · via…\")",
-        "label \"WORD — fragment\": 2× (\"ADES — b\")"
+        "eyebrow all-caps tracked-out: 13 selector (.brand, .btn, .cta, .ghost, …)"
       ]
     },
     {
       "id": "V6",
       "name": "numbered-non-sequence",
-      "status": "fail",
-      "detail": "kepala section bernomor (01, 02, 03) padahal section bukan urutan — numeral hanya benar di dalam langkah proses (3 pstep-num di Cara Kerja dipertahankan)",
-      "signals": [
-        "kepala section bernomor (01, 02, 03) padahal section bukan urutan — numeral hanya benar di dalam langkah proses (3 pstep-num di Cara Kerja dipertahankan)"
-      ],
-      "sectionHeadNumerals": [
-        "01",
-        "02",
-        "03"
-      ],
+      "status": "pass",
+      "detail": "tidak ada numeral kepala section",
+      "signals": [],
+      "sectionHeadNumerals": [],
       "trueSequenceNumerals": 3
     },
     {
       "id": "V7",
       "name": "boldness-everywhere",
       "status": "warn",
-      "detail": "boldness dibelanjakan di 6 tempat (H1 weight 900 raksasa; 3 CTA terisi signal; numeral kepala section raksasa (3); top strip atas header; demo hidup di hero; dotted leaders dominan (17×)) — pilih SATU yang dipertahankan (skill tidak berkata yang mana)",
+      "detail": "boldness dibelanjakan di 3 tempat (H1 weight 900 raksasa; 3 CTA terisi signal; demo hidup di hero) — pilih SATU yang dipertahankan (skill tidak berkata yang mana)",
       "signals": [
         "H1 weight 900 raksasa",
         "3 CTA terisi signal",
-        "numeral kepala section raksasa (3)",
-        "top strip atas header",
-        "demo hidup di hero",
-        "dotted leaders dominan (17×)"
+        "demo hidup di hero"
       ]
     },
     {
       "id": "V8",
       "name": "scattered-motion",
-      "status": "fail",
-      "detail": "34 reveal (fade-and-slide di tiap section) — satu momen orkestrasi saja yang diizinkan",
-      "revealCount": 34
+      "status": "pass",
+      "detail": "1 reveal — dalam batas satu momen orkestrasi",
+      "revealCount": 1
     }
   ],
   "pinnedPaletteNote": "Palet berasal dari kontrak (brief) — V1/V2 hanya diagnosis (warn), bukan fail: \"the brief's own words always win\"."

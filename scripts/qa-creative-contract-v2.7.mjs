@@ -977,12 +977,12 @@ function validateV2_2(c) {
   // Satu-satunya fallback yang masuk akal: degrades-gracefully (bila origin
   // tidak terjangkau, browser mengabaikan preconnect dan font tetap dimuat
   // lewat stylesheet; tidak ada file lokal yang bisa menggantikannya).
-  const EXTERNAL_KINDS = ['js', 'font', 'css', 'image', 'other', 'preconnect'];
+  const EXTERNAL_KINDS = ['js', 'font', 'css', 'image', 'other', 'preconnect', 'font-file'];
   const FALLBACK_KINDS = ['local-file', 'system-font', 'degrades-gracefully'];
   // Which fallback kind each dependency kind allows (design table,
   // §Fallback kinds). A js dependency with a system-font fallback is not
   // a fallback.
-  const FALLBACK_FITS = { js: ['local-file'], css: ['local-file'], image: ['local-file'], font: ['system-font'], other: ['degrades-gracefully'], preconnect: ['degrades-gracefully'] };
+  const FALLBACK_FITS = { js: ['local-file'], css: ['local-file'], image: ['local-file'], font: ['system-font'], 'font-file': ['degrades-gracefully', 'system-font'], other: ['degrades-gracefully'], preconnect: ['degrades-gracefully'] };
   const ext = c.external;
   const deps = isPlainObject(ext) ? ext.dependencies : undefined;
   const depsArr = Array.isArray(deps) ? deps : [];
@@ -1015,7 +1015,7 @@ function validateV2_2(c) {
     check(`${label}.url is an https:// or // URL`,
       typeof url === 'string' && (/^https:\/\//i.test(url) || url.startsWith('//')),
       typeof url === 'string' ? `"${url}"` : 'missing');
-    check(`${label}.kind is js|font|css|image|other|preconnect`,
+    check(`${label}.kind is js|font|css|image|other|preconnect|font-file`,
       EXTERNAL_KINDS.includes(d?.kind), `kind=${d?.kind ?? 'missing'}`);
     check(`${label}.purpose present`, nonEmptyString(d?.purpose, 3));
     const fb = d?.fallback;

@@ -10,9 +10,8 @@
   "note": "Canonical tokens: data/motion-policy.json. compile.mjs does NOT read that file yet (outside scope) — this script checks the contract + built HTML/CSS against it.",
   "counts": {
     "manual": 5,
-    "pass": 6,
+    "pass": 8,
     "warn": 1,
-    "fail": 2,
     "deviation": 1
   },
   "checks": [
@@ -68,7 +67,7 @@
       "id": "M09",
       "name": "One entrance per container, stagger 30–80ms",
       "status": "manual",
-      "detail": "reveal dipicu scroll (start 'top 88%', once) — simultaneity hanya bisa diputuskan di render. 8 container dengan >1 elemen .reveal (bukti-angka: 10, kenapa-ades: 5, cara-kerja: 4). Agen: scroll pelan — apakah dua elemen dalam satu container pernah beranimasi bersamaan tanpa stagger? Stagger: 30–80ms, total produk UI <~300ms, hero/marketing 100–150ms."
+      "detail": "reveal dipicu scroll (start 'top 88%', once) — simultaneity hanya bisa diputuskan di render. satu entrance per container terpenuhi di struktur. Agen: scroll pelan — apakah dua elemen dalam satu container pernah beranimasi bersamaan tanpa stagger? Stagger: 30–80ms, total produk UI <~300ms, hero/marketing 100–150ms."
     },
     {
       "id": "M10",
@@ -85,8 +84,8 @@
     {
       "id": "M12",
       "name": "Mobile: 100svh/100dvh, input >=16px, touch-action, hover gate",
-      "status": "fail",
-      "detail": "hero tidak memakai 100svh; shell tidak memakai 100dvh; hover tidak di-gate @media (hover: hover) and (pointer: fine)"
+      "status": "pass",
+      "detail": "hero 100svh, shell 100dvh, font input >=16px, touch-action manipulation, hover di-gate"
     },
     {
       "id": "M13",
@@ -97,14 +96,14 @@
     {
       "id": "M14",
       "name": "Layout shift: img dims, font size-adjust + preload, skeleton",
-      "status": "fail",
-      "detail": "fallback font tanpa size-adjust; font tidak di-preload"
+      "status": "pass",
+      "detail": "img berdimensi, fallback font size-adjust + preload"
     },
     {
       "id": "M15",
       "name": "GSAP token conformance",
       "status": "pass",
-      "detail": "reveal 34 elemen — kanon: y:24, 0.6s, power2.out, start 'top 88%', once (verifikasi nilai di build, bukan di kontrak); parallax 0% — sesuai kanon (tanpa parallax)"
+      "detail": "reveal 1 elemen — kanon: y:24, 0.6s, power2.out, start 'top 88%', once (verifikasi nilai di build, bukan di kontrak); parallax 0% — sesuai kanon (tanpa parallax)"
     }
   ]
 }

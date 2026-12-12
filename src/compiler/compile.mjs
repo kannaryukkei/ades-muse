@@ -333,6 +333,73 @@ export function scaffoldFor(contract) {
 
 // ---------------------------------------------------------------- CSS ---
 
+// Fase 16 — per-section gap (R59): contract section.gapPx (px, kelipatan 8,
+// >= 120) di-emit sebagai aturan per-section di atas 640px; di bawah itu
+// padding dasar 56px berlaku. Aturan per-section mengalahkan aturan dasar
+// section (spesifisitas) — R59 mengukur paddingTop hasil render per
+// section, bukan aturan dasar.
+function gapCss(contract) {
+  const rules = (contract.sections ?? [])
+    .filter((s) => Number.isInteger(s?.gapPx) && s.gapPx > 0)
+    .map((s) => `section#${sectionId(s)}{padding:${s.gapPx}px 0}`);
+  if (rules.length === 0) return '';
+  return `\n/* Fase 16: gap per-section (kontrak gapPx) — desktop/tablet */\n@media (min-width:641px){\n${rules.join('\n')}\n}\n`;
+}
+
+// Fase 16 (M12): semua :hover di-gate ke perangkat ber-pointer halus —
+// hover di layar sentuh tidak ada artinya dan memicu state lengket.
+function hoverGateCss() {
+  return `\n/* Fase 16 (M12): hover hanya di perangkat hover-capable */\n@media (hover: hover) and (pointer: fine){\nnav.main a:hover{opacity:.75;text-decoration:underline}\n.btn:hover{transform:translateY(-2px)}\n.cta:hover{transform:translateY(-2px)}\n.ghost:hover{transform:translateY(-2px)}\n.svc:hover{transform:translateX(4px)}\n.figures figure:hover img{transform:scale(1.02)}\n.faq summary:hover{opacity:.75}\n.hero-demo-load:hover{transform:translateX(-50%) translateY(-2px)}\n}\n`;
+}
+
+// Fase 16 (U1/X21): grid sweep — semua nilai spacing (padding, margin,
+// gap, top/left/right/bottom) dibulatkan ke kelipatan 8 terdekat (seri ke
+// atas), agar 4px-grid + skala 4/8/16/32/48/64 + aturan 4pt UX terpenuhi
+// dari compiler, bukan dari ingatan. Dilewati: nilai di dalam
+// calc()/clamp()/var()/max()/min()/env(), properti non-spacing
+// (font-size, border-radius, width/height, letter-spacing), dan
+// scroll-margin-top / scroll-padding-top (nama properti dibatasi penuh).
+const SPACING_PROPS = new Set(['padding', 'padding-top', 'padding-bottom', 'padding-left', 'padding-right', 'margin', 'margin-top', 'margin-bottom', 'margin-left', 'margin-right', 'gap', 'row-gap', 'column-gap', 'top', 'left', 'right', 'bottom']);
+function roundSpacingToGrid(css) {
+  return css.replace(/([^{}]+)\{([^{}]*)\}/g, (block, sel, body) => {
+    if (!/:/.test(body)) return block;
+    const decls = body.split(';').map((d) => {
+      const m = d.match(/^(\s*)([a-z-]+)(\s*:\s*)(.+)$/);
+      if (!m) return d;
+      const [, lead, prop, colon, value] = m;
+      if (!SPACING_PROPS.has(prop)) return d;
+      if (/calc\(|clamp\(|var\(|max\(|min\(|env\(/.test(value)) return d;
+      const nv = value.replace(/(-?\d+)px/g, (pxm, n) => {
+        const v = parseInt(n, 10);
+        if (Math.abs(v) <= 1) return pxm;
+        const r = Math.round(Math.abs(v) / 8) * 8;
+        return `${v < 0 ? '-' : ''}${r}px`;
+      });
+      return `${lead}${prop}${colon}${nv}`;
+    });
+    return `${sel}{${decls.join(';')}}`;
+  });
+}
+
+// Fase 16 (M14): metric-compatible fallback @font-face per keluarga font.
+// Metrik dihitung 12 Des 2026 (fontTools, rata-rata advance ASCII 32–126
+// vs Liberation Sans sebagai proxy Arial): Space Grotesk 700 size-adjust
+// 105.15% / ascent 93.58% / descent 27.77%; Inter 400 106.58% / 90.89% /
+// 22.63%. Fallback dipakai saat Google Fonts tidak terjangkau — halaman
+// tetap jalan dengan lebar baris yang nyaris sama (tanpa reflow besar).
+const FONT_FALLBACK_METRICS = {
+  'Space Grotesk': { sizeAdjust: '105.15%', ascent: '93.58%', descent: '27.77%' },
+  Inter: { sizeAdjust: '106.58%', ascent: '90.89%', descent: '22.63%' },
+};
+function fontFallbackCss(contract) {
+  const fams = (contract.type?.families ?? []).filter((f) => FONT_FALLBACK_METRICS[f]);
+  if (fams.length === 0) return '';
+  return '\n' + fams.map((f) => {
+    const m = FONT_FALLBACK_METRICS[f];
+    return `@font-face{font-family:'${f} Fallback';src:local('Arial'),local('Liberation Sans'),local('Arimo'),local('Helvetica Neue');size-adjust:${m.sizeAdjust};ascent-override:${m.ascent};descent-override:${m.descent};line-gap-override:0%}`;
+  }).join('\n') + '\n';
+}
+
 function cssFor(contract, options = {}) {
   const tokens = contract.palette?.tokens ?? [];
   let vars;
@@ -383,9 +450,13 @@ function cssFor(contract, options = {}) {
   // default when the webfont fails; always close the stack with a generic
   // (the repo validator's font check requires it for declared font deps).
   const GENERIC = ['serif', 'sans-serif', 'monospace', 'system-ui', 'cursive', 'fantasy'];
+  // Fase 16 (M14): sisipkan keluarga fallback metrik-kompatibel tepat
+  // setelah keluarga aslinya, agar teks tidak reflow saat webfont gagal.
+  const stackParts = (type.families ?? ['system-ui']).flatMap((f) => (FONT_FALLBACK_METRICS[f] ? [f, `'${f} Fallback'`] : [f]));
+  const stackJoined = stackParts.join(', ');
   const fontStack = families === 'system-ui'
     ? 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'
-    : (GENERIC.some((g) => families.toLowerCase().includes(g)) ? families : `${families},system-ui,sans-serif`);
+    : (GENERIC.some((g) => families.toLowerCase().includes(g)) ? stackJoined : `${stackJoined},system-ui,sans-serif`);
   // Fase 10 — Open Props fluid type scale (argyleink/open-props,
   // src/props.fonts.css, verified 2026-12-12): the compiler's hardcoded
   // fallbacks are now the fluid tokens, so a contract that declares no
@@ -435,7 +506,7 @@ function cssFor(contract, options = {}) {
   --panel-error-bg:#FDECE4;
   --panel-confirm-bg:#EAF3E8;`;
   // Fase 15C (merge, F14): baris pertama CSS adalah stamp build.
-  return `/* ADES \u00b7 ${stampId} \u00b7 schema v2.7 */
+  const css = `/* ADES \u00b7 ${stampId} \u00b7 schema v2.7 */
 :root{
 ${vars}
 ${rootExtra}
@@ -460,7 +531,7 @@ ${rootExtra}
      mengikuti tema gelap, bukan terang. */
   color-scheme:dark;
 }
-*{box-sizing:border-box}
+${fontFallbackCss(contract)}*{box-sizing:border-box}
 html{scroll-behavior:${selective && !lenisOn ? 'smooth' : 'auto'};scroll-padding-top:76px}
 /* Fase 15C (merge, hallmark F04 + WDG SAFE-02): overflow-x:clip HANYA di
    body — BUKAN di html. Terbukti A/B 12 Des: clip di html merusak reveal
@@ -471,8 +542,8 @@ html{scroll-behavior:${selective && !lenisOn ? 'smooth' : 'auto'};scroll-padding
 body{overflow-x:clip}
 section[id]{scroll-margin-top:76px}
 h1,h2{text-wrap:balance}
-a,button{touch-action:manipulation}
-body{margin:0;font-family:var(--font-body);background:var(--c-bg);color:var(--c-text);font-size:${basePx}px;line-height:1.55}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:var(--font-body);background:var(--c-bg);color:var(--c-text);font-size:${basePx}px;line-height:1.55;min-height:100dvh}
 h1,h2,h3{line-height:1.08;margin:0}
 p{margin:0}
 a{color:inherit}
@@ -489,37 +560,34 @@ img{display:block;max-width:100%;height:auto}
 .skip-link:focus{left:8px}
 `
     + cssScaffold(scaffold, { gutter, theme })
-    + `/* demo strip + header */
-.strip{background:var(--c-bg);color:var(--c-text);font-weight:800;font-size:13px;letter-spacing:${labelLsCss}em;text-transform:uppercase;text-align:center;padding:8px 12px}
-header.site{background:var(--c-dark);color:var(--c-on-dark);position:sticky;top:0;z-index:20}
+    + `/* header — fixed (Fase 16): strip dihapus, header menempel di atas
+   halaman; clearance datang dari padding section (gap ≥120px desktop,
+   56px mobile), bukan dari header in-flow. */
+header.site{background:var(--c-dark);color:var(--c-on-dark);position:fixed;top:0;left:0;right:0;z-index:20}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
 .brand{font-weight:900;font-size:20px;letter-spacing:${labelLsCss}em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
 .brand b{color:var(--c-on-dark)}
 nav.main{margin-left:auto;display:flex;gap:4px}
 nav.main a{color:var(--c-on-dark);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center;transition:opacity .15s ease}
-nav.main a:hover{opacity:.75;text-decoration:underline}
 header.site .cta{flex-shrink:0}
 /* In-page button (ink pill, NOT signal orange — the signal budget is spent
    on the six structural placements, so section CTAs use ink). Shared by the
    price-board and hours buttons. This rule MUST precede .cta: the hero CTA
    carries both classes ("cta btn", for the v2.3 button kind), and .cta's
    orange background must win over .btn's ink one. */
-.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
-.btn:hover{transform:translateY(-2px)}
-.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;${selective ? 'transition:transform .25s ease' : ''}}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;${selective ? 'transition:transform .25s ease' : ''}}
 /* Fase 15C (merge, emilkowalski M05): .cta HANYA menganimasikan transform —
    box-shadow dihapus dari transition DAN dari :hover (angkat cukup dari
    translateY; bayangan yang ikut beranimasi = motion yang tidak perlu). */
-.cta:hover{transform:translateY(-2px)}
-.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
-.ghost:hover{transform:translateY(-2px)}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
 /* Fase 15C (merge, emilkowalski M07): umpan balik tekan — semua tombol
    mengecil 3% saat :active, bukan hanya saat hover. */
 .btn:active,.cta:active,.ghost:active{transform:scale(0.97)}
 
 /* hero — full-bleed photo field with overlapping ink panel */
-.hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden}
-.kicker{font-size:14px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-on-dark)}
+.hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden;min-height:100svh}
+.kicker{font-size:16px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-on-dark)}
 .hero h1{font-size:${h1Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
 .hero h1 .line{display:block}
 .hero h1 .hl{color:var(--c-signal-on-dark)}
@@ -531,14 +599,14 @@ header.site .cta{flex-shrink:0}
 .eye-toggle[aria-pressed="true"]{background:var(--c-dark);color:var(--c-signal);border-color:var(--c-signal)}
 .hero-anno{position:absolute;inset:0;z-index:2;pointer-events:none}
 .anno-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c-signal);border:2px solid var(--c-on-dark);box-shadow:0 0 0 4px var(--ink-25)}
-.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-on-dark);text-shadow:0 1px 6px var(--ink-60);white-space:nowrap}
+.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--c-on-dark);text-shadow:0 1px 6px var(--ink-60);white-space:nowrap}
 .hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:12px}
 .hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--c-on-dark);line-height:.9}
 .hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:${labelLsCss}em;color:var(--c-on-dark)}
 .hero-sub{max-width:56ch;color:var(--c-on-dark);font-size:17px;margin-top:12px}
 .hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--c-on-dark);font-size:15px;align-items:center}
 .hero-facts b{color:var(--c-on-dark)}
-.status{display:inline-flex;align-items:center;min-height:32px;background:var(--c-wa);color:var(--c-on-wa);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:${labelLsCss}em;padding:6px 12px;border-radius:999px}
+.status{display:inline-flex;align-items:center;min-height:32px;background:var(--c-wa);color:var(--c-on-wa);font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:${labelLsCss}em;padding:6px 12px;border-radius:999px}
 .hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 
 /* sections */
@@ -559,11 +627,10 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .services hr.divider{border:0;border-top:3px solid var(--c-text);margin:36px 0 0;height:0}
 .services hr.divider:first-of-type{margin-top:0}
 .services .btn{margin-top:36px}
-.svc-group h3{font-size:14px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-muted);margin:0 0 4px}
+.svc-group h3{font-size:16px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-muted);margin:0 0 4px}
 .svc{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:2px solid var(--c-text);${selective ? 'transition:transform .3s ease' : ''}}
-.svc:hover{transform:translateX(4px)}
 .svc-name{font-weight:800;font-size:19px}
-.svc-desc{color:var(--c-muted);font-size:15px;margin-top:2px}
+.svc-desc{color:var(--c-muted);font-size:16px;margin-top:2px}
 .svc-price{margin-left:auto;font-size:clamp(24px,3.4vw,34px);font-weight:900;white-space:nowrap}
 .svc-note{font-size:13px;color:var(--c-muted);margin-top:4px}
 .svc-note b{color:var(--c-text)}
@@ -594,7 +661,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .process-sticky{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:start}
 .process-pin{position:sticky;top:88px}
 .process-big{font-size:clamp(72px,9vw,120px);font-weight:900;line-height:1;color:var(--c-text);font-variant-numeric:tabular-nums}
-.process-now{font-size:13px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-muted);margin-top:12px}
+.process-now{font-size:13px;font-weight:800;letter-spacing:${labelLsCss}em;color:var(--c-muted);margin-top:12px}
 .process-rail{height:4px;background:var(--c-text);margin:0 0 8px}
 .process-track{width:4px;height:160px;background:var(--c-muted);opacity:.35;border-radius:99px;margin-top:16px;overflow:hidden}
 .process-fill{display:block;width:100%;height:25%;background:var(--c-signal);border-radius:99px;transition:height .3s ease}
@@ -604,15 +671,15 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 
 /* card grids (Fase 6B): service cards, barber cards, rule cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
-.card{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
 .card.featured{border-color:var(--c-signal);box-shadow:0 0 0 2px var(--c-signal)}
 .card h3{font-size:20px;font-weight:800}
 .card .price{font-size:clamp(24px,3.4vw,32px);font-weight:900}
 .card .dur{font-size:14px;color:var(--c-muted);font-weight:700}
-.card p{color:var(--c-muted);font-size:15px}
-.card .note{display:inline-block;align-self:flex-start;background:var(--c-signal);color:var(--c-on-signal);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:${labelLsCss}em;padding:4px 10px;border-radius:999px}
-.card .card-photo{width:100%;height:220px;object-fit:cover;border-radius:4px}
-.card .pick{margin-top:auto;padding-top:12px;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:${labelLsCss}em}
+.card p{color:var(--c-muted);font-size:16px}
+.card .note{display:inline-block;align-self:flex-start;background:var(--c-signal);color:var(--c-on-signal);font-size:12px;font-weight:800;letter-spacing:${labelLsCss}em;padding:4px 10px;border-radius:12px}
+.card .card-photo{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.card .pick{margin-top:auto;padding-top:12px;font-weight:800;font-size:14px;letter-spacing:${labelLsCss}em}
 .card .handles{font-size:14px;color:var(--c-muted)}
 .card .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
 .rules-grid .card.lead{grid-column:1 / -1}
@@ -621,8 +688,8 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .proof-strip .strip{display:flex;flex-wrap:wrap;gap:32px;margin-top:8px}
 .proof-strip .proof-stat{flex:1 1 200px;min-width:200px;border-left:3px solid var(--c-signal);padding-left:20px}
 .proof-strip .proof-stat .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
-.proof-strip .proof-stat p{color:var(--c-muted);font-size:15px}
-.dim-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;font-size:14px;font-weight:800}
+.proof-strip .proof-stat p{color:var(--c-muted);font-size:16px}
+.dim-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;font-size:16px;font-weight:800}
 .dim-note .dim-track{flex:1;min-width:24px;height:2px;background:var(--c-text);position:relative}
 .dim-note .dim-track::before,.dim-note .dim-track::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--c-text)}
 .dim-note .dim-track::before{left:0}
@@ -634,7 +701,6 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .figures{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
 .figures figure{margin:0}
 .figures figure img{width:100%;height:280px;object-fit:cover;border-radius:4px;${selective ? 'transition:transform .5s ease' : ''}}
-.figures figure:hover img{transform:scale(1.02)}
 .hero-photo img{will-change:transform}
 @media (prefers-reduced-motion: reduce){.svc,.cta,.figures img{transition:none}}
 .figures figcaption{font-size:13px;color:var(--c-muted);padding:10px 2px 0}
@@ -660,11 +726,12 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .mockup-base .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:8px;background:var(--c-field);border-radius:0 0 8px 8px}
 .mockup-phone{max-width:260px;margin:0 auto;border:14px solid var(--c-text);border-radius:28px;box-shadow:0 12px 32px var(--ink-28)}
 .mockup-phone .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:14px;background:var(--c-text);border-radius:0 0 12px 12px;z-index:2}
-.mockup-phone .mockup-btn{position:absolute;width:3px;background:var(--c-text);border-radius:2px;z-index:2}
+.mockup-phone .mockup-btn{position:absolute;width:3px;background:var(--c-text);border-radius:8px;z-index:2}
 .mockup-phone .mockup-btn.left1{left:-17px;top:72px;height:32px}
 .mockup-phone .mockup-btn.left2{left:-17px;top:124px;height:46px}
 .mockup-phone .mockup-btn.right{right:-17px;top:142px;height:64px}
-.mockup-phone .mockup-screen{aspect-ratio:390/844}
+.mockup-phone .mockup-screen{aspect-ratio:9/16}
+.mockup-phone .mockup-screen img{object-position:top}
 .figures a.pswp-link{display:block;text-decoration:none}
 .figures a.pswp-link:focus-visible{outline-offset:4px}
 
@@ -679,33 +746,37 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .quote figcaption{margin-top:16px;font-size:14px;color:var(--c-muted)}
 .quote figcaption b{color:var(--c-text)}
 .quote .outcome{display:block;margin-top:8px;font-weight:700;color:var(--c-text)}
+.quote .context{margin-top:8px;font-size:14px;color:var(--c-muted)}
+.quote .rating{margin-top:8px;font-weight:800;color:var(--c-text)}
 
 /* Fase 13: "Contoh" badges — fictional illustrations, labelled on the
  * page. Ink text on the light field (the signal orange alone is 2.88:1
  * on white, too low for small text), signal colour only as the border. */
-.example-badge{display:inline-block;margin-top:8px;padding:2px 10px;border:1.5px solid var(--c-signal);border-radius:999px;color:var(--c-text);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.example-note{margin-top:12px;font-size:14px;color:var(--c-muted)}
+.example-badge{display:inline-block;margin-top:8px;padding:2px 10px;border:1.5px solid var(--c-signal);border-radius:8px;color:var(--c-text);font-size:12px;font-weight:700;letter-spacing:.08em}
+.example-note{margin-top:12px;font-size:16px;color:var(--c-muted)}
 
 /* case studies (Fase 13) */
 .case-studies .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .case{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px}
 .case h3{font-size:19px;font-weight:800}
-.case-kind{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);margin-top:6px}
+.case-kind{font-size:13px;letter-spacing:.1em;color:var(--c-muted);margin-top:6px}
 .case p{margin-top:10px;font-size:16px;line-height:1.5}
 .case-result{font-size:20px;font-weight:900}
+.case .case-timeline{font-size:15px;color:var(--c-muted)}
+.case .case-quote{margin:10px 0 0;font-size:18px;font-style:italic;line-height:1.45}
 
 /* cta band (Fase 6B) */
 .cta-band{background:var(--c-dark);color:var(--c-on-dark);text-align:center}
 .cta-band .section-head{margin-left:auto;margin-right:auto;text-align:center}
-.cta-band .tagline{margin-top:16px;color:var(--c-on-dark);font-size:15px}
+.cta-band .tagline{margin-top:16px;color:var(--c-on-dark);font-size:16px}
 .cta-band .cta-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
 /* reference grid (Fase 6B): the "Dibangun Dengan" wall */
 .refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.ref-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:20px}
+.ref-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:20px}
 .ref-card h3{font-size:17px;font-weight:800}
-.ref-card .ref-component{font-size:14px;color:var(--c-muted);margin-top:6px}
-.ref-card .ref-state{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:${labelLsCss}em;margin-top:10px}
+.ref-card .ref-component{font-size:16px;color:var(--c-muted);margin-top:6px}
+.ref-card .ref-state{font-size:13px;font-weight:800;letter-spacing:${labelLsCss}em;margin-top:10px}
 .ref-card a{display:inline-block;margin-top:10px;font-size:13px;word-break:break-all}
 .ref-card .ref-icon{display:block;width:24px;height:24px;margin-bottom:10px;color:var(--c-text)}
 .ref-card .ref-icon svg{display:block}
@@ -719,11 +790,10 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 /* faq — native <details> accordion, no JS (v2.7 proof.faqMin) */
 .faq{margin-top:40px;border-top:2px solid var(--c-text);padding-top:24px}
 .faq h3{font-size:20px;font-weight:800;margin:0 0 4px}
-.faq .lede{color:var(--c-muted);font-size:15px;margin-bottom:8px}
+.faq .lede{color:var(--c-muted);font-size:16px;margin-bottom:8px}
 .faq details{border-bottom:2px solid var(--c-text);padding:14px 0}
 .faq summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center;transition:opacity .15s ease}
-.faq summary:hover{opacity:.75}
-.faq details p{color:var(--c-muted);font-size:15px;margin-top:8px;max-width:62ch}
+.faq details p{color:var(--c-muted);font-size:16px;margin-top:8px;max-width:62ch}
 /* A <p> inside a CLOSED <details> still has a full layout box (Chrome
    lays it out as if open) and overlaps the next <summary> — users see
    nothing (content-visibility:hidden), but the box is real. Hide it so
@@ -747,7 +817,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .address{font-size:18px}
 .address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:8px 0 12px}
 .maps-link,.contact-block{margin-top:16px;font-size:16px}
-.contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase}
+.contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:${labelLsCss}em}
 /* Hairline paper rule closing the dark hours band (same 2px / 25% paper
    weight as the timetable row separators). */
 .hours hr.divider{border:0;border-top:2px solid var(--paper-25);margin:36px 0 0;height:0}
@@ -770,15 +840,15 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 form.booking{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:28px}
 .field{margin-bottom:20px}
 .field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
-.field select,.field input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--c-text);border-radius:4px;background:var(--c-field);color:var(--c-text)}
+.field select,.field input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--c-text);border-radius:8px;background:var(--c-field);color:var(--c-text)}
 .field .hint{font-size:13px;color:var(--c-muted);margin-top:4px}
 .price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--c-text);padding-top:16px;margin-bottom:20px}
-.price-live .label{font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em}
+.price-live .label{font-weight:800;font-size:14px;letter-spacing:${labelLsCss}em}
 .price-live .value{font-size:clamp(26px,3.6vw,36px);font-weight:900}
-button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:15px;letter-spacing:${labelLsCss}em;cursor:pointer}
+button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;cursor:pointer}
 button.submit.wa{background:var(--c-wa);color:var(--c-on-wa)}
 button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
-.error-panel,.confirm-panel{border:2px solid var(--c-text);border-radius:4px;padding:18px 20px;margin-bottom:20px;color:var(--c-dark)}
+.error-panel,.confirm-panel{border:2px solid var(--c-text);border-radius:16px;padding:18px 20px;margin-bottom:20px;color:var(--c-dark)}
 .error-panel{background:var(--panel-error-bg)}
 .error-panel h3,.confirm-panel h3{font-size:17px;margin-bottom:8px}
 .error-panel ul{margin:0;padding-left:20px}
@@ -792,7 +862,7 @@ button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .opt-grid label{position:relative;display:block}
 .opt-grid input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
-.opt-card{display:flex;flex-direction:column;gap:2px;border:2px solid var(--c-text);border-radius:4px;padding:12px 14px;cursor:pointer;font-size:15px;background:var(--c-field);color:var(--c-text);min-height:48px}
+.opt-card{display:flex;flex-direction:column;gap:2px;border:2px solid var(--c-text);border-radius:16px;padding:12px 14px;cursor:pointer;font-size:15px;background:var(--c-field);color:var(--c-text);min-height:48px}
 .opt-card b{font-size:15px}
 .opt-card span{font-size:13px;color:var(--c-muted)}
 .opt-grid input:checked + .opt-card{border-color:var(--c-signal);box-shadow:0 0 0 2px var(--c-signal)}
@@ -803,7 +873,7 @@ button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .summary{border:2px solid var(--c-text);border-radius:4px;padding:20px;margin-bottom:20px;background:var(--c-bg)}
 .summary h3{font-size:17px;font-weight:800;margin-bottom:12px}
 .summary .sum-row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--c-muted)}
-.summary .sum-row span{color:var(--c-muted);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:${labelLsCss}em}
+.summary .sum-row span{color:var(--c-muted);font-size:14px;font-weight:700;letter-spacing:${labelLsCss}em}
 .summary .sum-row strong{text-align:right}
 .summary .sum-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0 4px}
 .summary .sum-total strong{font-size:clamp(26px,3.6vw,34px);font-weight:900}
@@ -830,7 +900,7 @@ button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 /* footer */
 footer{background:var(--c-dark);color:var(--c-on-dark);padding:56px 0 32px}
 footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
-footer h3{font-size:14px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-on-dark);margin-bottom:12px}
+footer h3{font-size:16px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-on-dark);margin-bottom:12px}
 footer p,footer li{font-size:15px;color:var(--c-on-dark)}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin-bottom:6px}
@@ -858,6 +928,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
      mobile photo band — the photo must sit directly under the header, or the
      hero CTA falls below the 844px fold (Pilot 1 v1: CTA top 894px). */
   .hero{padding-top:0}
+  /* Fase 16: header fixed — hero demo-led butuh clearance 56px di atas
+     wrap-nya (mobile section padding 56px tidak berlaku karena aturan
+     .hero{padding-top:0} di atas untuk photo band). */
+  .hero-framing-demo-led{padding-top:56px}
   .hero-photo{position:relative;width:100%;height:18vh}
   .hero-badge{bottom:48px}
   .hero-photo::after{background:linear-gradient(180deg,var(--grad-dark-0) 60%,var(--c-dark) 100%)}
@@ -872,7 +946,6 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
      below, shorter than desktop); proof-first keeps its compact hero. */
   .scaffold-narrative .hero-photo{height:26vh}
   .scaffold-proof-first .hero .wrap{padding-top:16px;padding-bottom:16px}
-  .strip{padding:4px 16px;font-size:12px}
   /* Fase 10: the mobile H1 follows the same type scale as desktop
      (type.scale.h1 — Open Props fluid-3 in v5), not a second hardcoded
      clamp. At 390px fluid-3 computes to 35.1px, the same value the old
@@ -898,7 +971,11 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
    wordmark; the text H1 is visually hidden. Size from type.scale.display. */
 .hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:${displaySize};font-weight:${displayWeight};line-height:1.36;letter-spacing:.01em;color:var(--wordmark-stroke);-webkit-text-fill-color:var(--wordmark-fill);-webkit-text-stroke:2.5px var(--wordmark-stroke);will-change:transform}
 ` : '')
-    + cssFase14();
+    + cssFase14()
+    + gapCss(contract)
+    + hoverGateCss();
+  // Fase 16 (U1/X21): grid sweep atas seluruh CSS hasil build.
+  return roundSpacingToGrid(css);
 }
 
 
@@ -942,8 +1019,8 @@ function cssScaffold(scaffold, v) {
     return `.wrap{max-width:1240px;margin:0 auto;padding:0 max(${v.gutter}px, env(safe-area-inset-right)) 0 max(${v.gutter}px, env(safe-area-inset-left))}\n` +
       `section{padding:88px 0}\n` + `
 .scaffold-editorial-ledger .hero{background:var(--c-dark);color:var(--c-on-dark)}
-.scaffold-editorial-ledger .hero h1{font-size:clamp(2.5rem,8vw,5rem);max-width:20ch}
-.scaffold-editorial-ledger .hero .wrap{padding-top:56px;padding-bottom:64px}
+.scaffold-editorial-ledger .hero h1{font-size:clamp(2.5rem,8vw,3.5rem);max-width:24ch}
+.scaffold-editorial-ledger .hero .wrap{padding-top:0;padding-bottom:32px}
 .scaffold-editorial-ledger .section-head h2{font-size:clamp(1.75rem,4vw,2.5rem)}
 .scaffold-editorial-ledger main section:nth-of-type(odd){background:var(--c-dark);color:var(--c-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-name,.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-price,.scaffold-editorial-ledger main section:nth-of-type(odd) h2,.scaffold-editorial-ledger main section:nth-of-type(odd) h3{color:var(--c-on-dark)}
@@ -952,7 +1029,6 @@ function cssScaffold(scaffold, v) {
 .scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-row{border-bottom-color:var(--c-muted-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-item{border-bottom-color:var(--c-muted-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .big-statement{color:var(--c-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .head-numeral{color:var(--c-signal-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .example-note,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep p,.scaffold-editorial-ledger main section:nth-of-type(odd) .hscroll-gallery figcaption{color:var(--c-muted-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num{color:var(--c-on-dark)}
 `;
@@ -1421,7 +1497,7 @@ function lenisScript(contract) {
  */
 function externalDepsHead(contract) {
   const deps = (contract.external?.dependencies ?? []).filter((d) =>
-    (d?.kind === 'font' || d?.kind === 'css' || d?.kind === 'preconnect') && typeof d?.url === 'string' && d.url.length > 0);
+    (d?.kind === 'font' || d?.kind === 'css' || d?.kind === 'preconnect' || d?.kind === 'font-file') && typeof d?.url === 'string' && d.url.length > 0);
   if (deps.length === 0) return '';
   // Fase 15C (merge, WDG PERF-05): kind 'preconnect' dideklarasikan di
   // kontrak seperti dependensi lain (url + fallback degrades-gracefully)
@@ -1429,9 +1505,14 @@ function externalDepsHead(contract) {
   // Validator repo menuntut setiap URL eksternal di halaman dideklarasikan,
   // jadi origin preconnect harus masuk external.dependencies; sebaliknya
   // preconnect akan gagal gate "external URL is declared".
+  // Fase 16 (PERF-06/M14): kind 'font-file' di-emit sebagai <link
+  // rel="preload" as="font" type="font/woff2" crossorigin> — file woff2
+  // latin yang diambil dari URL CSS Google Fonts yang sama.
   return deps.map((d) => d?.kind === 'preconnect'
     ? `<link rel="preconnect" href="${d.url}"${d?.crossorigin === true ? ' crossorigin' : ''}>`
-    : `<link rel="stylesheet" href="${d.url}">`).join('\n');
+    : d?.kind === 'font-file'
+      ? `<link rel="preload" as="font" type="font/woff2" crossorigin href="${d.url}">`
+      : `<link rel="stylesheet" href="${d.url}">`).join('\n');
 }
 
 /** <link> tags for vendored CSS artifacts (Fase 10: kind 'css' in
@@ -1723,19 +1804,17 @@ function sectionHead(ctx, section, { center = false, skipSub = false } = {}) {
   // Fase 14 (v9): varied heads.
   //   'none'      — no visible head at all; the h2 is visually-hidden so
   //                  the section's aria-labelledby stays valid.
-  //   'numeral'   — giant numeral above the title (no kicker).
+  //   'numeral'   — RETIRED Fase 16: V6 (anti-default) melarang numeral
+  //                  kepala di luar langkah proses; numeral di-map ke
+  //                  'statement' + warning (bukan error — kontrak lama
+  //                  tetap build). Tidak ada kontrak contoh lain yang
+  //                  memakai 'numeral' di kepala section (grep 12 Des).
   //   'statement' — the title alone is the head (no kicker).
   if (head.style === 'none') {
     return `        <h2 id="${sectionId(section)}-title" class="visually-hidden">${h2 ? escapeHtml(h2) : 'TODO: headline'}</h2>`;
   }
   if (head.style === 'numeral') {
-    const numeralHtml = head.numeral ? `        <p class="head-numeral" aria-hidden="true">${escapeHtml(head.numeral)}</p>` : '';
-    const parts = [
-      `      <div class="section-head${isCenter ? ' center' : ''}${ctx.rv()}">`,
-      numeralHtml, titleHtml, subHtml,
-      '      </div>',
-    ];
-    return parts.filter((p) => p !== '').join('\n');
+    ctx.warnings.push(`head.style "numeral" di section "${section.name}" sudah pensiun (Fase 16, V6) — di-render sebagai 'statement' tanpa numeral`);
   }
   if (head.style === 'statement') {
     const parts = [
@@ -1980,13 +2059,13 @@ function renderHeroDemoLed(ctx) {
       <script>(function(){var f=document.querySelector('.hero-demo-facade');if(!f)return;var b=f.querySelector('.hero-demo-load');if(!b)return;b.addEventListener('click',function(){var u=f.getAttribute('data-demo-url');if(!u)return;var fr=document.createElement('iframe');fr.src=u;fr.title='Demo hidup';fr.setAttribute('loading','lazy');fr.setAttribute('sandbox','allow-scripts allow-same-origin');f.replaceWith(fr);});})();</script>`
     : `      <div class="hero-demo-frame">${TODO('demo hidup — deklarasikan hero.demo { url, label, fallbackLabel }')}</div>`;
   return `  <!-- HERO: demo-led — statement H1 + live product demo embedded -->
-  <section class="hero hero-framing-demo-led" aria-labelledby="hero-title"${pin}>
+  <section class="hero hero-framing-demo-led" id="hero" aria-labelledby="hero-title"${pin}>
     <div class="wrap">
 ${heroH1Html(ctx)}
 ${heroSubHtml(ctx)}
+${heroCtaHtml(ctx)}
 ${demoHtml}
 ${evidenceHtml}
-${heroCtaHtml(ctx)}
     </div>
   </section>`;
 }
@@ -2343,10 +2422,15 @@ function renderTestimonials(ctx, section) {
       || [t.service, t.area].filter(Boolean).join(' \u00b7 ');
     const badge = t.example === true
       ? ` <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span>` : '';
-    const outcome = t.outcome ? `\n          <span class="outcome">${escapeHtml(t.outcome)}</span>` : '';
+    // Fase 16 (V4): outcome adalah elemen display sendiri (bukan span di
+    // dalam figcaption) + context/rating opsional — tiap testimoni punya
+    // struktur anak yang berbeda, bukan 3 figure identik.
+    const outcome = t.outcome ? `\n          <p class="outcome">${escapeHtml(t.outcome)}</p>` : '';
+    const context = t.context ? `\n          <p class="context">${escapeHtml(t.context)}</p>` : '';
+    const rating = t.rating ? `\n          <p class="rating">${escapeHtml(t.rating)}</p>` : '';
     return `        <figure class="quote${ctx.rv()}">
           <blockquote>&ldquo;${escapeHtml(t.quote)}&rdquo;</blockquote>
-          <figcaption><b>${escapeHtml(t.name)}</b>${who ? ` &middot; ${escapeHtml(who)}` : ''}${badge}${outcome}</figcaption>
+          <figcaption><b>${escapeHtml(t.name)}</b>${who ? ` &mdash; ${escapeHtml(who)}` : ''}${badge}</figcaption>${outcome}${context}${rating}
         </figure>`;
   }).join('\n');
   const noteHtml = hasExample
@@ -2376,7 +2460,9 @@ function renderCaseStudies(ctx, section) {
           <h3>${escapeHtml(c.name)}</h3>
           ${c.kind ? `<p class="case-kind">${escapeHtml(c.kind)}</p>` : ''}
           ${c.detail ? `<p>${escapeHtml(c.detail)}</p>` : ''}
+          ${c.timeline ? `<p class="case-timeline">${escapeHtml(c.timeline)}</p>` : ''}
           ${c.result ? `<p class="case-result">${escapeHtml(c.result)}</p>` : ''}
+          ${c.quote ? `<blockquote class="case-quote">&ldquo;${escapeHtml(c.quote)}&rdquo;</blockquote>` : ''}
           ${c.example === true ? `<p><span class="example-badge">Studi kasus contoh &mdash; ilustrasi, bukan klien nyata</span></p>` : ''}
         </article>`).join('\n');
   const noteHtml = hasExample
@@ -2511,16 +2597,42 @@ function faqDetailsHtml(ctx) {
   }
   return faq.slice(0, Math.max(faq.length, faqMin)).map((f, i) => {
     if (i < faq.length) {
-      return `        <details>
+      return `        <details id="faq-${i + 1}">
           <summary>${escapeHtml(f.q)}</summary>
           <p>${escapeHtml(f.a)}</p>
         </details>`;
     }
-    return `        <details>
+    return `        <details id="faq-${i + 1}">
           <summary>TODO: pertanyaan ${i + 1}</summary>
           <p>TODO: jawaban dari brief.</p>
         </details>`;
   }).join('\n');
+}
+
+/** FAQ deep-link script (Fase 16, NAV-01/NAV-03): setiap <details> punya
+ * id faq-N; hash #faq-N membuka itemnya, dan toggle meng-update hash via
+ * history.replaceState (tanpa lompatan halaman). */
+function faqScript(contract) {
+  const hasFaq = (contract.sections ?? []).some((s) => s.layoutPattern === 'faq');
+  if (!hasFaq) return '';
+  return `<script>
+(function () {
+  "use strict";
+  function openFromHash() {
+    var id = (location.hash || '').replace(/^#/, '');
+    if (!id || id.indexOf('faq-') !== 0) return;
+    var d = document.getElementById(id);
+    if (d && d.tagName === 'DETAILS') d.open = true;
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+  document.querySelectorAll('details[id^="faq-"]').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open && history.replaceState) history.replaceState(null, '', '#' + d.id);
+    });
+  });
+})();
+</script>`;
 }
 
 function renderGalleryMockupGrid(ctx, section) {
@@ -3028,7 +3140,7 @@ function renderFooter(ctx, section) {
   const { contract, content } = ctx;
   const footer = content.footer ?? {};
   const cols = (footer.cols ?? []).map((col) => `      <div>
-        <h3>${escapeHtml(col.title)}</h3>
+        <h3${col.title === (content.business?.shortName ?? content.business?.name) ? ' translate="no"' : ''}>${escapeHtml(col.title)}</h3>
         ${col.html ?? `<ul>
 ${(col.items ?? []).map((i) => `          <li>${escapeHtml(i)}</li>`).join('\n')}
         </ul>`}
@@ -3134,9 +3246,15 @@ function renderProofLedger(ctx, section) {
   const { content } = ctx;
   const nums = Array.isArray(content.proofNumbers) ? content.proofNumbers : [];
   const strip = Array.isArray(content.proofStrip) ? content.proofStrip : [];
-  const all = nums.length > 0
-    ? nums.map((n) => ({ stat: n.text ?? '', label: n.source ?? '' }))
-    : strip.map((p) => ({ stat: p.stat ?? '', label: p.label ?? '' }));
+  // Fase 16: proofStrip (tampilan kurasi — angka kunci yang dipilih
+  // kontrak) didahulukan; proofNumbers adalah catatan audit lengkap
+  // (angka + sumber) yang tetap tersimpan di content pack, bukan daftar
+  // tampil. Dulu proofNumbers didahulukan sehingga Bukti Angka v10
+  // menampilkan 9 baris padahal desainnya 4 (kini 3) — satu rumah per
+  // fakta, bukan seluruh arsip audit di halaman.
+  const all = strip.length > 0
+    ? strip.map((p) => ({ stat: p.stat ?? '', label: p.label ?? '' }))
+    : nums.map((n) => ({ stat: n.text ?? '', label: n.source ?? '' }));
   if (all.length === 0) ctx.placeholders.push(`proof ledger rows for "${section.name}" (no proofNumbers or proofStrip in the content pack)`);
   const rowsHtml = all.map((r) => `          <div class="ledger-row${ctx.rv()}">
             <span class="ledger-name">${escapeHtml(r.stat)}</span>
@@ -3688,7 +3806,7 @@ function cssFase14() {
 .hero-framing-text-led .hero-photo{position:relative;width:100%;height:32vh;margin:24px 0 0;overflow:hidden}
 .hero-framing-text-led .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-text-led .hero-photo::after{display:none}
-.hero-framing-interaction-led .hero-demo{margin-top:24px;border:2px solid var(--c-on-dark);border-radius:8px;padding:24px}
+.hero-framing-interaction-led .hero-demo{margin-top:24px;border:2px solid var(--c-on-dark);border-radius:12px;padding:24px}
 .hero-framing-monument-wordmark .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
 .hero-framing-monument-wordmark .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-monument-wordmark .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-20) 0%,var(--ink-50) 100%)}
@@ -3700,7 +3818,7 @@ function cssFase14() {
 .hscroll-gallery .fig-num{font-weight:900;margin-right:8px}
 /* Fase 14 — ledgers (price / proof) */
 .ledger-group{padding-top:8px}
-.ledger-group h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 4px}
+.ledger-group h3{font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 4px}
 .ledger-row{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--c-muted)}
 .ledger-row .ledger-name{font-weight:800;font-size:17px}
 .ledger-row .ledger-desc{color:var(--c-muted);font-size:14px}
@@ -3729,26 +3847,25 @@ function cssFase14() {
    (muted text on dark). They now live in the editorial-ledger branch of
    cssScaffold() (P7b), scoped .scaffold-editorial-ledger. What stays here
    is component CSS only: renderers that fire only when declared. */
-.head-numeral{font-size:clamp(56px,10vw,120px);font-weight:900;line-height:1;color:var(--c-signal);margin:0 0 8px}
 .hero-demo-frame{margin:32px 0 24px}
 .hero-demo-facade{position:relative;border:1px solid var(--c-muted);border-radius:12px;overflow:hidden;background:var(--c-surface)}
-.hero-demo-facade img{display:block;width:100%;height:auto}
+.hero-demo-facade img{display:block;width:100%;height:216px;object-fit:cover;object-position:top}
 .hero-demo-load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--c-signal);color:var(--c-on-signal);font-weight:800;font-size:15px;padding:12px 20px;min-height:44px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .25s ease}
-.hero-demo-load:hover{transform:translateX(-50%) translateY(-2px)}
-.hero-demo-frame iframe{display:block;width:100%;height:70vh;border:1px solid var(--c-muted);border-radius:12px;background:var(--c-surface)}
-.hero-demo-fallback{margin-top:12px;font-size:14px}
+.hero-demo-frame iframe{display:block;width:100%;height:216px;border:1px solid var(--c-muted);border-radius:12px;background:var(--c-surface)}
+.hero-demo-fallback{margin-top:12px;font-size:16px}
 .hero-demo-fallback a{color:var(--c-on-dark);text-decoration:underline}
 .ledger-item{padding:16px 0;border-bottom:1px solid var(--c-muted)}
 .ledger-item .ledger-row{border-bottom:0;padding:0}
 .ledger-item .ledger-desc{color:var(--c-muted);font-size:15px;line-height:1.6;margin:8px 0 0;max-width:68ch}
-.hero-evidence{margin-top:16px;font-size:14px;color:var(--c-muted-on-dark)}
+.hero-evidence{margin-top:16px;font-size:16px;color:var(--c-muted-on-dark)}
 /* Kartu .quote/.case SELALU di atas field -> teksnya warna on-field
    (kontras terbaik terhadap field, dihitung themeFor). Dulu --c-dark
    hardcode — benar untuk tema terang (field putih) tapi salah untuk tema
    gelap (field gelap + teks gelap). */
 .quote,.case{color:var(--c-on-field)}
 @media (max-width:860px){
-  .hero-demo-frame iframe{height:60vh}
+  .hero-demo-frame iframe{height:152px}
+  .hero-demo-facade img{height:152px}
 }
 /* Layar sempit: baris ledger membungkus (nama di atas, harga di bawah). */
 @media (max-width:640px){
@@ -3822,13 +3939,21 @@ export function compileContract(contract, content = {}, options = {}) {
     formId,
     orderHref,
     onDark: false,
+    sectionName: '',
     rv() {
-      if (revealBudget.remaining > 0) { revealBudget.remaining -= 1; revealBudget.used += 1; return ' reveal'; }
-      return '';
+      // Fase 16: motion.revealSection (opsional) membatasi budget ke SATU
+      // section — V8 hanya mengizinkan satu momen orkestrasi. Tanpa
+      // revealSection, perilaku lama (habis sesuai urutan dokumen).
+      if (revealBudget.remaining <= 0) return '';
+      const only = motion.revealSection;
+      if (typeof only === 'string' && only.length > 0 && ctx.sectionName !== only) return '';
+      revealBudget.remaining -= 1; revealBudget.used += 1; return ' reveal';
     },
     rvAttr() {
-      if (revealBudget.remaining > 0) { revealBudget.remaining -= 1; revealBudget.used += 1; return ' class="reveal"'; }
-      return '';
+      if (revealBudget.remaining <= 0) return '';
+      const only = motion.revealSection;
+      if (typeof only === 'string' && only.length > 0 && ctx.sectionName !== only) return '';
+      revealBudget.remaining -= 1; revealBudget.used += 1; return ' class="reveal"';
     },
   };
 
@@ -3846,7 +3971,6 @@ export function compileContract(contract, content = {}, options = {}) {
   const business = content.business ?? {};
   const title = content.title ?? `${business.name ?? 'ADES'} — ${business.kind ?? ''}, ${business.city ?? ''}`.replace(/,\s*$/, '');
   const metaDescription = content.metaDescription ?? String(contract.brief ?? '').slice(0, 160);
-  const strip = content.strip ?? `ADES v${contract.schemaVersion} — Demo, bukan situs nyata`;
   const brandWords = (business.shortName ?? business.name ?? 'ADES').split(/\s+/);
   const brandHtml = brandWords.length > 1
     ? `${escapeHtml(brandWords.slice(0, -1).join(' '))} <b>${escapeHtml(brandWords[brandWords.length - 1])}</b>`
@@ -3866,6 +3990,7 @@ export function compileContract(contract, content = {}, options = {}) {
   let prevLayout = '';
   for (const section of sections) {
     ctx.onDark = ['steps', 'timetable'].includes(section.layoutPattern);
+    ctx.sectionName = section.name ?? '';
     // Fase 13: the section directly after the hero is the static-proof
     // handoff (qa-commercial check 11 looks for [data-static-handoff]
     // there when handoff.kind is static-proof).
@@ -3958,9 +4083,8 @@ ${cssFor(contract, options)}
 <body class="scaffold-${scaffold}">
 <a class="skip-link" href="#utama">Lewati ke konten utama</a>
 <header class="site">
-  <div class="strip">${escapeHtml(strip)}</div>
   <div class="wrap">
-    <a class="brand" href="#utama">${brandHtml}</a>
+    <a class="brand" href="#utama" translate="no">${brandHtml}</a>
     <nav class="main" aria-label="Navigasi utama">
 ${nav}
     </nav>
@@ -3978,6 +4102,7 @@ ${processScript(contract)}
 ${lenisScript(contract)}
 ${webglScript(contract)}
 ${galleryScript(contract)}
+${faqScript(contract)}
 </body>
 </html>
 `;

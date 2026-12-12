@@ -586,9 +586,15 @@ test('M1: Pilot 1 v6 (proof strip at position 2) passes; a contract with no proo
 });
 
 test('M2: all four v6 Kenapa cards carry a stat; one card without a number warns', () => {
-  const w6 = mWarnings(pilotContract, pilotContent);
-  assert.ok(!hasWarning(w6, 'cards without an attached checkable number'), `v6 Kenapa must not warn M2: ${w6.join('; ')}`);
-  const bad = JSON.parse(JSON.stringify(pilotContent));
+  // Fase 16 (v11): kenapa stats dihapus dari kontrak live — satu rumah per
+  // fakta (R69); angka-angka hidup di Bukti Angka, bukan menempel di tiap
+  // kartu kenapa. Jadi kontrak live v11 MEMANG warn M2 (trade-off tercatat).
+  // Perilaku check-nya diuji pada fixture yang masih membawa stat.
+  const withStats = JSON.parse(JSON.stringify(pilotContent));
+  withStats.kenapa = withStats.kenapa.map((c, i) => ({ ...c, stat: ['Rp1.500.000', '467/467', '7–14 hari kerja', '24 jam'][i] }));
+  assert.ok(!hasWarning(mWarnings(pilotContract, withStats), 'cards without an attached checkable number'), 'kenapa cards with stats must not warn M2');
+  assert.ok(hasWarning(mWarnings(pilotContract, pilotContent), 'cards without an attached checkable number'), 'v11 live kenapa (no stats) warns M2 — documented Fase 16 trade-off (R69)');
+  const bad = JSON.parse(JSON.stringify(withStats));
   bad.kenapa[0] = { title: 'Harga tetap', body: 'Satu harga tetap, tanpa biaya diam-diam.', stat: '' };
   assert.ok(hasWarning(mWarnings(pilotContract, bad), 'cards without an attached checkable number'), 'stat-less card must warn M2');
 });
@@ -628,7 +634,13 @@ test('M4: empty riskReversal warns; v6 risk reversal passes', () => {
 test('M5: v6 numeric claims are attributed; dropping proofNumbers warns', () => {
   const w6 = mWarnings(pilotContract, pilotContent);
   assert.ok(!hasWarning(w6, 'numeric claims without attribution'), `v6 must not warn M5: ${w6.join('; ')}`);
-  const bad = JSON.parse(JSON.stringify(pilotContent));
+  // Fase 16 (v11): kenapa stats dihapus, jadi haystack M5 pada kontrak live
+  // kosong — dropping proofNumbers tidak lagi memicu warning di live.
+  // Perilaku check-nya diuji pada fixture yang membawa stat bernilai besar.
+  const withStats = JSON.parse(JSON.stringify(pilotContent));
+  withStats.kenapa = withStats.kenapa.map((c, i) => ({ ...c, stat: ['Rp1.500.000', '467/467', '7–14 hari kerja', '24 jam'][i] }));
+  assert.ok(!hasWarning(mWarnings(pilotContract, withStats), 'numeric claims without attribution'), 'attributed stats must not warn M5');
+  const bad = JSON.parse(JSON.stringify(withStats));
   bad.proofNumbers = [];
   assert.ok(hasWarning(mWarnings(pilotContract, bad), 'numeric claims without attribution'), 'unattributed Rp1.500.000 must warn M5');
 });
@@ -668,15 +680,14 @@ test('M8: v6 answers an objection outside the FAQ; scrubbing objection words fro
   assert.ok(hasWarning(mWarnings(c, pilotContent), 'no section outside the FAQ answers an objection'), 'no objection in copy must warn M8');
 });
 
-test('C1: v9 proof ledger renders rows from proofNumbers (not a card grid); proof-strip renderer still works when declared', () => {
-  // Fase 14 (v9): Pilot 1's "Bukti Angka" is a proof-LEDGER now, not a
-  // proof-strip — the strip renderer is kept as a registry choice, not
-  // deleted. Both shapes are asserted: the live v9 ledger, and the strip
-  // on a contract that still declares layoutPattern 'proof-strip'.
+test('C1: v11 proof ledger renders rows from proofStrip (not a card grid); proof-strip renderer still works when declared', () => {
+  // Fase 16 (v11): Pilot 1's "Bukti Angka" is a proof-LEDGER of 3 rows from
+  // content.proofStrip (satu rumah per fakta, R69) — bukan 9 baris
+  // proofNumbers lagi. The strip renderer is kept as a registry choice.
   const { html, report } = compileContract(pilotContract, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
-  assert.ok(html.includes('<section class="ledger" id="bukti-angka"'), 'v9 Bukti Angka must render as a ledger section');
+  assert.ok(html.includes('<section class="ledger" id="bukti-angka"'), 'v11 Bukti Angka must render as a ledger section');
   const bukti = html.split('id="bukti-angka"')[1].split('</section>')[0];
-  assert.strictEqual((bukti.match(/class="ledger-row/g) ?? []).length, 9, 'v9 proof ledger must render 9 ledger rows (proofNumbers)');
+  assert.strictEqual((bukti.match(/class="ledger-row/g) ?? []).length, 3, 'v11 proof ledger must render 3 ledger rows (proofStrip, Fase 16)');
   assert.ok(!html.includes('cards-empty'), 'v9 must not contain a cards-empty placeholder');
   assert.ok(html.includes('id="bukti-angka"'), 'proof ledger section id must be bukti-angka');
   // Fase 14 (C-14): no 3D scene is emitted without a declared
@@ -693,7 +704,7 @@ test('C1: v9 proof ledger renders rows from proofNumbers (not a card grid); proo
   const strip = JSON.parse(JSON.stringify(pilotContract));
   strip.sections.find((s) => s.name === 'Bukti Angka').layoutPattern = 'proof-strip';
   const r2 = compileContract(strip, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
-  assert.strictEqual((r2.html.match(/class="proof-stat/g) ?? []).length, 4, 'proof strip must render 4 stat blocks');
+  assert.strictEqual((r2.html.match(/class="proof-stat/g) ?? []).length, 3, 'proof strip must render 3 stat blocks (proofStrip v11)');
   assert.ok(r2.html.includes('<div class="strip">'), 'proof strip must use the flex .strip, not the .cards grid');
   assert.ok(!r2.html.includes('cards-empty'), 'proof strip must not contain a cards-empty placeholder');
 });

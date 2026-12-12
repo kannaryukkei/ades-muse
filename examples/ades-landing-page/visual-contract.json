@@ -186,9 +186,9 @@
   },
   "hero": {
     "framing": "demo-led",
-    "desktopComposition": "H1 statement dua baris satu warna di atas field ink (\"Jangan percaya kami. / Percaya angkanya.\"); demo hidup Roda Pagi di bawah H1 sebagai bingkai browser: poster tangkapan layar + tombol \"Buka demo hidup\" (klik memuat iframe yang bisa di-scroll) + tautan fallback; satu baris CTA di bawah demo. Tanpa foto panel, tanpa numeral, tanpa pill status, tanpa facts row.",
-    "mobileComposition": "Independent composition: H1 statement dua baris di atas; demo frame di bawah H1 — poster tangkapan layar Roda Pagi (60vh) + tombol \"Buka demo hidup\", CTA primer di bawah demo, masuk viewport pertama 390x844. Gutter 20px di 390px.",
-    "evidence": "Paket starter Rp1.500.000 · Roda Pagi live — contoh nyata, bisa dibuka · Konsultasi 24 jam via WhatsApp",
+    "desktopComposition": "H1 statement dua baris satu warna di atas field ink (\"Jangan percaya kami. / Percaya angkanya.\", 56px); satu baris fakta di bawah H1 (kategori + validator 467/467); satu baris CTA (primer WhatsApp + sekunder ke Bukti Angka); demo hidup Roda Pagi di bawah CTA sebagai bingkai browser 240px: poster tangkapan layar + tombol \"Buka demo hidup\" (klik memuat iframe yang bisa di-scroll) + tautan fallback; satu baris caption demo. Hero tepat satu layar (min-height 100svh, header fixed). Tanpa foto panel, tanpa numeral, tanpa pill status, tanpa facts row.",
+    "mobileComposition": "Independent composition: H1 statement dua baris di atas; baris fakta; CTA primer + sekunder menumpuk; demo frame di bawah CTA — poster tangkapan layar Roda Pagi (180px) + tombol \"Buka demo hidup\", masuk viewport pertama 390x844. Gutter 20px di 390px.",
+    "evidence": "Demo hidup Roda Pagi, contoh internal ADES yang live. Buka dan scroll di dalamnya.",
     "visualSubject": "Demo hidup Roda Pagi di-embed di hero (iframe, bisa di-scroll) — produk asli ADES, bukan tangkapan layar statis dan bukan stok foto.",
     "visualAssetPath": "assets/roda-pagi-desktop.png",
     "visualAssetType": "screenshot of live site (internal example)",
@@ -197,7 +197,7 @@
       "label": "Pesan paket starter",
       "destination": "https://wa.me/6281246027946",
       "expectedResult": "Opens WhatsApp chat with ADES (+62 812-4602-7946) to order the starter package — consultation 24 hours, no form, no data collected on this page.",
-      "placement": "Hero, in the CTA row directly under the evidence line"
+      "placement": "Hero, in the CTA row directly under the fact line (heroSub), above the demo frame"
     },
     "secondaryCTA": {
       "label": "Lihat angka QA",
@@ -220,7 +220,7 @@
       "maxWordsPerLine": 3,
       "kind": "mood",
       "promisesAttested": false,
-      "moodNote": "H1 adalah mood line, bukan janji: 'Jangan percaya kami. Percaya angkanya.' menyatakan cara kerja ADES — bukti dulu, janji belakangan — bukan menjamin hasil untuk setiap klien. Klaim yang bisa dicek — harga Rp1.500.000, 2 revisi, 7–14 hari kerja, QA gate v2.7 sebelum live — ada di heroSub, evidence, dan rules, bukan di H1."
+      "moodNote": "H1 adalah mood line, bukan janji: 'Jangan percaya kami. Percaya angkanya.' menyatakan cara kerja ADES — bukti dulu, janji belakangan — bukan menjamin hasil untuk setiap klien. Klaim yang bisa dicek — harga Rp1.500.000, 2 revisi, 7–14 hari kerja, QA gate v2.7 sebelum live — ada di heroSub (validator 467/467), Bukti Angka, dan Layanan, bukan di H1."
     },
     "photo": {
       "photoType": "other",
@@ -242,6 +242,7 @@
       "visualIdea": "Statement raksasa satu warna di atas field ink, lalu demo hidup Roda Pagi di-embed dalam bingkai browser (iframe + tautan fallback). Tanpa foto panel, tanpa numeral, tanpa pill status, tanpa facts row.",
       "layoutPattern": "hero",
       "role": "hero",
+      "gapPx": 120,
       "head": {
         "style": "none"
       }
@@ -249,21 +250,22 @@
     {
       "name": "Bukti Angka",
       "purpose": "Jawab 'apakah ini bisa dipercaya?' dalam 5 detik setelah hero — angka yang bisa dicek, masing-masing ber-atribusi (S1).",
-      "visualIdea": "Ledger 4 angka nyata (Rp1.500.000 / 467/467 / LCP 256 ms / 24 jam) dengan sumber di kanan tiap baris.",
+      "visualIdea": "Ledger 3 angka nyata (Rp1.500.000 / 467/467 / LCP 256 ms) dengan sumber di kanan tiap baris.",
       "layoutPattern": "proof-ledger",
       "role": "proof",
+      "gapPx": 144,
       "head": {
-        "style": "numeral",
-        "numeral": "01",
+        "style": "statement",
         "title": "Angka yang bisa dicek."
       }
     },
     {
       "name": "Kenapa ADES",
-      "purpose": "Empat alasan memilih ADES — masing-masing membawa stat yang bisa diaudit, menempel pada klaimnya (S2). Keberatan 'mahal? ribet? bisa dipercaya?' dijawab di copy-nya (S4).",
-      "visualIdea": "Empat baris ledger: klaim di kiri, stat berangka di kanan — bukan kartu.",
+      "purpose": "Empat alasan memilih ADES — klaim dijawab di copy-nya (S4). Tanpa stat berangka di sini: angka audit tinggal di Bukti Angka (satu rumah per fakta).",
+      "visualIdea": "Empat baris ledger: klaim di kiri, penjelasan di kanan — bukan kartu, tanpa stat berangka.",
       "layoutPattern": "ledger",
       "role": "argument",
+      "gapPx": 120,
       "head": {
         "style": "statement",
         "title": "Kenapa bukan template."
@@ -276,10 +278,10 @@
       "visualIdea": "Tiga baris ledger bernomor horizontal: ceritakan → setujui kontraknya → live 7–14 hari. Tanpa foto, tanpa sticky scrollytelling.",
       "layoutPattern": "process-ledger",
       "role": "process",
+      "gapPx": 160,
       "head": {
-        "style": "numeral",
-        "numeral": "02",
-        "title": "Tiga langkah, tanpa kejutan."
+        "style": "statement",
+        "title": "3 langkah."
       }
     },
     {
@@ -288,6 +290,7 @@
       "visualIdea": "Tiga kutipan editorial bertumpuk penuh lebar — bukan grid kartu — nama, peran, organisasi, hasil terukur di bawah kutipan, badge 'Contoh'.",
       "layoutPattern": "testimonials",
       "role": "voices",
+      "gapPx": 128,
       "head": {
         "style": "none"
       }
@@ -298,9 +301,10 @@
       "visualIdea": "Tiga studi kasus sebagai baris ledger: nama, jenis, detail, hasil besar berangka, badge 'Studi kasus contoh'.",
       "layoutPattern": "case-study",
       "role": "cases",
+      "gapPx": 144,
       "head": {
         "style": "statement",
-        "title": "Tiga contoh, tiga angka."
+        "title": "3 contoh, 3 angka."
       }
     },
     {
@@ -309,18 +313,20 @@
       "visualIdea": "Ledger satu paket: baris isi + harga Rp1.500.000 + 2 revisi + risk reversal proses + proof menempel + CTA WhatsApp. Tanpa kartu harga.",
       "layoutPattern": "service-price-ledger-by-system",
       "role": "price",
+      "gapPx": 160,
       "head": {
-        "style": "numeral",
-        "numeral": "03",
-        "title": "Satu paket. Harga tetap."
+        "style": "statement",
+        "title": "1 paket, harga tetap."
       }
     },
     {
       "name": "Contoh Nyata",
       "purpose": "Show the real proof: Roda Pagi, the internal example built with ADES, live on GitHub Pages — desktop and mobile. Satu contoh, bukan portofolio. Keberatan 'apakah buktinya nyata?' dijawab di sini (S8).",
-      "visualIdea": "Tiga screenshot Roda Pagi (desktop hero, mobile hero, desktop price board) dalam galeri horizontal scroll-snap dengan caption bernomor. Tanpa mockup laptop/phone, tanpa lightbox.",
-      "layoutPattern": "horizontal-scroll-gallery",
+      "visualIdea": "Tiga screenshot Roda Pagi (desktop hero, mobile hero, desktop price board) dalam galeri mockup-grid (mockup laptop + phone) + lightbox PhotoSwipe — satu momen gerak halaman ini (deal D1).",
+      "layoutPattern": "gallery",
+      "galleryForm": "mockup-grid",
       "role": "evidence",
+      "gapPx": 120,
       "head": {
         "style": "none"
       }
@@ -331,17 +337,19 @@
       "visualIdea": "FAQ accordion: pertanyaan + jawaban singkat yang hanya memakai fakta di halaman ini — termasuk jawaban jujur 'tidak ada garansi uang kembali'.",
       "layoutPattern": "faq",
       "role": "objection",
+      "gapPx": 128,
       "head": {
         "style": "statement",
-        "title": "Yang biasanya ditanyakan."
+        "title": "Yang ditanyakan."
       }
     },
     {
       "name": "Jam & Lokasi",
       "purpose": "Answer 'when can I consult' with the same directness as the hero: 24 hours, every day, via WhatsApp — no closed day, no shop to visit. Jalur manusia (T5): chat dengan manusia, bukan form.",
-      "visualIdea": "Jam sebagai satu statement tipografi besar: \"Senin – Minggu · 24 jam — konsultasi via WhatsApp\" + alamat online. Tanpa timetable slate.",
+      "visualIdea": "Jam sebagai satu statement tipografi besar: \"Senin – Minggu, 24 jam — konsultasi via WhatsApp\" + alamat online. Tanpa timetable slate.",
       "layoutPattern": "hours-statement",
       "role": "info",
+      "gapPx": 144,
       "head": {
         "style": "none"
       }
@@ -349,12 +357,13 @@
     {
       "name": "Siap Pesan?",
       "purpose": "Close the loop by echoing the process (S6: penutup = proses): ceritakan → setujui kontraknya → live — lalu satu CTA ke WhatsApp.",
-      "visualIdea": "Penutup menggemakan 3 langkah Cara Kerja + CTA WhatsApp + proof line \"Bukti sebelum pesan: buka Roda Pagi yang live + angka QA di atas.\"",
+      "visualIdea": "Penutup menggemakan 3 langkah Cara Kerja + CTA WhatsApp + tagline proses (ceritakan, setujui, lalu live).",
       "layoutPattern": "cta-band",
       "role": "closing",
+      "gapPx": 160,
       "head": {
         "style": "statement",
-        "title": "Ceritakan. Setujui. Live."
+        "title": "Ceritakan, setujui, lalu live."
       }
     },
     {
@@ -369,7 +378,7 @@
     }
   ],
   "spacing": {
-    "minSideGutterPx": 20,
+    "minSideGutterPx": 24,
     "maxLineLengthChars": 68
   },
   "imagery": [
@@ -479,8 +488,9 @@
       "vendor/lenis.min.js"
     ],
     "heroLoadInMs": 550,
-    "revealCount": 34,
-    "_revealCountNote": "Dihitung ulang dari build Fase 15C (12 Des 2026): 34 reveal ter-emit dari budget 999; sama dengan v9 (34).",
+    "revealCount": 1,
+    "revealSection": "Contoh Nyata",
+    "_revealCountNote": "Fase 16 (12 Des 2026): SATU reveal — V8 (anti-default) hanya mengizinkan satu momen orkestrasi. Budget dihabiskan di section revealSection (kepala galeri Contoh Nyata); semua elemen lain tampil statis. Hero load-in (motion.heroIntro) adalah animasi masuk hero, bukan reveal — tidak dihitung V8.",
     "parallaxPct": 0,
     "parallaxCentred": true,
     "parallaxOversizePct": 0,
@@ -496,7 +506,7 @@
       "maxPinnedSections": 0,
       "maxWebGL": 0,
       "maxHorizontalSections": 0,
-      "maxInteractionsPerSection": 0,
+      "maxInteractionsPerSection": 1,
       "maxSignatureElements": 0
     },
     "lenis": {
@@ -516,7 +526,7 @@
       "Pinned hero / pin-scale wordmark — v3 verdict: scroll sangat kehambat (Lenis + pin-scale). v4 menghapus pin; Lenis tetap, hero tidak ditahan.",
       "Monument wordmark 300px sebagai pengganti H1 teks — v3; v4 memakai H1 tiga baris yang terbaca (L3: highlight hijau 2,30:1 vs kertas).",
       "SplitText character reveal — butuh GSAP >= 3.13, sementara yang di-vendor ADES adalah 3.12.5.",
-      "Horizontal-scroll gallery — compiler v2.7 tidak punya renderer horizontal; mendeklarasikan polanya tanpa renderer adalah klaim palsu.",
+      "Horizontal-scroll gallery — bentuk galeri yang sah di compiler (renderer scroll-snap ada sejak Fase 14 C-19), tapi deal arah D1 memilih lightbox-gallery sebagai SATU momen halaman ini; galeri horizontal bukan momen yang di-deal.",
       "OGL signature scene — threejs menang tuas 3D di filter Fase 9 (aktif r187, renderer sudah ada); OGL cadangan (nyaris mati suri).",
       "Marquee/ticker handoff — Fase 14: hero yang berhenti rapi sah; handoff marquee adalah bentuk Roda, bukan syarat.",
       "Adegan 3D torus — Fase 14: spektakel tanpa peran; demo hidup Roda Pagi menggantikannya sebagai bukti gerak/produk.",
@@ -525,9 +535,9 @@
       "\"Dibangun Dengan\" sebagai section dinding — Fase 14 (L1): provenance pindah ke footer, tidak ada yang sesudah penutup."
     ],
     "mode": "selective",
-    "rationale": "GSAP reveals + centred parallax 6% + Lenis smooth scroll: halaman harus TERASA dibangun saat di-scroll, bukan cuma terlihat dibangun saat diam. Tidak ada pin di v4: pin-scale v3 menahan scroll selama +=60% dan itulah yang membuat user merasa scroll \"sangat kehambat\". ScrollTrigger tetap dipakai (scrub parallax foto hero), Lenis tetap (desktop-only, mati di touch + reduced motion). Satu adegan three.js di tengah halaman adalah momen gerak kedua setelah marquee — dengan lazy-init + pause saat offscreen (fix Fase 8) sehingga tidak membebani scroll.",
+    "rationale": "Satu hero load-in (550ms) + SATU reveal (kepala galeri Contoh Nyata) + Lenis smooth scroll: halaman harus terasa tenang saat di-scroll, bukan dibangun di tiap section. Tidak ada pin (v3: pin-scale menahan scroll) dan tidak ada parallax foto hero (v10: parallax 0, tidak ada foto hero). ScrollTrigger hanya menggerakkan satu reveal itu; Lenis tetap desktop-only, mati di touch + reduced motion. Momen gerak halaman ini adalah lightbox galeri PhotoSwipe (deal D1), bukan adegan 3D dan bukan marquee — keduanya ditolak Fase 14 sebagai spektakel tanpa peran.",
     "heroIntro": {
-      "selector": ".hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta",
+      "selector": ".hero h1, .hero-sub, .hero-cta",
       "y": 18,
       "opacity": 0,
       "duration": 0.55,
@@ -614,6 +624,24 @@
         "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
         "kind": "font",
         "purpose": "Space Grotesk + Inter webfonts (Google Fonts, OFL-1.1 per keluarga)"
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "kind": "font-file",
+        "purpose": "Preload file font latin Space Grotesk (satu file variabel untuk semua weight) — WDG PERF-06 / M14",
+        "fallback": {
+          "kind": "degrades-gracefully",
+          "detail": "Bila file tidak terjangkau, @font-face fallback 'Space Grotesk Fallback' (size-adjust 105.15% untuk weight 700) dipakai; halaman tetap jalan."
+        }
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+        "kind": "font-file",
+        "purpose": "Preload file font latin Inter (satu file variabel untuk semua weight) — WDG PERF-06 / M14",
+        "fallback": {
+          "kind": "degrades-gracefully",
+          "detail": "Bila file tidak terjangkau, @font-face fallback 'Inter Fallback' (size-adjust 106.58% untuk weight 400) dipakai; halaman tetap jalan."
+        }
       },
       {
         "url": "https://fonts.googleapis.com",
@@ -725,8 +753,8 @@
       "source": "Fase 11: Linear, Stripe, Superhuman"
     },
     {
-      "pattern": "horizontal-scroll-gallery",
-      "source": "ADES (Fase 14: pola mati dihidupkan — renderer scroll-snap)"
+      "pattern": "photoswipe-lightbox-gallery",
+      "source": "ADES (Fase 16: deal D1 lightbox-gallery di-render — mockup-grid + lightbox PhotoSwipe)"
     },
     {
       "pattern": "service-price-ledger-by-system",
@@ -776,31 +804,35 @@
   "resources": [
     {
       "resource": "gsap",
-      "use": "Motion halaman ini — GSAP 3.12.5 dari file vendor lokal: scroll reveals (34 elemen .reveal). Tanpa pin, tanpa scrub parallax di v9."
+      "use": "GSAP 3.12.5 lokal: 1 reveal galeri + hero load-in 550ms."
     },
     {
       "resource": "scrolltrigger",
-      "use": "ScrollTrigger 3.12.5 dari file vendor lokal: memicu scroll reveals via GSAP ticker; sinkron dengan Lenis. Tanpa pin di v9."
+      "use": "ScrollTrigger 3.12.5 lokal: memicu 1 reveal galeri."
     },
     {
       "resource": "lenis",
-      "use": "Lenis 1.1.18 (vendored) — smooth scroll seluruh halaman, di-wire ke GSAP ticker; mati di touch + reduced motion."
+      "use": "Lenis 1.1.18 lokal: smooth scroll, mati di touch + reduced motion."
     },
     {
       "resource": "google-fonts",
-      "use": "Tipografi halaman ini — Space Grotesk (display, OFL-1.1) + Inter (body, OFL-1.1) via Google Fonts CDN, dengan fallback system-ui."
+      "use": "Google Fonts: Space Grotesk + Inter (OFL-1.1), fallback system-ui."
     },
     {
       "resource": "open-props",
-      "use": "Skala tipografi halaman ini — token fluid Open Props (H1 fluid-3, H2 fluid-2) disalin ke type.scale kontrak."
+      "use": "Open Props: token fluid H1/H2 disalin ke kontrak."
+    },
+    {
+      "resource": "photoswipe",
+      "use": "PhotoSwipe 5.4.4 lokal: lightbox galeri Contoh Nyata."
     },
     {
       "resource": "playwright",
-      "use": "QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, ukur hero mobile 390px, dan screenshot v9."
+      "use": "Playwright: QA rendered (klik, overflow, screenshot)."
     },
     {
       "resource": "web-vitals",
-      "use": "QA performa halaman ini — LCP/CLS/INP build nyata diukur dengan web-vitals saat QA; bukan runtime halaman."
+      "use": "web-vitals: LCP/CLS/INP build nyata saat QA."
     }
   ],
   "scaffold": "editorial-ledger",
@@ -826,7 +858,7 @@
       "palette.tokens: [ink,slate,paper,orange,steel,white] -> [ink,slate,paper,orange,steel,white] (contrast dihitung ulang: 15 pasangan lolos, 10 di bawah 3:1 dicatat di directionApplied.droppedContrastPairs)",
       "type.families: Space Grotesk + Inter -> Space Grotesk + Inter",
       "hero.framing: demo-led -> demo-led",
-      "moments: lightbox-gallery (direkam di kontrak; belum ada renderer binding)"
+      "moments: lightbox-gallery (di-render di v11: galeri mockup-grid + PhotoSwipe, bukan hanya direkam)"
     ],
     "droppedContrastPairs": [
       {

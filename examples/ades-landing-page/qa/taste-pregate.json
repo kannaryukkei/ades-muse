@@ -8,13 +8,13 @@
     "license": "MIT"
   },
   "site": "examples/ades-landing-page",
-  "gate": "GATE: FAIL 7 (round 1 of max 3)",
-  "gatePass": false,
+  "gate": "GATE: PASS 0 (round 1 of max 3)",
+  "gatePass": true,
   "round": 1,
   "counts": {
-    "fail": 7,
-    "pass": 8,
-    "manual": 1
+    "manual": 2,
+    "pass": 13,
+    "warn": 1
   },
   "waivers": {
     "applied": [],
@@ -24,14 +24,14 @@
     {
       "id": "T03",
       "name": "H1 names the category (2–8 words)",
-      "status": "fail",
-      "detail": "H1 mood line (\"Jangan percaya kami. Percaya angkanya.\") tidak menyebut kategori, dan sub-headline juga tidak (\"Satu halaman. Dibangun dari brief → kontrak → build → QA. Li…\") — kategori harus muncul di layar pertama"
+      "status": "manual",
+      "detail": "H1 adalah mood line yang di-pin brief (\"The brief wins\"); sub-headline menyebut kategori — T04 (fakta keras di layar pertama) yang menentukan"
     },
     {
       "id": "T05",
       "name": "At most 2 two-fragment headings",
-      "status": "fail",
-      "detail": "3 heading dua-fragmen: \"Jangan percaya kami. Percaya angkanya.\", \"Satu paket. Harga tetap.\", \"Ceritakan. Setujui. Live.\" (budget 2)"
+      "status": "pass",
+      "detail": "1 heading dua-fragmen (budget 2)"
     },
     {
       "id": "T06",
@@ -54,14 +54,14 @@
     {
       "id": "T12",
       "name": "Page <= ~900 words",
-      "status": "fail",
-      "detail": "1310 kata di halaman (anggaran ~900)"
+      "status": "pass",
+      "detail": "879 kata di halaman (anggaran ~900)"
     },
     {
       "id": "T13",
       "name": "Virtue-word budget 5",
       "status": "pass",
-      "detail": "\"tanpa X\" muncul 3× (budget 5) — ADES-ADAPT dari daftar virtue Inggris repo"
+      "detail": "\"tanpa X\" muncul 1× (budget 5) — ADES-ADAPT dari daftar virtue Inggris repo"
     },
     {
       "id": "T14",
@@ -78,26 +78,26 @@
     {
       "id": "T01-1440x900",
       "name": "hero-screen: hero ends at the fold (1440x900)",
-      "status": "fail",
-      "detail": "hero berakhir 1649px, fold 900px (selisih 749px, toleransi ±1px)"
+      "status": "pass",
+      "detail": "hero berakhir 900px vs fold 900px"
     },
     {
       "id": "T02",
       "name": "section-height: no section taller than 1320px",
-      "status": "fail",
-      "detail": "1 section >1320px di 1440 (section ke-1) — pecah jadi dua section"
+      "status": "warn",
+      "detail": "5 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)"
     },
     {
       "id": "T04-1440",
       "name": "copy-fact: first screen holds one hard fact (1440)",
-      "status": "fail",
-      "detail": "layar pertama tanpa satu pun fakta keras (angka, tempat, harga, tanggal)"
+      "status": "pass",
+      "detail": "layar pertama memuat fakta keras (angka/tempat/harga/tanggal)"
     },
     {
       "id": "T10",
       "name": "action-repeat: main action at most 2x per screen",
       "status": "pass",
-      "detail": "aksi utama muncul 1× per layar (maks 2)"
+      "detail": "aksi utama muncul 2× per layar (maks 2)"
     },
     {
       "id": "T11",
@@ -108,8 +108,8 @@
     {
       "id": "T01-390x844",
       "name": "hero-screen: hero ends at the fold (390x844)",
-      "status": "fail",
-      "detail": "hero berakhir 1041px, fold 844px (selisih 197px, toleransi ±1px)"
+      "status": "pass",
+      "detail": "hero berakhir 844px vs fold 844px"
     },
     {
       "id": "T04-390",
