@@ -236,6 +236,9 @@ export function applyDirection(contract, direction, { sectionsOrder = null } = {
     appliedAt: new Date().toISOString().slice(0, 10),
     changes,
     droppedContrastPairs,
+    // Fase 22: pembelajaran referensi diteruskan apa adanya — traceability
+    // arah (brand + file DESIGN.md sumber) ikut ke kontrak.
+    referenceLearnings: direction.referenceLearnings ?? null,
   };
   return { contract: out, changes };
 }

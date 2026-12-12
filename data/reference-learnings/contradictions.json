@@ -1,0 +1,663 @@
+{
+  "version": 1,
+  "resolutionRule": "Per-brand + per konteks; bukan aturan universal.",
+  "countMeaning": "counts = brands dengan >=1 aturan yang cocok frasa posisi itu (phrase-match, polarity-aware). Bukan sensus desain brand: sisi pro bisa undercount bila brand memakai pola itu tanpa pernah memandatkan dalam aturan do (mis. gradient-use: gradien banyak dipakai tapi jarang dimandatkan). Brand di bothSides memakai posisi berbeda di konteks berbeda di dalam brand itu — lihat contoh aturannya. Status candidate sampai manusia membaca contoh aturan.",
+  "candidates": [
+    {
+      "id": "CX-006",
+      "dimension": "canvas-black",
+      "positions": "true-black-ok vs near-black-only",
+      "sideA": {
+        "position": "true-black-ok",
+        "brands": [
+          "apple",
+          "hashicorp",
+          "lamborghini",
+          "resend"
+        ],
+        "examples": [
+          {
+            "brand": "apple",
+            "rule": "Keep the global nav surface-black (true black) — it's the only place pure black appears on most pages."
+          },
+          {
+            "brand": "hashicorp",
+            "rule": "Reserve #000000 (canvas) and #15181e (surface-1) as the system's two anchor surfaces. Every band of the page is one or the other."
+          }
+        ]
+      },
+      "sideB": {
+        "position": "near-black-only",
+        "brands": [
+          "airtable",
+          "cal",
+          "cohere",
+          "composio",
+          "framer",
+          "github",
+          "linear.app",
+          "resend",
+          "revolut",
+          "spotify",
+          "squareup",
+          "supabase",
+          "v0",
+          "webflow"
+        ],
+        "examples": [
+          {
+            "brand": "airtable",
+            "rule": "Keep button-primary near-black. The brand's primary CTA is #181d26, not the link blue. Mixing them up turns a confident hero into a confused one."
+          },
+          {
+            "brand": "cal",
+            "rule": "Reserve primary (#111111) for primary CTAs and h1/h2 type. Cal.com's button is near-black, not blue."
+          }
+        ]
+      },
+      "bothSides": [
+        "resend"
+      ],
+      "status": "candidate",
+      "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+    },
+    {
+      "id": "CX-002",
+      "dimension": "cta-radius",
+      "positions": "pill vs small-radius",
+      "sideA": {
+        "position": "pill",
+        "brands": [
+          "airtable",
+          "anthropic",
+          "apple",
+          "arc",
+          "bitbucket",
+          "bugatti",
+          "cal",
+          "character",
+          "circleci",
+          "cohere",
+          "coinbase",
+          "databricks",
+          "deepseek",
+          "dji",
+          "dribbble",
+          "elevenlabs",
+          "figma",
+          "framer",
+          "gemini",
+          "gitbook",
+          "gitlab",
+          "hashicorp",
+          "huggingface",
+          "jobright",
+          "langchain",
+          "lovable",
+          "mastercard",
+          "mercury",
+          "meta",
+          "midjourney",
+          "minimax",
+          "mintlify",
+          "miro",
+          "mixpanel",
+          "monday",
+          "mydealz",
+          "netlify",
+          "nike",
+          "nintendo-2001",
+          "ollama",
+          "openai",
+          "oura",
+          "palantir",
+          "paypal",
+          "perplexity",
+          "pinterest",
+          "playstation",
+          "posthog",
+          "raycast",
+          "renault",
+          "resend",
+          "retool",
+          "revolut",
+          "sanity",
+          "shopify",
+          "sketch",
+          "slack",
+          "snowflake",
+          "spotify",
+          "squareup",
+          "starbucks",
+          "storybook",
+          "suno",
+          "supabase",
+          "superhuman",
+          "tailwindcss",
+          "theverge",
+          "together.ai",
+          "uber",
+          "v0",
+          "vercel",
+          "vodafone",
+          "voltagent",
+          "webflow",
+          "wise",
+          "x.ai"
+        ],
+        "examples": [
+          {
+            "brand": "airtable",
+            "rule": "Treat the pricing surface as its own dialect: keep pricing-display, pricing-card-title, and button-pricing-pill together."
+          },
+          {
+            "brand": "anthropic",
+            "rule": "Keep navigation as 28px nav-pill items with full radius and mark the current section with nav-pill-active."
+          }
+        ]
+      },
+      "sideB": {
+        "position": "small-radius",
+        "brands": [
+          "1win",
+          "algolia",
+          "anthropic",
+          "chase",
+          "circleci",
+          "composio",
+          "expo",
+          "gemini",
+          "hashicorp",
+          "hp",
+          "huggingface",
+          "intercom",
+          "jenkins",
+          "jobright",
+          "langchain",
+          "linear.app",
+          "minimax",
+          "mintlify",
+          "miro",
+          "mistral.ai",
+          "mydealz",
+          "nerdwallet",
+          "notion",
+          "replit",
+          "runwayml",
+          "suno",
+          "supabase",
+          "superhuman",
+          "vite"
+        ],
+        "examples": [
+          {
+            "brand": "1win",
+            "rule": "Use lg–xl radius on buttons, card radius (16px) on tiles/cards/panels, and full radius on pills and badges."
+          },
+          {
+            "brand": "algolia",
+            "rule": "Keep all buttons and cards at md radius (8px)."
+          }
+        ]
+      },
+      "bothSides": [
+        "anthropic",
+        "circleci",
+        "gemini",
+        "hashicorp",
+        "huggingface",
+        "jobright",
+        "langchain",
+        "minimax",
+        "mintlify",
+        "miro",
+        "mydealz",
+        "suno",
+        "supabase",
+        "superhuman"
+      ],
+      "status": "candidate",
+      "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+    },
+    {
+      "id": "CX-001",
+      "dimension": "cta-radius",
+      "positions": "pill vs square",
+      "sideA": {
+        "position": "pill",
+        "brands": [
+          "airtable",
+          "anthropic",
+          "apple",
+          "arc",
+          "bitbucket",
+          "bugatti",
+          "cal",
+          "character",
+          "circleci",
+          "cohere",
+          "coinbase",
+          "databricks",
+          "deepseek",
+          "dji",
+          "dribbble",
+          "elevenlabs",
+          "figma",
+          "framer",
+          "gemini",
+          "gitbook",
+          "gitlab",
+          "hashicorp",
+          "huggingface",
+          "jobright",
+          "langchain",
+          "lovable",
+          "mastercard",
+          "mercury",
+          "meta",
+          "midjourney",
+          "minimax",
+          "mintlify",
+          "miro",
+          "mixpanel",
+          "monday",
+          "mydealz",
+          "netlify",
+          "nike",
+          "nintendo-2001",
+          "ollama",
+          "openai",
+          "oura",
+          "palantir",
+          "paypal",
+          "perplexity",
+          "pinterest",
+          "playstation",
+          "posthog",
+          "raycast",
+          "renault",
+          "resend",
+          "retool",
+          "revolut",
+          "sanity",
+          "shopify",
+          "sketch",
+          "slack",
+          "snowflake",
+          "spotify",
+          "squareup",
+          "starbucks",
+          "storybook",
+          "suno",
+          "supabase",
+          "superhuman",
+          "tailwindcss",
+          "theverge",
+          "together.ai",
+          "uber",
+          "v0",
+          "vercel",
+          "vodafone",
+          "voltagent",
+          "webflow",
+          "wise",
+          "x.ai"
+        ],
+        "examples": [
+          {
+            "brand": "airtable",
+            "rule": "Treat the pricing surface as its own dialect: keep pricing-display, pricing-card-title, and button-pricing-pill together."
+          },
+          {
+            "brand": "anthropic",
+            "rule": "Keep navigation as 28px nav-pill items with full radius and mark the current section with nav-pill-active."
+          }
+        ]
+      },
+      "sideB": {
+        "position": "square",
+        "brands": [
+          "airtable",
+          "aljazeera",
+          "bitbucket",
+          "bmw",
+          "character",
+          "circleci",
+          "databricks",
+          "dell-1996",
+          "deloitte",
+          "dji",
+          "ferrari",
+          "gamma",
+          "ghost",
+          "ibm",
+          "intercom",
+          "jenkins",
+          "kraken",
+          "linear.app",
+          "mastercard",
+          "mckinsey",
+          "meta",
+          "mistral.ai",
+          "monday",
+          "netlify",
+          "nike",
+          "notion",
+          "nuxt",
+          "nvidia",
+          "playstation",
+          "replicate",
+          "replit",
+          "retool",
+          "runwayml",
+          "sap",
+          "shopify",
+          "slack",
+          "spotify",
+          "squareup",
+          "storybook",
+          "stripe",
+          "supabase",
+          "superhuman",
+          "threads",
+          "together.ai",
+          "v0",
+          "vercel",
+          "vodafone",
+          "warp",
+          "wired",
+          "ysl"
+        ],
+        "examples": [
+          {
+            "brand": "airtable",
+            "rule": "Don't use rounded pill outside the pricing surface. It's a sub-system signal, not a general radius option."
+          },
+          {
+            "brand": "aljazeera",
+            "rule": "Run photography dense and square in article grids; save md radius (10px) for carousels and thumbs."
+          }
+        ]
+      },
+      "bothSides": [
+        "airtable",
+        "bitbucket",
+        "character",
+        "circleci",
+        "databricks",
+        "dji",
+        "mastercard",
+        "meta",
+        "monday",
+        "netlify",
+        "nike",
+        "playstation",
+        "retool",
+        "shopify",
+        "slack",
+        "spotify",
+        "squareup",
+        "storybook",
+        "supabase",
+        "superhuman",
+        "together.ai",
+        "v0",
+        "vercel",
+        "vodafone"
+      ],
+      "status": "candidate",
+      "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+    },
+    {
+      "id": "CX-005",
+      "dimension": "depth-shadow",
+      "positions": "no-shadow vs heavy-shadow",
+      "sideA": {
+        "position": "no-shadow",
+        "brands": [
+          "1win",
+          "algolia",
+          "aljazeera",
+          "apple",
+          "basecamp",
+          "bitbucket",
+          "bmw",
+          "character",
+          "chase",
+          "circleci",
+          "coinbase",
+          "composio",
+          "cursor",
+          "deepseek",
+          "dji",
+          "docker",
+          "dribbble",
+          "ferrari",
+          "figma",
+          "ghost",
+          "gitbook",
+          "github",
+          "gitlab",
+          "hashicorp",
+          "ibm",
+          "intercom",
+          "jenkins",
+          "lamborghini",
+          "langchain",
+          "mastercard",
+          "mckinsey",
+          "midjourney",
+          "mixpanel",
+          "nerdwallet",
+          "netlify",
+          "nike",
+          "nintendo-2001",
+          "nuxt",
+          "nvidia",
+          "ollama",
+          "openai",
+          "opencode.ai",
+          "oracle",
+          "palantir",
+          "pinterest",
+          "planetscale",
+          "playstation",
+          "posthog",
+          "ramp",
+          "raycast",
+          "renault",
+          "replicate",
+          "replit",
+          "resend",
+          "retool",
+          "revolut",
+          "runwayml",
+          "sanity",
+          "sap",
+          "shopify",
+          "spacex",
+          "spotify",
+          "squareup",
+          "storybook",
+          "suno",
+          "svelte",
+          "tailwindcss",
+          "tesla",
+          "theverge",
+          "threads",
+          "v0",
+          "vite",
+          "x.ai",
+          "ysl"
+        ],
+        "examples": [
+          {
+            "brand": "1win",
+            "rule": "Don't rely on drop shadows for elevation; the surface brightness step is the elevation language."
+          },
+          {
+            "brand": "algolia",
+            "rule": "Don't put shadows on content cards except the highlighted solution-card."
+          }
+        ]
+      },
+      "sideB": {
+        "position": "heavy-shadow",
+        "brands": [
+          "spotify"
+        ],
+        "examples": [
+          {
+            "brand": "spotify",
+            "rule": "Use heavy shadows (0.3–0.5 opacity) for elevated elements on dark backgrounds."
+          }
+        ]
+      },
+      "bothSides": [
+        "spotify"
+      ],
+      "status": "candidate",
+      "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+    },
+    {
+      "id": "CX-004",
+      "dimension": "display-weight",
+      "positions": "light vs heavy",
+      "sideA": {
+        "position": "light",
+        "brands": [
+          "elevenlabs",
+          "ibm",
+          "mckinsey",
+          "nerdwallet",
+          "playstation",
+          "stripe"
+        ],
+        "examples": [
+          {
+            "brand": "elevenlabs",
+            "rule": "Use Waldenburg Light at weight 300 for every display headline. Never bold."
+          },
+          {
+            "brand": "ibm",
+            "rule": "Pair Plex Sans weight 300 for display sizes (42px+) with weight 400 for body. Resist the urge to bold the headline."
+          }
+        ]
+      },
+      "sideB": {
+        "position": "heavy",
+        "brands": [
+          "clickhouse",
+          "dell-1996",
+          "renault",
+          "storybook",
+          "uber",
+          "vodafone",
+          "wise"
+        ],
+        "examples": [
+          {
+            "brand": "clickhouse",
+            "rule": "Use Inter at weight 700 for every display headline, with -1 to -2.5px letter-spacing."
+          },
+          {
+            "brand": "dell-1996",
+            "rule": "Set every display headline in display (Arial Black 36 / weight 900). The brand's typographic register depends on extreme weight against flat color."
+          }
+        ]
+      },
+      "bothSides": [],
+      "status": "candidate",
+      "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+    },
+    {
+      "id": "CX-003",
+      "dimension": "gradient-use",
+      "positions": "pro-gradient vs anti-gradient",
+      "sideA": {
+        "position": "pro-gradient",
+        "brands": [
+          "openai",
+          "stripe"
+        ],
+        "examples": [
+          {
+            "brand": "openai",
+            "rule": "Let imagery carry color. Story-card photos, hero gradient meshes, and brand-icon illustrations supply every chromatic note."
+          },
+          {
+            "brand": "stripe",
+            "rule": "Apply the gradient mesh to every marketing hero; bare-canvas heroes feel off-brand."
+          }
+        ]
+      },
+      "sideB": {
+        "position": "anti-gradient",
+        "brands": [
+          "1win",
+          "airtable",
+          "aljazeera",
+          "apple",
+          "binance",
+          "bitbucket",
+          "bmw-m",
+          "chase",
+          "cohere",
+          "dell-1996",
+          "dribbble",
+          "elevenlabs",
+          "expo",
+          "framer",
+          "gemini",
+          "gitbook",
+          "gitlab",
+          "huggingface",
+          "ibm",
+          "lamborghini",
+          "linear.app",
+          "mckinsey",
+          "minimax",
+          "mintlify",
+          "mixpanel",
+          "netlify",
+          "ollama",
+          "opencode.ai",
+          "paypal",
+          "playstation",
+          "prisma",
+          "raycast",
+          "renault",
+          "retool",
+          "runwayml",
+          "sap",
+          "slack",
+          "spacex",
+          "starbucks",
+          "stripe",
+          "suno",
+          "supabase",
+          "tesla",
+          "theverge",
+          "together.ai",
+          "vercel",
+          "ysl"
+        ],
+        "examples": [
+          {
+            "brand": "1win",
+            "rule": "Don't promote game-tile or bonus-banner gradient colors (the purples, reds, violets, ambers) into the UI palette — they are content, not chrome."
+          },
+          {
+            "brand": "airtable",
+            "rule": "Don't add a gradient backdrop to the hero. Airtable's hero is white, full stop."
+          }
+        ]
+      },
+      "bothSides": [
+        "stripe"
+      ],
+      "status": "candidate",
+      "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+    }
+  ]
+}

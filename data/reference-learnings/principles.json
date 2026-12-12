@@ -1,0 +1,571 @@
+{
+  "version": 1,
+  "principles": [
+    {
+      "theme": "shadow-discipline",
+      "support": 55,
+      "supportingBrands": [
+        "1win",
+        "airbnb",
+        "aljazeera",
+        "anthropic",
+        "apple",
+        "arc",
+        "basecamp",
+        "bitbucket",
+        "bmw",
+        "circleci",
+        "claude",
+        "composio",
+        "cursor",
+        "deepseek",
+        "dell-1996",
+        "figma",
+        "ghost",
+        "github",
+        "hashicorp",
+        "hp",
+        "intercom",
+        "jobright",
+        "kraken",
+        "lamborghini",
+        "langchain",
+        "linear.app",
+        "loom",
+        "lovable",
+        "mastercard",
+        "mckinsey",
+        "meta",
+        "mixpanel",
+        "nerdwallet",
+        "nintendo-2001",
+        "nuxt",
+        "oracle",
+        "palantir",
+        "raycast",
+        "resend",
+        "revolut",
+        "runwayml",
+        "sanity",
+        "slack",
+        "spacex",
+        "spotify",
+        "squareup",
+        "stripe",
+        "tesla",
+        "theverge",
+        "todoist",
+        "together.ai",
+        "uber",
+        "vercel",
+        "voltagent",
+        "wise"
+      ],
+      "examples": [
+        {
+          "brand": "1win",
+          "principle": "Depth from tonal surface steps and hairlines, not shadows.",
+          "evidence": "Flat two-step surface ladder; depth from surface shifts and faint hairline borders."
+        },
+        {
+          "brand": "airbnb",
+          "principle": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows.",
+          "evidence": "Single shadow definition; 95% of surfaces flat."
+        },
+        {
+          "brand": "aljazeera",
+          "principle": "Hierarchy from weight, rules and grid — flat surface, zero elevation.",
+          "evidence": "No shadows, no tonal card fills, no decorative gradients — hierarchy carried entirely by type weight, rules, grid discipline."
+        },
+        {
+          "brand": "anthropic",
+          "principle": "No shadows: depth from tone steps (ivory, oat, ink) and collage textures.",
+          "evidence": "Elevation table: flat, oat fill no shadow, 1px outline on oat fill, dark band — no shadows."
+        },
+        {
+          "brand": "apple",
+          "principle": "The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows.",
+          "evidence": "Tiles stack edge-to-edge with 0 gap; the color change provides the break."
+        }
+      ]
+    },
+    {
+      "theme": "display-weight-consistency",
+      "support": 51,
+      "supportingBrands": [
+        "airbnb",
+        "airtable",
+        "aljazeera",
+        "bitbucket",
+        "bmw-m",
+        "bugatti",
+        "cal",
+        "character",
+        "chase",
+        "circleci",
+        "coinbase",
+        "deloitte",
+        "dji",
+        "docker",
+        "dribbble",
+        "gemini",
+        "gitbook",
+        "github",
+        "hp",
+        "huggingface",
+        "ibm",
+        "lamborghini",
+        "langchain",
+        "lovable",
+        "mckinsey",
+        "mercury",
+        "mydealz",
+        "nerdwallet",
+        "nuxt",
+        "oracle",
+        "paypal",
+        "planetscale",
+        "playstation",
+        "posthog",
+        "prisma",
+        "ramp",
+        "replicate",
+        "retool",
+        "runwayml",
+        "sap",
+        "snowflake",
+        "starbucks",
+        "superhuman",
+        "tailwindcss",
+        "threads",
+        "vodafone",
+        "voltagent",
+        "webflow",
+        "wired",
+        "x.ai",
+        "ysl"
+      ],
+      "examples": [
+        {
+          "brand": "airbnb",
+          "principle": "Let photography carry visual weight so typography can stay modest.",
+          "evidence": "Homepage h1 just 28px/700; layout leans on photography for hierarchy rather than typographic muscle."
+        },
+        {
+          "brand": "airtable",
+          "principle": "Emphasis from size and color contrast, not weight — display never bolder than 500.",
+          "evidence": "40px h1 is not bold; visual emphasis delegated to size, color contrast, signature surface cards."
+        },
+        {
+          "brand": "aljazeera",
+          "principle": "Hierarchy from weight, rules and grid — flat surface, zero elevation.",
+          "evidence": "No shadows, no tonal card fills, no decorative gradients — hierarchy carried entirely by type weight, rules, grid discipline."
+        },
+        {
+          "brand": "bitbucket",
+          "principle": "Weight changes tone more than size — marketing 500 reads warm, pricing/directory 700-800 reads emphatic.",
+          "evidence": "Marketing headlines stay at 500 with negative tracking so 64px type reads warm rather than loud; pricing jumps to 700-800."
+        },
+        {
+          "brand": "bmw-m",
+          "principle": "Heavy display vs light body weight contrast is the editorial signature — never blur it.",
+          "evidence": "Contrast between heavy display and light body is BMW's editorial signature — never blur it by using regular display or medium body."
+        }
+      ]
+    },
+    {
+      "theme": "accent-discipline",
+      "support": 36,
+      "supportingBrands": [
+        "1win",
+        "airbnb",
+        "airtable",
+        "apple",
+        "binance",
+        "bmw",
+        "bmw-m",
+        "claude",
+        "clickhouse",
+        "deloitte",
+        "dribbble",
+        "ghost",
+        "gitbook",
+        "intercom",
+        "jobright",
+        "meta",
+        "midjourney",
+        "monday",
+        "mongodb",
+        "nerdwallet",
+        "nuxt",
+        "nvidia",
+        "oura",
+        "paypal",
+        "prisma",
+        "renault",
+        "replicate",
+        "revolut",
+        "sentry",
+        "snowflake",
+        "spacex",
+        "supabase",
+        "svelte",
+        "vite",
+        "webflow",
+        "wise"
+      ],
+      "examples": [
+        {
+          "brand": "1win",
+          "principle": "Two-signal action system: one color per action class, never a third structural accent.",
+          "evidence": "Green for go/win/register, blue for secondary/navigate/live."
+        },
+        {
+          "brand": "airbnb",
+          "principle": "One accent, used scarcely — most pages 90% white + ink with one or two accent moments.",
+          "evidence": "Rausch carries every primary CTA, search orb, heart save state; no secondary brand color in mainline marketing."
+        },
+        {
+          "brand": "airtable",
+          "principle": "Brand voltage from full-bleed signature surface cards, not from gradients or accent walls.",
+          "evidence": "Voltage comes from full-bleed signature cards in coral, forest, dark navy punctuating long-scroll pages."
+        },
+        {
+          "brand": "apple",
+          "principle": "One accent, non-negotiable, with a dark-surface variant — never a second brand color.",
+          "evidence": "Single blue accent carries every interactive element; Sky Link Blue exists only for dark surfaces."
+        },
+        {
+          "brand": "binance",
+          "principle": "One accent, used scarcely on dark for emphasis — scarcity is what makes it powerful.",
+          "evidence": "Yellow does almost all brand work yet appears far less frequently than hairlines; its role confirmed from screenshots."
+        }
+      ]
+    },
+    {
+      "theme": "radius-consistency",
+      "support": 32,
+      "supportingBrands": [
+        "airbnb",
+        "aljazeera",
+        "basecamp",
+        "bitbucket",
+        "bmw",
+        "bmw-m",
+        "character",
+        "circleci",
+        "docker",
+        "ferrari",
+        "gamma",
+        "jobright",
+        "loom",
+        "mastercard",
+        "minimax",
+        "mistral.ai",
+        "monday",
+        "notion",
+        "nvidia",
+        "openai",
+        "pinterest",
+        "replit",
+        "resend",
+        "revolut",
+        "sap",
+        "squareup",
+        "storybook",
+        "uber",
+        "v0",
+        "warp",
+        "x.ai",
+        "zapier"
+      ],
+      "examples": [
+        {
+          "brand": "airbnb",
+          "principle": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows.",
+          "evidence": "Single shadow definition; 95% of surfaces flat."
+        },
+        {
+          "brand": "aljazeera",
+          "principle": "Bimodal radius: editorial imagery near-square, every control a capsule — buttons announce themselves by shape alone.",
+          "evidence": "Imagery/badges 2-10px while every control is a capsule (18-22px, full circles for icons)."
+        },
+        {
+          "brand": "basecamp",
+          "principle": "Radius tracks type size (em), not a fixed ladder — larger text always carries proportionally larger corners.",
+          "evidence": "Radius scale looks irregular in px but is perfectly regular in em: root 0.75em resolved against each component's own font size."
+        },
+        {
+          "brand": "bitbucket",
+          "principle": "Arrow text links as the default secondary action — pair one filled pill with a link, never two filled buttons.",
+          "evidence": "Most secondary actions are blue arrow links rather than buttons; pair a primary pill with a link-arrow."
+        },
+        {
+          "brand": "bmw",
+          "principle": "Radius binary: rectangular for everything, circular only for icon buttons.",
+          "evidence": "Rectangular for everything, circular only for icon buttons — departure from soft-cornered SaaS dialect."
+        }
+      ]
+    },
+    {
+      "theme": "gradient-discipline",
+      "support": 19,
+      "supportingBrands": [
+        "airtable",
+        "algolia",
+        "apple",
+        "character",
+        "elevenlabs",
+        "expo",
+        "framer",
+        "gamma",
+        "gitlab",
+        "mintlify",
+        "netlify",
+        "posthog",
+        "prisma",
+        "renault",
+        "slack",
+        "spacex",
+        "stripe",
+        "tesla",
+        "together.ai"
+      ],
+      "examples": [
+        {
+          "brand": "airtable",
+          "principle": "Brand voltage from full-bleed signature surface cards, not from gradients or accent walls.",
+          "evidence": "Voltage comes from full-bleed signature cards in coral, forest, dark navy punctuating long-scroll pages."
+        },
+        {
+          "brand": "algolia",
+          "principle": "Gradient spent only on filled CTAs — never two gradients paired, never on secondary buttons.",
+          "evidence": "Electric blue gradient appears almost only on filled buttons, active tabs and inline links."
+        },
+        {
+          "brand": "apple",
+          "principle": "UI recedes so the product speaks — no decorative gradients, no shadows on chrome.",
+          "evidence": "Nothing competes with the product; no borders, no gradients, no decorative frames, no shadows on headlines."
+        },
+        {
+          "brand": "character",
+          "principle": "Gradient reserved for one band per page, blurred, behind cards — never inside controls.",
+          "evidence": "Colour accent comes from one blurred cyan-lilac-cream gradient and from content imagery, never from buttons."
+        },
+        {
+          "brand": "elevenlabs",
+          "principle": "Brand voltage can be photographic/atmospheric rather than chromatic: soft gradient orbs carry the color while the UI stays monochrome.",
+          "evidence": "The brand voltage is photographic, not chromatic: soft pastel atmospheric gradient orbs drift through the page as the only color moments."
+        }
+      ]
+    },
+    {
+      "theme": "surface-ladder",
+      "support": 8,
+      "supportingBrands": [
+        "basecamp",
+        "ferrari",
+        "ghost",
+        "linear.app",
+        "nerdwallet",
+        "oracle",
+        "posthog",
+        "raycast"
+      ],
+      "examples": [
+        {
+          "brand": "basecamp",
+          "principle": "Radius tracks type size (em), not a fixed ladder — larger text always carries proportionally larger corners.",
+          "evidence": "Radius scale looks irregular in px but is perfectly regular in em: root 0.75em resolved against each component's own font size."
+        },
+        {
+          "brand": "ferrari",
+          "principle": "A named, explicit spacing ladder (xxxs through super) beats ad-hoc pixel values for editorial pacing.",
+          "evidence": "Use the explicit 8px spacing ladder (xxxs through super) rather than ad-hoc px values."
+        },
+        {
+          "brand": "ghost",
+          "principle": "A shadow ladder can fake perspective in a cluster of identical tiles.",
+          "evidence": "'The integration cloud uses the shadow ladder as fake perspective: tiles nearer the viewer get deeper shadows.'"
+        },
+        {
+          "brand": "linear.app",
+          "principle": "A four-step surface ladder plus hairlines can carry all hierarchy without shadows.",
+          "evidence": "'Linear's depth is carried by surface ladder + hairline borders. The brand resists drop shadows on dark almost entirely.'"
+        },
+        {
+          "brand": "nerdwallet",
+          "principle": "A tonal ladder of one hue can substitute for elevation: pale washes separate sections where shadows would normally do the work.",
+          "evidence": "Reach for the mint ladder when a section needs separation; it is the system's substitute for elevation."
+        }
+      ]
+    },
+    {
+      "theme": "font-substitute",
+      "support": 6,
+      "supportingBrands": [
+        "figma",
+        "nerdwallet",
+        "opencode.ai",
+        "prisma",
+        "sap",
+        "superhuman"
+      ],
+      "examples": [
+        {
+          "brand": "figma",
+          "principle": "Color blocks can substitute for shadows as the depth device: the change from white canvas to a saturated panel is the section break.",
+          "evidence": "Figma's marketing system is shadow-light by design — the color blocks substitute for traditional elevation."
+        },
+        {
+          "brand": "nerdwallet",
+          "principle": "A tonal ladder of one hue can substitute for elevation: pale washes separate sections where shadows would normally do the work.",
+          "evidence": "Reach for the mint ladder when a section needs separation; it is the system's substitute for elevation."
+        },
+        {
+          "brand": "opencode.ai",
+          "principle": "One font can be the whole brand: when every word is monospaced, the page itself becomes the product's interface.",
+          "evidence": "No sans-serif, no display face, no italics anywhere — even the copyright row is Berkeley Mono at 14px."
+        },
+        {
+          "brand": "prisma",
+          "principle": "A non-standard body weight (380) softens long text: variable-font in-between weights let body copy sit below the usual 400 without going light.",
+          "evidence": "Inter carries running text at weight 380 in warm graphite rather than black."
+        },
+        {
+          "brand": "sap",
+          "principle": "A variable font's sub-400 weight axis can separate roles at identical size and family — weight alone can distinguish chrome text from content text.",
+          "evidence": "Same size, same family, and yet a reader parses one as chrome and the other as content."
+        }
+      ]
+    },
+    {
+      "theme": "known-gaps-honesty",
+      "support": 4,
+      "supportingBrands": [
+        "anthropic",
+        "github",
+        "ibm",
+        "jenkins"
+      ],
+      "examples": [
+        {
+          "brand": "anthropic",
+          "principle": "Space separates and hairlines group — generous gaps around statements, tight ruled lists.",
+          "evidence": "Whitespace philosophy: space separates and hairlines group."
+        },
+        {
+          "brand": "github",
+          "principle": "Density can come from generous cell padding with shared hairline borders instead of gaps between cards.",
+          "evidence": "'Space lives inside cells, not between them. Each cell gets 64px of padding while neighbouring cells touch along a single hairline.'"
+        },
+        {
+          "brand": "ibm",
+          "principle": "Precise grid alignment plus thin gray rows can replace large vertical gaps as the spacing system.",
+          "evidence": "'Carbon uses precise alignment to a 4-pixel grid as its whitespace system. Sections separate via thin gray rows rather than via large vertical gaps.'"
+        },
+        {
+          "brand": "jenkins",
+          "principle": "Color-change banding can replace large gaps as the section separator.",
+          "evidence": "'Bands are separated by color changes rather than large gaps; inside them the rhythm is tight.'"
+        }
+      ]
+    },
+    {
+      "theme": "avoid-true-black",
+      "support": 2,
+      "supportingBrands": [
+        "supabase",
+        "warp"
+      ],
+      "examples": [
+        {
+          "brand": "supabase",
+          "principle": "A bright accent can take dark text instead of white: a 'lit' surface (emerald with near-black type) reads differently from a colored chip and becomes an idiosyncratic signature.",
+          "evidence": "The button reads as a 'lit' surface with dark type, not a colored chip."
+        },
+        {
+          "brand": "warp",
+          "principle": "Warmth can be the brand: a brown-tinted near-black reads as a distinct identity where pure black would be generic",
+          "evidence": "canvas carries a hint of brown-beige from the brand's oklch warmth value; pure black breaks the brand's identity"
+        }
+      ]
+    },
+    {
+      "theme": "tnum-money",
+      "support": 2,
+      "supportingBrands": [
+        "binance",
+        "stripe"
+      ],
+      "examples": [
+        {
+          "brand": "binance",
+          "principle": "Numbers get their own voice — a tabular face for all financial data, never the editorial face.",
+          "evidence": "Prices, volumes, stat counters render in BinancePlex regardless of context — the system's 'trustworthy number' voice."
+        },
+        {
+          "brand": "stripe",
+          "principle": "Tabular figures (tnum) on every money/numeric cell are a quiet financial-DNA signal — a micro-detail that says 'infrastructure' without a word.",
+          "evidence": "The brand quietly signals its financial DNA through this micro-detail."
+        }
+      ]
+    },
+    {
+      "theme": "one-primary-cta",
+      "support": 1,
+      "supportingBrands": [
+        "airtable"
+      ],
+      "examples": [
+        {
+          "brand": "airtable",
+          "principle": "One primary action per viewport — scarcity at the brand-action layer.",
+          "evidence": "System designed for scarcity at the brand-action layer; primary CTA used sparingly."
+        }
+      ]
+    },
+    {
+      "theme": "responsive-stair-step",
+      "support": 1,
+      "supportingBrands": [
+        "basecamp"
+      ],
+      "examples": [
+        {
+          "brand": "basecamp",
+          "principle": "Fluid type scale with no breakpoints — text scales continuously, breakpoints reorganise layout only.",
+          "evidence": "Every step is max(rem-floor, vw); no typographic breakpoints at all."
+        }
+      ]
+    },
+    {
+      "theme": "single-decorative-system",
+      "support": 1,
+      "supportingBrands": [
+        "posthog"
+      ],
+      "examples": [
+        {
+          "brand": "posthog",
+          "principle": "A mascot can be the entire decorative system: hand-drawn characters as marginalia replace gradients, meshes, and atmospheric backgrounds.",
+          "evidence": "No decorative gradients, no atmospheric mesh backgrounds, no full-bleed dark hero chapters; the hedgehogs are the entire visual identity."
+        }
+      ]
+    },
+    {
+      "theme": "touch-targets",
+      "support": 1,
+      "supportingBrands": [
+        "squareup"
+      ],
+      "examples": [
+        {
+          "brand": "squareup",
+          "principle": "A hard size separation between two type voices (serif never below 40px, sans never above 64px) keeps a dual-voice system from blurring.",
+          "evidence": "The serif is never used below 40px and the sans is never used above 64px — that hard separation is what keeps the dual voice from blurring."
+        }
+      ]
+    }
+  ]
+}

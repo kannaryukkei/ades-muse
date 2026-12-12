@@ -60,6 +60,16 @@
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { selectReferences, principlesFor, conflictsFor, postureFor } from './reference-learnings.mjs';
+
+// Fase 22: pembelajaran referensi (VoltAgent/awesome-design-md, 134 brand)
+// menentukan ARAH (guardrail + postur) dari brief — BUKAN verdict user
+// ("gelas kosong", putusan user 13 Des 2026) dan BUKAN default Roda Pagi.
+// Yang di-deal (palet/pairing/hero/momen) TIDAK berubah: reference
+// learnings hanya menambah plan.referencePosture + plan.avoid + record
+// referenceLearnings yang bisa dilacak ke brand + file DESIGN.md.
+// Bila data/reference-learnings/ tidak ada, direction tetap jalan tanpa
+// referenceLearnings (backward-compatible) — tidak ada fallback karangan.
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..');
@@ -403,6 +413,28 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       ? `keyword "${kindResult.matchedKeyword}" dari "${kindText}"`
       : `default service ("${kindText}" tidak cocok keyword apa pun)`);
 
+  // Fase 22 — reference learnings: arah (guardrail + postur) dari brand
+  // yang cocok dengan brief. Deterministik, murni fungsi kind + kindText +
+  // indeks. TIDAK mengubah deal (tuple palet/hero/momen) dan TIDAK
+  // memakai verdict user. Bila indeks tidak diteruskan (opts), record
+  // null dan direction tetap valid — tidak ada fallback karangan.
+  let referenceLearnings = null;
+  if (opts.referenceIndex) {
+    const selected = selectReferences({ kind, kindText, index: opts.referenceIndex });
+    const principles = principlesFor(selected);
+    const conflicts = conflictsFor(selected, opts.referenceContradictions ?? []);
+    const posture = postureFor(selected, principles);
+    referenceLearnings = {
+      version: 1,
+      source: opts.referenceIndex.source ?? null,
+      selected,
+      principles,
+      conflicts,
+      posture,
+      tradeDressNotes: selected.flatMap((s) => (s.tradeDressRisk ?? []).map((n) => ({ brand: s.brand, source: s.source, note: n }))),
+    };
+  }
+
   // Pinned axes: the brief/contract pins them, so they are NOT dealt.
   const pinned = { palette: null, type: null, hero: null, moment: null };
   const pinnedBy = {};
@@ -513,10 +545,15 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
     alignment: 'left',
     uniquenessPrinciple: `Satu elemen berani: ${dealt.moment.name}. Sisanya tenang dan disiplin — tanpa strip all-caps, tanpa numeral kepala section, tanpa kartu identik, tanpa fade di tiap section.`,
     boldElement: dealt.moment.name,
+    // Fase 22: postur dari pembelajaran referensi (bukan verdict user).
+    referencePosture: referenceLearnings?.posture ?? null,
     avoid: [
       'klaster anti-default V1–V5 (lihat data/anti-default-veto.json)',
       'numeral 01/02/03 pada kepala section yang bukan urutan (V6)',
       'fade-and-slide di tiap section — hanya satu momen orkestrasi (V8)',
+      // Fase 22: trade-dress guardrail dari referensi terpilih — jangan
+      // salin identitas visual satu brand utuh (batas Fase 20).
+      ...(referenceLearnings?.tradeDressNotes ?? []).map((n) => `jangan salin trade dress ${n.brand}: ${n.note}`),
       ...(isContract ? [] : [String(input.direction?.mustNotDo ?? '')].filter(Boolean)),
     ],
   };
@@ -530,6 +567,10 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
     kindSource,
     generatedFrom: isContract ? 'visual-contract.json' : 'brief.json',
     pinnedBy,
+    // Fase 22: arah dari pembelajaran referensi — bisa dilacak ke brand +
+    // file DESIGN.md sumbernya (selected[].source). Deal TIDAK berubah
+    // karena record ini; guardrail-nya hidup di plan.avoid + plan.referencePosture.
+    referenceLearnings,
     deal: {
       seed: dealt.seed,
       attempts: dealt.attempts,
@@ -608,6 +649,18 @@ function main(argv) {
   const vetoPath = join(REPO, 'data', 'anti-default-veto.json');
   opts.veto = existsSync(vetoPath) ? loadJson(vetoPath) : null;
   if (!opts.veto) console.error('PERINGATAN: data/anti-default-veto.json tidak ditemukan — uniquenessReview hanya mengevaluasi V1/V2 inline');
+  // Fase 22: indeks pembelajaran referensi (bila ada) — direction tetap
+  // jalan tanpanya; tidak ada fallback karangan.
+  const refIndexPath = join(REPO, 'data', 'reference-learnings', 'index.json');
+  const refContradictionsPath = join(REPO, 'data', 'reference-learnings', 'contradictions.json');
+  if (existsSync(refIndexPath)) {
+    opts.referenceIndex = loadJson(refIndexPath);
+    opts.referenceContradictions = existsSync(refContradictionsPath)
+      ? (loadJson(refContradictionsPath).candidates ?? [])
+      : [];
+  } else {
+    console.error('PERINGATAN: data/reference-learnings/index.json tidak ditemukan — direction tanpa pembelajaran referensi (Fase 22)');
+  }
   opts.inputPath = inputPath;
   let direction;
   try {

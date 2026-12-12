@@ -1,0 +1,3728 @@
+{
+  "version": 1,
+  "source": {
+    "repo": "VoltAgent/awesome-design-md",
+    "commit": "f263c872e7ca1d41581cfee762df0017ce9018cc",
+    "license": "MIT",
+    "filesRead": 134,
+    "filesUnread": [],
+    "totalLines": null,
+    "totalLinesNote": "115 record tanpa hitungan baris (batas baca-only ekstraksi) — total repo terukur saat clone: 81.344 baris"
+  },
+  "generatedBy": "Fase 22 ADES — merge-learnings.mjs dari extract/batch-{1..7}.json",
+  "usageRule": "Pembelajaran ini adalah KEPUTUSAN REFERENSI per brand + per konteks, BUKAN aturan universal. Token hex adalah token brand (as is, tanpa garansi) — jangan salin identitas visual satu brand utuh (trade dress). Arah ADES memilih referensi berdasarkan konteks brief dan mencatat brand + file sumber tiap keputusan.",
+  "inspiredInterpretations": [
+    {
+      "brand": "chase",
+      "note": "Inspired interpretation (not affiliated). Two-color action system is load-bearing: blue = navigate/sign in, green = commit to opening a legal account. Success #128842 is identical to open-green. Discl"
+    },
+    {
+      "brand": "sentry",
+      "note": "File is explicitly an 'inspired interpretation' of Sentry (named 'Sentri' in the file). Palette deliberately narrow: midnight, lime, pink, violet-mid."
+    },
+    {
+      "brand": "shopify",
+      "note": "File is explicitly an 'inspired interpretation' (named 'Shopifi' in the file). Aloe/pistachio appear ONLY on the light track, never on cinematic black pages. OpenType ss03 enabled across every text ro"
+    },
+    {
+      "brand": "slack",
+      "note": "File is explicitly an 'inspired interpretation' (named 'Slacc' in the file). Pastel-mesh gradients: peachy oranges, lavenders, dusty greens blurred behind floating product UI mockups."
+    },
+    {
+      "brand": "stripe",
+      "note": "File is explicitly an 'inspired interpretation' (named 'Stripi' in the file). Gradient mesh: pastel cream, sherbet orange, lavender, electric indigo, ruby pink across upper third of nearly every marke"
+    },
+    {
+      "brand": "supabase",
+      "note": "File is explicitly an 'inspired interpretation' (named 'Supabaze' in the file). Accent purples/yellows/pinks (#6b01c2, #ffdb13, #c7007e, #054cff, #e2005a) belong inside chart points and integration lo"
+    },
+    {
+      "brand": "superhuman",
+      "note": "File is explicitly an 'inspired interpretation' (named 'Superhumon' in the file). Three-canvas system: indigo hero, white body, deep-teal closing band."
+    }
+  ],
+  "categories": {
+    "AI & LLM Platforms": [
+      "anthropic",
+      "character",
+      "claude",
+      "cohere",
+      "deepseek",
+      "elevenlabs",
+      "gemini",
+      "huggingface",
+      "jobright",
+      "langchain",
+      "midjourney",
+      "minimax",
+      "mistral.ai",
+      "ollama",
+      "openai",
+      "opencode.ai",
+      "perplexity",
+      "replicate",
+      "runwayml",
+      "together.ai",
+      "v0",
+      "voltagent",
+      "x.ai"
+    ],
+    "Developer Tools & IDEs": [
+      "bitbucket",
+      "cursor",
+      "expo",
+      "github",
+      "gitlab",
+      "jenkins",
+      "lovable",
+      "nuxt",
+      "raycast",
+      "replit",
+      "retool",
+      "storybook",
+      "superhuman",
+      "svelte",
+      "tailwindcss",
+      "vercel",
+      "vite",
+      "warp"
+    ],
+    "Backend, Database & DevOps": [
+      "algolia",
+      "circleci",
+      "clickhouse",
+      "composio",
+      "databricks",
+      "docker",
+      "hashicorp",
+      "mixpanel",
+      "mongodb",
+      "netlify",
+      "oracle",
+      "planetscale",
+      "posthog",
+      "prisma",
+      "sanity",
+      "sentry",
+      "snowflake",
+      "supabase"
+    ],
+    "Productivity & SaaS": [
+      "arc",
+      "basecamp",
+      "cal",
+      "gamma",
+      "gitbook",
+      "intercom",
+      "linear.app",
+      "loom",
+      "mintlify",
+      "monday",
+      "notion",
+      "resend",
+      "sap",
+      "todoist",
+      "zapier"
+    ],
+    "Design & Creative Tools": [
+      "airtable",
+      "clay",
+      "dribbble",
+      "figma",
+      "framer",
+      "miro",
+      "sketch",
+      "webflow"
+    ],
+    "Fintech & Crypto": [
+      "binance",
+      "chase",
+      "coinbase",
+      "kraken",
+      "mastercard",
+      "mercury",
+      "nerdwallet",
+      "paypal",
+      "ramp",
+      "revolut",
+      "squareup",
+      "stripe",
+      "wise"
+    ],
+    "E-commerce & Retail": [
+      "airbnb",
+      "meta",
+      "mydealz",
+      "nike",
+      "ysl",
+      "shopify",
+      "starbucks"
+    ],
+    "Media & Consumer Tech": [
+      "1win",
+      "aljazeera",
+      "apple",
+      "dji",
+      "ghost",
+      "hp",
+      "ibm",
+      "nvidia",
+      "oura",
+      "pinterest",
+      "playstation",
+      "spacex",
+      "spotify",
+      "suno",
+      "theverge",
+      "threads",
+      "uber",
+      "vodafone",
+      "wired"
+    ],
+    "Enterprise & Consulting": [
+      "deloitte",
+      "mckinsey",
+      "palantir"
+    ],
+    "Automotive": [
+      "bmw",
+      "bmw-m",
+      "bugatti",
+      "ferrari",
+      "lamborghini",
+      "renault",
+      "tesla"
+    ],
+    "Retro Web": [
+      "dell-1996",
+      "nintendo-2001"
+    ]
+  },
+  "categoryToKinds": {
+    "AI & LLM Platforms": [
+      "software",
+      "tech"
+    ],
+    "Developer Tools & IDEs": [
+      "software"
+    ],
+    "Backend, Database & DevOps": [
+      "software",
+      "tech"
+    ],
+    "Productivity & SaaS": [
+      "software",
+      "service"
+    ],
+    "Design & Creative Tools": [
+      "software",
+      "product"
+    ],
+    "Fintech & Crypto": [
+      "product",
+      "service"
+    ],
+    "E-commerce & Retail": [
+      "product",
+      "place"
+    ],
+    "Media & Consumer Tech": [
+      "product"
+    ],
+    "Enterprise & Consulting": [
+      "service"
+    ],
+    "Automotive": [
+      "product"
+    ],
+    "Retro Web": []
+  },
+  "brandsWithoutReadmeCatalogEntry": [
+    "slack"
+  ],
+  "brandsMissingFromBatches": [],
+  "brandsWithoutCategory": [],
+  "counts": {
+    "brands": 134,
+    "doRules": 944,
+    "dontRules": 892,
+    "abstractPrinciplesTotal": 379,
+    "principleThemes": 14,
+    "principleThemesSupportedBy2Plus": 10,
+    "contradictionCandidates": 6,
+    "contradictionsConfirmed": 0,
+    "inspiredInterpretations": 7,
+    "knownGapsTotal": 231,
+    "componentsTotal": 954
+  },
+  "brands": {
+    "1win": {
+      "source": "design-md/1win/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "crypto-casino",
+        "sportsbook",
+        "gambling"
+      ],
+      "businessDescription": "Crypto casino and sportsbook. Near-black canvas, vivid green action color, dense game-tile rails",
+      "audience": "crypto casino and sportsbook players",
+      "principles": [
+        "Content supplies the color, chrome stays monochrome — saturation budget belongs to imagery, not UI.",
+        "Two-signal action system: one color per action class, never a third structural accent.",
+        "Depth from tonal surface steps and hairlines, not shadows."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Near-black canvas #141415 + vivid green #00b24b + electric blue #0075ff + Inter 800/600 + dense full-bleed game-tile rails"
+      ],
+      "knownGaps": [
+        "No hover states documented (Default and Active/Pressed only)"
+      ]
+    },
+    "airbnb": {
+      "source": "design-md/airbnb/DESIGN.md",
+      "category": "E-commerce & Retail",
+      "businessContext": [
+        "travel-marketplace",
+        "hospitality",
+        "consumer"
+      ],
+      "businessDescription": "Travel marketplace. Warm coral accent, photography-driven, rounded UI",
+      "audience": "travelers and hosts (consumer marketplace)",
+      "principles": [
+        "One accent, used scarcely — most pages 90% white + ink with one or two accent moments.",
+        "Let photography carry visual weight so typography can stay modest.",
+        "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows."
+      ],
+      "guardrails": {
+        "do": 0,
+        "dont": 0
+      },
+      "tradeDressRisk": [
+        "Pure white canvas + Rausch #ff385c single accent + pill search bar with circular Rausch orb + Airbnb Cereal modest-weight type + 64px rating display"
+      ],
+      "knownGaps": [
+        "Hover state colors not documented (per global no-hover policy)",
+        "Loading states / skeleton screens not visible",
+        "Map view styling (Mapbox-tinted tiles, Rausch markers) not captured",
+        "Form input error states: error text color documented, full outline+helper combination not visible",
+        "Sub-brand palettes (Luxe, Plus) full sub-systems not captured"
+      ]
+    },
+    "airtable": {
+      "source": "design-md/airtable/DESIGN.md",
+      "category": "Design & Creative Tools",
+      "businessContext": [
+        "productivity-saas",
+        "spreadsheet-database",
+        "b2b"
+      ],
+      "businessDescription": "Spreadsheet-database hybrid. Colorful, friendly, structured data aesthetic",
+      "audience": "teams building workflow apps; businesses",
+      "principles": [
+        "Brand voltage from full-bleed signature surface cards, not from gradients or accent walls.",
+        "Emphasis from size and color contrast, not weight — display never bolder than 500.",
+        "Whitespace alone frames the hero — no atmospheric backdrop.",
+        "One primary action per viewport — scarcity at the brand-action layer."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "White editorial canvas + near-black #181d26 pill CTA + full-bleed coral #aa2d00 / forest #0a2e0e signature cards + Haas 400/500 type + 96px section rhythm"
+      ],
+      "knownGaps": [
+        "Pastel demo-grid surface hexes inferred from screenshot pixel sampling; may swap seasonally",
+        "Hover behavior not documented (per global no-hover policy)",
+        "Animation and transition timings not in scope",
+        "Form validation states beyond text-input-focus not extracted",
+        "Pricing comparison table checkmark glyph and column-divider widths not formalized as tokens",
+        "CSS variable --theme_button-background-primary (#1b61c9) is misleading — it maps to link/info color, not primary CTA"
+      ]
+    },
+    "algolia": {
+      "source": "design-md/algolia/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "search-api",
+        "developer-tools",
+        "b2b-saas"
+      ],
+      "businessDescription": "Search and discovery API. Midnight-navy bands, tightly tracked Sora headlines, electric-blue gradient CTAs",
+      "audience": "developers and enterprises building search",
+      "principles": [
+        "Dark bands bracket the page; content sits on pale grey — rhythm is the identity.",
+        "Gradient spent only on filled CTAs — never two gradients paired, never on secondary buttons.",
+        "Tracking tightens as size grows — typographic discipline scales with display size."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Midnight #000033 bands + Sora 700 tightly-tracked headlines + electric-blue gradient CTA (220deg #457aff → #1e59ff) + lime #e2ff66 featured-plan accent"
+      ],
+      "knownGaps": [
+        "No known-gaps section in file; hover states not documented per global policy (inferred)"
+      ]
+    },
+    "aljazeera": {
+      "source": "design-md/aljazeera/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "news-media",
+        "broadcasting",
+        "editorial"
+      ],
+      "businessDescription": "Global news network. Flat white paper, dense Roboto headlines, orange signature and live red",
+      "audience": "news readers; corporate network visitors",
+      "principles": [
+        "Brand color as marker pen, not control — identity color never fills a button or colors a link.",
+        "A dedicated color for one state only (live/breaking) — urgency owns its hue exclusively.",
+        "Hierarchy from weight, rules and grid — flat surface, zero elevation.",
+        "Bimodal radius: editorial imagery near-square, every control a capsule — buttons announce themselves by shape alone."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Flat white paper + Jazeera Orange #fa9000 logo block + orange eyebrow bar + live-red #c31833 apparatus + black pill CTAs + Roboto 300/700/900 spread"
+      ],
+      "knownGaps": [
+        "No explicit Known Gaps section in file; hover states not documented per global policy (inferred)"
+      ]
+    },
+    "anthropic": {
+      "source": "design-md/anthropic/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-safety-lab",
+        "research",
+        "ai"
+      ],
+      "businessDescription": "AI safety lab. Warm ivory paper, sans lead-ins running into serif sentences, oat-toned pills",
+      "audience": "researchers, developers, policymakers; readers of research",
+      "principles": [
+        "The sans-to-serif switch inside one sentence is the signature — bold sans names the subject, serif explains it, same size/line-height/tracking so the join is seamless.",
+        "No shadows: depth from tone steps (ivory, oat, ink) and collage textures.",
+        "Color belongs to artwork, never to interface chrome.",
+        "Space separates and hairlines group — generous gaps around statements, tight ruled lists."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Warm ivory #faf9f5 + oat surfaces + sans-600 lead into serif-400 sentence at 41px + near-black bands + collage artwork color only"
+      ],
+      "knownGaps": [
+        "No explicit Known Gaps section in file; hover states not documented per global policy (inferred)"
+      ]
+    },
+    "apple": {
+      "source": "design-md/apple/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "consumer-electronics",
+        "retail",
+        "technology"
+      ],
+      "businessDescription": "Consumer electronics. Premium white space, SF Pro, cinematic imagery",
+      "audience": "consumers buying Apple products; store shoppers",
+      "principles": [
+        "The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows.",
+        "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows.",
+        "UI recedes so the product speaks — no decorative gradients, no shadows on chrome.",
+        "One accent, non-negotiable, with a dark-surface variant — never a second brand color."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Alternating full-bleed white/parchment ↔ near-black tiles + SF Pro 600 negative-tracked headlines + single Action Blue #0066cc pill CTAs + one product-only shadow"
+      ],
+      "knownGaps": [
+        "Form validation and error states not surfaced; only neutral search input documented",
+        "Homepage embedded video/player frame interior controls not documented (platform widget)",
+        "Some component imagery is dynamic (rotating product hero); specs name structure, not rotating content",
+        "Dark-mode counterparts for store/accessories utility cards not surfaced",
+        "Atmospheric photography is a content asset, not a design token",
+        "Exact backdrop-filter blur radius on sub-nav-frosted and floating-sticky-bar not formalized as a token"
+      ]
+    },
+    "arc": {
+      "source": "design-md/arc/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "web-browser",
+        "farewell-letter",
+        "technology"
+      ],
+      "businessDescription": "Web browser. Single-page farewell letter, handwritten signature band, soft Exposure serif",
+      "audience": "Arc members being migrated to Dia",
+      "principles": [
+        "Serif for feeling, grotesque for instruction — one face for emotion, one for dates/steps/labels.",
+        "Selection marked by a dark capsule sliding inside a pale track — fill alone carries state, no hue.",
+        "Depth lives in artwork, not chrome — painted frames and browser-window drop shadows, flat UI."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Near-black hero band of handwritten signatures + scalloped tear into white + Exposure serif 600 tight-tracked headlines + ABC Oracle 350 copy + monochrome chrome"
+      ],
+      "knownGaps": [
+        "No explicit Known Gaps section in file; page has no text inputs or selects (documented as such)"
+      ]
+    },
+    "basecamp": {
+      "source": "design-md/basecamp/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "project-management",
+        "productivity-saas",
+        "b2b"
+      ],
+      "businessDescription": "Project management. Document-like pages on rotating pastel canvases, yellow marker highlights",
+      "audience": "small teams and businesses managing projects",
+      "principles": [
+        "The loudest gesture is spent on other people's words — emphasis belongs to customer quotes, not own headlines.",
+        "Radius tracks type size (em), not a fixed ladder — larger text always carries proportionally larger corners.",
+        "Depth from stacked five-layer shadow ramps plus inset rings, never drawn borders.",
+        "Fluid type scale with no breakpoints — text scales continuously, breakpoints reorganise layout only."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Rotating pastel canvas tints + yellow marker highlight #ffdc74 on customer quotes + single Basecamp Blue #2377d2 + fluid Graphik scale + five-layer shadow ramps + inset rings"
+      ],
+      "knownGaps": [
+        "No explicit Known Gaps section in file; hover states not documented per global policy (inferred)"
+      ]
+    },
+    "binance": {
+      "source": "design-md/binance/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "crypto-exchange",
+        "fintech",
+        "trading"
+      ],
+      "businessDescription": "Crypto exchange. Bold Binance Yellow on monochrome, trading-floor urgency",
+      "audience": "crypto traders and investors",
+      "principles": [
+        "One accent, used scarcely on dark for emphasis — scarcity is what makes it powerful.",
+        "Canvas mode follows surface intent: dark for marketing/showcase, light for transactional dialogs.",
+        "Numbers get their own voice — a tabular face for all financial data, never the editorial face.",
+        "Trading green/red are semantic price-direction signals, expressed as text color — never repurposed for generic success/error or card fills."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Deep near-black #0b0e11 + Binance Yellow #fcd535 with black text + BinancePlex tabular numbers + green #0ecb81/red #f6465d price-direction text + light footer on dark body"
+      ],
+      "knownGaps": [
+        "BinanceNova/BinancePlex weight-axis values not formalized as variable-font tokens",
+        "Animation and transition timings (chart redraws, price-change flashes) not in scope",
+        "Form validation states beyond text-input-on-light defaults not extracted",
+        "Trading dashboard surfaces (Spot/Futures/Margin) not in analyzed URL set — order book, candlestick config, position-management cards not documented",
+        "Light/dark theme toggle behavior on transactional pages not extracted"
+      ]
+    },
+    "bitbucket": {
+      "source": "design-md/bitbucket/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "git-hosting",
+        "developer-tools",
+        "devops"
+      ],
+      "businessDescription": "Git code hosting. One saturated Atlassian blue, Charlie Display headlines, pill CTAs, angled color bands",
+      "audience": "developers and engineering teams",
+      "principles": [
+        "Weight changes tone more than size — marketing 500 reads warm, pricing/directory 700-800 reads emphatic.",
+        "Angled band edges break the stack of rectangles — depth from layering and diagonal cuts, not shadows.",
+        "Arrow text links as the default secondary action — pair one filled pill with a link, never two filled buttons.",
+        "Show the real product, not abstract hero art — screenshots tilted over flat slabs, never in device chrome."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "One saturated blue #1868db + Charlie Display 500 headlines + full pill CTAs + angled color bands + product screenshots tilted over flat color slabs"
+      ],
+      "knownGaps": [
+        "No explicit Known Gaps section in file; hover states not documented per global policy (inferred)"
+      ]
+    },
+    "bmw": {
+      "source": "design-md/bmw/DESIGN.md",
+      "category": "Automotive",
+      "businessContext": [
+        "luxury-automotive",
+        "corporate",
+        "dealership"
+      ],
+      "businessDescription": "Luxury automotive. Dark premium surfaces, precise German engineering aesthetic",
+      "audience": "car buyers; dealership/configurator users",
+      "principles": [
+        "Same type DNA, different polarity — corporate (light base, blue CTA) vs M (black base, white outline CTA) share the 700/300 contrast.",
+        "Depth from color-block contrast and photography — system never uses a drop shadow.",
+        "Radius binary: rectangular for everything, circular only for icon buttons.",
+        "Sub-brand accent confined to its own contexts — M tricolor never leaks into the corporate main language."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Light white canvas + dark navy #1a2129 hero bands + BMW Blue #1c69d4 rectangular 0px CTAs + BMW Type 700/300 contrast + M tricolor only on M models"
+      ],
+      "knownGaps": [
+        "BMW Type Next Latin is licensed, not a public web font; Inter 700/300 documented as substitute",
+        "Animation and transition timings out of scope",
+        "Form validation states beyond text-input focus not extracted",
+        "Dealer inventory sub-domain shares typography/color; only density rises",
+        "Cookie consent overlay can occlude part of hero",
+        "M tricolor appears infrequently on corporate site; full motorsport context lives on BMW M site"
+      ]
+    },
+    "bmw-m": {
+      "source": "design-md/bmw-m/DESIGN.md",
+      "category": "Automotive",
+      "businessContext": [
+        "performance-automotive",
+        "motorsport",
+        "luxury"
+      ],
+      "businessDescription": "Performance automotive. Motorsport-inspired contrast, M color accents, precision-driven layout",
+      "audience": "performance car buyers and motorsport fans",
+      "principles": [
+        "Photography IS the brand voltage — chrome backs off entirely; no decorative color of its own.",
+        "Heavy display vs light body weight contrast is the editorial signature — never blur it.",
+        "Radius is binary: sharp rectangles for everything, circles only for functional controls — precision as brand language.",
+        "A tricolor stripe as identity marker only — divider/accent, never an action surface."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "True black #000000 + UPPERCASE BMW Type 700 headlines + Light 300 body + M tricolor stripe #0066b1/#1c69d4/#e22718 + zero-radius rectangular buttons + full-bleed motorsport photography"
+      ],
+      "knownGaps": [
+        "M tricolor stops documented from public BMW brand guidelines; pixel-sampling at this resolution doesn't reliably distinguish #0066b1 from #1c69d4",
+        "BMW Type Next Latin weight-axis values beyond Light (300) and regular (700) not documented",
+        "Animation and transition timings not in scope",
+        "Form validation states beyond text-input defaults not extracted",
+        "Configurator surface (vehicle build pages) not in analyzed URL set",
+        "Cookie consent overlay obscured part of homepage hero in captured screenshot"
+      ]
+    },
+    "bugatti": {
+      "source": "design-md/bugatti/DESIGN.md",
+      "category": "Automotive",
+      "businessContext": [
+        "luxury-hypercar",
+        "automotive",
+        "luxury"
+      ],
+      "businessDescription": "Luxury hypercar. Cinema-black canvas, monochrome austerity, monumental display type",
+      "audience": "hypercar buyers and enthusiasts",
+      "principles": [
+        "Emphasis from size, tracking, case and family contrast — never weight; the system has no bold role.",
+        "A three-family trinity with absolute role boundaries is the brand voice — blurring the split breaks it.",
+        "Whitespace is the brand contract — compressing it to fit more content breaks the fundamental 'less is more' promise.",
+        "Total monochrome discipline — one desaturated ice-blue link token is the entire chromatic vocabulary outside black-and-white."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Pure black #000000 + UPPERCASE Bugatti Display 400 with 2-6px tracking + serif body + monospace buttons + transparent pill outline CTA + 120px section rhythm"
+      ],
+      "knownGaps": [
+        "Frequency analyzer captured only 3 colors at root (#000000, #999999, #c3d9f3); white text and dark surface tones inferred from screenshot",
+        "Three Bugatti typefaces licensed, not public web fonts; substitutes documented",
+        "Animation and transition timings not in scope",
+        "Form validation states beyond underline-only text-input not extracted — error/success inferred from general standards, not analyzed surfaces",
+        "Configurator surface not in analyzed URL set",
+        "Tourbillon page rendered sparse in captured screenshot — lazy-loaded content or interactive configurator UI not fully captured"
+      ]
+    },
+    "cal": {
+      "source": "design-md/cal/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "scheduling",
+        "open-source",
+        "productivity-saas"
+      ],
+      "businessDescription": "Open-source scheduling. Clean neutral UI, developer-oriented simplicity",
+      "audience": "individuals and teams scheduling meetings; developers",
+      "principles": [
+        "Show the real product, don't illustrate it — brand voltage from actual product chrome at small scale inside marketing cards.",
+        "Surface color signals meaning: gray card = abstract feature claim, white card = look at the actual product.",
+        "Dark surface as a scarce signal — footer and featured tier only; scarcity makes the inversion meaningful.",
+        "Display weight fixed at one middle value (600) — never 700, never 500 — confidence without bombast."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "White canvas + near-black #111111 8px CTAs + Cal Sans 600 negative-tracked display + light-gray #f5f5f5 cards + real product UI fragments in-card + dark #101010 footer"
+      ],
+      "knownGaps": [
+        "Frequency analyzer captured 'Buttons: 0 variants' — most CTAs render as styled <a> elements, not <button> tags; button styles documented from screenshot ground-truth",
+        "Cal Sans licensed, not a public web font; substitutes documented",
+        "Badge pastel hexes documented from observed avatar fills; may shift seasonally",
+        "Animation and transition timings not in scope",
+        "Form validation states beyond text-input-focused not extracted",
+        "Actual booking widget surface (cal.com/{username}) is the product, not a marketing surface; out of scope"
+      ]
+    },
+    "character": {
+      "source": "design-md/character/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-companion-chat",
+        "consumer-ai",
+        "social"
+      ],
+      "businessDescription": "AI companion chat. Quiet zinc-grey shell, single near-black pill CTA, floating sign-up card",
+      "audience": "signed-out visitors invited to chat with AI characters",
+      "principles": [
+        "One filled CTA per screen, label never bold — the dark fill carries emphasis, not weight.",
+        "Black is a surface, not just text — story cards, step panel and footer are flat black blocks.",
+        "Two registers, one family: app shell rounds at 12-32px, company pages are square — radius separates the registers.",
+        "Gradient reserved for one band per page, blurred, behind cards — never inside controls."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Quiet zinc-grey #f4f4f5 shell + single near-black #202024 pill CTA + floating white sign-up card over faded character video + square black story cards + one pastel aurora wash + atHauss grotesque"
+      ],
+      "knownGaps": [
+        "No explicit Known Gaps section in file; hover states not documented per global policy (inferred)"
+      ]
+    },
+    "chase": {
+      "source": "design-md/chase/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "consumer-banking",
+        "fintech",
+        "financial-services"
+      ],
+      "businessDescription": "Consumer banking. Saturated Chase Blue, separate account-opening green, Open Sans throughout",
+      "audience": "retail banking customers (personal/business/commercial personas)",
+      "principles": [
+        "Two-color action grammar by commitment level: blue for navigate/sign-in, green reserved for the legally-committal 'open an account' click.",
+        "Light hero headlines (weight 200) as brand signature — counterintuitive airiness carries the warmth photography sets up.",
+        "Full-bleed solid color bands as the only visual rhythm — emphasis by band, never by graphic embellishment.",
+        "Disclosure density is brand-load-bearing, not an afterthought — regulator-mandatory copy is a real design surface."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Saturated Chase Blue #0060f0 full-bleed bands + separate open-green #128842 for account-opening only + Open Sans 200-700 single family + underline-only inputs + dense FDIC disclosure footer"
+      ],
+      "knownGaps": [
+        "No explicit Known Gaps section in file; file is labeled an 'inspired interpretation', not affiliated with Chase",
+        "Hover states not documented (default and press/focus only)"
+      ]
+    },
+    "circleci": {
+      "source": "design-md/circleci/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "ci-cd",
+        "devops",
+        "developer-tools"
+      ],
+      "businessDescription": "CI/CD platform. Cool-grey bands with deep navy panels, light Inter headlines",
+      "audience": "developers and platform engineers",
+      "principles": [
+        "Headlines light (400) even at 57px — size alone builds hierarchy; weight 500 marks action only.",
+        "One saturated chrome only — the mint pill; electric blue is decoration/glow, never a control.",
+        "Depth from colour, not shadow — white cards on canvas, navy panels with blue radial glow, stepped pixel blocks biting band edges.",
+        "Terminal-prompt wordmark as closing device — oversized lowercase grotesque cropped at the viewport edge."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Cool-grey #f4f6f9 bands + deep navy #1c273a panels + mint-green #00db75 pill with forest #005700 label + Space Grotesk 170px lowercase terminal wordmarks + electric blue #0055ff pixel blocks"
+      ],
+      "knownGaps": [
+        "No explicit Known Gaps section in file; hover states not documented per global policy (inferred)"
+      ]
+    },
+    "claude": {
+      "source": "design-md/claude/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-assistant",
+        "ai-product",
+        "technology"
+      ],
+      "businessDescription": "Anthropic's AI assistant. Warm terracotta accent, clean editorial layout",
+      "audience": "consumers and developers using Claude; teams",
+      "principles": [
+        "Warmth as counter-positioning — cream canvas + coral accent deliberately opposes the cool blue/slate AI category norm.",
+        "Show real product chrome at scale — code editor mockups and terminal panels, not abstract marketing illustrations of code.",
+        "Scarce on elements, generous on bands — accent is scarce on individual controls and generous only on full-bleed callout cards.",
+        "Elevation is color-block first, shadow rare — depth from cream-vs-dark surface contrast."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Tinted cream canvas #faf9f5 + warm coral #cc785c + Copernicus serif 400 negative-tracked display + dark navy #181715 product mockups + Anthropic radial-spike mark"
+      ],
+      "knownGaps": [
+        "Copernicus and StyreneB licensed, not public web fonts; substitutes documented",
+        "Anthropic radial-spike-mark is a brand glyph (inline SVG), not formalized as a system token",
+        "Animation and transition timings not in scope",
+        "Form validation states beyond text-input-focused not extracted",
+        "Actual Claude product surface (claude.ai chat interface) out of scope — chat bubbles, message tools, file upload chips, history sidebar not documented",
+        "Agent/computer-use demo cards display animated Claude controlling a browser — static screenshot doesn't capture animation chrome"
+      ]
+    },
+    "clay": {
+      "source": "design-md/clay/DESIGN.md",
+      "category": "Design & Creative Tools",
+      "businessContext": [
+        "creative-agency",
+        "gtm-data-platform",
+        "b2b-saas"
+      ],
+      "businessDescription": "Creative agency. Organic shapes, soft gradients, art-directed layout",
+      "audience": "GTM / sales teams and B2B SaaS buyers",
+      "principles": [
+        "A warm-tinted canvas can be the primary differentiator against cool-gray competitors; canvas warmth is a system contract, not a background choice.",
+        "Rotate a fixed, small set of saturated card colors in a strict sequence; repetition breaks rhythm.",
+        "Let the product UI itself be the visual content inside colored cards instead of abstract illustration."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Cream canvas #fffaf0 + 6 saturated single-color feature cards + 3D claymation mountains/mascots + Plain Black 500 display type + cream footer, as one combined system"
+      ],
+      "knownGaps": [
+        "Plain Black is licensed to Clay and not available as a public web font; Inter weight 500 with negative letter-spacing is the closest substitute.",
+        "3D claymation illustrations are commissioned assets, not system tokens.",
+        "Mascot characters' exact lineage and naming are not formalized in tokens.",
+        "Animation and transition timings are not in scope.",
+        "Form validation states beyond text-input-focused are not extracted."
+      ]
+    },
+    "clickhouse": {
+      "source": "design-md/clickhouse/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "database",
+        "analytics",
+        "developer-tools"
+      ],
+      "businessDescription": "Fast analytics database. Yellow-accented, technical documentation style",
+      "audience": "developers and data engineers",
+      "principles": [
+        "One accent color gains power from a scarcity/abundance split: scarce on small elements, abundant on full-bleed bands.",
+        "For a technical product, the real artifact (code, query) is stronger marketing than an illustration of it.",
+        "Large numbers in the accent color can carry the credibility moment instead of testimonials or copy."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-pure black #0a0a0a + electric yellow #faff69 + Inter 700 tight-tracked display + yellow stat numbers + SQL code-window hero, as one combined system"
+      ],
+      "knownGaps": [
+        "The exact yellow hex (#faff69) was sampled from the screenshot; ClickHouse may publish an official brand color slightly differently.",
+        "Inter weight axis values beyond 400/500/600/700 are not formalized.",
+        "Animation and transition timings (code typewriter effects, stat counter animations) are not in scope.",
+        "Form validation states beyond text-input-focused are not extracted.",
+        "Customer logo strip's exact opacity / treatment varies — the muted gray is approximate."
+      ]
+    },
+    "cohere": {
+      "source": "design-md/cohere/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "enterprise-ai",
+        "ai-platform"
+      ],
+      "businessDescription": "Enterprise AI platform. Vibrant gradients, data-rich dashboard aesthetic",
+      "audience": "enterprise buyers, developers, researchers",
+      "principles": [
+        "Whitespace itself is a trust signal for enterprise products: large empty intervals separate claim, proof, product proof, and CTA.",
+        "Keep the UI shell restrained and let photography and product mockups carry all the color.",
+        "Not every section needs a card; unframed rows, rules, and open space can structure a page."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "White editorial canvas + deep green #003c33 / dark navy #071829 full-width bands + CohereText 96px tight display + coral taxonomy chips + monochrome trust logos, as one combined system"
+      ],
+      "knownGaps": [
+        "Exact proprietary font files are not bundled; use the documented fallbacks when implementing externally.",
+        "Mobile screenshots were not regenerated in this public update, so mobile behavior is documented from the desktop system and existing responsive patterns.",
+        "Some live pages lazy-load content blocks late; blank testimonial placeholders are documented as placeholder skeleton surfaces rather than filled testimonial cards."
+      ]
+    },
+    "coinbase": {
+      "source": "design-md/coinbase/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "crypto-exchange",
+        "fintech"
+      ],
+      "businessDescription": "Crypto exchange. Clean blue identity, trust-focused, institutional feel",
+      "audience": "individuals, businesses, institutions, developers",
+      "principles": [
+        "Modest display weight can signal institutional calm and trust more strongly than bold display type.",
+        "Semantic colors (up/down) should stay text-only and never become button fills or backgrounds.",
+        "A featured tier can be signalled by polarity inversion alone, without ribbons or colored badges."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Coinbase Blue #0052ff + white canvas + Coinbase Display 400 + every CTA pill 100px + full-bleed dark hero with layered floating product-UI cards + mono numbers, as one combined system"
+      ],
+      "knownGaps": [
+        "CoinbaseDisplay, CoinbaseSans, CoinbaseMono are licensed; Inter and JetBrains Mono are documented substitutes.",
+        "In-product trading surfaces (order book, charts, order forms) are behind login walls — this document covers marketing only.",
+        "Animation timings out of scope.",
+        "Form validation states beyond focus not visible on captured surfaces.",
+        "Accent yellow appears only inside Bitcoin asset glyph illustrations; documented as illustrative-only."
+      ]
+    },
+    "composio": {
+      "source": "design-md/composio/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "developer-tools",
+        "ai-agent-tooling",
+        "api-integration"
+      ],
+      "businessDescription": "Tool integration platform. Modern dark with colorful integration icons",
+      "audience": "developers building AI agents",
+      "principles": [
+        "Elevation can be done with brightness steps instead of shadows on dark canvases.",
+        "A signature hero can be a functional artifact (terminal grid) rather than an illustration.",
+        "Atmospheric glow should be centered behind hero content, not spread across the page."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Near-black #0f0f0f + deep electric blue #0007cd + abcDiatype 500 + 2x2 terminal-mockup grid with central blue spotlight glow + 8px CTA radius, as one combined system"
+      ],
+      "knownGaps": [
+        "abcDiatype is licensed; Inter is the substitute.",
+        "Animation timings out of scope.",
+        "In-product surfaces (toolkit dashboards, agent playground) are behind login walls.",
+        "Form validation states beyond focus not visible on captured surfaces."
+      ]
+    },
+    "cursor": {
+      "source": "design-md/cursor/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "ai-code-editor",
+        "developer-tools"
+      ],
+      "businessDescription": "AI-first code editor. Sleek dark interface, gradient accents",
+      "audience": "developers",
+      "principles": [
+        "A developer tool can reject the dark-IDE cliché and use a warm editorial canvas instead; the product mockup carries the technical signal.",
+        "A multi-color status palette can be strictly scoped to one in-product visualization and forbidden everywhere else.",
+        "Depth can come from hairlines plus a slight white-on-cream contrast, with no shadows at all."
+      ],
+      "guardrails": {
+        "do": 5,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Warm cream #f7f7f4 + warm ink #26251e + Cursor Orange #f54e00 + CursorGothic 400 magazine display + five-pastel AI timeline pills + IDE-mockup hero, as one combined system"
+      ],
+      "knownGaps": [
+        "CursorGothic is a licensed typeface; Inter is the substitute.",
+        "Animation timings (timeline pill entrance, IDE pane reveal) out of scope.",
+        "In-app surfaces (code editor, chat panel, agent timeline) only partially captured via marketing IDE mockups.",
+        "Form validation states beyond focus not visible on captured surfaces."
+      ]
+    },
+    "databricks": {
+      "source": "design-md/databricks/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "data-platform",
+        "enterprise-ai"
+      ],
+      "businessDescription": "Data and AI platform. White and warm-stone bands, deep navy-teal sections, DM Sans and DM Mono",
+      "audience": "enterprise data and AI teams",
+      "principles": [
+        "Band alternation can replace borders: sections separate by surface change, so cards rarely need outlines.",
+        "A monospace face used only for eyebrows, labels, and figures gives marketing pages a quiet engineering tone.",
+        "One main action per section, paired with a dark alternative, is enough CTA hierarchy."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Databricks Red #eb1600 + white/warm-stone/navy-teal band alternation + DM Sans 500 headlines + DM Mono uppercase eyebrows + square 0px controls + coral stat figures, as one combined system"
+      ],
+      "knownGaps": []
+    },
+    "deepseek": {
+      "source": "design-md/deepseek/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-research-lab",
+        "open-weight-llm"
+      ],
+      "businessDescription": "Open-weight LLM lab. Glass prompt box in a pale blue sky, thin Montserrat headlines",
+      "audience": "researchers, developers, general users of the chat app",
+      "principles": [
+        "The product input itself can be the hero instead of an illustration or product shot.",
+        "Depth can come from blur and light rather than shadow: frosted glass over sky, navy glow behind a dark hero.",
+        "Secondary text should drop to grey rather than shrink."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Pale blue sky hero + frosted glass prompt card + thin Montserrat 400 'Into the Unknown' + cobalt send button only + near-black Harness inversion, as one combined system"
+      ],
+      "knownGaps": []
+    },
+    "dell-1996": {
+      "source": "design-md/dell-1996/DESIGN.md",
+      "category": "Retro Web",
+      "businessContext": [
+        "retro-web",
+        "catalog-era-enterprise",
+        "pc-hardware"
+      ],
+      "businessDescription": "Catalog-era enterprise web. Literal black page frame, flat color-block 'ribbon cards', chunky Helvetica-Black titles over Times Roman body, and hand-cut GIF stickers (NEW! bursts, award seals, beveled product photos).",
+      "audience": "1996 PC buyers ordering by phone",
+      "principles": [
+        "A closed palette (fixed tint family + one red + one yellow + one link blue) can be the whole chromatic identity; closing the palette is a design decision.",
+        "One attention pole per page: a single saturated panel used once carries urgency; a second one dilutes it.",
+        "Depth can be entirely hard-edged: 1px borders, frames, and hand-painted bevels with zero soft shadows."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Literal black page frame + eight flat catalog ribbon tints + Arial Black 900 eyebrows + Times Roman body + yellow NEW!/BUY-a-DELL stickers + red phone callout, as one combined historical system"
+      ],
+      "knownGaps": []
+    },
+    "deloitte": {
+      "source": "design-md/deloitte/DESIGN.md",
+      "category": "Enterprise & Consulting",
+      "businessContext": [
+        "consulting",
+        "enterprise"
+      ],
+      "businessDescription": "Global consultancy. Charcoal navigation, photographic hero scrims, decisive teal accent",
+      "audience": "enterprise clients, job seekers, industry readers",
+      "principles": [
+        "Repetition of a single accent across every CTA, link, and divider can itself be the brand signal.",
+        "Light body weight (300) on long-form enterprise pages creates an editorial, magazine-like feel instead of a dense corporate one.",
+        "Photography plus a scrim can be the entire hero identity; a flat-color hero would lose the brand."
+      ],
+      "guardrails": {
+        "do": 5,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Open Sans 300 body + 700 headlines + single teal #007cb0 + pure-black nav/footer bookends + full-bleed photographic hero with charcoal scrim + teal pill CTA, as one combined system"
+      ],
+      "knownGaps": []
+    },
+    "dji": {
+      "source": "design-md/dji/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "consumer-tech",
+        "drones-cameras",
+        "e-commerce"
+      ],
+      "businessDescription": "Drone and camera maker. Studio product tiles, engineering-blue pills, tight Open Sans",
+      "audience": "consumers, creators, enterprise buyers, store shoppers",
+      "principles": [
+        "Photography can be the layout: tiles carry the page while UI chrome stays out of the way.",
+        "Two related surfaces (brand site vs store) can each own one blue; mixing both blues on one surface breaks the system.",
+        "Spec numbers read better large and calm (display size, regular weight) than as shouting headlines."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "White canvas + square fog product tiles + DJI Blue #0070d5 pills + tight Open Sans with ink opacity steps + burnt-orange tier eyebrows + sticky store purchase bar, as one combined system"
+      ],
+      "knownGaps": []
+    },
+    "docker": {
+      "source": "design-md/docker/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "developer-tools",
+        "containers",
+        "devops"
+      ],
+      "businessDescription": "Container platform. Warm off-white with near-black and electric-blue bands, GT Planar type",
+      "audience": "developers, platform teams, enterprises",
+      "principles": [
+        "Page bands with rounded top corners that overlap the previous band make scrolling feel like stacked sheets instead of hard breaks.",
+        "Uppercase should be reserved for system labels (mono or small tag), so it reads as a label rather than a shout.",
+        "Light-weight (300) display numerals make big figures feel airy instead of heavy."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Warm off-white #fffdfa + oat #f5f2ee + Docker Blue #475bff + GT Planar 400 display + 48px rounded-top stacked bands + 3px square buttons + GT Mono uppercase labels, as one combined system"
+      ],
+      "knownGaps": []
+    },
+    "dribbble": {
+      "source": "design-md/dribbble/DESIGN.md",
+      "category": "Design & Creative Tools",
+      "businessContext": [
+        "design-marketplace",
+        "hiring",
+        "creative-community"
+      ],
+      "businessDescription": "Designer showcase and hiring. Gallery-first white pages, Mona Sans, near-black pills, pink accents",
+      "audience": "designers, hiring teams, design buyers",
+      "principles": [
+        "In a gallery product, the chrome should stay neutral and let user work carry all the color.",
+        "The action color and the accent color can be different on purpose: ink acts, pink highlights.",
+        "Weight, not size, can separate roles at the same small size (chips 400, buttons 700, badges 800)."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Mona Sans + near-black ink #0d0c22 pills + Dribbble Pink #ea4c89 for search/highlight only + lilac-grey chrome + dense 4-column 4:3 shot grid + 9px PRO/PRO+ badges, as one combined system"
+      ],
+      "knownGaps": []
+    },
+    "elevenlabs": {
+      "source": "design-md/elevenlabs/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-voice",
+        "voice-ai"
+      ],
+      "businessDescription": "AI voice platform. Dark cinematic UI, audio-waveform aesthetics",
+      "audience": "creators, developers, enterprises using voice AI",
+      "principles": [
+        "Brand voltage can be photographic/atmospheric rather than chromatic: soft gradient orbs carry the color while the UI stays monochrome.",
+        "Atmospheric decoration must stay decoration: gradients that become button fills or text colors stop being atmosphere.",
+        "Body type should not be thinned to match a light display face; legibility keeps body at 400/500 even when display is 300."
+      ],
+      "guardrails": {
+        "do": 5,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Off-white #f5f5f5 + warm ink #0c0a09 + Waldenburg Light 300 serif display + five pastel gradient orbs as atmosphere + ink pill CTAs, as one combined system"
+      ],
+      "knownGaps": [
+        "Waldenburg is a licensed typeface; EB Garamond / GT Sectra are documented substitutes.",
+        "Animation timings (orb drift, waveform pulse, hero entrance) out of scope.",
+        "In-product surfaces (voice library editor, agent playground) only partially captured via marketing mockups.",
+        "Form validation states beyond focus not visible on captured surfaces."
+      ]
+    },
+    "expo": {
+      "source": "design-md/expo/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "react-native",
+        "developer-platform",
+        "mobile-dev"
+      ],
+      "businessDescription": "React Native platform. Dark theme, tight letter-spacing, code-centric",
+      "audience": "React Native / mobile developers",
+      "principles": [
+        "A link color and a CTA color must be kept strictly separate: blue may mark inline links and never a button.",
+        "An atmospheric gradient can be scoped to the hero alone; replicating it elsewhere dilutes it.",
+        "A real device mockup showing actual product surfaces can replace illustration as the page chrome."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Pure white canvas + sky-blue hero wash + pure-black 8px CTAs + Inter 600 display + MacBook+iPhone device-mockup hero + JetBrains Mono code, as one combined system"
+      ],
+      "knownGaps": [
+        "Inter and JetBrains Mono are freely available — no licensing concerns.",
+        "Animation timings (device mockup parallax, hero entrance) out of scope.",
+        "In-app surfaces (EAS dashboard interactive, Expo Go simulator) only partially captured via marketing mockups.",
+        "Form validation states beyond focus not visible on captured surfaces."
+      ]
+    },
+    "ferrari": {
+      "source": "design-md/ferrari/DESIGN.md",
+      "category": "Automotive",
+      "businessContext": [
+        "luxury-automotive",
+        "motorsport"
+      ],
+      "businessDescription": "Luxury automotive. Chiaroscuro black-white editorial, Ferrari Red with extreme sparseness",
+      "audience": "luxury car buyers, F1 fans, owners, preowned buyers",
+      "principles": [
+        "When photography does the visual heavy lifting, type can stay modest (500) and still feel confident.",
+        "Sharp zero-radius corners can be a luxury signal; pill geometry reserved for badges only makes the sharpness read as precision.",
+        "A named, explicit spacing ladder (xxxs through super) beats ad-hoc pixel values for editorial pacing."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-black #181818 + Rosso Corsa #da291c + FerrariSans 500 + uppercase 1.4px-tracked sharp-corner CTAs + full-bleed cinematic car photography + F1 race-position red numbers, as one combined system"
+      ],
+      "knownGaps": [
+        "FerrariSans is a licensed typeface; Inter at weight 500 is the documented substitute.",
+        "Animation timings (hero parallax, livery band entrance, race position counter) out of scope.",
+        "In-product surfaces (preowned configurator, F1 telemetry overlays) only partially captured via marketing surfaces.",
+        "Form validation states beyond focus not visible on captured surfaces.",
+        "Hypersail yellow tokens are extracted but only appear in the Hypersail sailing program context — documented as scoped accents."
+      ]
+    },
+    "figma": {
+      "source": "design-md/figma/DESIGN.md",
+      "category": "Design & Creative Tools",
+      "businessContext": [
+        "design-tool",
+        "collaborative-design"
+      ],
+      "businessDescription": "Collaborative design tool. Vibrant multi-color, playful yet professional",
+      "audience": "designers, product teams, developers",
+      "principles": [
+        "Color blocks can substitute for shadows as the depth device: the change from white canvas to a saturated panel is the section break.",
+        "One color block per viewport, separated by white canvas, makes each block read as deliberate rather than decorative.",
+        "Selected state can equal the primary CTA surface: a selected tab that looks like an active CTA, not a passive state."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Monochrome black/white chrome + oversized pastel color-block sections (lime/lilac/cream/mint/pink/coral/navy) + figmaSans variable weights 320-700 + figmaMono uppercase taxonomy labels + pill CTAs, as one combined system"
+      ],
+      "knownGaps": [
+        "The exact pastel hex values of block-* are derived from screenshot pixels; the production source likely uses named tokens not exposed via CSS variables. Treat hex values as faithful approximations rather than exact brand specs.",
+        "Dark mode is not documented because the marketing site does not ship a dark theme — the closest analog is the navy color-block and the inverse-canvas footer.",
+        "Form-field error and validation styling is not visible on /contact/ because no error states render in the static screenshot.",
+        "The animated marquee-strip and color-block reveal animations are not documented (per the no-interaction policy)."
+      ]
+    },
+    "framer": {
+      "source": "design-md/framer/DESIGN.md",
+      "category": "Design & Creative Tools",
+      "businessContext": [
+        "website-builder",
+        "design-tool"
+      ],
+      "businessDescription": "Website builder. Bold black and blue, motion-first, design-forward",
+      "audience": "designers, startups, marketers building sites",
+      "principles": [
+        "On dark canvases, hierarchy can be marked by surface lift (canvas → surface-1 → surface-2) instead of opacity changes on white type.",
+        "Gradients belong on individual cards, not whole sections; one or two glowing tiles per page is the spec, three is a moodboard.",
+        "Extreme negative letter-spacing (up to 5% of size) can be the brand signature; if it must soften, reduce size but keep the percentage."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-black #090909 + white pill CTAs + GT Walsheim 500 with -5.5px display tracking + Inter Variable OpenType variants + violet/magenta/orange gradient spotlight cards + single blue #0099ff signal color, as one combined system"
+      ],
+      "knownGaps": [
+        "The exact gradient stops for the spotlight cards are derived from screenshot pixels rather than from CSS variables — the production gradients are likely defined as linear-gradient strings on individual elements rather than as design tokens. Treat the documented gradient-* hex values as base anchors, not as exact gradient specs.",
+        "Form-field validation / error styling is not visible on the inspected pages because no error states render in the static screenshots.",
+        "Dark mode is the only mode — no light-mode adaptation is documented because the marketing site does not ship one.",
+        "The marketplace template detail page returned sparser CSS variable data than the other pages; surface tokens for that page were inferred from the matching home / gallery treatment rather than extracted directly."
+      ]
+    },
+    "gamma": {
+      "source": "design-md/gamma/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "ai-presentations",
+        "productivity-saas"
+      ],
+      "businessDescription": "AI presentations. Starry navy night to bright sky gradients, rounded ES Build display type",
+      "audience": "professionals, teams, educators making presentations",
+      "principles": [
+        "A page can be structured as a journey through one gradient family (night → sky → dusk) instead of alternating flat bands.",
+        "CTA polarity should flip with the band: blue pills on light, white pills on dark — never a blue pill on a dark hero.",
+        "Dense areas (FAQ, pricing) should go flat white even when the rest of the page is gradient scenery."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Starry navy night → bright sky gradient journey + ES Build rounded display + PP Mori 500 body + royal blue #0540ad pills + white pills on dark + navy showcase panels + single magenta Most popular badge, as one combined system"
+      ],
+      "knownGaps": []
+    },
+    "gemini": {
+      "source": "design-md/gemini/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-assistant",
+        "google-product"
+      ],
+      "businessDescription": "Google's AI assistant. Warm off-white chat shell, floating prompt pill, soft sky-blue glow",
+      "audience": "signed-out users of Google's AI assistant (chat shell)",
+      "principles": [
+        "One centred task per viewport; empty space is the product, not decoration.",
+        "Separate surfaces by tone, not by borders or hairlines.",
+        "Hierarchy can come from weight contrast at modest sizes rather than large type."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Pale sky-blue pill + warm off-white chat shell + floating prompt pill + sky-blue glow behind the prompt — this exact combination is Gemini's signed-out identity; do not reproduce it whole."
+      ],
+      "knownGaps": []
+    },
+    "ghost": {
+      "source": "design-md/ghost/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "publishing",
+        "open-source",
+        "saas"
+      ],
+      "businessDescription": "Open-source publishing. Bold Inter, white, slate and navy bands, small black 6px buttons",
+      "audience": "publishers, creators and businesses choosing a publishing platform",
+      "principles": [
+        "One accent per page, applied consistently to the closer, its kicker and the footer highlight.",
+        "Rhythm can come from alternating full-width bands and large type instead of cards and rules.",
+        "A shadow ladder can fake perspective in a cluster of identical tiles."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Bold Inter headlines + alternating navy/slate/near-black bands + compact black 6px buttons + single lime-or-pink closer accent — the combination is Ghost's; do not copy it whole."
+      ],
+      "knownGaps": []
+    },
+    "gitbook": {
+      "source": "design-md/gitbook/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "documentation",
+        "saas",
+        "developer-tools"
+      ],
+      "businessDescription": "Documentation platform. Paper-white pages, warm near-black pills, hot-orange headline highlight",
+      "audience": "teams documenting products (docs-as-code users)",
+      "principles": [
+        "A single weight across the whole hierarchy can work if size and tracking do the differentiating.",
+        "Whitespace alone can separate sections — no boxes or tints needed.",
+        "Reserve the single accent for signalling roles (highlight word, eyebrow, stat) and never let it leak into body text."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Paper-white docs brand + warm near-black pills + single hot-orange highlight word + orange mono eyebrows + orange 3D ribbon around the mockup — the combination is GitBook's; do not reproduce it whole."
+      ],
+      "knownGaps": []
+    },
+    "github": {
+      "source": "design-md/github/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "code-hosting",
+        "developer-tools",
+        "devops"
+      ],
+      "businessDescription": "Code hosting platform. Graph-paper grid framing, light and pure-black themes, Mona Sans headlines",
+      "audience": "developers and teams hosting code",
+      "principles": [
+        "Density can come from generous cell padding with shared hairline borders instead of gaps between cards.",
+        "A technical voice can stay near-regular weight and let size and monospace do the emphasis.",
+        "Texture (graph paper, segmented rules, pixel motifs) can replace shadows as the depth system."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Graph-paper grid framing + hairline cells + Mona Sans/Mona Sans Mono + single green CTA + green block cursor after mono eyebrows — this exact combination is GitHub's; do not reproduce it whole."
+      ],
+      "knownGaps": []
+    },
+    "gitlab": {
+      "source": "design-md/gitlab/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "devsecops",
+        "enterprise",
+        "developer-tools"
+      ],
+      "businessDescription": "DevSecOps platform. Square-cornered graphite and paper-white bands, GitLab Sans, gradient accents",
+      "audience": "enterprise DevSecOps teams",
+      "principles": [
+        "A brand gradient can be rendered as texture (pixel dither) instead of a flat fill, keeping buttons monochrome.",
+        "Hairline dividers can make a grid read as a table rather than floating tiles.",
+        "A CTA can outweigh nearby text by being larger than body copy, not just by color."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Graphite/paper bands + square cards + pixel-dithered purple-pink-orange gradient + GitLab Mono bracketed eyebrows + 96px/660 headlines — this combination is GitLab's; do not reproduce it whole."
+      ],
+      "knownGaps": []
+    },
+    "hashicorp": {
+      "source": "design-md/hashicorp/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "infrastructure",
+        "devops",
+        "enterprise"
+      ],
+      "businessDescription": "Infrastructure automation. Enterprise-clean, black and white",
+      "audience": "infrastructure/DevOps engineers and enterprise buyers",
+      "principles": [
+        "Color can encode identity/meaning at the same z-plane instead of signalling elevation.",
+        "On a dark canvas, surface lift can replace whitespace as the separator.",
+        "Line-height contrast (tight display, relaxed body) can carry hierarchy on its own."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Pure-black canvas + per-product identity colors (Terraform purple, Vault yellow, Waypoint cyan, etc.) + hashicorpSans + 8px CTA corners — the multi-product identity system is HashiCorp's; do not reproduce it whole."
+      ],
+      "knownGaps": [
+        "Form-field error and validation styling is not visible on the inspected pages.",
+        "Dark mode is the only marketing mode — light-mode adaptation is not documented.",
+        "Product-card variants for Consul, Nomad, Vagrant, and Boundary follow the documented Terraform/Vault/Waypoint pattern but are referenced in prose only."
+      ]
+    },
+    "hp": {
+      "source": "design-md/hp/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "consumer-electronics",
+        "enterprise",
+        "retail"
+      ],
+      "businessDescription": "PC and printer maker. Pure white canvas, HP Electric Blue signal CTA, geometric Forma DJR Micro, blue chevron decorations",
+      "audience": "consumers, SMB and enterprise buyers of PCs and printers",
+      "principles": [
+        "A deliberate split — sharp interactive elements against softer container surfaces — can itself be the visual signature.",
+        "Depth can be communicated by color contrast between band and card instead of shadows.",
+        "Holding one display weight at every size can feel open and approachable rather than commanding."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Pure white catalog + HP Electric Blue + Forma DJR Micro + angular blue chevron slashes echoing the wordmark + sharp 4px buttons vs 16px cards — this combination is HP's; do not reproduce it whole, especially the chevron motif."
+      ],
+      "knownGaps": []
+    },
+    "huggingface": {
+      "source": "design-md/huggingface/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai",
+        "ml-platform",
+        "developer-tools"
+      ],
+      "businessDescription": "AI model hub. Developer-dense white hub, black pill buttons, IBM Plex Mono repo names",
+      "audience": "ML developers, researchers and teams using models/datasets",
+      "principles": [
+        "Muted grays can carry hierarchy so sizes can stay stable.",
+        "Reserve monospace for copyable identifiers — it signals 'this is a value, not prose'.",
+        "Scarcity of dark surfaces makes each one carry weight; a second dark block dilutes both."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "White developer-dense hub + black pill/rect buttons + IBM Plex Mono repo names + one dark hero card + pink-mint-yellow PRO gradient — this combination is Hugging Face's; do not reproduce it whole."
+      ],
+      "knownGaps": []
+    },
+    "ibm": {
+      "source": "design-md/ibm/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "enterprise",
+        "cloud",
+        "consulting"
+      ],
+      "businessDescription": "Enterprise technology. Carbon design system, structured blue palette",
+      "audience": "enterprise buyers of IBM software and consulting",
+      "principles": [
+        "A light display weight at large sizes can be the brand voice itself — bold is not the only way to be confident.",
+        "Precise grid alignment plus thin gray rows can replace large vertical gaps as the spacing system.",
+        "A single inversion point (footer only) can anchor a whole light page."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Carbon flat-square 0px aesthetic + IBM Plex Sans weight-300 display + single IBM Blue + 0.16px body tracking + charcoal footer inversion — this combination is IBM/Carbon's; do not reproduce it whole."
+      ],
+      "knownGaps": [
+        "Product surfaces (cloud-pak, watson, datacap) have richer Carbon component usage (data tables, graph cells, breadcrumbs, contextual menus) not present on the marketing pages inspected.",
+        "Form-field error and validation styling is documented in Carbon docs; the inspected pages didn't render error states.",
+        "Dark mode is documented in Carbon as Gray-100 theme but isn't exposed on these marketing pages — only the footer inverts.",
+        "The community.ibm.com sub-domain uses a different chrome (community-platform white-label) that approximates Carbon but isn't strict."
+      ]
+    },
+    "intercom": {
+      "source": "design-md/intercom/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "customer-messaging",
+        "saas",
+        "ai-support"
+      ],
+      "businessDescription": "Customer messaging. Friendly blue palette, conversational UI patterns",
+      "audience": "customer-service/support teams buying helpdesk and AI agent software",
+      "principles": [
+        "A tinted canvas can do the work of whitespace — the background tone itself is the breathing room.",
+        "A two-tone surface change (card one step lighter than canvas) can replace shadows entirely.",
+        "A product accent must stay scoped to that product's CTA and badge, never promoted to a generic primary."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Cream canvas #f5f1ec + charcoal CTAs + Saans + Fin Orange scoped to Fin AI + product-screenshot-led sections — this combination is Intercom's; do not reproduce it whole."
+      ],
+      "knownGaps": [
+        "The report palette lives in product analytics dashboards rendered inside marketing mockups; they are documented for completeness but are not brand surface colors.",
+        "Form-field error and validation styling is not visible on the inspected pages.",
+        "Dark mode is not documented because the marketing site does not ship a dark theme.",
+        "Saans and SaansMono are proprietary; an open-source substitute (Inter, Söhne, Geist) is acceptable."
+      ]
+    },
+    "jenkins": {
+      "source": "design-md/jenkins/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "open-source",
+        "ci-cd",
+        "developer-tools"
+      ],
+      "businessDescription": "Open-source automation server. Document-first white pages, charcoal top bar, cerulean footer",
+      "audience": "open-source developers and CI/CD users",
+      "principles": [
+        "A distinctive face can be reserved for names only (wordmark, hero name, blog title) while a neutral face does all the work.",
+        "Tinted washes with colored labels can replace solid fills for actions, keeping chrome light.",
+        "Color-change banding can replace large gaps as the section separator."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Charcoal top bar + cerulean footer + Georgia Jenkins wordmark + butler mascot + tinted-wash pills — this frame is Jenkins'; do not reproduce it whole."
+      ],
+      "knownGaps": []
+    },
+    "jobright": {
+      "source": "design-md/jobright/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai",
+        "job-hunting",
+        "saas"
+      ],
+      "businessDescription": "AI job-hunting platform. Spring-mint green, black pill buttons, condensed Titillium headlines",
+      "audience": "job seekers using AI job matching",
+      "principles": [
+        "Heavy condensed headlines over light airy body copy creates a shout/whisper tension that keeps dense content scannable.",
+        "Color-band contrast plus rounded card shapes can carry depth without heavy shadows.",
+        "The everyday primary should be neutral; the brand accent is the one signature action, not the default."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Spring-mint bands + black pills + mint signature pill + bold condensed Titillium headlines + 40px asymmetric-corner mockup cards + scrolling black job ticker — this combination is Jobright's; do not reproduce it whole."
+      ],
+      "knownGaps": []
+    },
+    "kraken": {
+      "source": "design-md/kraken/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "crypto",
+        "fintech",
+        "exchange"
+      ],
+      "businessDescription": "Crypto trading platform. Purple-accented dark UI, data-dense dashboards",
+      "audience": "crypto traders",
+      "principles": [
+        "Shadows can be whisper-level (3% opacity) and still register as elevation on white.",
+        "A two-face system (display face + UI face) can split personality from workhorse legibility."
+      ],
+      "guardrails": {
+        "do": 3,
+        "dont": 2
+      },
+      "tradeDressRisk": [
+        "Kraken Purple #7132f5 + Kraken-Brand/Kraken-Product dual font + 12px-radius buttons on white — the purple scale is Kraken's; do not reproduce it whole."
+      ],
+      "knownGaps": [
+        "File is a short-format DESIGN.md (no Do/Don't beyond 3+2, no layout/spacing/voice sections beyond brief lists); several schema fields have no source data."
+      ]
+    },
+    "lamborghini": {
+      "source": "design-md/lamborghini/DESIGN.md",
+      "category": "Automotive",
+      "businessContext": [
+        "automotive",
+        "luxury"
+      ],
+      "businessDescription": "Luxury automotive. True black cathedral, gold accent, LamboType custom Neo-Grotesk",
+      "audience": "luxury automotive buyers and enthusiasts",
+      "principles": [
+        "Darkness can function as whitespace — black expanses between blocks create breathing room like white space does.",
+        "On a black canvas, elevation inverts: lighter surfaces are higher, shadows are meaningless.",
+        "A sufficiently distinctive typeface can carry headlines at regular weight without bold emphasis."
+      ],
+      "guardrails": {
+        "do": 10,
+        "dont": 10
+      },
+      "tradeDressRisk": [
+        "True black cathedral + Lamborghini Gold used only for CTAs + LamboType uppercase 120px display + zero-radius sharp rectangles + hexagonal motifs — this extreme combination is Lamborghini's; do not reproduce it whole."
+      ],
+      "knownGaps": []
+    },
+    "langchain": {
+      "source": "design-md/langchain/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai",
+        "agent-engineering",
+        "developer-tools"
+      ],
+      "businessDescription": "Agent engineering platform. Near-black canvas lit in ice blue, ultra-light headlines, monospaced UI voice",
+      "audience": "developers building AI agents",
+      "principles": [
+        "Hierarchy can be carried by size alone while weight stays uniformly light.",
+        "On dark, depth can come from light effects (glows, line art, dot matrices) rather than shadows.",
+        "Equal tiers can be a deliberate choice — no featured tier — when plans are genuinely peers."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-black canvas lit in ice blue + ultra-light TWK Lausanne headlines + Aeonik Mono UI voice + sky-blue gradient frames + agent-graph diagrams — this combination is LangChain's; do not reproduce it whole."
+      ],
+      "knownGaps": []
+    },
+    "linear.app": {
+      "source": "design-md/linear.app/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "project-management",
+        "developer-tools",
+        "saas"
+      ],
+      "businessDescription": "Project management for engineers. Ultra-minimal, precise, purple accent",
+      "audience": "engineering teams managing issues and projects",
+      "principles": [
+        "On dark, surface lift can replace whitespace as the section separator.",
+        "A four-step surface ladder plus hairlines can carry all hierarchy without shadows.",
+        "Opposite tracking directions (negative display, positive eyebrow) can mark taxonomy vs content."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-black #010102 canvas + four-step surface ladder + lavender-blue #5e6ad2 used only for mark/CTA/focus + Linear custom sans + product-screenshot-led pages — this combination is Linear's; do not reproduce it whole."
+      ],
+      "knownGaps": [
+        "Form-field error and validation styling is not visible on the inspected pages.",
+        "Light mode is not documented because the marketing site does not ship a light theme.",
+        "Linear's actual product UI uses a richer color-tag palette (red, orange, yellow, green, blue, purple) for issue priorities and project labels — those colors live in the in-product surfaces shown in mockups.",
+        "The custom display, text, and mono families are proprietary; an open-source substitute is acceptable."
+      ]
+    },
+    "loom": {
+      "source": "design-md/loom/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "video",
+        "saas",
+        "async-communication"
+      ],
+      "businessDescription": "Async video messaging. Crisp white paper, confident cobalt blue, pillowy rounded surfaces",
+      "audience": "teams recording and sharing async video",
+      "principles": [
+        "Color fields and radius can carry depth; reserve the deep multi-layer shadow for one hero moment.",
+        "A relaxed body line-height (1.5+) can be the calm voice of a long marketing page.",
+        "Restricting all-caps to a single eyebrow role makes it a reliable section signal."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Crisp white + cobalt blue + fully-round pills + 72px pastel feature cards + Charlie Display/Text — this pillowy combination is Loom's; do not reproduce it whole."
+      ],
+      "knownGaps": []
+    },
+    "lovable": {
+      "source": "design-md/lovable/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "ai",
+        "app-builder",
+        "developer-tools"
+      ],
+      "businessDescription": "AI full-stack builder. Playful gradients, friendly dev aesthetic",
+      "audience": "developers and non-technical builders using AI to build apps",
+      "principles": [
+        "Deriving every gray from one hue at varying opacities creates tonal unity impossible with arbitrary hex values.",
+        "Borders against a tinted surface can contain cards gently without any drop shadow.",
+        "A narrow weight range (two weights) can force hierarchy through size and spacing instead."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Warm parchment cream #f7f4ed + Camera Plain Variable + opacity-derived grays from #1c1c1c + inset-shadow dark buttons + #eceae4 borders instead of shadows — this warm-neutral combination is Lovable's; do not reproduce it whole."
+      ],
+      "knownGaps": []
+    },
+    "mastercard": {
+      "source": "design-md/mastercard/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "payments",
+        "fintech"
+      ],
+      "businessDescription": "Global payments network. Warm cream canvas, orbital pill shapes, editorial warmth",
+      "audience": "consumers, businesses and innovators using payment services",
+      "principles": [
+        "Deliberate emptiness can be structure: one thing at a time, with large blank intervals, tells the eye to slow down.",
+        "Shadows can be atmospheric cushioning (wide spread, very low opacity) rather than directional light.",
+        "Skipping the middle of a radius scale (only small, large, or full-pill) can itself be a recognizable identity."
+      ],
+      "guardrails": {
+        "do": 10,
+        "dont": 9
+      },
+      "tradeDressRisk": [
+        "Warm cream canvas + circular portraits with satellite CTAs + orange orbital arcs + ghost watermark headlines + floating pill nav + ink-black 20px pills + MarkForMC — this editorial/orbital combination is Mastercard's; do not reproduce it whole. Red/yellow logo mark is a brand asset, not UI palette."
+      ],
+      "knownGaps": [
+        "Tablet breakpoint specifics (768-1023px) were inferred from desktop and mobile captures; intermediate layouts may vary per section.",
+        "The exact 'whisper' cream tone used for ghost-watermark headlines behind circular portraits reads between #E8E2DA and #D1CDC7 in captures; the precise value varies per section.",
+        "The Mastercard logo mark (red #EB001B + yellow #F79E1B) is a brand asset, not a UI palette entry."
+      ]
+    },
+    "mckinsey": {
+      "source": "design-md/mckinsey/DESIGN.md",
+      "category": "Enterprise & Consulting",
+      "businessContext": [
+        "management-consulting",
+        "b2b-enterprise",
+        "careers"
+      ],
+      "businessDescription": "Management consulting. Light oversized headlines, full-bleed photography, zero-radius corners",
+      "audience": "Enterprise executives, business leaders, and job seekers (careers pages)",
+      "principles": [
+        "Weight inversion against scale: the larger the type, the lighter its weight, so monumentality reads as calm authority rather than shouting.",
+        "One chromatic action color gains meaning from scarcity; every other surface stays neutral.",
+        "Depth can come from contrast and full-bleed imagery alone, without shadow or curvature."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Oversized weight-300 McKinsey Sans headlines + zero-radius chrome + single electric-blue #2251ff action color + black circular radial arrow button + deep-navy bands — do not reproduce this combination whole"
+      ],
+      "knownGaps": [
+        "Hover states are not documented"
+      ]
+    },
+    "mercury": {
+      "source": "design-md/mercury/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "fintech",
+        "startup-banking",
+        "b2b-saas"
+      ],
+      "businessDescription": "Startup banking platform. Ink-violet night world, indigo action pill, light custom sans",
+      "audience": "Startup founders and finance teams opening business bank accounts",
+      "principles": [
+        "One saturated action color plus translucent tints of the same hue can carry a whole secondary-action system without outlines or grey buttons.",
+        "Two polarity worlds can coexist if one framing element (nav/footer) stays constant across both.",
+        "Hierarchy can come from size and colour alone when weights stay deliberately light."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Ink-violet night homepage + pale light product pages bracketed by night nav/footer + single indigo #5266eb pill + translucent capsule secondaries + arcadia light weights (360-480) — do not reproduce this combination whole"
+      ],
+      "knownGaps": [
+        "Only Default states are documented (no hover/pressed states)"
+      ]
+    },
+    "meta": {
+      "source": "design-md/meta/DESIGN.md",
+      "category": "E-commerce & Retail",
+      "businessContext": [
+        "tech-retail",
+        "hardware-commerce",
+        "e-commerce"
+      ],
+      "businessDescription": "Tech retail store. Photography-first, binary light/dark surfaces, Meta Blue CTAs",
+      "audience": "Consumers buying Quest VR headsets and Ray-Ban Meta AI glasses",
+      "principles": [
+        "An accent gains meaning by being confined to one context (here: the buy-now flow); the same color on marketing surfaces would destroy its signal.",
+        "Photography can be the surface treatment: a card with no border and no shadow still reads as a card when the image fills it.",
+        "Elevation can be reserved as a commerce-flow signal rather than a general marketing flourish."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Optimistic VF with ss01+ss02 + black pill marketing CTAs vs cobalt #0064e0 buy-now CTAs + 32px photographic cards + dual-CTA hero — do not reproduce this combination whole"
+      ],
+      "knownGaps": [
+        "Selected/checked states for non-button form controls (toggle, multi-select) not visible on captured surfaces",
+        "Animation/transition timings not extracted",
+        "Specific dark-mode token values not defined",
+        "Pastel decorative tints inside accessory cards not formalized as system colors"
+      ]
+    },
+    "midjourney": {
+      "source": "design-md/midjourney/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-image-generation",
+        "creator-tools",
+        "saas"
+      ],
+      "businessDescription": "AI image generation. Midnight-indigo landing in JetBrains Mono, glass pill buttons, near-white app shell",
+      "audience": "Creators and AI image-generation users (landing visitors and Explore/Updates app users)",
+      "principles": [
+        "Color can code actions instead of decorating: each action owns a hue carried by its icon and a faint tint in its fill.",
+        "An accent can stay powerful by never appearing as a solid filled block — text plus pale wash is enough.",
+        "User-generated content can carry all the saturated color while the chrome stays deliberately grey."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Midnight-indigo #06051d landing in JetBrains Mono + warped ASCII-art wordmark + color-coded glass pill buttons + near-white DM Sans app shell with single vermilion #f2330d splash — do not reproduce this combination whole"
+      ],
+      "knownGaps": []
+    },
+    "minimax": {
+      "source": "design-md/minimax/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-model-provider",
+        "ai-infrastructure",
+        "developer-tools"
+      ],
+      "businessDescription": "AI model provider. Bold dark interface with neon accents",
+      "audience": "Developers and enterprises evaluating/using MiniMax AI models",
+      "principles": [
+        "Assign each product line its own color identity; the color becomes the product's name-tag, not decoration.",
+        "Radius contrast can be a signature: double the corner radius on featured moments versus quiet cards in the same viewport.",
+        "A monochrome base makes a few saturated moments read as album covers rather than noise."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Black pill CTAs on white canvas + 80px DM Sans display with -2px tracking + per-model color identity (coral M2.7, magenta Music, blue Hailuo) on 32px gradient cards — do not reproduce this combination whole"
+      ],
+      "knownGaps": [
+        "Specific dark-mode token values not surfaced",
+        "Animation/transition timings not extracted",
+        "Form validation success state not explicitly captured",
+        "Code syntax highlighting palette inside docs not formalized"
+      ]
+    },
+    "mintlify": {
+      "source": "design-md/mintlify/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "documentation-platform",
+        "developer-tools",
+        "saas"
+      ],
+      "businessDescription": "Documentation platform. Clean, green-accented, reading-optimized",
+      "audience": "Developer teams and technical writers building documentation",
+      "principles": [
+        "A typeface assignment can be the brand voice: one face for prose, one for code, never crossed.",
+        "Atmospheric gradients work when confined to hero moments; deeper surfaces stay flat and dense.",
+        "One deliberately off-rhythm color moment (the orange testimonial card) can carry emotional impact precisely because the rest is disciplined."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Black pill CTAs + mint #00d4a4 accent used only for accent CTAs/active states + Inter/Geist Mono pairing + atmospheric sky/dark gradient hero bands + 12px cards — do not reproduce this combination whole"
+      ],
+      "knownGaps": [
+        "Specific dark-mode token values not surfaced",
+        "Animation/transition timings not extracted",
+        "Form validation success state not explicitly captured",
+        "Code syntax highlighting palette not formalized"
+      ]
+    },
+    "miro": {
+      "source": "design-md/miro/DESIGN.md",
+      "category": "Design & Creative Tools",
+      "businessContext": [
+        "visual-collaboration",
+        "productivity-saas",
+        "b2b-saas"
+      ],
+      "businessDescription": "Visual collaboration. Bright yellow accent, infinite canvas aesthetic",
+      "audience": "Teams collaborating on whiteboards (product, design, agile, workshops)",
+      "principles": [
+        "Let the product's own palette leak into marketing: pastel feature cards echo the sticky-note colors users already see inside the product.",
+        "A brand color can be most recognizable when it is forbidden from being a CTA.",
+        "Show the live product UI as the illustration instead of stock photography."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Canary yellow #ffd02f wordmark + black pill CTAs + pastel sticky-note feature cards at 28px radius + Roobert PRO + real board mockups — do not reproduce this combination whole"
+      ],
+      "knownGaps": [
+        "Specific dark-mode token values not surfaced",
+        "Animation/transition timings not extracted",
+        "Form validation success state not explicitly captured",
+        "Sticky note color tints inside the actual whiteboard product are richer than what marketing surfaces capture"
+      ]
+    },
+    "mistral.ai": {
+      "source": "design-md/mistral.ai/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "open-weight-llm",
+        "ai-platform",
+        "b2b-enterprise"
+      ],
+      "businessDescription": "Open-weight LLM provider. French-engineered minimalism, purple-toned",
+      "audience": "Developers and enterprises using Mistral models and Le Studio",
+      "principles": [
+        "A single closing band repeated on every page can be the brand's most recognizable signature — continuity is the identity.",
+        "Editorial contrast (near-serif display vs geometric sans body) can be the whole brand voice.",
+        "Sober geometry (rectangular buttons, not pills) is itself a positioning choice against playful competitors."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "PP Editorial Old 84px display + saturated orange #fa520f rectangular CTAs + cream-yellow surfaces + sunset stripe band closing every page + mountain-sunset hero photography — do not reproduce this combination whole"
+      ],
+      "knownGaps": [
+        "Specific dark-mode token values not surfaced",
+        "Animation/transition timings not extracted",
+        "Form validation success state not explicitly captured",
+        "Sunset stripe band gradient stops are approximations — actual values may vary slightly across pages"
+      ]
+    },
+    "mixpanel": {
+      "source": "design-md/mixpanel/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "product-analytics",
+        "b2b-saas",
+        "developer-tools"
+      ],
+      "businessDescription": "Product analytics. Pale hairline-ruled pages, Garnett type, prismatic violet-to-coral glow",
+      "audience": "Product builders and analytics teams (product managers, engineers, data teams)",
+      "principles": [
+        "Depth can come from light, not shadow: prismatic glow behind glass, dark chapters with dot-matrix texture.",
+        "Space can be held inside ruled cells, not between floating cards — empty cells are the breathing room.",
+        "A chapter system (one deep color per chapter, never mixed) gives long pages narrative structure."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Hairline-ruled off-white #fafafa grid + graphite/soft-grey chevron pills + prismatic violet-to-coral light + wine/pine/indigo chapters with pastel titles + Garnett type — do not reproduce this combination whole"
+      ],
+      "knownGaps": []
+    },
+    "monday": {
+      "source": "design-md/monday/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "work-os",
+        "productivity-saas",
+        "b2b-saas"
+      ],
+      "businessDescription": "Work OS. Heavy Poppins display, electric-indigo CTA, multi-status accent palette",
+      "audience": "Teams managing work/projects (operations, PMO, enterprise departments)",
+      "principles": [
+        "A monogamous CTA color (one accent, always a pill) makes every primary action instantly recognizable.",
+        "Status colors from the product can energize marketing if they stay inside illustrations and never touch chrome controls.",
+        "Long pages can read as a sequence of rooms by cycling surface polarity (white → pastel → dark ink → white)."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Heavy Poppins 64px display with -1.28px tracking + single electric-indigo #6161ff pill CTA + multi-status accent palette confined to illustrations + pastel cushions cycling one at a time — do not reproduce this combination whole"
+      ],
+      "knownGaps": []
+    },
+    "mongodb": {
+      "source": "design-md/mongodb/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "document-database",
+        "developer-tools",
+        "cloud-platform"
+      ],
+      "businessDescription": "Document database. Green leaf branding, developer documentation focus",
+      "audience": "Developers and platform teams using MongoDB Atlas / learning via MongoDB University",
+      "principles": [
+        "A single saturated accent on dark bands can be the whole brand signal if it never appears on body text or large surfaces.",
+        "Category colors can encode content type (course topics) while staying out of the chrome.",
+        "Terminal-aesthetic code mockups on the hero prove the product instead of describing it."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Bright green #00ed64 pill CTA with dark-navy label + deep-teal #001e2b hero bands/footer + Euclid Circular A + category-colored course tags — do not reproduce this combination whole"
+      ],
+      "knownGaps": [
+        "Specific dark-mode token values for canvas/surface beyond hero bands not surfaced",
+        "Animation/transition timings not extracted",
+        "Form validation success state not explicitly captured",
+        "Course-tile category color mappings are observation-based"
+      ]
+    },
+    "mydealz": {
+      "source": "design-md/mydealz/DESIGN.md",
+      "category": "E-commerce & Retail",
+      "businessContext": [
+        "deals-community",
+        "e-commerce",
+        "consumer-feed"
+      ],
+      "businessDescription": "German deals community. Dense white-card feed, hot and cold voting pill, brand green",
+      "audience": "German deal-hunting consumers browsing and voting on deals",
+      "principles": [
+        "In a dense feed, one color can be the single unifying signal across chaos if it owns both actions and the key number (price).",
+        "Turn a data point into a crowd vote and it becomes the brand's signature component.",
+        "In information products, hierarchy should come from size and weight, never color — color is reserved for status."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Brand green #30a83c owning every price and CTA + hot/cold temperature control (red up, blue down) + fully-round 540px pills + Averta CY 500/700 only + cool-gray canvas with stacked white cards — do not reproduce this combination whole"
+      ],
+      "knownGaps": []
+    },
+    "nerdwallet": {
+      "source": "design-md/nerdwallet/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "personal-finance",
+        "comparison-platform",
+        "consumer-fintech"
+      ],
+      "businessDescription": "Personal finance comparison platform. Deep spruce green, mint washes, near-square corners",
+      "audience": "Consumers comparing credit cards, savings accounts, and financial products",
+      "principles": [
+        "A tonal ladder of one hue can substitute for elevation: pale washes separate sections where shadows would normally do the work.",
+        "Weight contrast can carry hierarchy more than size: adjacent sizes still read as distinct levels when weights are far apart.",
+        "An accent color needs a second, contrasting accent family for emphasis on top of itself — green cannot emphasize on green."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Deep spruce green #008254 + three-step mint ladder + near-square 2px buttons + Gotham 300 body vs 700 headings + lime emphasis family + green gradient hero band — do not reproduce this combination whole"
+      ],
+      "knownGaps": []
+    },
+    "netlify": {
+      "source": "design-md/netlify/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "web-deployment",
+        "developer-tools",
+        "hosting-platform"
+      ],
+      "businessDescription": "Web deployment platform. Large rounded white stages, tight Systemia headlines, electric-cyan pill",
+      "audience": "Developers and teams deploying and hosting web apps",
+      "principles": [
+        "Whitespace can be the divider: stages float on canvas without outlines and sections separate by empty space rather than rules.",
+        "A gradient gains power when confined to one phrase or one ring; filling sections with it would destroy it.",
+        "A mono micro-voice (uppercase, tracked) can mark system output — units, counters, badges, legal — against a single grotesk."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Warm off-white #f7f6f4 canvas + large white 30px stages + Systemia 80px headlines at -3.2px + single electric-cyan #01d4e5 pill with dark label + teal-blue-violet gradient highlights + giant gradient footer wordmark — do not reproduce this combination whole"
+      ],
+      "knownGaps": []
+    },
+    "nike": {
+      "source": "design-md/nike/DESIGN.md",
+      "category": "E-commerce & Retail",
+      "businessContext": [
+        "athletic-retail",
+        "e-commerce",
+        "sportswear"
+      ],
+      "businessDescription": "Athletic retail. Monochrome UI, massive uppercase Futura, full-bleed photography",
+      "audience": "Athletic consumers shopping footwear, apparel, and membership",
+      "principles": [
+        "Photography speaks, chrome doesn't: maximum editorial expression in imagery, maximum mechanical restraint everywhere else.",
+        "A near-monochrome chrome makes the rare color moment (sale price) carry all its signal.",
+        "Extreme typographic contrast (one giant display tier, one quiet UI tier, almost no middle ground) creates the 'billboard above, catalog below' effect."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "96px uppercase Futura display burned into full-bleed photography + pure black/white/single-gray chrome + 30px pill black CTAs + 1:1 product photos on #f5f5f5 + sale red only on price rows — do not reproduce this combination whole"
+      ],
+      "knownGaps": [
+        "Mobile screenshots not captured — responsive behavior synthesizes Nike's known mobile pattern from desktop evidence",
+        "Hover states not documented by system policy",
+        "Dialog/modal styling beyond geo-selector and country-confirmation pill pair not confirmed",
+        "Form field styling for checkout, sign-up, and address forms not present — only search pill documented",
+        "Bag and wishlist icon-state variants (filled count badges) not visible"
+      ]
+    },
+    "nintendo-2001": {
+      "source": "design-md/nintendo-2001/DESIGN.md",
+      "category": "Retro Web",
+      "businessContext": [
+        "retro-web",
+        "gaming",
+        "y2k-nostalgia"
+      ],
+      "businessDescription": "Y2K 'console chrome' web. Brushed-periwinkle beveled metal panels, a halftone-dotted carbon nav glowing amber, outlined Arial-Black box-art wordmarks over circuit-board hero fields, and a pixel Mario welcome bubble",
+      "audience": "Gamers visiting Nintendo.com in 2001 (period reconstruction; modern readers of retro web)",
+      "principles": [
+        "Depth can be physical bevel simulation, not soft shadow: raised plates with bright top edge and hard bottom shadow line.",
+        "Warmth rationed as directional signal only: warm color always means 'act here', cool chrome never carries action color.",
+        "Density can be the texture: modules butt together with thin bevel seams so the page reads as a packed control panel."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Brushed-periwinkle #7a8aba beveled metal plates + carbon halftone command layer + amber/signal-orange wayfinding only + outlined Arial Black box-art wordmarks + pixel Mario welcome bubble + fixed 780-830px canvas — do not reproduce this combination whole"
+      ],
+      "knownGaps": []
+    },
+    "notion": {
+      "source": "design-md/notion/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "all-in-one-workspace",
+        "productivity-saas",
+        "b2b-saas"
+      ],
+      "businessDescription": "All-in-one workspace. Warm minimalism, serif headings, soft surfaces",
+      "audience": "Knowledge workers and teams using Notion as workspace (including enterprise, startups, AI product users)",
+      "principles": [
+        "Rectangular buttons (8px) can be a deliberate differentiator against a market of pill-everywhere brands.",
+        "The product's own property colors (database tints) can become the marketing palette.",
+        "Show the real product UI inside the hero instead of an illustration of it."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Deep navy #0a1530 hero band with sticky-note dots + purple #5645d4 rectangular CTA + pastel database-property feature cards + Notion Sans + real workspace mockup in hero — do not reproduce this combination whole"
+      ],
+      "knownGaps": [
+        "Specific dark-mode token values not surfaced beyond hero bands",
+        "Animation/transition timings not extracted",
+        "Form validation success state not explicitly captured",
+        "Pastel-tint mapping (which feature uses which tint) is observation-based — the actual brand library may have more entries"
+      ]
+    },
+    "nuxt": {
+      "source": "design-md/nuxt/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "vue-framework",
+        "developer-tools",
+        "open-source"
+      ],
+      "businessDescription": "Vue framework. Dark-native neutrals, Outfit display type, single mint-green accent",
+      "audience": "Vue developers building with Nuxt (docs, modules, templates, showcase)",
+      "principles": [
+        "Emphasis can come from color, not weight: switch the second headline line to the accent at the same weight.",
+        "A 1px inset ring can replace borders and shadows as the entire edge language on dark surfaces.",
+        "Status tags built as 10% tint fill + 25% ring read as system-native badges without solid color."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-black #0a0a0a canvas + hairline rules instead of bands + single mint #00dc82 accent + Outfit 500 headlines with -1.8px tracking + white section CTAs + tabbed code window hero — do not reproduce this combination whole"
+      ],
+      "knownGaps": []
+    },
+    "nvidia": {
+      "source": "design-md/nvidia/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "gpu-computing",
+        "hardware",
+        "enterprise-ai"
+      ],
+      "businessDescription": "GPU computing. Green-black energy, technical power aesthetic",
+      "audience": "Developers, enterprises, and buyers of NVIDIA GPUs/AI platforms",
+      "principles": [
+        "A single accent treated as a precious resource (CTA, active state, one decorative motif, wordmark) can carry an entire system.",
+        "One tiny repeated ornament (a 12px corner square) can be the whole identity tag across hundreds of cards.",
+        "Whitespace can be structural, not atmospheric: sections butt against each other with rhythm, and air comes from alternating dark chapters and white body sections."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "NVIDIA Green #76b900 as sole accent + black/white two-mode chapters + 2px radius on everything + NVIDIA-EMEA 400/700 only + 12px green corner-square on every card — do not reproduce this combination whole"
+      ],
+      "knownGaps": [
+        "Mobile screenshots not captured — responsive behavior synthesizes NVIDIA's known mobile pattern from desktop evidence",
+        "Hover states not documented by system policy",
+        "Dialog/modal styling beyond locale-selector overlay not visible",
+        "Form field styling for full sign-up/contact forms not present — only inline search and basic text inputs documented",
+        "Login/authenticated chrome not in captured pages"
+      ]
+    },
+    "ollama": {
+      "source": "design-md/ollama/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-tools",
+        "llm",
+        "developer-tools"
+      ],
+      "businessDescription": "Run LLMs locally. Terminal-first, monochrome simplicity",
+      "audience": "developers running open models locally",
+      "principles": [
+        "Restraint as identity: one color, one shape family, and one ornament can carry a whole brand if applied without exception.",
+        "Treat marketing copy as documentation: a single reading column with generous section air reads as honest and usable.",
+        "Make the install command the hero CTA — for developer tools the fastest path to value is the product itself, not a promise."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Pure-black pill CTA + paper-white canvas + single hand-drawn llama mascot + inline curl install pill as hero — copying the whole combination reproduces Ollama's identity"
+      ],
+      "knownGaps": [
+        "Mobile screenshots not captured — responsive behavior synthesized from desktop evidence",
+        "Hover states not documented by system policy",
+        "Form field styling beyond search/install-snippet not present; authenticated chrome and Models/Docs pages not captured"
+      ]
+    },
+    "openai": {
+      "source": "design-md/openai/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-research",
+        "ai-products"
+      ],
+      "businessDescription": "AI research and products. Editorial near-monochrome stage, black ink on paper white, full-bleed imagery",
+      "audience": "general public, researchers, businesses",
+      "principles": [
+        "Delegate all color to content: a muted shell makes photography and artwork the only chromatic voice, which reads as editorial restraint.",
+        "One shape per job: pills for controls, small-radius rectangles for content cards — the contrast between the two is the structural signature.",
+        "Tight tracking as brand voice: negative letter-spacing at every size makes long headlines feel sculpted rather than mechanical."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Near-monochrome chrome + OpenAI Sans tight tracking + pill controls vs 6px cards + gradient-mesh imagery inside cards — the full combination is OpenAI's editorial identity"
+      ],
+      "knownGaps": [
+        "Active/pressed state colors for button-primary not separately documented",
+        "Form validation (error messaging color, tone) not visible on captured surfaces",
+        "OpenAI dashboard / Platform application surface (post-login) outside extraction; marketing surface and public login chrome only"
+      ]
+    },
+    "opencode.ai": {
+      "source": "design-md/opencode.ai/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-coding",
+        "developer-tools"
+      ],
+      "businessDescription": "AI coding platform. Developer-centric dark theme",
+      "audience": "developers using an open-source AI coding agent",
+      "principles": [
+        "One font can be the whole brand: when every word is monospaced, the page itself becomes the product's interface.",
+        "ASCII as iconography: text characters can replace an entire icon set and reinforce the developer identity.",
+        "Reserve the dark surface for exactly one narrative device per page; scarcity makes the inversion meaningful."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "100% Berkeley Mono + warm cream canvas + ASCII bracket markers + block-pixel ASCII wordmark + single dark TUI mockup — the whole terminal-manpage combination is OpenCode's identity"
+      ],
+      "knownGaps": [
+        "Mobile screenshots not captured — responsive behavior synthesized from desktop evidence",
+        "Hover states not documented by system policy",
+        "In-product TUI screenshots beyond the marketing hero mockup not captured; /go page not extracted; form validation state styling not present"
+      ]
+    },
+    "oracle": {
+      "source": "design-md/oracle/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "enterprise-cloud",
+        "database",
+        "b2b-saas"
+      ],
+      "businessDescription": "Enterprise cloud and database software. Warm neutral ladder, charcoal-only actions, red saved for the wordmark",
+      "audience": "enterprise buyers, IT decision-makers",
+      "principles": [
+        "A tonal ladder can replace cards, rules and shadows: adjacent bands differing by a few lightness points read as separate regions if given enough vertical room.",
+        "Scarcity creates weight: a brand color used exactly once per page (the wordmark) is more powerful than one used everywhere.",
+        "Weight contrast can carry hierarchy better than size: a 350/400 body under an 800 heading is a sharper break than the 1.5x size ratio alone."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Warm neutral ladder + Oracle Red wordmark-only + Georgia serif display + single 40x4px gold rule + charcoal 4px-radius buttons — the full combination is Oracle's enterprise identity"
+      ],
+      "knownGaps": [
+        "No Known Gaps section in the file; examples block is illustrative kit-mirror, not brand-native components",
+        "Button-primary at 37px tall is under the 44x44 WCAG AAA minimum (file's own note)"
+      ]
+    },
+    "oura": {
+      "source": "design-md/oura/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "wellness",
+        "wearables",
+        "health-tech"
+      ],
+      "businessDescription": "Smart ring wellness brand. Warm paper cream, editorial serif, earth-tone accents",
+      "audience": "wellness consumers, health-conscious buyers",
+      "principles": [
+        "One decisive accent, rationed to conversion: a single blue used only for the primary CTA makes the action unmistakable without shouting elsewhere.",
+        "Empty space as structure: long vertical silences of blank cream pace the scroll like chapters.",
+        "Two typefaces in tension — serif for feeling, sans for facts — creates an editorial voice no single family can."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Warm paper cream canvas + thin Editorial New serif at 110px + single action blue reserved for one CTA + earth-tone bands + three surface worlds (cream/black/silver) — the full combination is Oura's wellness identity"
+      ],
+      "knownGaps": [
+        "No Known Gaps section in the file; examples block is auto-derived kit-mirror, not brand-native components"
+      ]
+    },
+    "palantir": {
+      "source": "design-md/palantir/DESIGN.md",
+      "category": "Enterprise & Consulting",
+      "businessContext": [
+        "enterprise-software",
+        "defense",
+        "data-platform"
+      ],
+      "businessDescription": "Data and defense software. Stark dark industrial system, technical monospace details",
+      "audience": "governments, defense organizations, industrial operators",
+      "principles": [
+        "Low contrast can be a brand voice: setting hero copy in light gray on white forces the reader to lean in and reads as confidence, not weakness.",
+        "Numbering as identity: a consistent decimal index system turns a brochure into a document that announces it is a system.",
+        "Elevation from background contrast, not shadow: placing a canvas-soft card on canvas, or a surface-dark panel on canvas, is enough depth."
+      ],
+      "guardrails": {
+        "do": 9,
+        "dont": 9
+      },
+      "tradeDressRisk": [
+        "Silver-on-white atmospheric 80-180px declarations + decimal /0.1 indexing + single forest-green dot marker + 2-4px radii + rigid 50/50 light/dark closing CTA — the full combination is Palantir's industrial-editorial identity"
+      ],
+      "knownGaps": [
+        "No Known Gaps section in the file"
+      ]
+    },
+    "paypal": {
+      "source": "design-md/paypal/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "fintech",
+        "payments"
+      ],
+      "businessDescription": "Digital payments. Monochrome-first, colossal weight-900 headlines, full-bleed color moments",
+      "audience": "consumers and businesses using digital payments",
+      "principles": [
+        "Color as place, not accent: flooding whole sections with one color makes each band a destination and the page a stack of billboards.",
+        "One weight can be a whole voice: when display has exactly one weight (900), hierarchy becomes pure size and the type becomes signage.",
+        "A ring can be the button: an emphatic 3px border makes the button recognizable even when the fill flips black-to-white."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Weight-900 poster headlines at 96-364px + monochrome chrome + full-bleed sky/royal/black bands + 3px-ring black pill buttons + tiny yellow New badge — the full combination is PayPal's poster identity"
+      ],
+      "knownGaps": [
+        "No Known Gaps section in the file; examples block is auto-derived kit-mirror, not brand-native components"
+      ]
+    },
+    "perplexity": {
+      "source": "design-md/perplexity/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-search",
+        "answer-engine"
+      ],
+      "businessDescription": "AI answer engine. Near-white app shell, teal-navy ink instead of black, translucent tonal fills",
+      "audience": "people asking questions; professionals researching",
+      "principles": [
+        "Derive muted text from the ink color itself, not from neutral gray: tints of one hue keep a cast that gray borders and black text would break.",
+        "Split type by job: serif for reading, sans for operating — the family switch, not bold, creates hierarchy.",
+        "An app shell can be the marketing page: one centered question and a composer replace the hero entirely when the product is the interface."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Teal-navy ink instead of black + graphite committed action + near-white app shell with 280px left rail + pplxSerif editorial headlines + teal rationed to badges — the full combination is Perplexity's answer-engine identity"
+      ],
+      "knownGaps": [
+        "No Known Gaps section in the file"
+      ]
+    },
+    "pinterest": {
+      "source": "design-md/pinterest/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "social",
+        "visual-discovery"
+      ],
+      "businessDescription": "Visual discovery platform. Red accent, masonry grid, image-first",
+      "audience": "people discovering ideas (home, fashion, food, design); creators and businesses",
+      "principles": [
+        "Get out of the photograph's way: quiet warm-cream chrome lets imagery be the load-bearing visual element.",
+        "Two radius values can be an entire shape vocabulary: 16px for most things, 32px for big cards/modals, pill for circular elements — nothing in between.",
+        "A masonry grid preserves content truth: keeping each pin's natural aspect ratio makes the grid feel like a collection, not a template."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Pinterest Red #e60023 + 16px-radius everything + masonry pin grid with 8px gutters + warm-cream chrome + sticky red Sign-up CTA — the full combination is Pinterest's discovery identity"
+      ],
+      "knownGaps": [
+        "Mobile screenshots not captured — responsive behavior synthesized from desktop evidence",
+        "Hover states not documented by system policy",
+        "Pin-detail close-up (single pin overlay) not captured; authenticated chrome (logged-in feed, boards, profile) not captured; mobile app screens not documented; form validation states not documented"
+      ]
+    },
+    "planetscale": {
+      "source": "design-md/planetscale/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "database",
+        "devops",
+        "b2b-saas"
+      ],
+      "businessDescription": "Serverless database. Plain-text manual look, single 16px monospace size, ASCII diagrams",
+      "audience": "developers choosing a cloud database",
+      "principles": [
+        "One size, one line: when every character is 16px on a 24px line, hierarchy must come from weight, color, and text marks — and that constraint becomes the brand.",
+        "Give each color exactly one job and never blur the roles: orange for contact, blue for clickable, yellow for news, green for engines/prices.",
+        "Text marks can replace graphics entirely: asterisks, pipes, dotted rules and box-drawing characters are the whole visual system."
+      ],
+      "guardrails": {
+        "do": 10,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Single 16px monospace size + off-white sheet + 1px square shared-edge boxes + ASCII/box-drawing diagrams + orange/blue/yellow/green each with exactly one job — the full combination is PlanetScale's manual identity"
+      ],
+      "knownGaps": [
+        "No Known Gaps section in the file"
+      ]
+    },
+    "playstation": {
+      "source": "design-md/playstation/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "gaming",
+        "consumer-electronics",
+        "retail"
+      ],
+      "businessDescription": "Gaming console retail. Three-surface channel layout, cyan hover-scale interaction",
+      "audience": "gamers, console buyers, PS Plus subscribers",
+      "principles": [
+        "Let the background change be the divider: alternating full-bleed black, white, and brand-blue chapters needs no decorative chrome between sections.",
+        "A light display weight can be a gaming brand's voice: weight 300 headlines feel airy and editorial where bold would feel loud, letting imagery speak.",
+        "Split the CTA job by intent: one color for primary actions, a second warm color reserved strictly for commerce, so 'buy' never competes with 'learn'."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Three-canvas black/white/PlayStation Blue chapters + weight-300 SST display + blue pill CTAs + orange reserved for commerce + gold gradient only for PS Plus — the full combination is PlayStation's retail identity"
+      ],
+      "knownGaps": [
+        "Mobile screenshots not captured — responsive behavior synthesized from desktop evidence",
+        "Hover states not documented by system policy",
+        "Sign-in/authentication chrome not captured; PlayStation Store PDP/cart/checkout not captured; game-page-specific theming (Marathon yellow) varies per title; form validation states not present beyond warning token"
+      ]
+    },
+    "posthog": {
+      "source": "design-md/posthog/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "product-analytics",
+        "developer-tools",
+        "b2b-saas"
+      ],
+      "businessDescription": "Product analytics. Playful hedgehog branding, developer-friendly dark UI",
+      "audience": "product engineers and teams building products",
+      "principles": [
+        "A mascot can be the entire decorative system: hand-drawn characters as marginalia replace gradients, meshes, and atmospheric backgrounds.",
+        "Weight ladder as hierarchy: five weights of one open-source family (400-800) can carry a whole system without a second typeface or a display variant.",
+        "Keep information-architecture colors out of marketing: a four-color callout family that lives only inside docs stays meaningful because it never decorates marketing cards."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Warm cream canvas + single yellow-orange CTA pill + IBM Plex Sans weight ladder + hand-drawn hedgehog mascots as marginalia + pastel doc callouts — the full combination is PostHog's sketchbook identity"
+      ],
+      "knownGaps": [
+        "Mobile screenshots not captured — responsive behavior synthesized from desktop evidence",
+        "Hover states not documented by system policy",
+        "In-product app chrome (dashboard, charts, session replay player) not captured; authenticated chrome not captured; form validation states beyond focused input not present; full hedgehog illustration library not enumerated"
+      ]
+    },
+    "prisma": {
+      "source": "design-md/prisma/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "developer-tools",
+        "database",
+        "orm"
+      ],
+      "businessDescription": "TypeScript ORM and database. Soft white cards on paper grain, near-black pills, Sora display",
+      "audience": "developers building with TypeScript and databases",
+      "principles": [
+        "A three-color accent can stay disciplined by spending it only as jewelry: dots, check marks, tints, and 1px gradient rims — never as fills.",
+        "A non-standard body weight (380) softens long text: variable-font in-between weights let body copy sit below the usual 400 without going light.",
+        "Framed bands as special moments: 128px of white space between open sections lets a few textured, color-washed bands read as events."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "White cards with 1px near-invisible edges and 18px corners on paper grain + black pill CTAs + Sora 500 over Inter 380 + cyan/yellow/coral prism trio spent only as dots/checks/washes/gradient rims — the full combination is Prisma's identity"
+      ],
+      "knownGaps": [
+        "No Known Gaps section in the file"
+      ]
+    },
+    "ramp": {
+      "source": "design-md/ramp/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "fintech",
+        "spend-management",
+        "b2b-saas"
+      ],
+      "businessDescription": "Spend management. Near-monochrome white and stone, one grotesque face, acid-lime primary",
+      "audience": "finance teams, businesses managing spend",
+      "principles": [
+        "One weight, two tones: when every glyph is weight 400, hierarchy can come from a two-tone headline (full ink clause + muted continuation) instead of bold.",
+        "Mark the featured tier with an outline, not an inversion: a 3px lime border on a white card says 'recommended' without breaking the monochrome system.",
+        "Charcoal bookends frame a ledger: a dark announcement bar on top and dark footer at bottom make the white middle feel like a page."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Acid-lime #e4f222 primary + single weight-400 Lausanne + two-tone ink/muted headlines + stone 12px cards + charcoal bookends + white featured tier with lime outline — the full combination is Ramp's ledger identity"
+      ],
+      "knownGaps": [
+        "No Known Gaps section in the file; examples block is illustrative, not brand-native components"
+      ]
+    },
+    "raycast": {
+      "source": "design-md/raycast/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "developer-tools",
+        "productivity",
+        "macos"
+      ],
+      "businessDescription": "Productivity launcher. Sleek dark chrome, vibrant gradient accents",
+      "audience": "Mac power users, developers",
+      "principles": [
+        "The marketing page can be the product: full-fidelity in-product UI screenshots are stronger brand decoration than any illustration.",
+        "An OpenType stylistic set can be a brand mark: a single alternate glyph (ss03 single-story g) distinguishes the typography from default Inter.",
+        "Elevation from a surface ladder, not shadows: each notch lighter on a dark scale reads as one step closer to the viewer."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-black canvas + 4-step surface ladder + white CTA pill + Inter with ss03 alternate g + red diagonal stripe band once per page + command-palette mockup hero — the full combination is Raycast's identity"
+      ],
+      "knownGaps": [
+        "Mobile screenshots not captured — responsive behavior synthesized from desktop evidence",
+        "Hover states not documented by system policy; in-product hover on command-palette rows not captured",
+        "In-product app chrome (actual Raycast launcher on macOS) not documented as a separate system; dark mode is the only mode; form validation states beyond focused-input border not present; authenticated chrome not captured"
+      ]
+    },
+    "renault": {
+      "source": "design-md/renault/DESIGN.md",
+      "category": "Automotive",
+      "businessContext": [
+        "automotive",
+        "oem"
+      ],
+      "businessDescription": "French automotive. Vivid aurora gradients, NouvelR proprietary typeface, zero-radius buttons",
+      "audience": "car buyers, dealership customers (Turkish market surfaces captured)",
+      "principles": [
+        "Color-blocking as rhythm: switching whole bands between white and black creates storytelling pace without any mid-grey section backgrounds or gradients.",
+        "One accent, one rule: a single yellow used only for the most consequential actions stays consequential because it is never decorative.",
+        "Tight display line-height (0.95) makes multi-line headlines stack into confident blocks rather than open prose."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Sunlight Yellow #ffed00 + black/white full-bleed band switching + NouvelR 700 at 0.95 line-height + square-cornered vehicle photography + flat-line diamond mark — the full combination is Renault's identity"
+      ],
+      "knownGaps": [
+        "Active/pressed visual states not consistently observable in static surfaces; only button-primary-pressed documented",
+        "Drop-shadow values exist in extracted tokens but rarely surfaced visually; only configurator sticky summary bar uses them",
+        "MyRenault logged-in application surfaces out of scope; form-field focus styling not extracted (likely thicker bottom border at ink, not visually confirmed)"
+      ]
+    },
+    "replicate": {
+      "source": "design-md/replicate/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-ml",
+        "api-platform",
+        "developer-tools"
+      ],
+      "businessDescription": "Run ML models via API. Clean white canvas, code-forward",
+      "audience": "developers running ML models via API",
+      "principles": [
+        "An accent used as a stamp stays powerful: one orange element per viewport at most, and orange never touches body text or large surfaces.",
+        "Strict type lanes: three families with three jobs and no overlap (display / UI-body / code) create an editorial system without extra decoration.",
+        "Code as print: dark code wells inside a cream canvas read as pull-quotes, giving technical content editorial weight."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Warm cream canvas + hot orange stamp + 128px rb-freigeist-neue display at line-height 1.0 + three-family lanes + pill interactive elements + dark code wells as print pull-quotes — the full combination is Replicate's zine identity"
+      ],
+      "knownGaps": [
+        "Active/pressed visual states documented for button-primary-pressed only; other components rely on focus-ring for interactive feedback",
+        "Model playground / try-this-model interactive surfaces (logged-in) out of scope; dashboard/billing/API key management surfaces not extracted",
+        "Home hero illustration ('tinkerer at the workbench') treated as decorative artwork, not a system component"
+      ]
+    },
+    "replit": {
+      "source": "design-md/replit/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "ai-app-builder",
+        "ide",
+        "developer-tools"
+      ],
+      "businessDescription": "AI app builder and IDE. Warm cream canvas, glowing prompt box, orange actions, peach bento tiles",
+      "audience": "builders, students, teams creating apps with AI",
+      "principles": [
+        "The input box can replace the hero image: when the product's core action is a prompt, the prompt box is the hero.",
+        "Radius can scale with the object: corners growing from 6px chips to 70px testimonial shapes make size legible through softness.",
+        "One tint per plan, one button color per plan: pricing differentiation can be carried by tint + button color instead of a dark featured inversion."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Warm cream canvas + Replit Diatype 400 with -6% tracking + glowing prompt box as hero + peach/coral/apricot bento tiles + radius scaling with object size (6px to 70px) + orange 8px buttons — the full combination is Replit's studio identity"
+      ],
+      "knownGaps": [
+        "No Known Gaps section in the file"
+      ]
+    },
+    "resend": {
+      "source": "design-md/resend/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "email-api",
+        "developer-tools"
+      ],
+      "businessDescription": "Email API for developers. Minimal dark theme, monospace accents",
+      "audience": "developers sending email via API",
+      "principles": [
+        "White can be the brand color: on a true-black canvas, a white pill CTA is the loudest possible color and needs no hue at all.",
+        "Depth via temperature and luminance, not blur: on black, surfaces register depth through cooler/darker wells and translucent-white hairlines, not shadows.",
+        "Atmosphere as wash, not surface: low-opacity radial glows anchored at section tops add mood without ever becoming a solid color or a button."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "True black #000000 canvas + 96px Domaine Display serif headlines + white pill CTA as only bright surface + translucent-white hairline borders + low-opacity atmospheric glows + four-family type lanes — the full combination is Resend's editorial-dev identity"
+      ],
+      "knownGaps": [
+        "Pressed/active visual states documented only for button-primary-pressed; other components rely on browser-default focus-ring",
+        "Logged-in dashboard surfaces (API keys, sending logs, audience management) out of scope; email-template editor surfaces not extracted",
+        "Atmospheric glow rendering uses CSS radial gradients; exact stops and angles vary per section and are not standardised as tokens"
+      ]
+    },
+    "retool": {
+      "source": "design-md/retool/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "internal-tools-builder",
+        "b2b-saas",
+        "developer-tools"
+      ],
+      "businessDescription": "Internal-tools builder. Warm charcoal and bone, light Saans headlines, bone pill buttons, hairline grids",
+      "audience": "teams building internal software/apps",
+      "principles": [
+        "Invert weight with size: the largest text can be the lightest, with mid-size text slightly heavier to hold against a dark canvas.",
+        "One saturated control per page is enough to say where to press when the rest of the palette is near-monochrome."
+      ],
+      "guardrails": {
+        "do": 10,
+        "dont": 9
+      },
+      "tradeDressRisk": [
+        "Bone-on-charcoal with a single blue send circle + Saans 300 headlines + hairline square-cell grids — the full combination is Retool's trade dress; do not reproduce it whole"
+      ],
+      "knownGaps": []
+    },
+    "revolut": {
+      "source": "design-md/revolut/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "fintech",
+        "digital-banking",
+        "consumer-finance"
+      ],
+      "businessDescription": "Digital banking. Sleek dark interface, gradient cards, fintech precision",
+      "audience": "consumers (personal and business banking users)",
+      "principles": [
+        "Reserve the brand accent as a deliberate stamp, not a theme: the loudest CTA can be the canvas inversion (white pill on black) while the brand color appears once per viewport.",
+        "Elevation can be done entirely by colour-blocking and surface-luminance shifts, with no drop shadows at all."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "True-black/white band switching + 136px Aeonik Pro 500 headlines + white-pill-on-black CTA + cobalt-violet featured plan card — do not reproduce the full combination"
+      ],
+      "knownGaps": [
+        "Pressed/active states documented for button-primary-pressed only; other components rely on browser-default focus ring",
+        "Logged-in app surfaces (transactions, transfers, account settings) out of scope — only public marketing canvas documented",
+        "Exact accent-palette usage inside product illustrations varies per market/product line; document per-illustration",
+        "Mobile-app screenshot art direction not standardised as tokens"
+      ]
+    },
+    "runwayml": {
+      "source": "design-md/runwayml/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-creative-tools",
+        "ai-video",
+        "creative-platform"
+      ],
+      "businessDescription": "AI creative-tools platform with an editorial film-festival aesthetic — cinematic dark heroes, paper-white reading bands, single proprietary sans, and pure black pill CTAs.",
+      "audience": "creators, filmmakers, AI researchers",
+      "principles": [
+        "When imagery is the product, the interface should retreat into near-invisibility: depth from photography, lighting and section alternation, never from shadows or decoration.",
+        "A single typeface can carry a whole system if variety is produced through size, weight, case and letter-spacing — including an unusual intermediate weight (450) as a precision tool."
+      ],
+      "guardrails": {
+        "do": 9,
+        "dont": 9
+      },
+      "tradeDressRisk": [
+        "Single-font abcNormal + pure-black cinematic full-bleed photography + zero-shadow invisible UI + weight-450 micro labels — the full combination is Runway's trade dress"
+      ],
+      "knownGaps": []
+    },
+    "sanity": {
+      "source": "design-md/sanity/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "headless-cms",
+        "content-platform",
+        "developer-tools"
+      ],
+      "businessDescription": "Headless content platform with a dark-first editorial marketing surface — 112px display type, IBM Plex Mono technical eyebrows, and a single coral-red accent reserved for the highest-priority CTA.",
+      "audience": "developers and content teams",
+      "principles": [
+        "One universal hover color across every interactive element creates a consistent 'activation' signal that users learn once.",
+        "On dark interfaces, depth is better communicated colorimetrically (surface-color steps) than with drop shadows, which are invisible on dark."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Near-black #0b0b0b + coral-red #f36458 pill CTA + electric-blue #0052ef universal hover + 112px waldenburgNormal at -4.48px tracking + IBM Plex Mono uppercase labels — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "sap": {
+      "source": "design-md/sap/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "enterprise-software",
+        "b2b-saas"
+      ],
+      "businessDescription": "Enterprise business software. White canvas, flat blue bands, application-frame chrome",
+      "audience": "enterprise buyers and users of business software",
+      "principles": [
+        "A variable font's sub-400 weight axis can separate roles at identical size and family — weight alone can distinguish chrome text from content text.",
+        "Full-width flat bands with square corners read as zones, not cards; rounding a zone collapses the banded rhythm."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 8
+      },
+      "tradeDressRisk": [
+        "Two-storey chrome + white canvas with four flat square bands + single SAP blue #0057d2 + 72 Brand Variable with 350-weight list items — do not reproduce whole"
+      ],
+      "knownGaps": [
+        "No hover states documented — every component documents its default state only"
+      ]
+    },
+    "sentry": {
+      "source": "design-md/sentry/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "error-monitoring",
+        "developer-tools",
+        "observability"
+      ],
+      "businessDescription": "Error monitoring. Dark dashboard, data-dense, pink-purple accent",
+      "audience": "developers and engineering teams",
+      "principles": [
+        "An accent color can work as a typographic device (a syntax highlight inside a headline) rather than as a surface or button color — scarcity is what makes the signature work.",
+        "Marketing copy and functional UI copy can deliberately use different line-heights (2.0 vs 1.5) because prose and console-log reading are different modes."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Midnight violet #1f1633 + lime #c2ef4e keyword-highlight chips in display headlines + sticker mascots breaking section boundaries + lime squiggle footer divider — do not reproduce whole"
+      ],
+      "knownGaps": [
+        "No hover states documented — only Default and Pressed/Active states shown"
+      ]
+    },
+    "shopify": {
+      "source": "design-md/shopify/DESIGN.md",
+      "category": "E-commerce & Retail",
+      "businessContext": [
+        "ecommerce-platform",
+        "commerce",
+        "saas"
+      ],
+      "businessDescription": "E-commerce platform. Dark-first cinematic, neon green accent, ultra-light display type",
+      "audience": "merchants and businesses selling online",
+      "principles": [
+        "Two canvas tracks can share typography and button vocabulary yet diverge sharply in polarity — the choice of which track a page belongs to IS the brand decision.",
+        "Extreme thinness at giant size can feel quiet rather than weak when paired with generous negative space and positive tracking for optical air."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Pure-black cinematic track + 96px weight-330 Neue Haas Grotesk Display + aloe #c1fbd4 mint featured tier + ss03 stylistic set + pill-only buttons — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "sketch": {
+      "source": "design-md/sketch/DESIGN.md",
+      "category": "Design & Creative Tools",
+      "businessContext": [
+        "design-tool",
+        "mac-software",
+        "creative-tools"
+      ],
+      "businessDescription": "Mac design tool. Reckless serif over Inter, soft grey canvases, glossy black pills with pastel halos",
+      "audience": "designers (Mac users)",
+      "principles": [
+        "Ration color: when the product screenshots supply the color, the interface can stay near-monochrome and spend saturation only on one halo moment per page.",
+        "A halo/ring around a single primary action can carry the whole page's color story — but only if it is reserved for exactly one action per page."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Reckless serif 500 over Inter + glossy black 24px-radius pills + pastel gradient halo rings + 20px bento cards + tinted chapter capsules — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "slack": {
+      "source": "design-md/slack/DESIGN.md",
+      "category": "Productivity & SaaS (inferred — tidak ada di katalog README)",
+      "businessContext": [
+        "workplace-messaging",
+        "productivity-saas",
+        "collaboration"
+      ],
+      "businessDescription": "Workplace messaging brand built on a deep aubergine primary, with cream-lavender hero gradients, blue inline links, and pill CTAs. (No one-line entry for Slack in the repo README catalog; description taken from the file itself.)",
+      "audience": "workplace teams / businesses",
+      "principles": [
+        "A gradient can be the depth system: a diffused pastel mesh behind a floating product mockup makes the product read as lifted without any literal shadow.",
+        "Over-padded buttons (28–30px horizontal padding) are a deliberate feel choice, not a mistake — generosity of padding can itself be brand voice."
+      ],
+      "guardrails": {
+        "do": 5,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Deep aubergine #4a154b monotheism + cream-lavender pastel-mesh heroes + 90px over-padded pills + blue #1264a3 inline links — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "snowflake": {
+      "source": "design-md/snowflake/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "data-cloud",
+        "enterprise-software",
+        "b2b-saas"
+      ],
+      "businessDescription": "Data cloud. White and cool-grey bands, one sky-blue action color, heavy Texta display type",
+      "audience": "enterprise data/AI buyers and users",
+      "principles": [
+        "A two-tone headline (black first line, accent second line) at compressed line-height can do the separating work that spacing normally does — the colour split separates, the tight leading unifies.",
+        "Below 24px, weight — not size — can separate hierarchy levels: an 800 display label next to 400 body copy at the same size is a normal pairing."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Two-tone black/blue Texta 900 headlines at sub-1.0 line-height + single sky blue #249edc + uppercase 45px pills + blue banner overlapping navy footer — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "spacex": {
+      "source": "design-md/spacex/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "space-technology",
+        "aerospace"
+      ],
+      "businessDescription": "Space technology. Stark black and white, full-bleed imagery, futuristic",
+      "audience": "general public, space enthusiasts, customers (shop)",
+      "principles": [
+        "Negation can be a design system: removing accent color, shadows, scrims and second CTAs leaves photography and typography to do all the work.",
+        "When type sits directly on imagery, grade the photograph darker rather than adding a scrim or gradient overlay."
+      ],
+      "guardrails": {
+        "do": 5,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Pure-black full-bleed rocket photography + 80px uppercase D-DIN-Bold at 0.95 leading and +1.6px tracking + single ghost pill per band — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "spotify": {
+      "source": "design-md/spotify/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "music-streaming",
+        "consumer-tech",
+        "media"
+      ],
+      "businessDescription": "Music streaming. Vibrant green on dark, bold type, album-art-driven",
+      "audience": "music listeners (global, 180+ markets)",
+      "principles": [
+        "Content-first darkness: when the content itself supplies the color (album art), the UI should be achromatic and recede into shadow.",
+        "On dark backgrounds, shadows must be heavy (0.3–0.5 opacity) to be visible at all — subtle shadows disappear."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-black #121212–#1f1f1f + Spotify Green #1ed760 functional-only + pill/circle geometry + uppercase wide-tracked buttons + album-art-as-color — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "squareup": {
+      "source": "design-md/squareup/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "commerce",
+        "payments",
+        "fintech"
+      ],
+      "businessDescription": "Commerce platform. High-contrast display serif, geometric sans, Square Blue pill CTAs",
+      "audience": "merchants (coffee shops, restaurants, retail) and their customers",
+      "principles": [
+        "A hard size separation between two type voices (serif never below 40px, sans never above 64px) keeps a dual-voice system from blurring.",
+        "Corner radius can encode hierarchy: pill geometry for primary actions, sharp 5px corners explicitly for the secondary tier.",
+        "Elevation can be brightness-step based (white card on cream section) rather than shadow based, keeping a system calm and flat."
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Exact Block 81px serif at -2.92px tracking over full-bleed merchant photography + single Square Blue #006aff pill CTA + three-tone photo/white/black page rhythm — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "starbucks": {
+      "source": "design-md/starbucks/DESIGN.md",
+      "category": "E-commerce & Retail",
+      "businessContext": [
+        "coffee-retail",
+        "food-beverage",
+        "retail-flagship"
+      ],
+      "businessDescription": "Coffee retail flagship. Four-tier earth-green system, warm cream canvas, proprietary SoDoSans typography",
+      "audience": "coffee consumers, Rewards members",
+      "principles": [
+        "One brand color can be a calibrated system of tiers, each mapped to a surface role — collapsing them into a single green flattens the brand.",
+        "Hierarchy can be carried by weight + color at identical size, not by size steps — H1 and H2 share 24px and differ only in weight and color."
+      ],
+      "guardrails": {
+        "do": 10,
+        "dont": 10
+      },
+      "tradeDressRisk": [
+        "Four-tier green system #006241/#00754a/#1e3932/#2b5148 + warm cream #f2f0eb canvas + SoDoSans at -0.01em + 50px pills with scale(0.95) press + floating Frap button — do not reproduce whole"
+      ],
+      "knownGaps": [
+        "SoDoSans proprietary — substitute Inter or Manrope and document the swap; Lander Tall custom — substitute Iowan Old Style, Lora, or Source Serif Pro",
+        "Per-component animation timings beyond a few documented values not captured",
+        "Form error-state full styling (red border weight, icon placement) not exhaustively extracted",
+        "Careers-page specific components (cup-name card, search radio grid) referenced but not covered",
+        "Starbucks Visa Card / Starbucks-Card (SVC) mockup specs hinted at by tokens but not fully documented"
+      ]
+    },
+    "storybook": {
+      "source": "design-md/storybook/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "developer-tools",
+        "ui-component-workshop",
+        "open-source"
+      ],
+      "businessDescription": "UI component workshop. Midnight-navy home with pink and blue glows, bright white catalog pages",
+      "audience": "developers building/testing UI components",
+      "principles": [
+        "Two moods can share one type family and one shape language (pills + 4–6px cards) while flipping canvas polarity entirely between home and catalog.",
+        "A single link color used for every link and active state across both polarities creates system-wide wayfinding coherence."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Midnight navy #0d1026 home + pink/orange/blue radial hero glows + sky blue #029cfd single link color + Nunito Sans 700 + conic pink-blue rim highlights — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "stripe": {
+      "source": "design-md/stripe/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "payments",
+        "fintech",
+        "financial-infrastructure",
+        "b2b-saas"
+      ],
+      "businessDescription": "Payment infrastructure. Signature purple gradients, weight-300 elegance",
+      "audience": "developers and businesses accepting payments",
+      "principles": [
+        "An atmospheric gradient mesh can be the primary depth system, with literal shadows reserved for product-UI mockups and kept subtle.",
+        "Tabular figures (tnum) on every money/numeric cell are a quiet financial-DNA signal — a micro-detail that says 'infrastructure' without a word.",
+        "One filled button per band plus a product mockup per feature is a stronger argument than multiple CTAs: show the actual product."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Sohne 300 with -1.4px tracking + indigo #533afd single pill per band + gradient mesh (cream/orange/lavender/indigo/ruby) across upper third + tnum money type + composited dashboard mockups — do not reproduce whole"
+      ],
+      "knownGaps": [
+        "No separate semantic color palette in the marketing system — error/success states live in dashboard-product UI specifically"
+      ]
+    },
+    "suno": {
+      "source": "design-md/suno/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "ai-music",
+        "music-creation",
+        "consumer-tech"
+      ],
+      "businessDescription": "AI music creation. Near-black listening room, ivory pill buttons, Editorial New serif",
+      "audience": "music creators and listeners",
+      "principles": [
+        "Space is silence: large empty canvas between sections can act like the pause between tracks, while spacing inside stays tight (8–24px).",
+        "Let the content's own color (cover art) carry the chromatic load, and restrict interface color to atmosphere (blurred auras behind content) rather than surfaces."
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-black #101012 listening room + warm ivory #f7f4ef pills + Editorial New Light 96px headlines + grainy gold/red/magenta auras + aura pink-orange Create pill — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "supabase": {
+      "source": "design-md/supabase/DESIGN.md",
+      "category": "Backend, Database & DevOps",
+      "businessContext": [
+        "open-source-database",
+        "backend-as-a-service",
+        "developer-tools"
+      ],
+      "businessDescription": "Open-source Firebase alternative. Dark emerald theme, code-first",
+      "audience": "developers building apps/databases",
+      "principles": [
+        "A bright accent can take dark text instead of white: a 'lit' surface (emerald with near-black type) reads differently from a colored chip and becomes an idiosyncratic signature.",
+        "The product UI itself can be the decoration: composited dashboard/SQL-editor/log-pane screenshots argue the product better than photography or illustration."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "White canvas + single emerald #3ecf8e CTA with near-black text + Circular 500 display at -1.92px tracking + 6px square-ish buttons + dark code blocks — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "superhuman": {
+      "source": "design-md/superhuman/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "email-client",
+        "productivity",
+        "saas"
+      ],
+      "businessDescription": "Fast email client. Premium dark UI, keyboard-first, purple glow",
+      "audience": "professionals / power email users",
+      "principles": [
+        "Sub-default variable-font weights (460/540 instead of 400/500) can be a warmth signature — precision weight choice reads as more human than default SaaS scales.",
+        "A single chromatic interlude (one deep-teal closing band) can resolve an otherwise two-color page — the closing band is the page's resolving chord."
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Indigo #1b1938 hero + violet-sky atmospheric backdrop + half-bleed twilight portrait + Super Sans VF 460/540 weights + deep-teal #0e3030 closing band — do not reproduce whole"
+      ],
+      "knownGaps": []
+    },
+    "svelte": {
+      "source": "design-md/svelte/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "developer-tools",
+        "web-framework"
+      ],
+      "businessDescription": "Web framework. Editorial near-white paper, DM Serif Display headlines, manual-like reading pages",
+      "audience": "developers",
+      "principles": [
+        "Separate meaning from mechanics by typeface: reading faces vs operating faces",
+        "Spend a single accent only as text and thin rules, never as large fills, to keep a near-monochrome page disciplined"
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "DM Serif Display sentence-case headlines + Georgia prose + single burnt-orange-red accent used only as text/underlines + raised chips with 1px/2px edge — do not copy this combination whole"
+      ],
+      "knownGaps": []
+    },
+    "tailwindcss": {
+      "source": "design-md/tailwindcss/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "developer-tools",
+        "css-framework"
+      ],
+      "businessDescription": "Utility-first CSS framework. White drafting sheet with faint rules, huge tight Inter headlines",
+      "audience": "developers",
+      "principles": [
+        "Let the product's own source be the caption: show the code that sets the type, in ghosted mono, between the lines",
+        "Extreme size contrast with minimal weight contrast can carry hierarchy without bold display type"
+      ],
+      "guardrails": {
+        "do": 10,
+        "dont": 9
+      },
+      "tradeDressRisk": [
+        "White drafting sheet with 5%-ink rules + hatched gutters + 96px Inter headlines at -5% tracking + ghosted utility-class captions + one black pill — do not copy whole"
+      ],
+      "knownGaps": []
+    },
+    "tesla": {
+      "source": "design-md/tesla/DESIGN.md",
+      "category": "Automotive",
+      "businessContext": [
+        "automotive",
+        "electric-vehicles"
+      ],
+      "businessDescription": "Electric vehicles. Radical subtraction, cinematic full-viewport photography, Universal Sans",
+      "audience": "consumers, car buyers",
+      "principles": [
+        "Whitespace as a luxury signal: one message per viewport turns browsing into a gallery",
+        "When photography carries all emotion, the UI should dissolve — no shadows, gradients, or borders"
+      ],
+      "guardrails": {
+        "do": 10,
+        "dont": 10
+      },
+      "tradeDressRisk": [
+        "Full-viewport cinematic car photography + single Electric Blue #3E6AE1 CTA + Universal Sans 40px hero + 4px radius + zero shadows/gradients/borders — do not copy whole"
+      ],
+      "knownGaps": []
+    },
+    "theverge": {
+      "source": "design-md/theverge/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "media",
+        "tech-editorial"
+      ],
+      "businessDescription": "Tech editorial media. Acid-mint and ultraviolet accents, Manuka display type",
+      "audience": "tech readers",
+      "principles": [
+        "Elevation can be carried by color saturation instead of shadow: a saturated block stands out on a dark canvas without any drop shadow",
+        "Whisper-vs-shout type contrast (thin tracked eyebrow vs massive heavy display) is a voice, not just hierarchy"
+      ],
+      "guardrails": {
+        "do": 10,
+        "dont": 10
+      },
+      "tradeDressRisk": [
+        "Canvas black #131313 + acid-mint #3cffd0 + ultraviolet #5200ff hazard accents + 107px Manuka 900 + mono-uppercase labels + StoryStream timeline + saturated color-block tiles — do not copy whole"
+      ],
+      "knownGaps": []
+    },
+    "threads": {
+      "source": "design-md/threads/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "social",
+        "social-app"
+      ],
+      "businessDescription": "Social app by Meta. Monochrome content-first shell, black pill buttons, hairline post rows",
+      "audience": "social media users",
+      "principles": [
+        "Hierarchy can come from weight and grey alone on a fixed size base, without size steps",
+        "Reserve generous radii only for surfaces that ask the reader to act; keep content rows square and unfilled"
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Pure-white monochrome shell + system font 15/21 + hairline-divided post rows in one 640px column + single black Log in button + yellow marker behind Trending + blue only for links/verified — do not copy whole"
+      ],
+      "knownGaps": []
+    },
+    "todoist": {
+      "source": "design-md/todoist/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "productivity",
+        "task-manager",
+        "saas"
+      ],
+      "businessDescription": "Task manager. Warm off-white page, Graphik headlines, single tactile red action",
+      "audience": "individuals and teams organizing tasks",
+      "principles": [
+        "Show selection with a pastel fill instead of an outline to keep a calm page calm",
+        "A tactile detail (a contrasting lip under one big button) can make a single CTA feel pressable without shadows"
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Warm off-white #fefdfc + single red #e34432 action with peach lip + pastel mint/butter/peach selection fills + Graphik 600 headlines + Caecilia italic quotes — do not copy whole"
+      ],
+      "knownGaps": []
+    },
+    "together.ai": {
+      "source": "design-md/together.ai/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-infrastructure",
+        "b2b-saas"
+      ],
+      "businessDescription": "Open-source AI infrastructure. Technical, blueprint-style design",
+      "audience": "developer teams, AI engineers",
+      "principles": [
+        "Treat a multi-stop gradient as one fixed object, never a palette to pick from — its identity is the sequence at scale",
+        "Surface polarity alternation (dark band → light band) can carry elevation better than shadows"
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-black #010120 + white band alternation + three-stop orange→magenta→periwinkle gradient ribbon at hero scale + black 4px-rectangle CTA + uppercase mono labels + giant faint wordmark footer — do not copy whole"
+      ],
+      "knownGaps": [
+        "No explicit error red, success green, or warning yellow documented — adopting framework defaults is appropriate"
+      ]
+    },
+    "uber": {
+      "source": "design-md/uber/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "mobility",
+        "super-app",
+        "delivery"
+      ],
+      "businessDescription": "Mobility platform. Bold black and white, tight type, urban energy",
+      "audience": "riders, drivers, consumers",
+      "principles": [
+        "A single geometric signature (one radius on every interactive element) can carry brand identity even without colour or illustration",
+        "Polarity flips (full black bands mid-page) can replace shadows as the depth cue"
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Black-and-white duet + 999px pill on every interactive element + UberMove 700 sentence-case headlines + polarity-flipped black promo bands + 4:3 editorial illustrations — do not copy whole"
+      ],
+      "knownGaps": [
+        "No separate error/success/warning palette in the public marketing surface"
+      ]
+    },
+    "v0": {
+      "source": "design-md/v0/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-tools",
+        "app-builder"
+      ],
+      "businessDescription": "AI app builder. Near-monochrome off-white canvas, single prompt box, tightly tracked Geist headlines",
+      "audience": "developers, builders",
+      "principles": [
+        "Two button shapes can coexist if each owns a zone: small rectangles in the app shell, full pills in page content",
+        "Mark the featured tier by the quietest possible change — a surface switch plus a small badge, nothing louder"
+      ],
+      "guardrails": {
+        "do": 8,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Off-white #fafafa canvas + near-black #171717 only filled controls + Geist tight-tracked headlines + single 690px prompt box as home hero + two button shapes (6px header rectangles, full pills in content) — do not copy whole"
+      ],
+      "knownGaps": []
+    },
+    "vercel": {
+      "source": "design-md/vercel/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "developer-tools",
+        "deployment-platform"
+      ],
+      "businessDescription": "Frontend deployment platform. Black and white precision, Geist font",
+      "audience": "developers",
+      "principles": [
+        "Elevation from stacked small shadows plus an inset hairline ring reads calmer than one heavy drop shadow",
+        "A period-terminated sentence-case headline is a voice device, not punctuation noise"
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-white #fafafa + ink #171717 + 100px pill marketing CTAs + 6px nav buttons + multi-stop mesh gradient (cyan/blue/magenta/amber) at hero scale + Geist 600 period-terminated headlines — do not copy whole"
+      ],
+      "knownGaps": []
+    },
+    "vite": {
+      "source": "design-md/vite/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "developer-tools",
+        "build-tool"
+      ],
+      "businessDescription": "Frontend build tool. Dark hairline-ruled cells, grainy electric-violet texture",
+      "audience": "developers",
+      "principles": [
+        "A brand colour can live as a photographic texture rather than a flat fill — the texture is the accent",
+        "One product can wear two coherent skins (dark marketing poster + white docs shell) if header geometry and type stay shared"
+      ],
+      "guardrails": {
+        "do": 7,
+        "dont": 7
+      },
+      "tradeDressRisk": [
+        "Near-black #16171d ruled cells + grainy electric-violet photographic texture + APK Protocol 500 headlines + white VitePress docs shell with single violet link accent — do not copy whole"
+      ],
+      "knownGaps": []
+    },
+    "vodafone": {
+      "source": "design-md/vodafone/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "telecom",
+        "consumer"
+      ],
+      "businessDescription": "Global telecom brand. Monumental uppercase display, Vodafone Red chapter bands",
+      "audience": "consumers, telecom customers",
+      "principles": [
+        "One typeface at two extreme weights (800 shout vs 300 calm) can be the whole typographic story",
+        "A single iconic mark (one red orb) can anchor a page's centre of gravity without any other decoration"
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Vodafone Red #e60000 + 144px uppercase weight-800 stencil headline + 60px pill CTAs + red speechmark orb + dark hero/light content two-band rhythm — do not copy whole"
+      ],
+      "knownGaps": [
+        "No separate semantic palette; success/warning reserved for in-product contexts"
+      ]
+    },
+    "voltagent": {
+      "source": "design-md/voltagent/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-tools",
+        "agent-framework",
+        "developer-tools"
+      ],
+      "businessDescription": "AI agent framework. Void-black canvas, emerald accent, terminal-native",
+      "audience": "developers",
+      "principles": [
+        "A calm display weight (400 at 60px) can be a deliberate counter-voice against a shouting category",
+        "Hairlines on a dark canvas can be the entire elevation system — no shadows needed"
+      ],
+      "guardrails": {
+        "do": 5,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Void-black #101010 + single electric-green #00d992 + hairline-bordered dark cards + Inter 400 60px documentation-style hero + SF Mono code chips + dashed section dividers — do not copy whole"
+      ],
+      "knownGaps": [
+        "No separate error/warning palette surfaced on marketing pages; Docusaurus default semantic palette reserved for in-product/docs contexts"
+      ]
+    },
+    "warp": {
+      "source": "design-md/warp/DESIGN.md",
+      "category": "Developer Tools & IDEs",
+      "businessContext": [
+        "developer-tools",
+        "terminal",
+        "ai-tools"
+      ],
+      "businessDescription": "Modern terminal. Dark IDE-like interface, block-based command UI",
+      "audience": "developers",
+      "principles": [
+        "Warmth can be the brand: a brown-tinted near-black reads as a distinct identity where pure black would be generic",
+        "An understated CTA (tight 3px radius, off-white fill) can be a brand signature precisely because it refuses the pill"
+      ],
+      "guardrails": {
+        "do": 5,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Warm near-charcoal #2b2622 + off-white #f7f5f0 as the only 'accent' + Inter 400 64px quiet hero + 3px button radii + terminal-mockup imagery as sole decoration — do not copy whole"
+      ],
+      "knownGaps": [
+        "No separate error/warning/success palette on marketing pages; in-product semantic colors live in the terminal application"
+      ]
+    },
+    "webflow": {
+      "source": "design-md/webflow/DESIGN.md",
+      "category": "Design & Creative Tools",
+      "businessContext": [
+        "design-tools",
+        "web-builder",
+        "saas"
+      ],
+      "businessDescription": "Visual web builder. Blue-accented, polished marketing site aesthetic",
+      "audience": "designers, developers, marketers",
+      "principles": [
+        "Chromatic accents can be a taxonomy, not decoration: one saturated fill per product category, never used as a button colour",
+        "A weight ceiling (never above 600) can read as confidence rather than timidity"
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 4
+      },
+      "tradeDressRisk": [
+        "Near-black #080808 + five full-saturation category card fills (purple/pink/blue/orange/green) + WF Visual Sans 600 80px hero + tight 4px buttons + layered 5-stop shadows — do not copy whole"
+      ],
+      "knownGaps": []
+    },
+    "wired": {
+      "source": "design-md/wired/DESIGN.md",
+      "category": "Media & Consumer Tech",
+      "businessContext": [
+        "media",
+        "tech-magazine"
+      ],
+      "businessDescription": "Tech magazine. Paper-white broadsheet density, custom serif, ink-blue links",
+      "audience": "readers, tech audience",
+      "principles": [
+        "A magazine voice comes from strict role separation: serif for narrative, sans for structure, never crossed",
+        "Elegance can come from the typeface's own design at weight 400 rather than from bold weight"
+      ],
+      "guardrails": {
+        "do": 5,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Pure black-on-white duet + tall-narrow WiredDisplay serif 64px at weight 400 + BreveText body + Apercu sans labels + square 0px buttons + magazine story grid — do not copy whole"
+      ],
+      "knownGaps": [
+        "No separate error/success/warning palette on marketing surface; validation cues use ink black + body grey hierarchy"
+      ]
+    },
+    "wise": {
+      "source": "design-md/wise/DESIGN.md",
+      "category": "Fintech & Crypto",
+      "businessContext": [
+        "fintech",
+        "money-transfer"
+      ],
+      "businessDescription": "International money transfer. Bright green accent, friendly and clear",
+      "audience": "consumers sending money internationally",
+      "principles": [
+        "Keep the brand accent and the success signal as different greens so the CTA never reads as a status",
+        "Surface contrast (tinted canvas vs white cards) can be the primary elevation cue with no borders or shadows"
+      ],
+      "guardrails": {
+        "do": 5,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Lime green #9fe870 CTA + sage-tinted canvas #e8ebe6 + Wise Sans weight 900 at 64-126px + universal 24px card/button radius — do not copy whole"
+      ],
+      "knownGaps": []
+    },
+    "x.ai": {
+      "source": "design-md/x.ai/DESIGN.md",
+      "category": "AI & LLM Platforms",
+      "businessContext": [
+        "ai-lab",
+        "frontier-ai"
+      ],
+      "businessDescription": "Elon Musk's AI lab. Stark monochrome, futuristic minimalism",
+      "audience": "developers, researchers, AI users",
+      "principles": [
+        "Restraint as voice: one weight (400) for everything, with tracking and size doing all emphasis work",
+        "Outline pills with translucent borders can be the entire interactive vocabulary — one filled exception proves the rule"
+      ],
+      "guardrails": {
+        "do": 5,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Near-black #0a0a0a + white outline pills as entire interactive vocabulary + Universal Sans 400 at 96px with -2.4px tracking + GeistMono uppercase tracked eyebrows + sunset/dusk illustration accents — do not copy whole"
+      ],
+      "knownGaps": [
+        "No separate semantic palette on the marketing site; validation cues use the white-on-canvas hierarchy"
+      ]
+    },
+    "ysl": {
+      "source": "design-md/ysl/DESIGN.md",
+      "category": "E-commerce & Retail",
+      "businessContext": [
+        "luxury-fashion",
+        "ecommerce"
+      ],
+      "businessDescription": "Luxury fashion house. Severe black-on-white storefront, small uppercase Helvetica, square corners",
+      "audience": "luxury shoppers",
+      "principles": [
+        "Withholding is a luxury signal: one 12px size for everything, hierarchy only from weight and placement",
+        "Let photography carry all colour; the interface should be a label, not a design"
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 6
+      },
+      "tradeDressRisk": [
+        "Pure black-on-white + single 12px uppercase Helvetica for everything + zero radius everywhere + packshot #f8f7f5 tiles + underline-only fields + centred wordmark header — do not copy whole"
+      ],
+      "knownGaps": [
+        "No separate status palette appears on these surfaces",
+        "No hover states are documented — each entry is the default state only"
+      ]
+    },
+    "zapier": {
+      "source": "design-md/zapier/DESIGN.md",
+      "category": "Productivity & SaaS",
+      "businessContext": [
+        "automation",
+        "saas",
+        "productivity"
+      ],
+      "businessDescription": "Automation platform. Warm orange, friendly illustration-driven",
+      "audience": "teams and individuals automating workflows",
+      "principles": [
+        "Temperature is a brand voice: warm cream canvas and coffee ink read as friendly where pure white/black would read as cold tech",
+        "A deliberate middle radius (12px, neither pill nor square) is a positioning statement between friendly-rounded and technical-square"
+      ],
+      "guardrails": {
+        "do": 6,
+        "dont": 5
+      },
+      "tradeDressRisk": [
+        "Warm cream #fffefb + coffee ink #201515 + saturated orange #ff4f00 + Degular Display 500 hero + universal 12px middle radius — do not copy whole"
+      ],
+      "knownGaps": [
+        "No separate semantic palette on marketing pages; status/validation cues borrow from the ink + orange hierarchy"
+      ]
+    }
+  }
+}
