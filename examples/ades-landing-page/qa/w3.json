@@ -1,0 +1,23 @@
+{
+  "tool": "qa-w3",
+  "verdict": "PASS",
+  "stages": [
+    {
+      "stage": "qa-copy-seo",
+      "status": "pass"
+    },
+    {
+      "stage": "qa-components",
+      "status": "pass"
+    },
+    {
+      "stage": "qa-security",
+      "status": "pass"
+    },
+    {
+      "stage": "qa-runtime",
+      "status": "pass"
+    }
+  ],
+  "generatedAt": "2026-12-12T11:16:21.378Z"
+}
