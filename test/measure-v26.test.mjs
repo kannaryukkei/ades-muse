@@ -11,9 +11,12 @@
 //      with position:fixed at pin start, so the section after it
 //      teleports up at entry and drops back at exit (the v2.5
 //      test-build defect: 975px at entry, ~750px void at exit). Check
-//      (20) must FAIL, and ONLY that one — (17)/(18)/(19) must still
-//      PASS (the pin itself still holds its viewport top while fixed,
+//      (20) must FAIL, and ONLY that one — (17)/(18) must still PASS
+//      (the pin itself still holds its viewport top while fixed,
 //      so (18) cannot catch this; that is the point of the new gate).
+//      Fase 14 (QA_MAP §1): check (19) motion budget is DELETED, so
+//      there is no (19) line to assert any more — the v2.5 gates are
+//      2/2, not 3/3.
 //
 // The fixture is COPIED into a temp dir before each run (fs.mkdtemp) —
 // qa output is never written into the repo fixture.
@@ -287,13 +290,15 @@ function makeVariantG(dir) {
   writeFileSync(p, broken);
 }
 
-test('integration: fixture site PASSES qa-commercial --v26 (checks (17)–(20))', { timeout: 240000 }, () => {
+test('integration: fixture site PASSES qa-commercial --v26 (checks (17)/(18) + (20))', { timeout: 240000 }, () => {
   const dir = copyToTemp(fixtureDir);
   const comm = runScript('qa-commercial.mjs', dir, ['--v26']);
   assert.equal(comm.status, 0, `qa-commercial --v26 failed:\n${comm.stdout}\n${comm.stderr}`);
   assert.match(comm.stdout, /COMMERCIAL PASS/);
   assert.match(comm.stdout, /v2\.6 gates: 1\/1 passed/);
-  assert.match(comm.stdout, /v2\.5 gates: 3\/3 passed/);
+  // Fase 14 (QA_MAP §1): check (19) motion budget is DELETED — the
+  // v2.5 gates are 2/2, not 3/3.
+  assert.match(comm.stdout, /v2\.5 gates: 2\/2 passed/);
   const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
   assert.equal(commercial.schemaVersion, '2.6');
   assert.equal(commercial.v26.active, true);
@@ -301,7 +306,9 @@ test('integration: fixture site PASSES qa-commercial --v26 (checks (17)–(20))'
   assert.equal(commercial.v26.checks[0].id, 20);
   assert.equal(commercial.v26.checks[0].status, 'pass');
   assert.equal(commercial.v25.active, true);
-  assert.equal(commercial.v25.checks.length, 3);
+  // Fase 14 (QA_MAP §1): check (19) is DELETED — the v2.5 checks are
+  // (17) and (18) only.
+  assert.equal(commercial.v25.checks.length, 2);
   assert.ok(commercial.v25.checks.every((c) => c.status === 'pass'));
   const pins = commercial.v26.measurements.pins;
   assert.equal(pins.length, 1);
@@ -325,7 +332,11 @@ test('integration: variant G FAILS qa-commercial check (20) pin continuity — a
   assert.match(out, /FAIL {2}v2\.6 \(20\) pin entry\/exit continuity/);
   assert.match(out, /PASS {2}v2\.5 \(17\) scrub actually scrubs/);
   assert.match(out, /PASS {2}v2\.5 \(18\) pin actually pins/);
-  assert.match(out, /PASS {2}v2\.5 \(19\) motion budget/);
+  // Fase 14 (QA_MAP §1): check (19) motion budget is DELETED — no (19)
+  // line exists any more; the v2.5 gates are 2/2 and the v2.6 gate 0/1.
+  assert.match(out, /v2\.5 gates: 2\/2 passed/);
+  assert.match(out, /v2\.6 gates: 0\/1 passed/);
+  assert.doesNotMatch(out, /v2\.5 \(19\)/);
   const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
   assert.equal(commercial.v26.checks[0].status, 'fail');
   const pins = commercial.v26.measurements.pins;
@@ -344,7 +355,9 @@ test('integration: without --v26 the v2.6 gate is NOT_APPLICABLE (v2.5 contract)
   const comm = runScript('qa-commercial.mjs', dir, []);
   assert.equal(comm.status, 0, `qa-commercial on the v25 fixture failed:\n${comm.stdout}\n${comm.stderr}`);
   assert.match(comm.stdout, /v2\.6 gates: NOT_APPLICABLE/);
-  assert.match(comm.stdout, /v2\.5 gates: 3\/3 passed/);
+  // Fase 14 (QA_MAP §1): check (19) is DELETED — the v2.5 gates are
+  // 2/2, not 3/3.
+  assert.match(comm.stdout, /v2\.5 gates: 2\/2 passed/);
   const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
   assert.equal(commercial.schemaVersion, '2.5');
   assert.equal(commercial.v26.active, false);
