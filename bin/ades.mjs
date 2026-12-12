@@ -131,6 +131,9 @@ function readJson(path, label) {
 function printValidation(result, title) {
   console.log(`${title}: ${result.total - result.failures.length}/${result.total} checks passed`);
   for (const f of result.failures) console.log(`  FAIL  ${f.check}${f.detail ? ` — ${f.detail}` : ''}`);
+  // Fase 14: structural warnings (unknown fields, demoted prose minima)
+  // are returned by validate-contract but were silently swallowed here.
+  for (const w of result.warnings ?? []) console.log(`  WARN  ${w.check}${w.detail ? ` — ${w.detail}` : ''}`);
   return result.ok;
 }
 
