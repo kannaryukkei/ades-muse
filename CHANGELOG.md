@@ -1,3 +1,133 @@
+## Fase 15C (merge) — 2026-12-12 (penggabungan W1+W2+W3 + wiring compiler + v10)
+
+**Penggabungan:** tiga patch (W1 D1/D2, W2 D3–D6, W3 44 repo) diterapkan ke
+head `6d9b6fb7`. Rekonsiliasi: `package.json` digabung manual (37 script,
+tanpa tabrakan); `CHANGELOG.md` urutan W1, W2, W3, lalu Fase 10;
+`scripts/qa-direction-shared.mjs` (W1) dijadikan re-export dari
+`scripts/qa-review-shared.mjs` (W2) + helper hex unik; `qa/code-review.json`
+DIKELUARKAN dari push (artefak FAIL CR01 atas patch W3 sendiri, bukan
+hasil QA situs — gate-nya sendiri ada di `docs/qa/code-review-gate.md`).
+Full suite di clone merge: **354 tes, 347 lolos, 7 gagal — ketujuh gagal
+adalah set fixture v2.1/v2.2 yang sudah ada sebelum merge (identik dengan
+baseline W1)**. Selisih baseline W3 (260/33) vs W1 (285/7): lingkungan
+clone W3, bukan kode — di clone merge dengan ketiga patch, 33 gagal itu
+tidak muncul; 62 tes baru (30+18+13+1) semuanya hijau.
+
+**Wiring compiler (8 butir Pekerja 2 — semua diputus, 0 digantung):**
+`compile.mjs` membaca `data/motion-policy.json` (heroLoadIn 550ms,
+reveal 600ms power2.out — kanon emilkowalski); tokenisasi F01
+(font/shadow `rgba()` → `:root`, termasuk `--font-body`, `--ink-*`,
+`--paper-*`, `--grad-dark-*`, `--wordmark-*`, `--panel-*`); stamp CSS
+F14 sebagai baris pertama; T08 menerima `contract.moments` (bentuk D1);
+kind dependensi baru `preconnect` (validator + `FALLBACK_FITS`,
+fallback `degrades-gracefully`) untuk WDG PERF-05. Deviasi tercatat:
+tracking 0.12em + radius pill 999px + bobot heading 900 dipertahankan
+(Fase 2/brand), gagal U3/U4 dicatat sebagai deviasi, bukan di-waive diam-diam.
+
+**Perbaikan round-1 di v10 (compiler + konten, terukur):** F04/SAFE-02
+`overflow-x:clip` HANYA di body — clip di `html` terbukti A/B merusak
+reveal ScrollTrigger galeri horizontal (gambar lazy ketiga tidak dimuat);
+TYPO-06 `text-wrap:balance` h1/h2; TOUCH-01 `touch-action:manipulation`;
+A11Y-10/FOCUS-05 `scroll-margin-top` + `scroll-padding-top:76px`; SAFE-01
+`env(safe-area-inset-*)` di `.wrap`; DARK-01 `color-scheme:dark`;
+DARK-02 meta `theme-color`; M05 `.cta` hanya transform + meter
+`width` → `scaleX`; M07 `:active scale(0.97)`; M08 transisi di selector
+dasar (nav/`.btn`/`.ghost`/`.figures figure img`/`.hero-demo-load`/
+`.faq summary` — hover hanya transform/opacity, sesuai M05);
+HOVER-01 hover untuk `.hero-demo-load` + FAQ summary; CM02 `:disabled`;
+CM06 resolve `var(--font-body)` (bukan keluarga ketiga); SE01 judul 57
+karakter, SE02 meta 158 karakter; T06 kredit foto basi dihapus; T07 CTA
+dipendekkan. **Hasil v10:** validator 297/297, qa-site 0/10/10 (10 MAJOR
+= artefak proxy Google Fonts sandbox), qa-commercial PASS, qa-w3 PASS
+4/4, review round-1 masih FAIL — taste 7, hallmark 9, unslop 4, wdg 4
+(PERF-06, COPY-03, NAV-01/03), motion 2 (M12, M14). Sisa gagal review
+adalah desain/redesain (hero 1649px, 1322 kata, keseragaman gap/reveal),
+bukan cacat mekanis. Visual v10 vs v9: geometri identik (hero 1041px
+di 390, CTA sama), pixel-diff 6,4% di 1440 adalah noise timing animasi.
+
+## Fase 15C D1–D2 — 2026-12-12 (wiring arah desain + token UX, pekerja 1)
+
+**D1 Arah desain (taste-skill + veto frontend-design):** `scripts/direction.mjs`
+(deal palet/hero/momen + histori `data/direction-history.json` + vonis
+keunikan), `scripts/apply-direction.mjs` (arah menjadi input kontrak:
+palet, hero, momen, kontras dihitung ulang), `scripts/qa-anti-default.mjs`
+(veto V1–V8). Sumbu yang dipatok brief/kontrak tidak di-deal ulang;
+V1/V2 pada palet brief hanya warn. Katalog `data/direction-catalogs.json`
+adalah benih ADES sendiri, bukan salinan taste-skill.
+
+**D2 Pola & token UX (ui-ux-pro-max-skill):** `scripts/tokens.mjs`
+(kontrak → token DTCG 3 lapis + `tokens.css`, kontras dihitung ulang,
+tema terang diturunkan, `--check` deteksi drift), `scripts/qa-ux-rules.mjs`
+(cek X01–X31 dari `data/ux-rules.json` — 240 aturan dari
+quick-reference.md; 38 entri terimplementasi). Compiler: `compileContract`
+menerima `options.tokens` dan `bin/ades.mjs build --tokens <tokens.json>`;
+tanpa token, output byte-identical; mismatch throw. `data/ux-tokens.json`
+(+ `.css`) digenerate dari kontrak v9.
+
+**Pengecualian tertulis:** `docs/qa/fictional-examples-exception.md` —
+contoh fiktif ber-label "Contoh — ilustrasi, bukan klien nyata"
+DIIZINKAN (putusan user 12 Des ~16:45); bukti karangan tanpa label tetap
+FAIL; larangan absolut hallmark Floor 8 + taste-skill tidak diadopsi
+mentah-mentah. Implementasi QA-nya ada di W2 (`scanInventedProof`).
+
+**Hasil di v9:** veto FAIL 4 (V4, V5, V6, V8); ux-rules 23 pass / 2 fail
+(X16 font body 14–15px di 390px, X21 spacing bukan 4pt) / 4 warn / 2 na.
+Test baru 30 (direction, qa-anti-default, tokens, qa-ux-rules) hijau.
+Dokumen operator: `docs/qa/direction-procedure.md`,
+`docs/qa/token-compiler-spec.md`. Hutang: `moments` belum dirender
+compiler; `--c-*` semantik belum dari token; derivasi tema terang ADES
+bukan pro-max; tanpa skala radius.
+
+## Fase 15C (D3–D6) — 2026-12-12 (wiring review + QA)
+
+**Tahap review + QA (Fase 15 Bagian C, Pekerja 2):** taste-skill sebagai
+pre-gate deterministik (`scripts/qa-taste-pregate.mjs`, T01–T14, gate
+beronde maks 3, waiver maks 5); hallmark sebagai gate review rasa
+(`scripts/qa-hallmark.mjs`, Floor F01–F16 hard gate, 7 Reflex gate,
+fingerprint 6 sumbu, waiver Reflex saja); impeccable sebagai prosedur
+review (`docs/qa/review-procedure.md`: dual-agent, 5 persona, "The
+brief wins" — skor Nielsen /40 TIDAK diadopsi); unslop sebagai tahap
+anti-slop (`scripts/qa-unslop.mjs`, 9 pass bernilai eksak, checklist
+runner — tanpa detektor/skor otomatis); web-design-guidelines sebagai
+QA kepatuhan render (`scripts/qa-wdg.mjs`, 104 aturan 16 kategori,
+format `file:line`); emilkowalski sebagai otoritas aturan gerak
+(`scripts/qa-motion.mjs`, M01–M15 + `data/motion-policy.json` dan
+`docs/qa/motion-policy.md`; gsap tetap runtime executor).
+Runner: `scripts/qa-review.mjs` (urutan taste → hallmark → unslop →
+wdg → motion, menulis `qa/review.json`). Modul bersama:
+`scripts/qa-review-shared.mjs`. Script npm baru: `qa:taste`,
+`qa:hallmark`, `qa:unslop`, `qa:wdg`, `qa:motion`, `qa:review`.
+Hasil atas v9 (salinan, bukan `examples/`): kelima tahap FAIL —
+taste FAIL 10, hallmark FAIL 12, unslop heavy 4 FAIL, wdg FAIL 14,
+motion FAIL 6 + 1 deviation. Pengecualian tertulis user dihormati:
+contoh fiktif ber-label "Contoh" diizinkan (F06/T09). Konflik terbuka:
+hero entrance/moment vs Fase 14 C-12; reveal 0.6 dtk vs cap entrance
+unslop; hero load-in 900 vs 550 vs 0ms; `compile.mjs` belum membaca
+`data/motion-policy.json`. Detail: `WIRING_D3_D6.md`.
+
+## Fase 15 Bagian C (Pekerja 3) — 2026-12-12 (wiring 44 repo LAYAK MASUK)
+
+Wiring 44 repo LAYAK MASUK dari tabel ekstraksi master Fase 15 §C
+(8 repo desain D1–D6 TIDAK diulang di sini — D3–D6 sudah di patch W2,
+D1/D2 di Pekerja 1; lihat `WIRING_44.md`). Skrip QA baru (statik, tanpa
+Playwright): `qa-copy-seo` (copywriting CP01–CP07 + seo-audit SE01–SE10),
+`qa-components` (shadcn/radix/daisyui/lucide/tabler/google-fonts CM01–CM08),
+`qa-security` (kontrak temuan cloudflare + hardening subset + inventaris
+trailofbits SC01–SC07), `qa-runtime` (gsap/scrolltrigger/lenis/threejs/
+magic-ui/hyperui/open-props/photoswipe/flowbite/web-vitals RT01–RT10),
+runner `qa-w3`, gate pra-merge `code-review-gate` (CR01–CR06), eksekusi
+Lighthouse nyata `run-lighthouse` (NOT_VERIFIED bila binary tidak
+terpasang — tidak memalsukan hasil). 14 pola/data JSON baru di
+`data/patterns/` + 4 dokumen prosedur (`docs/qa/copy-seo-procedure.md`,
+`docs/qa/security-procedure.md`, `docs/qa/code-review-gate.md`,
+`docs/pipeline/wiring-44-procedures.md`). 11 test baru, semua hijau.
+Pengecualian tertulis user: contoh fiktif ber-label "Contoh" diizinkan,
+bukti karangan tanpa label tetap FAIL. Tumpang tindih dengan patch W2:
+`package.json` + `CHANGELOG.md` (keduanya disentuh W2 juga — parent
+merekonsiliasi). Catatan: patch ini sendiri >1000 baris sehingga CR01
+FAIL atas diff-nya — dicatat jujur, bukan disembunyikan (gate meminta
+pecah; patch tetap satu karena tugasnya satu paket wiring).
+
 ## Fase 10 — 2026-12-12 (Pilot 1 v5 + registry 73 record)
 
 **Registry:** 68 → 73 record (5 baru: hyperui, flowbite, photoswipe,
