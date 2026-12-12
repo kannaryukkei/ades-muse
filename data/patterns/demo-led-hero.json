@@ -1,0 +1,20 @@
+{
+  "name": "demo-led-hero",
+  "what": "Hero led by a LIVE product demo, not a screenshot: a facade poster (the real product screenshot as a real <img>, eager, with dimensions) + a 44px \"open live demo\" button that swaps the poster for the live site in an iframe (sandboxed, lazy) + an always-visible fallback link to open it in a new tab. Click-to-load, not auto-load: the heavy demo does not slow the first paint.",
+  "whenToUse": "When the product IS a website and the strongest proof is using it, not describing it. The demo must be live and reachable; the poster must be the real product, not a mockup.",
+  "whenNotToUse": "Do not use when the demo is slow, gated, or down (a dead demo in the hero is worse than no demo); do not auto-load a heavy iframe on first paint; do not fake a demo with a static image and no way to open the real thing.",
+  "prevents": "Stock-photo heroes (Fase 13: the laptop photo said nothing about the product) and the Fase 14 audit finding that hero.framing was declared but never rendered — the demo here is declared AND measured.",
+  "sourceSite": "Pilot 1 v9 (ADES landing page) — Hero (demo-led framing)",
+  "sourceUrl": "https://kannaryukkei.github.io/ades-muse/examples/ades-landing-page/ (live after Fase 14 push; local build in repo examples/ades-landing-page/)",
+  "measurements": {
+    "facadeImg": "assets/roda-pagi-desktop.png 1440x900, fetchpriority high",
+    "demoButtonMinHeightPx": 44,
+    "iframeAfterClick": true,
+    "status": "VERIFIED — Rendered in Pilot 1 v9 (editorial-ledger), 12 Des 2026 — Playwright/Chromium, build structural 96/96 + validator 259/259, qa-site 0 CRITICAL / 10 MAJOR (Google Fonts tunnel only) / 10 MINOR, qa-commercial 4/4; screenshots workspace/ades-phase14/proof/v9-1440-hero.png, v9-1440-full.png, v9-390-hero.png (binary upload to data/patterns/renders/ pending, user-side)",
+    "verifiedViewport": "1440 + 390 widths, Playwright/Chromium 12 Des 2026"
+  },
+  "renders": {
+    "1440": "workspace/ades-phase14/proof/v9-1440-full.png — captured 12 Des 2026 (Playwright/Chromium, smoke build); binary upload to data/patterns/renders/ pending",
+    "390": "workspace/ades-phase14/proof/v9-390-hero.png — captured 12 Des 2026 (Playwright/Chromium, smoke build); binary upload to data/patterns/renders/ pending"
+  }
+}
