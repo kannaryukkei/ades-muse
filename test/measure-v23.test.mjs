@@ -5,7 +5,15 @@
  * extra deps), plus integration tests that run the extended qa-site.mjs
  * and qa-commercial.mjs against a small fixture site built to PASS the
  * v2.3 gates, and against a BROKEN variant of it (marquee + kickers +
- * stateful widget removed, hover rules cut to 3) that must FAIL them.
+ * stateful widget removed, hover rules cut to 3).
+ *
+ * Fase 14 (QA_MAP §1): the v2.3 render checks (7)–(12) are DELETED and
+ * the qa-site v2.3 gates are DEMOTED to diagnostics — so the BROKEN
+ * variant now PASSES both scripts, and the tests below assert the new
+ * behaviour: the diagnostics still record the degraded measurements
+ * (:hover 3, no persistent motion, no stateful widget, no kickers)
+ * without failing the build. The v2.3 measurements are still collected
+ * (same helpers, same qa.json shape); only the verdict is gone.
  *
  * The fixture is COPIED into a temp dir before each run (fs.mkdtemp) —
  * qa output is never written into the repo fixture. The Roda Pagi
@@ -184,7 +192,9 @@ test('integration: fixture site PASSES both scripts with --v23', { timeout: 1800
   const dir = copyToTemp(fixtureDir);
   const site = runScript('qa-site.mjs', dir, ['--v23']);
   assert.equal(site.status, 0, `qa-site --v23 failed:\n${site.stdout}\n${site.stderr}`);
-  assert.match(site.stdout, /v2\.3 gates: ACTIVE/);
+  // Fase 14 (QA_MAP §1): the v2.3 gates are diagnostics now, not gates —
+  // the line says "measurements", not "gates: ACTIVE".
+  assert.match(site.stdout, /v2\.3 measurements \(diagnostics, Fase 14 — no findings\): ACTIVE/);
   assert.match(site.stdout, /QA PASS/);
   const qa = JSON.parse(readFileSync(join(dir, 'qa', 'qa.json'), 'utf8'));
   assert.equal(qa.v23.active, true);
@@ -200,36 +210,56 @@ test('integration: fixture site PASSES both scripts with --v23', { timeout: 1800
   const comm = runScript('qa-commercial.mjs', dir, ['--v23']);
   assert.equal(comm.status, 0, `qa-commercial --v23 failed:\n${comm.stdout}\n${comm.stderr}`);
   assert.match(comm.stdout, /COMMERCIAL PASS/);
-  assert.match(comm.stdout, /v2\.3 gates: 6\/6 passed/);
+  // Fase 14 (QA_MAP §1): the v2.3 render checks (7)–(12) are REMOVED —
+  // there is no "v2.3 gates: 6/6 passed" line any more.
+  assert.match(comm.stdout, /v2\.3 gates: REMOVED per QA_MAP §1 — no v2\.3 render gates remain/);
   const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
   assert.equal(commercial.schemaVersion, '2.3');
   assert.equal(commercial.v23.active, true);
-  assert.equal(commercial.v23.checks.length, 6);
-  assert.ok(commercial.v23.checks.every((c) => c.status === 'pass'));
+  // The v23 object remains as an empty shell for report compatibility.
+  assert.equal(commercial.v23.checks.length, 0);
+  // Only the KEEP universal checks remain (1 evidence, 4 primary CTA,
+  // 5 hero visual — check 7 hero asset does not run: the v23 fixture
+  // contract declares no hero.visualAssetPath).
+  assert.equal(commercial.checks.length, 3);
+  assert.ok(commercial.checks.every((c) => c.ok === true));
 });
 
-test('integration: BROKEN variant FAILS both scripts with the expected lines', { timeout: 180000 }, () => {
+// Fase 14 (QA_MAP §1): the pieces this variant removes — marquee
+// handoff, kickers, stateful widget, :hover rules, FAQ items — were all
+// form gates (v2.3 render checks (11)/(12) and the qa-site v2.3 gates:
+// min :hover, persistent motion, stateful widget, kicker, empty-field,
+// component density). All of them are DELETED or DEMOTED to diagnostics,
+// so the variant now PASSES both scripts. What the test asserts instead:
+// the diagnostics still record the degraded measurements (so the
+// information is not lost), and no finding is raised for them.
+test('integration: BROKEN variant now PASSES both scripts — its defects were form gates (QA_MAP §1)', { timeout: 180000 }, () => {
   const dir = copyToTemp(fixtureDir);
   makeBrokenVariant(dir);
   const site = runScript('qa-site.mjs', dir, ['--v23']);
   const siteOut = `${site.stdout}\n${site.stderr}`;
-  assert.notEqual(site.status, 0, 'broken variant unexpectedly passed qa-site');
-  assert.match(siteOut, /v2\.3 micro-interaction: 3 :hover rules < min 10/);
-  assert.match(siteOut, /no persistent-motion element/);
-  assert.match(siteOut, /no stateful widget/);
-  assert.match(siteOut, /has no kicker — FAIL, not a probe gap/);
-  // Removing the FAQ items empties the FAQ section (its .faq div has
-  // zero height, so it is not a visible child) — the section then fails
-  // both the empty-field and the component-density gates.
-  assert.match(siteOut, /section "Pertanyaan Umum" empty-field ratio 0\.58 > max 0\.5/);
-  assert.match(siteOut, /has only 2 distinct component kind\(s\) < min 3/);
+  assert.equal(site.status, 0, `broken variant unexpectedly failed qa-site:\n${siteOut}`);
+  assert.match(siteOut, /QA PASS/);
+  const qa = JSON.parse(readFileSync(join(dir, 'qa', 'qa.json'), 'utf8'));
+  assert.equal(qa.findings.length, 0, JSON.stringify(qa.findings, null, 2));
+  // The diagnostics still measure the degradation — hover cut to 3,
+  // marquee gone (no persistent motion), option-grid + accordion gone
+  // (no stateful widget), every kicker removed.
+  assert.equal(qa.v23.cssCounts.hover, 3);
+  assert.equal(qa.v23.persistentMotion, false);
+  assert.equal(qa.v23.statefulWidget, null);
+  assert.ok(qa.v23.sections.every((s) => !s.kicker), 'every section lost its kicker');
 
   const comm = runScript('qa-commercial.mjs', dir, ['--v23']);
   const commOut = `${comm.stdout}\n${comm.stderr}`;
-  assert.notEqual(comm.status, 0, 'broken variant unexpectedly passed qa-commercial');
-  assert.match(commOut, /FAIL {2}v2\.3 \(11\) handoff/);
-  assert.match(commOut, /FAIL {2}v2\.3 \(12\) proof/);
-  assert.match(commOut, /FAQ items 0 < faqMin 4/);
+  assert.equal(comm.status, 0, `broken variant unexpectedly failed qa-commercial:\n${commOut}`);
+  assert.match(commOut, /COMMERCIAL PASS/);
+  assert.match(commOut, /v2\.3 gates: REMOVED per QA_MAP §1 — no v2\.3 render gates remain/);
+  // The universal KEEP checks (1/4/5) still pass: evidence, CTA and
+  // visual are untouched by the variant.
+  const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
+  assert.equal(commercial.checks.length, 3);
+  assert.ok(commercial.checks.every((c) => c.ok === true));
 });
 
 test('integration: without --v23 the v2.3 gates are NOT_APPLICABLE (Roda Pagi, v2.2 contract)', { timeout: 180000 }, () => {
