@@ -1,0 +1,78 @@
+{
+  "tool": "components",
+  "title": "qa-components (shadcn/radix/daisyui/lucide/tabler/google-fonts)",
+  "verdict": "PASS",
+  "counts": {
+    "pass": 7,
+    "fail": 0,
+    "warn": 1,
+    "manual": 0,
+    "na": 1
+  },
+  "checks": [
+    {
+      "id": "CM01",
+      "source": "shadcn-ui+daisyui",
+      "status": "pass",
+      "detail": "tidak ada penanda sistem komponen pihak ketiga (komponen native ADES)",
+      "evidence": null
+    },
+    {
+      "id": "CM02",
+      "source": "shadcn-ui",
+      "status": "pass",
+      "detail": "CSS punya :focus-visible dan :disabled",
+      "evidence": null
+    },
+    {
+      "id": "CM03",
+      "source": "lucide",
+      "status": "pass",
+      "detail": "tidak ada emoji di teks halaman",
+      "evidence": null
+    },
+    {
+      "id": "CM04",
+      "source": "lucide",
+      "status": "na",
+      "detail": "tidak ada <svg> inline",
+      "evidence": null
+    },
+    {
+      "id": "CM05",
+      "source": "lucide+tabler-icons",
+      "status": "pass",
+      "detail": "set ikon: Lucide",
+      "evidence": null
+    },
+    {
+      "id": "CM06",
+      "source": "google-fonts",
+      "status": "pass",
+      "detail": "2 keluarga font (Space Grotesk, Inter) — dalam batas 2",
+      "evidence": null
+    },
+    {
+      "id": "CM06b",
+      "source": "google-fonts",
+      "status": "pass",
+      "detail": "variable font dipakai (satu file, rentang wght) atau bobot via variabel",
+      "evidence": null
+    },
+    {
+      "id": "CM07",
+      "source": "radix-primitives",
+      "status": "pass",
+      "detail": "accordion state terbaca; tidak ada radio group",
+      "evidence": null
+    },
+    {
+      "id": "CM08",
+      "source": "shadcn-ui",
+      "status": "warn",
+      "detail": "23 nilai hex mentah di CSS — komponen shadcn memakai token semantik (primary/secondary/muted/…) bukan hex mentah",
+      "evidence": null
+    }
+  ],
+  "generatedAt": "2026-12-12T11:16:21.166Z"
+}
