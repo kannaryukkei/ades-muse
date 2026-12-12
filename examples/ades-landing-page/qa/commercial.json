@@ -31,24 +31,24 @@
       "detail": "57 words"
     },
     {
-      "name": "section \"rules-grid\" word count 130 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "130 words"
-    },
-    {
       "name": "section \"process\" word count 83 <= maxWordsPerSection 160",
       "ok": true,
       "detail": "83 words"
     },
     {
-      "name": "section \"services-cards\" word count 76 <= maxWordsPerSection 160",
+      "name": "section \"rules-grid\" word count 130 <= maxWordsPerSection 160",
       "ok": true,
-      "detail": "76 words"
+      "detail": "130 words"
     },
     {
       "name": "section \"references\" word count 151 <= maxWordsPerSection 160",
       "ok": true,
       "detail": "151 words"
+    },
+    {
+      "name": "section \"services-cards\" word count 76 <= maxWordsPerSection 160",
+      "ok": true,
+      "detail": "76 words"
     },
     {
       "name": "section \"webgl\" word count 25 <= maxWordsPerSection 160",
@@ -143,12 +143,12 @@
     {
       "name": "v2.4 (16) photo-type/dominance: non-humanMoment hero is not photo-dominant",
       "ok": true,
-      "detail": "photoType other; photo area 0.34 of the hero (must be < 0.5)"
+      "detail": "photoType other; photo area 0.35 of the hero (must be < 0.5)"
     },
     {
       "name": "v2.5 (17) scrub actually scrubs: a scrubbed element moves between two scroll positions",
       "ok": true,
-      "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -17.7366) -> matrix(1.06, 0, 0, 1.06, 0, 17.7366); opacity 1 -> 1"
+      "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -10.26) -> matrix(1.06, 0, 0, 1.06, 0, 10.26); opacity 1 -> 1"
     },
     {
       "name": "v2.5 (19) motion budget: pinned / WebGL / horizontal counts fit the declared caps",
@@ -226,7 +226,7 @@
         "id": 16,
         "name": "photo-type/dominance: non-humanMoment hero is not photo-dominant",
         "status": "pass",
-        "detail": "photoType other; photo area 0.34 of the hero (must be < 0.5)"
+        "detail": "photoType other; photo area 0.35 of the hero (must be < 0.5)"
       }
     ],
     "measurements": {
@@ -245,11 +245,11 @@
           "tag": "h1",
           "cls": "",
           "text": "Satu halaman.\n        Lolos QA",
-          "fontSizePx": 44,
+          "fontSizePx": 56,
           "fontWeight": 900,
           "bgSaturation": 0,
           "bgLightness": 0,
-          "areaFrac": 0.063,
+          "areaFrac": 0.083,
           "ancestorLoud": false
         }
       ],
@@ -313,7 +313,7 @@
       ],
       "signalHex": "#7FB069",
       "signalCap": 6,
-      "photoAreaFrac": 0.34,
+      "photoAreaFrac": 0.35,
       "photoType": "other"
     }
   },
@@ -325,7 +325,7 @@
         "id": 17,
         "name": "scrub actually scrubs: a scrubbed element moves between two scroll positions",
         "status": "pass",
-        "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -17.7366) -> matrix(1.06, 0, 0, 1.06, 0, 17.7366); opacity 1 -> 1"
+        "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -10.26) -> matrix(1.06, 0, 0, 1.06, 0, 10.26); opacity 1 -> 1"
       },
       {
         "id": 18,
@@ -345,11 +345,11 @@
         "patternDeclared": true,
         "present": true,
         "before": {
-          "transform": "matrix(1.06, 0, 0, 1.06, 0, -17.7366)",
+          "transform": "matrix(1.06, 0, 0, 1.06, 0, -10.26)",
           "opacity": "1"
         },
         "after": {
-          "transform": "matrix(1.06, 0, 0, 1.06, 0, 17.7366)",
+          "transform": "matrix(1.06, 0, 0, 1.06, 0, 10.26)",
           "opacity": "1"
         },
         "changed": true
@@ -370,7 +370,7 @@
           "maxHorizontalSections": 0
         }
       },
-      "maxScroll": 8862,
+      "maxScroll": 9270,
       "scrollError": null
     }
   },
