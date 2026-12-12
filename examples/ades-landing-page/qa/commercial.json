@@ -73,7 +73,7 @@
         {
           "tag": "button",
           "cls": "hero-demo-load",
-          "text": "Roda Pagi — live, bisa di-scro",
+          "text": "Roda Pagi live, bisa di-scroll",
           "via": "bg",
           "inHero": true,
           "signal": true,
@@ -145,7 +145,7 @@
           "maxHorizontalSections": 0
         }
       },
-      "maxScroll": 8106,
+      "maxScroll": 8083,
       "scrollError": null
     }
   },
