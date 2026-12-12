@@ -1,0 +1,223 @@
+{
+  "$schema": "ades-dtcg",
+  "version": 1,
+  "source": {
+    "contract": "ADES — landing page ADES (Pilot 1 dogfooding) v8, Visual Contract v2.7",
+    "generator": "scripts/tokens.mjs (Fase 15C D2)",
+    "upstream": "ui-ux-pro-max-skill design_system.py: arsitektur 3 lapis + DTCG + kontras dihitung (MIT, v2.15.0, 24355cfc)",
+    "lightThemeDerivation": "ADES: remap peran pada primitif yang sama (background = token paling terang, text = token paling gelap). BUKAN _derive_light_palette pro-max — algoritma persisnya tidak diekstrak audit; bila pro-max diverifikasi, ganti derivasi ini dan catat.",
+    "radius": "TIDAK ADA: tidak ada kontrak yang mendeklarasikan radius — script ini tidak mengarang skala radius."
+  },
+  "color": {
+    "primitive": {
+      "ink": {
+        "$value": "#1A1512",
+        "$type": "color",
+        "$description": "Brand field — warm near-black the visitor remembers; hero scrim, dark bands, footer. Warm charcoal, not black, not Roda Pagi slate."
+      },
+      "slate": {
+        "$value": "#2A211A",
+        "$type": "color",
+        "$description": "Secondary dark field — hours band, form side column."
+      },
+      "paper": {
+        "$value": "#F7F2E8",
+        "$type": "color",
+        "$description": "Warm paper field — services and form bands; text on dark fields."
+      },
+      "orange": {
+        "$value": "#F4600C",
+        "$type": "color",
+        "$description": "Signal-orange action accent — CTA + submit background (ink text on it), H1 second line. Orange = the proof signal. Never paper text on orange; never orange as small text on paper."
+      },
+      "steel": {
+        "$value": "#6B5D4F",
+        "$type": "color",
+        "$description": "Secondary text on paper only (notes, captions). Never on ink."
+      },
+      "white": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "Light field — booking form and field backgrounds; ink text on white. Also the H1 lead line text on ink."
+      }
+    },
+    "semantic": {
+      "brand": {
+        "$value": "{color.primitive.ink}",
+        "$type": "color"
+      },
+      "signal": {
+        "$value": "{color.primitive.orange}",
+        "$type": "color"
+      },
+      "background": {
+        "$value": "{color.primitive.paper}",
+        "$type": "color"
+      },
+      "surface": {
+        "$value": "{color.primitive.slate}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.primitive.ink}",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "{color.primitive.steel}",
+        "$type": "color"
+      },
+      "on-signal": {
+        "$value": "{color.primitive.ink}",
+        "$type": "color"
+      },
+      "on-dark": {
+        "$value": "{color.primitive.white}",
+        "$type": "color"
+      },
+      "field": {
+        "$value": "{color.primitive.white}",
+        "$type": "color"
+      }
+    },
+    "component": {
+      "button-primary-bg": {
+        "$value": "{color.semantic.signal}",
+        "$type": "color"
+      },
+      "button-primary-text": {
+        "$value": "{color.semantic.on-signal}",
+        "$type": "color"
+      },
+      "button-secondary-bg": {
+        "$value": "{color.semantic.background}",
+        "$type": "color"
+      },
+      "button-secondary-text": {
+        "$value": "{color.semantic.text}",
+        "$type": "color"
+      },
+      "link": {
+        "$value": "{color.semantic.signal}",
+        "$type": "color"
+      },
+      "heading": {
+        "$value": "{color.semantic.text}",
+        "$type": "color"
+      },
+      "body-text": {
+        "$value": "{color.semantic.text}",
+        "$type": "color"
+      },
+      "caption": {
+        "$value": "{color.semantic.muted}",
+        "$type": "color"
+      },
+      "header": {
+        "$value": "{color.semantic.brand}",
+        "$type": "color"
+      },
+      "hero": {
+        "$value": "{color.semantic.brand}",
+        "$type": "color"
+      },
+      "card": {
+        "$value": "{color.semantic.surface}",
+        "$type": "color"
+      },
+      "input": {
+        "$value": "{color.semantic.field}",
+        "$type": "color"
+      },
+      "focus-ring": {
+        "$value": "{color.semantic.text}",
+        "$type": "color"
+      }
+    },
+    "light": {
+      "background": {
+        "$value": "{color.primitive.white}",
+        "$type": "color"
+      },
+      "surface": {
+        "$value": "{color.primitive.paper}",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.primitive.ink}",
+        "$type": "color"
+      },
+      "muted": {
+        "$value": "{color.primitive.steel}",
+        "$type": "color"
+      },
+      "signal": {
+        "$value": "{color.primitive.orange}",
+        "$type": "color"
+      },
+      "brand": {
+        "$value": "{color.primitive.ink}",
+        "$type": "color"
+      },
+      "on-signal": {
+        "$value": "{color.primitive.ink}",
+        "$type": "color"
+      }
+    }
+  },
+  "font": {
+    "display": {
+      "$value": "Space Grotesk",
+      "$type": "fontFamily"
+    },
+    "text": {
+      "$value": "Inter",
+      "$type": "fontFamily"
+    },
+    "basePx": {
+      "$value": "17px",
+      "$type": "dimension"
+    },
+    "h1": {
+      "$value": "clamp(2rem, 9vw, 3.5rem)",
+      "$type": "dimension"
+    },
+    "h2": {
+      "$value": "clamp(1.5rem, 6vw, 2.5rem)",
+      "$type": "dimension"
+    },
+    "bodyMinPx": {
+      "$value": "17px",
+      "$type": "dimension"
+    },
+    "labelMinPx": {
+      "$value": "12px",
+      "$type": "dimension"
+    },
+    "labelLetterSpacingEm": {
+      "$value": "0.12",
+      "$type": "number"
+    }
+  },
+  "spacing": {
+    "base": {
+      "$value": "4",
+      "$type": "dimension"
+    },
+    "scale": {
+      "$value": [
+        "4px",
+        "8px",
+        "16px",
+        "24px",
+        "32px",
+        "48px",
+        "64px"
+      ],
+      "$type": "dimension"
+    },
+    "gutter": {
+      "$value": "20px",
+      "$type": "dimension"
+    }
+  }
+}
