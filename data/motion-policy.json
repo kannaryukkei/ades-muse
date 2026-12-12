@@ -1,0 +1,120 @@
+{
+  "$schema": "ades-motion-policy",
+  "choreography": {
+    "exitTogetherAndShorter": true,
+    "oneEntrancePerContainer": true,
+    "uiProductTotalMsMax": 300
+  },
+  "durationsMs": {
+    "dropdown": [
+      150,
+      250
+    ],
+    "heroMarketingEntrance": [
+      500,
+      600
+    ],
+    "modalDrawer": [
+      200,
+      500
+    ],
+    "press": [
+      100,
+      160
+    ],
+    "staggerHeroMarketing": [
+      100,
+      150
+    ],
+    "staggerUi": [
+      30,
+      80
+    ],
+    "tooltip": [
+      125,
+      200
+    ],
+    "uiMax": 300
+  },
+  "easings": {
+    "easeDrawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+    "easeInOut": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "easeOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "resolution": "One easing PER ROLE, not one global easing (ADES decision, see docs/qa/motion-policy.md): easeOut for entrances, easeInOut for movement, easeDrawer for drawers, unslop easing for hover/micro-interactions. Never ease-in on UI.",
+    "unslopEasing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  "frequencyGate": {
+    "rule": ">=100 uses/day: no animation at all",
+    "thresholdPerDay": 100
+  },
+  "gesture": {
+    "dismissThresholdPct": [
+      40,
+      50
+    ],
+    "dismissVelocityMin": 0.11,
+    "releasePhase": "spring with velocity",
+    "rubberBand": true,
+    "trackPhase": "1:1, no easing"
+  },
+  "gsapTokens": {
+    "heroLoadInEase": "power3.out",
+    "heroLoadInMs": 550,
+    "lenis": {
+      "lagSmoothing": 0
+    },
+    "reveal": {
+      "durationMs": 600,
+      "ease": "power2.out",
+      "once": true,
+      "start": "top 88%",
+      "y": 24
+    }
+  },
+  "layoutShift": {
+    "fallbackFontSizeAdjust": true,
+    "fontPreload": true,
+    "imgDimensions": true,
+    "skeleton": true
+  },
+  "mobile": {
+    "heroHeight": "100svh",
+    "hoverGate": "@media (hover: hover) and (pointer: fine)",
+    "inputFontMinPx": 16,
+    "shellHeight": "100dvh",
+    "touchAction": "manipulation"
+  },
+  "openConflicts": [],
+  "properties": [
+    "transform",
+    "opacity",
+    "clip-path",
+    "height"
+  ],
+  "reducedMotion": "softer variant (opacity-only), not zero; zero-motion is a recorded deviation, not a fail",
+  "scale": {
+    "enterFrom": [
+      0.9,
+      0.97
+    ],
+    "never": "scale(0)",
+    "pressFeedback": 0.97
+  },
+  "source": {
+    "note": "Aturan gerak ADES dari skill motion emilkowalski; token kanonis gsap dari compile.mjs (Fase 2). Sejak merge Fase 15C, compile.mjs MEMBACA file ini di module load dan memakai nilai kanonisnya (heroLoadInMs, heroLoadInEase, reveal) — file ini sumber kebenaran yang dieksekusi, bukan hanya didokumentasikan. File hilang/rusak = build gagal keras.",
+    "repo": "emilkowalski/emilkowalski-skills",
+    "runtime": "gsap (executor, unchanged)",
+    "skill": "motion"
+  },
+  "version": 1,
+  "resolutions": {
+    "reveal-vs-unslop-cap": "DIPUTUS merge Fase 15C: allowance marketing emilkowalski (0.5-0.6s) menang untuk entrance hero/marketing dan scroll reveal; cap unslop 300-500ms berlaku untuk entrance UI. M04 tetap WARN bila entrance UI melewati cap.",
+    "hero-load-in": "DIPUTUS merge Fase 15C: disamakan di 550ms — kontrak v10 heroLoadInMs 550 + motion.heroIntro (0.55s, power3.out); compiler memakai kanon file ini sebagai default.",
+    "compiler-reads-policy": "DIKERJAKAN merge Fase 15C: compile.mjs membaca file ini di module load; hilang/rusak = build gagal keras (throw).",
+    "reduced-motion-zero": "DIPUTUS merge Fase 15C: ADES mempertahankan nol gerak saat prefers-reduced-motion (M13 deviation, bukan FAIL) — pilihan paling aman untuk gangguan vestibular.",
+    "tracking-0.12em-vs-U3": "DIPUTUS merge Fase 15C: ADES mempertahankan tracking 0.12em untuk label/eyebrow uppercase (keputusan brand Fase 2); U3-tracking FAIL dicatat sebagai penyimpangan disengaja di laporan review.",
+    "pill-radius-999-vs-U4": "DIPUTUS merge Fase 15C: ADES mempertahankan pill 999px untuk tombol (house style); U4-radius FAIL dicatat sebagai penyimpangan disengaja di laporan review.",
+    "F01-F14-compiler": "DIKERJAKAN merge Fase 15C: compile.mjs menokenisasi font + semua warna literal ke :root dan meng-emit stamp CSS baris pertama.",
+    "T08-vs-C12": "DIPUTUS merge Fase 15C: v10 mendeklarasikan motion.heroIntro + dealt moment D1; T08 menerima bentuk contract.moments selain motion.moment."
+  }
+}
