@@ -1,227 +1,228 @@
 {
-  "_meta": "Brief v7 — Fase 12 (di-build 12 Des 2026; loop iterasi 2 ronde x 2 varian). Perubahan dari v6: scaffold \"monument\" (pemenang loop, seri skor 1-1 vs proof-first) — wordmark ADES kembali sebagai hero, tanpa pin-scale; H1 teks tetap di DOM (visually-hidden). Fakta hanya dari brief v6 + keputusan loop; tidak ada yang dikarang.",
-  "business": {
-    "address": "Online — seluruh Indonesia",
-    "city": "Online",
-    "kind": "Jasa pembuatan landing page",
-    "name": "ADES",
-    "shortName": "ADES"
-  },
-  "content": {
-    "faq": [
-      {
-        "a": "ADES adalah sistem pembuat landing page satu halaman: brief kamu diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 — pemeriksaan otomatis atas harga, fakta, dan link — sebelum diserahkan.",
-        "q": "Apa itu ADES?"
-      },
-      {
-        "a": "Paket starter Rp1.500.000 untuk satu landing page. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.",
-        "q": "Berapa harganya?"
-      },
-      {
-        "a": "Chat WhatsApp ke +62 812-4602-7946. Ceritakan bisnismu, lalu brief diubah jadi kontrak desain yang kamu setujui dulu sebelum di-build.",
-        "q": "Bagaimana cara memesan?"
-      },
-      {
-        "a": "Konsultasi 24 jam via WhatsApp. Layanan ini online — brief, revisi, dan serah terima lewat chat.",
-        "q": "Kapan bisa konsultasi?"
-      },
-      {
-        "a": "Tidak ada garansi uang kembali. Yang ada: konsultasi gratis 24 jam, kontrak disetujui dulu baru di-build, dan 2 revisi termasuk — risikonya dibalik lewat proses, bukan janji uang kembali.",
-        "q": "Apakah ada garansi uang kembali?"
-      }
-    ],
-    "galleryIntro": "Roda Pagi dibangun dengan ADES, live di GitHub Pages.",
-    "h1Lines": [
-      "Satu halaman.",
-      "Lolos QA."
-    ],
-    "headlines": {
-      "Bukti Angka": "Angka yang bisa dicek.",
-      "Cara Kerja": "Cara kerja: tiga langkah, situs beres.",
-      "Contoh Nyata": "Buktinya, bukan janjinya.",
-      "Dibangun Dengan": "Empat belas pemain.",
-      "FAQ": "Yang perlu kamu tahu.",
-      "Jam & Lokasi": "Konsultasi 24 jam, setiap hari.",
-      "Kenapa ADES": "Kenapa ADES, bukan template?",
-      "Layanan & Harga": "Harga jelas sebelum mulai.",
-      "Siap Pesan?": "Siap pesan paket starter?"
-    },
-    "heroFacts": [
-      "Paket starter <b>Rp1.500.000</b>",
-      "Lolos <b>QA gate v2.7</b> sebelum live",
-      "Konsultasi <b>24 jam</b> via WhatsApp"
-    ],
-    "heroSub": "Halaman ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.",
-    "primaryCtaLabel": "Pesan paket starter",
-    "secondaryCtaLabel": "Lihat contoh Roda Pagi",
-    "steps": [
-      {
-        "body": "Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman. Semua fakta dicatat apa adanya — tidak ada yang dikarang.",
-        "title": "Ceritakan bisnismu"
-      },
-      {
-        "body": "Brief diubah jadi kontrak desain yang kamu setujui dulu — harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.",
-        "title": "Setujui kontraknya"
-      },
-      {
-        "body": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deploy. Bukti QA diserahkan bersama halamannya.",
-        "title": "Build, QA, lalu live"
-      }
-    ]
-  },
-  "direction": {
-    "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. v6 (Fase 11): bukti angka tepat di bawah hero (S1) — risikonya strip angka terasa seperti pamer; mitigasi: tiap angka ber-atribusi (M5) dan hanya 4 angka.",
-    "feeling": "Tegas, jujur, bisa dicek — bukti angka langsung setelah hero, tenang setelahnya.",
-    "hardestConstraint": "Menjual ADES tanpa mengarang bukti apa pun: tidak ada testimoni, tidak ada daftar klien, tidak ada klaim tier business, tidak ada garansi uang kembali — hanya Roda Pagi (contoh internal), angka paket starter yang sudah final, dan angka QA build v5 yang sudah diukur. Plus: hero mobile 390px harus memuat CTA di dalam viewport pertama; adegan 3D harus punya fallback statis bila WebGL mati; scroll tidak boleh ditahan pin.",
-    "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari brief yang sama seperti yang didapat klien. Bukti angka tepat di bawah hero, tiap alasan membawa stat yang bisa diaudit, dan penutup mengulang prosesnya.",
-    "mustNotDo": "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar atau testimoni; jangan mengarang alamat, jam kerja, testimoni, garansi uang kembali, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946). Jangan memakai foto hero sebagai foto ADES — foto ilustrasi berlisensi, harus dicaption jujur.",
-    "primaryAction": "Chat WhatsApp +62 812-4602-7946 untuk memesan paket starter — konsultasi 24 jam.",
-    "signatureElement": "Strip bukti angka tepat di bawah hero (harga tetap, validator 467/467, web-vitals nyata, 24 jam) + H1 dua baris yang terbaca + harga Rp1.500.000 di depan + satu adegan 3D three.js yang berputar + galeri Roda Pagi yang live dan bisa diklik.",
-    "sourceTruth": "Satu-satunya bukti yang sah adalah situs yang sudah live dan lolos QA — Roda Pagi, dibangun ulang dari kontrak dan di-diff dengan HTML emas — ditambah angka QA build v5 yang sudah diukur.",
-    "sourceTruthEvidence": "VERIFIED",
-    "stanceAgainst": "Janji kosong, testimoni karangan, angka tanpa sumber, dan daftar klien yang tidak ada.",
-    "stanceFor": "Menunjukkan proses dan bukti yang bisa dicek: brief, kontrak, build, QA — lalu harga yang jelas.",
-    "thesis": "Website yang membuktikan dirinya dengan angka yang bisa dicek: bukti angka tepat di bawah hero, tiap alasan membawa stat yang bisa diaudit, dan penutup mengulang prosesnya — bukan janji.",
-    "visitorJob": "Paham apa itu ADES, lihat bukti nyatanya (angka + Roda Pagi), lalu pesan paket starter."
-  },
-  "hours": {
-    "closeHour": 24,
-    "closedDayIndex": -1,
-    "openHour": 0,
-    "rows": [
-      {
-        "day": "Senin – Minggu",
-        "time": "24 jam — konsultasi via WhatsApp"
-      }
-    ]
-  },
-  "imagery": [
-    {
-      "assetType": "licensed photograph (Unsplash)",
-      "crop": "1400x932 landscape, used right 48% (desktop) / top band (mobile)",
-      "kind": "photo",
-      "loadEvidence": "qa-site 2026-12-11: naturalWidth 1400 > 0 at 1440; images 5/5 loaded",
-      "localFile": "assets/hero.jpg",
-      "purpose": "The hero image: a bright workspace — laptop with code on screen — as the visual proof of what ADES builds.",
-      "rights": "Unsplash License — free for commercial use, no attribution required. Illustrative photo, NOT a photo of ADES.",
-      "role": "hero",
-      "source": "Unsplash — photo-1498050108023-c5249f4df085",
-      "subject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it"
-    },
-    {
-      "assetType": "screenshot of live site",
-      "crop": "1440x900 desktop viewport",
-      "kind": "photo",
-      "loadEvidence": "qa-site 2026-12-11: naturalWidth 1440 > 0 at 1440; images 5/5 loaded",
-      "localFile": "assets/roda-pagi-desktop.png",
-      "purpose": "Proof figure: the live Roda Pagi example, desktop hero.",
-      "rights": "Screenshot of the ADES internal example, live on GitHub Pages — not a client site, not a testimonial.",
-      "role": "proof",
-      "source": "Roda Pagi live — https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/ (screenshot 11 Des 2026)",
-      "subject": "Roda Pagi hero on desktop: 'Sepeda kembali jalan hari ini.' with workshop photo"
-    },
-    {
-      "assetType": "screenshot of live site",
-      "crop": "390x844 mobile viewport",
-      "kind": "photo",
-      "loadEvidence": "qa-site 2026-12-11: naturalWidth 390 > 0 at 1440; images 5/5 loaded",
-      "localFile": "assets/roda-pagi-mobile.png",
-      "purpose": "Proof figure: the live Roda Pagi example, mobile hero.",
-      "rights": "Screenshot of the ADES internal example, live on GitHub Pages — not a client site, not a testimonial.",
-      "role": "proof",
-      "source": "Roda Pagi live — https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/ (screenshot 11 Des 2026)",
-      "subject": "Roda Pagi hero on mobile: photo top band, ink panel below"
-    },
-    {
-      "assetType": "screenshot of live site",
-      "crop": "1440x900 desktop viewport",
-      "kind": "photo",
-      "loadEvidence": "qa-site 2026-12-11: naturalWidth 1440 > 0 at 1440; images 5/5 loaded",
-      "localFile": "assets/roda-pagi-harga.png",
-      "purpose": "Proof figure: the live Roda Pagi example, desktop price board.",
-      "rights": "Screenshot of the ADES internal example, live on GitHub Pages — not a client site, not a testimonial.",
-      "role": "proof",
-      "source": "Roda Pagi live — https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/ (screenshot 11 Des 2026)",
-      "subject": "Roda Pagi price board on desktop: 'Harga jelas sebelum sepeda disentuh.', Tune-up dasar Rp150.000"
-    }
+ "_meta": "Brief v9 — Fase 14 (12 Des 2026): rebuild destruktif. Scaffold editorial-ledger; hero demo-led (demo hidup Roda Pagi iframe); section = ledger; tanpa marquee/torus/wordmark. Fakta hanya dari brief v8 + keputusan Fase 14; tidak ada yang dikarang.",
+ "business": {
+  "address": "Online — seluruh Indonesia",
+  "city": "Online",
+  "kind": "Jasa pembuatan landing page",
+  "name": "ADES",
+  "shortName": "ADES"
+ },
+ "content": {
+  "faq": [
+   {
+    "a": "ADES adalah sistem pembuat landing page satu halaman: brief kamu diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 — pemeriksaan otomatis atas harga, fakta, dan link — sebelum diserahkan.",
+    "q": "Apa itu ADES?"
+   },
+   {
+    "a": "Paket starter Rp1.500.000 untuk satu landing page. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.",
+    "q": "Berapa harganya?"
+   },
+   {
+    "a": "Chat WhatsApp ke +62 812-4602-7946. Ceritakan bisnismu, lalu brief diubah jadi kontrak desain yang kamu setujui dulu sebelum di-build.",
+    "q": "Bagaimana cara memesan?"
+   },
+   {
+    "a": "Konsultasi 24 jam via WhatsApp. Layanan ini online — brief, revisi, dan serah terima lewat chat.",
+    "q": "Kapan bisa konsultasi?"
+   },
+   {
+    "a": "Tidak ada garansi uang kembali. Yang ada: konsultasi gratis 24 jam, kontrak disetujui dulu baru di-build, dan 2 revisi termasuk — risikonya dibalik lewat proses, bukan janji uang kembali.",
+    "q": "Apakah ada garansi uang kembali?"
+   }
   ],
-  "kenapa": [
-    {
-      "body": "Satu harga tetap untuk satu landing page. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan — tidak ada biaya diam-diam.",
-      "stat": "Rp1.500.000 — harga tetap Paket Starter",
-      "title": "Harga tetap, tanpa kejutan"
-    },
-    {
-      "body": "Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bisa dibuka, diklik, dan dicek sekarang, bukan janji di brosur.",
-      "stat": "467/467 validator · 223/223 struktural (build v5)",
-      "title": "Bukti dulu, janji belakangan"
-    },
-    {
-      "body": "Brief diubah jadi kontrak desain yang kamu setujui dulu. Harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.",
-      "stat": "2 revisi termasuk · 7–14 hari kerja",
-      "title": "Kontrak dulu, baru build"
-    },
-    {
-      "body": "Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, setiap hari, tanpa hari tutup.",
-      "stat": "24 jam · setiap hari · via WhatsApp",
-      "title": "Konsultasi 24 jam"
-    }
+  "galleryIntro": "Roda Pagi dibangun dengan ADES, live di GitHub Pages.",
+  "h1Lines": [
+   "Satu halaman.",
+   "Lolos QA."
   ],
-  "marquee": [
-    "Paket Starter · Rp1.500.000",
-    "2 revisi",
-    "7–14 hari kerja",
-    "Lolos QA gate v2.7",
-    "Konsultasi 24 jam"
-  ],
-  "palette": {
-    "tokens": [
-      {
-        "hex": "#1F2420",
-        "name": "ink",
-        "role": "brand",
-        "roleText": "Brand field — deep green-charcoal the visitor remembers; hero scrim, dark bands, footer. Dark green-charcoal, not black, not Roda Pagi slate."
-      },
-      {
-        "hex": "#2A332D",
-        "name": "slate",
-        "role": "background",
-        "roleText": "Secondary dark field — hours band, form side column."
-      },
-      {
-        "hex": "#F6F4EE",
-        "name": "paper",
-        "role": "background",
-        "roleText": "Light field — services and form bands; text on dark fields."
-      },
-      {
-        "hex": "#7FB069",
-        "name": "orange",
-        "role": "signal",
-        "roleText": "Leaf-green action accent — CTA + submit background (ink text on it), H1 second line. Green = chat WhatsApp. Never paper text on green; never green as small text on paper."
-      },
-      {
-        "hex": "#5A655E",
-        "name": "steel",
-        "role": "text",
-        "roleText": "Secondary text on paper only (notes, captions). Never on ink."
-      },
-      {
-        "hex": "#FFFFFF",
-        "name": "white",
-        "role": "text",
-        "roleText": "Light field — booking form and field backgrounds; ink text on white. Also the H1 lead line text on ink."
-      }
-    ]
+  "headlines": {
+   "Bukti Angka": "Angka yang bisa dicek.",
+   "Cara Kerja": "Cara kerja: tiga langkah, situs beres.",
+   "Contoh Nyata": "Buktinya, bukan janjinya.",
+   "Dibangun Dengan": "Empat belas pemain.",
+   "FAQ": "Yang perlu kamu tahu.",
+   "Jam & Lokasi": "Konsultasi 24 jam, setiap hari.",
+   "Kenapa ADES": "Kenapa ADES, bukan template?",
+   "Layanan & Harga": "Harga jelas sebelum mulai.",
+   "Siap Pesan?": "Siap pesan paket starter?"
   },
-  "services": [
-    {
-      "desc": "Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.",
-      "group": "Paket",
-      "name": "Paket Starter — Landing page satu halaman",
-      "priceIdr": 1500000
-    }
+  "heroFacts": [
+   "Paket starter <b>Rp1.500.000</b>",
+   "Lolos <b>QA gate v2.7</b> sebelum live",
+   "Konsultasi <b>24 jam</b> via WhatsApp"
   ],
-  "staff": [],
-  "timezone": "Asia/Jakarta"
+  "heroSub": "Halaman ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.",
+  "primaryCtaLabel": "Pesan paket starter",
+  "secondaryCtaLabel": "Lihat contoh Roda Pagi",
+  "steps": [
+   {
+    "body": "Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman. Semua fakta dicatat apa adanya — tidak ada yang dikarang.",
+    "title": "Ceritakan bisnismu"
+   },
+   {
+    "body": "Brief diubah jadi kontrak desain yang kamu setujui dulu — harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.",
+    "title": "Setujui kontraknya"
+   },
+   {
+    "body": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deploy. Bukti QA diserahkan bersama halamannya.",
+    "title": "Build, QA, lalu live"
+   }
+  ]
+ },
+ "direction": {
+  "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. v6 (Fase 11): bukti angka tepat di bawah hero (S1) — risikonya strip angka terasa seperti pamer; mitigasi: tiap angka ber-atribusi (M5) dan hanya 4 angka.",
+  "feeling": "Tegas, jujur, bisa dicek — bukti angka langsung setelah hero, tenang setelahnya.",
+  "hardestConstraint": "Menjual ADES tanpa mengarang bukti apa pun: tidak ada testimoni, tidak ada daftar klien, tidak ada klaim tier business, tidak ada garansi uang kembali — hanya Roda Pagi (contoh internal), angka paket starter yang sudah final, dan angka QA build v5 yang sudah diukur. Plus: hero mobile 390px harus memuat CTA di dalam viewport pertama; adegan 3D harus punya fallback statis bila WebGL mati; scroll tidak boleh ditahan pin.",
+  "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari brief yang sama seperti yang didapat klien. Bukti angka tepat di bawah hero, tiap alasan membawa stat yang bisa diaudit, dan penutup mengulang prosesnya.",
+  "mustNotDo": "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar atau testimoni; jangan mengarang alamat, jam kerja, testimoni, garansi uang kembali, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946). Jangan memakai foto hero sebagai foto ADES — foto ilustrasi berlisensi, harus dicaption jujur.",
+  "primaryAction": "Chat WhatsApp +62 812-4602-7946 untuk memesan paket starter — konsultasi 24 jam.",
+  "signatureElement": "Strip bukti angka tepat di bawah hero (harga tetap, validator 467/467, web-vitals nyata, 24 jam) + H1 dua baris yang terbaca + harga Rp1.500.000 di depan + satu adegan 3D three.js yang berputar + galeri Roda Pagi yang live dan bisa diklik.",
+  "sourceTruth": "Satu-satunya bukti yang sah adalah situs yang sudah live dan lolos QA — Roda Pagi, dibangun ulang dari kontrak dan di-diff dengan HTML emas — ditambah angka QA build v5 yang sudah diukur.",
+  "sourceTruthEvidence": "VERIFIED",
+  "stanceAgainst": "Janji kosong, testimoni karangan, angka tanpa sumber, dan daftar klien yang tidak ada.",
+  "stanceFor": "Menunjukkan proses dan bukti yang bisa dicek: brief, kontrak, build, QA — lalu harga yang jelas.",
+  "thesis": "Website yang membuktikan dirinya dengan angka yang bisa dicek: bukti angka tepat di bawah hero, tiap alasan membawa stat yang bisa diaudit, dan penutup mengulang prosesnya — bukan janji.",
+  "visitorJob": "Paham apa itu ADES, lihat bukti nyatanya (angka + Roda Pagi), lalu pesan paket starter."
+ },
+ "hours": {
+  "closeHour": 24,
+  "closedDayIndex": -1,
+  "openHour": 0,
+  "rows": [
+   {
+    "day": "Senin – Minggu",
+    "time": "24 jam — konsultasi via WhatsApp"
+   }
+  ]
+ },
+ "imagery": [
+  {
+   "assetType": "licensed photograph (Unsplash)",
+   "crop": "1400x932 landscape, used right 48% (desktop) / top band (mobile)",
+   "kind": "photo",
+   "loadEvidence": "qa-site 2026-12-11: naturalWidth 1400 > 0 at 1440; images 5/5 loaded",
+   "localFile": "assets/hero.jpg",
+   "purpose": "The hero image: a bright workspace — laptop with code on screen — as the visual proof of what ADES builds.",
+   "rights": "Unsplash License — free for commercial use, no attribution required. Illustrative photo, NOT a photo of ADES.",
+   "role": "hero",
+   "source": "Unsplash — photo-1498050108023-c5249f4df085",
+   "subject": "Laptop with code on its screen on a bright white desk, monitor behind showing a webpage, coffee cup and plant beside it"
+  },
+  {
+   "assetType": "screenshot of live site",
+   "crop": "1440x900 desktop viewport",
+   "kind": "photo",
+   "loadEvidence": "qa-site 2026-12-11: naturalWidth 1440 > 0 at 1440; images 5/5 loaded",
+   "localFile": "assets/roda-pagi-desktop.png",
+   "purpose": "Proof figure: the live Roda Pagi example, desktop hero.",
+   "rights": "Screenshot of the ADES internal example, live on GitHub Pages — not a client site, not a testimonial.",
+   "role": "proof",
+   "source": "Roda Pagi live — https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/ (screenshot 11 Des 2026)",
+   "subject": "Roda Pagi hero on desktop: 'Sepeda kembali jalan hari ini.' with workshop photo"
+  },
+  {
+   "assetType": "screenshot of live site",
+   "crop": "390x844 mobile viewport",
+   "kind": "photo",
+   "loadEvidence": "qa-site 2026-12-11: naturalWidth 390 > 0 at 1440; images 5/5 loaded",
+   "localFile": "assets/roda-pagi-mobile.png",
+   "purpose": "Proof figure: the live Roda Pagi example, mobile hero.",
+   "rights": "Screenshot of the ADES internal example, live on GitHub Pages — not a client site, not a testimonial.",
+   "role": "proof",
+   "source": "Roda Pagi live — https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/ (screenshot 11 Des 2026)",
+   "subject": "Roda Pagi hero on mobile: photo top band, ink panel below"
+  },
+  {
+   "assetType": "screenshot of live site",
+   "crop": "1440x900 desktop viewport",
+   "kind": "photo",
+   "loadEvidence": "qa-site 2026-12-11: naturalWidth 1440 > 0 at 1440; images 5/5 loaded",
+   "localFile": "assets/roda-pagi-harga.png",
+   "purpose": "Proof figure: the live Roda Pagi example, desktop price board.",
+   "rights": "Screenshot of the ADES internal example, live on GitHub Pages — not a client site, not a testimonial.",
+   "role": "proof",
+   "source": "Roda Pagi live — https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/ (screenshot 11 Des 2026)",
+   "subject": "Roda Pagi price board on desktop: 'Harga jelas sebelum sepeda disentuh.', Tune-up dasar Rp150.000"
+  }
+ ],
+ "kenapa": [
+  {
+   "body": "Satu harga tetap untuk satu landing page. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan — tidak ada biaya diam-diam.",
+   "stat": "Rp1.500.000 — harga tetap Paket Starter",
+   "title": "Harga tetap, tanpa kejutan"
+  },
+  {
+   "body": "Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bisa dibuka, diklik, dan dicek sekarang, bukan janji di brosur.",
+   "stat": "467/467 validator · 223/223 struktural (build v5)",
+   "title": "Bukti dulu, janji belakangan"
+  },
+  {
+   "body": "Brief diubah jadi kontrak desain yang kamu setujui dulu. Harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.",
+   "stat": "2 revisi termasuk · 7–14 hari kerja",
+   "title": "Kontrak dulu, baru build"
+  },
+  {
+   "body": "Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, setiap hari, tanpa hari tutup.",
+   "stat": "24 jam · setiap hari · via WhatsApp",
+   "title": "Konsultasi 24 jam"
+  }
+ ],
+ "marquee": [
+  "Paket Starter · Rp1.500.000",
+  "2 revisi",
+  "7–14 hari kerja",
+  "Lolos QA gate v2.7",
+  "Konsultasi 24 jam"
+ ],
+ "palette": {
+  "tokens": [
+   {
+    "hex": "#1F2420",
+    "name": "ink",
+    "role": "brand",
+    "roleText": "Brand field — deep green-charcoal the visitor remembers; hero scrim, dark bands, footer. Dark green-charcoal, not black, not Roda Pagi slate."
+   },
+   {
+    "hex": "#2A332D",
+    "name": "slate",
+    "role": "background",
+    "roleText": "Secondary dark field — hours band, form side column."
+   },
+   {
+    "hex": "#F6F4EE",
+    "name": "paper",
+    "role": "background",
+    "roleText": "Light field — services and form bands; text on dark fields."
+   },
+   {
+    "hex": "#7FB069",
+    "name": "orange",
+    "role": "signal",
+    "roleText": "Leaf-green action accent — CTA + submit background (ink text on it), H1 second line. Green = chat WhatsApp. Never paper text on green; never green as small text on paper."
+   },
+   {
+    "hex": "#5A655E",
+    "name": "steel",
+    "role": "text",
+    "roleText": "Secondary text on paper only (notes, captions). Never on ink."
+   },
+   {
+    "hex": "#FFFFFF",
+    "name": "white",
+    "role": "text",
+    "roleText": "Light field — booking form and field backgrounds; ink text on white. Also the H1 lead line text on ink."
+   }
+  ]
+ },
+ "services": [
+  {
+   "desc": "Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja.",
+   "group": "Paket",
+   "name": "Paket Starter — Landing page satu halaman",
+   "priceIdr": 1500000
+  }
+ ],
+ "staff": [],
+ "timezone": "Asia/Jakarta",
+ "scaffold": "editorial-ledger"
 }
