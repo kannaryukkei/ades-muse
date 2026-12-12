@@ -3,21 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ADES — Jasa pembuatan landing page, Online</title>
-<meta name="description" content="ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Hero halaman ini: Roda Pagi yang live. Testimoni &amp; studi kasus di sini adalah contoh ilustrasi.">
+<meta name="theme-color" content="#1A1512">
+<title>ADES — Jasa pembuatan landing page satu halaman, lolos QA</title>
+<meta name="description" content="ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Chat WhatsApp 24 jam.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "ADES",
-  "description": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Hero halaman ini: Roda Pagi yang live. Testimoni & studi kasus di sini adalah contoh ilustrasi.",
+  "description": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Chat WhatsApp 24 jam.",
   "address": "Online — seluruh Indonesia, Online",
   "priceRange": "Rp1500000"
 }
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <style>
+/* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v10, Visual Contract v2.7 — Fase 15C: arah D1 (deal lightbox-gallery) + review D3–D6 + wiring 44 repo · schema v2.7 */
 :root{
   --ink:#1A1512;
   --slate:#2A211A;
@@ -25,11 +29,28 @@
   --orange:#F4600C;
   --steel:#6B5D4F;
   --white:#FFFFFF;
-  --c-bg:#F7F2E8;
+  --font-body:Space Grotesk, Inter,system-ui,sans-serif;
+  --ink-0:rgba(0,0,0,0);
+  --ink-20:rgba(0,0,0,.2);
+  --ink-25:rgba(0,0,0,.25);
+  --ink-28:rgba(0,0,0,.28);
+  --ink-35:rgba(0,0,0,.35);
+  --ink-50:rgba(0,0,0,.5);
+  --ink-55:rgba(0,0,0,.55);
+  --ink-60:rgba(0,0,0,.6);
+  --paper-12:rgba(255,255,255,.12);
+  --paper-25:rgba(255,255,255,.25);
+  --grad-dark-0:rgba(26, 21, 18,0);
+  --grad-dark-55:rgba(26, 21, 18,.55);
+  --wordmark-fill:rgba(244, 96, 12,.22);
+  --wordmark-stroke:rgba(244, 96, 12,.9);
+  --panel-error-bg:#FDECE4;
+  --panel-confirm-bg:#EAF3E8;
+  --c-bg:#FFFFFF;
   --c-text:#1A1512;
   --c-dark:#1A1512;
   --c-surface:#2A211A;
-  --c-field:#FFFFFF;
+  --c-field:#F7F2E8;
   --c-on-field:#1A1512;
   --c-muted:#6B5D4F;
   --c-muted-on-dark:#90867B;
@@ -40,14 +61,32 @@
   --c-on-signal:#1A1512;
   --c-wa:#F4600C;
   --c-on-wa:#1A1512;
+  /* Fase 15C (merge, WDG DARK-01): chrome compiler (hero/header/footer/
+     steps/cta-band) selalu memakai var(--c-dark) di semua build, jadi
+     halaman mendeklarasikan color-scheme:dark — scrollbar & kontrol form
+     mengikuti tema gelap, bukan terang. */
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:auto}
-body{margin:0;font-family:Space Grotesk, Inter,system-ui,sans-serif;background:var(--c-bg);color:var(--c-text);font-size:17px;line-height:1.55}
+html{scroll-behavior:auto;scroll-padding-top:76px}
+/* Fase 15C (merge, hallmark F04 + WDG SAFE-02): overflow-x:clip HANYA di
+   body — BUKAN di html. Terbukti A/B 12 Des: clip di html merusak reveal
+   GSAP ScrollTrigger untuk galeri horizontal (figure ketiga tetap
+   opacity:0) sehingga gambar lazy roda-pagi-harga.png tidak pernah
+   dimuat (naturalWidth 0 setelah scroll penuh); body saja memuat normal
+   (1440). F04/SAFE-02 menerima body saja (selector html|body). */
+body{overflow-x:clip}
+section[id]{scroll-margin-top:76px}
+h1,h2{text-wrap:balance}
+a,button{touch-action:manipulation}
+body{margin:0;font-family:var(--font-body);background:var(--c-bg);color:var(--c-text);font-size:17px;line-height:1.55}
 h1,h2,h3{line-height:1.08;margin:0}
 p{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
+/* Fase 15C (merge, CM02): state disabled terlihat — kontrol nonaktif
+   meredup + kursor not-allowed, pasangan dari :focus-visible di atas. */
+:disabled{opacity:.55;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--c-text);outline-offset:2px;box-shadow:0 0 0 5px var(--c-bg)}
 .todo{border:2px dashed var(--c-muted);border-radius:4px;padding:12px 16px;color:var(--c-muted);font-size:14px;margin:12px 0}
 .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;line-height:0}
@@ -55,7 +94,7 @@ img{display:block;max-width:100%;height:auto}
 
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100}
 .skip-link:focus{left:8px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left))}
 section{padding:88px 0}
 
 .scaffold-editorial-ledger .hero{background:var(--c-dark);color:var(--c-on-dark)}
@@ -79,20 +118,26 @@ header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-he
 .brand{font-weight:900;font-size:20px;letter-spacing:.12em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
 .brand b{color:var(--c-on-dark)}
 nav.main{margin-left:auto;display:flex;gap:4px}
-nav.main a{color:var(--c-on-dark);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
-nav.main a:hover{color:var(--c-on-dark);text-decoration:underline}
+nav.main a{color:var(--c-on-dark);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center;transition:opacity .15s ease}
+nav.main a:hover{opacity:.75;text-decoration:underline}
 header.site .cta{flex-shrink:0}
 /* In-page button (ink pill, NOT signal orange — the signal budget is spent
    on the six structural placements, so section CTAs use ink). Shared by the
    price-board and hours buttons. This rule MUST precede .cta: the hero CTA
    carries both classes ("cta btn", for the v2.3 button kind), and .cta's
    orange background must win over .btn's ink one. */
-.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
 .btn:hover{transform:translateY(-2px)}
-.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease,box-shadow .25s ease}
-.cta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.ghost:hover{border-color:var(--c-on-dark);color:var(--c-on-dark);background:rgba(255,255,255,.12)}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+/* Fase 15C (merge, emilkowalski M05): .cta HANYA menganimasikan transform —
+   box-shadow dihapus dari transition DAN dari :hover (angkat cukup dari
+   translateY; bayangan yang ikut beranimasi = motion yang tidak perlu). */
+.cta:hover{transform:translateY(-2px)}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.ghost:hover{transform:translateY(-2px)}
+/* Fase 15C (merge, emilkowalski M07): umpan balik tekan — semua tombol
+   mengecil 3% saat :active, bukan hanya saat hover. */
+.btn:active,.cta:active,.ghost:active{transform:scale(0.97)}
 
 /* hero — full-bleed photo field with overlapping ink panel */
 .hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden}
@@ -104,11 +149,11 @@ header.site .cta{flex-shrink:0}
 .hero h1 br{display:none}
 /* Annotated hero photo (Pangkas Senja): expert dots + labels over the
    photo, toggled by the round eye button; off until the visitor opens it. */
-.eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px var(--ink-35)}
 .eye-toggle[aria-pressed="true"]{background:var(--c-dark);color:var(--c-signal);border-color:var(--c-signal)}
 .hero-anno{position:absolute;inset:0;z-index:2;pointer-events:none}
-.anno-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c-signal);border:2px solid var(--c-on-dark);box-shadow:0 0 0 4px rgba(0,0,0,.25)}
-.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-on-dark);text-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap}
+.anno-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c-signal);border:2px solid var(--c-on-dark);box-shadow:0 0 0 4px var(--ink-25)}
+.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-on-dark);text-shadow:0 1px 6px var(--ink-60);white-space:nowrap}
 .hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:12px}
 .hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--c-on-dark);line-height:.9}
 .hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--c-on-dark)}
@@ -210,7 +255,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .workshop{background:var(--c-bg)}
 .figures{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
 .figures figure{margin:0}
-.figures img{width:100%;height:280px;object-fit:cover;border-radius:4px;transition:transform .5s ease}
+.figures figure img{width:100%;height:280px;object-fit:cover;border-radius:4px;transition:transform .5s ease}
 .figures figure:hover img{transform:scale(1.02)}
 .hero-photo img{will-change:transform}
 @media (prefers-reduced-motion: reduce){.svc,.cta,.figures img{transition:none}}
@@ -235,7 +280,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .mockup-laptop .mockup-screen{aspect-ratio:16/10}
 .mockup-base{position:relative;height:17px;max-width:116%;margin:0 -8%;background:var(--c-text);border-radius:0 0 12px 12px}
 .mockup-base .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:8px;background:var(--c-field);border-radius:0 0 8px 8px}
-.mockup-phone{max-width:260px;margin:0 auto;border:14px solid var(--c-text);border-radius:28px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.mockup-phone{max-width:260px;margin:0 auto;border:14px solid var(--c-text);border-radius:28px;box-shadow:0 12px 32px var(--ink-28)}
 .mockup-phone .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:14px;background:var(--c-text);border-radius:0 0 12px 12px;z-index:2}
 .mockup-phone .mockup-btn{position:absolute;width:3px;background:var(--c-text);border-radius:2px;z-index:2}
 .mockup-phone .mockup-btn.left1{left:-17px;top:72px;height:32px}
@@ -298,7 +343,8 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .faq h3{font-size:20px;font-weight:800;margin:0 0 4px}
 .faq .lede{color:var(--c-muted);font-size:15px;margin-bottom:8px}
 .faq details{border-bottom:2px solid var(--c-text);padding:14px 0}
-.faq summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center;transition:opacity .15s ease}
+.faq summary:hover{opacity:.75}
 .faq details p{color:var(--c-muted);font-size:15px;margin-top:8px;max-width:62ch}
 /* A <p> inside a CLOSED <details> still has a full layout box (Chrome
    lays it out as if open) and overlaps the next <summary> — users see
@@ -315,7 +361,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .hours{background:var(--c-surface);color:var(--c-on-dark);padding:56px 0}
 .hours-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
 .timetable{width:100%}
-.timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid rgba(255,255,255,.25)}
+.timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid var(--paper-25)}
 .timetable .day{font-weight:800;text-transform:uppercase;letter-spacing:.12em}
 .timetable .time{margin-left:auto;font-size:clamp(20px,3vw,28px);font-weight:900;font-variant-numeric:tabular-nums}
 .timetable .closed .day{color:var(--c-signal-on-surface)}
@@ -326,7 +372,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 /* Hairline paper rule closing the dark hours band (same 2px / 25% paper
    weight as the timetable row separators). */
-.hours hr.divider{border:0;border-top:2px solid rgba(255,255,255,.25);margin:36px 0 0;height:0}
+.hours hr.divider{border:0;border-top:2px solid var(--paper-25);margin:36px 0 0;height:0}
 .hours .btn{margin-top:24px}
 
 /* form */
@@ -355,10 +401,10 @@ button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--
 button.submit.wa{background:var(--c-wa);color:var(--c-on-wa)}
 button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .error-panel,.confirm-panel{border:2px solid var(--c-text);border-radius:4px;padding:18px 20px;margin-bottom:20px;color:var(--c-dark)}
-.error-panel{background:#FDECE4}
+.error-panel{background:var(--panel-error-bg)}
 .error-panel h3,.confirm-panel h3{font-size:17px;margin-bottom:8px}
 .error-panel ul{margin:0;padding-left:20px}
-.confirm-panel{background:#EAF3E8}
+.confirm-panel{background:var(--panel-confirm-bg)}
 .confirm-panel p{margin-bottom:6px}
 .confirm-panel .demo-note,.error-panel .demo-note{color:var(--c-dark)}
 .demo-note{font-size:13px;color:var(--c-muted);margin-top:14px}
@@ -386,7 +432,7 @@ button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .meter-wrap{margin-top:14px}
 .meter-label{font-size:13px;color:var(--c-muted)}
 .meter{height:8px;background:var(--c-muted);opacity:.35;border-radius:99px;margin-top:8px;overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:var(--c-signal);border-radius:99px;transition:width .3s ease}
+.meter i{display:block;height:100%;width:100%;background:var(--c-signal);border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 .meter i.full{background:var(--c-wa)}
 .summary .sum-note{font-size:13px;color:var(--c-muted);margin-top:14px;line-height:1.6}
 /* Dark summary panel (sticky aside): these MUST come after the base
@@ -436,7 +482,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   .hero{padding-top:0}
   .hero-photo{position:relative;width:100%;height:18vh}
   .hero-badge{bottom:48px}
-  .hero-photo::after{background:linear-gradient(180deg,rgba(26, 21, 18,0) 60%,var(--c-dark) 100%)}
+  .hero-photo::after{background:linear-gradient(180deg,var(--grad-dark-0) 60%,var(--c-dark) 100%)}
   .hero .wrap{padding-top:20px;padding-bottom:20px}
   .hero h1{margin-top:8px}
   .hero-time{margin-top:8px}
@@ -465,11 +511,11 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 /* Fase 14 — hero framings */
 .hero-framing-full-bleed-photo .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
 .hero-framing-full-bleed-photo .hero-photo img{width:100%;height:100%;object-fit:cover}
-.hero-framing-full-bleed-photo .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.55) 100%)}
+.hero-framing-full-bleed-photo .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-25) 0%,var(--ink-55) 100%)}
 .hero-framing-full-bleed-photo .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:120px}
 .hero-framing-immersive-image .hero-photo{position:relative;width:100%;height:70vh;margin:0;overflow:hidden}
 .hero-framing-immersive-image .hero-photo img{width:100%;height:100%;object-fit:cover}
-.hero-framing-immersive-image .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.hero-framing-immersive-image .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-0) 55%,var(--ink-55) 100%)}
 .hero-framing-immersive-image .wrap{margin-top:-160px;position:relative;z-index:2}
 .hero-framing-editorial-asymmetric .hero-photo{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:64vh;margin:0;overflow:hidden}
 .hero-framing-editorial-asymmetric .hero-photo img{width:100%;height:100%;object-fit:cover}
@@ -481,7 +527,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 .hero-framing-interaction-led .hero-demo{margin-top:24px;border:2px solid var(--c-on-dark);border-radius:8px;padding:24px}
 .hero-framing-monument-wordmark .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
 .hero-framing-monument-wordmark .hero-photo img{width:100%;height:100%;object-fit:cover}
-.hero-framing-monument-wordmark .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.5) 100%)}
+.hero-framing-monument-wordmark .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-20) 0%,var(--ink-50) 100%)}
 /* Fase 14 — horizontal-scroll gallery (scroll-snap, numbered captions) */
 .hscroll-gallery{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
 .hscroll-gallery figure{flex:0 0 78vw;max-width:900px;scroll-snap-align:start;margin:0}
@@ -523,7 +569,8 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 .hero-demo-frame{margin:32px 0 24px}
 .hero-demo-facade{position:relative;border:1px solid var(--c-muted);border-radius:12px;overflow:hidden;background:var(--c-surface)}
 .hero-demo-facade img{display:block;width:100%;height:auto}
-.hero-demo-load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--c-signal);color:var(--c-on-signal);font-weight:800;font-size:15px;padding:12px 20px;min-height:44px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap}
+.hero-demo-load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--c-signal);color:var(--c-on-signal);font-weight:800;font-size:15px;padding:12px 20px;min-height:44px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .25s ease}
+.hero-demo-load:hover{transform:translateX(-50%) translateY(-2px)}
 .hero-demo-frame iframe{display:block;width:100%;height:70vh;border:1px solid var(--c-muted);border-radius:12px;background:var(--c-surface)}
 .hero-demo-fallback{margin-top:12px;font-size:14px}
 .hero-demo-fallback a{color:var(--c-on-dark);text-decoration:underline}
@@ -583,7 +630,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       <div class="hero-demo-frame">
         <div class="hero-demo-facade" data-demo-url="https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/">
           <img src="assets/roda-pagi-desktop.png" alt="Roda Pagi desktop screenshot, 1440x900 — tangkapan layar situs contoh internal ADES yang live di GitHub Pages; dipakai sebagai poster facade demo hidup di hero. Bukan situs klien, bukan stok foto." width="1440" height="900" fetchpriority="high">
-          <button type="button" class="hero-demo-load">Roda Pagi — live, bisa di-scroll</button>
+          <button type="button" class="hero-demo-load">Roda Pagi live, bisa di-scroll</button>
         </div>
         <p class="hero-demo-fallback"><a href="https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/" target="_blank" rel="noopener">Buka Roda Pagi di tab baru</a></p>
       </div>
@@ -844,7 +891,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
           <p>Tidak. Keduanya contoh ilustrasi — masing-masing berlabel 'Contoh'. Bukti nyatanya: Roda Pagi yang live dan angka validator 467/467.</p>
         </details>
       </div>
-      <p class="faq-cta"><a class="btn" href="https://wa.me/6281246027946" target="_blank" rel="noopener">Masih ada pertanyaan? Chat WhatsApp</a></p>
+      <p class="faq-cta"><a class="btn" href="https://wa.me/6281246027946" target="_blank" rel="noopener">Tanya lewat WhatsApp</a></p>
     </div>
   </section>
 
@@ -895,7 +942,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       </div>
       </div>
       <div class="credits">
-        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai empat belas pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, dan web-vitals. HyperUI/Flowbite/Open Props dipakai sebagai pola yang diterjemahkan ke CSS vanilla (bukan runtime); web-vitals + Playwright hanya jalan saat QA, bukan di halaman. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Belum ada testimoni klien — ADES belum punya klien berbayar; yang ada contoh internal Roda Pagi dan angka QA di atas. Foto hero: laptop dengan kode di layarnya di atas meja kerja putih yang terang — Unsplash (photo-1498050108023-c5249f4df085), Lisensi Unsplash; bebas dipakai komersial, atribusi tidak wajib. Foto ilustrasi, bukan foto ADES.</p>
+        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) memakai empat belas pemain registry: GSAP, ScrollTrigger, Lenis, Lucide, Google Fonts, shadcn-ui, magic-ui, three.js, HyperUI, Flowbite, PhotoSwipe, Open Props, Playwright, dan web-vitals. HyperUI/Flowbite/Open Props dipakai sebagai pola yang diterjemahkan ke CSS vanilla (bukan runtime); web-vitals + Playwright hanya jalan saat QA, bukan di halaman. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Belum ada testimoni klien — ADES belum punya klien berbayar; yang ada contoh internal Roda Pagi dan angka QA di atas. Gambar hero: tangkapan layar Roda Pagi (contoh internal ADES yang live), bukan foto stok dan bukan foto ADES.</p>
         <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — Motion halaman ini — GSAP 3.12.5 dari file vendor lokal: scroll reveals (34 elemen .reveal). Tanpa pin, tanpa scrub parallax di v9.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 dari file vendor lokal: memicu scroll reveals via GSAP ticker; sinkron dengan Lenis. Tanpa pin di v9.; Lenis (MIT) — Lenis 1.1.18 (vendored) — smooth scroll seluruh halaman, di-wire ke GSAP ticker; mati di touch + reduced motion.; Google Fonts (OFL-1.1 (per font family)) — Tipografi halaman ini — Space Grotesk (display, OFL-1.1) + Inter (body, OFL-1.1) via Google Fonts CDN, dengan fallback system-ui.; Open Props (MIT) — Skala tipografi halaman ini — token fluid Open Props (H1 fluid-3, H2 fluid-2) disalin ke type.scale kontrak.; Playwright (Apache-2.0) — QA rendered halaman ini dijalankan dengan Playwright (qa-site + qa-commercial): klik CTA, cek overflow, ukur hero mobile 390px, dan screenshot v9.; web-vitals (Apache-2.0) — QA performa halaman ini — LCP/CLS/INP build nyata diukur dengan web-vitals saat QA; bukan runtime halaman..</p>
       </div>
     </div>
@@ -941,11 +988,14 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   gsap.registerPlugin(ScrollTrigger);
 
 
-  /* Fase 14 (C-12): motion.heroIntro tidak dideklarasikan — tidak ada animasi load-in hero. */
+  /* Hero load-in (declared: motion.heroIntro). */
+  gsap.from(".hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta",
+    { y: 18, opacity: 0, duration: 0.55, stagger: 0.02, ease: 'power3.out', clearProps: 'all' });
 
 
   /* Scroll reveals: one per section element, once, then the inline styles are cleared
      so the final state is exactly the authored CSS. */
+  // Fase 15C: nilai reveal dari motion-policy.json (kanon gsapTokens.reveal).
   gsap.utils.toArray('.reveal').forEach(function (el) {
     gsap.from(el, { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'all',
       scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
