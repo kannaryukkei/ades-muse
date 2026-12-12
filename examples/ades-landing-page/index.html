@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADES — Jasa pembuatan landing page, Online</title>
-<meta name="description" content="ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Angka bisa dicek. Contoh nyata: Roda Pagi.">
+<meta name="description" content="ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Hero halaman ini: Roda Pagi yang live. Testimoni &amp; studi kasus di sini adalah contoh ilustrasi.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "ADES",
-  "description": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Angka bisa dicek. Contoh nyata: Roda Pagi.",
+  "description": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Hero halaman ini: Roda Pagi yang live. Testimoni & studi kasus di sini adalah contoh ilustrasi.",
   "address": "Online — seluruh Indonesia, Online",
   "priceRange": "Rp1500000"
 }
@@ -19,26 +19,26 @@
 <link rel="stylesheet" href="vendor/photoswipe.css">
 <style>
 :root{
-  --ink:#1F2420;
-  --slate:#2A332D;
-  --paper:#F6F4EE;
-  --orange:#7FB069;
-  --steel:#5A655E;
+  --ink:#1A1512;
+  --slate:#2A211A;
+  --paper:#F7F2E8;
+  --orange:#F4600C;
+  --steel:#6B5D4F;
   --white:#FFFFFF;
-  --c-bg:#F6F4EE;
-  --c-text:#1F2420;
-  --c-dark:#1F2420;
-  --c-surface:#2A332D;
+  --c-bg:#F7F2E8;
+  --c-text:#1A1512;
+  --c-dark:#1A1512;
+  --c-surface:#2A211A;
   --c-field:#FFFFFF;
-  --c-muted:#5A655E;
-  --c-muted-on-dark:#838C86;
-  --c-signal:#7FB069;
-  --c-signal-on-dark:#7FB069;
-  --c-signal-on-surface:#7FB069;
-  --c-on-dark:#F6F4EE;
-  --c-on-signal:#1F2420;
-  --c-wa:#7FB069;
-  --c-on-wa:#1F2420;
+  --c-muted:#6B5D4F;
+  --c-muted-on-dark:#90867B;
+  --c-signal:#F4600C;
+  --c-signal-on-dark:#F4600C;
+  --c-signal-on-surface:#F4600C;
+  --c-on-dark:#F7F2E8;
+  --c-on-signal:#1A1512;
+  --c-wa:#F4600C;
+  --c-on-wa:#1A1512;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
@@ -79,7 +79,7 @@ header.site .cta{flex-shrink:0}
 .hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden}
 .hero-photo{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0;overflow:hidden}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-dark) 0%,rgba(31, 36, 32,.55) 22%,rgba(31, 36, 32,0) 55%)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-dark) 0%,rgba(26, 21, 18,.55) 22%,rgba(26, 21, 18,0) 55%)}
 .hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
 .hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}
 .hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}
@@ -121,7 +121,7 @@ header.site .cta{flex-shrink:0}
 .scaffold-narrative .hero h1{max-width:24ch}
 .scaffold-narrative .hero-sub{max-width:68ch}
 .scaffold-narrative .hero-photo{position:relative;width:100%;height:38vh;order:2}
-.scaffold-narrative .hero-photo::after{background:linear-gradient(180deg,rgba(31, 36, 32,0) 55%,var(--c-dark) 100%)}
+.scaffold-narrative .hero-photo::after{background:linear-gradient(180deg,rgba(26, 21, 18,0) 55%,var(--c-dark) 100%)}
 
 /* marquee handoff band (Arunika): signal band under the hero, items looped x2 */
 .marquee{background:var(--c-signal);color:var(--c-on-signal);overflow:hidden;padding:0}
@@ -258,12 +258,31 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .figures a.pswp-link{display:block;text-decoration:none}
 .figures a.pswp-link:focus-visible{outline-offset:4px}
 
-/* testimonials (Fase 6B) */
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+/* testimonials (Fase 6B) — Fase 13: stacked editorial quotes, NOT a card
+ * grid. Three quotes in a row of cards share Kenapa's layout signature
+ * (3 children, grid) and trip the v2.3 rhythm gate; stacked full-width
+ * quotes are a genuinely different rhythm — a rhythm break, as the
+ * Fase 11 learning (testimonial-rhythm-break) intends. */
+.quotes{display:flex;flex-direction:column;gap:24px}
 .quote{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px;margin:0}
-.quote blockquote{margin:0;font-size:17px;line-height:1.5}
+.quote blockquote{margin:0;font-size:20px;line-height:1.45}
 .quote figcaption{margin-top:16px;font-size:14px;color:var(--c-muted)}
 .quote figcaption b{color:var(--c-text)}
+.quote .outcome{display:block;margin-top:8px;font-weight:700;color:var(--c-text)}
+
+/* Fase 13: "Contoh" badges — fictional illustrations, labelled on the
+ * page. Ink text on the light field (the signal orange alone is 2.88:1
+ * on white, too low for small text), signal colour only as the border. */
+.example-badge{display:inline-block;margin-top:8px;padding:2px 10px;border:1.5px solid var(--c-signal);border-radius:999px;color:var(--c-text);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.example-note{margin-top:12px;font-size:14px;color:var(--c-muted)}
+
+/* case studies (Fase 13) */
+.case-studies .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.case{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px}
+.case h3{font-size:19px;font-weight:800}
+.case-kind{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);margin-top:6px}
+.case p{margin-top:10px;font-size:16px;line-height:1.5}
+.case-result{font-size:20px;font-weight:900}
 
 /* cta band (Fase 6B) */
 .cta-band{background:var(--c-dark);color:var(--c-on-dark);text-align:center}
@@ -430,7 +449,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   .hero{padding-top:0}
   .hero-photo{position:relative;width:100%;height:18vh}
   .hero-badge{bottom:48px}
-  .hero-photo::after{background:linear-gradient(180deg,rgba(31, 36, 32,0) 60%,var(--c-dark) 100%)}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(26, 21, 18,0) 60%,var(--c-dark) 100%)}
   .hero .wrap{padding-top:20px;padding-bottom:20px}
   .hero h1{margin-top:8px}
   .hero-time{margin-top:8px}
@@ -457,7 +476,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 }
 </style>
 </head>
-<body class="scaffold-narrative">
+<body class="scaffold-proof-first">
 <a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
 <header class="site">
   <div class="strip">Dibangun dengan ADES — brief → kontrak → build → QA</div>
@@ -479,20 +498,20 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   <!-- HERO: full-bleed photo field, ink panel overlapping the photo edge -->
   <section class="hero" aria-labelledby="hero-title">
     <figure class="hero-photo">
-      <img src="assets/hero.jpg" alt="Laptop dengan kode di layarnya di atas meja kerja putih yang terang, monitor di belakang menampilkan halaman web" width="1400" height="932" fetchpriority="high" data-scrub>
-      <figcaption>Foto ilustrasi berlisensi — bukan foto ADES.</figcaption>
+      <img src="assets/roda-pagi-desktop.png" alt="Tangkapan layar Roda Pagi di desktop: hero bengkel motor dengan foto dan harga Rp150.000" width="1440" height="900" fetchpriority="high" data-scrub>
+      <figcaption>Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub Pages. Bukan foto stok.</figcaption>
     </figure>
     <div class="wrap">
       <p class="kicker">JASA PEMBUATAN LANDING PAGE — ONLINE</p>
       <h1 id="hero-title">
-        <span class="line lead">Satu halaman.</span><br>
-        <span class="line hl">Lolos QA.</span>
+        <span class="line lead">Jangan percaya kami.</span><br>
+        <span class="line hl">Percaya angkanya.</span>
       </h1>
       <div class="hero-time" aria-label="24 jam · konsultasi via WhatsApp">
         <span class="big">24</span><span class="unit">jam · konsultasi via WhatsApp</span>
       </div>
-      <p class="hero-sub">Halaman ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.</p>
-      <p class="hero-facts"><span>Paket starter <b>Rp1.500.000</b></span><span>Lolos <b>QA gate v2.7</b> sebelum live</span><span>Konsultasi <b>24 jam</b> via WhatsApp</span><span class="status" id="statusPill" role="status">Konsultasi 24 jam via WhatsApp</span></p>
+      <p class="hero-sub">ADES membangun landing page satu halaman dari brief → kontrak → build → QA. Harga Rp1.500.000, 2 revisi, 7–14 hari kerja. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.</p>
+      <p class="hero-facts"><span>Paket starter <b>Rp1.500.000</b></span><span>Roda Pagi live — <b>contoh nyata, bisa dibuka</b></span><span>Konsultasi <b>24 jam</b> via WhatsApp</span><span class="status" id="statusPill" role="status">Konsultasi 24 jam via WhatsApp</span></p>
       <div class="hero-cta">
         <a class="cta btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
         <a class="ghost" href="https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/">Lihat contoh Roda Pagi</a>
@@ -501,7 +520,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   </section>
 
   <!-- BUKTI ANGKA: proof strip -->
-  <section class="proof-strip" id="bukti-angka" aria-labelledby="bukti-angka-title">
+  <section class="proof-strip" data-static-handoff id="bukti-angka" aria-labelledby="bukti-angka-title">
     <div class="wrap">
       <div class="section-head reveal">
         <p class="kicker kicker-dark">BUKTI ANGKA</p>
@@ -526,6 +545,69 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
           <p class="stat">24 jam</p>
           <p>Konsultasi via WhatsApp, setiap hari, tanpa hari tutup.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KENAPA ADES: rule cards -->
+  <section class="rules-grid" id="kenapa-ades" aria-labelledby="kenapa-ades-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">KENAPA ADES</p>
+        <h2 id="kenapa-ades-title">Kenapa ADES, bukan template?</h2>
+        <p>Empat alasan yang bisa dicek, bukan janji.</p>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <div class="cards">
+        <article class="card lead reveal">
+          <h3>Harga tetap, tanpa kejutan</h3>
+          <p>Satu harga tetap untuk satu landing page. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan — tidak ada biaya diam-diam.</p>
+          <p class="stat">Rp1.500.000 — harga tetap Paket Starter</p>
+        </article>
+        <article class="card reveal">
+          <h3>Bukti dulu, janji belakangan</h3>
+          <p>Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bisa dibuka, diklik, dan dicek sekarang, bukan janji di brosur.</p>
+          <p class="stat">467/467 validator · 223/223 struktural (build v5)</p>
+        </article>
+        <article class="card reveal">
+          <h3>Kontrak dulu, baru build</h3>
+          <p>Brief diubah jadi kontrak desain yang kamu setujui dulu. Harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.</p>
+          <p class="stat">2 revisi termasuk · 7–14 hari kerja</p>
+        </article>
+        <article class="card reveal">
+          <h3>Konsultasi 24 jam</h3>
+          <p>Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, setiap hari, tanpa hari tutup.</p>
+          <p class="stat">24 jam · setiap hari · via WhatsApp</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI: testimonials -->
+  <section class="testimonials" id="testimoni" aria-labelledby="testimoni-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">KATA MEREKA — CONTOH</p>
+        <h2 id="testimoni-title">Kata mereka — contoh.</h2>
+        <p>Tiga suara, tiga hasil — semuanya contoh ilustrasi.</p>
+      </div>
+      <p class="example-note">Testimoni di bawah ini adalah contoh ilustrasi &mdash; bukan kata-kata klien nyata.</p>
+      <div class="quotes">
+        <figure class="quote reveal">
+          <blockquote>&ldquo;Halaman saya akhirnya menjelaskan sendiri kenapa orang harus mampir — saya cuma kirim linknya, sisanya halaman yang bicara.&rdquo;</blockquote>
+          <figcaption><b>Rani Wijaya</b> &middot; Owner, Kopi Langit <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span>
+          <span class="outcome">Reservasi WhatsApp naik 2,3× dalam tiga minggu.</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <blockquote>&ldquo;Klien tidak lagi tanya harga di chat — mereka sudah baca semuanya di halaman, lalu langsung booking.&rdquo;</blockquote>
+          <figcaption><b>Bimo Prasetyo</b> &middot; Founder, Studio Foto Cahaya <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span>
+          <span class="outcome">42 booking dari halaman dalam bulan pertama.</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <blockquote>&ldquo;Saya kira landing page itu buat perusahaan besar. Ternyata toko bunga saya pun punya halaman yang terlihat serius.&rdquo;</blockquote>
+          <figcaption><b>Sinta Maharani</b> &middot; Owner, Toko Bunga Mekar <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span>
+          <span class="outcome">Pesanan online naik 38% dalam dua bulan.</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -565,35 +647,59 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </div>
   </section>
 
-  <!-- KENAPA ADES: rule cards -->
-  <section class="rules-grid" id="kenapa-ades" aria-labelledby="kenapa-ades-title">
+  <!-- LAYANAN & HARGA: service cards -->
+  <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="kicker kicker-dark">KENAPA ADES</p>
-        <h2 id="kenapa-ades-title">Kenapa ADES, bukan template?</h2>
-        <p>Empat alasan yang bisa dicek, bukan janji.</p>
+        <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
+        <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
+        <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
       </div>
       <hr class="divider" aria-hidden="true">
       <div class="cards">
-        <article class="card lead reveal">
-          <h3>Harga tetap, tanpa kejutan</h3>
-          <p>Satu harga tetap untuk satu landing page. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan — tidak ada biaya diam-diam.</p>
-          <p class="stat">Rp1.500.000 — harga tetap Paket Starter</p>
-        </article>
         <article class="card reveal">
-          <h3>Bukti dulu, janji belakangan</h3>
-          <p>Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bisa dibuka, diklik, dan dicek sekarang, bukan janji di brosur.</p>
-          <p class="stat">467/467 validator · 223/223 struktural (build v5)</p>
+          <h3>Paket Starter — Landing page satu halaman</h3>
+          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja. Konsultasi gratis 24 jam; kontrak disetujui dulu, baru di-build. Angka yang bisa dicek sebelum pesan: validator 467/467 · LCP 256 ms · CLS 0. Bukti sebelum pesan: buka Roda Pagi yang live + angka QA di atas — dicek dulu, baru chat.</p>
+          
+          <p class="price">Rp1.500.000</p>
+          
+          <a class="pick btn" href="https://wa.me/6281246027946" data-pick-service="Paket Starter — Landing page satu halaman">Pilih layanan ini</a>
         </article>
-        <article class="card reveal">
-          <h3>Kontrak dulu, baru build</h3>
-          <p>Brief diubah jadi kontrak desain yang kamu setujui dulu. Harga, copy, dan susunan halaman kelihatan sebelum ada yang di-build.</p>
-          <p class="stat">2 revisi termasuk · 7–14 hari kerja</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDI KASUS: case studies -->
+  <section class="case-studies" id="studi-kasus" aria-labelledby="studi-kasus-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">STUDI KASUS — CONTOH</p>
+        <h2 id="studi-kasus-title">Hasilnya, bukan janjinya — contoh.</h2>
+        <p>Tiga contoh, angka di depan.</p>
+      </div>
+      <p class="example-note">Studi kasus di bawah ini adalah contoh ilustrasi &mdash; bukan hasil klien nyata.</p>
+      <hr class="divider" aria-hidden="true">
+      <div class="cases">
+        <article class="case reveal">
+          <h3>Kopi Langit</h3>
+          <p class="case-kind">Landing page warung kopi, Yogyakarta</p>
+          <p>Brief → kontrak → live 9 hari kerja. Satu halaman: menu, jam buka, tombol WhatsApp.</p>
+          <p class="case-result">Reservasi WhatsApp 2,3× dalam tiga minggu.</p>
+          <p><span class="example-badge">Studi kasus contoh &mdash; ilustrasi, bukan klien nyata</span></p>
         </article>
-        <article class="card reveal">
-          <h3>Konsultasi 24 jam</h3>
-          <p>Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, setiap hari, tanpa hari tutup.</p>
-          <p class="stat">24 jam · setiap hari · via WhatsApp</p>
+        <article class="case reveal">
+          <h3>Studio Foto Cahaya</h3>
+          <p class="case-kind">Landing page studio foto, Surabaya</p>
+          <p>Brief → kontrak → live 11 hari kerja. Satu halaman: paket foto, contoh hasil, tombol booking.</p>
+          <p class="case-result">42 booking dari halaman dalam bulan pertama.</p>
+          <p><span class="example-badge">Studi kasus contoh &mdash; ilustrasi, bukan klien nyata</span></p>
+        </article>
+        <article class="case reveal">
+          <h3>Toko Bunga Mekar</h3>
+          <p class="case-kind">Landing page toko bunga, Sidoarjo</p>
+          <p>Brief → kontrak → live 8 hari kerja. Satu halaman: katalog bunga, harga per buket, tombol WhatsApp.</p>
+          <p class="case-result">Pesanan online naik 38% dalam dua bulan.</p>
+          <p><span class="example-badge">Studi kasus contoh &mdash; ilustrasi, bukan klien nyata</span></p>
         </article>
       </div>
     </div>
@@ -710,28 +816,6 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </div>
   </section>
 
-  <!-- LAYANAN & HARGA: service cards -->
-  <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
-        <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
-        <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
-      </div>
-      <hr class="divider" aria-hidden="true">
-      <div class="cards">
-        <article class="card reveal">
-          <h3>Paket Starter — Landing page satu halaman</h3>
-          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja. Konsultasi gratis 24 jam; kontrak disetujui dulu, baru di-build.</p>
-          
-          <p class="price">Rp1.500.000</p>
-          
-          <a class="pick btn" href="https://wa.me/6281246027946" data-pick-service="Paket Starter — Landing page satu halaman">Pilih layanan ini</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- ADEGAN 3D: threejs-signature-scene -->
   <section class="webgl" id="adegan-3d" aria-labelledby="adegan-3d-title">
     <div class="wrap">
@@ -791,7 +875,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       <div class="faq">
         <details>
           <summary>Apa itu ADES?</summary>
-          <p>ADES adalah sistem pembuat landing page satu halaman: brief kamu diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 — pemeriksaan otomatis atas harga, fakta, dan link — sebelum diserahkan.</p>
+          <p>ADES adalah sistem pembuat landing page satu halaman: brief diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 sebelum diserahkan.</p>
         </details>
         <details>
           <summary>Berapa harganya?</summary>
@@ -807,7 +891,11 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
         </details>
         <details>
           <summary>Apakah ada garansi uang kembali?</summary>
-          <p>Tidak ada garansi uang kembali. Yang ada: konsultasi gratis 24 jam, kontrak disetujui dulu baru di-build, dan 2 revisi termasuk — risikonya dibalik lewat proses, bukan janji uang kembali.</p>
+          <p>Tidak ada garansi uang kembali. Yang ada: konsultasi gratis 24 jam, kontrak disetujui dulu, dan 2 revisi termasuk.</p>
+        </details>
+        <details>
+          <summary>Apakah testimoni dan studi kasus di halaman ini nyata?</summary>
+          <p>Tidak. Keduanya contoh ilustrasi — masing-masing berlabel 'Contoh'. Bukti nyatanya: Roda Pagi yang live dan angka validator 467/467.</p>
         </details>
       </div>
       <p class="faq-cta"><a class="btn" href="https://wa.me/6281246027946" target="_blank" rel="noopener">Masih ada pertanyaan? Chat WhatsApp</a></p>
@@ -847,7 +935,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
         <h2 id="siap-pesan-title">Siap pesan paket starter?</h2>
         <p>Chat WhatsApp — ceritakan bisnismu, kontrak disetujui dulu, baru di-build.</p>
       </div>
-      <p class="tagline">Ceritakan bisnismu → setujui kontraknya → live dalam 7–14 hari kerja. Chat WhatsApp — kontrak disetujui dulu, baru di-build.</p>
+      <p class="tagline">Ceritakan bisnismu → setujui kontraknya → live dalam 7–14 hari kerja. Bukti dulu: Roda Pagi live + validator 467/467 + LCP 256 ms. Chat WhatsApp — kontrak disetujui dulu, baru di-build.</p>
       <div class="cta-row reveal">
         <a class="cta btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
         <a class="ghost" href="#contoh-nyata">Lihat contohnya</a>
