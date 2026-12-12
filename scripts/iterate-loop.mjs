@@ -505,7 +505,6 @@ function explore(contractPath, content, opts) {
     }
     proposed = stampExplore(proposed, { iteration: i, label, max: maxIterations, fromScaffold: scaffoldFor(current), toScaffold: pick.scaffold });
     const plan = categorizePlan(current, proposed, revision);
-    const isRegression = pick.score > base.score;
 
     const dir = join(outDir, `iter-${i}`);
     stageAssets(sourceDir, dir);
@@ -530,6 +529,12 @@ function explore(contractPath, content, opts) {
       stopReason = `critique iter-${i} gagal (${crit.reason})`;
       break;
     }
+    // Regression is judged on the FINAL built critique score, not the
+    // pre-revision candidate score: reviseFromCritique may fix the
+    // finding that made the candidate score badly (e.g. narrative's
+    // proof-late is fixed by moving proof to position 2), and the
+    // deployed page is the revised one.
+    const isRegression = crit.critique.score > base.score;
     say(`  kritik iter-${i}: skor ${crit.critique.score}${isRegression ? ` — REGRESI vs base ${base.score}` : ''}`);
     for (const f of crit.critique.findings) say(`    [${f.severity}] ${f.code} — ${f.area}: ${f.detail}`);
     const qa = runQa(dir);
