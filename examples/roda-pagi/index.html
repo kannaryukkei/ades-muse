@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roda Pagi — Bengkel Sepeda, Bandung</title>
 <meta name="description" content="Roda Pagi — bengkel sepeda di Jl. Cihampelas No. 88, Bandung. Servis, ganti ban, setting rem &amp; gigi. Buka Senin–Sabtu 08.00–17.00, Minggu tutup.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Roda Pagi",
+  "description": "Roda Pagi — bengkel sepeda di Jl. Cihampelas No. 88, Bandung. Servis, ganti ban, setting rem & gigi. Buka Senin–Sabtu 08.00–17.00, Minggu tutup.",
+  "address": "Jl. Cihampelas No. 88, Bandung",
+  "openingHours": [
+    "Mo,Tu,We,Th,Fr 08:00-17:00",
+    "Sa 08:00-17:00"
+  ],
+  "priceRange": "Rp60000 - Rp350000"
+}
+</script>
+
 
 <style>
 :root{
@@ -19,12 +34,13 @@
   --c-dark:#1E2A2E;
   --c-surface:#2A3A3F;
   --c-field:#FFFFFF;
+  --c-on-field:#1E2A2E;
   --c-muted:#5C6B70;
   --c-muted-on-dark:#A3ACAF;
   --c-signal:#FF7A2F;
   --c-signal-on-dark:#FF7A2F;
   --c-signal-on-surface:#FF7A2F;
-  --c-on-dark:#F7F3EC;
+  --c-on-dark:#FFFFFF;
   --c-on-signal:#1E2A2E;
   --c-wa:#FF7A2F;
   --c-on-wa:#1E2A2E;
@@ -36,13 +52,22 @@ h1,h2,h3{line-height:1.08;margin:0}
 p{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 :focus-visible{outline:3px solid var(--c-text);outline-offset:2px;box-shadow:0 0 0 5px var(--c-bg)}
 .todo{border:2px dashed var(--c-muted);border-radius:4px;padding:12px 16px;color:var(--c-muted);font-size:14px;margin:12px 0}
 .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;line-height:0}
 .hero h1.visually-hidden{line-height:0}
 
-/* demo strip + header */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100}
+.skip-link:focus{left:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-dark) 0%,rgba(30, 42, 46,.55) 22%,rgba(30, 42, 46,0) 55%)}
+.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
+.hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}
+.hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}/* demo strip + header */
 .strip{background:var(--c-bg);color:var(--c-text);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:8px 12px}
 header.site{background:var(--c-dark);color:var(--c-on-dark);position:sticky;top:0;z-index:20}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
@@ -66,21 +91,12 @@ header.site .cta{flex-shrink:0}
 
 /* hero — full-bleed photo field with overlapping ink panel */
 .hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden}
-.hero-photo{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0;overflow:hidden}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-dark) 0%,rgba(30, 42, 46,.55) 22%,rgba(30, 42, 46,0) 55%)}
-.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
-.hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}
-.hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}
 .kicker{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark)}
 .hero h1{font-size:clamp(40px, 7vw, 84px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
 .hero h1 .line{display:block}
 .hero h1 .hl{color:var(--c-signal-on-dark)}
 .hero h1 .lead{color:var(--white)}
 .hero h1 br{display:none}
-/* Monument wordmark (Pangkas Senja): the visible H1 is the giant outline
-   wordmark; the text H1 is visually hidden. Size from type.scale.display. */
-.hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:clamp(56px, 10vw, 120px);font-weight:900;line-height:1.36;letter-spacing:.01em;color:rgba(255, 255, 255,.9);-webkit-text-fill-color:rgba(255, 255, 255,.22);-webkit-text-stroke:2.5px rgba(255, 255, 255,.9);will-change:transform}
 /* Annotated hero photo (Pangkas Senja): expert dots + labels over the
    photo, toggled by the round eye button; off until the visitor opens it. */
 .eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
@@ -97,15 +113,7 @@ header.site .cta{flex-shrink:0}
 .status{display:inline-flex;align-items:center;min-height:32px;background:var(--c-wa);color:var(--c-on-wa);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.12em;padding:6px 12px;border-radius:999px}
 .hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 
-/* marquee handoff band (Arunika): signal band under the hero, items looped x2 */
-.marquee{background:var(--c-signal);color:var(--c-on-signal);overflow:hidden;padding:0}
-.marquee-track{display:flex;gap:32px;width:max-content;padding:10px 0;white-space:nowrap;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.12em;animation:marquee 32s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
-
 /* sections */
-section{padding:72px 0}
 .section-head{margin-bottom:36px;max-width:60ch}
 .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
 .section-head h2{font-size:clamp(28px, 4vw, 40px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
@@ -180,6 +188,12 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .card .handles{font-size:14px;color:var(--c-muted)}
 .card .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
 .rules-grid .card.lead{grid-column:1 / -1}
+/* proof strip (Fase 11, C1): a horizontal stat strip, not a card grid —
+   flex row with a signal rule per stat; wraps on narrow screens */
+.proof-strip .strip{display:flex;flex-wrap:wrap;gap:32px;margin-top:8px}
+.proof-strip .proof-stat{flex:1 1 200px;min-width:200px;border-left:3px solid var(--c-signal);padding-left:20px}
+.proof-strip .proof-stat .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
+.proof-strip .proof-stat p{color:var(--c-muted);font-size:15px}
 .dim-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;font-size:14px;font-weight:800}
 .dim-note .dim-track{flex:1;min-width:24px;height:2px;background:var(--c-text);position:relative}
 .dim-note .dim-track::before,.dim-note .dim-track::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--c-text)}
@@ -197,12 +211,60 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 @media (prefers-reduced-motion: reduce){.svc,.cta,.figures img{transition:none}}
 .figures figcaption{font-size:13px;color:var(--c-muted);padding:10px 2px 0}
 
-/* testimonials (Fase 6B) */
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+/* Device mockups (Fase 10) — Flowbite device-mockups.md, translated from
+   Tailwind utilities to vanilla CSS. The pattern is the frame, not the
+   classes: a laptop frame is an 8px ink border with a rounded top and a
+   base bar with a centred notch; a phone frame is a 14px ink border with
+   a large radius, a top notch bar, side buttons, and a shadow. The
+   screenshot fills the screen area (object-fit:cover) at its natural
+   aspect — desktop shots are 16:10, the mobile shot is 390:844.
+   The <a> wrapping the mockup is the PhotoSwipe trigger; the figcaption
+   stays outside the link. Higher-specificity img rules below beat the
+   generic .figures img height (280px / 220px) — the frame, not the grid,
+   decides the image box. */
+.figures{align-items:start}
+.figures .mockup{display:block;position:relative;background:var(--c-field);overflow:hidden}
+.figures .mockup-screen{display:block;overflow:hidden}
+.figures figure .mockup-screen img{width:100%;height:100%;object-fit:cover;display:block}
+.mockup-laptop{border:8px solid var(--c-text);border-radius:12px 12px 0 0}
+.mockup-laptop .mockup-screen{aspect-ratio:16/10}
+.mockup-base{position:relative;height:17px;max-width:116%;margin:0 -8%;background:var(--c-text);border-radius:0 0 12px 12px}
+.mockup-base .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:8px;background:var(--c-field);border-radius:0 0 8px 8px}
+.mockup-phone{max-width:260px;margin:0 auto;border:14px solid var(--c-text);border-radius:28px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.mockup-phone .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:14px;background:var(--c-text);border-radius:0 0 12px 12px;z-index:2}
+.mockup-phone .mockup-btn{position:absolute;width:3px;background:var(--c-text);border-radius:2px;z-index:2}
+.mockup-phone .mockup-btn.left1{left:-17px;top:72px;height:32px}
+.mockup-phone .mockup-btn.left2{left:-17px;top:124px;height:46px}
+.mockup-phone .mockup-btn.right{right:-17px;top:142px;height:64px}
+.mockup-phone .mockup-screen{aspect-ratio:390/844}
+.figures a.pswp-link{display:block;text-decoration:none}
+.figures a.pswp-link:focus-visible{outline-offset:4px}
+
+/* testimonials (Fase 6B) — Fase 13: stacked editorial quotes, NOT a card
+ * grid. Three quotes in a row of cards share Kenapa's layout signature
+ * (3 children, grid) and trip the v2.3 rhythm gate; stacked full-width
+ * quotes are a genuinely different rhythm — a rhythm break, as the
+ * Fase 11 learning (testimonial-rhythm-break) intends. */
+.quotes{display:flex;flex-direction:column;gap:24px}
 .quote{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px;margin:0}
-.quote blockquote{margin:0;font-size:17px;line-height:1.5}
+.quote blockquote{margin:0;font-size:20px;line-height:1.45}
 .quote figcaption{margin-top:16px;font-size:14px;color:var(--c-muted)}
 .quote figcaption b{color:var(--c-text)}
+.quote .outcome{display:block;margin-top:8px;font-weight:700;color:var(--c-text)}
+
+/* Fase 13: "Contoh" badges — fictional illustrations, labelled on the
+ * page. Ink text on the light field (the signal orange alone is 2.88:1
+ * on white, too low for small text), signal colour only as the border. */
+.example-badge{display:inline-block;margin-top:8px;padding:2px 10px;border:1.5px solid var(--c-signal);border-radius:999px;color:var(--c-text);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.example-note{margin-top:12px;font-size:14px;color:var(--c-muted)}
+
+/* case studies (Fase 13) */
+.case-studies .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.case{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px}
+.case h3{font-size:19px;font-weight:800}
+.case-kind{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);margin-top:6px}
+.case p{margin-top:10px;font-size:16px;line-height:1.5}
+.case-result{font-size:20px;font-weight:900}
 
 /* cta band (Fase 6B) */
 .cta-band{background:var(--c-dark);color:var(--c-on-dark);text-align:center}
@@ -217,6 +279,14 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .ref-card .ref-component{font-size:14px;color:var(--c-muted);margin-top:6px}
 .ref-card .ref-state{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;margin-top:10px}
 .ref-card a{display:inline-block;margin-top:10px;font-size:13px;word-break:break-all}
+.ref-card .ref-icon{display:block;width:24px;height:24px;margin-bottom:10px;color:var(--c-text)}
+.ref-card .ref-icon svg{display:block}
+
+/* threejs-signature-scene (Fase 8): one WebGL stage + static fallback image */
+.three-stage{position:relative;width:100%;height:70vh;min-height:420px;border-radius:8px;overflow:hidden;background:var(--c-dark)}
+.three-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.three-stage .three-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.three-note{font-size:13px;color:var(--c-muted);margin-top:12px}
 
 /* faq — native <details> accordion, no JS (v2.7 proof.faqMin) */
 .faq{margin-top:40px;border-top:2px solid var(--c-text);padding-top:24px}
@@ -230,6 +300,11 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
    nothing (content-visibility:hidden), but the box is real. Hide it so
    the layout matches what is painted. */
 .faq details:not([open]) p{display:none}
+.faq-cta{margin-top:28px}
+/* The FAQ CTA label is long; .btn is white-space:nowrap, so at 390px
+   it would overflow the viewport (measured 435px scrollWidth). Let the
+   label wrap to two lines instead of widening the page. */
+.faq-cta .btn{white-space:normal;text-align:center;line-height:1.35}
 
 /* hours */
 .hours{background:var(--c-surface);color:var(--c-on-dark);padding:56px 0}
@@ -364,18 +439,117 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   .hero-facts{margin-top:8px;font-size:14px;gap:8px 16px}
   .hero-cta{margin-top:16px;gap:10px}
   .hero-cta .cta{padding:8px 18px}
+  /* Fase 12 scaffolds on mobile: narrative keeps text first (photo band
+     below, shorter than desktop); proof-first keeps its compact hero. */
+  .scaffold-narrative .hero-photo{height:26vh}
+  .scaffold-proof-first .hero .wrap{padding-top:16px;padding-bottom:16px}
   .strip{padding:4px 16px;font-size:12px}
-  .hero h1{font-size:clamp(34px,9vw,52px)}
+  /* Fase 10: the mobile H1 follows the same type scale as desktop
+     (type.scale.h1 — Open Props fluid-3 in v5), not a second hardcoded
+     clamp. At 390px fluid-3 computes to 35.1px, the same value the old
+     clamp(34px,9vw,52px) produced there; the difference shows at
+     600–640px, where the scale — not the breakpoint — decides. */
+  .hero h1{font-size:clamp(40px, 7vw, 84px)}
   footer .cols{grid-template-columns:1fr}
   form.booking{padding:20px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+/* Fase 14 — hero framings */
+.hero-framing-full-bleed-photo .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
+.hero-framing-full-bleed-photo .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-full-bleed-photo .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.55) 100%)}
+.hero-framing-full-bleed-photo .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:120px}
+.hero-framing-immersive-image .hero-photo{position:relative;width:100%;height:70vh;margin:0;overflow:hidden}
+.hero-framing-immersive-image .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-immersive-image .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.hero-framing-immersive-image .wrap{margin-top:-160px;position:relative;z-index:2}
+.hero-framing-editorial-asymmetric .hero-photo{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:64vh;margin:0;overflow:hidden}
+.hero-framing-editorial-asymmetric .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-editorial-asymmetric .hero-photo::after{display:none}
+.hero-editorial{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero-framing-text-led .hero-photo{position:relative;width:100%;height:32vh;margin:24px 0 0;overflow:hidden}
+.hero-framing-text-led .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-text-led .hero-photo::after{display:none}
+.hero-framing-interaction-led .hero-demo{margin-top:24px;border:2px solid var(--c-on-dark);border-radius:8px;padding:24px}
+.hero-framing-monument-wordmark .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
+.hero-framing-monument-wordmark .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-monument-wordmark .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.5) 100%)}
+/* Fase 14 — horizontal-scroll gallery (scroll-snap, numbered captions) */
+.hscroll-gallery{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.hscroll-gallery figure{flex:0 0 78vw;max-width:900px;scroll-snap-align:start;margin:0}
+.hscroll-gallery img{width:100%;height:68vh;object-fit:cover;border-radius:4px}
+.hscroll-gallery figcaption{font-size:14px;margin-top:8px}
+.hscroll-gallery .fig-num{font-weight:900;margin-right:8px}
+/* Fase 14 — ledgers (price / proof) */
+.ledger-group{padding-top:8px}
+.ledger-group h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 4px}
+.ledger-row{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--c-muted)}
+.ledger-row .ledger-name{font-weight:800;font-size:17px}
+.ledger-row .ledger-desc{color:var(--c-muted);font-size:14px}
+.ledger-row .ledger-dots{flex:1;border-bottom:2px dotted var(--c-muted);min-width:24px}
+.ledger-row .ledger-price{font-weight:900;white-space:nowrap}
+/* Fase 14 — horizontal process ledger */
+.process-ledger{display:flex;gap:24px;overflow-x:auto;padding:8px 0 16px;scroll-snap-type:x mandatory;list-style:none;margin:0}
+.process-ledger .pstep{flex:0 0 280px;scroll-snap-align:start;border-top:4px solid var(--c-text);padding-top:16px}
+/* Fase 14 — hours as a statement */
+.hours-statement .big-statement{font-size:clamp(28px,5vw,48px);font-weight:900;line-height:1.15;max-width:22ch}
+.hours-statement .address{font-size:18px;margin-top:16px}
+.hours-statement .btn{margin-top:24px}
+/* Fase 14 — hero-photo-human-moment */
+.human-moment img{object-position:center 30%}
+@media (max-width:860px){
+  .hero-editorial{grid-template-columns:1fr}
+  .hero-framing-immersive-image .hero-photo{height:52vh}
+  .hero-framing-full-bleed-photo .wrap{padding-top:72px;padding-bottom:72px}
+  .hscroll-gallery figure{flex-basis:86vw}
+  .hscroll-gallery img{height:52vh}
+}
+/* Fase 14 (v9) — editorial-ledger: full-bleed alternating fields, varied
+   heads, demo-led hero, generic ledger. NOTE (12 Des 2026, R4): the
+   odd-section dark-field rules used to live HERE in cssFase14 (shared) and
+   painted EVERY site's odd sections dark — Senja/Arunika contrast FAILs
+   (muted text on dark). They now live in the editorial-ledger branch of
+   cssScaffold() (P7b), scoped .scaffold-editorial-ledger. What stays here
+   is component CSS only: renderers that fire only when declared. */
+.head-numeral{font-size:clamp(56px,10vw,120px);font-weight:900;line-height:1;color:var(--c-signal);margin:0 0 8px}
+.hero-demo-frame{margin:32px 0 24px}
+.hero-demo-facade{position:relative;border:1px solid var(--c-muted);border-radius:12px;overflow:hidden;background:var(--c-surface)}
+.hero-demo-facade img{display:block;width:100%;height:auto}
+.hero-demo-load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--c-signal);color:var(--c-on-signal);font-weight:800;font-size:15px;padding:12px 20px;min-height:44px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap}
+.hero-demo-frame iframe{display:block;width:100%;height:70vh;border:1px solid var(--c-muted);border-radius:12px;background:var(--c-surface)}
+.hero-demo-fallback{margin-top:12px;font-size:14px}
+.hero-demo-fallback a{color:var(--c-on-dark);text-decoration:underline}
+.ledger-item{padding:16px 0;border-bottom:1px solid var(--c-muted)}
+.ledger-item .ledger-row{border-bottom:0;padding:0}
+.ledger-item .ledger-desc{color:var(--c-muted);font-size:15px;line-height:1.6;margin:8px 0 0;max-width:68ch}
+.hero-evidence{margin-top:16px;font-size:14px;color:var(--c-muted-on-dark)}
+/* Kartu .quote/.case SELALU di atas field -> teksnya warna on-field
+   (kontras terbaik terhadap field, dihitung themeFor). Dulu --c-dark
+   hardcode — benar untuk tema terang (field putih) tapi salah untuk tema
+   gelap (field gelap + teks gelap). */
+.quote,.case{color:var(--c-on-field)}
+@media (max-width:860px){
+  .hero-demo-frame iframe{height:60vh}
+}
+/* Layar sempit: baris ledger membungkus (nama di atas, harga di bawah). */
+@media (max-width:640px){
+  .ledger-row{flex-wrap:wrap}
+  .ledger-row .ledger-dots{display:none}
+  .ledger-row .ledger-price{white-space:normal;text-align:left}
+  .ledger-item .ledger-row .ledger-price{white-space:normal}
+}
+/* CTA di bawah ledger butuh jarak >= pergeseran reveal (gsap.from y:24):
+   tanpa jarak, harga di baris terakhir yang ter-wrap menabrak CTA saat
+   halaman baru dimuat (sebelum scroll) — overlap 11px di 390px. */
+.ledger .btn{margin-top:28px}
+
 </style>
 </head>
-<body>
-<a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
+<body class="scaffold-monument">
+<a class="skip-link" href="#utama">Lewati ke konten utama</a>
 <header class="site">
   <div class="strip">ADES v2.7 — Demo, bukan situs nyata</div>
   <div class="wrap">
@@ -390,8 +564,8 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   </div>
 </header>
 <main id="utama" tabindex="-1">
-  <!-- HERO: full-bleed photo field, ink panel overlapping the photo edge -->
-  <section class="hero" aria-labelledby="hero-title">
+  <!-- HERO: full-bleed-photo — one photo field, copy overlaid -->
+  <section class="hero hero-framing-full-bleed-photo" aria-labelledby="hero-title">
     <figure class="hero-photo">
       <img src="assets/workshop.jpg" alt="Bengkel sepeda: sepeda di stand perbaikan, dinding penuh sepeda di belakangnya" width="1280" height="853" fetchpriority="high" data-scrub>
       <figcaption>Foto ilustrasi berlisensi — bukan foto Roda Pagi.</figcaption>
@@ -400,7 +574,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       <p class="kicker">BENGKEL SEPEDA — CIHAMPELAS, BANDUNG</p>
       <h1 id="hero-title">
         <span class="line lead">Sepeda kembali</span><br>
-        <span class="line hl">jalan hari ini.</span>
+        <span class="line">jalan hari ini.</span>
       </h1>
       <div class="hero-time" aria-label="08.00 WIB · buka Senin–Sabtu">
         <span class="big">08.00</span><span class="unit">WIB · buka Senin–Sabtu</span>
@@ -468,7 +642,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       </div>
       <div class="steps-grid">
         <figure class="steps-photo">
-          <img src="assets/tools.jpg" alt="Dinding perkakas bengkel: kunci, tang, dan pompa tersusun rapi di pegboard" width="1280" height="853">
+          <img src="assets/tools.jpg" alt="Dinding perkakas bengkel: kunci, tang, dan pompa tersusun rapi di pegboard" width="1280" height="853" loading="lazy">
           <figcaption>Foto ilustrasi berlisensi — dinding perkakas bengkel.</figcaption>
         </figure>
         <div>
@@ -493,7 +667,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </div>
   </section>
 
-  <!-- DI DALAM BENGKEL: two captioned figures + FAQ -->
+  <!-- DI DALAM BENGKEL: proof gallery — PhotoSwipe lightbox + Flowbite device mockups -->
   <section class="workshop" id="di-dalam-bengkel" aria-labelledby="di-dalam-bengkel-title">
     <div class="wrap">
       <div class="section-head reveal">
@@ -504,37 +678,17 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       <p>Perkakas di tempatnya, rak perawatan lengkap. Foto-foto di sini berlisensi dan dipakai sebagai ilustrasi — bukan foto Roda Pagi.</p>
       <div class="figures">
         <figure class="reveal">
-          <img src="assets/atelier.jpg" alt="Atelier sepeda kayu: sepeda tua di stand, perkakas tergantung di dinding kayu" width="1280" height="920">
+          <a class="pswp-link" href="assets/atelier.jpg" data-pswp-width="1280" data-pswp-height="920" aria-label="Buka ukuran penuh: Atelier sepeda kayu: sepeda tua di stand, perkakas tergantung di dinding kayu">
+            <span class="mockup mockup-laptop"><span class="mockup-screen"><img src="assets/atelier.jpg" alt="Atelier sepeda kayu: sepeda tua di stand, perkakas tergantung di dinding kayu" width="1280" height="920" loading="lazy"></span></span><span class="mockup-base" aria-hidden="true"><span class="mockup-notch"></span></span>
+          </a>
           <figcaption>Foto: atelier sepeda kayu.</figcaption>
         </figure>
         <figure class="reveal">
-          <img src="assets/oils.jpg" alt="Rak perawatan: botol oli, sealant ban, dan poles berjejer di rak" width="1280" height="853">
+          <a class="pswp-link" href="assets/oils.jpg" data-pswp-width="1280" data-pswp-height="853" aria-label="Buka ukuran penuh: Rak perawatan: botol oli, sealant ban, dan poles berjejer di rak">
+            <span class="mockup mockup-laptop"><span class="mockup-screen"><img src="assets/oils.jpg" alt="Rak perawatan: botol oli, sealant ban, dan poles berjejer di rak" width="1280" height="853" loading="lazy"></span></span><span class="mockup-base" aria-hidden="true"><span class="mockup-notch"></span></span>
+          </a>
           <figcaption>Foto: rak perawatan bengkel.</figcaption>
         </figure>
-      </div>
-      <div class="faq" id="faq">
-        <h3>Yang perlu kamu tahu.</h3>
-        <p class="lede">Jawaban singkat tentang jam buka, harga, aturan booking, dan status demo.</p>
-        <details>
-          <summary>Kapan Roda Pagi buka?</summary>
-          <p>Senin–Sabtu 08.00–17.00. Minggu tutup.</p>
-        </details>
-        <details>
-          <summary>Berapa harga tune-up dasar?</summary>
-          <p>Tune-up dasar Rp150.000. Semua harga ada di papan layanan.</p>
-        </details>
-        <details>
-          <summary>Bisa booking di hari yang sama?</summary>
-          <p>Bisa, kalau pesan sebelum 10.00. Lewat dari itu, dikerjakan hari kerja berikutnya.</p>
-        </details>
-        <details>
-          <summary>Apakah sepeda harus ditinggal?</summary>
-          <p>Ya, drop-off di toko (Jl. Cihampelas No. 88). Ambil saat selesai.</p>
-        </details>
-        <details>
-          <summary>Apakah booking ini benar-benar terkirim?</summary>
-          <p>Tidak. Form ini hanya demo; tidak ada data yang dikirim atau disimpan.</p>
-        </details>
       </div>
     </div>
   </section>
@@ -574,57 +728,66 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
         <h2 id="pesan-title">Pesan dulu, sepeda langsung dikerjakan.</h2>
         <p>Pilih layanan — harga langsung terlihat.</p>
       </div>
-      <div class="order-grid">
-        <div class="rules">
+      <div class="order-grid generic">
+        <form class="booking" id="bookingForm" novalidate>
+          <div class="error-panel" id="errorPanel" tabindex="-1" hidden>
+            <h3>Belum lengkap</h3>
+            <ul id="errorList"></ul>
+          </div>
+          <div class="confirm-panel" id="konfirmasi" tabindex="-1" hidden>
+            <h3 id="confirmTitle">Booking tercatat (demo)</h3>
+            <p id="confirmText"></p>
+            <p class="demo-note">Ini demo — tidak ada data yang dikirim atau disimpan di mana pun.</p>
+          </div>
+          <fieldset class="opt-group">
+            <legend>1 · Layanan</legend>
+            <div class="opt-grid">
+              <label><input type="radio" name="step-0" value="Tune-up dasar" checked><span class="opt-card"><b>Tune-up dasar</b><span>Rp150.000</span></span></label>
+              <label><input type="radio" name="step-0" value="Servis lengkap"><span class="opt-card"><b>Servis lengkap</b><span>Rp350.000</span></span></label>
+              <label><input type="radio" name="step-0" value="Ganti ban dalam"><span class="opt-card"><b>Ganti ban dalam</b><span>Rp75.000</span></span></label>
+              <label><input type="radio" name="step-0" value="Ganti rantai"><span class="opt-card"><b>Ganti rantai</b><span>Rp120.000</span></span></label>
+              <label><input type="radio" name="step-0" value="Setting rem &amp; gigi"><span class="opt-card"><b>Setting rem &amp; gigi</b><span>Rp60.000</span></span></label>
+              <label><input type="radio" name="step-0" value="Cuci &amp; poles"><span class="opt-card"><b>Cuci &amp; poles</b><span>Rp90.000</span></span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="step-1">2 · Nama pemesan</label>
+            <input id="step-1" name="step-1" type="text" autocomplete="name" placeholder="Nama Anda">
+          </div>
+          <div class="field">
+            <label for="step-2">3 · Tanggal drop-off</label>
+            <input id="step-2" name="step-2" type="date">
+            <p class="hint">Minggu tutup — pilih hari Senin–Sabtu. Pesan sebelum 10.00 untuk hari yang sama.</p>
+          </div>
+          <button class="submit" type="submit">Booking servis</button>
+          <p class="demo-note">Form demo — tidak ada data yang dikirim atau disimpan.</p>
+        </form>
+        <aside class="order-aside" aria-label="Ringkasan booking">
+          <div class="summary summary-dark reveal" id="summary" aria-label="Ringkasan booking">
+            <h3>Ringkasan booking</h3>
+            <div class="sum-row"><span>Layanan</span><strong id="sum-step-0">—</strong></div>
+            <div class="sum-row"><span>Nama pemesan</span><strong id="sum-step-1">—</strong></div>
+            <div class="sum-row"><span>Tanggal drop-off</span><strong id="sum-step-2">—</strong></div>
+            <div class="sum-total"><span>Total bayar di tempat</span><strong id="sum-total">Rp0</strong></div>
+            <div class="meter-wrap">
+              <p class="meter-label" id="meter-label">0 dari 3 data terisi</p>
+              <div class="meter" aria-hidden="true"><i id="meter-fill"></i></div>
+            </div>
+            
+          </div>
+          <div class="mini-hours" aria-label="Jam buka singkat">
+            <div class="row"><span>Senin – Sabtu</span><span><b>08.00 – 17.00</b></span></div>
+            <div class="row"><span>Minggu</span><span class="closed">Tutup</span></div>
+          </div>
+          <div class="rules">
           <ul>
             <li><b>Sebelum 10.00</b> — booking hari yang sama dikerjakan hari itu juga.</li>
             <li><b>Lewat 10.00</b> — dikerjakan hari kerja berikutnya (Minggu libur).</li>
             <li><b>Drop-off di toko</b> — antar ke Jl. Cihampelas No. 88, ambil saat selesai.</li>
             <li><b>Bayar di toko</b> — setelah servis selesai dan dicek bersama.</li>
           </ul>
-          <div class="mini-hours" aria-label="Jam buka singkat">
-            <div class="row"><span>Senin – Sabtu</span><span><b>08.00 – 17.00</b></span></div>
-            <div class="row"><span>Minggu</span><span class="closed">Tutup</span></div>
           </div>
-        </div>
-        <form class="booking reveal" id="bookingForm" novalidate>
-          <div class="error-panel" id="errorPanel" tabindex="-1" hidden>
-            <h3>Belum lengkap</h3>
-            <ul id="errorList"></ul>
-          </div>
-          <div class="confirm-panel" id="konfirmasi" tabindex="-1" hidden>
-            <h3>Booking tercatat (demo)</h3>
-            <p id="confirmText"></p>
-            <p class="demo-note">Ini demo — tidak ada data yang dikirim atau disimpan di mana pun.</p>
-          </div>
-          <div class="field">
-            <label for="layananSelect">Layanan</label>
-            <select id="layananSelect" name="layanan">
-              <option value="" data-price="0">— Pilih layanan —</option>
-              <option value="Tune-up dasar" data-price="150000">Tune-up dasar — Rp150.000</option>
-              <option value="Servis lengkap" data-price="350000">Servis lengkap — Rp350.000</option>
-              <option value="Ganti ban dalam" data-price="75000">Ganti ban dalam — Rp75.000 (+ harga ban)</option>
-              <option value="Ganti rantai" data-price="120000">Ganti rantai — Rp120.000 (+ harga rantai)</option>
-              <option value="Setting rem &amp; gigi" data-price="60000">Setting rem &amp; gigi — Rp60.000</option>
-              <option value="Cuci &amp; poles" data-price="90000">Cuci &amp; poles — Rp90.000</option>
-            </select>
-          </div>
-          <div class="price-live" aria-live="polite">
-            <span class="label">Harga jasa</span>
-            <span class="value" id="hargaLive">Rp0</span>
-          </div>
-          <div class="field">
-            <label for="nama">Nama pemesan</label>
-            <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Nama Anda">
-          </div>
-          <div class="field">
-            <label for="tanggal">Tanggal drop-off</label>
-            <input id="tanggal" name="tanggal" type="date">
-            <p class="hint">Minggu tutup — pilih hari Senin–Sabtu. Pesan sebelum 10.00 untuk hari yang sama.</p>
-          </div>
-          <button class="submit" type="submit">Booking servis</button>
-          <p class="demo-note">Form demo — tidak ada data yang dikirim atau disimpan.</p>
-        </form>
+        </aside>
       </div>
     </div>
   </section>
@@ -667,6 +830,8 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   function fmtDate(d){
     return new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
   }
+  var SERVICES = [{"name":"Tune-up dasar","price":150000,"durationMin":0},{"name":"Servis lengkap","price":350000,"durationMin":0},{"name":"Ganti ban dalam","price":75000,"durationMin":0},{"name":"Ganti rantai","price":120000,"durationMin":0},{"name":"Setting rem & gigi","price":60000,"durationMin":0},{"name":"Cuci & poles","price":90000,"durationMin":0}];
+  var STEPS = [{"i":0,"label":"Layanan","kind":"service"},{"i":1,"label":"Nama pemesan","kind":"text"},{"i":2,"label":"Tanggal drop-off","kind":"date"}];
 
   // ---- open/closed pill (Asia/Jakarta) ----
   var pill = document.getElementById("statusPill");
@@ -691,32 +856,82 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   }
   setPill();
 
-  // ---- live price ----
-  var layanan = document.getElementById("layananSelect");
-  var hargaLive = document.getElementById("hargaLive");
-  function updatePrice(){
-    if (!layanan || !hargaLive) return;
-    var opt = layanan.options[layanan.selectedIndex];
-    var price = opt ? parseInt(opt.getAttribute("data-price") || "0", 10) : 0;
-    hargaLive.textContent = rp(price);
-  }
-  if (layanan) { layanan.addEventListener("change", updatePrice); updatePrice(); }
-
-  // ---- booking ----
+  // ---- step-driven form (Fase 14 C-20): every field, summary row and
+  // validation message follows contract.form.steps — no hardcoded
+  // "Pilih Barber", no "x dari 5" meter. ----
   var form = document.getElementById("bookingForm");
   if (!form) return;
-  var nama = document.getElementById("nama");
-  var tanggal = document.getElementById("tanggal");
   var errorPanel = document.getElementById("errorPanel");
   var errorList = document.getElementById("errorList");
   var confirmPanel = document.getElementById("konfirmasi");
   var confirmText = document.getElementById("confirmText");
+  var meterFill = document.getElementById("meter-fill");
+  var meterLabel = document.getElementById("meter-label");
 
+  function stepValue(i){
+    var st = STEPS[i];
+    if (st.kind === 'service' || st.kind === 'person' || st.kind === 'time' || st.kind === 'choice') {
+      var r = form.querySelector('input[name="step-' + i + '"]:checked');
+      return r ? r.value : "";
+    }
+    var el = document.getElementById("step-" + i);
+    return el ? (el.value || "").trim() : "";
+  }
+  function serviceData(){
+    var i = STEPS.findIndex(function (s) { return s.kind === 'service'; });
+    if (i < 0) return { name: "", price: 0, durationMin: 0 };
+    var v = stepValue(i);
+    for (var k = 0; k < SERVICES.length; k++) if (SERVICES[k].name === v) return SERVICES[k];
+    return { name: "", price: 0, durationMin: 0 };
+  }
   function nextWorkingDay(from){
     var d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
     do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0);
     return d;
   }
+  function updateSummary(){
+    var filled = 0;
+    STEPS.forEach(function (st, i) {
+      var v = stepValue(i);
+      if (v) filled += 1;
+      var cell = document.getElementById("sum-step-" + i);
+      if (cell) {
+        if (st.kind === 'date' && v) {
+          var d = new Date(v + "T12:00:00");
+          cell.textContent = isNaN(d.getTime()) ? v : fmtDate(d);
+        } else cell.textContent = v || "—";
+      }
+    });
+    var svc = serviceData();
+    var total = document.getElementById("sum-total");
+    if (total) total.textContent = rp(svc.price);
+    if (meterFill) {
+      meterFill.style.width = (filled / STEPS.length * 100) + "%";
+      meterFill.classList.toggle("full", filled === STEPS.length);
+    }
+    if (meterLabel) {
+      if (filled === STEPS.length) meterLabel.textContent = "Semua data lengkap — tinggal tekan kirim.";
+      else meterLabel.textContent = filled + " dari " + STEPS.length + " data terisi.";
+    }
+  }
+  form.addEventListener("change", updateSummary);
+  form.addEventListener("input", updateSummary);
+  // Pick links (service / person cards): check the matching radio in the
+  // step of that kind and refresh the summary. No preventDefault — the
+  // anchor still navigates to the form.
+  document.addEventListener("click", function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest("a[data-pick-service], a[data-pick-barber]") : null;
+    if (!t) return;
+    var svc = t.getAttribute("data-pick-service");
+    var per = t.getAttribute("data-pick-barber");
+    var si = STEPS.findIndex(function (s) { return s.kind === 'service'; });
+    var pi = STEPS.findIndex(function (s) { return s.kind === 'person'; });
+    if (svc && si >= 0) { var r = form.querySelector('input[name="step-' + si + '"][value="' + svc + '"]'); if (r) r.checked = true; }
+    if (per && pi >= 0) { var r2 = form.querySelector('input[name="step-' + pi + '"][value="' + per + '"]'); if (r2) r2.checked = true; }
+    updateSummary();
+  });
+    updateSummary();
+
   function showErrors(msgs){
     errorList.innerHTML = "";
     msgs.forEach(function(m){
@@ -731,19 +946,15 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     var msgs = [];
-    var opt = layanan.options[layanan.selectedIndex];
-    var service = opt ? opt.value : "";
-    var price = opt ? parseInt(opt.getAttribute("data-price") || "0", 10) : 0;
-    if (!service) msgs.push("Layanan belum dipilih.");
-    if (!nama.value.trim()) msgs.push("Nama pemesan belum diisi.");
-    var dateVal = tanggal.value;
+    STEPS.forEach(function (st, i) {
+      if (!stepValue(i)) msgs.push(st.label + " belum diisi.");
+    });
+    var dateVal = 2 >= 0 ? stepValue(2) : "";
     var dateObj = null;
-    if (!dateVal) {
-      msgs.push("Tanggal drop-off belum dipilih.");
-    } else {
+    if (dateVal) {
       dateObj = new Date(dateVal + "T12:00:00");
       if (isNaN(dateObj.getTime())) {
-        msgs.push("Tanggal drop-off tidak valid.");
+        msgs.push("Tanggal tidak valid.");
       } else if (dateObj.getDay() === 0) {
         msgs.push("Kami tutup hari Minggu — pilih hari lain.");
       }
@@ -751,16 +962,22 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     if (msgs.length) { showErrors(msgs); return; }
     var today = new Date();
     var todayStr = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-    var jakartaHour = nowLocal().hour;
-    var note;
-    if (dateVal === todayStr) {
-      note = jakartaHour < 10
-        ? "Dikerjakan hari ini."
-        : "Dikerjakan " + fmtDate(nextWorkingDay(today)) + " (hari kerja berikutnya).";
-    } else {
-      note = "Dikerjakan pada tanggal tersebut.";
+    var jakartaHour = (typeof nowLocal === "function") ? nowLocal().hour : -1;
+    var note = "";
+    if (dateVal === todayStr && false) {
+      note = "Dijadwalkan " + fmtDate(nextWorkingDay(today)) + " (hari kerja berikutnya).";
+    } else if (dateVal === todayStr) {
+      note = "Dijadwalkan hari ini.";
+    } else if (dateVal) {
+      note = "Dijadwalkan pada tanggal tersebut.";
     }
-    confirmText.textContent = service + " — " + rp(price) + ", " + fmtDate(dateObj) + ". " + note + " Drop-off di Jl. Cihampelas No. 88. Bayar di toko setelah selesai.";
+    var detail = STEPS.map(function (st, i) {
+      var v = stepValue(i);
+      if (st.kind === 'date' && v && dateObj) v = fmtDate(dateObj);
+      return st.label + ": " + v;
+    }).join("\n");
+    var svc = serviceData();
+        confirmText.textContent = detail.split("\n").join(" · ") + (svc.price ? " — total " + rp(svc.price) : "") + (note ? " " + note : "") + " ";
     errorPanel.hidden = true;
     confirmPanel.hidden = false;
     confirmPanel.focus();
@@ -778,9 +995,8 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* Hero load-in: text staggers up, photo settles from a slight zoom. */
-  gsap.from('.hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta',
-    { y: 18, opacity: 0, duration: 0.55, stagger: 0.07, ease: 'power3.out', clearProps: 'all' });
+
+  /* Fase 14 (C-12): motion.heroIntro tidak dideklarasikan — tidak ada animasi load-in hero. */
 
   /* Hero photo: pre-scaled so the scroll parallax never exposes an edge.
      No settle zoom (Fase 4A): the photo's rendered box is measured against
@@ -801,6 +1017,8 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   });
 })();
 </script>
+
+
 
 
 
