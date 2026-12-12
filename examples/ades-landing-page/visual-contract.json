@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2.7,
-  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v8, Visual Contract v2.7",
+  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v10, Visual Contract v2.7 — Fase 15C: arah D1 (deal lightbox-gallery) + review D3–D6 + wiring 44 repo",
   "brief": "Jasa pembuatan landing page, Online — seluruh Indonesia. Konsultasi 24 jam setiap hari via WhatsApp, tidak ada hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000. v8 (Fase 13): arah baru dari nol — hero menampilkan produk asli (tangkapan layar Roda Pagi yang live, bukan foto stok), identitas oranye sinyal, copy berani; testimoni + studi kasus adalah CONTOH FIKTIF berlabel atas izin user 12 Des 2026 (tidak pernah disajikan sebagai klien nyata); bukti nyata tetap Roda Pagi, angka QA build v5, dan harga final.",
   "thesis": "Website yang menunjukkan produknya, bukan stok foto: hero-nya tangkapan layar Roda Pagi yang live, buktinya angka yang bisa dicek, dan suaranya testimoni + studi kasus contoh yang diberi label jelas — bukan janji.",
   "feeling": "Berani, jujur, bisa dicek — hero oranye sinyal di atas tinta hangat, produk asli di depan, bukti angka tepat di bawah hero, lalu suara contoh yang diberi label.",
@@ -43,58 +43,10 @@
     ],
     "contrast": [
       {
-        "text": "paper #F7F2E8",
-        "background": "ink #1A1512",
-        "backgroundAsRendered": "#1A1512 solid",
-        "ratio": 16.23,
-        "size": "normal",
-        "pass": true
-      },
-      {
-        "text": "orange #F4600C",
-        "background": "ink #1A1512",
-        "backgroundAsRendered": "#1A1512 solid",
-        "ratio": 5.63,
-        "size": "large",
-        "pass": true
-      },
-      {
-        "text": "white #FFFFFF",
-        "background": "ink #1A1512",
-        "backgroundAsRendered": "#1A1512 solid",
-        "ratio": 18.1,
-        "size": "large",
-        "pass": true
-      },
-      {
-        "text": "orange #F4600C",
-        "background": "slate #2A211A",
-        "backgroundAsRendered": "#2A211A solid",
-        "ratio": 4.9,
-        "size": "normal",
-        "pass": true
-      },
-      {
-        "text": "paper #F7F2E8",
-        "background": "slate #2A211A",
-        "backgroundAsRendered": "#2A211A solid",
-        "ratio": 14.14,
-        "size": "normal",
-        "pass": true
-      },
-      {
         "text": "ink #1A1512",
         "background": "paper #F7F2E8",
         "backgroundAsRendered": "#F7F2E8 solid",
         "ratio": 16.23,
-        "size": "normal",
-        "pass": true
-      },
-      {
-        "text": "steel #6B5D4F",
-        "background": "paper #F7F2E8",
-        "backgroundAsRendered": "#F7F2E8 solid",
-        "ratio": 5.7,
         "size": "normal",
         "pass": true
       },
@@ -111,6 +63,102 @@
         "background": "white #FFFFFF",
         "backgroundAsRendered": "#FFFFFF solid",
         "ratio": 18.1,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "paper #F7F2E8",
+        "background": "ink #1A1512",
+        "backgroundAsRendered": "#1A1512 solid",
+        "ratio": 16.23,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "paper #F7F2E8",
+        "background": "slate #2A211A",
+        "backgroundAsRendered": "#2A211A solid",
+        "ratio": 14.14,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "paper #F7F2E8",
+        "background": "steel #6B5D4F",
+        "backgroundAsRendered": "#6B5D4F solid",
+        "ratio": 5.7,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "orange #F4600C",
+        "background": "ink #1A1512",
+        "backgroundAsRendered": "#1A1512 solid",
+        "ratio": 5.63,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "orange #F4600C",
+        "background": "slate #2A211A",
+        "backgroundAsRendered": "#2A211A solid",
+        "ratio": 4.9,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "orange #F4600C",
+        "background": "white #FFFFFF",
+        "backgroundAsRendered": "#FFFFFF solid",
+        "ratio": 3.22,
+        "size": "large",
+        "pass": true
+      },
+      {
+        "text": "steel #6B5D4F",
+        "background": "paper #F7F2E8",
+        "backgroundAsRendered": "#F7F2E8 solid",
+        "ratio": 5.7,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "steel #6B5D4F",
+        "background": "white #FFFFFF",
+        "backgroundAsRendered": "#FFFFFF solid",
+        "ratio": 6.36,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "ink #1A1512",
+        "backgroundAsRendered": "#1A1512 solid",
+        "ratio": 18.1,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "slate #2A211A",
+        "backgroundAsRendered": "#2A211A solid",
+        "ratio": 15.78,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "orange #F4600C",
+        "backgroundAsRendered": "#F4600C solid",
+        "ratio": 3.22,
+        "size": "large",
+        "pass": true
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "steel #6B5D4F",
+        "backgroundAsRendered": "#6B5D4F solid",
+        "ratio": 6.36,
         "size": "normal",
         "pass": true
       }
@@ -180,7 +228,7 @@
     },
     "demo": {
       "url": "https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/",
-      "label": "Roda Pagi — live, bisa di-scroll",
+      "label": "Roda Pagi live, bisa di-scroll",
       "fallbackLabel": "Buka Roda Pagi di tab baru"
     }
   },
@@ -430,9 +478,9 @@
       "vendor/ScrollTrigger.min.js",
       "vendor/lenis.min.js"
     ],
-    "heroLoadInMs": 900,
+    "heroLoadInMs": 550,
     "revealCount": 34,
-    "_revealCountNote": "Dihitung ulang dari build Fase 13 (12 Des 2026): 50 reveal ter-emit dari budget 999; v7 42 sudah tidak berlaku karena section Testimoni + Studi Kasus.",
+    "_revealCountNote": "Dihitung ulang dari build Fase 15C (12 Des 2026): 34 reveal ter-emit dari budget 999; sama dengan v9 (34).",
     "parallaxPct": 0,
     "parallaxCentred": true,
     "parallaxOversizePct": 0,
@@ -477,7 +525,15 @@
       "\"Dibangun Dengan\" sebagai section dinding — Fase 14 (L1): provenance pindah ke footer, tidak ada yang sesudah penutup."
     ],
     "mode": "selective",
-    "rationale": "GSAP reveals + centred parallax 6% + Lenis smooth scroll: halaman harus TERASA dibangun saat di-scroll, bukan cuma terlihat dibangun saat diam. Tidak ada pin di v4: pin-scale v3 menahan scroll selama +=60% dan itulah yang membuat user merasa scroll \"sangat kehambat\". ScrollTrigger tetap dipakai (scrub parallax foto hero), Lenis tetap (desktop-only, mati di touch + reduced motion). Satu adegan three.js di tengah halaman adalah momen gerak kedua setelah marquee — dengan lazy-init + pause saat offscreen (fix Fase 8) sehingga tidak membebani scroll."
+    "rationale": "GSAP reveals + centred parallax 6% + Lenis smooth scroll: halaman harus TERASA dibangun saat di-scroll, bukan cuma terlihat dibangun saat diam. Tidak ada pin di v4: pin-scale v3 menahan scroll selama +=60% dan itulah yang membuat user merasa scroll \"sangat kehambat\". ScrollTrigger tetap dipakai (scrub parallax foto hero), Lenis tetap (desktop-only, mati di touch + reduced motion). Satu adegan three.js di tengah halaman adalah momen gerak kedua setelah marquee — dengan lazy-init + pause saat offscreen (fix Fase 8) sehingga tidak membebani scroll.",
+    "heroIntro": {
+      "selector": ".hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta",
+      "y": 18,
+      "opacity": 0,
+      "duration": 0.55,
+      "stagger": 0.02,
+      "ease": "power3.out"
+    }
   },
   "stance": {
     "sourceTruth": "Satu-satunya bukti yang sah adalah situs yang sudah live dan lolos QA — Roda Pagi, dibangun ulang dari kontrak dan di-diff dengan HTML emas — ditambah angka QA build v5 yang sudah diukur.",
@@ -558,6 +614,25 @@
         "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
         "kind": "font",
         "purpose": "Space Grotesk + Inter webfonts (Google Fonts, OFL-1.1 per keluarga)"
+      },
+      {
+        "url": "https://fonts.googleapis.com",
+        "kind": "preconnect",
+        "purpose": "Preconnect WDG PERF-05 ke origin Google Fonts CSS agar font pertama tiba lebih cepat; bukan stylesheet, di-emit sebagai <link rel=\"preconnect\">",
+        "fallback": {
+          "kind": "degrades-gracefully",
+          "detail": "Bila origin tidak terjangkau, preconnect diabaikan browser dan font tetap dimuat lewat stylesheet seperti biasa — halaman tetap jalan dengan fallback system-ui."
+        }
+      },
+      {
+        "url": "https://fonts.gstatic.com",
+        "kind": "preconnect",
+        "crossorigin": true,
+        "purpose": "Preconnect WDG PERF-05 ke origin file font Google Fonts (crossorigin, tempat file woff2 tinggal); bukan stylesheet, di-emit sebagai <link rel=\"preconnect\" crossorigin>",
+        "fallback": {
+          "kind": "degrades-gracefully",
+          "detail": "Bila origin tidak terjangkau, preconnect diabaikan browser dan font tetap dimuat lewat stylesheet seperti biasa — halaman tetap jalan dengan fallback system-ui."
+        }
       },
       {
         "url": "https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/",
@@ -689,7 +764,7 @@
       "paper": "background",
       "orange": "signal",
       "steel": "text",
-      "white": "text"
+      "white": "background"
     },
     "signalHex": "#F4600C",
     "signalMaxElements": 6,
@@ -728,5 +803,92 @@
       "use": "QA performa halaman ini — LCP/CLS/INP build nyata diukur dengan web-vitals saat QA; bukan runtime halaman."
     }
   ],
-  "scaffold": "editorial-ledger"
+  "scaffold": "editorial-ledger",
+  "moments": [
+    {
+      "id": "lightbox-gallery",
+      "name": "Lightbox gallery",
+      "source": "data/patterns/photoswipe-lightbox-gallery.json"
+    }
+  ],
+  "directionApplied": {
+    "directionSlug": "ades-landing-page",
+    "directionKind": "service",
+    "deal": {
+      "palette": "pinned:ades-landing-page",
+      "typePairing": "pinned:ades-landing-page",
+      "hero": "demo-led",
+      "moment": "lightbox-gallery",
+      "attempts": 2
+    },
+    "appliedAt": "2026-12-12",
+    "changes": [
+      "palette.tokens: [ink,slate,paper,orange,steel,white] -> [ink,slate,paper,orange,steel,white] (contrast dihitung ulang: 15 pasangan lolos, 10 di bawah 3:1 dicatat di directionApplied.droppedContrastPairs)",
+      "type.families: Space Grotesk + Inter -> Space Grotesk + Inter",
+      "hero.framing: demo-led -> demo-led",
+      "moments: lightbox-gallery (direkam di kontrak; belum ada renderer binding)"
+    ],
+    "droppedContrastPairs": [
+      {
+        "text": "ink #1A1512",
+        "background": "slate #2A211A",
+        "ratio": 1.15,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "ink #1A1512",
+        "background": "steel #6B5D4F",
+        "ratio": 2.85,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "paper #F7F2E8",
+        "background": "orange #F4600C",
+        "ratio": 2.88,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "paper #F7F2E8",
+        "background": "white #FFFFFF",
+        "ratio": 1.12,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "orange #F4600C",
+        "background": "paper #F7F2E8",
+        "ratio": 2.88,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "orange #F4600C",
+        "background": "steel #6B5D4F",
+        "ratio": 1.98,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "steel #6B5D4F",
+        "background": "ink #1A1512",
+        "ratio": 2.85,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "steel #6B5D4F",
+        "background": "slate #2A211A",
+        "ratio": 2.48,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "steel #6B5D4F",
+        "background": "orange #F4600C",
+        "ratio": 1.98,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "paper #F7F2E8",
+        "ratio": 1.12,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      }
+    ]
+  }
 }
