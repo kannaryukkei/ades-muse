@@ -14,6 +14,14 @@
  *   rendered QA still has to run (qa-site / qa-commercial).
  * - Node stdlib only, zero dependencies.
  *
+ * Fase 14 (2026-12-12, COMPILER_REBUILD_SPEC §1a): destructive rebuild.
+ * No default form: an undeclared scaffold / hero framing / layoutPattern /
+ * handoff kind / gallery form fails the build instead of silently rendering
+ * the Roda Pagi shape. Dispatch is a registry (LAYOUT_RENDERERS); hero,
+ * CSS, WebGL, motion and the form are all driven by contract declarations.
+ * L1–L9/M1–M8 hard gates are deleted; their learnings live on as the R-*
+ * result checks (QA_MAP §6) at the bottom of this file.
+ *
  * Fase 6B (2026-12-11): the compiler learned the Pangkas Senja + Arunika
  * patterns — dedicated renderers for card-grid, process, testimonials,
  * cta-band, reference-grid and the marquee handoff; a semantic theme layer
@@ -167,27 +175,28 @@ function lightenTo(hex, bgHex, minRatio = 4.5) {
 }
 function themeFor(contract) {
   const tokens = contract.palette?.tokens ?? [];
-  const byName = new Map(tokens.map((t) => [t.name, t]));
   const roles = contract.colorRoles?.roles ?? {};
   const byRole = (role) => tokens.filter((t) => roles[t.name] === role);
-  const brand = byRole('brand')[0] ?? tokens[0] ?? { name: 'ink', hex: '#1E2A2E' };
-  const inkTok = byName.get('ink') ?? brand;
-  const isDark = (luminance(inkTok.hex) ?? 0) > 0.5;
+  const brand = byRole('brand')[0] ?? tokens[0] ?? { name: 'brand', hex: '#1E2A2E' };
   const bgRole = byRole('background');
-  const bg = isDark ? brand : (byName.get('paper') ?? bgRole[0] ?? brand);
-  const surface = byName.get('slate')
-    ?? bgRole.find((t) => t.hex.toUpperCase() !== String(bg.hex).toUpperCase())
-    ?? brand;
-  const field = byName.get('white') ?? (isDark ? (bgRole[0] ?? brand) : brand);
-  const text = inkTok;
-  const muted = byName.get('steel') ?? byName.get('ink-2')
-    ?? byRole('text').find((t) => t.name !== text.name) ?? text;
-  const signal = tokens.find((t) => String(t.hex).toUpperCase() === String(contract.colorRoles?.signalHex ?? '').toUpperCase())
-    ?? byRole('signal')[0] ?? brand;
-  const onDark = byName.get('paper')
-    ?? ((luminance(inkTok.hex) ?? 0) > 0.5 ? inkTok : null)
-    ?? [...tokens].sort((a, b) => (luminance(b.hex) ?? 0) - (luminance(a.hex) ?? 0))[0]
-    ?? { hex: '#FFFFFF' };
+  // Fase 14 (C-05): no hardcoded token NAMES anywhere below. The page
+  // background is the background-role token (or the brand token when none
+  // is declared); isDark comes from that token's luminance, not from a
+  // name. A contract with its own token names renders correctly.
+  // Fase 14 (v9, R2): page background = token background TERANG
+  // (luminance tertinggi), bukan bgRole[0]. Palet ADES punya dua token
+  // background (slate gelap + paper terang); bgRole[0] = slate membalik
+  // seluruh tema vs build v8 live (bg paper, text ink, field white).
+  // Tanpa nama hardcode: terang dipilih dari luminance.
+  const bgTok = [...bgRole].sort((a, b) => (luminance(b.hex) ?? 0) - (luminance(a.hex) ?? 0))[0] ?? brand;
+  const isDark = (luminance(bgTok.hex) ?? 0) < 0.5;
+  const bg = isDark ? brand : bgTok;
+  const surface = bgRole.find((t) => t.hex.toUpperCase() !== String(bg.hex).toUpperCase()) ?? brand;
+  // field: TIDAK dihitung di sini — butuh text (R3, di bawah, setelah
+  // text/muted). R2 awal (lightest-overall) benar untuk tema terang
+  // (ADES -> white) tapi merusak tema gelap: token terang keseluruhan
+  // adalah text itu sendiri (Arunika cream) -> kartu cream + teks cream.
+  const textRole = byRole('text');
   const bestOn = (hex) => {
     let best = null;
     let bestRatio = -1;
@@ -195,9 +204,31 @@ function themeFor(contract) {
       const r = contrastRatio(t.hex, hex);
       if (r !== null && r > bestRatio) { bestRatio = r; best = t; }
     }
-    return best ?? text;
+    return best ?? textRole[0] ?? brand;
   };
-  const wa = byName.get('wa') ?? signal;
+  // Body text: kontras terbaik di atas page background di antara token
+  // role text/brand (ADES di atas paper -> ink, seperti v8 live — bukan
+  // steel, dan bukan putih). muted: kontras terbaik role text di atas bg
+  // di luar text (ADES -> steel, seperti v8 live).
+  const textCandidates = tokens.filter((t) => roles[t.name] === 'text' || roles[t.name] === 'brand');
+  const textSorted = [...textCandidates].sort((a, b) => (contrastRatio(b.hex, bg.hex) ?? 0) - (contrastRatio(a.hex, bg.hex) ?? 0));
+  const text = textSorted[0] ?? bestOn(bg.hex);
+  const mutedCandidates = [...textRole].filter((t) => t.name !== text.name)
+    .sort((a, b) => (contrastRatio(b.hex, bg.hex) ?? 0) - (contrastRatio(a.hex, bg.hex) ?? 0));
+  const muted = mutedCandidates[0]
+    ?? [...tokens].filter((t) => t.name !== text.name)
+      .sort((a, b) => (contrastRatio(b.hex, bg.hex) ?? 0) - (contrastRatio(a.hex, bg.hex) ?? 0))[0]
+    ?? text;
+  // R3: field = token dengan kontras TERBAIK terhadap text, di antara token
+  // di luar bg dan di luar text. Bukan luminance tertinggi (R2 awal):
+  // untuk tema gelap token terang = text itu sendiri -> kartu + teks
+  // warnanya sama (Arunika 1:1). ADES -> white, Arunika -> surface gelap.
+  const field = [...tokens].filter((t) => t.hex.toUpperCase() !== String(bg.hex).toUpperCase() && t.hex.toUpperCase() !== String(text.hex).toUpperCase())
+    .sort((a, b) => (contrastRatio(b.hex, text.hex) ?? 0) - (contrastRatio(a.hex, text.hex) ?? 0))[0] ?? brand;
+  const signal = tokens.find((t) => String(t.hex).toUpperCase() === String(contract.colorRoles?.signalHex ?? '').toUpperCase())
+    ?? byRole('signal')[0] ?? brand;
+  const onDark = bestOn(brand.hex);
+  const wa = byRole('signal')[1] ?? signal;
   return {
     isDark,
     bg: bg.hex,
@@ -205,6 +236,7 @@ function themeFor(contract) {
     darkRgb: rgbTriplet(brand.hex) ?? '0, 0, 0',
     surface: surface.hex,
     field: field.hex,
+    onField: bestOn(field.hex).hex,
     text: text.hex,
     muted: muted.hex,
     signal: signal.hex,
@@ -219,28 +251,29 @@ function themeFor(contract) {
 }
 
 /**
- * H1 two-tone rule (Fase 6B). The highlighted line takes highlightColor;
- * the LAST line takes actionColor; every other line is plain text. The old
- * rule coloured EVERY non-lead line with the action colour, which is wrong
- * for Arunika ("Potong rapi. / Tanpa antre. / Harga jelas." — only line 3
- * is amber in the original). It is also exactly the Roda Pagi rule for a
- * 2-line H1 (line 1 highlight, line 2 action) and the Fase 2 "baris 1
- * putih, baris 2 oranye" decision. Returns the action line's index, or -1
- * when there is none (single line, or the highlighted line IS the last).
+ * Fase 14 (C-04): H1 colour is a per-line DECLARATION, not a law.
+ * hero.h1Lines entries are strings (legacy: the tone is derived from
+ * hero.highlightedLine) or { text, tone } with tone plain|highlight|
+ * action. There is no "last line is always action" rule any more —
+ * h1ActionLineIndex() is deleted.
  */
-function h1ActionLineIndex(hero) {
-  const lines = Array.isArray(hero?.h1Lines) ? hero.h1Lines : [];
-  if (lines.length < 2) return -1;
-  const hl = hero.highlightedLine ?? 0;
-  const last = lines.length - 1;
-  return hl === last ? -1 : last;
+function h1LineText(line) {
+  return typeof line === 'string' ? line : String(line?.text ?? '');
+}
+function h1LineTone(hero, i, line) {
+  if (line && typeof line === 'object' && typeof line.tone === 'string') return line.tone;
+  return i === (hero?.highlightedLine ?? 0) ? 'highlight' : 'plain';
+}
+function h1ToneClass(tone) {
+  return tone === 'highlight' ? 'line lead' : tone === 'action' ? 'line hl' : 'line';
 }
 
 // Fase 12 — page scaffolds: three genuinely different shapes for the
 // same contract, so the iteration loop can challenge one shape with
 // another instead of nudging numbers on a single scaffold.
 //   monument    — the historic shape: giant outline wordmark hero
-//                  (pattern monument-wordmark-hero) + marquee handoff,
+//                  (Fase 14: the wordmark is hero framing
+//                  'monument-wordmark', not a pattern) + marquee handoff,
 //                  photo field at the hero's right (42%).
 //   proof-first — compact hero (narrower photo, smaller H1, tighter
 //                  padding, no marquee band) so the proof strip below
@@ -251,10 +284,21 @@ function h1ActionLineIndex(hero) {
 // The scaffold is a rendering choice, not a gate: every scaffold must
 // pass the same structural + repo-validator gates, and the compiler
 // warns (never silently defaults) on an unknown value.
-export const SCAFFOLDS = ['monument', 'proof-first', 'narrative'];
+// Fase 14 (C-01) supersedes that: a missing/unknown scaffold now FAILS
+// the build in scaffoldFor() above.
+// Fase 14 (C-01): 'monument' is one scaffold among equals — there is no
+// default scaffold. A contract that does not declare one (or declares an
+// unknown one) FAILS the build instead of silently rendering monument.
+export const SCAFFOLDS = ['monument', 'proof-first', 'narrative', 'editorial-ledger'];
 export function scaffoldFor(contract) {
   const s = contract?.scaffold;
-  return SCAFFOLDS.includes(s) ? s : 'monument';
+  if (typeof s !== 'string' || s.length === 0) {
+    throw new Error('ades: scaffold tidak dideklarasikan — contract.scaffold wajib diisi (salah satu dari: monument, proof-first, narrative, editorial-ledger). Tanpa deklarasi eksplisit build gagal (Fase 14 C-01).');
+  }
+  if (!SCAFFOLDS.includes(s)) {
+    throw new Error(`ades: scaffold "${s}" tidak dikenal — pilih salah satu dari: ${SCAFFOLDS.join(', ')} (Fase 14 C-01).`);
+  }
+  return s;
 }
 
 // ---------------------------------------------------------------- CSS ---
@@ -300,11 +344,17 @@ function cssFor(contract) {
   const displaySize = typeof scale.display === 'string' ? scale.display : h1Size;
   const basePx = scale.basePx ?? 17;
   const displayWeight = type.displayWeight ?? 900;
-  const hlHex = contract.hero?.highlightColor ?? theme.signal;
+  // Fase 14 (C-11): wordmark fill/stroke come from the contract
+  // (hero.wordmark.fill/stroke) when declared; otherwise from the hero
+  // highlight colour, as before.
+  const wmDecl = contract.hero?.wordmark ?? {};
+  const hlHex = wmDecl.fill ?? contract.hero?.highlightColor ?? theme.signal;
   const hlFill = rgbTriplet(hlHex);
-  const wordmarkFill = hlFill ? `rgba(${hlFill},.22)` : hlHex;
-  const wordmarkStroke = hlFill ? `rgba(${hlFill},.9)` : hlHex;
+  const wordmarkFill = typeof wmDecl.fill === 'string' ? wmDecl.fill : (hlFill ? `rgba(${hlFill},.22)` : hlHex);
+  const wordmarkStroke = typeof wmDecl.stroke === 'string' ? wmDecl.stroke : (hlFill ? `rgba(${hlFill},.9)` : hlHex);
 
+  const scaffold = scaffoldFor(contract);
+  const framing = contract.hero?.framing;
   return `:root{
 ${vars}
   --c-bg:${theme.bg};
@@ -312,6 +362,7 @@ ${vars}
   --c-dark:${theme.dark};
   --c-surface:${theme.surface};
   --c-field:${theme.field};
+  --c-on-field:${theme.onField};
   --c-muted:${theme.muted};
   --c-muted-on-dark:${theme.mutedOnDark};
   --c-signal:${theme.signal};
@@ -329,13 +380,16 @@ h1,h2,h3{line-height:1.08;margin:0}
 p{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
-.wrap{max-width:1120px;margin:0 auto;padding:0 ${gutter}px}
 :focus-visible{outline:3px solid var(--c-text);outline-offset:2px;box-shadow:0 0 0 5px var(--c-bg)}
 .todo{border:2px dashed var(--c-muted);border-radius:4px;padding:12px 16px;color:var(--c-muted);font-size:14px;margin:12px 0}
 .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;line-height:0}
 .hero h1.visually-hidden{line-height:0}
 
-/* demo strip + header */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100}
+.skip-link:focus{left:8px}
+`
+    + cssScaffold(scaffold, { gutter, theme })
+    + `/* demo strip + header */
 .strip{background:var(--c-bg);color:var(--c-text);font-weight:800;font-size:13px;letter-spacing:${labelLsCss}em;text-transform:uppercase;text-align:center;padding:8px 12px}
 header.site{background:var(--c-dark);color:var(--c-on-dark);position:sticky;top:0;z-index:20}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
@@ -359,21 +413,12 @@ header.site .cta{flex-shrink:0}
 
 /* hero — full-bleed photo field with overlapping ink panel */
 .hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden}
-.hero-photo{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0;overflow:hidden}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-dark) 0%,rgba(${theme.darkRgb},.55) 22%,rgba(${theme.darkRgb},0) 55%)}
-.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
-.hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}
-.hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}
 .kicker{font-size:14px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-on-dark)}
 .hero h1{font-size:${h1Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
 .hero h1 .line{display:block}
 .hero h1 .hl{color:var(--c-signal-on-dark)}
 .hero h1 .lead{color:${tokenVar(contract, contract.hero?.highlightColor)}}
 .hero h1 br{display:none}
-/* Monument wordmark (Pangkas Senja): the visible H1 is the giant outline
-   wordmark; the text H1 is visually hidden. Size from type.scale.display. */
-.hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:${displaySize};font-weight:${displayWeight};line-height:1.36;letter-spacing:.01em;color:${wordmarkStroke};-webkit-text-fill-color:${wordmarkFill};-webkit-text-stroke:2.5px ${wordmarkStroke};will-change:transform}
 /* Annotated hero photo (Pangkas Senja): expert dots + labels over the
    photo, toggled by the round eye button; off until the visitor opens it. */
 .eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
@@ -389,31 +434,8 @@ header.site .cta{flex-shrink:0}
 .hero-facts b{color:var(--c-on-dark)}
 .status{display:inline-flex;align-items:center;min-height:32px;background:var(--c-wa);color:var(--c-on-wa);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:${labelLsCss}em;padding:6px 12px;border-radius:999px}
 .hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-/* Fase 12 scaffolds — shape differences the compiler actually renders.
-   monument: the base rules above ARE the monument shape (42% side photo,
-   marquee handoff); nothing to override. proof-first: compact hero so the
-   proof strip dominates. narrative: text-led hero, photo as a band below. */
-.scaffold-proof-first .hero-photo{width:30%}
-.scaffold-proof-first .hero .wrap{padding-top:28px;padding-bottom:32px}
-.scaffold-proof-first .hero h1{font-size:clamp(1.75rem,7vw,2.75rem);max-width:20ch}
-.scaffold-proof-first .proof-strip{padding-top:40px;padding-bottom:40px}
-.scaffold-proof-first .proof-strip .proof-stat .stat{font-size:clamp(32px,4.5vw,44px)}
-.scaffold-narrative .hero{display:flex;flex-direction:column}
-.scaffold-narrative .hero .wrap{order:1;padding-top:40px;padding-bottom:32px}
-.scaffold-narrative .hero h1{max-width:24ch}
-.scaffold-narrative .hero-sub{max-width:68ch}
-.scaffold-narrative .hero-photo{position:relative;width:100%;height:38vh;order:2}
-.scaffold-narrative .hero-photo::after{background:linear-gradient(180deg,rgba(${theme.darkRgb},0) 55%,var(--c-dark) 100%)}
-
-/* marquee handoff band (Arunika): signal band under the hero, items looped x2 */
-.marquee{background:var(--c-signal);color:var(--c-on-signal);overflow:hidden;padding:0}
-.marquee-track{display:flex;gap:32px;width:max-content;padding:10px 0;white-space:nowrap;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:${labelLsCss}em;animation:marquee 32s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
 /* sections */
-section{padding:72px 0}
 .section-head{margin-bottom:36px;max-width:60ch}
 .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
 .section-head h2{font-size:${h2Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.01em}
@@ -583,7 +605,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .ref-card .ref-icon svg{display:block}
 
 /* threejs-signature-scene (Fase 8): one WebGL stage + static fallback image */
-.three-stage{position:relative;width:100%;height:70vh;min-height:420px;border-radius:8px;overflow:hidden;background:#14213d}
+.three-stage{position:relative;width:100%;height:70vh;min-height:420px;border-radius:8px;overflow:hidden;background:var(--c-dark)}
 .three-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .three-stage .three-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .three-note{font-size:13px;color:var(--c-muted);margin-top:12px}
@@ -755,25 +777,120 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-}`;
+}
+`
+    + (contract.hero?.handoff?.kind === 'marquee' ? `/* marquee handoff band (Arunika): signal band under the hero, items looped x2 */
+.marquee{background:var(--c-signal);color:var(--c-on-signal);overflow:hidden;padding:0}
+.marquee-track{display:flex;gap:32px;width:max-content;padding:10px 0;white-space:nowrap;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:${labelLsCss}em;animation:marquee 32s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+` : '')
+    + (framing === 'monument-wordmark' ? `/* Monument wordmark (Pangkas Senja): the visible H1 is the giant outline
+   wordmark; the text H1 is visually hidden. Size from type.scale.display. */
+.hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:${displaySize};font-weight:${displayWeight};line-height:1.36;letter-spacing:.01em;color:${wordmarkStroke};-webkit-text-fill-color:${wordmarkFill};-webkit-text-stroke:2.5px ${wordmarkStroke};will-change:transform}
+` : '')
+    + cssFase14();
+}
+
+
+
+/**
+ * Fase 14 (C-02): stylesheet per scaffold. Each scaffold declares its own
+ * container width, section rhythm and hero geometry; the base carries none
+ * of it. Monument keeps the historic values (wrap 1120px, section 72px,
+ * hero photo 42% right with the dark gradient); proof-first is the compact
+ * hero (30% photo); narrative is the text-led hero (photo band below).
+ * The marquee band is NOT here — it travels with the marquee handoff
+ * (cssFor emits it only when handoff.kind is 'marquee').
+ */
+function cssScaffold(scaffold, v) {
+  const wrap = `.wrap{max-width:1120px;margin:0 auto;padding:0 ${v.gutter}px}\n`;
+  const rhythm = `section{padding:72px 0}\n`;
+  const grad90 = `background:linear-gradient(90deg,var(--c-dark) 0%,rgba(${v.theme.darkRgb},.55) 22%,rgba(${v.theme.darkRgb},0) 55%)`;
+  const grad180 = `background:linear-gradient(180deg,rgba(${v.theme.darkRgb},0) 55%,var(--c-dark) 100%)`;
+  const cap = `.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}`;
+  const badge = `.hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}`;
+  if (scaffold === 'proof-first') {
+    return wrap + rhythm + `
+.scaffold-proof-first .hero-photo{position:absolute;top:0;right:0;bottom:0;width:30%;margin:0;overflow:hidden}
+.scaffold-proof-first .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.scaffold-proof-first .hero-photo::after{content:"";position:absolute;inset:0;${grad90}}
+.scaffold-proof-first ${cap}
+.scaffold-proof-first ${badge}
+.scaffold-proof-first .hero .wrap{position:relative;z-index:2;padding-top:28px;padding-bottom:32px}
+.scaffold-proof-first .hero h1{font-size:clamp(1.75rem,7vw,2.75rem);max-width:20ch}
+.scaffold-proof-first .proof-strip{padding-top:40px;padding-bottom:40px}
+.scaffold-proof-first .proof-strip .proof-stat .stat{font-size:clamp(32px,4.5vw,44px)}
+`;
+  }
+  if (scaffold === 'editorial-ledger') {
+    // Fase 14 (v9): full-bleed alternating fields, ledger sections, varied
+    // heads. The wrap is fluid/wide (1240px), not the uniform 1120px;
+    // the dark/paper alternation lives in THIS branch (P7b, scoped
+    // .scaffold-editorial-ledger) — never in shared cssFase14 (R4: global
+    // nth-of-type broke Senja/Arunika contrast). The hero has no photo
+    // rules — demo-led uses an iframe frame.
+    return `.wrap{max-width:1240px;margin:0 auto;padding:0 ${v.gutter}px}\n` +
+      `section{padding:88px 0}\n` + `
+.scaffold-editorial-ledger .hero{background:var(--c-dark);color:var(--c-on-dark)}
+.scaffold-editorial-ledger .hero h1{font-size:clamp(2.5rem,8vw,5rem);max-width:20ch}
+.scaffold-editorial-ledger .hero .wrap{padding-top:56px;padding-bottom:64px}
+.scaffold-editorial-ledger .section-head h2{font-size:clamp(1.75rem,4vw,2.5rem)}
+.scaffold-editorial-ledger main section:nth-of-type(odd){background:var(--c-dark);color:var(--c-on-dark)}
+.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-name,.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-price,.scaffold-editorial-ledger main section:nth-of-type(odd) h2,.scaffold-editorial-ledger main section:nth-of-type(odd) h3{color:var(--c-on-dark)}
+.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-desc,.scaffold-editorial-ledger main section:nth-of-type(odd) .section-head p{color:var(--c-muted-on-dark)}
+.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-dots{border-bottom-color:var(--c-muted-on-dark)}
+.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-row{border-bottom-color:var(--c-muted-on-dark)}
+.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-item{border-bottom-color:var(--c-muted-on-dark)}
+.scaffold-editorial-ledger main section:nth-of-type(odd) .big-statement{color:var(--c-on-dark)}
+.scaffold-editorial-ledger main section:nth-of-type(odd) .head-numeral{color:var(--c-signal-on-dark)}
+.scaffold-editorial-ledger main section:nth-of-type(odd) .example-note,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep p,.scaffold-editorial-ledger main section:nth-of-type(odd) .hscroll-gallery figcaption{color:var(--c-muted-on-dark)}
+.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num{color:var(--c-on-dark)}
+`;
+  }
+  if (scaffold === 'narrative') {
+    return wrap + rhythm + `
+.scaffold-narrative .hero{display:flex;flex-direction:column}
+.scaffold-narrative .hero .wrap{order:1;position:relative;z-index:2;padding-top:40px;padding-bottom:32px}
+.scaffold-narrative .hero h1{max-width:24ch}
+.scaffold-narrative .hero-sub{max-width:68ch}
+.scaffold-narrative .hero-photo{position:relative;width:100%;height:38vh;order:2;margin:0;overflow:hidden}
+.scaffold-narrative .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.scaffold-narrative .hero-photo::after{content:"";position:absolute;inset:0;${grad180}}
+.scaffold-narrative ${cap}
+.scaffold-narrative ${badge}
+`;
+  }
+  // monument
+  return wrap + rhythm + `
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-dark) 0%,rgba(${v.theme.darkRgb},.55) 22%,rgba(${v.theme.darkRgb},0) 55%)}
+.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
+.hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}
+.hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}`;
 }
 
 // ------------------------------------------------------------------ JS ---
 
-/** Booking + open/closed pill script, parameterised by the content pack. */
+/** Booking + open/closed pill script, parameterised by the content pack.
+ * Fase 14 (C-09/C-20): the Roda Pagi legacy path (service select +
+ * drop-off date, cutoff 10.00, "Dikerjakan… / Drop-off di…") is DELETED.
+ * The only form script is step-driven: it reads contract.form.steps[]
+ * ({label, kind, options?}) — kinds: service, person, date, time, text,
+ * choice. No step is invented: a form section without declared steps
+ * fails the build in renderForm, and this script emits only the status
+ * pill when there is no form to drive. */
 function bookingScript(content, contract) {
   const hours = content.hours ?? {};
   const closedDayIndex = Number.isInteger(hours.closedDayIndex) ? hours.closedDayIndex : 0;
   const timezone = content.timezone ?? 'Asia/Jakarta';
-  const address = content.business?.address ?? '';
   const closedDayName = (hours.rows ?? []).find((r) => r.closed)?.day ?? 'Minggu';
   const weekdayShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][closedDayIndex] ?? 'Sun';
-  // closedDayIndex -1 (Arunika, Pilot 1): no closed day at all — the pill
-  // must never claim a closure. openHour 0 with closeHour >= 24 is a
-  // 24-hour service. (Pilot 1 compiler fix, 2026-12-11.)
-  // Fase 8: content.hours.pillText (a literal status string) overrides the
-  // computed open/closed text — a proof site has no opening hours, so the
-  // pill must never invent "Buka 08.00 hari ini" from default hours.
+  // closedDayIndex -1: no closed day at all. openHour 0 with closeHour >= 24
+  // is a 24-hour service.
   const pillText = typeof hours.pillText === 'string' && hours.pillText.length > 0 ? hours.pillText : null;
   const neverClosed = closedDayIndex === -1;
   const alwaysOpen = neverClosed && (hours.openHour ?? 8) === 0 && (hours.closeHour ?? 17) >= 24;
@@ -806,25 +923,33 @@ function bookingScript(content, contract) {
   }
   setPill();
 `;
-  // ---- generic booking form (Fase 6B): content.booking drives the form.
-  // Service / barber / time-slot option grids, a live summary with a
-  // completeness meter, and a WhatsApp handoff when content.booking
-  // names a waNumber. No Roda Pagi drop-off language anywhere here.
-  const booking = content.booking;
-  if (booking) {
-    const services = (content.services?.flat ?? []).map((it) => ({
-      name: it.name,
-      price: Number(String(it.price ?? '').replace(/[^0-9]/g, '')) || 0,
-      durationMin: Number(it.durationMin) || 0,
-    }));
-    const waNumber = typeof booking.waNumber === 'string' ? booking.waNumber.replace(/[^0-9]/g, '') : '';
-    const sameDayCutoff = typeof booking.sameDayCutoff === 'string' ? booking.sameDayCutoff : null;
-    const cutoffHour = sameDayCutoff ? Number(String(sameDayCutoff).split('.')[0]) : null;
-    const defaultDateToday = booking.defaultDateToday === true;
-    const businessName = content.business?.name ?? '';
-    const demoNote = booking.demoNote ?? '';
-    const summaryNote = booking.summaryNote ?? '';
+  const steps = Array.isArray(contract.form?.steps) ? contract.form.steps : null;
+  const booking = content.booking ?? null;
+  // No declared form steps: only the status pill runs (a page without a
+  // form section has nothing else to drive; a form section without steps
+  // already failed the build in renderForm).
+  if (!steps) {
     return `<script>
+(function(){
+  "use strict";
+${pillBlock}})();
+</script>`;
+  }
+  const services = (content.services?.flat ?? []).map((it) => ({
+    name: it.name,
+    price: Number(String(it.price ?? '').replace(/[^0-9]/g, '')) || 0,
+    durationMin: Number(it.durationMin) || 0,
+  }));
+  const waNumber = typeof booking?.waNumber === 'string' ? booking.waNumber.replace(/[^0-9]/g, '') : '';
+  const sameDayCutoff = typeof booking?.sameDayCutoff === 'string' ? booking.sameDayCutoff : null;
+  const cutoffHour = sameDayCutoff ? Number(String(sameDayCutoff).split('.')[0]) : null;
+  const defaultDateToday = booking?.defaultDateToday === true;
+  const businessName = content.business?.name ?? '';
+  const demoNote = booking?.demoNote ?? '';
+  const summaryNote = booking?.summaryNote ?? '';
+  const stepsJson = JSON.stringify(steps.map((s, i) => ({ i, label: s.label ?? `Langkah ${i + 1}`, kind: s.kind })));
+  const dateStepIdx = steps.findIndex((s) => s.kind === 'date');
+  return `<script>
 (function(){
   "use strict";
   var fmtIDR = new Intl.NumberFormat("id-ID");
@@ -833,32 +958,34 @@ function bookingScript(content, contract) {
     return new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
   }
   var SERVICES = ${JSON.stringify(services)};
+  var STEPS = ${stepsJson};
 ${pillBlock}
-  // ---- live summary + completeness meter ----
+  // ---- step-driven form (Fase 14 C-20): every field, summary row and
+  // validation message follows contract.form.steps — no hardcoded
+  // "Pilih Barber", no "x dari 5" meter. ----
   var form = document.getElementById("bookingForm");
   if (!form) return;
-  var nama = document.getElementById("nama");
-  var tanggal = document.getElementById("tanggal");
   var errorPanel = document.getElementById("errorPanel");
   var errorList = document.getElementById("errorList");
   var confirmPanel = document.getElementById("konfirmasi");
   var confirmText = document.getElementById("confirmText");
-  var sumService = document.getElementById("sum-service");
-  var sumBarber = document.getElementById("sum-barber");
-  var sumDate = document.getElementById("sum-date");
-  var sumTime = document.getElementById("sum-time");
-  var sumDuration = document.getElementById("sum-duration");
-  var sumTotal = document.getElementById("sum-total");
   var meterFill = document.getElementById("meter-fill");
   var meterLabel = document.getElementById("meter-label");
 
-  function checkedValue(name){
-    var el = form.querySelector('input[name="' + name + '"]:checked');
-    return el ? el.value : "";
+  function stepValue(i){
+    var st = STEPS[i];
+    if (st.kind === 'service' || st.kind === 'person' || st.kind === 'time' || st.kind === 'choice') {
+      var r = form.querySelector('input[name="step-' + i + '"]:checked');
+      return r ? r.value : "";
+    }
+    var el = document.getElementById("step-" + i);
+    return el ? (el.value || "").trim() : "";
   }
   function serviceData(){
-    var v = checkedValue("layanan");
-    for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].name === v) return SERVICES[i];
+    var i = STEPS.findIndex(function (s) { return s.kind === 'service'; });
+    if (i < 0) return { name: "", price: 0, durationMin: 0 };
+    var v = stepValue(i);
+    for (var k = 0; k < SERVICES.length; k++) if (SERVICES[k].name === v) return SERVICES[k];
     return { name: "", price: 0, durationMin: 0 };
   }
   function nextWorkingDay(from){
@@ -867,49 +994,50 @@ ${pillBlock}
     return d;
   }
   function updateSummary(){
+    var filled = 0;
+    STEPS.forEach(function (st, i) {
+      var v = stepValue(i);
+      if (v) filled += 1;
+      var cell = document.getElementById("sum-step-" + i);
+      if (cell) {
+        if (st.kind === 'date' && v) {
+          var d = new Date(v + "T12:00:00");
+          cell.textContent = isNaN(d.getTime()) ? v : fmtDate(d);
+        } else cell.textContent = v || "—";
+      }
+    });
     var svc = serviceData();
-    var barber = checkedValue("barber");
-    var time = checkedValue("jam");
-    var dateVal = tanggal.value;
-    var dateObj = dateVal ? new Date(dateVal + "T12:00:00") : null;
-    var name = nama.value.trim();
-    if (sumService) sumService.textContent = svc.name || "—";
-    if (sumBarber) sumBarber.textContent = barber || "—";
-    if (sumDate) sumDate.textContent = (dateObj && !isNaN(dateObj.getTime())) ? fmtDate(dateObj) : "—";
-    if (sumTime) sumTime.textContent = time ? time + " WIB" : "—";
-    if (sumDuration) sumDuration.textContent = svc.durationMin ? svc.durationMin + " menit" : "—";
-    if (sumTotal) sumTotal.textContent = rp(svc.price);
-    var filled = [svc.name, barber, dateVal, time, name].filter(Boolean).length;
+    var total = document.getElementById("sum-total");
+    if (total) total.textContent = rp(svc.price);
     if (meterFill) {
-      meterFill.style.width = (filled / 5 * 100) + "%";
-      meterFill.classList.toggle("full", filled === 5);
+      meterFill.style.width = (filled / STEPS.length * 100) + "%";
+      meterFill.classList.toggle("full", filled === STEPS.length);
     }
     if (meterLabel) {
-      if (filled === 5) meterLabel.textContent = "Semua data lengkap — tinggal tekan kirim.";
-      else {
-        var missing = !name ? "nama kamu" : !dateVal ? ${JSON.stringify((content.form?.dateLabel ?? 'Tanggal kunjungan').toLowerCase())} : !time ? "jam" : !barber ? "barber" : "layanan";
-        meterLabel.textContent = filled + " dari 5 data terisi — isi " + missing + " untuk bisa kirim booking.";
-      }
+      if (filled === STEPS.length) meterLabel.textContent = "Semua data lengkap — tinggal tekan kirim.";
+      else meterLabel.textContent = filled + " dari " + STEPS.length + " data terisi.";
     }
   }
   form.addEventListener("change", updateSummary);
-  nama.addEventListener("input", updateSummary);
-  // Pick links (service / barber cards): check the matching radio and
-  // refresh the summary. No preventDefault — the anchor still navigates
-  // to the form.
+  form.addEventListener("input", updateSummary);
+  // Pick links (service / person cards): check the matching radio in the
+  // step of that kind and refresh the summary. No preventDefault — the
+  // anchor still navigates to the form.
   document.addEventListener("click", function (ev) {
     var t = ev.target && ev.target.closest ? ev.target.closest("a[data-pick-service], a[data-pick-barber]") : null;
     if (!t) return;
     var svc = t.getAttribute("data-pick-service");
-    var barb = t.getAttribute("data-pick-barber");
-    if (svc) { var r = form.querySelector('input[name="layanan"][value="' + svc + '"]'); if (r) r.checked = true; }
-    if (barb) { var r2 = form.querySelector('input[name="barber"][value="' + barb + '"]'); if (r2) r2.checked = true; }
+    var per = t.getAttribute("data-pick-barber");
+    var si = STEPS.findIndex(function (s) { return s.kind === 'service'; });
+    var pi = STEPS.findIndex(function (s) { return s.kind === 'person'; });
+    if (svc && si >= 0) { var r = form.querySelector('input[name="step-' + si + '"][value="' + svc + '"]'); if (r) r.checked = true; }
+    if (per && pi >= 0) { var r2 = form.querySelector('input[name="step-' + pi + '"][value="' + per + '"]'); if (r2) r2.checked = true; }
     updateSummary();
   });
-  ${defaultDateToday ? `  var today = new Date();
+  ${defaultDateToday && dateStepIdx >= 0 ? `  var today = new Date();
   var iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-  tanggal.min = iso;
-  if (!tanggal.value) tanggal.value = iso;
+  var tanggalEl = document.getElementById("step-${dateStepIdx}");
+  if (tanggalEl) { tanggalEl.min = iso; if (!tanggalEl.value) tanggalEl.value = iso; }
 ` : ''}  updateSummary();
 
   function showErrors(msgs){
@@ -926,18 +1054,12 @@ ${pillBlock}
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     var msgs = [];
-    var svc = serviceData();
-    var barber = checkedValue("barber");
-    var time = checkedValue("jam");
-    var name = nama.value.trim();
-    var dateVal = tanggal.value;
+    STEPS.forEach(function (st, i) {
+      if (!stepValue(i)) msgs.push(st.label + " belum diisi.");
+    });
+    var dateVal = ${dateStepIdx} >= 0 ? stepValue(${dateStepIdx}) : "";
     var dateObj = null;
-    if (!svc.name) msgs.push("Layanan belum dipilih.");
-    if (!barber) msgs.push("Barber belum dipilih.");
-    if (!name) msgs.push("Nama pemesan belum diisi.");
-    if (!dateVal) {
-      msgs.push("Tanggal belum dipilih.");
-    } else {
+    if (dateVal) {
       dateObj = new Date(dateVal + "T12:00:00");
       if (isNaN(dateObj.getTime())) {
         msgs.push("Tanggal tidak valid.");
@@ -945,27 +1067,28 @@ ${pillBlock}
         msgs.push("Kami tutup hari ${escapeHtml(closedDayName)} — pilih hari lain.");
       }
     }
-    if (!time) msgs.push("Jam belum dipilih.");
     if (msgs.length) { showErrors(msgs); return; }
     var today = new Date();
     var todayStr = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-    var jakartaHour = nowLocal().hour;
-    var note;
+    var jakartaHour = (typeof nowLocal === "function") ? nowLocal().hour : -1;
+    var note = "";
     if (dateVal === todayStr && ${cutoffHour === null ? 'false' : `jakartaHour >= ${cutoffHour}`}) {
-      note = "Dipotong " + fmtDate(nextWorkingDay(today)) + " (hari kerja berikutnya).";
+      note = "Dijadwalkan " + fmtDate(nextWorkingDay(today)) + " (hari kerja berikutnya).";
     } else if (dateVal === todayStr) {
-      note = "Dipotong hari ini.";
-    } else {
-      note = "Dipotong pada tanggal tersebut.";
+      note = "Dijadwalkan hari ini.";
+    } else if (dateVal) {
+      note = "Dijadwalkan pada tanggal tersebut.";
     }
+    var detail = STEPS.map(function (st, i) {
+      var v = stepValue(i);
+      if (st.kind === 'date' && v && dateObj) v = fmtDate(dateObj);
+      return st.label + ": " + v;
+    }).join("\\n");
+    var svc = serviceData();
     ${waNumber ? `    var lines = [
       "Halo ${escapeHtml(businessName)}, saya mau booking.",
       "",
-      "Nama: " + name,
-      "Layanan: " + svc.name + " (" + rp(svc.price) + ", " + svc.durationMin + " menit)",
-      "Barber: " + barber,
-      "Tanggal: " + fmtDate(dateObj),
-      "Jam: " + time + " WIB",
+      detail,
       "",
       "Ditunggu konfirmasinya. Terima kasih."
     ];
@@ -978,106 +1101,15 @@ ${pillBlock}
     window.open(url, "_blank");
     var confirmTitle = document.getElementById("confirmTitle");
     if (confirmTitle) confirmTitle.textContent = "Booking siap — buka WhatsApp";
-    confirmText.textContent = svc.name + " — " + rp(svc.price) + ", " + fmtDate(dateObj) + " pukul " + time + ". " + note;
+    confirmText.textContent = detail.split("\\n").join(" · ") + (svc.price ? " — total " + rp(svc.price) : "") + (note ? " " + note : "");
     errorPanel.hidden = true;
     confirmPanel.hidden = false;
     confirmPanel.focus();
-` : `    confirmText.textContent = svc.name + " — " + rp(svc.price) + ", " + fmtDate(dateObj) + " pukul " + time + ". " + note + " ${escapeHtml(summaryNote)}";
+` : `    confirmText.textContent = detail.split("\\n").join(" · ") + (svc.price ? " — total " + rp(svc.price) : "") + (note ? " " + note : "") + " ${escapeHtml(summaryNote)}";
     errorPanel.hidden = true;
     confirmPanel.hidden = false;
     confirmPanel.focus();
 `}  });
-})();
-</script>`;
-  }
-
-  // ---- legacy path (Roda Pagi): service select + drop-off date + name.
-  // Kept byte-identical on purpose: the golden example's form is a select,
-  // and its confirm language ("Dikerjakan…", "Drop-off di…") belongs to
-  // that business, not to the generic form above.
-  return `<script>
-(function(){
-  "use strict";
-  var fmtIDR = new Intl.NumberFormat("id-ID");
-  function rp(n){ return "Rp" + fmtIDR.format(n); }
-  function fmtDate(d){
-    return new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
-  }
-${pillBlock}
-  // ---- live price ----
-  var layanan = document.getElementById("layananSelect");
-  var hargaLive = document.getElementById("hargaLive");
-  function updatePrice(){
-    if (!layanan || !hargaLive) return;
-    var opt = layanan.options[layanan.selectedIndex];
-    var price = opt ? parseInt(opt.getAttribute("data-price") || "0", 10) : 0;
-    hargaLive.textContent = rp(price);
-  }
-  if (layanan) { layanan.addEventListener("change", updatePrice); updatePrice(); }
-
-  // ---- booking ----
-  var form = document.getElementById("bookingForm");
-  if (!form) return;
-  var nama = document.getElementById("nama");
-  var tanggal = document.getElementById("tanggal");
-  var errorPanel = document.getElementById("errorPanel");
-  var errorList = document.getElementById("errorList");
-  var confirmPanel = document.getElementById("konfirmasi");
-  var confirmText = document.getElementById("confirmText");
-
-  function nextWorkingDay(from){
-    var d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
-    do { d.setDate(d.getDate() + 1); } while (d.getDay() === ${closedDayIndex});
-    return d;
-  }
-  function showErrors(msgs){
-    errorList.innerHTML = "";
-    msgs.forEach(function(m){
-      var li = document.createElement("li");
-      li.textContent = m;
-      errorList.appendChild(li);
-    });
-    confirmPanel.hidden = true;
-    errorPanel.hidden = false;
-    errorPanel.focus();
-  }
-  form.addEventListener("submit", function(ev){
-    ev.preventDefault();
-    var msgs = [];
-    var opt = layanan.options[layanan.selectedIndex];
-    var service = opt ? opt.value : "";
-    var price = opt ? parseInt(opt.getAttribute("data-price") || "0", 10) : 0;
-    if (!service) msgs.push("Layanan belum dipilih.");
-    if (!nama.value.trim()) msgs.push("Nama pemesan belum diisi.");
-    var dateVal = tanggal.value;
-    var dateObj = null;
-    if (!dateVal) {
-      msgs.push("Tanggal drop-off belum dipilih.");
-    } else {
-      dateObj = new Date(dateVal + "T12:00:00");
-      if (isNaN(dateObj.getTime())) {
-        msgs.push("Tanggal drop-off tidak valid.");
-      } else if (dateObj.getDay() === ${closedDayIndex}) {
-        msgs.push("Kami tutup hari ${escapeHtml(closedDayName)} — pilih hari lain.");
-      }
-    }
-    if (msgs.length) { showErrors(msgs); return; }
-    var today = new Date();
-    var todayStr = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-    var jakartaHour = nowLocal().hour;
-    var note;
-    if (dateVal === todayStr) {
-      note = jakartaHour < 10
-        ? "Dikerjakan hari ini."
-        : "Dikerjakan " + fmtDate(nextWorkingDay(today)) + " (hari kerja berikutnya).";
-    } else {
-      note = "Dikerjakan pada tanggal tersebut.";
-    }
-    confirmText.textContent = service + " — " + rp(price) + ", " + fmtDate(dateObj) + ". " + note + " Drop-off di ${escapeHtml(address)}. Bayar di toko setelah selesai.";
-    errorPanel.hidden = true;
-    confirmPanel.hidden = false;
-    confirmPanel.focus();
-  });
 })();
 </script>`;
 }
@@ -1098,6 +1130,10 @@ function motionScript(contract, vendorTags = []) {
   const m = contract.motion ?? {};
   if (m.library !== 'gsap') return '';
   const loadInMs = m.heroLoadInMs ?? 900;
+  // Fase 14 (C-12): the hero intro is declared per contract
+  // (motion.heroIntro: { selector?, y?, opacity?, duration?, stagger?, ease? }).
+  // Without a declaration there is NO hero load-in animation.
+  const heroIntro = m.heroIntro ?? null;
   const parallaxPct = m.parallaxPct ?? 0;
   const oversizePct = m.parallaxOversizePct ?? 0;
   const duration = 0.55;
@@ -1135,9 +1171,11 @@ function motionScript(contract, vendorTags = []) {
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* Hero load-in: text staggers up, photo settles from a slight zoom. */
-  gsap.from('.hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta',
-    { y: 18, opacity: 0, duration: ${duration}, stagger: ${stagger.toFixed(2)}, ease: 'power3.out', clearProps: 'all' });
+${heroIntro ? `
+  /* Hero load-in (declared: motion.heroIntro). */
+  gsap.from(${JSON.stringify(heroIntro.selector ?? '.hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta')},
+    { y: ${heroIntro.y ?? 18}, opacity: ${heroIntro.opacity ?? 0}, duration: ${heroIntro.duration ?? duration}, stagger: ${typeof heroIntro.stagger === 'number' ? heroIntro.stagger.toFixed(2) : stagger.toFixed(2)}, ease: '${heroIntro.ease ?? 'power3.out'}', clearProps: 'all' });` : `
+  /* Fase 14 (C-12): motion.heroIntro tidak dideklarasikan — tidak ada animasi load-in hero. */`}
 ${parallaxBlock}
 
   /* Scroll reveals: one per section element, once, then the inline styles are cleared
@@ -1163,7 +1201,14 @@ ${parallaxBlock}
 function heroScript(contract, content) {
   const patterns = (contract.patterns ?? []).map((p) => p.pattern ?? p);
   const hasAnno = patterns.includes('annotated-hero-photo') && Array.isArray(content.heroAnnotations?.dots) && content.heroAnnotations.dots.length > 0;
-  const hasWordmark = patterns.includes('monument-wordmark-hero');
+  // Fase 14 (C-11): the wordmark is a hero framing, not a pattern flag.
+  const hasWordmark = contract.hero?.framing === 'monument-wordmark';
+  // Pin parameters come from the contract (hero.wordmark.pinScale/pinEnd/
+  // minWidthPx); the Senja values below are only the fallbacks.
+  const wm = contract.hero?.wordmark ?? {};
+  const wmPinScale = typeof wm.pinScale === 'number' ? wm.pinScale : 0.3;
+  const wmPinEnd = typeof wm.pinEnd === 'string' ? wm.pinEnd : '+=60%';
+  const wmMinWidth = typeof wm.minWidthPx === 'number' ? wm.minWidthPx : 1021;
   const hasPin = (contract.motion?.patterns ?? []).some((p) => /pin/.test(p.pattern ?? ''));
   if (!hasAnno && !hasWordmark) return '';
   return `<script>
@@ -1192,17 +1237,17 @@ ${hasAnno ? `  var btn = document.getElementById("anno-toggle");
     // always said; without it only the vanilla scroll listener ships,
     // scaling + fading the wordmark with no pin and no spacer. Senja
     // declares pinned-hero-chapter, so its pin is unchanged.
-${hasPin ? `    if (window.gsap && window.ScrollTrigger && window.matchMedia('(min-width: 1021px)').matches) {
+${hasPin ? `    if (window.gsap && window.ScrollTrigger && window.matchMedia('(min-width: ${wmMinWidth}px)').matches) {
       gsap.registerPlugin(ScrollTrigger);
-      gsap.to(wm, { scale: 0.3, ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=60%', pin: true, pinType: 'transform', scrub: true, anticipatePin: 1, invalidateOnRefresh: true } });
+      gsap.to(wm, { scale: ${wmPinScale}, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: '${wmPinEnd}', pin: true, pinType: 'transform', scrub: true, anticipatePin: 1, invalidateOnRefresh: true } });
     } else {` : ''}      var hero = wm.closest(".hero");
       var ticking = false;
       var update = function () {
         ticking = false;
         var r = hero.getBoundingClientRect();
         var progress = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
-        wm.style.transform = "scale(" + (1 - 0.7 * progress).toFixed(3) + ")";
+        wm.style.transform = "scale(" + (1 - ${(1 - wmPinScale).toFixed(2)} * progress).toFixed(3) + ")";
         wm.style.opacity = String(1 - 0.4 * progress);
       };
       var onScroll = function () {
@@ -1323,24 +1368,77 @@ function processScript(contract) {
  * data-webgl="threejs" and the fallback data-webgl-fallback, which the v2.5
  * repo validator counts against motion.budget.maxWebGL.
  */
+/**
+ * Fase 14 (C-14): the 3D scene is declared in the contract
+ * (motion.webgl.scene: { geometry, colors, motion }). No scene → NO 3D
+ * scene at all (the section renders its head + an honest TODO). The
+ * TorusKnot #14213d/#c96f4a default is deleted.
+ */
 function renderWebglSection(ctx, section) {
-  const fallbackSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'%3E%3Crect width='1200' height='700' fill='%2314213d'/%3E%3Cg fill='none' stroke='%23c96f4a' stroke-width='10'%3E%3Ccircle cx='600' cy='350' r='220'/%3E%3Ccircle cx='600' cy='350' r='150'/%3E%3Ccircle cx='600' cy='350' r='80'/%3E%3C/g%3E%3Ccircle cx='600' cy='350' r='26' fill='%23e8a33d'/%3E%3C/svg%3E";
+  const scene = ctx.contract.motion?.webgl?.scene ?? null;
+  if (!scene) {
+    ctx.placeholders.push(`3D scene for "${section.name}" not declared (motion.webgl.scene) — no 3D scene emitted (Fase 14 C-14)`);
+    return `  <!-- ${section.name.toUpperCase()}: 3D scene not declared -->
+  <section class="webgl" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section)}
+      ${TODO(`3D scene for "${section.name}" — declare motion.webgl.scene { geometry, colors, motion }`)}
+    </div>
+  </section>`;
+  }
+  const colors = scene.colors ?? {};
+  const bg = hexOr(colors.background, '#111111');
+  const mat = hexOr(colors.material, '#888888');
+  const accent = hexOr(colors.accent, mat);
+  const hex = (h) => String(h).replace('#', '%23');
+  const fallbackSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'%3E%3Crect width='1200' height='700' fill='" + hex(bg) + "'/%3E%3Cg fill='none' stroke='" + hex(mat) + "' stroke-width='10'%3E%3Ccircle cx='600' cy='350' r='220'/%3E%3Ccircle cx='600' cy='350' r='150'/%3E%3Ccircle cx='600' cy='350' r='80'/%3E%3C/g%3E%3Ccircle cx='600' cy='350' r='26' fill='" + hex(accent) + "'/%3E%3C/svg%3E";
   return `  <!-- ${section.name.toUpperCase()}: threejs-signature-scene -->
   <section class="webgl" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
 ${sectionHead(ctx, section)}
       <div class="three-stage">
         <canvas id="three-canvas" data-webgl="threejs" aria-hidden="true"></canvas>
-        <img class="three-fallback" id="three-fallback" data-webgl-fallback alt="Simpul torus statis — fallback bila WebGL tidak jalan" src="${fallbackSvg}">
+        <img class="three-fallback" id="three-fallback" data-webgl-fallback alt="Adegan 3D statis — fallback bila WebGL tidak jalan" src="${fallbackSvg}">
       </div>
       <p class="three-note" id="three-note">Status 3D: memuat…</p>
     </div>
   </section>`;
 }
 
+/** "#RRGGBB" or the fallback when the declared colour is not a hex. */
+function hexOr(h, fallback) {
+  return /^#[0-9a-fA-F]{6}$/.test(String(h ?? '')) ? h : fallback;
+}
+
+/** Declared geometry -> THREE constructor call. Numbers are coerced, so a
+ * non-numeric declaration can never inject code into the emitted script. */
+function webglGeometryJs(g) {
+  const num = (v, d) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+  switch (g?.type) {
+    case 'box':
+      return `new THREE.BoxGeometry(${num(g.width, 1.6)}, ${num(g.height, 1.6)}, ${num(g.depth, 1.6)})`;
+    case 'sphere':
+      return `new THREE.SphereGeometry(${num(g.radius, 1.4)}, ${num(g.widthSegments, 48)}, ${num(g.heightSegments, 32)})`;
+    case 'torus':
+      return `new THREE.TorusGeometry(${num(g.radius, 1.2)}, ${num(g.tube, 0.4)}, ${num(g.radialSegments, 24)}, ${num(g.tubularSegments, 100)})`;
+    case 'torus-knot':
+    default:
+      return `new THREE.TorusKnotGeometry(${num(g.radius, 1.15)}, ${num(g.tube, 0.38)}, ${num(g.tubularSegments, 220)}, ${num(g.radialSegments, 36)})`;
+  }
+}
+
 function webglScript(contract) {
   const patterns = (contract.patterns ?? []).map((p) => p.pattern ?? p);
-  if (contract.motion?.webgl?.library !== 'threejs' || !patterns.includes('threejs-signature-scene')) return '';
+  const scene = contract.motion?.webgl?.scene ?? null;
+  if (contract.motion?.webgl?.library !== 'threejs' || !patterns.includes('threejs-signature-scene') || !scene) return '';
+  const colors = scene.colors ?? {};
+  const motion = scene.motion ?? {};
+  const bg = hexOr(colors.background, '#111111').slice(1);
+  const mat = hexOr(colors.material, '#888888').slice(1);
+  const rotX = typeof motion.rotateX === 'number' ? motion.rotateX : 0.25;
+  const rotY = typeof motion.rotateY === 'number' ? motion.rotateY : 0.4;
+  const geometryJs = webglGeometryJs(scene.geometry ?? {});
+  const geomLabel = scene.geometry?.type ?? 'torus-knot';
   return `<script>
 (function () {
   "use strict";
@@ -1355,25 +1453,8 @@ function webglScript(contract) {
     if (note) note.textContent = "Status 3D: fallback statis — " + reason;
   };
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { showFallback("reduced motion — static fallback image shown"); return; }
-  // Fase 8 scroll fix: lazy-init + pause when offscreen. The old script
-  // imported three.js at page load and rendered every frame forever, even
-  // with the stage ~4900px below the fold — measured: rotation kept
-  // advancing 0.4 rad/s at scrollY 0, ~80ms main-thread longtask per frame
-  // on SwiftShader plus a ~4.9s load-time task, and on a real phone the loop
-  // still burns CPU/GPU/battery for a scene nobody sees while Lenis is
-  // already OFF on touch. The scene now inits only when the stage nears the
-  // viewport (IntersectionObserver, 600px rootMargin so it is live before
-  // the user sees it) and the rAF loop stops while it is offscreen.
-  // Rotation time is accumulated from rAF timestamps (capped 50ms/frame)
-  // instead of THREE.Clock, so pausing cannot make the torus jump on resume.
   var renderer = null, scene = null, camera = null, knot = null;
   var started = false, stopped = false, visible = false, rafId = 0;
-  // Fase 11: probe WebGL availability EAGERLY at load (cheap throwaway
-  // canvas, no import, no render loop) — a browser without WebGL must see
-  // the static fallback immediately, not only after scrolling to the stage
-  // (the v2.5 gate checks the fallback with WebGL disabled at load, and
-  // the lazy observer below never fires without a scroll). Scene init
-  // itself stays lazy; only the availability decision moves to load time.
   var earlyProbe = document.createElement("canvas");
   var earlyGl = null;
   try { earlyGl = earlyProbe.getContext("webgl2") || earlyProbe.getContext("webgl"); } catch (e) { earlyGl = null; }
@@ -1383,7 +1464,7 @@ function webglScript(contract) {
     rafId = 0;
     if (lastNow) simTime += Math.min(now - lastNow, 50) / 1000;
     lastNow = now;
-    knot.rotation.x = simTime * 0.25; knot.rotation.y = simTime * 0.4;
+    knot.rotation.x = simTime * ${rotX}; knot.rotation.y = simTime * ${rotY};
     window.__ades3d.angle = knot.rotation.y;
     renderer.render(scene, camera);
     rafId = requestAnimationFrame(loop);
@@ -1399,10 +1480,6 @@ function webglScript(contract) {
   var start = function () {
     if (started || stopped) return;
     started = true;
-    // Fase 8: probe WebGL BEFORE importing three.js — when the context cannot
-    // be created, THREE.WebGLRenderer logs its own console error before
-    // throwing, and the v2.5 fallback gate requires zero JS errors. Probing
-    // with a throwaway canvas fails silently, so the fallback shows cleanly.
     var probe = document.createElement("canvas");
     var probeGl = null;
     try { probeGl = probe.getContext("webgl2") || probe.getContext("webgl"); } catch (e) { probeGl = null; }
@@ -1411,14 +1488,14 @@ function webglScript(contract) {
       try {
         renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
         scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x14213d);
+        scene.background = new THREE.Color(0x${bg});
         camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
         camera.position.set(0, 0, 7);
         scene.add(new THREE.AmbientLight(0xffffff, 0.7));
         var dir = new THREE.DirectionalLight(0xf4ead9, 1.6); dir.position.set(3, 4, 5); scene.add(dir);
         knot = new THREE.Mesh(
-          new THREE.TorusKnotGeometry(1.15, 0.38, 220, 36),
-          new THREE.MeshStandardMaterial({ color: 0xc96f4a, metalness: 0.35, roughness: 0.4 }));
+          ${geometryJs},
+          new THREE.MeshStandardMaterial({ color: 0x${mat}, metalness: 0.35, roughness: 0.4 }));
         scene.add(knot);
         var size = function () {
           var r = canvas.parentElement.getBoundingClientRect();
@@ -1427,7 +1504,7 @@ function webglScript(contract) {
         };
         window.addEventListener("resize", size); size();
         window.__ades3d.ready = true;
-        if (note) note.textContent = "Status 3D: live — Three.js 0.187.0, torus knot berputar.";
+        if (note) note.textContent = "Status 3D: live — Three.js 0.187.0, ${geomLabel} berputar.";
         resume();
       } catch (err) { stopped = true; showFallback("WebGL/Three init failed: " + (err && err.message)); }
     }).catch(function (err) { stopped = true; showFallback("module import failed: " + (err && err.message)); });
@@ -1504,94 +1581,344 @@ function galleryScript(contract) {
 
 // ------------------------------------------------------- section builders ---
 
+// Fase 14 (C-07): the section head is declared per section
+// (sections[].head: { kicker?, title?, sub?, style? }). Kicker/sub are
+// optional; style 'center' centres, 'minimal' renders the title only,
+// 'sub-first' puts the sub above the title. Without a head declaration
+// the legacy fields (section.kicker/sub + content headline) still render.
 function sectionHead(ctx, section, { center = false, skipSub = false } = {}) {
   const { contract, content } = ctx;
-  const h2 = content.headlines?.[section.name];
+  const head = section.head ?? {};
+  const h2 = head.title ?? content.headlines?.[section.name];
   if (!h2) ctx.placeholders.push(`H2 headline for section "${section.name}" (not specified by contract v2.7)`);
   const dark = ctx.onDark ? '' : ' kicker-dark';
+  const isCenter = center || head.style === 'center';
+  const minimal = head.style === 'minimal';
+  const kicker = minimal ? '' : (head.kicker ?? section.kicker ?? '');
+  const sub = (skipSub || minimal) ? '' : (head.sub ?? section.sub ?? '');
+  const subHtml = sub ? `        <p>${escapeHtml(sub)}</p>` : '';
+  const kickerHtml = kicker ? `        <p class="kicker${dark}">${escapeHtml(kicker)}</p>` : '';
+  const titleHtml = `        <h2 id="${sectionId(section)}-title">${h2 ? escapeHtml(h2) : 'TODO: headline'}</h2>`;
+  // Fase 14 (v9): varied heads.
+  //   'none'      — no visible head at all; the h2 is visually-hidden so
+  //                  the section's aria-labelledby stays valid.
+  //   'numeral'   — giant numeral above the title (no kicker).
+  //   'statement' — the title alone is the head (no kicker).
+  if (head.style === 'none') {
+    return `        <h2 id="${sectionId(section)}-title" class="visually-hidden">${h2 ? escapeHtml(h2) : 'TODO: headline'}</h2>`;
+  }
+  if (head.style === 'numeral') {
+    const numeralHtml = head.numeral ? `        <p class="head-numeral" aria-hidden="true">${escapeHtml(head.numeral)}</p>` : '';
+    const parts = [
+      `      <div class="section-head${isCenter ? ' center' : ''}${ctx.rv()}">`,
+      numeralHtml, titleHtml, subHtml,
+      '      </div>',
+    ];
+    return parts.filter((p) => p !== '').join('\n');
+  }
+  if (head.style === 'statement') {
+    const parts = [
+      `      <div class="section-head${isCenter ? ' center' : ''}${ctx.rv()}">`,
+      titleHtml, subHtml,
+      '      </div>',
+    ];
+    return parts.filter((p) => p !== '').join('\n');
+  }
   const parts = [
-    `      <div class="section-head${center ? ' center' : ''}${ctx.rv()}">`,
-    `        <p class="kicker${dark}">${escapeHtml(section.kicker)}</p>`,
-    `        <h2 id="${sectionId(section)}-title">${h2 ? escapeHtml(h2) : 'TODO: headline'}</h2>`,
+    `      <div class="section-head${isCenter ? ' center' : ''}${ctx.rv()}">`,
   ];
-  if (!skipSub) parts.push(`        <p>${escapeHtml(section.sub)}</p>`);
+  if (head.style === 'sub-first') parts.push(subHtml, kickerHtml, titleHtml);
+  else parts.push(kickerHtml, titleHtml, subHtml);
   parts.push('      </div>');
-  return parts.join('\n');
+  return parts.filter((p) => p !== '').join('\n');
 }
 
-function renderHero(ctx) {
+// ------------------------------------------------------- hero renderers ---
+// Fase 14 (C-03/C-04/C-11): the hero is dispatched on hero.framing —
+// each framing is its own composition (element order, photo placement,
+// hierarchy). There is no single hardcoded kicker→H1→numeral→sub→facts→
+// pill→CTA order and no absolute right-photo as the only form. H1 colour
+// is a per-line tone declaration (C-04); the wordmark is one framing
+// (monument-wordmark, C-11), not the monument default.
+
+function heroSectionOf(contract) {
+  const sections = contract.sections ?? [];
+  return sections.find((s) => s.layoutPattern === 'hero') ?? sections[0] ?? {};
+}
+function heroPhotoData(ctx) {
   const { contract, content } = ctx;
   const hero = contract.hero ?? {};
-  const sections = contract.sections ?? [];
-  const heroSection = sections.find((s) => s.layoutPattern === 'hero') ?? sections[0] ?? {};
-  const lines = hero.h1Lines ?? [];
-  const hl = hero.highlightedLine ?? 0;
-  const actionIdx = h1ActionLineIndex(hero);
-  // Fase 6B: only the highlighted line (highlightColor) and the LAST line
-  // (actionColor) are coloured; every other line is plain hero text.
-  const h1Html = lines.map((line, i) => {
-    const cls = i === hl ? 'line lead' : (i === actionIdx ? 'line hl' : 'line');
-    return `<span class="${cls}">${escapeHtml(line)}</span>`;
-  }).join('<br>\n        ');
   const photo = (contract.imagery ?? []).find((im) => im.role === 'hero') ?? {};
-  const alt = content.heroAlt ?? hero.photo?.evidence ?? '';
-  const caption = content.heroPhotoCaption ?? 'Foto ilustrasi berlisensi.';
-  const [big, ...unitParts] = String(hero.liveStatus ?? '').split(/\s+/);
+  return { hero, photo, alt: content.heroAlt ?? hero.photo?.evidence ?? '', caption: content.heroPhotoCaption ?? 'Foto ilustrasi berlisensi.' };
+}
+function heroAnnoHtml(ctx) {
+  const { contract, content } = ctx;
+  const patterns = (contract.patterns ?? []).map((p) => p.pattern ?? p);
+  const anno = content.heroAnnotations ?? {};
+  const dots = Array.isArray(anno.dots) ? anno.dots : [];
+  if (!patterns.includes('annotated-hero-photo') || dots.length === 0) return '';
+  return `
+      <button class="eye-toggle" id="anno-toggle" type="button" aria-pressed="false" aria-controls="hero-anno" aria-label="${escapeAttr(anno.toggleLabel ?? 'Lihat anotasi foto')}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg></button>
+      <div class="hero-anno" id="hero-anno" aria-hidden="true" hidden>${dots.map((d) => `
+        <span class="anno-dot" style="left:${Number(d.x)}%;top:${Number(d.y)}%"></span>
+        <span class="anno-label" style="left:${Number(d.x)}%;top:${Number(d.y)}%">${escapeHtml(d.label)}</span>`).join('')}
+      </div>`;
+}
+function heroPhotoFigure(ctx) {
+  const { contract, content } = ctx;
+  const { hero, photo, alt, caption } = heroPhotoData(ctx);
+  const src = hero.visualAssetPath ?? photo.localFile ?? '';
+  if (!src) {
+    ctx.placeholders.push('hero framing needs a hero photo (hero.visualAssetPath or an imagery entry with role "hero") — no photo emitted');
+    return `      <p class="todo">TODO: foto hero — deklarasikan hero.visualAssetPath atau imagery role "hero".</p>`;
+  }
+  const scrub = (contract.motion?.patterns ?? []).some((p) => /scrub/.test(p.pattern ?? '')) ? ' data-scrub' : '';
+  const badgeHtml = content.heroBadge
+    ? `\n      <p class="hero-badge">${escapeHtml(content.heroBadge)}</p>` : '';
+  return `    <figure class="hero-photo">
+      <img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" width="${cropDims(photo).width}" height="${cropDims(photo).height}" fetchpriority="high"${scrub}>${heroAnnoHtml(ctx)}
+      <figcaption>${escapeHtml(caption)}</figcaption>${badgeHtml}
+    </figure>`;
+}
+function heroH1Html(ctx, id = 'hero-title') {
+  const hero = ctx.contract.hero ?? {};
+  const lines = Array.isArray(hero.h1Lines) ? hero.h1Lines : [];
+  const hidden = ctx.contract.hero?.framing === 'monument-wordmark';
+  const h1Html = lines.map((line, i) => {
+    const tone = h1LineTone(hero, i, line);
+    if (!['plain', 'highlight', 'action'].includes(tone)) ctx.placeholders.push(`hero.h1Lines[${i}].tone "${tone}" tidak dikenal — dipakai sebagai plain (tone yang didukung: plain, highlight, action)`);
+    return `<span class="${h1ToneClass(tone)}">${escapeHtml(h1LineText(line))}</span>`;
+  }).join('<br>\n        ');
+  return `      <h1 id="${id}"${hidden ? ' class="visually-hidden"' : ''}>
+        ${h1Html}
+      </h1>`;
+}
+function heroKickerHtml(ctx) {
+  // Fase 14 (v9): no kicker declared -> no element at all (an empty
+  // <p class="kicker"></p> is a phantom element the QA probes would see).
+  const heroSection = heroSectionOf(ctx.contract);
+  const kicker = heroSection.kicker ?? '';
+  if (!kicker) return '';
+  return `      <p class="kicker">${escapeHtml(kicker)}</p>`;
+}
+function heroNumeralHtml(ctx) {
+  const hero = ctx.contract.hero ?? {};
+  if (!hero.liveStatus) return '';
+  const [big, ...unitParts] = String(hero.liveStatus).split(/\s+/);
   const unit = unitParts.join(' ');
+  return `      <div class="hero-time" aria-label="${escapeAttr(hero.liveStatus)}">
+        <span class="big">${escapeHtml(big)}</span><span class="unit">${escapeHtml(unit)}</span>
+      </div>`;
+}
+function heroSubHtml(ctx) {
+  const heroSection = heroSectionOf(ctx.contract);
+  const sub = ctx.content.heroSub ?? heroSection.sub ?? '';
+  return `      <p class="hero-sub">${escapeHtml(sub)}</p>`;
+}
+function heroFactsHtml(ctx) {
+  const { contract, content } = ctx;
+  const hero = contract.hero ?? {};
   const facts = Array.isArray(content.heroFacts) && content.heroFacts.length > 0
     ? content.heroFacts
     : String(hero.evidence ?? '').split('·').map((s) => s.trim()).filter(Boolean);
   const factsHtml = facts.map((f) => `<span>${f}</span>`).join('');
   const statusInitial = content.statusPillInitial ?? 'Memeriksa jam buka…';
-  const sub = content.heroSub ?? heroSection.sub ?? '';
-  const scrub = (contract.motion?.patterns ?? []).some((p) => /scrub/.test(p.pattern ?? '')) ? ' data-scrub' : '';
-  // A declared pin pattern (e.g. pinned-hero-chapter) pins the hero: the
-  // marker goes on the pinned element itself, exactly one per budget.
-  const pin = (contract.motion?.patterns ?? []).some((p) => /pin/.test(p.pattern ?? '')) ? ' data-pin' : '';
-  const patterns = (contract.patterns ?? []).map((p) => p.pattern ?? p);
-  // Monument wordmark (Senja): the visible H1 is the giant wordmark; the
-  // text H1 is visually hidden. Wordmark = last word of the short name.
-  const hasWordmark = patterns.includes('monument-wordmark-hero');
-  const shortName = content.business?.shortName ?? content.business?.name ?? '';
-  const wordmark = shortName.split(/\s+/).filter(Boolean).pop() ?? '';
-  // Annotated hero photo (Senja): eye-toggle + dots/labels over the photo.
-  const anno = content.heroAnnotations ?? {};
-  const dots = Array.isArray(anno.dots) ? anno.dots : [];
-  const hasAnno = patterns.includes('annotated-hero-photo') && dots.length > 0;
-  const annoHtml = hasAnno ? `
-      <button class="eye-toggle" id="anno-toggle" type="button" aria-pressed="false" aria-controls="hero-anno" aria-label="${escapeAttr(anno.toggleLabel ?? 'Lihat anotasi foto')}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg></button>
-      <div class="hero-anno" id="hero-anno" aria-hidden="true" hidden>${dots.map((d) => `
-        <span class="anno-dot" style="left:${Number(d.x)}%;top:${Number(d.y)}%"></span>
-        <span class="anno-label" style="left:${Number(d.x)}%;top:${Number(d.y)}%">${escapeHtml(d.label)}</span>`).join('')}
-      </div>` : '';
-  const badgeHtml = content.heroBadge
-    ? `\n      <p class="hero-badge">${escapeHtml(content.heroBadge)}</p>` : '';
-  return `  <!-- HERO: full-bleed photo field, ink panel overlapping the photo edge -->
-  <section class="hero" aria-labelledby="hero-title"${pin}>
-    <figure class="hero-photo">
-      <img src="${escapeAttr(hero.visualAssetPath ?? photo.localFile ?? '')}" alt="${escapeAttr(alt)}" width="${cropDims(photo).width}" height="${cropDims(photo).height}" fetchpriority="high"${scrub}>${annoHtml}
-      <figcaption>${escapeHtml(caption)}</figcaption>${badgeHtml}
-    </figure>
-    <div class="wrap">
-      <p class="kicker">${escapeHtml(heroSection.kicker ?? '')}</p>
-      <h1 id="hero-title"${hasWordmark ? ' class="visually-hidden"' : ''}>
-        ${h1Html}
-      </h1>${hasWordmark ? `
-      <p class="hero-wordmark" aria-hidden="true">${escapeHtml(wordmark.toUpperCase())}</p>` : ''}
-      <div class="hero-time" aria-label="${escapeAttr(hero.liveStatus ?? '')}">
-        <span class="big">${escapeHtml(big)}</span><span class="unit">${escapeHtml(unit)}</span>
-      </div>
-      <p class="hero-sub">${escapeHtml(sub)}</p>
-      <p class="hero-facts">${factsHtml}<span class="status" id="statusPill" role="status">${escapeHtml(statusInitial)}</span></p>
-      <div class="hero-cta">
+  return `      <p class="hero-facts">${factsHtml}<span class="status" id="statusPill" role="status">${escapeHtml(statusInitial)}</span></p>`;
+}
+function heroCtaHtml(ctx) {
+  const hero = ctx.contract.hero ?? {};
+  return `      <div class="hero-cta">
         <a class="cta btn" href="${escapeAttr(hero.primaryCTA?.destination ?? '#pesan')}">${escapeHtml(hero.primaryCTA?.label ?? 'Booking')}</a>
         ${hero.secondaryCTA ? `<a class="ghost" href="${escapeAttr(hero.secondaryCTA.destination)}">${escapeHtml(hero.secondaryCTA.label)}</a>` : ''}
+      </div>`;
+}
+function heroMarkers(ctx) {
+  const patterns = (ctx.contract.motion?.patterns ?? []).map((p) => p.pattern ?? '');
+  return {
+    pin: patterns.some((p) => /pin/.test(p)) ? ' data-pin' : '',
+  };
+}
+
+function renderHeroFullBleed(ctx) {
+  const { pin } = heroMarkers(ctx);
+  return `  <!-- HERO: full-bleed-photo — one photo field, copy overlaid -->
+  <section class="hero hero-framing-full-bleed-photo" aria-labelledby="hero-title"${pin}>
+${heroPhotoFigure(ctx)}
+    <div class="wrap">
+${heroKickerHtml(ctx)}
+${heroH1Html(ctx)}
+${heroNumeralHtml(ctx)}
+${heroSubHtml(ctx)}
+${heroFactsHtml(ctx)}
+${heroCtaHtml(ctx)}
+    </div>
+  </section>`;
+}
+function renderHeroImmersive(ctx) {
+  const { pin } = heroMarkers(ctx);
+  return `  <!-- HERO: immersive-image — the photo dominates, copy sits low over it -->
+  <section class="hero hero-framing-immersive-image" aria-labelledby="hero-title"${pin}>
+${heroPhotoFigure(ctx)}
+    <div class="wrap">
+${heroKickerHtml(ctx)}
+${heroH1Html(ctx)}
+${heroSubHtml(ctx)}
+${heroFactsHtml(ctx)}
+${heroCtaHtml(ctx)}
+    </div>
+  </section>`;
+}
+function renderHeroEditorial(ctx) {
+  const { pin } = heroMarkers(ctx);
+  return `  <!-- HERO: editorial-asymmetric — copy column, offset photo column -->
+  <section class="hero hero-framing-editorial-asymmetric" aria-labelledby="hero-title"${pin}>
+    <div class="wrap hero-editorial">
+      <div>
+${heroKickerHtml(ctx)}
+${heroH1Html(ctx)}
+${heroSubHtml(ctx)}
+${heroCtaHtml(ctx)}
+      </div>
+      <div>
+${heroPhotoFigure(ctx)}
+${heroNumeralHtml(ctx)}
+${heroFactsHtml(ctx)}
       </div>
     </div>
   </section>`;
 }
+function renderHeroTextLed(ctx) {
+  const { pin } = heroMarkers(ctx);
+  const hasPhoto = Boolean(ctx.contract.hero?.visualAssetPath ?? (ctx.contract.imagery ?? []).find((im) => im.role === 'hero')?.localFile);
+  return `  <!-- HERO: text-led — copy carries the hero; the photo (if any) is a band below -->
+  <section class="hero hero-framing-text-led" aria-labelledby="hero-title"${pin}>
+    <div class="wrap">
+${heroKickerHtml(ctx)}
+${heroH1Html(ctx)}
+${heroSubHtml(ctx)}
+${heroFactsHtml(ctx)}
+${heroCtaHtml(ctx)}
+${hasPhoto ? heroPhotoFigure(ctx) : ''}
+    </div>
+  </section>`;
+}
+function renderHeroInteractionLed(ctx) {
+  const { pin } = heroMarkers(ctx);
+  const inter = ctx.contract.hero?.interaction ?? null;
+  if (!inter) ctx.placeholders.push('hero.interaction tidak dideklarasikan untuk framing interaction-led — kotak demo dirender sebagai TODO (Fase 14 C-03)');
+  const demoHtml = inter
+    ? `      <div class="hero-demo" data-hero-interaction="${escapeAttr(inter.kind ?? 'demo')}">
+        <p><b>${escapeHtml(inter.label ?? 'Coba langsung')}</b></p>
+        ${inter.note ? `<p>${escapeHtml(inter.note)}</p>` : ''}
+      </div>`
+    : `      <div class="hero-demo">${TODO('elemen interaktif hero — deklarasikan hero.interaction { kind, label, note }')}</div>`;
+  return `  <!-- HERO: interaction-led — copy + a live interactive element -->
+  <section class="hero hero-framing-interaction-led" aria-labelledby="hero-title"${pin}>
+    <div class="wrap">
+${heroKickerHtml(ctx)}
+${heroH1Html(ctx)}
+${heroSubHtml(ctx)}
+${demoHtml}
+${heroFactsHtml(ctx)}
+${heroCtaHtml(ctx)}
+    </div>
+  </section>`;
+}
+function renderHeroDemoLed(ctx) {
+  // Fase 14 (v9): demo-led hero — statement H1 + a LIVE demo of the real
+  // product embedded in the hero (iframe, scrollable) + fallback link.
+  // No kicker, no numeral, no facts row, no status pill, no photo panel.
+  // hero.demo = { url, label, fallbackLabel }; without it the frame is an
+  // honest TODO, never a faked screenshot.
+  const hero = ctx.contract.hero ?? {};
+  const demo = hero.demo ?? null;
+  if (!demo) ctx.placeholders.push('hero.demo tidak dideklarasikan untuk framing demo-led — frame demo dirender sebagai TODO (Fase 14 v9)');
+  const { pin } = heroMarkers(ctx);
+  // Bukti di bawah demo (qa-commercial #1 KEEP: hero evidence muncul di
+  // render) — satu baris fakta yang bisa dicek, bukan facts row + pill.
+  const evidenceHtml = hero.evidence
+    ? `      <p class="hero-evidence">${escapeHtml(hero.evidence)}</p>`
+    : '';
+  // Amandemen facade (12 Des 2026): poster adalah hero.visualAssetPath
+  // (tangkapan layar situs yang sama dengan demo) — di-render sebagai <img>
+  // nyata (V2_2 KEEP + qa-commercial #5/#7 menuntut aset yang dideklarasikan
+  // benar-benar di-render). Klik poster memuat iframe demo hidup; bila
+  // iframe gagal/diblokir, poster + tautan fallback tetap tampil. Poster
+  // eager + berdimensi (R-LAZY HARD: hero <img> wajib fetchpriority high +
+  // width/height).
+  const poster = hero.visualAssetPath ?? '';
+  const posterAlt = hero.photo?.evidence ?? hero.visualSubject ?? 'Demo hidup';
+  const demoHtml = demo
+    ? `      <div class="hero-demo-frame">
+        <div class="hero-demo-facade" data-demo-url="${escapeAttr(demo.url)}">
+          ${poster ? `<img src="${escapeAttr(poster)}" alt="${escapeAttr(posterAlt)}" width="1440" height="900" fetchpriority="high">` : ''}
+          <button type="button" class="hero-demo-load">${escapeHtml(demo.label ?? 'Buka demo hidup')}</button>
+        </div>
+        <p class="hero-demo-fallback"><a href="${escapeAttr(demo.url)}" target="_blank" rel="noopener">${escapeHtml(demo.fallbackLabel ?? 'Buka demo di tab baru')}</a></p>
+      </div>
+      <script>(function(){var f=document.querySelector('.hero-demo-facade');if(!f)return;var b=f.querySelector('.hero-demo-load');if(!b)return;b.addEventListener('click',function(){var u=f.getAttribute('data-demo-url');if(!u)return;var fr=document.createElement('iframe');fr.src=u;fr.title='Demo hidup';fr.setAttribute('loading','lazy');fr.setAttribute('sandbox','allow-scripts allow-same-origin');f.replaceWith(fr);});})();</script>`
+    : `      <div class="hero-demo-frame">${TODO('demo hidup — deklarasikan hero.demo { url, label, fallbackLabel }')}</div>`;
+  return `  <!-- HERO: demo-led — statement H1 + live product demo embedded -->
+  <section class="hero hero-framing-demo-led" aria-labelledby="hero-title"${pin}>
+    <div class="wrap">
+${heroH1Html(ctx)}
+${heroSubHtml(ctx)}
+${demoHtml}
+${evidenceHtml}
+${heroCtaHtml(ctx)}
+    </div>
+  </section>`;
+}
+function renderHeroMonumentWordmark(ctx) {
+  const { contract, content } = ctx;
+  const hero = contract.hero ?? {};
+  const wm = hero.wordmark ?? {};
+  const shortName = content.business?.shortName ?? content.business?.name ?? '';
+  const text = wm.text ?? shortName.split(/\s+/).filter(Boolean).pop() ?? '';
+  if (!wm.text) ctx.placeholders.push('hero.wordmark.text tidak dideklarasikan — memakai kata terakhir shortName (Fase 14 C-11)');
+  const displaySize = typeof contract.type?.scale?.display === 'string' ? contract.type.scale.display : 'clamp(2rem, 9vw, 3.5rem)';
+  const scaleAttr = typeof wm.scale === 'number' ? ` style="font-size:calc(${displaySize} * ${wm.scale})"` : '';
+  const { pin } = heroMarkers(ctx);
+  return `  <!-- HERO: monument-wordmark — giant wordmark over a full-bleed photo -->
+  <section class="hero hero-framing-monument-wordmark" aria-labelledby="hero-title"${pin}>
+${heroPhotoFigure(ctx)}
+    <div class="wrap">
+${heroKickerHtml(ctx)}
+${heroH1Html(ctx)}
+      <p class="hero-wordmark" aria-hidden="true"${scaleAttr}>${escapeHtml(text.toUpperCase())}</p>
+${heroNumeralHtml(ctx)}
+${heroSubHtml(ctx)}
+${heroFactsHtml(ctx)}
+${heroCtaHtml(ctx)}
+    </div>
+  </section>`;
+}
 
-/** Marquee handoff band (Arunika): hero.handoff.kind === 'marquee'. */
+const HERO_FRAMINGS = {
+  'demo-led': renderHeroDemoLed,
+  'full-bleed-photo': renderHeroFullBleed,
+  'immersive-image': renderHeroImmersive,
+  'editorial-asymmetric': renderHeroEditorial,
+  'text-led': renderHeroTextLed,
+  'interaction-led': renderHeroInteractionLed,
+  'monument-wordmark': renderHeroMonumentWordmark,
+};
+function renderHero(ctx) {
+  const framing = ctx.contract.hero?.framing;
+  if (typeof framing !== 'string' || framing.length === 0) {
+    throw new Error(`ades: hero.framing tidak dideklarasikan — pilih salah satu dari: ${Object.keys(HERO_FRAMINGS).join(', ')} (Fase 14 C-03).`);
+  }
+  const fn = HERO_FRAMINGS[framing];
+  if (!fn) {
+    throw new Error(`ades: hero.framing "${framing}" tidak dikenal — pilih salah satu dari: ${Object.keys(HERO_FRAMINGS).join(', ')} (Fase 14 C-03).`);
+  }
+  return fn(ctx);
+}
+
+// Fase 14 (C-10): the handoff is an OPEN registry. 'marquee' stays one
+// choice; 'none' and 'static-proof' render no band (the proof-strip
+// section carries the static handoff). An unregistered kind fails the
+// build in compileContract.
 function renderMarquee(ctx) {
   const items = ctx.content.marquee ?? [];
   if (!Array.isArray(items) || items.length === 0) {
@@ -1600,10 +1927,20 @@ function renderMarquee(ctx) {
   }
   const doubled = [...items, ...items];
   const itemsHtml = doubled.map((it) => `<span>${escapeHtml(it)}</span>`).join('');
+
   return `  <!-- MARQUEE HANDOFF: price + promise band under the hero -->
   <div class="marquee" aria-label="Harga dan janji layanan">
     <div class="marquee-track">${itemsHtml}</div>
   </div>`;
+}
+
+export const HANDOFF_RENDERERS = new Map([
+  ['none', () => ''],
+  ['static-proof', () => ''],
+  ['marquee', renderMarquee],
+]);
+export function registerHandoffRenderer(kind, fn) {
+  if (typeof kind === 'string' && typeof fn === 'function') HANDOFF_RENDERERS.set(kind, fn);
 }
 
 function renderPriceBoard(ctx, section) {
@@ -1660,19 +1997,33 @@ ${stepsHtml || `          ${TODO(`steps for "${section.name}"`)}`}
   </section>`;
 }
 
+// Fase 14 (C-08): the card kind is declared in the contract
+// (sections[].cardKind: rule|person|service|proof) or read from the
+// section's PURPOSE — never from a regex on the section NAME. Renaming a
+// section must not change its rendered form.
+function cardKindOf(section, content) {
+  if (typeof section.cardKind === 'string' && section.cardKind.length > 0) return section.cardKind;
+  const purpose = `${section.purpose ?? ''} ${section.visualIdea ?? ''}`;
+  if (/barber|person|orang|staf|staff|team|tim/i.test(purpose)) return 'person';
+  if (/kenapa|mengapa|alasan|why|rule|aturan/i.test(purpose)) return 'rule';
+  if (/bukti|proof|angka|stat/i.test(purpose)) return 'proof';
+  return 'service';
+}
+
 /**
  * Card grid (Fase 6B) — one renderer for layoutPattern "card-grid", with
- * the kind picked from the content pack, not from the site:
- * - "Kenapa"-style rule cards when content.kenapa exists (first card is
- *   the lead: it spans the row and carries a concrete stat);
- * - barber cards when content.barbers exists and the section names barbers;
- * - service cards otherwise (content.services.flat).
+ * the kind from cardKindOf() above:
+ * - rule cards when the kind is 'rule' (first card is the lead: it spans
+ *   the row and carries a concrete stat);
+ * - person cards when the kind is 'person';
+ * - service cards when the kind is 'service';
+ * - a proof strip when the layoutPattern is 'proof-strip' (or kind 'proof').
  * A card-grid section with none of that data renders a TODO, never
  * invented cards.
  */
 function renderCardGrid(ctx, section) {
   const { content, contract } = ctx;
-  const name = String(section.name ?? '').toLowerCase();
+  const cardKind = cardKindOf(section, content);
   // Service cards need descriptions, which live on the GROUPED items
   // (content.services.groups[].items[].desc); the flat list only carries
   // name/price/duration for the form.
@@ -1680,7 +2031,7 @@ function renderCardGrid(ctx, section) {
   const flat = grouped.length > 0 ? grouped : (content.services?.flat ?? []);
   const priceNum = (it) => Number(String(it.price ?? '').replace(/[^0-9]/g, '')) || 0;
 
-  if (content.kenapa && /kenapa|pilih|mengapa|why/.test(name)) {
+  if (cardKind === 'rule' && content.kenapa) {
     const rules = content.kenapa;
     const cardsHtml = rules.map((r, i) => `        <article class="card${i === 0 && r.stat ? ' lead' : ''}${ctx.rv()}">
           <h3>${escapeHtml(r.title)}</h3>
@@ -1699,7 +2050,7 @@ ${cardsHtml}
   </section>`;
   }
 
-  if (content.barbers && /barber|team|staf|staff/.test(name)) {
+  if (cardKind === 'person' && content.barbers) {
     const barbers = content.barbers;
     const cardsHtml = barbers.map((b) => {
       // Barber photo (Senja, round 3): content.photo names the asset, the
@@ -1738,7 +2089,7 @@ ${cardsHtml}
   // rhythm gate forbids adjacent sections sharing a layout signature, and
   // a strip that looks like another card grid IS another card grid.
   // Inserted BEFORE the service-cards branch.
-  if (Array.isArray(content.proofStrip) && (/bukti|proof/i.test(name) || section.layoutPattern === 'proof-strip')) {
+  if ((section.layoutPattern === 'proof-strip' || cardKind === 'proof') && Array.isArray(content.proofStrip)) {
     const statsHtml = content.proofStrip.map((p) => `        <div class="proof-stat${ctx.rv()}">
           <p class="stat">${escapeHtml(p.stat)}</p>
           <p>${escapeHtml(p.label)}</p>
@@ -1755,7 +2106,7 @@ ${statsHtml}
   </section>`;
   }
 
-  if (flat.length > 0) {
+  if (cardKind === 'service' && flat.length > 0) {
     const cardsHtml = flat.map((it) => {
       const featured = typeof it.note === 'string' && /paling laris/i.test(it.note);
       return `        <article class="card${featured ? ' featured' : ''}${ctx.rv()}">
@@ -1979,9 +2330,16 @@ const LUCIDE_ICONS = {
   'lightbulb': '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
   'hammer': '<path d="M15 12l-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15l-8.49-8.49a2.12 2.12 0 0 1 3-3L20.64 12l-3 3z"/>',
 };
+// Fase 14 (C-22): the icon map is OPEN. Any name in the map renders; a
+// name outside it renders a generic fallback mark (and the caller warns),
+// never a silent hole. New verified Lucide names are added with
+// registerIcon() — no compiler change needed to use a new icon.
+const GENERIC_ICON_PATHS = '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>';
+export function registerIcon(name, paths) {
+  if (typeof name === 'string' && typeof paths === 'string') LUCIDE_ICONS[name] = paths;
+}
 function iconSvg(name) {
-  const paths = LUCIDE_ICONS[name];
-  if (!paths) return '';
+  const paths = LUCIDE_ICONS[name] ?? GENERIC_ICON_PATHS;
   return `<svg data-lucide="${escapeAttr(name)}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 }
 
@@ -1998,7 +2356,7 @@ function renderReferenceGrid(ctx, section) {
   if (repos.length === 0) ctx.placeholders.push(`reference cards for "${section.name}" (content.referenceRepos is empty — nothing invented)`);
   const cardsHtml = repos.map((r) => {
     const icon = typeof r.icon === 'string' && r.icon.length > 0 ? iconSvg(r.icon) : '';
-    if (typeof r.icon === 'string' && r.icon.length > 0 && !icon) ctx.placeholders.push(`icon "${r.icon}" for "${r.name}" is not in the Lucide map — no icon emitted`);
+    if (typeof r.icon === 'string' && r.icon.length > 0 && !LUCIDE_ICONS[r.icon]) ctx.placeholders.push(`icon "${r.icon}" for "${r.name}" is not in the Lucide map — generic fallback icon emitted (Fase 14 C-22)`);
     return `        <article class="ref-card${ctx.rv()}">
           ${icon ? `<span class="ref-icon">${icon}</span>` : ''}
           <h3>${escapeHtml(r.name)}</h3>
@@ -2019,12 +2377,9 @@ ${cardsHtml || `        ${TODO(`reference cards for "${section.name}"`)}`}
 }
 
 /** Shared <details> accordion items for the FAQ (Fase 10). Used by
- * renderFaq (contracts with a dedicated 'faq' section) and by
- * renderGallery as a LEGACY fallback: contracts without an 'faq' section
- * (e.g. the Roda Pagi golden contract) still get their FAQ inside the
- * gallery, exactly as v4 rendered it — dropping it silently broke the
- * golden-structure test (0 <details> instead of 5). The placeholder for
- * a short FAQ list is pushed once, by whichever renderer runs. */
+ * renderFaq (contracts with a dedicated 'faq' section). Fase 14 (C-19):
+ * the legacy use inside renderGallery is DELETED — FAQ only comes from
+ * a 'faq' section; a contract without one simply has no FAQ. */
 function faqDetailsHtml(ctx) {
   const { contract, content } = ctx;
   const proof = contract.proof ?? {};
@@ -2047,7 +2402,7 @@ function faqDetailsHtml(ctx) {
   }).join('\n');
 }
 
-function renderGallery(ctx, section) {
+function renderGalleryMockupGrid(ctx, section) {
   const { contract, content } = ctx;
   const gallery = content.gallery ?? {};
   const figureOrder = Array.isArray(gallery.figures) ? gallery.figures : null;
@@ -2086,16 +2441,6 @@ ${frame}
         </figure>`;
   }).join('\n');
   const intro = gallery.intro ?? section.sub;
-  // Legacy FAQ: only when the contract has NO dedicated 'faq' section.
-  // Contracts with one (Pilot 1 v5) render the FAQ there instead — never
-  // twice. Without this fallback the golden contract loses its FAQ.
-  const hasFaqSection = (contract.sections ?? []).some((s) => s.layoutPattern === 'faq');
-  const legacyFaqHtml = hasFaqSection ? '' : `
-      <div class="faq" id="faq">
-        <h3>${escapeHtml(gallery.title ?? 'Yang perlu kamu tahu.')}</h3>
-        <p class="lede">${escapeHtml(gallery.lede ?? 'Jawaban singkat tentang layanan, harga, dan aturan booking.')}</p>
-${faqDetailsHtml(ctx)}
-      </div>`;
   return `  <!-- ${section.name.toUpperCase()}: proof gallery — PhotoSwipe lightbox + Flowbite device mockups -->
   <section class="workshop" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
@@ -2104,9 +2449,68 @@ ${sectionHead(ctx, section, { skipSub: true })}
       <p>${escapeHtml(intro)}</p>
       <div class="figures">
 ${figuresHtml || `        ${TODO(`gallery figures for "${section.name}"`)}`}
-      </div>${legacyFaqHtml}
+      </div>
     </div>
   </section>`;
+}
+
+// Fase 14 (C-19): the gallery is a registry of forms. 'mockup-grid'
+// (PhotoSwipe + device mockups) stays one choice; 'horizontal-scroll' is
+// the scroll-snap form. The legacy FAQ inside the gallery is DELETED —
+// FAQ only comes from a 'faq' section.
+function renderGallery(ctx, section) {
+  const form = section.galleryForm ?? 'mockup-grid';
+  const fn = GALLERY_FORMS.get(form);
+  if (!fn) {
+    throw new Error(`ades: galleryForm "${form}" (section "${section.name}") tidak ada renderer — pilih salah satu dari: ${[...GALLERY_FORMS.keys()].join(', ')} (Fase 14 C-19).`);
+  }
+  return fn(ctx, section);
+}
+
+/** Horizontal-scroll gallery (§2 ★): scroll-snap track, numbered
+ * captions, no JS required (the pattern record's pinned GSAP scrub is a
+ * heavier alternative, not the default — a scroll-snap gallery works
+ * without JS and on touch). */
+function renderHorizontalScrollGallery(ctx, section) {
+  const { contract, content } = ctx;
+  const gallery = content.gallery ?? {};
+  const figureOrder = Array.isArray(gallery.figures) ? gallery.figures : null;
+  let figures = (contract.imagery ?? []).filter((im) => im.role === 'proof' || im.role === 'supporting');
+  if (figureOrder) {
+    figures = [...figures]
+      .filter((im) => figureOrder.includes(im.localFile))
+      .sort((a, b) => figureOrder.indexOf(a.localFile) - figureOrder.indexOf(b.localFile));
+  }
+  const captions = gallery.captions ?? {};
+  const figuresHtml = figures.map((im, i) => {
+    const dims = cropDims(im);
+    const alt = captions[im.localFile]?.alt ?? im.subject ?? '';
+    const caption = captions[im.localFile]?.caption ?? `Foto: ${im.subject ?? ''}`;
+    return `        <figure${ctx.rvAttr()}>
+          <img src="${escapeAttr(im.localFile)}" alt="${escapeAttr(alt)}" width="${dims.width}" height="${dims.height}" loading="lazy">
+          <figcaption><span class="fig-num">${String(i + 1).padStart(2, '0')}</span> ${escapeHtml(caption)}</figcaption>
+        </figure>`;
+  }).join('\n');
+  const intro = gallery.intro ?? section.sub;
+  return `  <!-- ${section.name.toUpperCase()}: horizontal-scroll gallery — scroll-snap, numbered captions -->
+  <section class="workshop" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section, { skipSub: true })}
+      <hr class="divider" aria-hidden="true">
+      <p>${escapeHtml(intro)}</p>
+      <div class="hscroll-gallery" tabindex="0" role="region" aria-label="Galeri contoh — geser horizontal untuk melihat semua gambar">
+${figuresHtml || `        ${TODO(`gallery figures for "${section.name}"`)}`}
+      </div>
+    </div>
+  </section>`;
+}
+
+export const GALLERY_FORMS = new Map([
+  ['mockup-grid', renderGalleryMockupGrid],
+  ['horizontal-scroll', renderHorizontalScrollGallery],
+]);
+export function registerGalleryForm(form, fn) {
+  if (typeof form === 'string' && typeof fn === 'function') GALLERY_FORMS.set(form, fn);
 }
 
 /** FAQ as its own section (Fase 10, HyperUI pricing-page order: the FAQs
@@ -2172,9 +2576,29 @@ ${rowsHtml || `          ${TODO(`timetable rows for "${section.name}"`)}`}
   </section>`;
 }
 
+/**
+ * Fase 14 (C-20): the generic form. Its steps come ONLY from the contract
+ * (contract.form.steps[]: { label, kind, options?, hint?, placeholder?,
+ * anyLabel?, default? }); kinds: service, person, date, time, text,
+ * choice. No "Pilih Barber" step and no "x dari 5" meter are built in —
+ * the meter counts the declared steps. Without declared steps the build
+ * FAILS (a form with invented steps is worse than none). The legacy Roda
+ * select + drop-off form (C-09) is deleted.
+ */
 function renderForm(ctx, section) {
   const { content, contract } = ctx;
   const form = content.form ?? {};
+  const booking = content.booking ?? {};
+  const steps = contract.form?.steps;
+  if (!Array.isArray(steps) || steps.length === 0) {
+    throw new Error(`ades: form section "${section.name}" tanpa contract.form.steps — deklarasikan form.steps[] ({ label, kind, options? }, kind: service|person|date|time|text|choice). Tanpa langkah yang dideklarasikan build gagal (Fase 14 C-20).`);
+  }
+  const KNOWN_KINDS = new Set(['service', 'person', 'date', 'time', 'text', 'choice']);
+  for (const st of steps) {
+    if (!KNOWN_KINDS.has(st?.kind)) {
+      throw new Error(`ades: form step kind "${st?.kind}" (label "${st?.label ?? ''}") tidak dikenal — kind yang didukung: service, person, date, time, text, choice (Fase 14 C-20).`);
+    }
+  }
   const services = content.services?.groups ?? [];
   const flat = content.services?.flat ?? services.flatMap((g) => g.items ?? []);
   const rules = (form.rules ?? []).map((r) => `            <li>${r}</li>`).join('\n');
@@ -2182,93 +2606,95 @@ function renderForm(ctx, section) {
     ? `            <div class="row"><span>${escapeHtml(r.label)}</span><span class="closed">${escapeHtml(r.value)}</span></div>`
     : `            <div class="row"><span>${escapeHtml(r.label)}</span><span><b>${escapeHtml(r.value)}</b></span></div>`).join('\n');
   const submitLabel = form.submitLabel ?? contract.hero?.primaryCTA?.label ?? 'Booking servis';
+  const barbers = content.barbers ?? [];
+  const hasServiceStep = steps.some((s) => s.kind === 'service');
+  const waNumber = typeof booking.waNumber === 'string' && booking.waNumber.replace(/[^0-9]/g, '');
 
-  // ---- generic form (Fase 6B): content.booking drives option grids, a
-  // live summary + meter, and a WhatsApp handoff when waNumber is set.
-  // Without content.booking the legacy Roda Pagi form below is used.
-  if (content.booking) {
-    const booking = content.booking;
-    // The rules live in the summary note in both originals (same facts:
-    // last slot, closed day, same-day cutoff, pay at the shop), so the
-    // separate rules list is only rendered when there is no summary note —
-    // otherwise the same facts would appear twice in one section.
-    const rulesHtml = booking.summaryNote ? '' : `
+  const stepFieldHtml = steps.map((st, i) => {
+    const n = i + 1;
+    const label = st.label ?? `Langkah ${n}`;
+    const hint = st.hint ? `\n            <p class="hint">${escapeHtml(st.hint)}</p>` : '';
+    if (st.kind === 'service') {
+      const opts = flat.map((it, j) => {
+        const dur = it.durationMin ? ` · ${Number(it.durationMin)} menit` : '';
+        return `              <label><input type="radio" name="step-${i}" value="${escapeAttr(it.name)}"${j === 0 ? ' checked' : ''}><span class="opt-card"><b>${escapeHtml(it.name)}</b><span>${escapeHtml(it.price)}${escapeHtml(dur)}</span></span></label>`;
+      }).join('\n');
+      return `          <fieldset class="opt-group">
+            <legend>${n} · ${escapeHtml(label)}</legend>
+            <div class="opt-grid">
+${opts}
+            </div>
+          </fieldset>`;
+    }
+    if (st.kind === 'person') {
+      const anyOpt = st.anyLabel
+        ? `              <label><input type="radio" name="step-${i}" value="${escapeAttr(st.anyLabel)}" checked><span class="opt-card"><b>${escapeHtml(st.anyLabel)}</b><span>Yang sedang kosong</span></span></label>\n` : '';
+      const opts = barbers.map((b, j) => {
+        const initial = String(b.name ?? '').trim().charAt(0).toUpperCase();
+        return `              <label><input type="radio" name="step-${i}" value="${escapeAttr(b.name)}"${j === 0 && !st.anyLabel ? ' checked' : ''}><span class="opt-card"><b>${escapeHtml(initial)} · ${escapeHtml(b.name)}</b><span>${escapeHtml(b.specialty)}</span></span></label>`;
+      }).join('\n');
+      return `          <fieldset class="opt-group">
+            <legend>${n} · ${escapeHtml(label)}</legend>
+            <div class="opt-grid">
+${anyOpt}${opts}
+            </div>
+          </fieldset>`;
+    }
+    if (st.kind === 'date') {
+      return `          <div class="field">
+            <label for="step-${i}">${n} · ${escapeHtml(label)}</label>
+            <input id="step-${i}" name="step-${i}" type="date">${hint}
+          </div>`;
+    }
+    if (st.kind === 'time') {
+      const slots = Array.isArray(st.options) && st.options.length > 0 ? st.options : (Array.isArray(booking.slots) ? booking.slots : []);
+      const def = st.default ?? slots[0] ?? '';
+      const opts = slots.map((s) => `              <label><input type="radio" name="step-${i}" value="${escapeAttr(s)}"${s === def ? ' checked' : ''}><span class="opt-card">${escapeHtml(s)}</span></label>`).join('\n');
+      return `          <fieldset class="opt-group">
+            <legend>${n} · ${escapeHtml(label)}</legend>
+            <div class="opt-grid slots-grid">
+${opts}
+            </div>
+          </fieldset>`;
+    }
+    if (st.kind === 'text') {
+      return `          <div class="field">
+            <label for="step-${i}">${n} · ${escapeHtml(label)}</label>
+            <input id="step-${i}" name="step-${i}" type="text" autocomplete="name" placeholder="${escapeAttr(st.placeholder ?? '')}">${hint}
+          </div>`;
+    }
+    // choice: options are strings or { value, label?, note? }
+    const opts = (Array.isArray(st.options) ? st.options : []).map((o) => {
+      const value = typeof o === 'string' ? o : o.value;
+      const optLabel = typeof o === 'string' ? o : (o.label ?? o.value);
+      const note = typeof o === 'object' && o !== null && o.note ? `<span>${escapeHtml(o.note)}</span>` : '';
+      return `              <label><input type="radio" name="step-${i}" value="${escapeAttr(value)}"><span class="opt-card"><b>${escapeHtml(optLabel)}</b>${note}</span></label>`;
+    }).join('\n');
+    return `          <fieldset class="opt-group">
+            <legend>${n} · ${escapeHtml(label)}</legend>
+            <div class="opt-grid">
+${opts}
+            </div>
+          </fieldset>`;
+  }).join('\n');
+
+  // The live summary lives OUTSIDE the <form>, in a sticky dark aside in
+  // the right column — one row per declared step, plus a total only when
+  // a service step exists. Inside the form, qa-site would read an
+  // always-visible summary as a confirmation on every submit.
+  const summaryRows = steps.map((st, i) => `            <div class="sum-row"><span>${escapeHtml(st.label ?? `Langkah ${i + 1}`)}</span><strong id="sum-step-${i}">—</strong></div>`).join('\n');
+  const rulesHtml = booking.summaryNote ? '' : `
           <ul>
 ${rules || `            <li>${TODO('booking rules')}</li>`}
           </ul>`;
-    const serviceOpts = flat.map((it, i) => {
-      const dur = it.durationMin ? ` · ${Number(it.durationMin)} menit` : '';
-      return `              <label><input type="radio" name="layanan" value="${escapeAttr(it.name)}"${i === 0 ? ' checked' : ''}><span class="opt-card"><b>${escapeHtml(it.name)}</b><span>${escapeHtml(it.price)}${escapeHtml(dur)}</span></span></label>`;
-    }).join('\n');
-    const barbers = content.barbers ?? [];
-    const anyLabel = booking.anyBarberLabel ?? null;
-    const barberOpts = barbers.map((b, i) => {
-      const initial = String(b.name ?? '').trim().charAt(0).toUpperCase();
-      return `              <label><input type="radio" name="barber" value="${escapeAttr(b.name)}"${i === 0 && !anyLabel ? ' checked' : ''}><span class="opt-card"><b>${escapeHtml(initial)} · ${escapeHtml(b.name)}</b><span>${escapeHtml(b.specialty)}</span></span></label>`;
-    }).join('\n');
-    const anyOpt = anyLabel
-      ? `              <label><input type="radio" name="barber" value="${escapeAttr(anyLabel)}" checked><span class="opt-card"><b>${escapeHtml(anyLabel)}</b><span>Yang sedang kosong</span></span></label>\n` : '';
-    const slots = Array.isArray(booking.slots) ? booking.slots : [];
-    const defaultSlot = booking.defaultSlot ?? slots[0] ?? '';
-    const slotOpts = slots.map((s) => `              <label><input type="radio" name="jam" value="${escapeAttr(s)}"${s === defaultSlot ? ' checked' : ''}><span class="opt-card">${escapeHtml(s)}</span></label>`).join('\n');
-    const waNumber = typeof booking.waNumber === 'string' && booking.waNumber.replace(/[^0-9]/g, '');
-    const formInner = `
-          <div class="error-panel" id="errorPanel" tabindex="-1" hidden>
-            <h3>Belum lengkap</h3>
-            <ul id="errorList"></ul>
-          </div>
-          <div class="confirm-panel" id="konfirmasi" tabindex="-1" hidden>
-            <h3 id="confirmTitle">Booking tercatat (demo)</h3>
-            <p id="confirmText"></p>
-            <p class="demo-note">${escapeHtml(booking.demoNote ?? 'Ini demo — tidak ada data yang dikirim atau disimpan di mana pun.')}</p>
-          </div>
-          <fieldset class="opt-group">
-            <legend>1 · Pilih Layanan</legend>
-            <div class="opt-grid">
-${serviceOpts}
-            </div>
-          </fieldset>
-          <fieldset class="opt-group">
-            <legend>2 · Pilih Barber</legend>
-            <div class="opt-grid">
-${anyOpt}${barberOpts}
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="tanggal">3 · ${escapeHtml(form.dateLabel ?? 'Tanggal kunjungan')}</label>
-            <input id="tanggal" name="tanggal" type="date">
-            <p class="hint">${escapeHtml(form.dateHint ?? '')}</p>
-          </div>
-          <fieldset class="opt-group">
-            <legend>4 · Jam</legend>
-            <div class="opt-grid slots-grid">
-${slotOpts}
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="nama">5 · Nama kamu</label>
-            <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Nama Anda">
-          </div>
-          <button class="submit${waNumber ? ' wa' : ''}" type="submit">${escapeHtml(submitLabel)}</button>
-          ${waNumber ? `<p class="demo-note">Tombol di atas membuka WhatsApp ke nomor ${escapeHtml(booking.waDisplay ?? booking.demoNumber ?? '')} dengan pesan yang sudah terisi. Bayar di tempat — tunai atau QRIS.</p>` : `<p class="demo-note">Form demo — tidak ada data yang dikirim atau disimpan.</p>`}`;
-    // Round 3: the live summary lives OUTSIDE the <form>, in a sticky
-    // dark aside in the right column — the original's layout (form left,
-    // summary aside right, sticky top:86px). Inside the form, qa-site
-    // reads the always-visible summary as a confirmation on every
-    // submit (empty, name-only, closed-day). The aside also holds the
-    // mini-hours + the rules list (when no summaryNote).
-    const asideHtml = `
+  const asideHtml = `
         <aside class="order-aside" aria-label="Ringkasan booking">
           <div class="summary summary-dark${ctx.rv()}" id="summary" aria-label="Ringkasan booking">
             <h3>Ringkasan booking</h3>
-            <div class="sum-row"><span>Layanan</span><strong id="sum-service">—</strong></div>
-            <div class="sum-row"><span>Barber</span><strong id="sum-barber">—</strong></div>
-            <div class="sum-row"><span>Tanggal</span><strong id="sum-date">—</strong></div>
-            <div class="sum-row"><span>Jam</span><strong id="sum-time">—</strong></div>
-            <div class="sum-row"><span>Durasi</span><strong id="sum-duration">—</strong></div>
-            <div class="sum-total"><span>Total bayar di tempat</span><strong id="sum-total">Rp0</strong></div>
+${summaryRows}
+            ${hasServiceStep ? `<div class="sum-total"><span>Total bayar di tempat</span><strong id="sum-total">Rp0</strong></div>` : ''}
             <div class="meter-wrap">
-              <p class="meter-label" id="meter-label">0 dari 5 data terisi</p>
+              <p class="meter-label" id="meter-label">0 dari ${steps.length} data terisi</p>
               <div class="meter" aria-hidden="true"><i id="meter-fill"></i></div>
             </div>
             ${booking.summaryNote ? `<p class="sum-note">${escapeHtml(booking.summaryNote)}</p>` : ''}
@@ -2279,69 +2705,25 @@ ${miniHours || `            <div class="row"><span>TODO: jam buka singkat</span>
           <div class="rules">${rulesHtml}
           </div>` : ''}
         </aside>`;
-    return `  <!-- BOOKING -->
-  <section class="order" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
-    <div class="wrap">
-${sectionHead(ctx, section)}
-      <div class="order-grid generic">
-        <form class="booking${ctx.rv()}" id="bookingForm" novalidate>${formInner}
-        </form>${asideHtml}
-      </div>
-    </div>
-  </section>`;
-  }
-
-  // ---- legacy form (Roda Pagi): service select + live price + name + date.
-  const options = flat.map((it) => {
-    const priceNum = Number(String(it.price ?? '').replace(/[^0-9]/g, '')) || 0;
-    return `              <option value="${escapeAttr(it.name)}" data-price="${priceNum}">${escapeHtml(it.name)} — ${escapeHtml(it.price)}${it.priceSuffix ? ` (${escapeHtml(it.priceSuffix)})` : ''}</option>`;
-  }).join('\n');
   return `  <!-- BOOKING -->
   <section class="order" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
 ${sectionHead(ctx, section)}
-      <div class="order-grid">
-        <div class="rules">
-          <ul>
-${rules || `            <li>${TODO('booking rules')}</li>`}
-          </ul>
-          <div class="mini-hours" aria-label="Jam buka singkat">
-${miniHours || `            <div class="row"><span>TODO: jam buka singkat</span></div>`}
-          </div>
-        </div>
+      <div class="order-grid generic">
         <form class="booking${ctx.rv()}" id="bookingForm" novalidate>
           <div class="error-panel" id="errorPanel" tabindex="-1" hidden>
             <h3>Belum lengkap</h3>
             <ul id="errorList"></ul>
           </div>
           <div class="confirm-panel" id="konfirmasi" tabindex="-1" hidden>
-            <h3>Booking tercatat (demo)</h3>
+            <h3 id="confirmTitle">Booking tercatat (demo)</h3>
             <p id="confirmText"></p>
-            <p class="demo-note">Ini demo — tidak ada data yang dikirim atau disimpan di mana pun.</p>
+            <p class="demo-note">${escapeHtml(booking.demoNote ?? 'Ini demo — tidak ada data yang dikirim atau disimpan di mana pun.')}</p>
           </div>
-          <div class="field">
-            <label for="layananSelect">Layanan</label>
-            <select id="layananSelect" name="layanan">
-              <option value="" data-price="0">— Pilih layanan —</option>
-${options}
-            </select>
-          </div>
-          <div class="price-live" aria-live="polite">
-            <span class="label">Harga jasa</span>
-            <span class="value" id="hargaLive">Rp0</span>
-          </div>
-          <div class="field">
-            <label for="nama">Nama pemesan</label>
-            <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Nama Anda">
-          </div>
-          <div class="field">
-            <label for="tanggal">Tanggal drop-off</label>
-            <input id="tanggal" name="tanggal" type="date">
-            <p class="hint">${escapeHtml(form.dateHint ?? 'Pilih hari buka. Pesan sebelum 10.00 untuk hari yang sama.')}</p>
-          </div>
-          <button class="submit" type="submit">${escapeHtml(submitLabel)}</button>
-          <p class="demo-note">Form demo — tidak ada data yang dikirim atau disimpan.</p>
-        </form>
+${stepFieldHtml}
+          <button class="submit${waNumber ? ' wa' : ''}" type="submit">${escapeHtml(submitLabel)}</button>
+          ${waNumber ? `<p class="demo-note">Tombol di atas membuka WhatsApp ke nomor ${escapeHtml(booking.waDisplay ?? booking.demoNumber ?? '')} dengan pesan yang sudah terisi. Bayar di tempat — tunai atau QRIS.</p>` : `<p class="demo-note">Form demo — tidak ada data yang dikirim atau disimpan.</p>`}
+        </form>${asideHtml}
       </div>
     </div>
   </section>`;
@@ -2548,170 +2930,327 @@ ${ctx.builtWith ?? ''}
   </footer>`;
 }
 
-function renderGeneric(ctx, section) {
-  ctx.placeholders.push(`section "${section.name}" uses layoutPattern "${section.layoutPattern}" — no dedicated renderer yet, generic shell emitted`);
-  return `  <section class="${sectionId(section)}" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+
+// ------------------------------------------------- Fase 14 new renderers ---
+// Alternative forms for price / process / hours / proof (C-21, §2) —
+// registered in LAYOUT_RENDERERS alongside the historic renderers.
+
+/** Price as a ledger grouped by system (§2 ★, pattern
+ * service-price-ledger-by-system): rows + prices with dotted leaders,
+ * no cards, no giant numerals. Data: content.services.groups. */
+function renderPriceLedger(ctx, section) {
+  const { content, contract } = ctx;
+  const groups = content.services?.groups ?? [];
+  if (groups.length === 0) ctx.placeholders.push(`price ledger rows for "${section.name}" (services are in the brief/content pack, not in contract v2.7)`);
+  const groupsHtml = groups.map((g) => {
+    const rows = (g.items ?? []).map((it) => `          <div class="ledger-row${ctx.rv()}">
+            <span class="ledger-name">${escapeHtml(it.name)}</span>${it.desc ? `<span class="ledger-desc">${escapeHtml(it.desc)}</span>` : ''}
+            <span class="ledger-dots" aria-hidden="true"></span>
+            <span class="ledger-price">${escapeHtml(it.price)}</span>
+          </div>`).join('\n');
+    return `      <div class="ledger-group">
+        <h3>${escapeHtml(g.title)}</h3>
+${rows}
+      </div>`;
+  }).join('\n');
+  return `  <!-- ${section.name.toUpperCase()}: price ledger by system -->
+  <section class="ledger" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
 ${sectionHead(ctx, section)}
-      <p>${escapeHtml(section.visualIdea ?? '')}</p>
-      ${TODO(`content for "${section.name}"`)}
+${groupsHtml || `      ${TODO(`price ledger rows for "${section.name}"`)}`}
+      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
     </div>
   </section>`;
 }
 
-// ------------------------------------------------- Fase 9B learnings ---
-// Learnings extracted from Pangkas Senja + Arunika (see
-// workspace/ades-phase9/fidelity/LEARNINGS_REPORT.md). Every check below
-// is a WARNING, never an error: the existing Arunika contract still
-// violates L1/L3/L4 and Roda still violates L5, and those builds must
-// keep succeeding until their contracts are fixed. The checks exist so a
-// NEW build cannot repeat the flaw silently.
+/** Process as a horizontal ledger (C-21 alternative to photo-led steps /
+ * sticky scrollytelling): the steps in one scrollable row, numbered. */
+function renderProcessLedger(ctx, section) {
+  const { content } = ctx;
+  const items = content.steps?.items ?? [];
+  if (items.length === 0) ctx.placeholders.push(`step titles/bodies for "${section.name}" (not specified by contract v2.7)`);
+  const stepsHtml = items.map((st, i) => `          <li class="pstep${ctx.rv()}">
+            <div class="pstep-num">${String(i + 1).padStart(2, '0')}</div>
+            <h3>${escapeHtml(st.title)}</h3>
+            <p>${escapeHtml(st.body)}</p>
+          </li>`).join('\n');
+  return `  <!-- ${section.name.toUpperCase()}: horizontal process ledger -->
+  <section class="process" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section)}
+      <ol class="process-ledger" tabindex="0" aria-label="Cara kerja — geser horizontal untuk melihat semua langkah">
+${stepsHtml || `        <li>${TODO(`steps for "${section.name}"`)}</li>`}
+      </ol>
+    </div>
+  </section>`;
+}
+
+/** Hours as a statement (C-21 alternative to the timetable): the opening
+ * hours as one large typographic statement + address, no row table. */
+function renderHoursStatement(ctx, section) {
+  const { content, contract } = ctx;
+  const hours = content.hours ?? {};
+  const rows = hours.rows ?? [];
+  if (rows.length === 0) ctx.placeholders.push(`hours statement for "${section.name}" (hours are in the brief/content pack, not in contract v2.7)`);
+  const statement = rows.length > 0
+    ? rows.map((r) => `${r.day} ${r.time}`).join(' · ')
+    : '';
+  const address = hours.address ?? {};
+  return `  <!-- ${section.name.toUpperCase()}: hours as a statement -->
+  <section class="hours-statement" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section)}
+      ${statement ? `<p class="big-statement">${escapeHtml(statement)}</p>` : TODO(`hours statement for "${section.name}"`)}
+      <p class="address">${escapeHtml(address.big ?? content.business?.address ?? '')}</p>
+      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
+    </div>
+  </section>`;
+}
+
+/** Proof as a ledger (generic ledger variant): attributed numbers or the
+ * proof strip as ledger rows — stat on the left, source on the right. */
+function renderProofLedger(ctx, section) {
+  const { content } = ctx;
+  const nums = Array.isArray(content.proofNumbers) ? content.proofNumbers : [];
+  const strip = Array.isArray(content.proofStrip) ? content.proofStrip : [];
+  const all = nums.length > 0
+    ? nums.map((n) => ({ stat: n.text ?? '', label: n.source ?? '' }))
+    : strip.map((p) => ({ stat: p.stat ?? '', label: p.label ?? '' }));
+  if (all.length === 0) ctx.placeholders.push(`proof ledger rows for "${section.name}" (no proofNumbers or proofStrip in the content pack)`);
+  const rowsHtml = all.map((r) => `          <div class="ledger-row${ctx.rv()}">
+            <span class="ledger-name">${escapeHtml(r.stat)}</span>
+            <span class="ledger-dots" aria-hidden="true"></span>
+            <span class="ledger-price">${escapeHtml(r.label)}</span>
+          </div>`).join('\n');
+  return `  <!-- ${section.name.toUpperCase()}: proof ledger -->
+  <section class="ledger" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section)}
+${rowsHtml || `      ${TODO(`proof ledger rows for "${section.name}"`)}`}
+    </div>
+  </section>`;
+}
+
+/** Hero photo human moment (§2 ★): the hero's subject is a real human
+ * moment, not a product panel — full-height photo with the copy laid
+ * over its lower third. Uses the contract hero (H1/CTAs) like the other
+ * hero framings; registered as a section pattern. */
+function renderHeroPhotoHumanMoment(ctx, section) {
+  const { pin } = heroMarkers(ctx);
+  return `  <!-- ${section.name.toUpperCase()}: hero-photo-human-moment -->
+  <section class="hero hero-framing-immersive-image human-moment" aria-labelledby="${sectionId(section)}-title"${pin}>
+${heroPhotoFigure(ctx)}
+    <div class="wrap">
+${heroKickerHtml(ctx)}
+${heroH1Html(ctx, `${sectionId(section)}-title`)}
+${heroSubHtml(ctx)}
+${heroCtaHtml(ctx)}
+    </div>
+  </section>`;
+}
+/**
+ * Generic ledger (Fase 14 v9): a section whose rows come from one content
+ * list — section.contentKey names the list, each item { title, body, stat? }.
+ * The row is name + dotted leader + stat; the body sits under the row as
+ * ledger-desc. A section without contentKey (or with an empty list) renders
+ * an honest TODO, never invented rows.
+ */
+function renderLedger(ctx, section) {
+  const key = section.contentKey ?? '';
+  const items = Array.isArray(ctx.content?.[key]) ? ctx.content[key] : [];
+  if (items.length === 0) ctx.placeholders.push(`ledger rows for "${section.name}" (content.${key || '?'} is empty or section.contentKey is not declared)`);
+  const rowsHtml = items.map((it) => {
+    const stat = it.stat ? `<span class="ledger-price">${escapeHtml(it.stat)}</span>` : '';
+    const dots = it.stat ? '<span class="ledger-dots" aria-hidden="true"></span>' : '';
+    return `          <div class="ledger-item${ctx.rv()}">
+            <div class="ledger-row">
+              <span class="ledger-name">${escapeHtml(it.title ?? '')}</span>${dots}${stat}
+            </div>
+            ${it.body ? `<p class="ledger-desc">${escapeHtml(it.body)}</p>` : ''}
+          </div>`;
+  }).join('\n');
+  return `  <!-- ${section.name.toUpperCase()}: ledger -->
+  <section class="ledger" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section)}
+${rowsHtml || `      ${TODO(`ledger rows for "${section.name}"`)}`}
+    </div>
+  </section>`;
+}
+// Fase 14 (C-06): renderGeneric is DELETED. A layoutPattern without a
+// renderer is a false claim ("mendeklarasikan polanya tanpa renderer
+// adalah klaim palsu") — compileContract THROWS for it instead of
+// emitting a TODO shell.
+
+// ------------------------------------------------- Fase 14 result checks ---
+// QA_MAP §6: the L1–L9/M1–M8 learnings as RESULT checks (R-*). All are
+// WARNINGS, never errors — except R-LAZY and R-ACCESS, which are HARD and
+// throw. Each check cites its source; no check exists without one.
+// The hard-gate versions of L1–L9/M1–M8 are DELETED (C-15/C-16/C-17/C-18).
 
 const ID_DAYS = { senin: 'Mo', selasa: 'Tu', rabu: 'We', kamis: 'Th', jumat: 'Fr', sabtu: 'Sa', minggu: 'Su' };
 
-/** Rendered kind of a section: card-grid splits by what it renders. */
+/** Rendered kind of a section: card-grid splits by its declared card kind. */
 function sectionKind(section, content) {
   if (section.layoutPattern !== 'card-grid') return section.layoutPattern;
-  const name = String(section.name ?? '').toLowerCase();
-  if (content.kenapa && /kenapa|pilih|mengapa|why/.test(name)) return 'card-grid:rule';
-  if (content.barbers && /barber|team|staf|staff/.test(name)) return 'card-grid:barber';
-  return 'card-grid:service';
+  return `card-grid:${cardKindOf(section, content)}`;
 }
 
-// L1 — "nothing after the close" (Arunika flaw: its 2.932 px / 1.298-word
-// reference wall sits AFTER the closing CTA band, so the visitor's last
-// impression is a tech list, not the booking ask).
-function checkSectionOrder(sections, warnings) {
-  const ctaIdx = sections.map((s) => s.layoutPattern).lastIndexOf('cta-band');
-  if (ctaIdx < 0) return;
-  const after = sections.slice(ctaIdx + 1)
-    .filter((s) => !(s.layoutPattern === 'single-column' && /footer/i.test(s.name ?? '')))
-    .map((s) => s.name);
-  if (after.length > 0) {
-    warnings.push(`sections after the closing CTA band: ${after.join(', ')} — a cta-band is the last content section; move provenance/reference material before it or into the footer`);
+// R-HERO (S5, S10): within the first 5 seconds the hero must say what
+// this is, who it is for, and what is asked — at build time: an H1 and a
+// primary CTA must exist.
+function checkRHero(contract, warnings) {
+  const h = contract.hero ?? {};
+  if (!Array.isArray(h.h1Lines) || h.h1Lines.length === 0) {
+    warnings.push('R-HERO (S5/S10): hero has no H1 lines — the hero cannot say what this is and who it is for');
+  }
+  if (!h.primaryCTA?.destination || !h.primaryCTA?.label) {
+    warnings.push('R-HERO (S5/S10): hero has no primary CTA — the hero asks nothing of the visitor');
   }
 }
 
-// L8 — no two sections share a rendered (layoutPattern, kind). The repo
-// validator already forbids ADJACENT duplicate layoutPatterns and
-// requires distinct visualIdea text; this catches non-adjacent repeats
-// of the same rendered kind (e.g. two service card-grids three sections
-// apart).
-function checkSectionKinds(sections, content, warnings) {
+// R-ORDER (S7, S8, L1): the section order follows the buyer flow, judged
+// from each section's PURPOSE (not its name or rigid position): proof
+// before price, and the closing CTA band as the last content section.
+function checkROrder(sections, content, warnings) {
+  const ctaIdx = sections.map((s) => s.layoutPattern).lastIndexOf('cta-band');
+  if (ctaIdx >= 0) {
+    const after = sections.slice(ctaIdx + 1)
+      .filter((s) => !(s.layoutPattern === 'single-column' && /footer/i.test(s.name ?? '')))
+      .map((s) => s.name);
+    if (after.length > 0) {
+      warnings.push(`R-ORDER (L1/S7): sections after the closing CTA band: ${after.join(', ')} — the close should be the visitor's last impression; move provenance/reference material before it or into the footer`);
+    }
+  }
+  const stageOf = (s) => {
+    if (s.layoutPattern === 'hero') return null; // the hero states the
+    // promise (and may mention price) — it is not a price section.
+    if (['gallery', 'testimonials', 'case-study', 'reference-grid', 'proof-strip'].includes(s.layoutPattern)) return 'proof';
+    const text = `${s.purpose ?? ''} ${s.name ?? ''}`;
+    if (/bukti|proof|testimoni|studi kasus|dibangun dengan/i.test(text)) return 'proof';
+    if (/harga|price|paket|biaya|layanan/i.test(text)) return 'price';
+    return null;
+  };
+  const proofIdx = sections.findIndex((s) => stageOf(s) === 'proof');
+  const priceIdx = sections.findIndex((s) => stageOf(s) === 'price');
+  if (proofIdx >= 0 && priceIdx >= 0 && priceIdx < proofIdx) {
+    warnings.push(`R-ORDER (S7/S8): price ("${sections[priceIdx].name}") comes before any proof ("${sections[proofIdx].name}") — evidence should precede the ask`);
+  }
+}
+
+// L8 is DELETED as a hard rule (Fase 14 C-15): two sections sharing a
+// rendered kind is a DIAGNOSTIC ("deliberate?"), not a warning that
+// forces variation.
+function checkKindDuplicates(sections, content, diagnostics) {
   const seen = new Map();
   for (const s of sections) {
-    // Fase 9C amendment to the Fase 9B spec: the footer is chrome, not
-    // content — same exclusion as L1 (checkSectionOrder). Without this,
-    // ANY contract with a 3D single-column section + footer warns on a
-    // duplicate "single-column" kind, which is a false positive, not a
-    // design flaw. Real content duplicates still warn.
     if (s.layoutPattern === 'single-column' && /footer/i.test(s.name ?? '')) continue;
     const kind = sectionKind(s, content);
     if (seen.has(kind)) {
-      warnings.push(`sections "${seen.get(kind)}" and "${s.name}" share the rendered kind "${kind}" — vary the composition when the visitor's task changes (no-two-sections-share-layout)`);
+      diagnostics.push(`diagnostic (L8): sections "${seen.get(kind)}" and "${s.name}" share the rendered kind "${kind}" — deliberate?`);
     } else seen.set(kind, s.name);
   }
 }
 
-// L3 — the highlighted H1 line must differ from every other H1 line
-// that exists (Arunika flaw: highlightColor #F3EFE6 IS the plain line
-// colour, ratio 1.00 — the "highlight" is invisible). Skipped for
-// monument-wordmark heroes, whose H1 is visually hidden.
-function checkH1Highlight(contract, warnings) {
+// R-H1 (L3): the H1 emphasis must be VISIBLE — a highlighted/action line
+// must differ from the plain lines by contrast (>= 1.25). Any means
+// counts (colour, size, rule); this check only measures colour contrast
+// between the declared tones.
+function checkRH1(contract, warnings) {
   const hero = contract.hero ?? {};
   const lines = Array.isArray(hero.h1Lines) ? hero.h1Lines : [];
   if (lines.length < 2) return;
-  const patterns = (contract.patterns ?? []).map((p) => p.pattern ?? p);
-  if (patterns.includes('monument-wordmark-hero')) return;
+  if (hero.framing === 'monument-wordmark') return;
   const theme = themeFor(contract);
-  const hl = hero.highlightColor ?? theme.signal;
-  const hlIdx = hero.highlightedLine ?? 0;
-  const actIdx = h1ActionLineIndex(hero);
-  const others = [];
-  if (lines.some((_, i) => i !== hlIdx && i !== actIdx)) others.push(['plain', theme.onDark]);
-  if (actIdx >= 0) others.push(['action', theme.signalOnDark]);
-  for (const [label, color] of others) {
-    const r = contrastRatio(hl, color);
+  const toneColor = (tone) => (tone === 'highlight'
+    ? (hero.highlightColor ?? theme.signal)
+    : tone === 'action' ? theme.signalOnDark : theme.onDark);
+  const tones = lines.map((l, i) => h1LineTone(hero, i, l));
+  const distinct = [...new Set(tones.filter((t) => t !== 'plain'))];
+  if (distinct.length === 0) {
+    warnings.push('R-H1 (L3): no H1 line carries an emphasis tone (hero.h1Lines[].tone: highlight/action) — the H1 has no visible emphasis');
+    return;
+  }
+  for (const t of distinct) {
+    const r = contrastRatio(toneColor(t), toneColor('plain'));
     if (r !== null && r < 1.25) {
-      warnings.push(`hero.highlightColor ${hl} is indistinguishable from the ${label} H1 line colour ${color} (contrast ${r.toFixed(2)}:1 < 1.25) — the highlighted line will not read as highlighted`);
+      warnings.push(`R-H1 (L3): H1 tone "${t}" (${toneColor(t)}) is indistinguishable from the plain line colour ${toneColor('plain')} (contrast ${r.toFixed(2)}:1 < 1.25) — the emphasis will not read as emphasis`);
     }
   }
 }
 
-// L4 — a site that sells a named-person service must show the person
-// (Arunika flaw: content.barbers names Andi/Bimo/Reza, but no section
-// renders them; the names only surface inside form radio labels).
-function checkNamedPeople(contract, content, warnings) {
+// R-PEOPLE (L4, S2): a site that sells a named-person service must SHOW
+// the person (a cardKind 'person' section), not just name them in the form.
+function checkRPeople(contract, content, warnings) {
   if (!Array.isArray(content.barbers) || content.barbers.length === 0) return;
-  const shown = (contract.sections ?? []).some((s) => sectionKind(s, content) === 'card-grid:barber');
+  const shown = (contract.sections ?? []).some((s) => cardKindOf(s, content) === 'person');
   if (!shown) {
-    warnings.push(`content.barbers names ${content.barbers.length} people but no section shows them — the visitor cannot choose a person before the form`);
+    warnings.push(`R-PEOPLE (L4): content.barbers names ${content.barbers.length} people but no section shows them (sections[].cardKind "person") — the visitor cannot choose a person before the form`);
   }
 }
 
-// L7 — monument wordmark fill contrast (Senja flaw, measured by axe at
-// 1.55:1 on the regen; the fill is the highlight colour at 22% over the
-// dark brand field). Warning only: the wordmark is decorative
-// (aria-hidden) and the text H1 stays in the DOM for assistive tech.
+// L7 kept as a warning (C-17): wordmark fill contrast. The wordmark is
+// decorative (aria-hidden) and the text H1 stays in the DOM.
 function checkWordmarkContrast(contract, warnings) {
-  const patterns = (contract.patterns ?? []).map((p) => p.pattern ?? p);
-  if (!patterns.includes('monument-wordmark-hero')) return;
+  if (contract.hero?.framing !== 'monument-wordmark') return;
   const theme = themeFor(contract);
-  const hl = parseHex(contract.hero?.highlightColor ?? theme.signal);
+  const wm = contract.hero?.wordmark ?? {};
+  const fillHex = wm.fill ?? contract.hero?.highlightColor ?? theme.signal;
+  const opacity = typeof wm.fillOpacity === 'number' ? wm.fillOpacity : 0.22;
+  const hl = parseHex(fillHex);
   const bg = parseHex(theme.dark);
   if (!hl || !bg) return;
-  const comp = '#' + ['r', 'g', 'b'].map((c) => Math.round(0.22 * hl[c] + 0.78 * bg[c]).toString(16).padStart(2, '0')).join('');
+  const comp = '#' + ['r', 'g', 'b'].map((c) => Math.round(opacity * hl[c] + (1 - opacity) * bg[c]).toString(16).padStart(2, '0')).join('');
   const r = contrastRatio(comp, theme.dark);
   if (r !== null && r < 3) {
-    warnings.push(`monument wordmark fill ${comp} (highlight at 22% over ${theme.dark}) is ${r.toFixed(2)}:1 — decorative only (aria-hidden); keep the text H1 in the DOM and do not rely on the wordmark for legibility`);
+    warnings.push(`monument wordmark fill ${comp} (fill at ${opacity} over ${theme.dark}) is ${r.toFixed(2)}:1 — decorative only (aria-hidden); keep the text H1 in the DOM and do not rely on the wordmark for legibility`);
   }
 }
 
-// M1 — proof must appear fast: a proof element (proof strip section,
-// reference-grid/logo wall, or gallery) within the first 2 content
-// sections after the hero. Sources: Linear, Stripe, Figma, Superhuman,
-// Niagahoster — proof lands directly below the hero, before any feature.
-function checkProofFast(sections, warnings) {
-  const PROOF = new Set(['reference-grid', 'gallery']);
-  const idx = sections.findIndex((s, i) => i > 0 && (PROOF.has(s.layoutPattern) || /bukti|proof|dibangun dengan/i.test(s.name ?? '')));
-  if (idx < 0 || idx > 2) {
-    warnings.push(`no proof element within the first 2 sections after the hero — evidence waits too long; move a proof strip, reference wall, or gallery up (proof-strip-below-hero)`);
+// M1 as a declaration (C-16): proof.placement { withinSectionsAfterHero }
+// — verified ONLY when declared; undeclared, no warning.
+function checkProofPlacement(contract, sections, warnings) {
+  const placement = contract.proof?.placement;
+  if (!placement) return;
+  const within = placement.withinSectionsAfterHero ?? 2;
+  const PROOF = new Set(['reference-grid', 'gallery', 'proof-strip']);
+  const idx = sections.findIndex((s, i) => i > 0 && (PROOF.has(s.layoutPattern) || /bukti|proof/i.test(s.name ?? '')));
+  if (idx < 0 || idx > within) {
+    warnings.push(`proof.placement: no proof element within the first ${within} sections after the hero (declared proof.placement) — evidence waits too long`);
   }
 }
 
-// M2 — every "why/feature" card-grid section must attach a checkable
-// number or proof to each card. Sources: Webflow, Vercel, Shopify,
-// Calendly, Attio — each feature block is followed by a numbered case.
-// A card counts as proven when its body or stat contains a digit AND
-// the stat is non-empty. Cards are read from content.kenapa (cards) or
-// the section's own items where available; sections without card data
-// are skipped, never assumed.
-function checkProofAttached(contract, content, warnings) {
+// R-PROOF (S1–S3, T1–T2, T7, M1–M2, M5): at least ONE checkable proof
+// type at a decision point — named testimonial, attributed number,
+// gallery, or case study. M2 folded in: each "why" card must attach a
+// checkable number.
+function checkRProof(contract, content, warnings) {
+  const hasTesti = (content.testimonials ?? []).length > 0;
+  const hasNumbers = (content.proofNumbers ?? []).some((n) => n.text && n.source);
+  const hasGallery = (contract.imagery ?? []).some((im) => im.role === 'proof' || im.role === 'supporting') || (content.gallery?.figures ?? []).length > 0;
+  const hasCases = (content.caseStudies ?? []).length > 0;
+  if (!hasTesti && !hasNumbers && !hasGallery && !hasCases) {
+    warnings.push('R-PROOF (S1–S3/T1–T2): no checkable proof anywhere on the page (named testimonial, attributed number, gallery, or case study) — at least one kind must exist at a decision point');
+  }
   const cards = Array.isArray(content.kenapa) ? content.kenapa : [];
-  if (cards.length === 0) return;
   const unproven = cards.filter((c) => !(/\d/.test(String(c.stat ?? '')) || /\d/.test(String(c.body ?? '')))).map((c) => c.title ?? '(tanpa judul)');
   if (unproven.length > 0) {
-    warnings.push(`cards without an attached checkable number: ${unproven.join(', ')} — attach an auditable stat to each claim (proof-attached-to-claim)`);
+    warnings.push(`R-PROOF (M2): cards without an attached checkable number: ${unproven.join(', ')} — attach an auditable stat to each claim (proof-attached-to-claim)`);
   }
 }
 
-// M3 — testimonials without full attribution must not be used, and a
-// page with zero named testimonials must say so in the build record.
-// Sources: Linear, Stripe, Basecamp, Webflow, Calendly — every quote
-// carries name + role + org + measurable outcome; no anonymous quote
-// appears on any of the 17 reference sites.
-function checkTestimonialAttribution(contract, content, warnings) {
+// M3 kept (C-16 folds it into R-NOTESTI/R-PEOPLE): testimonials without
+// full attribution must not be used. Zero named testimonials is an INFO
+// diagnostic (trust rests on internal proof only), not a warning.
+function checkTestimonialAttribution(contract, content, warnings, diagnostics) {
   const t = Array.isArray(content.testimonials) ? content.testimonials : [];
   const bad = t.filter((x) => !(x.name && x.role && x.org && x.outcome)).map((x) => x.name ?? '(tanpa nama)');
   if (bad.length > 0) {
-    warnings.push(`testimonials without full attribution (name + role + org + outcome): ${bad.join(', ')} — drop them; an unattributed quote damages trust (named-testimonial-only)`);
+    warnings.push(`R-NOTESTI (M3): testimonials without full attribution (name + role + org + outcome): ${bad.join(', ')} — drop them; an unattributed quote damages trust (named-testimonial-only)`);
   }
   if (t.length === 0) {
-    warnings.push(`no named testimonials on this page — trust rests on internal proof only (QA numbers, live screenshots, stack wall); do not invent testimonials to fill the slot`);
+    diagnostics.push('R-NOTESTI (T1/M3) info: no named testimonials on this page — trust rests on internal proof only (QA numbers, live screenshots, stack wall); do not invent testimonials to fill the slot');
   }
-  // Fase 13: fictional examples are allowed ONLY when flagged and labelled
-  // on the page (the compiler renders the "Contoh" badge). Record the fact
-  // in the build record so an example is never mistaken for a real client.
   const examples = t.filter((x) => x.example === true);
   if (examples.length > 0) {
     warnings.push(`${examples.length} testimonial(s) are labelled examples (fictional illustrations, "Contoh" badge on the page) — never present them as real clients: ${examples.map((x) => x.name).join(', ')}`);
@@ -2723,80 +3262,93 @@ function checkTestimonialAttribution(contract, content, warnings) {
   }
 }
 
-// M4 — the page must state an explicit, operational risk reversal in
-// copy (not a slogan). Sources: Kit (free migration, "~1 hour of your
-// time"), Niagahoster (30-day guarantee in hero), Mailchimp ("cancel or
-// downgrade at any time" x2). ADES instance: free 24h consultation +
-// contract-before-build + 2 revisions included.
-function checkRiskReversal(contract, content, warnings) {
+// R-RISK (T3, M4): an explicit, operational risk reversal in copy —
+// read from purpose/copy, NOT from a hardcoded phrase dictionary (the
+// old M4 Indonesian regex is deleted, C-16). The stems below are generic
+// risk-reversal CONCEPTS; move them to data/objection-phrases.json when
+// that file exists (outside the scope of this file).
+function checkRRisk(contract, content, warnings) {
   const rr = String(content.riskReversal ?? '');
   const hay = [rr, ...((contract.sections ?? []).map((s) => `${s.name ?? ''} ${s.sub ?? ''} ${s.purpose ?? ''}`)), String(content.ctaBand?.tagline ?? '')].join(' ');
-  const has = /gratis|kontrak disetujui dulu|revisi termasuk|tanpa kartu|garansi|batal kapan|uang kembali|migrasi gratis/i.test(hay);
+  const has = /gratis|free|garansi|guarantee|uang kembali|money-back|batal|revisi|revision|kontrak dulu|tanpa kartu|migrasi gratis/i.test(hay);
   if (!rr || !has) {
-    warnings.push(`no explicit operational risk reversal in copy — state one concretely (free consultation, contract-before-build, revisions included, money-back, cancel anytime) instead of a slogan (contract-first-risk-reversal)`);
+    warnings.push('R-RISK (T3/M4): no explicit operational risk reversal in copy — state one concretely (free consultation, contract-before-build, revisions included, money-back, cancel anytime) instead of a slogan (contract-first-risk-reversal)');
   }
 }
 
-// M5 — big numeric claims must carry attribution. Sources: Stripe,
-// Figma ("Based on data from March 2025"), Framer, Shopify ("Based on
-// external study ... April, 2023"). A claim counts as attributed when
-// its text appears in content.proofNumbers with a non-empty source.
-function checkAuditableNumbers(contract, content, warnings) {
+// R-ATTR (T2/T8, M5): big numeric claims must carry attribution. A claim
+// counts as attributed when its text appears in content.proofNumbers
+// with a non-empty source.
+function checkRAttr(contract, content, warnings) {
   const nums = Array.isArray(content.proofNumbers) ? content.proofNumbers : [];
   const attributed = new Set(nums.filter((n) => n.text && n.source).map((n) => String(n.text)));
   const hay = [...(contract.hero?.heroFacts ?? []), ...((content.kenapa ?? []).map((c) => String(c.stat ?? '')))];
   const BIG = /(\d{2,}%|\d[\d.,]*\s*(juta|ribu|M\b|B\b|T\b)|Rp[\d.]{4,}|\d+(\.\d+)?\s*(ms|dtk|detik)\b)/;
   const unattributed = hay.filter((s) => BIG.test(String(s)) && ![...attributed].some((a) => String(s).includes(a)));
   if (unattributed.length > 0) {
-    warnings.push(`numeric claims without attribution: ${unattributed.map((s) => `"${String(s).replace(/<[^>]+>/g, '').slice(0, 60)}"`).join(', ')} — add each to content.proofNumbers with its source (auditable-numbers)`);
+    warnings.push(`R-ATTR (T2/T8/M5): numeric claims without attribution: ${unattributed.map((s) => `"${String(s).replace(/<[^>]+>/g, '').slice(0, 60)}"`).join(', ')} — add each to content.proofNumbers with its source (auditable-numbers)`);
   }
 }
 
-// M6 — hero must carry a primary (transaction) CTA and a secondary
-// (educational) CTA. Sources: Vercel ("Deploy now" + "Talk to sales"),
-// Duolingo ("Get Started" repeated), Attio (mid-page "Start for free").
+// M6 as a declaration (C-16): hero.dualCTA — verified ONLY when the
+// contract declares dualCTA: true; undeclared, no warning.
 function checkDualHeroCTA(contract, warnings) {
+  if (contract.hero?.dualCTA !== true) return;
   const h = contract.hero ?? {};
-  if (!h.primaryCTA?.destination) warnings.push(`hero has no primary CTA — every hero needs one transaction CTA (dual-hero-cta)`);
-  if (!h.secondaryCTA?.destination) warnings.push(`hero has no secondary CTA — give hesitant visitors an educational exit (dual-hero-cta)`);
+  if (!h.primaryCTA?.destination) warnings.push('hero.dualCTA is declared but the hero has no primary CTA — every hero needs one transaction CTA (dual-hero-cta)');
+  if (!h.secondaryCTA?.destination) warnings.push('hero.dualCTA is declared but the hero has no secondary CTA — give hesitant visitors an educational exit (dual-hero-cta)');
 }
 
-// M7 — the closing cta-band must echo the process steps, not just a
-// button. Sources: Shopify (3 numbered steps), Calendly (marquee of 4
-// outcomes), Duolingo (4 operational steps).
-function checkProcessClosing(contract, content, warnings) {
+// R-CLOSE (S6, M7): the closing echoes the process — verified ONLY when
+// the contract declares closing.echoesProcess: true.
+function checkRClose(contract, content, warnings) {
+  if (contract.closing?.echoesProcess !== true) return;
   const steps = (content.steps?.items ?? []).map((s) => String(s.title ?? ''));
   if (steps.length === 0) return;
   const tag = String(content.ctaBand?.tagline ?? '');
   const echoed = steps.filter((t) => tag.toLowerCase().includes(t.toLowerCase().split(' ')[0]));
   if (echoed.length === 0) {
-    warnings.push(`closing CTA band does not echo any process step (${steps.join(' → ')}) — restate the steps in the tagline so visitors leave with a concrete "start" (process-closing)`);
+    warnings.push(`R-CLOSE (S6/M7): closing.echoesProcess is declared but the closing CTA band does not echo any process step (${steps.join(' → ')}) — restate the steps in the tagline so visitors leave with a concrete "start" (process-closing)`);
   }
 }
 
-// M8 — at least one non-FAQ section must answer an objection in its
-// own copy (not only the FAQ). Sources: Stripe, Framer, Notion,
-// Superhuman. FAQ-long closers (Kit, Duolingo, Niagahoster) handle
-// operational objections; the big objections (price, complexity, trust)
-// belong in copy.
-function checkObjectionInCopy(contract, content, warnings) {
-  const OBJECTION = /mahal|harga tetap|ribet|tanpa kejutan|bukti dulu|kontrak dulu|tanpa kartu|gratis|revisi|terpercaya|bisa dicek|tanpa.*biaya/i;
-  const outsideFaq = (contract.sections ?? []).filter((s) => s.layoutPattern !== 'faq')
-    .some((s) => OBJECTION.test(`${s.name ?? ''} ${s.sub ?? ''} ${s.purpose ?? ''} ${s.visualIdea ?? ''}`));
-  if (!outsideFaq) {
-    warnings.push(`no section outside the FAQ answers an objection in its own copy — answer the big objections (price, complexity, trust) where the claim is made (objection-in-copy)`);
+// R-OBJECTION (S4, M8): a big objection (price/complexity/trust) is
+// answered in copy outside the FAQ. Reads purpose/copy, not a phrase
+// dictionary (the old M8 Indonesian regex is deleted, C-16); the stems
+// below are generic objection TOPICS, not marketing phrases.
+function checkRObjection(contract, content, warnings) {
+  const TOPICS = [/harga|biaya|price|cost/i, /ribet|rumit|sulit|complex/i, /percaya|terpercaya|trust|aman|bukti|jamin/i, /gratis|free|revisi|garansi|tanpa.*kartu/i];
+  const outsideFaq = (contract.sections ?? []).filter((s) => s.layoutPattern !== 'faq');
+  const answered = outsideFaq.some((s) => TOPICS.some((re) => re.test(`${s.name ?? ''} ${s.sub ?? ''} ${s.purpose ?? ''} ${s.visualIdea ?? ''}`)));
+  if (!answered) {
+    warnings.push('R-OBJECTION (S4/M8): no section outside the FAQ answers an objection in its own copy — answer the big objections (price, complexity, trust) where the claim is made (objection-in-copy)');
   }
 }
 
-// L2 — hero element budget at build time (Arunika flaw, rendered: 16
-// perceived elements > maxElements 15). Static mirror of the
-// qa-commercial v2.4 "perceived element" definition: an element with
-// direct text and no text-bearing ancestor, plus media/controls/SVG.
-// Calibration: subtrees under .visually-hidden do NOT count — that is
-// what reproduces the Fase 6B rendered counts (Arunika 16, Senja 14,
-// Roda 15, Pilot 1 v2 13). The rendered QA count remains the arbiter.
-// The scanner assumes the compiler's own escaped output (no raw ">" in
-// attribute values).
+// R-LIMITS (T6): limits are acknowledged when they exist — e.g. no named
+// staff, no testimonials yet. A page with no named testimonials and no
+// recorded limitation note warns; a recorded note (proof omission reason
+// or content.limits) satisfies it.
+function checkRLimits(contract, content, warnings) {
+  const hasNote = Boolean(contract.proof?.namedPeopleOmissionReason || content.limits || (Array.isArray(contract.limits) && contract.limits.length > 0));
+  const noTesti = (content.testimonials ?? []).length === 0;
+  if (noTesti && !hasNote) {
+    warnings.push('R-LIMITS (T6): no named testimonials and no acknowledged limitation anywhere in the contract — record the limit (e.g. proof.namedPeopleOmissionReason or content.limits) instead of leaving the gap silent');
+  }
+}
+
+// R-JSONLD (L9): structured data only for facts that exist; the schema
+// type comes from the contract (business.schemaType, C-23).
+function checkRJsonLd(contract, content, warnings) {
+  const t = contract.business?.schemaType;
+  if (!t) {
+    warnings.push('R-JSONLD (L9): business.schemaType tidak dideklarasikan — memakai LocalBusiness (Fase 14 C-23)');
+    return;
+  }
+  const KNOWN = new Set(['LocalBusiness', 'Organization', 'Product', 'Service', 'ProfessionalService', 'Place', 'WebSite']);
+  if (!KNOWN.has(t)) warnings.push(`R-JSONLD (L9): business.schemaType "${t}" is not a recognised schema.org type — check the spelling`);
+}
+
 function perceivedHeroCount(heroHtml) {
   const clean = heroHtml.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ');
   const VOID = new Set(['img', 'br', 'hr', 'meta', 'link', 'input', 'source']);
@@ -2857,20 +3409,28 @@ function perceivedHeroCount(heroHtml) {
   return count;
 }
 
-function checkHeroBudget(heroHtml, contract, warnings) {
-  const max = contract.hero?.maxElements;
-  if (typeof max !== 'number') return;
+// R-FOCUS (L2, S1 Senja): ONE thing dominates the first impression of
+// the hero — whichever element it is (wordmark, price, photo, H1).
+// The threshold is relative (dominant-element competition + perceived
+// count), NOT the old cap-15 element budget (C-18).
+function checkRFocus(heroHtml, contract, warnings) {
   const n = perceivedHeroCount(heroHtml);
-  if (n > max) {
-    warnings.push(`hero renders ${n} perceived elements, over hero.maxElements=${max} — one loud element only; move the rest below the hero or into the proof strip`);
+  const dominants = [];
+  if (/hero-wordmark/.test(heroHtml)) dominants.push('wordmark');
+  if (/hero-photo/.test(heroHtml) && /<img/.test(heroHtml)) dominants.push('foto');
+  if (/hero-time/.test(heroHtml)) dominants.push('numeral');
+  if (/hero-cta/.test(heroHtml)) dominants.push('cta');
+  if (dominants.length >= 3 && n > 12) {
+    warnings.push(`R-FOCUS (L2): ${dominants.join(', ')} bersaing sebagai elemen dominan hero (${n} elemen) — satu hal harus mendominasi kesan pertama`);
+  } else if (n > 18) {
+    warnings.push(`R-FOCUS (L2): hero renders ${n} perceived elements — the first impression is crowded; move the rest below the hero or into the proof strip`);
   }
 }
 
-// L9 — LocalBusiness JSON-LD (neither original has structured data).
-// Built only from content-pack facts: business name/address/city,
-// opening hours from hours.rows (parseable rows only — an unparseable
-// row is omitted, never invented), price range from services.flat.
-function jsonLdFor(content) {
+// C-23 — schema type from the contract (business.schemaType);
+// openingHours only when hours exist. Without a declared type the
+// historic LocalBusiness is kept (with an R-JSONLD warning).
+function jsonLdFor(content, contract) {
   const biz = content.business ?? {};
   if (!biz.name) return '';
   const hours = [];
@@ -2905,7 +3465,7 @@ function jsonLdFor(content) {
     .filter((n) => n > 0);
   const data = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': contract?.business?.schemaType ?? 'LocalBusiness',
     name: biz.name,
     ...(content.metaDescription ? { description: content.metaDescription } : {}),
     ...(biz.address || biz.city ? { address: [biz.address, biz.city].filter(Boolean).join(', ') } : {}),
@@ -2915,39 +3475,209 @@ function jsonLdFor(content) {
   return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n</script>`;
 }
 
+// R-LAZY (L6, W11–W12) HARD: the hero image is eager and dimensioned
+// (anti-CLS). A violation THROWS.
+function checkRLazyHero(html) {
+  const m = /<section class="hero[^"]*"[\s\S]*?<\/section>/.exec(html);
+  if (!m) return;
+  const img = /<img\b[^>]*>/.exec(m[0]);
+  if (!img) return;
+  const tag = img[0];
+  if (!/\bwidth\s*=/.test(tag) || !/\bheight\s*=/.test(tag)) {
+    throw new Error('ades: R-LAZY (L6) HARD — hero <img> tanpa width/height (CLS); beri dimensi pada foto hero (Fase 14)');
+  }
+  if (!/fetchpriority\s*=\s*["']high["']/.test(tag) && !/loading\s*=\s*["']eager["']/.test(tag)) {
+    throw new Error('ades: R-LAZY (L6) HARD — hero <img> tidak eager (fetchpriority="high"); foto hero harus eager + berdimensi (Fase 14)');
+  }
+}
+
+// R-ACCESS (S5, S12) HARD: skip link + focus-visible + reduced-motion +
+// alt text. A violation THROWS.
+function checkRAccess(html) {
+  if (!/href="#utama"/.test(html)) {
+    throw new Error('ades: R-ACCESS (S5/S12) HARD — skip link ke #utama tidak ada (Fase 14)');
+  }
+  if (!/:focus-visible/.test(html)) {
+    throw new Error('ades: R-ACCESS (S5/S12) HARD — aturan :focus-visible tidak ada di CSS (Fase 14)');
+  }
+  if (!/prefers-reduced-motion/.test(html)) {
+    throw new Error('ades: R-ACCESS (S5/S12) HARD — aturan prefers-reduced-motion tidak ada di CSS (Fase 14)');
+  }
+  const noAlt = (html.match(/<img\b[^>]*>/gi) ?? []).filter((t) => !/\balt=/.test(t));
+  if (noAlt.length > 0) {
+    throw new Error(`ades: R-ACCESS (S5/S12) HARD — ${noAlt.length} <img> tanpa alt (Fase 14)`);
+  }
+}
+
+// ------------------------------------------------------- Fase 14 registry ---
+// Fase 14 (C-06): layout dispatch is a registry (pattern → renderer),
+// not an if/else chain. New patterns register here or at runtime via
+// registerLayoutRenderer / compileContract's options.layoutRenderers.
+// A pattern with no renderer FAILS the build (renderGeneric's silent
+// TODO shell is deleted). NOTE for the validator worker: the validator
+// still has its own closed LAYOUT_PATTERNS list — it must be opened to
+// match this registry, or contracts using the new patterns will fail
+// validation even though the compiler can render them.
+export const LAYOUT_RENDERERS = new Map([
+  ['hero', renderHero],
+  ['price-board', renderPriceBoard],
+  ['card-grid', renderCardGrid],
+  ['proof-strip', renderCardGrid],
+  ['steps', renderSteps],
+  ['process', renderProcess],
+  ['gallery', renderGallery],
+  ['horizontal-scroll-gallery', renderHorizontalScrollGallery],
+  ['faq', renderFaq],
+  ['testimonials', renderTestimonials],
+  ['case-study', renderCaseStudies],
+  ['timetable', renderTimetable],
+  ['hours-statement', renderHoursStatement],
+  ['cta-band', renderCtaBand],
+  ['reference-grid', renderReferenceGrid],
+  ['form', renderForm],
+  ['service-price-ledger-by-system', renderPriceLedger],
+  ['process-ledger', renderProcessLedger],
+  ['proof-ledger', renderProofLedger],
+  ['hero-photo-human-moment', renderHeroPhotoHumanMoment],
+  ['ledger', renderLedger],
+]);
+export function registerLayoutRenderer(pattern, fn) {
+  if (typeof pattern === 'string' && typeof fn === 'function') LAYOUT_RENDERERS.set(pattern, fn);
+}
+
+// Fase 14 (C-02/C-03/C-19/C-21): stylesheets for the new forms — hero
+// framings, ledger forms, horizontal-scroll gallery, hours statement.
+// These come AFTER the scaffold + shared CSS, so a framing's geometry
+// wins over the scaffold's hero-photo rules where they conflict.
+function cssFase14() {
+  return `
+/* Fase 14 — hero framings */
+.hero-framing-full-bleed-photo .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
+.hero-framing-full-bleed-photo .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-full-bleed-photo .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.55) 100%)}
+.hero-framing-full-bleed-photo .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:120px}
+.hero-framing-immersive-image .hero-photo{position:relative;width:100%;height:70vh;margin:0;overflow:hidden}
+.hero-framing-immersive-image .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-immersive-image .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.hero-framing-immersive-image .wrap{margin-top:-160px;position:relative;z-index:2}
+.hero-framing-editorial-asymmetric .hero-photo{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:64vh;margin:0;overflow:hidden}
+.hero-framing-editorial-asymmetric .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-editorial-asymmetric .hero-photo::after{display:none}
+.hero-editorial{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero-framing-text-led .hero-photo{position:relative;width:100%;height:32vh;margin:24px 0 0;overflow:hidden}
+.hero-framing-text-led .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-text-led .hero-photo::after{display:none}
+.hero-framing-interaction-led .hero-demo{margin-top:24px;border:2px solid var(--c-on-dark);border-radius:8px;padding:24px}
+.hero-framing-monument-wordmark .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
+.hero-framing-monument-wordmark .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-monument-wordmark .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.5) 100%)}
+/* Fase 14 — horizontal-scroll gallery (scroll-snap, numbered captions) */
+.hscroll-gallery{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.hscroll-gallery figure{flex:0 0 78vw;max-width:900px;scroll-snap-align:start;margin:0}
+.hscroll-gallery img{width:100%;height:68vh;object-fit:cover;border-radius:4px}
+.hscroll-gallery figcaption{font-size:14px;margin-top:8px}
+.hscroll-gallery .fig-num{font-weight:900;margin-right:8px}
+/* Fase 14 — ledgers (price / proof) */
+.ledger-group{padding-top:8px}
+.ledger-group h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 4px}
+.ledger-row{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--c-muted)}
+.ledger-row .ledger-name{font-weight:800;font-size:17px}
+.ledger-row .ledger-desc{color:var(--c-muted);font-size:14px}
+.ledger-row .ledger-dots{flex:1;border-bottom:2px dotted var(--c-muted);min-width:24px}
+.ledger-row .ledger-price{font-weight:900;white-space:nowrap}
+/* Fase 14 — horizontal process ledger */
+.process-ledger{display:flex;gap:24px;overflow-x:auto;padding:8px 0 16px;scroll-snap-type:x mandatory;list-style:none;margin:0}
+.process-ledger .pstep{flex:0 0 280px;scroll-snap-align:start;border-top:4px solid var(--c-text);padding-top:16px}
+/* Fase 14 — hours as a statement */
+.hours-statement .big-statement{font-size:clamp(28px,5vw,48px);font-weight:900;line-height:1.15;max-width:22ch}
+.hours-statement .address{font-size:18px;margin-top:16px}
+.hours-statement .btn{margin-top:24px}
+/* Fase 14 — hero-photo-human-moment */
+.human-moment img{object-position:center 30%}
+@media (max-width:860px){
+  .hero-editorial{grid-template-columns:1fr}
+  .hero-framing-immersive-image .hero-photo{height:52vh}
+  .hero-framing-full-bleed-photo .wrap{padding-top:72px;padding-bottom:72px}
+  .hscroll-gallery figure{flex-basis:86vw}
+  .hscroll-gallery img{height:52vh}
+}
+/* Fase 14 (v9) — editorial-ledger: full-bleed alternating fields, varied
+   heads, demo-led hero, generic ledger. NOTE (12 Des 2026, R4): the
+   odd-section dark-field rules used to live HERE in cssFase14 (shared) and
+   painted EVERY site's odd sections dark — Senja/Arunika contrast FAILs
+   (muted text on dark). They now live in the editorial-ledger branch of
+   cssScaffold() (P7b), scoped .scaffold-editorial-ledger. What stays here
+   is component CSS only: renderers that fire only when declared. */
+.head-numeral{font-size:clamp(56px,10vw,120px);font-weight:900;line-height:1;color:var(--c-signal);margin:0 0 8px}
+.hero-demo-frame{margin:32px 0 24px}
+.hero-demo-facade{position:relative;border:1px solid var(--c-muted);border-radius:12px;overflow:hidden;background:var(--c-surface)}
+.hero-demo-facade img{display:block;width:100%;height:auto}
+.hero-demo-load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--c-signal);color:var(--c-on-signal);font-weight:800;font-size:15px;padding:12px 20px;min-height:44px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap}
+.hero-demo-frame iframe{display:block;width:100%;height:70vh;border:1px solid var(--c-muted);border-radius:12px;background:var(--c-surface)}
+.hero-demo-fallback{margin-top:12px;font-size:14px}
+.hero-demo-fallback a{color:var(--c-on-dark);text-decoration:underline}
+.ledger-item{padding:16px 0;border-bottom:1px solid var(--c-muted)}
+.ledger-item .ledger-row{border-bottom:0;padding:0}
+.ledger-item .ledger-desc{color:var(--c-muted);font-size:15px;line-height:1.6;margin:8px 0 0;max-width:68ch}
+.hero-evidence{margin-top:16px;font-size:14px;color:var(--c-muted-on-dark)}
+/* Kartu .quote/.case SELALU di atas field -> teksnya warna on-field
+   (kontras terbaik terhadap field, dihitung themeFor). Dulu --c-dark
+   hardcode — benar untuk tema terang (field putih) tapi salah untuk tema
+   gelap (field gelap + teks gelap). */
+.quote,.case{color:var(--c-on-field)}
+@media (max-width:860px){
+  .hero-demo-frame iframe{height:60vh}
+}
+/* Layar sempit: baris ledger membungkus (nama di atas, harga di bawah). */
+@media (max-width:640px){
+  .ledger-row{flex-wrap:wrap}
+  .ledger-row .ledger-dots{display:none}
+  .ledger-row .ledger-price{white-space:normal;text-align:left}
+  .ledger-item .ledger-row .ledger-price{white-space:normal}
+}
+/* CTA di bawah ledger butuh jarak >= pergeseran reveal (gsap.from y:24):
+   tanpa jarak, harga di baris terakhir yang ter-wrap menabrak CTA saat
+   halaman baru dimuat (sebelum scroll) — overlap 11px di 390px. */
+.ledger .btn{margin-top:28px}
+`;
+}
+
 // ------------------------------------------------------------- main entry ---
 
 export function compileContract(contract, content = {}, options = {}) {
   const warnings = [];
   const placeholders = [];
   const motion = contract.motion ?? {};
-  // Fase 12: an unknown scaffold never silently renders as monument.
+  // Fase 14 (C-01): scaffoldFor THROWS on a missing/unknown scaffold —
+  // there is no silent default and no warning-only fallback.
   const scaffold = scaffoldFor(contract);
-  if (contract.scaffold !== undefined && contract.scaffold !== scaffold) {
-    warnings.push(`unknown scaffold "${contract.scaffold}" — rendering as "monument"; declare monument | proof-first | narrative`);
-  }
   const revealBudget = { remaining: motion.revealCount ?? 0, used: 0 };
   const sections = contract.sections ?? [];
   // Fase 9B learnings — build-time warnings (never errors; see the
   // helpers above for the evidence behind each one). Simulation of
   // these checks over the 4 example contracts is in
   // workspace/ades-phase9/fidelity/analysis/simulate_checks.py.
-  checkSectionOrder(sections, warnings);
-  checkSectionKinds(sections, content, warnings);
-  checkH1Highlight(contract, warnings);
-  checkNamedPeople(contract, content, warnings);
+  // Fase 14 (QA_MAP §6): result checks R-* (warnings, never errors —
+  // except R-LAZY / R-ACCESS, which are HARD and throw after the page
+  // is built). The L1–L9/M1–M8 hard gates are deleted; their learnings
+  // live on as these checks, each citing its source.
+  const diagnostics = [];
+  checkRHero(contract, warnings);
+  checkROrder(sections, content, warnings);
+  checkKindDuplicates(sections, content, diagnostics);
+  checkRH1(contract, warnings);
+  checkRPeople(contract, content, warnings);
   checkWordmarkContrast(contract, warnings);
-  // Fase 11 learnings — build-time warnings (never errors; see the
-  // helpers above for the evidence behind each one). Spec in
-  // workspace/ades-phase11/COMPILER_CHECKS_M1-M8.md.
-  checkProofFast(sections, warnings);
-  checkProofAttached(contract, content, warnings);
-  checkTestimonialAttribution(contract, content, warnings);
-  checkRiskReversal(contract, content, warnings);
-  checkAuditableNumbers(contract, content, warnings);
+  checkProofPlacement(contract, sections, warnings);
+  checkRProof(contract, content, warnings);
+  checkTestimonialAttribution(contract, content, warnings, diagnostics);
+  checkRRisk(contract, content, warnings);
+  checkRAttr(contract, content, warnings);
   checkDualHeroCTA(contract, warnings);
-  checkProcessClosing(contract, content, warnings);
-  checkObjectionInCopy(contract, content, warnings);
+  checkRClose(contract, content, warnings);
+  checkRObjection(contract, content, warnings);
+  checkRLimits(contract, content, warnings);
+  checkRJsonLd(contract, content, warnings);
   const formSection = sections.find((s) => s.layoutPattern === 'form');
   // The form section's anchor: "(form)"-marked sections take "pesan",
   // unmarked form sections slug from their name ("Booking Kursi Kamu" ->
@@ -2998,6 +3728,13 @@ export function compileContract(contract, content = {}, options = {}) {
     : escapeHtml(brandWords[0]);
   const nav = (content.nav ?? []).map((n) => `      <a href="${escapeAttr(n.href)}">${escapeHtml(n.label)}</a>`).join('\n');
 
+  // Fase 14 (C-06): dispatch is a registry, not an if/else chain.
+  // options.layoutRenderers lets a caller register more patterns
+  // (e.g. from data/patterns/) without touching this file.
+  const layoutRegistry = new Map(LAYOUT_RENDERERS);
+  for (const [pattern, fn] of Object.entries(options.layoutRenderers ?? {})) {
+    if (typeof fn === 'function') layoutRegistry.set(pattern, fn);
+  }
   const bodySections = [];
   const wordCounts = {};
   let footerHtml = '';
@@ -3009,27 +3746,20 @@ export function compileContract(contract, content = {}, options = {}) {
     // there when handoff.kind is static-proof).
     ctx.afterHero = prevLayout === 'hero';
     let html = '';
-    if (section.layoutPattern === 'hero') html = renderHero(ctx);
-    else if (section.layoutPattern === 'price-board') html = renderPriceBoard(ctx, section);
-    else if (section.layoutPattern === 'card-grid') html = renderCardGrid(ctx, section);
-    else if (section.layoutPattern === 'proof-strip') html = renderCardGrid(ctx, section);
-    else if (section.layoutPattern === 'steps') html = renderSteps(ctx, section);
-    else if (section.layoutPattern === 'process') html = renderProcess(ctx, section);
-    else if (section.layoutPattern === 'gallery') html = renderGallery(ctx, section);
-    else if (section.layoutPattern === 'faq') html = renderFaq(ctx, section);
-    else if (section.layoutPattern === 'testimonials') html = renderTestimonials(ctx, section);
-    else if (section.layoutPattern === 'case-study') html = renderCaseStudies(ctx, section);
-    else if (section.layoutPattern === 'timetable') html = renderTimetable(ctx, section);
-    else if (section.layoutPattern === 'cta-band') html = renderCtaBand(ctx, section);
-    else if (section.layoutPattern === 'reference-grid') html = renderReferenceGrid(ctx, section);
-    else if (section.layoutPattern === 'form') html = renderForm(ctx, section);
-    else if (section.layoutPattern === 'single-column' && /3D/i.test(section.name) && (contract.patterns ?? []).some((p) => (p?.pattern ?? p) === 'threejs-signature-scene')) html = renderWebglSection(ctx, section);
-    else if (section.layoutPattern === 'single-column' && /footer/i.test(section.name)) footerHtml = renderFooter(ctx, section);
-    else html = renderGeneric(ctx, section);
-    // Fase 9B (L2): hero element budget, checked at build time from the
-    // emitted hero HTML (static mirror of the qa-commercial perceived
-    // count; the rendered count remains the arbiter).
-    if (section.layoutPattern === 'hero' && html) checkHeroBudget(html, contract, warnings);
+    const pattern = section.layoutPattern;
+    if (pattern === 'single-column' && /3D/i.test(section.name ?? '') && (contract.patterns ?? []).some((p) => (p?.pattern ?? p) === 'threejs-signature-scene')) html = renderWebglSection(ctx, section);
+    else if (pattern === 'single-column' && /footer/i.test(section.name ?? '')) footerHtml = renderFooter(ctx, section);
+    else {
+      const renderFn = layoutRegistry.get(pattern);
+      if (typeof renderFn !== 'function') {
+        throw new Error(`ades: layoutPattern "${pattern}" (section "${section.name}") tidak ada renderer — daftarkan renderer untuk pola ini (registerLayoutRenderer / options.layoutRenderers) atau hapus pola dari kontrak (Fase 14 C-06).`);
+      }
+      html = renderFn(ctx, section);
+    }
+    // Fase 14 (C-18/R-FOCUS): the emitted hero is checked for one
+    // dominant first impression (relative area/contrast dominance, not
+    // the old cap-15 element budget).
+    if (section.layoutPattern === 'hero' && html) checkRFocus(html, contract, warnings);
     if (html) {
       bodySections.push(html);
       // Word count counts VISIBLE text only: hidden error/confirm panels are
@@ -3042,11 +3772,17 @@ export function compileContract(contract, content = {}, options = {}) {
       if (typeof max === 'number' && wordCounts[section.name] > max) {
         warnings.push(`section "${section.name}" has ${wordCounts[section.name]} visible words, over text.maxWordsPerSection=${max}`);
       }
-      // Marquee handoff band, directly under the hero (not a section, so
-      // it is not word-counted with any section).
-      if (section.layoutPattern === 'hero' && contract.hero?.handoff?.kind === 'marquee') {
-        const marqueeHtml = renderMarquee(ctx);
-        if (marqueeHtml) bodySections.push(marqueeHtml);
+      // Fase 14 (C-10): handoff band, directly under the hero (not a
+      // section, so it is not word-counted with any section). The kind
+      // is looked up in the open HANDOFF_RENDERERS registry; an
+      // unregistered kind fails the build.
+      if (section.layoutPattern === 'hero' && contract.hero?.handoff?.kind) {
+        const handoffFn = HANDOFF_RENDERERS.get(contract.hero.handoff.kind);
+        if (typeof handoffFn !== 'function') {
+          throw new Error(`ades: hero.handoff.kind "${contract.hero.handoff.kind}" tidak ada renderer handoff — pilih salah satu dari: ${[...HANDOFF_RENDERERS.keys()].join(', ')} (Fase 14 C-10).`);
+        }
+        const handoffHtml = handoffFn(ctx);
+        if (handoffHtml) bodySections.push(handoffHtml);
       }
     }
     prevLayout = section.layoutPattern;
@@ -3058,15 +3794,22 @@ export function compileContract(contract, content = {}, options = {}) {
     warnings.push(`.reveal count mismatch: declared ${motion.revealCount}, emitted ${revealBudget.used}`);
   }
 
-  // Signal budget: the structural placements the renderer actually emits.
-  // The list is computed, not hardcoded: no submit without a form section,
-  // no closed-day marker without a closed row, no H1 accent line when the
-  // highlighted line IS the last line.
-  const signalEmitted = ['header a.cta', 'hero a.cta'];
-  if (formSection) signalEmitted.push('button.submit');
-  signalEmitted.push('span.status');
-  if ((content.hours?.rows ?? []).some((r) => r.closed)) signalEmitted.push('.timetable .closed .day');
-  if (h1ActionLineIndex(contract.hero ?? {}) >= 0) signalEmitted.push('h1 .line.hl');
+  // Fase 14 (C-13): signal placements are read from the contract
+  // (colorRoles.signalPlacements). Without a declaration the list is
+  // derived from what the renderer actually emits, with a warning.
+  const declaredPlacements = contract.colorRoles?.signalPlacements;
+  let signalEmitted;
+  if (Array.isArray(declaredPlacements) && declaredPlacements.length > 0) {
+    signalEmitted = [...declaredPlacements];
+  } else {
+    warnings.push('colorRoles.signalPlacements tidak dideklarasikan — daftar placement signal diturunkan dari render (Fase 14 C-13)');
+    signalEmitted = ['header a.cta', 'hero a.cta'];
+    if (formSection) signalEmitted.push('button.submit');
+    signalEmitted.push('span.status');
+    if ((content.hours?.rows ?? []).some((r) => r.closed)) signalEmitted.push('.timetable .closed .day');
+    const heroTones = (contract.hero?.h1Lines ?? []).map((l, i) => h1LineTone(contract.hero, i, l));
+    if (heroTones.includes('action') || heroTones.includes('highlight')) signalEmitted.push('h1 .line.hl');
+  }
   const signalMax = contract.colorRoles?.signalMaxElements ?? 6;
   if (signalEmitted.length > signalMax) {
     warnings.push(`signal elements emitted (${signalEmitted.length}) exceed colorRoles.signalMaxElements=${signalMax}`);
@@ -3079,7 +3822,7 @@ export function compileContract(contract, content = {}, options = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeAttr(metaDescription)}">
-${jsonLdFor(content)}
+${jsonLdFor(content, contract)}
 ${externalDepsHead(contract)}
 ${cssVendorLinks(requiredResult)}
 <style>
@@ -3087,7 +3830,7 @@ ${cssFor(contract)}
 </style>
 </head>
 <body class="scaffold-${scaffold}">
-<a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
+<a class="skip-link" href="#utama">Lewati ke konten utama</a>
 <header class="site">
   <div class="strip">${escapeHtml(strip)}</div>
   <div class="wrap">
@@ -3113,28 +3856,23 @@ ${galleryScript(contract)}
 </html>
 `;
 
-  // Fase 9B (L5 + L6) — verification on the emitted page. Scripts are
-  // stripped first: bookingScript carries the wa.me URL template
-  // unconditionally (compile.mjs:834), so a wa.me inside <script> is not
-  // a contact path the visitor can use.
+  // Fase 14 (QA_MAP §6): R-CONTACT is a warning; R-LAZY and R-ACCESS
+  // are HARD — a violation throws and the build fails.
   {
     const pageText = html.replace(/<script[\s\S]*?<\/script>/gi, ' ');
     if (formSection && !/(wa\.me|tel:|mailto:|google\.com\/maps)/.test(pageText)) {
-      warnings.push('no digital contact path outside the booking form (wa.me / tel: / mailto: / maps) — a visitor who will not fill the form cannot reach the business');
+      warnings.push('R-CONTACT (L5/T5): no digital contact path outside the booking form (wa.me / tel: / mailto: / maps) — a visitor who will not fill the form cannot reach the business');
     }
-    const heroMatch = /<section class="hero"[\s\S]*?<\/section>/.exec(pageText);
-    if (heroMatch) {
-      const rest = pageText.replace(heroMatch[0], ' ');
-      // Fase 9C amendment to the Fase 9B spec: data:-URI images are
-      // inline — there is no fetch to defer — and a display:none lazy
-      // image never loads at all, which broke the WebGL fallback's
-      // images check (registry-proof loads it eagerly: 43/43). Only
-      // network images are counted here.
-      const lazyMissing = (rest.match(/<img\b[^>]*>/gi) ?? []).filter((t) => !/loading\s*=\s*["']lazy["']/.test(t) && !/src\s*=\s*["']data:/.test(t)).length;
-      if (lazyMissing > 0) {
-        warnings.push(`${lazyMissing} below-fold <img> without loading="lazy" — below-fold images must lazy-load`);
-      }
+    const heroFree = pageText.replace(/<section class="hero[^"]*"[\s\S]*?<\/section>/g, ' ');
+    // Fase 9C amendment (kept): data:-URI images are inline — there is
+    // no fetch to defer — and the WebGL fallback image is excluded (it
+    // is shown by JS only when WebGL fails). Only network images count.
+    const lazyMissing = (heroFree.match(/<img\b[^>]*>/gi) ?? []).filter((t) => !/loading\s*=\s*["']lazy["']/.test(t) && !/src\s*=\s*["']data:/.test(t) && !/data-webgl-fallback/.test(t)).length;
+    if (lazyMissing > 0) {
+      throw new Error(`ades: R-LAZY (L6) HARD — ${lazyMissing} below-fold <img> without loading="lazy"; below-fold images must lazy-load (Fase 14)`);
     }
+    checkRLazyHero(html);
+    checkRAccess(html);
   }
 
   return {
@@ -3142,6 +3880,7 @@ ${galleryScript(contract)}
     report: {
       scaffold,
       warnings,
+      diagnostics,
       placeholders,
       revealUsed: revealBudget.used,
       revealDeclared: motion.revealCount ?? 0,
