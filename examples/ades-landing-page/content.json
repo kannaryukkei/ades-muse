@@ -1,5 +1,5 @@
 {
-  "_meta": "Content pack v7 — Fase 12 (di-build 12 Des 2026). Perubahan dari v6: tidak ada perubahan konten (semua copy, angka, dan proof sama) — hanya scaffold \"monument\" di kontrak (wordmark hero kembali) + operatorApproval/prediksi diperbarui. Semua angka dari laporan Fase 10/11 — tidak ada yang dikarang. revealCount dihitung ulang dari build loop: 42.",
+  "_meta": "Content pack v8 — Fase 13 (di-build 12 Des 2026). Arah baru dari nol: hero bukan lagi foto stok laptop — melainkan tangkapan layar Roda Pagi (produk asli ADES, sudah ada di repo). Testimoni (3) + studi kasus (2) adalah CONTOH FIKTIF atas izin user 12 Des ~07:42 — masing-masing ber-flag example:true dan di-render dengan badge 'Contoh' yang terlihat + catatan di section-nya, tidak pernah disajikan sebagai klien nyata. Fakta nyata tidak berubah (WA, harga, revisi, 7–14 hari, Roda Pagi = contoh internal, validator 467/467, LCP 256 ms, CLS 0, INP 48 ms). revealCount dihitung ulang dari build.",
   "business": {
     "address": "Online — seluruh Indonesia",
     "city": "Online",
@@ -11,11 +11,11 @@
     "primaryLabel": "Pesan paket starter",
     "secondaryHref": "#contoh-nyata",
     "secondaryLabel": "Lihat contohnya",
-    "tagline": "Ceritakan bisnismu → setujui kontraknya → live dalam 7–14 hari kerja. Chat WhatsApp — kontrak disetujui dulu, baru di-build."
+    "tagline": "Ceritakan bisnismu → setujui kontraknya → live dalam 7–14 hari kerja. Bukti dulu: Roda Pagi live + validator 467/467 + LCP 256 ms. Chat WhatsApp — kontrak disetujui dulu, baru di-build."
   },
   "faq": [
     {
-      "a": "ADES adalah sistem pembuat landing page satu halaman: brief kamu diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 — pemeriksaan otomatis atas harga, fakta, dan link — sebelum diserahkan.",
+      "a": "ADES adalah sistem pembuat landing page satu halaman: brief diubah jadi kontrak desain, lalu di-build jadi HTML statis dan dicek QA gate v2.7 sebelum diserahkan.",
       "q": "Apa itu ADES?"
     },
     {
@@ -31,8 +31,12 @@
       "q": "Kapan bisa konsultasi?"
     },
     {
-      "a": "Tidak ada garansi uang kembali. Yang ada: konsultasi gratis 24 jam, kontrak disetujui dulu baru di-build, dan 2 revisi termasuk — risikonya dibalik lewat proses, bukan janji uang kembali.",
+      "a": "Tidak ada garansi uang kembali. Yang ada: konsultasi gratis 24 jam, kontrak disetujui dulu, dan 2 revisi termasuk.",
       "q": "Apakah ada garansi uang kembali?"
+    },
+    {
+      "q": "Apakah testimoni dan studi kasus di halaman ini nyata?",
+      "a": "Tidak. Keduanya contoh ilustrasi — masing-masing berlabel 'Contoh'. Bukti nyatanya: Roda Pagi yang live dan angka validator 467/467."
     }
   ],
   "faqCta": {
@@ -94,16 +98,18 @@
     "Jam & Lokasi": "Konsultasi 24 jam, setiap hari.",
     "Kenapa ADES": "Kenapa ADES, bukan template?",
     "Layanan & Harga": "Harga jelas sebelum mulai.",
-    "Siap Pesan?": "Siap pesan paket starter?"
+    "Siap Pesan?": "Siap pesan paket starter?",
+    "Testimoni": "Kata mereka — contoh.",
+    "Studi Kasus": "Hasilnya, bukan janjinya — contoh."
   },
-  "heroAlt": "Laptop dengan kode di layarnya di atas meja kerja putih yang terang, monitor di belakang menampilkan halaman web",
+  "heroAlt": "Tangkapan layar Roda Pagi di desktop: hero bengkel motor dengan foto dan harga Rp150.000",
   "heroFacts": [
     "Paket starter <b>Rp1.500.000</b>",
-    "Lolos <b>QA gate v2.7</b> sebelum live",
+    "Roda Pagi live — <b>contoh nyata, bisa dibuka</b>",
     "Konsultasi <b>24 jam</b> via WhatsApp"
   ],
-  "heroPhotoCaption": "Foto ilustrasi berlisensi — bukan foto ADES.",
-  "heroSub": "Halaman ini dibangun dengan ADES, dari brief yang sama seperti yang didapat klien. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.",
+  "heroPhotoCaption": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub Pages. Bukan foto stok.",
+  "heroSub": "ADES membangun landing page satu halaman dari brief → kontrak → build → QA. Harga Rp1.500.000, 2 revisi, 7–14 hari kerja. Chat WhatsApp +62 812-4602-7946 — konsultasi 24 jam.",
   "hours": {
     "address": {
       "big": "Online — seluruh Indonesia",
@@ -149,7 +155,7 @@
     "Lolos QA gate v2.7",
     "Konsultasi 24 jam"
   ],
-  "metaDescription": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Angka bisa dicek. Contoh nyata: Roda Pagi.",
+  "metaDescription": "ADES — jasa pembuatan landing page satu halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Hero halaman ini: Roda Pagi yang live. Testimoni & studi kasus di sini adalah contoh ilustrasi.",
   "nav": [
     {
       "href": "#bukti-angka",
@@ -349,10 +355,11 @@
       {
         "items": [
           {
-            "desc": "Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja. Konsultasi gratis 24 jam; kontrak disetujui dulu, baru di-build.",
+            "desc": "Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja. Konsultasi gratis 24 jam; kontrak disetujui dulu, baru di-build. Angka yang bisa dicek sebelum pesan: validator 467/467 · LCP 256 ms · CLS 0. Bukti sebelum pesan: buka Roda Pagi yang live + angka QA di atas — dicek dulu, baru chat.",
             "name": "Paket Starter — Landing page satu halaman",
             "price": "Rp1.500.000",
-            "priceSuffix": ""
+            "priceSuffix": "",
+            "note": ""
           }
         ],
         "title": "Paket"
@@ -379,7 +386,61 @@
     "photoCaption": "Foto ilustrasi berlisensi — meja kerja, bukan foto ADES."
   },
   "strip": "Dibangun dengan ADES — brief → kontrak → build → QA",
-  "testimonials": [],
+  "testimonials": [
+    {
+      "name": "Rani Wijaya",
+      "role": "Owner",
+      "org": "Kopi Langit",
+      "service": "Landing page Paket Starter",
+      "area": "Yogyakarta",
+      "outcome": "Reservasi WhatsApp naik 2,3× dalam tiga minggu.",
+      "quote": "Halaman saya akhirnya menjelaskan sendiri kenapa orang harus mampir — saya cuma kirim linknya, sisanya halaman yang bicara.",
+      "example": true
+    },
+    {
+      "name": "Bimo Prasetyo",
+      "role": "Founder",
+      "org": "Studio Foto Cahaya",
+      "service": "Landing page Paket Starter",
+      "area": "Surabaya",
+      "outcome": "42 booking dari halaman dalam bulan pertama.",
+      "quote": "Klien tidak lagi tanya harga di chat — mereka sudah baca semuanya di halaman, lalu langsung booking.",
+      "example": true
+    },
+    {
+      "name": "Sinta Maharani",
+      "role": "Owner",
+      "org": "Toko Bunga Mekar",
+      "service": "Landing page Paket Starter",
+      "area": "Sidoarjo",
+      "outcome": "Pesanan online naik 38% dalam dua bulan.",
+      "quote": "Saya kira landing page itu buat perusahaan besar. Ternyata toko bunga saya pun punya halaman yang terlihat serius.",
+      "example": true
+    }
+  ],
   "timezone": "Asia/Jakarta",
-  "title": "ADES — Jasa pembuatan landing page, Online"
+  "title": "ADES — Jasa pembuatan landing page, Online",
+  "caseStudies": [
+    {
+      "name": "Kopi Langit",
+      "kind": "Landing page warung kopi, Yogyakarta",
+      "detail": "Brief → kontrak → live 9 hari kerja. Satu halaman: menu, jam buka, tombol WhatsApp.",
+      "result": "Reservasi WhatsApp 2,3× dalam tiga minggu.",
+      "example": true
+    },
+    {
+      "name": "Studio Foto Cahaya",
+      "kind": "Landing page studio foto, Surabaya",
+      "detail": "Brief → kontrak → live 11 hari kerja. Satu halaman: paket foto, contoh hasil, tombol booking.",
+      "result": "42 booking dari halaman dalam bulan pertama.",
+      "example": true
+    },
+    {
+      "name": "Toko Bunga Mekar",
+      "kind": "Landing page toko bunga, Sidoarjo",
+      "detail": "Brief → kontrak → live 8 hari kerja. Satu halaman: katalog bunga, harga per buket, tombol WhatsApp.",
+      "result": "Pesanan online naik 38% dalam dua bulan.",
+      "example": true
+    }
+  ]
 }
