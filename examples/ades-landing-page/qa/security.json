@@ -1,0 +1,66 @@
+{
+  "tool": "security",
+  "title": "qa-security (cloudflare contract + hardening subset + trailofbits inventory)",
+  "verdict": "PASS",
+  "counts": {
+    "pass": 4,
+    "fail": 0,
+    "warn": 1,
+    "manual": 2,
+    "na": 0
+  },
+  "checks": [
+    {
+      "id": "SC01",
+      "source": "trailofbits-skills",
+      "status": "pass",
+      "detail": "1 dependensi eksternal, semua ter-pin versi (+ 1 Google Fonts API — tanpa versi di URL berdasarkan desain, di-pin lewat nama+sumbu di kontrak): https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+      "evidence": [
+        "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      ]
+    },
+    {
+      "id": "SC02",
+      "source": "security-and-hardening",
+      "status": "pass",
+      "detail": "tidak ada inline event handler / javascript: URL",
+      "evidence": null
+    },
+    {
+      "id": "SC03",
+      "source": "code-review-and-quality",
+      "status": "pass",
+      "detail": "tidak ada pola secret di output build",
+      "evidence": null
+    },
+    {
+      "id": "SC04",
+      "source": "security-and-hardening",
+      "status": "pass",
+      "detail": "tidak ada sink output tak ter-encode (innerHTML/document.write/eval)",
+      "evidence": null
+    },
+    {
+      "id": "SC05",
+      "source": "security-and-hardening",
+      "status": "warn",
+      "detail": "tidak ada bukti header keamanan (CSP/HSTS/nosniff/X-Frame-Options) di situs statis — atur di deploy (_headers / hosting), bukan di halaman",
+      "evidence": null
+    },
+    {
+      "id": "SC06",
+      "source": "cloudflare-security-audit-skill",
+      "status": "manual",
+      "detail": "diff-review: tiap revisi compiler/pola di-review terhadap baseline audit terakhir; cacat yang sudah ada di baseline TIDAK dilaporkan ulang. Second check verifier segar (1 agen per 10 temuan) berlaku untuk temuan medium+. Lihat docs/qa/security-procedure.md.",
+      "evidence": null
+    },
+    {
+      "id": "SC07",
+      "source": "cloudflare-security-audit-skill",
+      "status": "manual",
+      "detail": "dependency check OSV mengirim nama+versi paket publik keluar — WAJIB minta persetujuan dulu. Jalankan hanya bila ada perubahan dependensi (package.json/lockfile/vendor).",
+      "evidence": null
+    }
+  ],
+  "generatedAt": "2026-12-12T11:16:21.267Z"
+}
