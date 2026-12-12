@@ -1,6 +1,6 @@
 {
   "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
-  "date": "2026-12-12T16:28:19.809Z",
+  "date": "2026-12-12T18:12:43.001Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -99,8 +99,8 @@
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
@@ -311,8 +311,8 @@
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
@@ -396,8 +396,8 @@
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
@@ -567,8 +567,8 @@
       ],
       "failedRequests": [
         "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap",
@@ -616,8 +616,8 @@
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
-        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
+        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
@@ -666,9 +666,9 @@
         "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "failedRequests": [
+        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED",
         "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED",
-        "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
       ],
       "externalRequests": [
         "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap",
@@ -3830,7 +3830,7 @@
         "name": "Kenapa bukan template.",
         "kicker": null,
         "signature": "children:5|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.37,
+        "emptyFieldRatio": 0.36,
         "maxEmptyFieldRatio": 0.5,
         "componentKinds": [
           "heading",
@@ -4171,18 +4171,18 @@
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 320px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
-      "evidence": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MINOR",
-      "area": "requests",
-      "message": "failed external request at 320px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
       "evidence": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 320px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 320px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
       "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
@@ -4243,13 +4243,13 @@
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 390px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
-      "evidence": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+      "evidence": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 390px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
-      "evidence": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+      "evidence": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MINOR",
@@ -4279,13 +4279,13 @@
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 640px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
-      "evidence": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+      "evidence": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 640px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
-      "evidence": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
+      "evidence": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MINOR",
@@ -4357,37 +4357,31 @@
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 900px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
-      "evidence": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 900px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
-      "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 1024px",
-      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 1024px",
-      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MAJOR",
-      "area": "console",
-      "message": "console error at 1024px",
-      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MINOR",
-      "area": "requests",
-      "message": "failed external request at 1024px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
       "evidence": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MAJOR",
+      "area": "console",
+      "message": "console error at 1024px",
+      "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MINOR",
@@ -4399,6 +4393,12 @@
       "severity": "MINOR",
       "area": "requests",
       "message": "failed external request at 1024px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 1024px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
       "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
@@ -4418,6 +4418,12 @@
       "area": "console",
       "message": "console error at 1280px",
       "evidence": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "severity": "MINOR",
+      "area": "requests",
+      "message": "failed external request at 1280px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
+      "evidence": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MINOR",
@@ -4430,12 +4436,6 @@
       "area": "requests",
       "message": "failed external request at 1280px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
       "evidence": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 — net::ERR_TUNNEL_CONNECTION_FAILED"
-    },
-    {
-      "severity": "MINOR",
-      "area": "requests",
-      "message": "failed external request at 1280px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)",
-      "evidence": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap — net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "severity": "MAJOR",

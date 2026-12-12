@@ -1,0 +1,128 @@
+{
+  "tool": "qa-impeccable-binary.mjs",
+  "stage": "impeccable-binary",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
+  "status": "FAIL",
+  "counts": {
+    "findings": 14,
+    "rules": 62
+  },
+  "findings": [
+    {
+      "rule": "side-tab",
+      "name": "Side-tab accent border",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 797,
+      "snippet": "border-left: 6px + border-radius: 16px"
+    },
+    {
+      "rule": "wide-tracking",
+      "name": "Wide letter spacing on body text",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 889,
+      "snippet": "letter-spacing: 0.08em on body text"
+    },
+    {
+      "rule": "wide-tracking",
+      "name": "Wide letter spacing on body text",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 895,
+      "snippet": "letter-spacing: 0.08em on body text"
+    },
+    {
+      "rule": "wide-tracking",
+      "name": "Wide letter spacing on body text",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 900,
+      "snippet": "letter-spacing: 0.08em on body text"
+    },
+    {
+      "rule": "wide-tracking",
+      "name": "Wide letter spacing on body text",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 919,
+      "snippet": "letter-spacing: 0.10em on body text"
+    },
+    {
+      "rule": "wide-tracking",
+      "name": "Wide letter spacing on body text",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 924,
+      "snippet": "letter-spacing: 0.08em on body text"
+    },
+    {
+      "rule": "wide-tracking",
+      "name": "Wide letter spacing on body text",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 928,
+      "snippet": "letter-spacing: 0.10em on body text"
+    },
+    {
+      "rule": "wide-tracking",
+      "name": "Wide letter spacing on body text",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 933,
+      "snippet": "letter-spacing: 0.08em on body text"
+    },
+    {
+      "rule": "wide-tracking",
+      "name": "Wide letter spacing on body text",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 937,
+      "snippet": "letter-spacing: 0.10em on body text"
+    },
+    {
+      "rule": "wide-tracking",
+      "name": "Wide letter spacing on body text",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 942,
+      "snippet": "letter-spacing: 0.08em on body text"
+    },
+    {
+      "rule": "overused-font",
+      "name": "Overused font",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 0,
+      "snippet": "Primary font: fraunces"
+    },
+    {
+      "rule": "flat-type-hierarchy",
+      "name": "Flat type hierarchy",
+      "severity": "advisory",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 0,
+      "snippet": "Role sizes: body 16px, h2 17px, h3 20px (largest adjacent step 1.18:1; target 1.25:1; weight separates headings from body text)"
+    },
+    {
+      "rule": "cream-palette",
+      "name": "Cream / beige palette",
+      "severity": "warning",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 0,
+      "snippet": "cream/beige page background rgb(246, 244, 238)"
+    },
+    {
+      "rule": "em-dash-overuse",
+      "name": "Em-dash overuse",
+      "severity": "advisory",
+      "file": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html",
+      "line": 0,
+      "snippet": "28 em-dashes in body text"
+    }
+  ],
+  "summary": "impeccable detect: 14 findings (side-tab, wide-tracking, overused-font, flat-type-hierarchy, cream-palette, em-dash-overuse) over /home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
+  "reason": null,
+  "binary": "cache /home/hatch/.cache/ades/tools/impeccable-linux-x64",
+  "generatedAt": "2026-12-12T18:20:27.570Z"
+}

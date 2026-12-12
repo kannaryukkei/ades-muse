@@ -1,0 +1,102 @@
+{
+  "tool": "qa-slop-id.mjs",
+  "status": "PASS",
+  "counts": {
+    "pass": 5,
+    "warn": 2
+  },
+  "score": 10,
+  "words": 894,
+  "thresholds": {
+    "warn": 20,
+    "fail": 30
+  },
+  "categories": [
+    {
+      "id": "ID-high-risk",
+      "name": "Frasa pembuka/penutup generik AI",
+      "weight": 10,
+      "points": 0,
+      "hits": []
+    },
+    {
+      "id": "ID-buzzword",
+      "name": "Kata hype / klaim tanpa bukti",
+      "weight": 5,
+      "points": 0,
+      "hits": []
+    },
+    {
+      "id": "ID-meta",
+      "name": "Meta-commentary (bicara soal halaman itu sendiri)",
+      "weight": 8,
+      "points": 8,
+      "hits": [
+        {
+          "phrase": "di halaman ini",
+          "count": 1,
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "ID-hedge",
+      "name": "Hedge / pelembut berlebihan",
+      "weight": 3,
+      "points": 0,
+      "hits": []
+    },
+    {
+      "id": "ID-transition",
+      "name": "Transisi berlebihan",
+      "weight": 2,
+      "points": 0,
+      "hits": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "ID-high-risk",
+      "name": "Frasa pembuka/penutup generik AI",
+      "status": "pass",
+      "detail": "tidak ada temuan"
+    },
+    {
+      "id": "ID-buzzword",
+      "name": "Kata hype / klaim tanpa bukti",
+      "status": "pass",
+      "detail": "tidak ada temuan"
+    },
+    {
+      "id": "ID-meta",
+      "name": "Meta-commentary (bicara soal halaman itu sendiri)",
+      "status": "warn",
+      "detail": "8 poin dari \"di halaman ini\" ×1 — informatif, vonis di ID-score"
+    },
+    {
+      "id": "ID-hedge",
+      "name": "Hedge / pelembut berlebihan",
+      "status": "pass",
+      "detail": "tidak ada temuan"
+    },
+    {
+      "id": "ID-transition",
+      "name": "Transisi berlebihan",
+      "status": "pass",
+      "detail": "tidak ada temuan"
+    },
+    {
+      "id": "ID-emdash",
+      "name": "Em-dash <= 2 per 100 kata",
+      "status": "warn",
+      "detail": "28 em-dash atas 894 kata (3.13/100 kata)"
+    },
+    {
+      "id": "ID-score",
+      "name": "Skor slop Indonesia < 20 (ambang 20/30/50 cc-polymath)",
+      "status": "pass",
+      "detail": "skor 10 atas 894 kata — bukan slop"
+    }
+  ],
+  "generatedAt": "2026-12-12T18:20:29.889Z"
+}

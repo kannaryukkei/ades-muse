@@ -8,7 +8,7 @@
     "rulesPorted": "10/62",
     "note": "Port statis 10 rule detektor; binary Rust TIDAK di-vendor; skor Nielsen /40 TIDAK diadopsi sebagai verdict (putusan duel D3). Metodologi dual-agent + 5 persona + cognitive load tetap prosedural di docs/qa/review-procedure.md."
   },
-  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
+  "site": "examples/ades-landing-page",
   "counts": {
     "pass": 8,
     "warn": 2

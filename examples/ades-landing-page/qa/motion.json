@@ -6,7 +6,7 @@
     "skill": "motion",
     "runtime": "gsap (executor, unchanged)"
   },
-  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
+  "site": "examples/ades-landing-page",
   "note": "Canonical tokens: data/motion-policy.json. Fase 18: compile.mjs reads that file at build time (checkMotionPolicy, warning-level); this script is the hard gate (M15).",
   "counts": {
     "manual": 5,

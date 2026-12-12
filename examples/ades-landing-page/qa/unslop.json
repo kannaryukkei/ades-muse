@@ -6,7 +6,7 @@
     "commit": "4f0e8f8",
     "license": "MIT"
   },
-  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
+  "site": "examples/ades-landing-page",
   "mode": "light",
   "note": "Unslop has no detector and no automatic score. This is a checklist runner: deterministic sub-checks are measured, judgement calls are MANUAL items for the agent. MANUAL never fails the gate.",
   "counts": {
@@ -74,7 +74,7 @@
           "id": "U2-light",
           "name": "One light element per screen",
           "status": "pass",
-          "detail": "1 elemen berlatar aksen di hero (maks 1) — proxy statis layar pertama"
+          "detail": "aksen menutupi 3.1% viewport pertama (R23r render, dalam cap 8%) — di-wire dari qa/hallmark.json"
         }
       ]
     },

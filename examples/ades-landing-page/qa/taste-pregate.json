@@ -7,10 +7,10 @@
     "commit": "952435f6",
     "license": "MIT"
   },
-  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
-  "gate": "GATE: PASS 0 (round 3 of max 3)",
+  "site": "examples/ades-landing-page",
+  "gate": "GATE: PASS 0 (round 1 of max 3)",
   "gatePass": true,
-  "round": 3,
+  "round": 1,
   "counts": {
     "pass": 26,
     "warn": 1
@@ -132,7 +132,7 @@
       "id": "T02",
       "name": "section-height: no section taller than 1320px",
       "status": "warn",
-      "detail": "6 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)"
+      "detail": "7 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)"
     },
     {
       "id": "T04-1440",

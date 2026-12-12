@@ -3,12 +3,18 @@
   "stages": [
     "taste-pregate",
     "hallmark",
+    "impeccable",
+    "impeccable-binary",
     "unslop",
+    "ux-rules",
+    "anti-default",
     "wdg",
-    "motion"
+    "motion",
+    "skill-rules",
+    "slop-id"
   ],
   "site": "examples/ades-landing-page",
-  "round": 2,
+  "round": 1,
   "verdict": "FAIL",
   "results": [
     {
@@ -17,12 +23,11 @@
       "status": "pass",
       "exitCode": 0,
       "counts": {
-        "manual": 2,
-        "pass": 13,
+        "pass": 26,
         "warn": 1
       },
       "detail": "",
-      "stdout": "GATE: PASS 0 (round 2 of max 3)\n  WARN T02: 6 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)\nReport: examples/ades-landing-page/qa/taste-pregate.json"
+      "stdout": "GATE: PASS 0 (round 1 of max 3)\n  WARN T02: 7 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)\nReport: examples/ades-landing-page/qa/taste-pregate.json"
     },
     {
       "stage": "hallmark",
@@ -30,13 +35,37 @@
       "status": "fail",
       "exitCode": 1,
       "counts": {
-        "pass": 22,
+        "pass": 23,
         "fail": 3,
         "manual": 1,
         "not_verified": 1
       },
       "detail": "exit 1",
-      "stdout": "HALLMARK FIX — Floor 2 FAIL / 16 · Reflex terbuka 0 · waivers dipakai 0 · ditolak 0\n  FAIL F11: 881 kata terlihat di halaman (anggaran hallmark: 450) — potong sebelum bicara soal rasa\n  FAIL F16: 1 Floor FAIL terbuka — perbaiki dulu\n  FAIL F11w: jendela terpadat 126 kata/900px (>80)\nReport: examples/ades-landing-page/qa/hallmark.json"
+      "stdout": "HALLMARK FIX — Floor 2 FAIL / 17 · Reflex terbuka 0 · waivers dipakai 0 · ditolak 0 · Finish 26/26 dijawab\n  FAIL F11: 894 kata terlihat di halaman (anggaran hallmark: 450) — potong sebelum bicara soal rasa\n  FAIL F16: 1 Floor FAIL terbuka — perbaiki dulu\n  FAIL F11w: jendela terpadat 126 kata/900px (>80)\nReport: examples/ades-landing-page/qa/hallmark.json"
+    },
+    {
+      "stage": "impeccable",
+      "script": "qa-impeccable.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "counts": {
+        "pass": 8,
+        "warn": 2
+      },
+      "detail": "",
+      "stdout": "IMPECCABLE PASS — 0 fail, 2 warn, 0 manual\n  WARN IMP-09: field #F6F4EE dekat krem default #F4F1EA (aksen bukan terakota)\n  WARN IMP-10: 28× em-dash di copy terlihat (batas ADES-ADAPT 40; repo Inggris memakai ambang lebih rendah)\nReport: examples/ades-landing-page/qa/impeccable.json"
+    },
+    {
+      "stage": "impeccable-binary",
+      "script": "qa-impeccable-binary.mjs",
+      "status": "fail",
+      "exitCode": 1,
+      "counts": {
+        "findings": 14,
+        "rules": 62
+      },
+      "detail": "exit 1",
+      "stdout": "  warning  wide-tracking — /home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html:942 — letter-spacing: 0.08em on body text\n  warning  overused-font — /home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html — Primary font: fraunces\n  advisory  flat-type-hierarchy — /home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html — Role sizes: body 16px, h2 17px, h3 20px (largest adjacent step 1.18:1; target 1.25:1; weight separates headings from body text)\n  warning  cream-palette — /home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html — cream/beige page background rgb(246, 244, 238)\n  advisory  em-dash-overuse — /home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/index.html — 28 em-dashes in body text\nReport: /home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/qa/impeccable-binary.json"
     },
     {
       "stage": "unslop",
@@ -44,13 +73,40 @@
       "status": "fail",
       "exitCode": 1,
       "counts": {
-        "pass": 11,
-        "manual": 12,
+        "pass": 16,
+        "manual": 7,
         "fail": 3,
         "warn": 1
       },
       "detail": "exit 1",
-      "stdout": "  U5 motion: PASS 3 · FAIL 0 · MANUAL 2\n  U6 layout: PASS 2 · FAIL 0 · MANUAL 1 · WARN 1\n  U7 depth: PASS 0 · FAIL 0 · MANUAL 1\n  U8 direction: PASS 0 · FAIL 0 · MANUAL 2\n  U9 process: PASS 0 · FAIL 0 · MANUAL 1\nReport: examples/ades-landing-page/qa/unslop.json"
+      "stdout": "  U5 motion: PASS 3 · FAIL 0 · MANUAL 2\n  U6 layout: PASS 2 · FAIL 0 · MANUAL 1 · WARN 1\n  U7 depth: PASS 1 · FAIL 0 · MANUAL 0\n  U8 direction: PASS 2 · FAIL 0 · MANUAL 0\n  U9 process: PASS 1 · FAIL 0 · MANUAL 0\nReport: examples/ades-landing-page/qa/unslop.json"
+    },
+    {
+      "stage": "ux-rules",
+      "script": "qa-ux-rules.mjs",
+      "status": "fail",
+      "exitCode": 1,
+      "counts": {
+        "pass": 24,
+        "fail": 1,
+        "warn": 3,
+        "na": 2,
+        "not_verified": 1
+      },
+      "detail": "exit 1",
+      "stdout": "UX-RULES FAIL — {\"pass\":24,\"fail\":1,\"warn\":3,\"na\":2,\"not_verified\":1} -> /home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page/qa/ux-rules.json\n  FAIL X16 readable-font-size: font body terkecil di 390px: 14px dari 54 elemen (batas 16px)\n  WARN X17 image-optimization: 4 gambar, tidak ada WebP/AVIF/srcset — lazy OK, format belum optimal\n  WARN X28 breakpoint-consistency: breakpoint: 360, 640, 641, 860, 861px — tidak mencakup 375 dan/atau 1440; verifikasi manual apakah base styles cukup untuk 375 dan 1440 tidak pecah\n  WARN X30 duration-timing: 4 durasi berbeda: 150ms, 250ms, 300ms, 500ms — aturan pro-max: satu durasi untuk semua (D6 M09 yang berwenang atas motion)"
+    },
+    {
+      "stage": "anti-default",
+      "script": "qa-anti-default.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "counts": {
+        "warn": 2,
+        "pass": 6
+      },
+      "detail": "",
+      "stdout": "  PASS  V3 broadsheet: 7 aturan hairline (border 1px solid) — hanya 1 sinyal: kemiripan, bukan vonis (butuh ≥2 untuk warn)\n  PASS  V4 saas-card-kit: gradient wash dekoratif di 4 aturan — hanya 1 sinyal: kemiripan, bukan vonis\n  WARN  V5 template-chrome: eyebrow all-caps tracked-out: 13 selector (.brand, .btn, .cta, .ghost, …)\n  PASS  V6 numbered-non-sequence: tidak ada numeral kepala section\n  PASS  V7 boldness-everywhere: elemen berani: H1 weight 900 raksasa; 3 CTA terisi signal\n  PASS  V8 scattered-motion: 1 reveal — dalam batas satu momen orkestrasi"
     },
     {
       "stage": "wdg",
@@ -58,16 +114,16 @@
       "status": "pass",
       "exitCode": 0,
       "counts": {
-        "pass": 60,
-        "na": 31,
+        "pass": 61,
+        "na": 30,
         "manual": 12,
         "warn": 1,
-        "automated": 61,
+        "automated": 62,
         "hardFail": 0,
         "minorFail": 0
       },
       "detail": "",
-      "stdout": "index.html - [COPY-06] orang pertama 5× (\"kami/saya/kita\") vs orang kedua 3× — upstream menuntut second person; H1 mood line yang sengaja memakai \"kami\" adalah keputusan brief (lihat D3 \"The brief wins\"), bukan pelanggaran otomatis (WARN)\n\nWDG 60/104 pass · 0 hard fail · 0 minor fail · 12 manual · 31 n/a (61 automated of 104)\nVerdict: PASS\n\nReport: examples/ades-landing-page/qa/wdg.json"
+      "stdout": "index.html - [COPY-06] orang pertama 4× (\"kami/saya/kita\") vs orang kedua 3× — upstream menuntut second person; H1 mood line yang sengaja memakai \"kami\" adalah keputusan brief (lihat D3 \"The brief wins\"), bukan pelanggaran otomatis (WARN)\n\nWDG 61/104 pass · 0 hard fail · 0 minor fail · 12 manual · 30 n/a (62 automated of 104)\nVerdict: PASS\n\nReport: examples/ades-landing-page/qa/wdg.json"
     },
     {
       "stage": "motion",
@@ -76,12 +132,40 @@
       "exitCode": 0,
       "counts": {
         "manual": 5,
-        "pass": 8,
+        "pass": 9,
         "warn": 1,
-        "deviation": 1
+        "deviation": 1,
+        "na": 2
       },
       "detail": "",
-      "stdout": "MOTION PASS — 0 fail, 1 warn, 5 manual, 1 deviation, 0 na\n  WARN M04: reveal 600ms lolos allowance marketing emilkowalski (0.5–0.6 dtk) TAPI melebihi cap entrance unslop (300–500ms) — konflik lintas tahap untuk pemilik compiler\n  DEVIATION M13: DEVIATION (bukan FAIL): reduced-motion mematikan animasi total (CSS transition:none + guard JS early-return) — emilkowalski minta varian lebih lembut (opacity-only), tapi mematikan\nReport: examples/ades-landing-page/qa/motion.json"
+      "stdout": "MOTION PASS — 0 fail, 1 warn, 5 manual, 1 deviation, 2 na\n  WARN M04: reveal 600ms lolos allowance marketing emilkowalski (0.5–0.6 dtk) TAPI melebihi cap entrance unslop (300–500ms) — konflik lintas tahap untuk pemilik compiler\n  DEVIATION M13: DEVIATION (bukan FAIL): reduced-motion mematikan animasi total (CSS transition:none + guard JS early-return) — emilkowalski minta varian lebih lembut (opacity-only), tapi mematikan\nReport: examples/ades-landing-page/qa/motion.json"
+    },
+    {
+      "stage": "skill-rules",
+      "script": "qa-skill-rules.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "counts": {
+        "manual": 102,
+        "pass": 17,
+        "delegated": 126,
+        "na": 3,
+        "warn": 2
+      },
+      "detail": "",
+      "stdout": "skill-rules: 17 pass, 0 fail, 2 warn, 102 manual, 126 delegated, 3 na — PASS"
+    },
+    {
+      "stage": "slop-id",
+      "script": "qa-slop-id.mjs",
+      "status": "pass",
+      "exitCode": 0,
+      "counts": {
+        "pass": 5,
+        "warn": 2
+      },
+      "detail": "",
+      "stdout": "SLOP-ID PASS — skor 10 (ambang warn 20 / fail 30) atas 894 kata\n  warn  ID-meta — 8 poin dari \"di halaman ini\" ×1 — informatif, vonis di ID-score\n  warn  ID-emdash — 28 em-dash atas 894 kata (3.13/100 kata)"
     }
   ]
 }

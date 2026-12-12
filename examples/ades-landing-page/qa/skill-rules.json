@@ -1,0 +1,3266 @@
+{
+  "tool": "qa-skill-rules.mjs (Fase 19, lapis skill)",
+  "siteDir": "examples/ades-landing-page",
+  "gatePass": true,
+  "counts": {
+    "manual": 102,
+    "pass": 17,
+    "delegated": 126,
+    "na": 3,
+    "warn": 2
+  },
+  "ownChecksRun": 22,
+  "loaderErrors": [],
+  "checks": [
+    {
+      "id": "SK-AISEO-01",
+      "name": "Tabel extractability: konten harus bisa diekstrak mesin AI (jawaban di awal sect",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "ai-seo",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md Step 3: Content Extractability Check"
+      }
+    },
+    {
+      "id": "SK-AISEO-02",
+      "name": "Bot-access check: discovery vs training vs retrieval — halaman prioritas harus a",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "ai-seo",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md bot-access check"
+      }
+    },
+    {
+      "id": "SK-AISEO-03",
+      "name": "Pillar 1: AI mengekstrak passage, bukan halaman. Tiap klaim kunci harus berdiri ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "ai-seo",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md Pillar 1: Structure"
+      }
+    },
+    {
+      "id": "SK-AISEO-04",
+      "name": "AI search mengipasi tiap query ke query terkait — tutupi cluster topikal penuh, ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "ai-seo",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md topical cluster"
+      }
+    },
+    {
+      "id": "SK-AISEO-05",
+      "name": "Traditional SEO = ranking; AI SEO = cited. Ranking kuat tetap memprediksi visibi",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "ai-seo",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md ranking vs cited"
+      }
+    },
+    {
+      "id": "SK-CAN-01",
+      "name": "Philosophy-first: filosofi desain tertulis dulu, baru bentuk/ruang/warna/komposi",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "canvas-design",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md philosophy-first"
+      }
+    },
+    {
+      "id": "SK-CAN-02",
+      "name": "Filosofi diterjemahkan ke bentuk, ruang, warna, komposisi hero.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "canvas-design",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md philosophy to form"
+      }
+    },
+    {
+      "id": "SK-CAN-03",
+      "name": "BATAS: output PNG/PDF, bukan HTML — metode arah visual hero saja; naik ke pipeli",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "canvas-design",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md output"
+      }
+    },
+    {
+      "id": "SK-CCP-01",
+      "name": "cc-polymath: tanpa frasa high-risk",
+      "status": "pass",
+      "detail": "tanpa frasa high-risk",
+      "slug": "cc-polymath",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/references/text-patterns.md HIGH_RISK_PHRASES"
+      }
+    },
+    {
+      "id": "SK-CCP-02",
+      "name": "cc-polymath: tanpa buzzword",
+      "status": "pass",
+      "detail": "tanpa buzzword",
+      "slug": "cc-polymath",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/references/text-patterns.md BUZZWORDS"
+      }
+    },
+    {
+      "id": "SK-CCP-03",
+      "name": "cc-polymath: tanpa meta-commentary",
+      "status": "pass",
+      "detail": "tanpa pola meta-commentary",
+      "slug": "cc-polymath",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/references/text-patterns.md META_COMMENTARY"
+      }
+    },
+    {
+      "id": "SK-CCP-04",
+      "name": "cc-polymath: tanpa hedge words",
+      "status": "pass",
+      "detail": "tanpa hedge words",
+      "slug": "cc-polymath",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/references/text-patterns.md HEDGE_WORDS"
+      }
+    },
+    {
+      "id": "SK-CCP-05",
+      "name": "cc-polymath: transisi tidak berlebihan",
+      "status": "pass",
+      "detail": "0/90 kalimat diawali transisi",
+      "slug": "cc-polymath",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/SKILL.md struktur: Excessive transitions"
+      }
+    },
+    {
+      "id": "SK-CCP-06",
+      "name": "cc-polymath: skor slop",
+      "status": "pass",
+      "detail": "skor 0/100 (per 1000 kata, 894 kata): high-risk 0, medium 0, buzzword 0, meta 0, hedge 0, struktur 0 — band: 0–20 low, 20–40 moderate, 40–60 high, 60+ severe",
+      "slug": "cc-polymath",
+      "checkKind": "static",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/scripts/detect_slop.py skor + ambang"
+      }
+    },
+    {
+      "id": "SK-CCP-07",
+      "name": "cc-polymath: frasa medium-risk",
+      "status": "pass",
+      "detail": "tanpa frasa medium-risk",
+      "slug": "cc-polymath",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/references/text-patterns.md MEDIUM_RISK_PHRASES"
+      }
+    },
+    {
+      "id": "SK-CCP-08",
+      "name": "7 operasi pembersih teks (hapus high-risk, sederhanakan frase bertele-tele, hapu",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "cc-polymath",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "skills/anti-slop/scripts/clean_slop.py 7 operasi"
+      }
+    },
+    {
+      "id": "SK-CCP-09",
+      "name": "BATAS BAHASA: detektor hanya Inggris — skor 0/100 false negative total atas copy",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "cc-polymath",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "rand/cc-polymath",
+        "rule": "SKILL.md batasan + audit Fase 15"
+      }
+    },
+    {
+      "id": "SK-CF-01",
+      "name": "Kontrak temuan (6 syarat): tanpa principal ber-trust-rendah + input/aksi + kontr",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "cloudflare-security-audit-skill",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md finding contract"
+      }
+    },
+    {
+      "id": "SK-CF-02",
+      "name": "Verdict tiga-keadaan confirmed / needs_validation / rejected; severity HANYA unt",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "cloudflare-security-audit-skill",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md verdict tiga-keadaan"
+      }
+    },
+    {
+      "id": "SK-CF-03",
+      "name": "Diff-review mode: cacat di baseline TIDAK dilaporkan ulang. Dicatat sebagai reco",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "cloudflare-security-audit-skill",
+      "checkKind": "manual",
+      "checker": "qa-security.mjs",
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md diff-review mode"
+      }
+    },
+    {
+      "id": "SK-CF-04",
+      "name": "Second check verifier segar (1 agen per 10 temuan); varian search tiap temuan me",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "cloudflare-security-audit-skill",
+      "checkKind": "manual",
+      "checker": "qa-security.mjs",
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md second check verifier"
+      }
+    },
+    {
+      "id": "SK-CF-05",
+      "name": "Dependency check OSV mengirim nama+versi paket publik keluar — WAJIB minta perse",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "cloudflare-security-audit-skill",
+      "checkKind": "manual",
+      "checker": "qa-security.mjs",
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md SC07 OSV gate"
+      }
+    },
+    {
+      "id": "SK-CF-06",
+      "name": "Universal execution safety: sandbox OS-enforced, tanpa network eksternal, target",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "cloudflare-security-audit-skill",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "cloudflare/security-audit-skill",
+        "rule": "SKILL.md execution safety"
+      }
+    },
+    {
+      "id": "SK-CR-01",
+      "name": "Ukuran change: ~100 baris bagus, ~300 masih oke bila satu perubahan logis, ~1000",
+      "status": "delegated",
+      "detail": "dijalankan code-review-gate.mjs (CR01) — vonis di qa/code-review-gate.json",
+      "slug": "code-review-and-quality",
+      "checkKind": "static",
+      "checker": "code-review-gate.mjs",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md change size"
+      }
+    },
+    {
+      "id": "SK-CR-02",
+      "name": "Grep secret di staged diff — hanya NAMA FILE + NAMA POLA yang dilaporkan, TIDAK ",
+      "status": "delegated",
+      "detail": "dijalankan code-review-gate.mjs (CR02) — vonis di qa/code-review-gate.json",
+      "slug": "code-review-and-quality",
+      "checkKind": "static",
+      "checker": "code-review-gate.mjs",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md secret grep"
+      }
+    },
+    {
+      "id": "SK-CR-03",
+      "name": "Tiap skrip QA/compiler baru/ubah wajib punya test pendamping (nama skrip disebut",
+      "status": "delegated",
+      "detail": "dijalankan code-review-gate.mjs (CR03) — vonis di qa/code-review-gate.json",
+      "slug": "code-review-and-quality",
+      "checkKind": "static",
+      "checker": "code-review-gate.mjs",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md TDD Iron Law (via superpowers)"
+      }
+    },
+    {
+      "id": "SK-CR-04",
+      "name": "Satu dependensi per change; review diff lockfile (package.json berubah tanpa loc",
+      "status": "delegated",
+      "detail": "dijalankan code-review-gate.mjs (CR04) — vonis di qa/code-review-gate.json",
+      "slug": "code-review-and-quality",
+      "checkKind": "static",
+      "checker": "code-review-gate.mjs",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md dependency discipline"
+      }
+    },
+    {
+      "id": "SK-CR-05",
+      "name": "OWASP spot-check atas diff: eval / innerHTML / document.write / new Function = p",
+      "status": "delegated",
+      "detail": "dijalankan code-review-gate.mjs (CR05) — vonis di qa/code-review-gate.json",
+      "slug": "code-review-and-quality",
+      "checkKind": "static",
+      "checker": "code-review-gate.mjs",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md OWASP spot-check"
+      }
+    },
+    {
+      "id": "SK-CR-06",
+      "name": "Verifikasi verifikasi: checkout bersih + git rev-parse HEAD cocok dengan ref yan",
+      "status": "delegated",
+      "detail": "dijalankan code-review-gate.mjs (CR06) — vonis di qa/code-review-gate.json",
+      "slug": "code-review-and-quality",
+      "checkKind": "static",
+      "checker": "code-review-gate.mjs",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md verification of verification"
+      }
+    },
+    {
+      "id": "SK-CR-07",
+      "name": "KEKURANGAN JUJUR: uji mutasi (balik satu kondisi, jalankan suite, kembalikan — m",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "code-review-and-quality",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md mutation testing (audit §C3)"
+      }
+    },
+    {
+      "id": "SK-CONT-01",
+      "name": "Pilar topik sebagai penasihat Step 1/Step 3. Tanpa ambang terverifikasi — MANUAL",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "content-strategy",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md topic pillars"
+      }
+    },
+    {
+      "id": "SK-CONT-02",
+      "name": "Kalender + prioritisasi konten sebagai penasihat. Tanpa ambang terverifikasi — M",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "content-strategy",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md calendar + prioritization"
+      }
+    },
+    {
+      "id": "SK-CONT-03",
+      "name": "KEKURANGAN JUJUR: tidak ada satu pun aturan eksekusi dari skill ini yang terveri",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "content-strategy",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "audit Fase 15 §C2 (kekurangan jujur)"
+      }
+    },
+    {
+      "id": "SK-COPY-01",
+      "name": "Three-question gate per baris: (1) bisa dibayangkan? (2) falsifiable? (3) swap t",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "copywriting",
+      "checkKind": "manual",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md The three-question gate"
+      }
+    },
+    {
+      "id": "SK-COPY-02",
+      "name": "Decompose-and-lock: pecah ke unit bernama (headline, subhead, CTA, tiap section)",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "copywriting",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md Decompose and lock"
+      }
+    },
+    {
+      "id": "SK-COPY-03",
+      "name": "Diagnose A/B/C sebelum menulis; garis yang sudah bekerja di-lock dari awal (Situ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "copywriting",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md Diagnosis A/B/C"
+      }
+    },
+    {
+      "id": "SK-COPY-04",
+      "name": "Klaim harus didukung + 4 jalan penyelundupan klaim ditutup; klaim absolut tanpa ",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (CP04) — vonis di qa/copy-seo.json",
+      "slug": "copywriting",
+      "checkKind": "static",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md klaim harus didukung"
+      }
+    },
+    {
+      "id": "SK-COPY-05",
+      "name": "Blacklist AI-tells (references/ai-tells.md): delve, tapestry, testament to, real",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (CP01) — vonis di qa/copy-seo.json",
+      "slug": "copywriting",
+      "checkKind": "static",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "references/ai-tells.md Ban list"
+      }
+    },
+    {
+      "id": "SK-COPY-06",
+      "name": "copywriting: tanpa CTA generik",
+      "status": "pass",
+      "detail": "20 CTA diperiksa, tanpa yang generik",
+      "slug": "copywriting",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md CTA Copy Guidelines: Weak CTAs"
+      }
+    },
+    {
+      "id": "SK-COPY-07",
+      "name": "Formula headline 5 keluarga (tersimpan data/patterns/copywriting-headline-formul",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "copywriting",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md formula headline 5 keluarga"
+      }
+    },
+    {
+      "id": "SK-COPY-08",
+      "name": "Eyebrow hanya 2 tempat: di atas H1 hero + di feature section.",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (CP03) — vonis di qa/copy-seo.json",
+      "slug": "copywriting",
+      "checkKind": "static",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md eyebrow"
+      }
+    },
+    {
+      "id": "SK-DM-01",
+      "name": "Format DESIGN.md per brand: token + spesifikasi komponen + Do/Don't + Known Gaps",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "design-md",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "arumwu/design-md-skill",
+        "rule": "SKILL.md DESIGN.md format"
+      }
+    },
+    {
+      "id": "SK-DM-02",
+      "name": "Indeks 74 sistem desain brand nyata sebagai referensi palet — referensi, bukan a",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "design-md",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "arumwu/design-md-skill",
+        "rule": "SKILL.md index"
+      }
+    },
+    {
+      "id": "SK-DM-03",
+      "name": "Praktik Known Gaps (kejujuran batas ekstraksi) sebagai pola laporan QA — sudah d",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "design-md",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "arumwu/design-md-skill",
+        "rule": "SKILL.md Known Gaps"
+      }
+    },
+    {
+      "id": "SK-DM-04",
+      "name": "Jangan salin identitas/trade dress brand mentah; referensi hanya memberi makan a",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "design-md",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "arumwu/design-md-skill",
+        "rule": "SKILL.md trade dress"
+      }
+    },
+    {
+      "id": "SK-EM-01",
+      "name": "Elemen yang dipakai >=100x/hari = tanpa animasi, selamanya; puluhan x/hari = hap",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "emilkowalski-skills",
+      "checkKind": "manual",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/animate/SKILL.md §1 gate frekuensi"
+      }
+    },
+    {
+      "id": "SK-EM-02",
+      "name": "Setiap animasi harus bernama tujuannya (Feedback / Spatial consistency / State i",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "emilkowalski-skills",
+      "checkKind": "manual",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/animate/SKILL.md §2 tujuan"
+      }
+    },
+    {
+      "id": "SK-EM-03",
+      "name": "Masuk/keluar ease-out (cubic-bezier(0.23, 1, 0.32, 1)); bergerak/morph ease-in-o",
+      "status": "delegated",
+      "detail": "dijalankan qa-motion.mjs (M03) — vonis di qa/motion.json",
+      "slug": "emilkowalski-skills",
+      "checkKind": "static",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/review-animations/STANDARDS.md easing"
+      }
+    },
+    {
+      "id": "SK-EM-04",
+      "name": "Animasi UI <=300ms; press 100-160, tooltip 125-200, dropdown 150-250, modal/draw",
+      "status": "delegated",
+      "detail": "dijalankan qa-motion.mjs (M04) — vonis di qa/motion.json",
+      "slug": "emilkowalski-skills",
+      "checkKind": "static",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/review-animations/STANDARDS.md durasi"
+      }
+    },
+    {
+      "id": "SK-EM-05",
+      "name": "Jangan pernah scale(0); entrance mulai scale(0.9-0.97) + opacity: 0; press feedb",
+      "status": "delegated",
+      "detail": "dijalankan qa-motion.mjs (M06/M07) — vonis di qa/motion.json",
+      "slug": "emilkowalski-skills",
+      "checkKind": "static",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/review-animations/STANDARDS.md scale"
+      }
+    },
+    {
+      "id": "SK-EM-06",
+      "name": "Hanya animasikan transform + opacity (+ clip-path sebagai pengecualian; height d",
+      "status": "delegated",
+      "detail": "dijalankan qa-motion.mjs (M05) — vonis di qa/motion.json",
+      "slug": "emilkowalski-skills",
+      "checkKind": "static",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/animate/SKILL.md §4 properti"
+      }
+    },
+    {
+      "id": "SK-EM-07",
+      "name": "Popover/dropdown/tooltip: transform-origin di trigger, bukan center; modal dikec",
+      "status": "delegated",
+      "detail": "dijalankan qa-motion.mjs (M16) — vonis di qa/motion.json",
+      "slug": "emilkowalski-skills",
+      "checkKind": "static",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/animate/SKILL.md §4 transform-origin"
+      }
+    },
+    {
+      "id": "SK-EM-08",
+      "name": "Elemen yang bisa dipicu cepat (toast/toggle) wajib transisi CSS (atau spring), b",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "emilkowalski-skills",
+      "checkKind": "manual",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/interrupt-ui/SKILL.md + animate §6"
+      }
+    },
+    {
+      "id": "SK-EM-09",
+      "name": "Satu entrance per container; stagger 30-80ms antar item, total <~300ms, delay no",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "emilkowalski-skills",
+      "checkKind": "manual",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/choreograph/SKILL.md"
+      }
+    },
+    {
+      "id": "SK-EM-10",
+      "name": "Dua fase: TRACK 1:1 tanpa easing (tulis transform langsung, tanpa state per move",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "emilkowalski-skills",
+      "checkKind": "manual",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/gestures/SKILL.md"
+      }
+    },
+    {
+      "id": "SK-EM-11",
+      "name": "Hold/konfirmasi: fase deliberatif lambat + linear (2s), respons sistem cepat eas",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "emilkowalski-skills",
+      "checkKind": "manual",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/gestures/SKILL.md hold"
+      }
+    },
+    {
+      "id": "SK-EM-12",
+      "name": "Spring default critically damped (bounce 0 / damping 1.0); bounce 0.1-0.3 hanya ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "emilkowalski-skills",
+      "checkKind": "manual",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/review-animations/STANDARDS.md spring"
+      }
+    },
+    {
+      "id": "SK-EM-13",
+      "name": "Reduced motion: varian lebih lembut (opacity/warna tetap, hilangkan perpindahan ",
+      "status": "delegated",
+      "detail": "dijalankan qa-motion.mjs (M13) — vonis di qa/motion.json",
+      "slug": "emilkowalski-skills",
+      "checkKind": "static",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/animate/SKILL.md §7 reduced motion"
+      }
+    },
+    {
+      "id": "SK-EM-14",
+      "name": "Hero min-height: 100svh, shell 100dvh (bukan 100vh); font input >=16px; touch-ac",
+      "status": "delegated",
+      "detail": "dijalankan qa-motion.mjs (M12) — vonis di qa/motion.json",
+      "slug": "emilkowalski-skills",
+      "checkKind": "static",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/mobile-native/SKILL.md"
+      }
+    },
+    {
+      "id": "SK-EM-15",
+      "name": "Ukuran akhir diketahui sebelum konten tiba: width/height pada img, fallback font",
+      "status": "delegated",
+      "detail": "dijalankan qa-motion.mjs (M14) — vonis di qa/motion.json",
+      "slug": "emilkowalski-skills",
+      "checkKind": "static",
+      "checker": "qa-motion.mjs",
+      "source": {
+        "repo": "emilkowalski/skills",
+        "rule": "skills/fix-layout-shift/CATALOG.md"
+      }
+    },
+    {
+      "id": "SK-FIND-01",
+      "name": "Cek leaderboard skills.sh untuk kebutuhan kemampuan baru.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "find-skills",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "vercel-labs/skills",
+        "rule": "SKILL.md leaderboard"
+      }
+    },
+    {
+      "id": "SK-FIND-02",
+      "name": "npx skills find/add untuk kandidat.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "find-skills",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "vercel-labs/skills",
+        "rule": "SKILL.md find/add"
+      }
+    },
+    {
+      "id": "SK-FIND-03",
+      "name": "Verifikasi kualitas sebelum merekomendasikan skill ke ADES.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "find-skills",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "vercel-labs/skills",
+        "rule": "SKILL.md verify"
+      }
+    },
+    {
+      "id": "SK-FED-01",
+      "name": "Brief yang menetapkan arah visual eksplisit diikuti persis kata-katanya, termasu",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "frontend-design",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Process: the brief wins"
+      }
+    },
+    {
+      "id": "SK-FED-02",
+      "name": "Sumbu visual yang dibiarkan bebas oleh brief JANGAN diisi salah satu dari 5 klas",
+      "status": "delegated",
+      "detail": "dijalankan qa-anti-default.mjs (V1-V5) — vonis di qa/anti-default.json",
+      "slug": "frontend-design",
+      "checkKind": "static",
+      "checker": "qa-anti-default.mjs",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Process: kalibrasi anti-default 1-5"
+      }
+    },
+    {
+      "id": "SK-FED-03",
+      "name": "Sebelum menulis kode: hasilkan dulu rencana — palet 4-6 hex bernama + typeface d",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "frontend-design",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Process: dua-pass"
+      }
+    },
+    {
+      "id": "SK-FED-04",
+      "name": "Rencana yang terbaca seperti output default untuk prompt serupa direvisi bagian ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "frontend-design",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Process: review rencana"
+      }
+    },
+    {
+      "id": "SK-FED-05",
+      "name": "Hero dibuka dengan hal paling karakteristik dari dunia subjek; pola big number +",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "frontend-design",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: hero"
+      }
+    },
+    {
+      "id": "SK-FED-06",
+      "name": "Pakai 1-2 keluarga typeface; bila 2 harus jelas berbeda. Decidable statis (hitun",
+      "status": "manual",
+      "detail": "aturan static/render tanpa checker — belum executable",
+      "slug": "frontend-design",
+      "checkKind": "static",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: typeface"
+      }
+    },
+    {
+      "id": "SK-FED-07",
+      "name": "Panjang baris default <80 karakter; serif boleh sedikit lebih panjang + line-hei",
+      "status": "manual",
+      "detail": "aturan static/render tanpa checker — belum executable",
+      "slug": "frontend-design",
+      "checkKind": "render",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: line length"
+      }
+    },
+    {
+      "id": "SK-FED-08",
+      "name": "frontend-design: aksen bukan satu kata",
+      "status": "pass",
+      "detail": "tanpa aksen satu kata / label all-caps di headline",
+      "slug": "frontend-design",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: tells"
+      }
+    },
+    {
+      "id": "SK-FED-09",
+      "name": "Marker bernomor (01/02/03) hanya bila konten benar-benar urutan (stepped process",
+      "status": "delegated",
+      "detail": "dijalankan qa-anti-default.mjs (V6) — vonis di qa/anti-default.json",
+      "slug": "frontend-design",
+      "checkKind": "static",
+      "checker": "qa-anti-default.mjs",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: numbering"
+      }
+    },
+    {
+      "id": "SK-FED-10",
+      "name": "Spend boldness in one place: satu elemen memorable, sisanya tenang dan disiplin;",
+      "status": "delegated",
+      "detail": "dijalankan qa-anti-default.mjs (V7) — vonis di qa/anti-default.json",
+      "slug": "frontend-design",
+      "checkKind": "static",
+      "checker": "qa-anti-default.mjs",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Restraint: spend boldness"
+      }
+    },
+    {
+      "id": "SK-FED-11",
+      "name": "Motion non-triggered-user hemat dan deliberat: satu momen orkestrasi (satu page-",
+      "status": "delegated",
+      "detail": "dijalankan qa-anti-default.mjs (V8) — vonis di qa/anti-default.json",
+      "slug": "frontend-design",
+      "checkKind": "static",
+      "checker": "qa-anti-default.mjs",
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Design principles: motion"
+      }
+    },
+    {
+      "id": "SK-FED-12",
+      "name": "Active voice default; CTA menyebut persis apa yang terjadi (Save changes, bukan ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "frontend-design",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md More on writing: copy"
+      }
+    },
+    {
+      "id": "SK-FED-13",
+      "name": "Error menjelaskan apa yang salah + cara memperbaiki, tanpa minta maaf dan tidak ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "frontend-design",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md More on writing: error/empty"
+      }
+    },
+    {
+      "id": "SK-FED-14",
+      "name": "Hampir selesai: terapkan spend boldness in one place — hapus satu dekorasi yang ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "frontend-design",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Restraint and self-critique"
+      }
+    },
+    {
+      "id": "SK-FED-15",
+      "name": "Quality floor tanpa pengumuman: responsif sampai mobile, visible keyboard focus,",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "frontend-design",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md Restraint: quality floor"
+      }
+    },
+    {
+      "id": "SK-GRILL-01",
+      "name": "Ronde = frontier: tanya hanya yang prasyaratnya terjawab.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "grill-me",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "mattpocock/skills",
+        "rule": "skills/productivity/grilling/SKILL.md frontier rounds"
+      }
+    },
+    {
+      "id": "SK-GRILL-02",
+      "name": "Deteksi ungrillable menjadi prototipe sekali pakai.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "grill-me",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "mattpocock/skills",
+        "rule": "skills/productivity/grilling/SKILL.md ungrillable"
+      }
+    },
+    {
+      "id": "SK-GRILL-03",
+      "name": "\"I don't know\" jawaban sah.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "grill-me",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "mattpocock/skills",
+        "rule": "skills/productivity/grilling/SKILL.md I don't know"
+      }
+    },
+    {
+      "id": "SK-GRILL-04",
+      "name": "Mode gagal: pasif (pewawancara pasif = wawancara gagal).",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "grill-me",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "mattpocock/skills",
+        "rule": "skills/productivity/grilling/SKILL.md failure mode"
+      }
+    },
+    {
+      "id": "SK-GS-01",
+      "name": "Review adversarial terpisah dari QA penulis.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "gstack",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "garrytan/gstack",
+        "rule": "SKILL.md adversarial review"
+      }
+    },
+    {
+      "id": "SK-GS-02",
+      "name": "Ship hanya dengan bukti terlampir (pola Step 7 ADES).",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "gstack",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "garrytan/gstack",
+        "rule": "SKILL.md ship with evidence"
+      }
+    },
+    {
+      "id": "SK-GS-03",
+      "name": "KEKURANGAN JUJUR: tooling gstack TIDAK diadopsi (setup berat Git+Bun+build brows",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "gstack",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "garrytan/gstack",
+        "rule": "SKILL.md setup + audit Fase 15 §C4"
+      }
+    },
+    {
+      "id": "SK-GS-04",
+      "name": "Prosedur design review gstack sebagai referensi prosedur review Step 6 ADES.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "gstack",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "garrytan/gstack",
+        "rule": "design-review/SKILL.md"
+      }
+    },
+    {
+      "id": "SK-HALL-01",
+      "name": "Semua warna/font lewat token :root; tanpa literal di luar blok token.",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F01) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 1 + gates.md 48"
+      }
+    },
+    {
+      "id": "SK-HALL-02",
+      "name": "Tanpa transition: all; tanpa animasi width/height/top/left.",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F02) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 2 + gates.md 10a"
+      }
+    },
+    {
+      "id": "SK-HALL-03",
+      "name": "Tanpa satu kata italic di dalam heading roman.",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F03) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 3 + gates.md 38i"
+      }
+    },
+    {
+      "id": "SK-HALL-04",
+      "name": "overflow-x: clip di html+body; tanpa hidden / 100vw; tanpa scroll horizontal 320",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F04) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 4 + gates.md 34"
+      }
+    },
+    {
+      "id": "SK-HALL-05",
+      "name": "Grid gambar minmax(0, 1fr); display head overflow-wrap: break-word + min-width: ",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F05x) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 5"
+      }
+    },
+    {
+      "id": "SK-HALL-06",
+      "name": "Tiap elemen interaktif punya :focus-visible instan; ring >=3:1.",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F05) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 6 + gates.md 26a"
+      }
+    },
+    {
+      "id": "SK-HALL-07",
+      "name": "Tiap animasi punya fallback prefers-reduced-motion; konten terlihat saat script ",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F15) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 7"
+      }
+    },
+    {
+      "id": "SK-HALL-08",
+      "name": "Tanpa metrik/testimoni/logo-wall/case-study karangan. Pengecualian tertulis ADES",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F06) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 8 + gates.md 46a"
+      }
+    },
+    {
+      "id": "SK-HALL-09",
+      "name": "Tanpa eyebrow; tanpa label tracked-caps (<=15px, uppercase/small-caps, tracking ",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F07) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 9 + gates.md 54/67"
+      }
+    },
+    {
+      "id": "SK-HALL-10",
+      "name": "Tanpa meta string gabung middle-dot, panah menempel teks link, status dot dekora",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F08) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 10"
+      }
+    },
+    {
+      "id": "SK-HALL-11",
+      "name": "Tanpa gradien ungu-biru, card-dalam-card, emoji sebagai ikon, jendela browser/OS",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F09) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 11 + gates.md 2a"
+      }
+    },
+    {
+      "id": "SK-HALL-12",
+      "name": "Headline + satu kalimat + aksi utama hero terlihat di 1280x800 tanpa scroll. Diu",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F10) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "render",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 12 + gates.md 44b"
+      }
+    },
+    {
+      "id": "SK-HALL-13",
+      "name": "Sekitar 80 kata per layar; hero maks 2 blok teks sebelum aksi; halaman maks 450 ",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F11/F12) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 13 + gates.md 58"
+      }
+    },
+    {
+      "id": "SK-HALL-14",
+      "name": "Container capped dan centred; di 1920 gutter membesar, measure tidak.",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F13) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 14"
+      }
+    },
+    {
+      "id": "SK-HALL-15",
+      "name": "Baris pertama CSS adalah stamp Hallmark.",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F14) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 15"
+      }
+    },
+    {
+      "id": "SK-HALL-16",
+      "name": "F16 roll-up: 0 Floor FAIL (sloplint --render bersih).",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (F16) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "SKILL.md Floor 16"
+      }
+    },
+    {
+      "id": "SK-HALL-17",
+      "name": "Aksen >~5% viewport tanpa posture tercatat = Reflex; render gagal >8%.",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (R23) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "render",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md gate 23"
+      }
+    },
+    {
+      "id": "SK-HALL-18",
+      "name": "Median h2 di bawah hero >=40px di 1440; gap antar-section >=120px (64px bila pap",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (R78/R59) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "render",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md gate 59 + 78"
+      }
+    },
+    {
+      "id": "SK-HALL-19",
+      "name": "Foto menutupi maks sekitar sepertiga halaman di bawah hero (45% pada bentuk Phot",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (R83) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "render",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md gate 83"
+      }
+    },
+    {
+      "id": "SK-HALL-20",
+      "name": "hallmark: maks 5 data-slot kosong",
+      "status": "pass",
+      "detail": "0 data-slot kosong (maks 5)",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md gate 68"
+      }
+    },
+    {
+      "id": "SK-HALL-21",
+      "name": "Fakta yang sama tidak muncul di >=4 section.",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (R69) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md gate 69"
+      }
+    },
+    {
+      "id": "SK-HALL-22",
+      "name": "Finish F1-F26 dijawab reviewer (pass/fail/na + catatan) di qa/finish-intake.json",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "hallmark",
+      "checkKind": "manual",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md §4 Finish F1-F26"
+      }
+    },
+    {
+      "id": "SK-HALL-23",
+      "name": "Fingerprint 6 sumbu berbagi maks 3 sumbu dengan salah satu dari 3 build terakhir",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs (R32) — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/macrostructures.md fingerprint + gates.md 32"
+      }
+    },
+    {
+      "id": "SK-HALL-24",
+      "name": "Kritik pra-emit 6 sumbu (P/H/E/S/R/V) 1-5; sumbu <3 revisi dulu; sumbu terlemah ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "hallmark",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md §3 pre-emit critique"
+      }
+    },
+    {
+      "id": "SK-HALL-25",
+      "name": "Waiver Reflex: alasan >=24 karakter, bukan boilerplate, guard bisa di-derive ula",
+      "status": "delegated",
+      "detail": "dijalankan qa-hallmark.mjs — vonis di qa/hallmark.json",
+      "slug": "hallmark",
+      "checkKind": "static",
+      "checker": "qa-hallmark.mjs",
+      "source": {
+        "repo": "Nutlope/hallmark",
+        "rule": "references/gates.md §2 waiver"
+      }
+    },
+    {
+      "id": "SK-IMP-01",
+      "name": "Card di dalam card selalu salah (nested-cards).",
+      "status": "delegated",
+      "detail": "dijalankan qa-impeccable.mjs (IMP-01) — vonis di qa/impeccable.json",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-impeccable.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Refuse: nested cards"
+      }
+    },
+    {
+      "id": "SK-IMP-02",
+      "name": "Kicker/eyebrow di atas heading dihapus (ban: no brief earns it back).",
+      "status": "delegated",
+      "detail": "dijalankan qa-impeccable.mjs (IMP-02) — vonis di qa/impeccable.json",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-impeccable.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Refuse: kicker"
+      }
+    },
+    {
+      "id": "SK-IMP-03",
+      "name": "Teks gradien diganti bobot/ukuran (gradient-text).",
+      "status": "delegated",
+      "detail": "dijalankan qa-impeccable.mjs (IMP-03) — vonis di qa/impeccable.json",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-impeccable.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Refuse: gradient text"
+      }
+    },
+    {
+      "id": "SK-IMP-04",
+      "name": "Tidak ada pita marquee di halaman.",
+      "status": "delegated",
+      "detail": "dijalankan qa-impeccable.mjs (IMP-04) — vonis di qa/impeccable.json",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-impeccable.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: marquee"
+      }
+    },
+    {
+      "id": "SK-IMP-05",
+      "name": "Level heading tidak melompat (h1 -> h3).",
+      "status": "delegated",
+      "detail": "dijalankan qa-impeccable.mjs (IMP-05) — vonis di qa/impeccable.json",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-impeccable.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: skipped-heading"
+      }
+    },
+    {
+      "id": "SK-IMP-06",
+      "name": "Tidak ada teks live di bawah 12px (tiny-text).",
+      "status": "delegated",
+      "detail": "dijalankan qa-impeccable.mjs (IMP-06) — vonis di qa/impeccable.json",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-impeccable.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: tiny-text"
+      }
+    },
+    {
+      "id": "SK-IMP-07",
+      "name": "Kontras body/placeholder >=4.5:1, large >=3:1 (low-contrast). Pasangan yang kont",
+      "status": "delegated",
+      "detail": "dijalankan qa-impeccable.mjs (IMP-07) — vonis di qa/impeccable.json",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-impeccable.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Verify: kontras"
+      }
+    },
+    {
+      "id": "SK-IMP-08",
+      "name": "Tidak ada pill/chip/badge/status dekoratif di dalam hero. Live [role=status] fun",
+      "status": "delegated",
+      "detail": "dijalankan qa-impeccable.mjs (IMP-08) — vonis di qa/impeccable.json",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-impeccable.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: hero-eyebrow-chip"
+      }
+    },
+    {
+      "id": "SK-IMP-09",
+      "name": "Palet AI generik (cream field + aksen terracotta): satu sinyal = warn, keduanya ",
+      "status": "delegated",
+      "detail": "dijalankan qa-impeccable.mjs (IMP-09) — vonis di qa/impeccable.json",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-impeccable.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: ai-color-palette"
+      }
+    },
+    {
+      "id": "SK-IMP-10",
+      "name": "Em-dash berlebihan: >40 em-dash di copy terlihat = fail (adaptasi ADES: copy Ind",
+      "status": "delegated",
+      "detail": "dijalankan qa-impeccable.mjs (IMP-10) — vonis di qa/impeccable.json",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-impeccable.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: em-dash-overuse"
+      }
+    },
+    {
+      "id": "SK-IMP-11",
+      "name": "impeccable: body all-caps ditolak",
+      "status": "pass",
+      "detail": "tanpa body all-caps",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: all-caps-body"
+      }
+    },
+    {
+      "id": "SK-IMP-12",
+      "name": "impeccable: display maks 6rem",
+      "status": "pass",
+      "detail": "tanpa font-size > 6rem (96px)",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Verify: display max 6rem"
+      }
+    },
+    {
+      "id": "SK-IMP-13",
+      "name": "impeccable: body measure 65–75ch",
+      "status": "na",
+      "detail": "tidak ada max-width wadah teks yang bisa dinilai statis",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Verify: body measure 65-75ch"
+      }
+    },
+    {
+      "id": "SK-IMP-14",
+      "name": "impeccable: nomor section hanya bila urutan bermakna",
+      "status": "warn",
+      "detail": "label bernomor terdeteksi (01, 02, 03) — urutan tidak bisa diputuskan statis; penilai memastikan nomor membawa informasi",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/craft-floor.md Refuse: section numbers"
+      }
+    },
+    {
+      "id": "SK-IMP-15",
+      "name": "impeccable: tanpa gambar rusak",
+      "status": "pass",
+      "detail": "semua img punya src (status 404 butuh render — tidak dicakup)",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: broken-image"
+      }
+    },
+    {
+      "id": "SK-IMP-16",
+      "name": "impeccable: hierarki tipe tidak datar",
+      "status": "na",
+      "detail": "hanya 0 level heading dengan font-size statis",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: flat-type-hierarchy"
+      }
+    },
+    {
+      "id": "SK-IMP-17",
+      "name": "Cream palette (warm cream ground + high-contrast serif + terracotta/signal-red a",
+      "status": "delegated",
+      "detail": "dijalankan qa-impeccable.mjs (IMP-09) — vonis di qa/impeccable.json",
+      "slug": "impeccable",
+      "checkKind": "static",
+      "checker": "qa-impeccable.mjs",
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: cream-palette"
+      }
+    },
+    {
+      "id": "SK-IMP-18",
+      "name": "Glow/halo berwarna zero-offset ditolak; shadows carry offset + soft blur. Butuh ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "impeccable",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: dark-glow + radial-halo"
+      }
+    },
+    {
+      "id": "SK-IMP-19",
+      "name": "Grid kartu ikon+heading+teks berukuran sama sebagai struktur halaman ditolak. Bu",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "impeccable",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "detector registry: icon-tile-stack"
+      }
+    },
+    {
+      "id": "SK-IMP-20",
+      "name": "Kritik dual-agent: Assessment A (review desain) terisolasi dari B (detektor+brow",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "impeccable",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/critique.md Assessment Orchestration"
+      }
+    },
+    {
+      "id": "SK-IMP-21",
+      "name": "Skor Nielsen 10 heuristik 0-4, total /40 + band (36-40 Excellent ... 0-11 Critic",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "impeccable",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/critique-rubric.md Nielsen"
+      }
+    },
+    {
+      "id": "SK-IMP-22",
+      "name": "5 persona (Alex/Jordan/Sam/Riley/Casey) + red flag spesifik; checklist cognitive",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "impeccable",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/critique-rubric.md persona + cognitive load"
+      }
+    },
+    {
+      "id": "SK-IMP-23",
+      "name": "Brief yang di-pin mengalahkan peringatan saturated-pattern; mengarahkan brief ya",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "impeccable",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "SKILL.md The brief wins"
+      }
+    },
+    {
+      "id": "SK-IMP-24",
+      "name": "Direction contract 6 blok (THESIS/OWN-WORLD/STORY/FIRST VIEWPORT/FORM/FINISH); s",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "impeccable",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "pbakaus/impeccable",
+        "rule": "skill/reference/new-work.md §5 direction contract"
+      }
+    },
+    {
+      "id": "SK-PDF-01",
+      "name": "Ekstrak teks/tabel dari brief klien PDF.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "pdf",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md extract text/tables"
+      }
+    },
+    {
+      "id": "SK-PDF-02",
+      "name": "OCR untuk PDF hasil scan.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "pdf",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md OCR"
+      }
+    },
+    {
+      "id": "SK-PDF-03",
+      "name": "Gabung/pisah PDF. Satu-satunya relevansi ADES: baca brief klien PDF.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "pdf",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md merge/split"
+      }
+    },
+    {
+      "id": "SK-PONY-01",
+      "name": "Ladder 7 rung sebelum kode/komponen/pola baru; berhenti di rung pertama yang mem",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "ponytail",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "DietrichGebert/ponytail",
+        "rule": "SKILL.md The smallest complete change (ladder)"
+      }
+    },
+    {
+      "id": "SK-PONY-02",
+      "name": "Reuse-first: pakai helper/komponen/pola yang sudah ada dengan cara yang sama sep",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "ponytail",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "DietrichGebert/ponytail",
+        "rule": "SKILL.md reuse-first"
+      }
+    },
+    {
+      "id": "SK-PONY-03",
+      "name": "PUTUSAN TERCATAT: klaim benchmark -53% code TIDAK dipakai.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "ponytail",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "DietrichGebert/ponytail",
+        "rule": "audit Fase 15 §C4 (putusan)"
+      }
+    },
+    {
+      "id": "SK-SEC-01",
+      "name": "Peta trust boundary + STRIDE per boundary — lensa cepat, bukan seremoni. Vonis b",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "security-and-hardening",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md STRIDE per boundary"
+      }
+    },
+    {
+      "id": "SK-SEC-02",
+      "name": "Output encoding: tanpa inline event handler / javascript: URL; tanpa sink output",
+      "status": "delegated",
+      "detail": "dijalankan qa-security.mjs (SC02/SC04) — vonis di qa/security.json",
+      "slug": "security-and-hardening",
+      "checkKind": "static",
+      "checker": "qa-security.mjs",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md output encoding"
+      }
+    },
+    {
+      "id": "SK-SEC-03",
+      "name": "Security headers di tiap respons (CSP default-src self dan diperketat; HSTS; X-F",
+      "status": "delegated",
+      "detail": "dijalankan qa-security.mjs (SC05) — vonis di qa/security.json",
+      "slug": "security-and-hardening",
+      "checkKind": "static",
+      "checker": "qa-security.mjs",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md Headers, CORS, and responses"
+      }
+    },
+    {
+      "id": "SK-SEC-04",
+      "name": "Audit dependensi: inventaris + risiko dependensi CDN/npm yang dimuat halaman.",
+      "status": "delegated",
+      "detail": "dijalankan qa-security.mjs (SC01) — vonis di qa/security.json",
+      "slug": "security-and-hardening",
+      "checkKind": "static",
+      "checker": "qa-security.mjs",
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "SKILL.md dependencies + supply chain"
+      }
+    },
+    {
+      "id": "SK-SEC-05",
+      "name": "PUTUSAN TERCATAT: STRIDE penuh DITOLAK sebagai cek wajib halaman statis — hanya ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "security-and-hardening",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "addyosmani/agent-skills",
+        "rule": "audit Fase 15 §C4 (putusan)"
+      }
+    },
+    {
+      "id": "SK-SEO-01",
+      "name": "Title 50-60 karakter.",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (SE01) — vonis di qa/copy-seo.json",
+      "slug": "seo-audit",
+      "checkKind": "static",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: title"
+      }
+    },
+    {
+      "id": "SK-SEO-02",
+      "name": "Meta description 150-160 karakter.",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (SE02) — vonis di qa/copy-seo.json",
+      "slug": "seo-audit",
+      "checkKind": "static",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: meta description"
+      }
+    },
+    {
+      "id": "SK-SEO-03",
+      "name": "Tepat 1 H1 per halaman.",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (SE03) — vonis di qa/copy-seo.json",
+      "slug": "seo-audit",
+      "checkKind": "static",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: H1"
+      }
+    },
+    {
+      "id": "SK-SEO-04",
+      "name": "Keyword di 100 kata pertama halaman.",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (SE04) — vonis di qa/copy-seo.json",
+      "slug": "seo-audit",
+      "checkKind": "static",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: keyword"
+      }
+    },
+    {
+      "id": "SK-SEO-05",
+      "name": "Alt semua gambar + nama file deskriptif.",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (SE05) — vonis di qa/copy-seo.json",
+      "slug": "seo-audit",
+      "checkKind": "static",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: alt"
+      }
+    },
+    {
+      "id": "SK-SEO-06",
+      "name": "Tanpa broken internal link.",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (SE06) — vonis di qa/copy-seo.json",
+      "slug": "seo-audit",
+      "checkKind": "static",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: broken links"
+      }
+    },
+    {
+      "id": "SK-SEO-07",
+      "name": "Hierarki heading tanpa lompat.",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (SE07) — vonis di qa/copy-seo.json",
+      "slug": "seo-audit",
+      "checkKind": "static",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: heading hierarchy"
+      }
+    },
+    {
+      "id": "SK-SEO-08",
+      "name": "Canonical ada (warn bila absen).",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (SE08) — vonis di qa/copy-seo.json",
+      "slug": "seo-audit",
+      "checkKind": "static",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md on-page: canonical"
+      }
+    },
+    {
+      "id": "SK-SEO-09",
+      "name": "Cek schema harus dari DOM render, bukan HTML mentah: JSON-LD yang di-inject JS t",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "seo-audit",
+      "checkKind": "manual",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md Schema Markup Detection Limitation"
+      }
+    },
+    {
+      "id": "SK-SEO-10",
+      "name": "CWV LCP <2,5 / INP <200 / CLS <0,1 + info kontak (email/tel/WA/alamat) ada (SE10",
+      "status": "delegated",
+      "detail": "dijalankan qa-copy-seo.mjs (SE10) — vonis di qa/copy-seo.json",
+      "slug": "seo-audit",
+      "checkKind": "render",
+      "checker": "qa-copy-seo.mjs",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "rule": "SKILL.md CWV + E-E-A-T"
+      }
+    },
+    {
+      "id": "SK-SC-01",
+      "name": "Progressive disclosure 3 level (SKILL.md <500 baris).",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "skill-creator",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md progressive disclosure"
+      }
+    },
+    {
+      "id": "SK-SC-02",
+      "name": "Eval loop untuk cek QA/pola baru: with-skill vs baseline + asersi objektif + ben",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "skill-creator",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md eval loop"
+      }
+    },
+    {
+      "id": "SK-SC-03",
+      "name": "Description optimization (20 query trigger) agar skill terpanggil pada pertanyaa",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "skill-creator",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md description optimization"
+      }
+    },
+    {
+      "id": "SK-SC-04",
+      "name": "Menulis SKILL.md baru yang ringkas untuk kemampuan baru ADES.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "skill-creator",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md writing skills"
+      }
+    },
+    {
+      "id": "SK-SP-01",
+      "name": "TDD Iron Law: NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST. Cek QA baru harus",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "superpowers",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "obra/superpowers",
+        "rule": "skills/test-driven-development/SKILL.md The Iron Law"
+      }
+    },
+    {
+      "id": "SK-SP-02",
+      "name": "Verification-before-completion: klaim tanpa bukti segar = pelanggaran proses.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "superpowers",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "obra/superpowers",
+        "rule": "skills/verification-before-completion/SKILL.md"
+      }
+    },
+    {
+      "id": "SK-SP-03",
+      "name": "Writing-plans untuk executor buta-konteks: rencana tertulis sebelum eksekusi.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "superpowers",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "obra/superpowers",
+        "rule": "skills/writing-plans/SKILL.md (via using-superpowers)"
+      }
+    },
+    {
+      "id": "SK-SP-04",
+      "name": "Systematic-debugging: larangan fix tanpa root cause.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "superpowers",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "obra/superpowers",
+        "rule": "skills/systematic-debugging/SKILL.md"
+      }
+    },
+    {
+      "id": "SK-SP-05",
+      "name": "Subagent-driven development + dispatching parallel agents: kapan memakai tiap su",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "superpowers",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "obra/superpowers",
+        "rule": "skills/using-superpowers/SKILL.md"
+      }
+    },
+    {
+      "id": "SK-TASTE-01",
+      "name": "Hero berakhir tepat di fold (toleransi 1px); konten hero antara nav dan 24px di ",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T01) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "render",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs hero-screen"
+      }
+    },
+    {
+      "id": "SK-TASTE-02",
+      "name": "Section (selain hero) tingginya 1-2 layar di 1440x900; section tetangga menginti",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T02) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "render",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs section-height"
+      }
+    },
+    {
+      "id": "SK-TASTE-03",
+      "name": "Satu layar menampilkan satu section; section lain mengintip maks 8px (24px WARN)",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T11) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "render",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs one-section"
+      }
+    },
+    {
+      "id": "SK-TASTE-04",
+      "name": "H1 menyebut kategori dalam 2-8 kata. MANUAL bila H1 di-pin brief sebagai mood li",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T03) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/copy.md aturan 1"
+      }
+    },
+    {
+      "id": "SK-TASTE-05",
+      "name": "Layar pertama memuat satu fakta keras: angka, tempat, harga, atau tanggal.",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T04) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "render",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/copy.md aturan 2"
+      }
+    },
+    {
+      "id": "SK-TASTE-06",
+      "name": "Tombol = kata kerja + objek (1-5 kata); maks 2 aksi di hero; aksi utama muncul m",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T10) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "render",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/copy.md aturan 4-5"
+      }
+    },
+    {
+      "id": "SK-TASTE-07",
+      "name": "Maks 2 heading dua-fragmen per halaman (budget device retorika).",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T05) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "copy-lint.mjs copy-two-fragment"
+      }
+    },
+    {
+      "id": "SK-TASTE-08",
+      "name": "Tidak ada copy yang mendeskripsikan versi lain (residu).",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T06) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "copy-lint.mjs copy-residue"
+      }
+    },
+    {
+      "id": "SK-TASTE-09",
+      "name": "Tombol = kata kerja + objek, 1-5 kata. MANUAL bila kata pertama tidak ada di daf",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T07) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/copy.md aturan 4"
+      }
+    },
+    {
+      "id": "SK-TASTE-10",
+      "name": "Tidak ada bukti karangan (review, rating, testimoni, statistik, jumlah pelanggan",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T09) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/copy.md No invented proof"
+      }
+    },
+    {
+      "id": "SK-TASTE-11",
+      "name": "Halaman maks sekitar 900 kata.",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T12) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs count-text"
+      }
+    },
+    {
+      "id": "SK-TASTE-12",
+      "name": "Maks 5 kata virtue per halaman (adaptasi ADES: pola tanpa X).",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T13) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "copy-lint.mjs copy-virtue"
+      }
+    },
+    {
+      "id": "SK-TASTE-13",
+      "name": "Maks 5 frame kontras per halaman (adaptasi ADES: X, bukan Y / dulu, belakangan).",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T14) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "copy-lint.mjs copy-contrast"
+      }
+    },
+    {
+      "id": "SK-TASTE-14",
+      "name": "Hero masuk sekali saat load (data-enter) + satu dealt moment per halaman (dua bi",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T08) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/gate.md hero-enter + moment-none"
+      }
+    },
+    {
+      "id": "SK-TASTE-15",
+      "name": "Gerak punya fallback prefers-reduced-motion.",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T15) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs reduced-motion"
+      }
+    },
+    {
+      "id": "SK-TASTE-16",
+      "name": "Tepat satu h1, tanpa lompat level heading.",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T16) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs heading-order"
+      }
+    },
+    {
+      "id": "SK-TASTE-17",
+      "name": "Ada skip link ke konten utama.",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T17) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs skip-link"
+      }
+    },
+    {
+      "id": "SK-TASTE-18",
+      "name": "Atribut html lang dideklarasikan; title + meta description ada; tiap img punya a",
+      "status": "delegated",
+      "detail": "dijalankan qa-taste-pregate.mjs (T19/T20/T21) — vonis di qa/taste-pregate.json",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-taste-pregate.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs lang + page-meta + img-alt"
+      }
+    },
+    {
+      "id": "SK-TASTE-19",
+      "name": "taste: alamat tanpa koordinat",
+      "status": "pass",
+      "detail": "tanpa koordinat / nomor rumah / kode pos",
+      "slug": "taste-skill",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "SKILL.md house rule 9 + consistency.mjs street-number/postcode/coordinates"
+      }
+    },
+    {
+      "id": "SK-TASTE-20",
+      "name": "taste: tanpa nomor telepon/waktu di copy",
+      "status": "warn",
+      "detail": "terdeteksi: 3.12 — kontak WA publik ADES diizinkan; dicatat, bukan vonis",
+      "slug": "taste-skill",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "SKILL.md house rule 9 + consistency.mjs phone-number/company-number"
+      }
+    },
+    {
+      "id": "SK-TASTE-21",
+      "name": "taste: form berlabel + tombol kirim",
+      "status": "na",
+      "detail": "tanpa form",
+      "slug": "taste-skill",
+      "checkKind": "static",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs form-send + form-fields"
+      }
+    },
+    {
+      "id": "SK-TASTE-22",
+      "name": "Visual >=120x80px yang menampilkan <6 warna / hanya gradien halus / gambar rusak",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "taste-skill",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs visual-empty"
+      }
+    },
+    {
+      "id": "SK-TASTE-23",
+      "name": "Section >35% kosong di dalam container = WARN, >50% = FAIL. Butuh ukur area rend",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "taste-skill",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs empty-area"
+      }
+    },
+    {
+      "id": "SK-TASTE-24",
+      "name": "Di 390px: tanpa tabrakan elemen, target >=32px dengan tetangga >=8px, tanpa kont",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "taste-skill",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "consistency.mjs collide + tap-size + off-viewport"
+      }
+    },
+    {
+      "id": "SK-TASTE-25",
+      "name": "Gate maks 3 ronde; waiver maks 5 + alasan >=12 karakter; waiver kit-edited/check",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "taste-skill",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "Leonxlnx/taste-skill",
+        "rule": "references/gate.md ronde + waiver"
+      }
+    },
+    {
+      "id": "SK-TB-01",
+      "name": "Inventaris + risiko dependensi CDN/npm yang dimuat halaman; dependensi eksternal",
+      "status": "delegated",
+      "detail": "dijalankan qa-security.mjs (SC01) — vonis di qa/security.json",
+      "slug": "trailofbits-skills",
+      "checkKind": "static",
+      "checker": "qa-security.mjs",
+      "source": {
+        "repo": "trailofbits/skills",
+        "rule": "supply-chain-risk-auditor: inventory + risk"
+      }
+    },
+    {
+      "id": "SK-TB-02",
+      "name": "Pola referensi: version-matched advisories untuk dependensi langsung + lockfile ",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "trailofbits-skills",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "trailofbits/skills",
+        "rule": "supply-chain-risk-auditor: advisories + abandonment"
+      }
+    },
+    {
+      "id": "SK-TB-03",
+      "name": "CC BY-SA 4.0: atribusi wajib; ADES tidak menyalin verbatim (orchestration.md §1.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "trailofbits-skills",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "trailofbits/skills",
+        "rule": "CC BY-SA 4.0 (kebijakan tercatat)"
+      }
+    },
+    {
+      "id": "SK-TB-04",
+      "name": "Hanya inventaris + risiko supply-chain (reference-only); bukan audit keamanan pe",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "trailofbits-skills",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "trailofbits/skills",
+        "rule": "audit Fase 15 §C4 (scope)"
+      }
+    },
+    {
+      "id": "SK-UX-01",
+      "name": "Kontras teks normal >=4.5:1, teks besar 3:1; pasangan dark-mode diuji terpisah, ",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X01) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 color-contrast"
+      }
+    },
+    {
+      "id": "SK-UX-02",
+      "name": "Pasangan warna yang dipakai lolos ambang aksesibel.",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X02) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §6 color-accessible-pairs"
+      }
+    },
+    {
+      "id": "SK-UX-03",
+      "name": "Focus ring 2-4px terlihat; sticky UI/overlay/banner tidak boleh menyembunyikan k",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X03) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 focus-states"
+      }
+    },
+    {
+      "id": "SK-UX-04",
+      "name": "Semua gambar punya alt bermakna.",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X04) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 alt-text"
+      }
+    },
+    {
+      "id": "SK-UX-05",
+      "name": "Kontrol tanpa teks punya nama aksesibel.",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X05) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 aria-labels"
+      }
+    },
+    {
+      "id": "SK-UX-06",
+      "name": "Skip link ke konten utama ada.",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X06) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 skip-links"
+      }
+    },
+    {
+      "id": "SK-UX-07",
+      "name": "Hierarki heading tanpa lompat.",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X07) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 heading-hierarchy"
+      }
+    },
+    {
+      "id": "SK-UX-08",
+      "name": "Target sentuh >=44x44pt (iOS) / 48x48dp (Android); web minimum 24x24 CSS px; jar",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X08) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "render",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §2 touch-target-size"
+      }
+    },
+    {
+      "id": "SK-UX-09",
+      "name": "Satu layar, satu CTA primer; aksi sekunder subordinat secara visual.",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X09) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §4 primary-action"
+      }
+    },
+    {
+      "id": "SK-UX-10",
+      "name": "Emoji sebagai ikon struktural ditolak; pakai SVG satu keluarga, satu stroke-widt",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X10) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "regex",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/pro-rules.md + quick-reference.md §4 no-emoji-icons"
+      }
+    },
+    {
+      "id": "SK-UX-11",
+      "name": "Angka tabular (font-variant-numeric: tabular-nums) di kolom angka.",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X11) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §4 number-tabular"
+      }
+    },
+    {
+      "id": "SK-UX-12",
+      "name": "Panjang baris maks 75 karakter (kontrak spacing.maxLineLengthChars).",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X12) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §5 line-length"
+      }
+    },
+    {
+      "id": "SK-UX-13",
+      "name": "Meta viewport benar; zoom tidak dimatikan.",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X13) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §5 viewport-meta"
+      }
+    },
+    {
+      "id": "SK-UX-14",
+      "name": "Tanpa horizontal scroll di 390px. Diukur render.",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X14) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "render",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §5 horizontal-scroll"
+      }
+    },
+    {
+      "id": "SK-UX-15",
+      "name": "Gambar punya width+height eksplisit (mencegah CLS).",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X18) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §3 image-dimension"
+      }
+    },
+    {
+      "id": "SK-UX-16",
+      "name": "Menghormati prefers-reduced-motion.",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X19) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §7 reduced-motion"
+      }
+    },
+    {
+      "id": "SK-UX-17",
+      "name": "Spasi kelipatan skala 4px; hal yang sama ukurannya sama.",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X21) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §5 spacing-scale"
+      }
+    },
+    {
+      "id": "SK-UX-18",
+      "name": "Satu durasi/easing untuk semua transisi ditolak; exit sekitar 60-70% durasi ente",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X30) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §7 duration-timing"
+      }
+    },
+    {
+      "id": "SK-UX-19",
+      "name": "Label terlihat (bukan placeholder saja); error spesifik di bawah field + aria-de",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X23/X24) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §8 form"
+      }
+    },
+    {
+      "id": "SK-UX-20",
+      "name": "Pencarian 0 hasil setelah 1x retry dengan query lebih sempit = nyatakan tidak ad",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "SKILL.md Query Contract"
+      }
+    },
+    {
+      "id": "SK-UX-21",
+      "name": "Warna bukan satu-satunya pembawa makna; tambah ikon/teks; chart: pola/tekstur + ",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X20) — vonis di qa/ux-rules.json",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "static",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "references/quick-reference.md §1 color-not-only"
+      }
+    },
+    {
+      "id": "SK-UX-22",
+      "name": "Kepadatan tinggi / query internal-tool memilih app-shell dan menyingkirkan style",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "ui-ux-pro-max-skill",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "rule": "SKILL.md §2c density dial"
+      }
+    },
+    {
+      "id": "SK-UNSL-01",
+      "name": "Grid 4px; padding panel kompak ~16, kartu 20-24, tepi halaman 24-32; baris nav 3",
+      "status": "delegated",
+      "detail": "dijalankan qa-unslop.mjs (U1) — vonis di qa/unslop.json",
+      "slug": "unslop",
+      "checkKind": "static",
+      "checker": "qa-unslop.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §1 grid & spacing"
+      }
+    },
+    {
+      "id": "SK-UNSL-02",
+      "name": "Satu ramp netral; 3 peran teks saja; 1 aksen kontras >=4.5:1; border hairline = ",
+      "status": "delegated",
+      "detail": "dijalankan qa-unslop.mjs (U2) — vonis di qa/unslop.json",
+      "slug": "unslop",
+      "checkKind": "static",
+      "checker": "qa-unslop.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §2 color"
+      }
+    },
+    {
+      "id": "SK-UNSL-03",
+      "name": "1 keluarga UI + maks 1 partner; bobot 400/500 (600 sesekali); tanpa 700-900 pada",
+      "status": "delegated",
+      "detail": "dijalankan qa-unslop.mjs (U3) — vonis di qa/unslop.json",
+      "slug": "unslop",
+      "checkKind": "static",
+      "checker": "qa-unslop.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §5 typography"
+      }
+    },
+    {
+      "id": "SK-UNSL-04",
+      "name": "Radius bersarang (inner = outer - padding, min 4); kontrol 8-10, kartu 12-16, pa",
+      "status": "delegated",
+      "detail": "dijalankan qa-unslop.mjs (U4) — vonis di qa/unslop.json",
+      "slug": "unslop",
+      "checkKind": "static",
+      "checker": "qa-unslop.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §7 detail"
+      }
+    },
+    {
+      "id": "SK-UNSL-05",
+      "name": "Satu easing cubic-bezier(0.22, 1, 0.36, 1); durasi hover 120-180ms, menu 160-220",
+      "status": "delegated",
+      "detail": "dijalankan qa-unslop.mjs (U5) — vonis di qa/unslop.json",
+      "slug": "unslop",
+      "checkKind": "static",
+      "checker": "qa-unslop.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §9 motion"
+      }
+    },
+    {
+      "id": "SK-UNSL-06",
+      "name": "Hero terkuat = scene edge-to-edge + headline di ruang kosong + product view naik",
+      "status": "delegated",
+      "detail": "dijalankan qa-unslop.mjs (U6) — vonis di qa/unslop.json",
+      "slug": "unslop",
+      "checkKind": "static",
+      "checker": "qa-unslop.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §6 layout"
+      }
+    },
+    {
+      "id": "SK-UNSL-07",
+      "name": "Kedalaman maks 3 lapis; depth dari step permukaan + hairline 6-10%, bukan glow/b",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "unslop",
+      "checkKind": "manual",
+      "checker": "qa-unslop.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §7 depth"
+      }
+    },
+    {
+      "id": "SK-UNSL-08",
+      "name": "Direction 5 baris (Product, Character, World, Moments, Signature) ditunjukkan ke",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "unslop",
+      "checkKind": "manual",
+      "checker": "qa-unslop.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md Direction + Checklist"
+      }
+    },
+    {
+      "id": "SK-UNSL-09",
+      "name": "Mode kerja dari audit: banyak tanda di >=3 kelompok = full 9 pass; sedikit tanda",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "unslop",
+      "checkKind": "manual",
+      "checker": "qa-unslop.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md Run it"
+      }
+    },
+    {
+      "id": "SK-UNSL-10",
+      "name": "unslop: tanpa kata hype",
+      "status": "pass",
+      "detail": "tanpa supercharge/seamless/unlock/magic/revolutionize/game-changing",
+      "slug": "unslop",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §4 copy + references/signs.md"
+      }
+    },
+    {
+      "id": "SK-UNSL-11",
+      "name": "unslop: tanpa sapaan + tanpa seru di UI",
+      "status": "pass",
+      "detail": "tanpa sapaan; catatan: sub-cek \"perubahan selalu berbanding (+12% vs last month)\" tidak dijalankan statis",
+      "slug": "unslop",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §4 copy + references/signs.md"
+      }
+    },
+    {
+      "id": "SK-UNSL-12",
+      "name": "unslop: spasi kelipatan skala 4px",
+      "status": "pass",
+      "detail": "tanpa nilai spasi arbitrer / bukan kelipatan 4px",
+      "slug": "unslop",
+      "checkKind": "regex",
+      "checker": "qa-skill-rules.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §1 spacing + references/signs.md"
+      }
+    },
+    {
+      "id": "SK-UNSL-13",
+      "name": "Emoji sebagai ikon/dekorasi/label menjadi ikon garis satu set (16/18px, stroke 1",
+      "status": "delegated",
+      "detail": "dijalankan qa-ux-rules.mjs (X10) — vonis di qa/ux-rules.json",
+      "slug": "unslop",
+      "checkKind": "regex",
+      "checker": "qa-ux-rules.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §3 icons + references/signs.md"
+      }
+    },
+    {
+      "id": "SK-UNSL-14",
+      "name": "Satu elemen terang per layar; chrome diam; kekayaan masuk ke konten, bukan ke ch",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "unslop",
+      "checkKind": "manual",
+      "checker": "qa-unslop.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md What good looks like"
+      }
+    },
+    {
+      "id": "SK-UNSL-15",
+      "name": "Tanpa gradient text di heading/angka/logo; tanpa glow berwarna / blob radial / g",
+      "status": "delegated",
+      "detail": "dijalankan qa-unslop.mjs (U2) — vonis di qa/unslop.json",
+      "slug": "unslop",
+      "checkKind": "static",
+      "checker": "qa-unslop.mjs",
+      "source": {
+        "repo": "heydamir/unslop",
+        "rule": "SKILL.md §2 + references/signs.md Surfaces"
+      }
+    },
+    {
+      "id": "SK-WDG-01",
+      "name": "Tombol hanya-ikon wajib punya aria-label.",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (A11Y-01) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Accessibility"
+      }
+    },
+    {
+      "id": "SK-WDG-02",
+      "name": "Elemen interaktif berupa div/span dengan click handler = FAIL; ganti button (aks",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (A11Y-04) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Accessibility + Anti-patterns"
+      }
+    },
+    {
+      "id": "SK-WDG-03",
+      "name": "Tanpa outline: none / outline-none tanpa pengganti focus-visible; pakai :focus-v",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (FOCUS-01) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Focus States"
+      }
+    },
+    {
+      "id": "SK-WDG-04",
+      "name": "Form control wajib label/aria-label + autocomplete + name bermakna; error inline",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (FORM-01) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Forms"
+      }
+    },
+    {
+      "id": "SK-WDG-05",
+      "name": "Tanpa transition: all — daftarkan properti secara eksplisit.",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (ANIM-02) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Animation + Anti-patterns"
+      }
+    },
+    {
+      "id": "SK-WDG-06",
+      "name": "Animasi/motion menghormati prefers-reduced-motion; hanya transform/opacity; auto",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (ANIM-01) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Animation"
+      }
+    },
+    {
+      "id": "SK-WDG-07",
+      "name": "img wajib width+height eksplisit (CLS); below-fold loading=lazy; above-fold krit",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (IMG-01) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Images"
+      }
+    },
+    {
+      "id": "SK-WDG-08",
+      "name": "List >50 item dirender sekaligus = FAIL; virtualisasi atau content-visibility: a",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (PERF-01) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Performance"
+      }
+    },
+    {
+      "id": "SK-WDG-09",
+      "name": "Pakai elipsis ... (U+2026) bukan ..., curly quotes bukan straight quotes; loadin",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (TYPO-01) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "regex",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Typography"
+      }
+    },
+    {
+      "id": "SK-WDG-10",
+      "name": "Container teks menangani konten panjang (truncate / line-clamp-* / break-words);",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (CONTENT-01) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Content Handling"
+      }
+    },
+    {
+      "id": "SK-WDG-11",
+      "name": "Layout full-bleed wajib env(safe-area-inset-*) untuk notch; flex/grid, bukan pen",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (SAFE-01) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Safe Areas & Layout"
+      }
+    },
+    {
+      "id": "SK-WDG-12",
+      "name": "Tema gelap wajib color-scheme: dark di html dan meta theme-color yang cocok deng",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (DARK-01) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Dark Mode & Theming"
+      }
+    },
+    {
+      "id": "SK-WDG-13",
+      "name": "Tanggal/angka/currency pakai Intl.DateTimeFormat / Intl.NumberFormat, bukan form",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "web-design-guidelines",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Locale & i18n"
+      }
+    },
+    {
+      "id": "SK-WDG-14",
+      "name": "Active voice; Title Case untuk heading/button (Chicago style); numeral untuk cou",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "web-design-guidelines",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Content & Copy"
+      }
+    },
+    {
+      "id": "SK-WDG-15",
+      "name": "Anti-pattern keras (langsung FAIL): user-scalable=no / maximum-scale=1; onPaste+",
+      "status": "delegated",
+      "detail": "dijalankan qa-wdg.mjs (AP-01) — vonis di qa/wdg.json",
+      "slug": "web-design-guidelines",
+      "checkKind": "static",
+      "checker": "qa-wdg.mjs",
+      "source": {
+        "repo": "vercel-labs/agent-skills",
+        "rule": "references/command.md Anti-patterns"
+      }
+    },
+    {
+      "id": "SK-WT-01",
+      "name": "Reconnaissance-then-action: kenali dulu, baru bertindak.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "webapp-testing",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md reconnaissance-then-action"
+      }
+    },
+    {
+      "id": "SK-WT-02",
+      "name": "Wajib tunggu networkidle sebelum inspect DOM.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "webapp-testing",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md networkidle"
+      }
+    },
+    {
+      "id": "SK-WT-03",
+      "name": "Jalur cepat HTML statis bila render tidak dibutuhkan.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "webapp-testing",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md static fast path"
+      }
+    },
+    {
+      "id": "SK-WT-04",
+      "name": "Helper server sebagai black box.",
+      "status": "manual",
+      "detail": "aturan manual — vonis butuh penilai, bukan vonis mesin",
+      "slug": "webapp-testing",
+      "checkKind": "manual",
+      "checker": null,
+      "source": {
+        "repo": "anthropics/skills",
+        "rule": "SKILL.md helper server black box"
+      }
+    }
+  ]
+}

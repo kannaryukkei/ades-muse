@@ -7,7 +7,7 @@
     "commit": "04977e15",
     "license": "MIT"
   },
-  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
+  "site": "examples/ades-landing-page",
   "verdict": "FIX",
   "floor": {
     "fail": 2,
@@ -60,7 +60,7 @@
         },
         {
           "words": 64,
-          "height": 688.5625,
+          "height": 720.5625,
           "perWindow": 64,
           "padTop": 120
         },
@@ -119,7 +119,7 @@
       "accentCount": 3,
       "accentPct": 3.072853747709298,
       "medianH2": 40,
-      "photoFracBelowHero": 0.046024615829850256,
+      "photoFracBelowHero": 0.04585631646902805,
       "overflowX": false
     },
     "viewport1280x800": {
@@ -160,7 +160,7 @@
       "detail": "html/body overflow-x: clip, tanpa 100vw"
     },
     {
-      "id": "F17",
+      "id": "F05x",
       "name": "Floor 5: shrinkable image grids + display-head wrap",
       "status": "pass",
       "detail": "grid gambar bisa menyusut (minmax(0,1fr) atau min-width:0 item); display head overflow-wrap:break-word + min-width:0"
@@ -223,7 +223,7 @@
       "id": "F14",
       "name": "First CSS line is the stamp",
       "status": "pass",
-      "detail": "stamp: /* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v13, Visual Contract v2."
+      "detail": "stamp: /* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v14, Visual Contract v2."
     },
     {
       "id": "F15",
