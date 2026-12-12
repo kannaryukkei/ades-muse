@@ -1,0 +1,203 @@
+{
+  "tool": "qa-commercial.mjs",
+  "schemaVersion": "2.7",
+  "ctaSource": "hero.primaryCTA.label",
+  "rendered": true,
+  "renderError": null,
+  "checks": [
+    {
+      "name": "hero evidence text appears in the rendered hero",
+      "ok": true,
+      "detail": "\"Rp35.000 mulai · Regular Cut 45 menit · 3 barber · booking via WhatsApp\""
+    },
+    {
+      "name": "primary CTA text appears in the rendered hero",
+      "ok": true,
+      "detail": "\"Booking via WhatsApp\" (from hero.primaryCTA.label)"
+    },
+    {
+      "name": "hero contains a visual (img / svg / picture / figure / video)",
+      "ok": true,
+      "detail": "visual present in hero"
+    },
+    {
+      "name": "hero renders the declared hero asset (hero.jpg)",
+      "ok": true,
+      "detail": "hero img src ends with \"hero.jpg\""
+    }
+  ],
+  "passed": 4,
+  "total": 4,
+  "v23": {
+    "active": true,
+    "reason": "v2.4 gates active (v2.5 gates active (v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE) — v2.4 gates run as part of v2.5) — v2.3 gates run as part of v2.4",
+    "checks": []
+  },
+  "v24": {
+    "active": true,
+    "reason": "v2.5 gates active (v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE) — v2.4 gates run as part of v2.5",
+    "checks": [
+      {
+        "id": 16,
+        "name": "photo-type/dominance (diagnostic)",
+        "status": "info",
+        "detail": "photoType humanMoment (human-attested); photo area 0.24 of the hero"
+      }
+    ],
+    "measurements": {
+      "loudElements": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Potong rapi.\n        Tanpa ant",
+          "fontSizePx": 84,
+          "fontWeight": 900,
+          "bgSaturation": 0,
+          "bgLightness": 0,
+          "areaFrac": 0.143,
+          "ancestorLoud": false
+        }
+      ],
+      "perceivedHeroElements1440": 17,
+      "perceivedHeroElements390": 17,
+      "signalElements": [
+        {
+          "tag": "a",
+          "cls": "cta",
+          "text": "Booking via WhatsApp",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "a",
+          "cls": "cta",
+          "text": "Booking via WhatsApp",
+          "via": "bg",
+          "inHero": true,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "div",
+          "cls": "marquee",
+          "text": "Regular Cut · Rp55.000Premium ",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "span",
+          "cls": "note",
+          "text": "Paling Laris",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "strong",
+          "cls": "",
+          "text": "Rp55.000",
+          "via": "fg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "i",
+          "cls": "",
+          "text": "",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "span",
+          "cls": "process-fill",
+          "text": "",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "a",
+          "cls": "cta",
+          "text": "Booking Sekarang",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        }
+      ],
+      "signalHex": "#E8A33D",
+      "signalCap": 6,
+      "photoAreaFrac": 0.24,
+      "photoType": "humanMoment"
+    }
+  },
+  "v25": {
+    "active": true,
+    "reason": "v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE",
+    "checks": [
+      {
+        "id": 17,
+        "name": "scrub actually scrubs: a scrubbed element moves between two scroll positions",
+        "status": "not_applicable",
+        "detail": "no scrub pattern selected in Visual Contract v2.7"
+      },
+      {
+        "id": 18,
+        "name": "pin actually pins: a pinned element holds its viewport position across its pin range",
+        "status": "not_applicable",
+        "detail": "no pin pattern selected in Visual Contract v2.7"
+      }
+    ],
+    "measurements": {
+      "scrub": {
+        "patternDeclared": false,
+        "present": false,
+        "before": null,
+        "after": null,
+        "changed": false
+      },
+      "pin": {
+        "patternDeclared": false,
+        "present": false,
+        "samples": [],
+        "held": false
+      },
+      "budget": {
+        "pinned": 0,
+        "webgl": 0,
+        "horizontal": 0,
+        "caps": {
+          "maxPinnedSections": 0,
+          "maxWebGL": 0,
+          "maxHorizontalSections": 0
+        }
+      },
+      "maxScroll": 9461,
+      "scrollError": null
+    }
+  },
+  "v26": {
+    "active": true,
+    "reason": "v2.7 continuity gate applies only when a pin is selected",
+    "checks": [
+      {
+        "id": 20,
+        "name": "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit",
+        "status": "not_applicable",
+        "detail": "no pin selected in Visual Contract v2.7; there is no pin continuity behavior to measure"
+      }
+    ],
+    "measurements": {
+      "pins": []
+    }
+  }
+}
