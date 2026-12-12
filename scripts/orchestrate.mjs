@@ -13,7 +13,10 @@
  *      D3 impeccable → D3 impeccable-binary (Fase 19: real engine
  *      binary; NOT_VERIFIED fails the run + escalates, never a
  *      silent pass) → D4 unslop → D2 ux-rules → D1 anti-default →
- *      D5 wdg → D6 motion → rendered qa-site → commercial QA.
+ *      D5 wdg → D6 motion → S8 trade-dress + fidelity (Fase 23 K15:
+ *      NOT_APPLICABLE when the run declares no reference / no
+ *      fidelity config — recorded, not escalated) → rendered qa-site
+ *      → commercial QA.
  *
  * Rules (orchestration.md §3):
  * - A stage that cannot run (missing script, crash) is NOT_VERIFIED
