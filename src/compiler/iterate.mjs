@@ -18,27 +18,28 @@ import { scaffoldFor } from './compile.mjs';
 export const SCAFFOLDS = ['monument', 'proof-first', 'narrative'];
 
 /**
- * Section order per scaffold, by section name (Pilot 1's 12 sections).
+ * Section order per scaffold, by section name (Pilot 1's 14 sections
+ * since Fase 13: Testimoni + Studi Kasus joined the page).
  * Hero stays first and Footer stays last in every scaffold; the
  * closing CTA band stays the last content section (L1). Orders are
  * written to satisfy the hard constraints in isOrderSafe() below:
  * no adjacent duplicate layoutPattern, jolt section ("Contoh Nyata")
- * inside the middle third (indices 4..7 of 12).
+ * inside the middle third (indices 4..9 of 14).
  */
 export const SCAFFOLD_ORDERS = {
-  // v6 order, unchanged: hero → proof → why → process → wall → price →
-  // 3D → gallery → FAQ → hours → CTA → footer.
-  monument: ['Hero', 'Bukti Angka', 'Kenapa ADES', 'Cara Kerja', 'Dibangun Dengan',
-    'Layanan & Harga', 'Adegan 3D', 'Contoh Nyata', 'FAQ', 'Jam & Lokasi', 'Siap Pesan?', 'Footer'],
+  // v6 order + Fase 13 trust cluster: hero → proof → why → voices →
+  // process → cases → wall → price → 3D → gallery → FAQ → hours → CTA → footer.
+  monument: ['Hero', 'Bukti Angka', 'Kenapa ADES', 'Testimoni', 'Cara Kerja', 'Studi Kasus',
+    'Dibangun Dengan', 'Layanan & Harga', 'Adegan 3D', 'Contoh Nyata', 'FAQ', 'Jam & Lokasi', 'Siap Pesan?', 'Footer'],
   // Proof is the shape: compact hero, proof strip dominant, price pulled
   // up one slot (behind the process section, so no two card-grids touch).
-  'proof-first': ['Hero', 'Bukti Angka', 'Kenapa ADES', 'Cara Kerja', 'Layanan & Harga',
-    'Dibangun Dengan', 'Adegan 3D', 'Contoh Nyata', 'FAQ', 'Jam & Lokasi', 'Siap Pesan?', 'Footer'],
+  'proof-first': ['Hero', 'Bukti Angka', 'Kenapa ADES', 'Testimoni', 'Cara Kerja', 'Layanan & Harga',
+    'Studi Kasus', 'Dibangun Dengan', 'Adegan 3D', 'Contoh Nyata', 'FAQ', 'Jam & Lokasi', 'Siap Pesan?', 'Footer'],
   // Story first: process moves to position 2, proof is demoted to 4
   // (M1 warns — honestly: narrative trades early proof for story),
-  // gallery stays the middle-third jolt at index 7.
-  narrative: ['Hero', 'Cara Kerja', 'Kenapa ADES', 'Bukti Angka', 'Dibangun Dengan',
-    'Layanan & Harga', 'Adegan 3D', 'Contoh Nyata', 'FAQ', 'Jam & Lokasi', 'Siap Pesan?', 'Footer'],
+  // gallery stays the middle-third jolt at index 9.
+  narrative: ['Hero', 'Cara Kerja', 'Kenapa ADES', 'Testimoni', 'Bukti Angka', 'Studi Kasus',
+    'Dibangun Dengan', 'Layanan & Harga', 'Adegan 3D', 'Contoh Nyata', 'FAQ', 'Jam & Lokasi', 'Siap Pesan?', 'Footer'],
 };
 
 /** Jolt section name (rhythm.jolt.section) — must stay mid-page. */
