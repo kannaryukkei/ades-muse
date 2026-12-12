@@ -5,6 +5,12 @@
  *   ades build <contract.json> [--content <content.json>] -o <dir> [--validate] [--assets-manifest <json>]
  *   ades validate <contract.json> [--assets-manifest <json>]
  *   ades brief <brief.json> -o <dir>
+ *   ades iterate <contract.json> --content <content.json> --step --out <dir> [--report-dir <dir>] [--iteration <n>] [--label <name>]
+ *     (Fase 12 bertahap, koreksi arah 12 Des 2026: ANALYZE saja — render +
+ *     kritik + laporan iterasi + rencana; BERHENTI di titik ACC, tanpa
+ *     eksekusi. Lihat docs/loop-iteration.md.)
+ *   ades iterate --execute <plan.json> --acc --content <content.json> --out <dir>
+ *     (Eksekusi rencana yang sudah di-ACC. Tanpa --acc, MENOLAK jalan.)
  *
  * --validate means: the contract must pass BOTH the structural check
  * (src/compiler/validate-contract.mjs) AND the repo validator
@@ -50,10 +56,25 @@ Usage:
   ades build <contract.json> [--content <content.json>] -o <dir> [--validate] [--assets-manifest <json>]
   ades validate <contract.json> [--assets-manifest <json>]
   ades brief <brief.json> -o <dir>
+  ades iterate <contract.json> --content <content.json> --step --out <dir> [--report-dir <dir>] [--iteration <n>] [--label <name>]
+  ades iterate --execute <plan.json> --acc --content <content.json> --out <dir>
+  ades iterate <contract.json> --content <content.json> --explore --max-iterations <n> --out <dir> [--deploy-dir <dir>] [--label <name>]
 
 --validate  refuse to generate unless the contract passes the structural check
             AND the repo validator (scripts/qa-creative-contract-v2.7.mjs).
             Without it, build still generates but prints all warnings.
+iterate     Fase 12 bertahap (koreksi arah 12 Des 2026): --step MENGANALISIS
+            saja — render + kritik + tulis laporan iterasi
+            (iterations/iter-N-report.md + iter-N-plan.json) lalu BERHENTI
+            di titik ACC; --execute HANYA jalan dengan --acc eksplisit.
+            Tanpa ACC, loop tidak jalan sendiri ke iterasi berikutnya.
+            A variant that fails a gate is rejected, never repaired by
+            loosening the gate. Mode eksplorasi (--explore, 12 Des 2026):
+            iterasi berulang TANPA ACC per iterasi untuk fase membangun
+            pengalaman — berbatas wajib --max-iterations (1-5), hanya
+            scaffold yang belum dicoba, berhenti setelah iterasi regresi,
+            tiap iterasi di-deploy ke --deploy-dir agar terlihat live.
+            See docs/loop-iteration.md.
 The compiler never invents copy: missing copy renders as a visible TODO
 placeholder. The output is a scaffold starter, not a verified site — run
 qa-site / qa-commercial on it, and a stranger test, before calling it done.`;
@@ -75,9 +96,21 @@ function parseArgs(argv) {
   const flags = {};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '-o' || a === '--output') flags.output = argv[++i];
+    if (a === '-o' || a === '--output' || a === '--out') flags.output = argv[++i];
     else if (a === '--content') flags.content = argv[++i];
     else if (a === '--assets-manifest') flags.assetsManifest = argv[++i];
+    else if (a === '--rounds') flags.rounds = argv[++i];
+    else if (a === '--candidates') flags.candidates = argv[++i];
+    else if (a === '--final-out') flags['final-out'] = argv[++i];
+    else if (a === '--step') flags.step = true;
+    else if (a === '--execute') flags.execute = argv[++i];
+    else if (a === '--acc') flags.acc = true;
+    else if (a === '--explore') flags.explore = true;
+    else if (a === '--max-iterations') flags['max-iterations'] = argv[++i];
+    else if (a === '--deploy-dir') flags['deploy-dir'] = argv[++i];
+    else if (a === '--report-dir') flags['report-dir'] = argv[++i];
+    else if (a === '--iteration') flags.iteration = argv[++i];
+    else if (a === '--label') flags.label = argv[++i];
     else if (a === '--validate') flags.validate = true;
     else if (a === '--help' || a === '-h') flags.help = true;
     else if (a.startsWith('--')) flags[a.slice(2)] = true;
@@ -234,6 +267,60 @@ function cmdBuild(positional, flags) {
   }
 }
 
+function cmdIterate(positional, flags) {
+  // Koreksi arah 12 Des 2026: mode sekali-jalan N ronde DIHAPUS.
+  // --rounds/--candidates/--final-out ditolak dengan pesan yang
+  // mengarahkan ke mode bertahap; --step (analisis) dan --execute
+  // (dengan --acc) adalah jalan utama. Pengecualian berbatas:
+  // --explore (mode eksplorasi, 12 Des 2026) — iterasi berulang
+  // tanpa ACC, tapi wajib --max-iterations dan berhenti pada
+  // kondisi yang dideklarasikan di docs/loop-iteration.md §2.2.
+  if (flags.rounds !== undefined || flags.candidates !== undefined || flags['final-out'] !== undefined) {
+    console.error('ades iterate: mode sekali-jalan N ronde (--rounds/--candidates) DIHAPUS oleh koreksi arah 12 Des 2026.');
+    console.error('Gunakan mode bertahap: `ades iterate <kontrak> --content <content> --step --out <dir>` (analisis, berhenti di ACC),');
+    console.error('lalu `ades iterate --execute <plan.json> --acc --content <content> --out <dir>` (eksekusi). Lihat docs/loop-iteration.md.');
+    process.exit(1);
+  }
+  const script = findUp(dirname(resolve(positional[0] ?? '.')), 'scripts/iterate-loop.mjs')
+    ?? join(REPO_ROOT_HINT, 'scripts', 'iterate-loop.mjs');
+  if (!existsSync(script)) {
+    console.error('ades iterate: scripts/iterate-loop.mjs not found — cannot run the loop.');
+    process.exit(1);
+  }
+  const args = [script];
+  if (flags.execute) {
+    if (!flags.acc) {
+      console.error('ades iterate: TANPA --acc, loop TIDAK jalan. Beri persetujuan eksplisit: --execute <plan.json> --acc');
+      process.exit(1);
+    }
+    if (!flags.content || !flags.output) { console.error(usage()); process.exit(1); }
+    args.push('--execute', flags.execute, '--acc', '--content', flags.content, '--out', flags.output);
+  } else if (flags.explore) {
+    if (flags.step) {
+      console.error('ades iterate: --explore tidak bisa digabung dengan --step. Pilih satu: explore (tanpa ACC, berbatas) atau step (berhenti di ACC).');
+      process.exit(1);
+    }
+    const contractPath = positional[0];
+    if (!contractPath || !flags.content || !flags.output || flags['max-iterations'] === undefined) { console.error(usage()); process.exit(1); }
+    args.push(contractPath, '--content', flags.content, '--explore', '--max-iterations', String(flags['max-iterations']), '--out', flags.output);
+    if (flags['deploy-dir']) args.push('--deploy-dir', flags['deploy-dir']);
+    if (flags['report-dir']) args.push('--report-dir', flags['report-dir']);
+    if (flags.label) args.push('--label', flags.label);
+  } else if (flags.step) {
+    const contractPath = positional[0];
+    if (!contractPath || !flags.content || !flags.output) { console.error(usage()); process.exit(1); }
+    args.push(contractPath, '--content', flags.content, '--step', '--out', flags.output);
+    if (flags['report-dir']) args.push('--report-dir', flags['report-dir']);
+    if (flags.iteration) args.push('--iteration', String(flags.iteration));
+    if (flags.label) args.push('--label', flags.label);
+  } else {
+    console.error(usage());
+    process.exit(1);
+  }
+  const res = spawnSync(process.execPath, args, { encoding: 'utf8', stdio: 'inherit' });
+  process.exit(res.status ?? 1);
+}
+
 function main() {
   const { positional, flags } = parseArgs(process.argv.slice(2));
   if (flags.help || positional.length === 0) { console.log(usage()); process.exit(flags.help ? 0 : 1); }
@@ -241,6 +328,7 @@ function main() {
   if (cmd === 'build') cmdBuild(rest, flags);
   else if (cmd === 'validate') cmdValidate(rest, flags);
   else if (cmd === 'brief') cmdBrief(rest, flags);
+  else if (cmd === 'iterate') cmdIterate(rest, flags);
   else { console.error(`ades: unknown command "${cmd}"\n${usage()}`); process.exit(1); }
 }
 
