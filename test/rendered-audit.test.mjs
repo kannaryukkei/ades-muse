@@ -19,14 +19,20 @@
 //                    the flag, mobile nav recorded NOT_APPLICABLE.
 //   broken         — one defect of each gate kind: a 14px body paragraph,
 //                    a second H1, overflow that appears only at 640px,
-//                    a broken Escape handler, and a low-contrast
-//                    paragraph (#8a8a8a on paper).
-//   new-gates-only — only the three defects the flag adds (second H1,
-//                    14px body, broken Escape): exits 0 WITHOUT the
-//                    flag and 1 WITH it.
-//   tiny           — a minimal page with ~8 contrast samples: fails WITH
-//                    the flag ONLY on the >= 20 samples floor, and
-//                    exits 0 without it.
+//                    and a low-contrast paragraph (#8a8a8a on paper).
+//                    (Its Escape handler is broken too, but Fase 14 Q29
+//                    accepts ANY keyboard-usable close pattern — the
+//                    toggle closes the menu by keyboard — so the mobile
+//                    nav passes; see the test.)
+//   new-gates-only — only the defects the flag adds (second H1, 14px
+//                    body, broken Escape): exits 0 WITHOUT the flag and
+//                    1 WITH it, failing only on the H1 + type-floor
+//                    gates — the broken Escape is no longer a failure
+//                    (Q29: the toggle closes the menu by keyboard).
+//   tiny           — a minimal page with ~8 contrast samples: PASSES
+//                    WITH the flag too since Fase 14 (Q12, the >= 20
+//                    samples floor, is DELETED); the sample count stays
+//                    in the report as a diagnostic. Exits 0 without it.
 //
 // Each fixture is COPIED into a temp dir before each run (fs.mkdtemp) —
 // qa output is never written into the repo fixture.
@@ -107,7 +113,7 @@ test('broken fixture fails with --rendered-audit, one finding of each gate kind'
   assert.equal(run.status, 1, run.stdout + run.stderr);
   const report = readQaJson(dir);
   const messages = report.findings.map((f) => `${f.severity} ${f.area}: ${f.message}`);
-  // Second H1 at every width.
+  // Second H1 at every width (Q08 gates on VISIBLE H1s — both are visible).
   assert.ok(messages.some((m) => m.includes('exactly one H1 required at 320px — found 2')), messages.join('\n'));
   // 14px body paragraph at every width.
   assert.ok(messages.some((m) => m.includes('BODY text 14px < 15px floor')), messages.join('\n'));
@@ -115,14 +121,26 @@ test('broken fixture fails with --rendered-audit, one finding of each gate kind'
   const overflow = messages.filter((m) => m.includes('horizontal overflow'));
   assert.equal(overflow.length, 1, overflow.join('\n'));
   assert.ok(overflow[0].includes('640px'), overflow.join('\n'));
-  // Broken Escape handler.
-  assert.ok(messages.some((m) => m.includes('mobile nav at 390px: Escape')), messages.join('\n'));
   // Low-contrast paragraph (#8a8a8a on paper) at every width.
   assert.ok(messages.some((m) => m.includes('320px contrast')), messages.join('\n'));
-  // The mobile-nav close-by-link step still passes: the menu opens and
-  // the link closes it — only Escape is broken.
+  // Fase 14 (QA_MAP §4, Q29): the mobile nav is judged by keyboard
+  // usability, not one choreography. This fixture's Escape handler is
+  // broken, but the toggle closes the menu by keyboard, so all three
+  // steps pass — "keyboard open / reach / close" — and there is no
+  // mobile-nav finding. (The old "Escape" finding and the "close by
+  // link" step no longer exist.)
   const navSteps = report.renderedAudit.mobileNav.steps;
-  assert.equal(navSteps.find((s) => s.step.startsWith('close by link')).pass, true);
+  assert.equal(report.renderedAudit.mobileNav.pass, true);
+  assert.deepEqual(
+    navSteps.map((s) => s.step),
+    [
+      'keyboard open: focusing the toggle and pressing Enter opens the menu',
+      'keyboard reach: Tab reaches a link inside the open menu',
+      'keyboard close: Escape or the toggle closes the menu by keyboard',
+    ],
+  );
+  assert.ok(navSteps.every((s) => s.pass), JSON.stringify(navSteps, null, 2));
+  assert.equal(messages.filter((m) => m.includes('mobile nav')).length, 0, messages.join('\n'));
 });
 
 // ---------------------------------------------------------- new-gates-only
@@ -140,7 +158,11 @@ test('new-gates-only exits 0 without the flag and 1 with it, failing only on the
   const messages = report.findings.map((f) => `${f.severity} ${f.area}: ${f.message}`);
   assert.ok(messages.some((m) => m.includes('exactly one H1 required at 320px — found 2')), messages.join('\n'));
   assert.ok(messages.some((m) => m.includes('BODY text 14px < 15px floor')), messages.join('\n'));
-  assert.ok(messages.some((m) => m.includes('mobile nav at 390px: Escape')), messages.join('\n'));
+  // Fase 14 (QA_MAP §4, Q29): the broken Escape handler is no longer a
+  // failure — the toggle closes the menu by keyboard, so the menu is
+  // keyboard-usable and all three steps pass.
+  assert.equal(report.renderedAudit.mobileNav.pass, true);
+  assert.equal(messages.filter((m) => m.includes('mobile nav')).length, 0, messages.join('\n'));
   // No overflow and no contrast failure: those defects are not in this
   // fixture, so the flag adds nothing else.
   assert.equal(messages.filter((m) => m.includes('horizontal overflow')).length, 0, messages.join('\n'));
@@ -148,16 +170,21 @@ test('new-gates-only exits 0 without the flag and 1 with it, failing only on the
 });
 
 // -------------------------------------------------------------------- tiny
-test('tiny fixture fails with --rendered-audit ONLY on the >= 20 contrast-samples floor, and exits 0 without it', () => {
+// Fase 14 (QA_MAP §4, Q12): the >= 20 contrast-samples floor is DELETED
+// — a deliberately small page is not punished for having little text.
+// The tiny fixture now exits 0 WITH the flag too; the sample count
+// (~8) stays in the report as a diagnostic.
+test('tiny fixture passes with --rendered-audit (Q12 floor DELETED, QA_MAP §4) and exits 0 without it', () => {
   const flaggedDir = copyToTemp('tiny');
   const flagged = runQaSite(flaggedDir, ['--rendered-audit']);
-  assert.equal(flagged.status, 1, flagged.stdout + flagged.stderr);
+  assert.equal(flagged.status, 0, flagged.stdout + flagged.stderr);
   const report = readQaJson(flaggedDir);
-  const majors = findingsOf(report, 'rendered-audit', 'MAJOR');
-  assert.equal(majors.length, WIDTHS.length, JSON.stringify(majors, null, 2));
-  for (const f of majors) {
-    assert.match(f.message, /only \d+ measurable contrast samples — at least 20 required/);
-  }
+  assert.equal(report.renderedAudit.active, true);
+  assert.equal(report.findings.length, 0, JSON.stringify(report.findings, null, 2));
+  // The low sample count is still recorded, only as a diagnostic now.
+  assert.ok(report.renderedAudit.widths['320'].contrast.measured < 20,
+    `320px: ${report.renderedAudit.widths['320'].contrast.measured} samples — expected the old floor to still be unmet`);
+  assert.equal(report.renderedAudit.widths['320'].contrast.failures, 0);
   assert.equal(report.renderedAudit.mobileNav.applicable, false);
 
   const plainDir = copyToTemp('tiny');
