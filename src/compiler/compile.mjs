@@ -540,12 +540,31 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .figures a.pswp-link{display:block;text-decoration:none}
 .figures a.pswp-link:focus-visible{outline-offset:4px}
 
-/* testimonials (Fase 6B) */
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+/* testimonials (Fase 6B) — Fase 13: stacked editorial quotes, NOT a card
+ * grid. Three quotes in a row of cards share Kenapa's layout signature
+ * (3 children, grid) and trip the v2.3 rhythm gate; stacked full-width
+ * quotes are a genuinely different rhythm — a rhythm break, as the
+ * Fase 11 learning (testimonial-rhythm-break) intends. */
+.quotes{display:flex;flex-direction:column;gap:24px}
 .quote{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px;margin:0}
-.quote blockquote{margin:0;font-size:17px;line-height:1.5}
+.quote blockquote{margin:0;font-size:20px;line-height:1.45}
 .quote figcaption{margin-top:16px;font-size:14px;color:var(--c-muted)}
 .quote figcaption b{color:var(--c-text)}
+.quote .outcome{display:block;margin-top:8px;font-weight:700;color:var(--c-text)}
+
+/* Fase 13: "Contoh" badges — fictional illustrations, labelled on the
+ * page. Ink text on the light field (the signal orange alone is 2.88:1
+ * on white, too low for small text), signal colour only as the border. */
+.example-badge{display:inline-block;margin-top:8px;padding:2px 10px;border:1.5px solid var(--c-signal);border-radius:999px;color:var(--c-text);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.example-note{margin-top:12px;font-size:14px;color:var(--c-muted)}
+
+/* case studies (Fase 13) */
+.case-studies .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.case{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px}
+.case h3{font-size:19px;font-weight:800}
+.case-kind{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);margin-top:6px}
+.case p{margin-top:10px;font-size:16px;line-height:1.5}
+.case-result{font-size:20px;font-weight:900}
 
 /* cta band (Fase 6B) */
 .cta-band{background:var(--c-dark);color:var(--c-on-dark);text-align:center}
@@ -1725,7 +1744,7 @@ ${cardsHtml}
           <p>${escapeHtml(p.label)}</p>
         </div>`).join('\n');
     return `  <!-- ${section.name.toUpperCase()}: proof strip -->
-  <section class="proof-strip" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+  <section class="proof-strip"${ctx.afterHero ? ' data-static-handoff' : ''} id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
 ${sectionHead(ctx, section)}
       <hr class="divider" aria-hidden="true">
@@ -1835,21 +1854,68 @@ ${stepsHtml || `        <li>${TODO(`steps for "${section.name}"`)}</li>`}
   </section>`;
 }
 
-/** Testimonials (Fase 6B): quote cards from content.testimonials. */
+/** Testimonials (Fase 6B): quote cards from content.testimonials.
+ * Fase 13: a testimonial flagged `example: true` is a fictional
+ * illustration — it renders a visible "Contoh" badge and the section
+ * carries a plain-language note. The badge is emitted by the compiler,
+ * never left to the content author: an example without a badge cannot
+ * be built. Attribution shows role + org (+ outcome) when present,
+ * falling back to the older service/area fields used by Arunika. */
 function renderTestimonials(ctx, section) {
   const { content } = ctx;
   const items = content.testimonials ?? [];
   if (items.length === 0) ctx.placeholders.push(`testimonials for "${section.name}" (not specified by contract v2.7)`);
-  const cardsHtml = items.map((t) => `        <figure class="quote${ctx.rv()}">
+  const hasExample = items.some((t) => t.example === true);
+  const cardsHtml = items.map((t) => {
+    const who = [t.role, t.org].filter(Boolean).join(', ')
+      || [t.service, t.area].filter(Boolean).join(' \u00b7 ');
+    const badge = t.example === true
+      ? ` <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span>` : '';
+    const outcome = t.outcome ? `\n          <span class="outcome">${escapeHtml(t.outcome)}</span>` : '';
+    return `        <figure class="quote${ctx.rv()}">
           <blockquote>&ldquo;${escapeHtml(t.quote)}&rdquo;</blockquote>
-          <figcaption><b>${escapeHtml(t.name)}</b> &middot; ${escapeHtml(t.service ?? '')} &middot; ${escapeHtml(t.area ?? '')}</figcaption>
-        </figure>`).join('\n');
+          <figcaption><b>${escapeHtml(t.name)}</b>${who ? ` &middot; ${escapeHtml(who)}` : ''}${badge}${outcome}</figcaption>
+        </figure>`;
+  }).join('\n');
+  const noteHtml = hasExample
+    ? `\n      <p class="example-note">Testimoni di bawah ini adalah contoh ilustrasi &mdash; bukan kata-kata klien nyata.</p>` : '';
   return `  <!-- ${section.name.toUpperCase()}: testimonials -->
   <section class="testimonials" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
-${sectionHead(ctx, section)}
+${sectionHead(ctx, section)}${noteHtml}
       <div class="quotes">
 ${cardsHtml || `        ${TODO(`testimonials for "${section.name}"`)}`}
+      </div>
+    </div>
+  </section>`;
+}
+
+/** Case studies (Fase 13): result cards from content.caseStudies.
+ * Same honesty rule as testimonials: an item flagged `example: true`
+ * renders a visible "Studi kasus contoh" badge and the section carries
+ * a plain-language note. A section with no data renders a TODO, never
+ * invented cases. */
+function renderCaseStudies(ctx, section) {
+  const { content } = ctx;
+  const items = content.caseStudies ?? [];
+  if (items.length === 0) ctx.placeholders.push(`case studies for "${section.name}" (not specified by contract v2.7)`);
+  const hasExample = items.some((c) => c.example === true);
+  const cardsHtml = items.map((c) => `        <article class="case${ctx.rv()}">
+          <h3>${escapeHtml(c.name)}</h3>
+          ${c.kind ? `<p class="case-kind">${escapeHtml(c.kind)}</p>` : ''}
+          ${c.detail ? `<p>${escapeHtml(c.detail)}</p>` : ''}
+          ${c.result ? `<p class="case-result">${escapeHtml(c.result)}</p>` : ''}
+          ${c.example === true ? `<p><span class="example-badge">Studi kasus contoh &mdash; ilustrasi, bukan klien nyata</span></p>` : ''}
+        </article>`).join('\n');
+  const noteHtml = hasExample
+    ? `\n      <p class="example-note">Studi kasus di bawah ini adalah contoh ilustrasi &mdash; bukan hasil klien nyata.</p>` : '';
+  return `  <!-- ${section.name.toUpperCase()}: case studies -->
+  <section class="case-studies" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section)}${noteHtml}
+      <hr class="divider" aria-hidden="true">
+      <div class="cases">
+${cardsHtml || `        ${TODO(`case studies for "${section.name}"`)}`}
       </div>
     </div>
   </section>`;
@@ -2643,6 +2709,18 @@ function checkTestimonialAttribution(contract, content, warnings) {
   if (t.length === 0) {
     warnings.push(`no named testimonials on this page — trust rests on internal proof only (QA numbers, live screenshots, stack wall); do not invent testimonials to fill the slot`);
   }
+  // Fase 13: fictional examples are allowed ONLY when flagged and labelled
+  // on the page (the compiler renders the "Contoh" badge). Record the fact
+  // in the build record so an example is never mistaken for a real client.
+  const examples = t.filter((x) => x.example === true);
+  if (examples.length > 0) {
+    warnings.push(`${examples.length} testimonial(s) are labelled examples (fictional illustrations, "Contoh" badge on the page) — never present them as real clients: ${examples.map((x) => x.name).join(', ')}`);
+  }
+  const cases = Array.isArray(content.caseStudies) ? content.caseStudies : [];
+  const caseExamples = cases.filter((x) => x.example === true);
+  if (caseExamples.length > 0) {
+    warnings.push(`${caseExamples.length} case studie(s) are labelled examples (fictional illustrations, "Studi kasus contoh" badge on the page) — never present them as real clients: ${caseExamples.map((x) => x.name).join(', ')}`);
+  }
 }
 
 // M4 — the page must state an explicit, operational risk reversal in
@@ -2923,8 +3001,13 @@ export function compileContract(contract, content = {}, options = {}) {
   const bodySections = [];
   const wordCounts = {};
   let footerHtml = '';
+  let prevLayout = '';
   for (const section of sections) {
     ctx.onDark = ['steps', 'timetable'].includes(section.layoutPattern);
+    // Fase 13: the section directly after the hero is the static-proof
+    // handoff (qa-commercial check 11 looks for [data-static-handoff]
+    // there when handoff.kind is static-proof).
+    ctx.afterHero = prevLayout === 'hero';
     let html = '';
     if (section.layoutPattern === 'hero') html = renderHero(ctx);
     else if (section.layoutPattern === 'price-board') html = renderPriceBoard(ctx, section);
@@ -2935,6 +3018,7 @@ export function compileContract(contract, content = {}, options = {}) {
     else if (section.layoutPattern === 'gallery') html = renderGallery(ctx, section);
     else if (section.layoutPattern === 'faq') html = renderFaq(ctx, section);
     else if (section.layoutPattern === 'testimonials') html = renderTestimonials(ctx, section);
+    else if (section.layoutPattern === 'case-study') html = renderCaseStudies(ctx, section);
     else if (section.layoutPattern === 'timetable') html = renderTimetable(ctx, section);
     else if (section.layoutPattern === 'cta-band') html = renderCtaBand(ctx, section);
     else if (section.layoutPattern === 'reference-grid') html = renderReferenceGrid(ctx, section);
@@ -2965,6 +3049,7 @@ export function compileContract(contract, content = {}, options = {}) {
         if (marqueeHtml) bodySections.push(marqueeHtml);
       }
     }
+    prevLayout = section.layoutPattern;
   }
   if (revealBudget.remaining > 0) {
     warnings.push(`reveal budget not used up: motion.revealCount=${motion.revealCount}, emitted ${revealBudget.used} .reveal elements — qa-commercial check 6 requires an exact match`);
