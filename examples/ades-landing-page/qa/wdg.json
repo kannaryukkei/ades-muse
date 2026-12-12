@@ -1,0 +1,1082 @@
+{
+  "tool": "qa-wdg.mjs",
+  "stage": "D5",
+  "source": {
+    "repo": "vercel-labs/agent-skills",
+    "path": "skills/web-design-guidelines/references/command.md",
+    "upstreamCommit": "434b7f91364665f2f733b310ec54809bf8f37937",
+    "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
+    "licenseNote": "Upstream claims MIT in one README line; no LICENSE file ships in the repo (audit §6). Rules are paraphrased into ADES checks, not copied verbatim."
+  },
+  "site": "examples/ades-landing-page",
+  "total": 104,
+  "diagnostics": {
+    "cssRules": 386,
+    "deadCssRules": 157,
+    "deadCssSelectors": [
+      ".todo",
+      ".kicker",
+      ".eye-toggle",
+      ".eye-toggle[aria-pressed=\"true\"]",
+      ".hero-anno",
+      ".anno-dot",
+      ".anno-label",
+      ".hero-time",
+      ".hero-time .unit",
+      ".hero-facts"
+    ]
+  },
+  "counts": {
+    "pass": 53,
+    "na": 33,
+    "manual": 11,
+    "fail": 4,
+    "warn": 3,
+    "automated": 60,
+    "hardFail": 2,
+    "minorFail": 2
+  },
+  "verdict": "FAIL",
+  "checks": [
+    {
+      "id": "A11Y-01",
+      "name": "Icon-only buttons need aria-label",
+      "status": "pass",
+      "detail": "semua tombol/tautan hanya-ikon punya nama aksesibel",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "Icon-only buttons need aria-label",
+      "file": "index.html"
+    },
+    {
+      "id": "A11Y-02",
+      "name": "Form controls need <label> or aria-label",
+      "status": "na",
+      "detail": "tidak ada form control di halaman",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "Form controls need <label> or aria-label",
+      "file": "index.html"
+    },
+    {
+      "id": "A11Y-03",
+      "name": "Interactive elements need keyboard handlers",
+      "status": "pass",
+      "detail": "tidak ada elemen non-interaktif dengan click handler",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "Interactive elements need keyboard handlers (no click-only div/span)",
+      "file": "index.html"
+    },
+    {
+      "id": "A11Y-04",
+      "name": "<button> for actions, <a> for navigation",
+      "status": "pass",
+      "detail": "aksi = <button>, navigasi = <a>",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "<button> for actions, <a> for navigation (not <div onClick>)",
+      "file": "index.html"
+    },
+    {
+      "id": "A11Y-05",
+      "name": "Images need alt",
+      "status": "pass",
+      "detail": "4 <img> punya alt (alt=\"\" dihitung dekoratif)",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "Images need alt (or alt=\"\" if decorative)",
+      "file": "index.html"
+    },
+    {
+      "id": "A11Y-06",
+      "name": "Decorative icons need aria-hidden",
+      "status": "na",
+      "detail": "tidak ada <svg> inline di halaman",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "Decorative icons need aria-hidden=\"true\"",
+      "file": "index.html"
+    },
+    {
+      "id": "A11Y-07",
+      "name": "Async updates need aria-live",
+      "status": "na",
+      "detail": "tidak ada region toast/validasi async di halaman",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "Async updates (toasts, validation) need aria-live=\"polite\"",
+      "file": "index.html"
+    },
+    {
+      "id": "A11Y-08",
+      "name": "Semantic HTML before ARIA",
+      "status": "pass",
+      "detail": "tidak ada role yang meniru elemen semantik",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "Use semantic HTML before ARIA (no div role=button/link)",
+      "file": "index.html"
+    },
+    {
+      "id": "A11Y-09",
+      "name": "Headings hierarchical + skip link",
+      "status": "pass",
+      "detail": "21 heading hierarkis + skip link ada",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "Headings hierarchical h1–h6; include skip link for main content",
+      "file": "index.html"
+    },
+    {
+      "id": "A11Y-10",
+      "name": "scroll-margin-top on heading anchors",
+      "status": "pass",
+      "detail": "scroll-margin/scroll-padding tersedia untuk anchor",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "scroll-margin-top on heading anchors",
+      "file": "index.html"
+    },
+    {
+      "id": "A11Y-11",
+      "name": "Meaningful media needs captions/transcripts",
+      "status": "na",
+      "detail": "tidak ada <video>/<audio> di halaman",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "Meaningful media needs captions, transcripts, or descriptions",
+      "file": "index.html"
+    },
+    {
+      "id": "A11Y-12",
+      "name": "Media controls keyboard support",
+      "status": "na",
+      "detail": "tidak ada <video> di halaman",
+      "category": "Accessibility",
+      "gate": "hard",
+      "rule": "Media controls need keyboard support; decorative media needs AT hiding",
+      "file": "index.html"
+    },
+    {
+      "id": "FOCUS-01",
+      "name": "Visible focus via :focus-visible",
+      "status": "pass",
+      "detail": ":focus-visible dengan outline/box-shadow ditemukan",
+      "category": "Focus States",
+      "gate": "hard",
+      "rule": "Interactive elements need visible focus (:focus-visible ring or equivalent)",
+      "file": "index.html"
+    },
+    {
+      "id": "FOCUS-02",
+      "name": "Never outline-none without replacement",
+      "status": "pass",
+      "detail": "tidak ada outline:none di CSS",
+      "category": "Focus States",
+      "gate": "hard",
+      "rule": "Never outline-none / outline: none without focus replacement",
+      "file": "index.html"
+    },
+    {
+      "id": "FOCUS-03",
+      "name": "Use :focus-visible over :focus",
+      "status": "pass",
+      "detail": ":focus-visible dipakai",
+      "category": "Focus States",
+      "gate": "hard",
+      "rule": "Use :focus-visible over :focus (avoid focus ring on click)",
+      "file": "index.html"
+    },
+    {
+      "id": "FOCUS-04",
+      "name": "Group focus with :focus-within",
+      "status": "manual",
+      "detail": "apakah kontrol majemuk (dropdown, grup form, kartu berisi banyak kontrol) butuh :focus-within hanya bisa dinilai dari render — periksa manual",
+      "category": "Focus States",
+      "gate": "hard",
+      "rule": "Group focus with :focus-within for compound controls",
+      "file": "index.html"
+    },
+    {
+      "id": "FOCUS-05",
+      "name": "Sticky header must not cover focused element",
+      "status": "pass",
+      "detail": "scroll-padding/scroll-margin tersedia",
+      "category": "Focus States",
+      "gate": "hard",
+      "rule": "Sticky headers/footers/overlays must not cover the focused element",
+      "file": "index.html"
+    },
+    {
+      "id": "FORM-01",
+      "name": "Inputs need autocomplete + name",
+      "status": "na",
+      "detail": "tidak ada <form>/<input> di halaman — aturan form tidak berlaku",
+      "category": "Forms",
+      "gate": "hard",
+      "rule": "Inputs need autocomplete and meaningful name",
+      "file": "index.html"
+    },
+    {
+      "id": "FORM-02",
+      "name": "Correct input type + inputmode",
+      "status": "na",
+      "detail": "tidak ada <form>/<input> di halaman — aturan form tidak berlaku",
+      "category": "Forms",
+      "gate": "hard",
+      "rule": "Use correct type (email, tel, url, number) and inputmode",
+      "file": "index.html"
+    },
+    {
+      "id": "FORM-03",
+      "name": "Never block paste",
+      "status": "pass",
+      "detail": "tidak ada pemblokiran paste",
+      "category": "Forms",
+      "gate": "hard",
+      "rule": "Never block paste (onPaste + preventDefault)",
+      "file": "index.html"
+    },
+    {
+      "id": "FORM-04",
+      "name": "Labels clickable",
+      "status": "na",
+      "detail": "tidak ada <form>/<input> di halaman — aturan form tidak berlaku",
+      "category": "Forms",
+      "gate": "hard",
+      "rule": "Labels clickable (for= or wrapping control)",
+      "file": "index.html"
+    },
+    {
+      "id": "FORM-05",
+      "name": "Disable spellcheck on emails/codes/usernames",
+      "status": "na",
+      "detail": "tidak ada <form>/<input> di halaman — aturan form tidak berlaku",
+      "category": "Forms",
+      "gate": "hard",
+      "rule": "Disable spellcheck on emails, codes, usernames",
+      "file": "index.html"
+    },
+    {
+      "id": "FORM-06",
+      "name": "Checkbox/radio single hit target",
+      "status": "na",
+      "detail": "tidak ada checkbox/radio di halaman",
+      "category": "Forms",
+      "gate": "hard",
+      "rule": "Checkboxes/radios: label + control share single hit target",
+      "file": "index.html"
+    },
+    {
+      "id": "FORM-07",
+      "name": "Submit stays enabled; spinner during request",
+      "status": "na",
+      "detail": "tidak ada <form>/<input> di halaman — aturan form tidak berlaku",
+      "category": "Forms",
+      "gate": "hard",
+      "rule": "Submit button stays enabled until request starts; spinner during request",
+      "file": "index.html"
+    },
+    {
+      "id": "FORM-08",
+      "name": "Errors inline + focus first error",
+      "status": "manual",
+      "detail": "apakah pesan error tampil inline di samping field dan fokus pindah ke error pertama saat submit hanya bisa dicek lewat interaksi form langsung",
+      "category": "Forms",
+      "gate": "hard",
+      "rule": "Errors inline next to fields; focus first error on submit",
+      "file": "index.html"
+    },
+    {
+      "id": "FORM-09",
+      "name": "Placeholders end with …",
+      "status": "na",
+      "detail": "tidak ada <form>/<input> di halaman — aturan form tidak berlaku",
+      "category": "Forms",
+      "gate": "hard",
+      "rule": "Placeholders end with … and show example pattern",
+      "file": "index.html"
+    },
+    {
+      "id": "FORM-10",
+      "name": "autocomplete=\"off\" on non-auth fields",
+      "status": "na",
+      "detail": "tidak ada <form>/<input> di halaman — aturan form tidak berlaku",
+      "category": "Forms",
+      "gate": "hard",
+      "rule": "autocomplete=\"off\" on non-auth fields",
+      "file": "index.html"
+    },
+    {
+      "id": "FORM-11",
+      "name": "Warn before navigation with unsaved changes",
+      "status": "na",
+      "detail": "tidak ada <form>/<input> di halaman — aturan form tidak berlaku",
+      "category": "Forms",
+      "gate": "hard",
+      "rule": "Warn before navigation with unsaved changes",
+      "file": "index.html"
+    },
+    {
+      "id": "ANIM-01",
+      "name": "Honor prefers-reduced-motion",
+      "status": "pass",
+      "detail": "guard prefers-reduced-motion ditemukan (CSS dan/atau JS)",
+      "category": "Animation",
+      "gate": "hard",
+      "rule": "Honor prefers-reduced-motion",
+      "file": "index.html"
+    },
+    {
+      "id": "ANIM-02",
+      "name": "Animate transform/opacity only",
+      "status": "pass",
+      "detail": "hanya transform/opacity (atau tanpa animasi layout) di CSS",
+      "category": "Animation",
+      "gate": "hard",
+      "rule": "Animate transform/opacity only",
+      "file": "index.html"
+    },
+    {
+      "id": "ANIM-03",
+      "name": "Never transition: all",
+      "status": "pass",
+      "detail": "tidak ada transition: all (di aturan yang hidup)",
+      "category": "Animation",
+      "gate": "hard",
+      "rule": "Never transition: all — list properties explicitly",
+      "file": "index.html"
+    },
+    {
+      "id": "ANIM-04",
+      "name": "Set correct transform-origin",
+      "status": "manual",
+      "detail": "apakah transform-origin tiap animasi scale/rotate sudah benar hanya bisa dinilai dari render — periksa manual",
+      "category": "Animation",
+      "gate": "hard",
+      "rule": "Set correct transform-origin",
+      "file": "index.html"
+    },
+    {
+      "id": "ANIM-05",
+      "name": "SVG transforms on <g> wrapper",
+      "status": "na",
+      "detail": "tidak ada SVG yang dianimasikan",
+      "category": "Animation",
+      "gate": "hard",
+      "rule": "SVG: transforms on <g> wrapper with transform-box: fill-box",
+      "file": "index.html"
+    },
+    {
+      "id": "ANIM-06",
+      "name": "Animations interruptible",
+      "status": "pass",
+      "detail": "tidak ada @keyframes — transisi CSS bisa di-interupsi mid-flight",
+      "category": "Animation",
+      "gate": "hard",
+      "rule": "Animations interruptible — respond to user input mid-animation",
+      "file": "index.html"
+    },
+    {
+      "id": "ANIM-07",
+      "name": "Autoplay motion >5s needs controls",
+      "status": "pass",
+      "detail": "tidak ada autoplay/loop >5 detik",
+      "category": "Animation",
+      "gate": "hard",
+      "rule": "Autoplay motion >5s alongside other content needs pause/stop/hide",
+      "file": "index.html"
+    },
+    {
+      "id": "ANIM-08",
+      "name": "Decorative loops stop under reduced-motion",
+      "status": "na",
+      "detail": "tidak ada loop dekoratif infinite",
+      "category": "Animation",
+      "gate": "hard",
+      "rule": "Muted decorative loops must stop under prefers-reduced-motion",
+      "file": "index.html"
+    },
+    {
+      "id": "TYPO-01",
+      "name": "… not ...",
+      "status": "pass",
+      "detail": "tidak ada \"...\" di teks terlihat",
+      "category": "Typography",
+      "gate": "hard",
+      "rule": "… not ...",
+      "file": "index.html"
+    },
+    {
+      "id": "TYPO-02",
+      "name": "Curly quotes “ ” not straight \"",
+      "status": "pass",
+      "detail": "tidak ada petik lurus di teks terlihat",
+      "category": "Typography",
+      "gate": "hard",
+      "rule": "Curly quotes “ ” not straight \"",
+      "file": "index.html"
+    },
+    {
+      "id": "TYPO-03",
+      "name": "Non-breaking spaces",
+      "status": "manual",
+      "detail": "pasangan angka+satuan ditemukan (24 jam, 256 ms, 48 ms) — periksa manual apakah angka dan satuannya harus diikat &nbsp;",
+      "category": "Typography",
+      "gate": "hard",
+      "rule": "Non-breaking spaces: 10 MB, brand names",
+      "file": "index.html"
+    },
+    {
+      "id": "TYPO-04",
+      "name": "Loading states end with …",
+      "status": "pass",
+      "detail": "tidak ada loading state tanpa …",
+      "category": "Typography",
+      "gate": "hard",
+      "rule": "Loading states end with …",
+      "file": "index.html"
+    },
+    {
+      "id": "TYPO-05",
+      "name": "tabular-nums for number columns",
+      "status": "pass",
+      "detail": "tabular-nums dipakai",
+      "category": "Typography",
+      "gate": "hard",
+      "rule": "font-variant-numeric: tabular-nums for number columns",
+      "file": "index.html"
+    },
+    {
+      "id": "TYPO-06",
+      "name": "text-wrap: balance/pretty on headings",
+      "status": "pass",
+      "detail": "heading memakai text-wrap: balance/pretty",
+      "category": "Typography",
+      "gate": "hard",
+      "rule": "Use text-wrap: balance or text-pretty on headings",
+      "file": "index.html"
+    },
+    {
+      "id": "CONTENT-01",
+      "name": "Long content handling",
+      "status": "pass",
+      "detail": "tidak ada token panjang tanpa spasi di teks terlihat",
+      "category": "Content Handling",
+      "gate": "hard",
+      "rule": "Text containers handle long content (truncate / line-clamp / break-words)",
+      "file": "index.html"
+    },
+    {
+      "id": "CONTENT-02",
+      "name": "Flex children need min-w-0",
+      "status": "manual",
+      "detail": "apakah tiap flex child yang berisi teks punya min-width: 0 hanya bisa dinilai dari struktur flex-nya — periksa manual",
+      "category": "Content Handling",
+      "gate": "hard",
+      "rule": "Flex children need min-w-0 to allow text truncation",
+      "file": "index.html"
+    },
+    {
+      "id": "CONTENT-03",
+      "name": "Handle empty states",
+      "status": "na",
+      "detail": "konten halaman statis — tidak ada daftar yang dirender dari data",
+      "category": "Content Handling",
+      "gate": "hard",
+      "rule": "Handle empty states — don't render broken UI for empty strings/arrays",
+      "file": "index.html"
+    },
+    {
+      "id": "CONTENT-04",
+      "name": "UGC: anticipate very long inputs",
+      "status": "na",
+      "detail": "tidak ada area konten buatan pengguna",
+      "category": "Content Handling",
+      "gate": "hard",
+      "rule": "User-generated content: anticipate short, average, very long inputs",
+      "file": "index.html"
+    },
+    {
+      "id": "IMG-01",
+      "name": "<img> needs width + height",
+      "status": "pass",
+      "detail": "4 <img> punya width + height",
+      "category": "Images",
+      "gate": "hard",
+      "rule": "<img> needs explicit width and height (prevents CLS)",
+      "file": "index.html"
+    },
+    {
+      "id": "IMG-02",
+      "name": "Below-fold images loading=\"lazy\"",
+      "status": "pass",
+      "detail": "gambar below-fold memakai loading=\"lazy\"",
+      "category": "Images",
+      "gate": "hard",
+      "rule": "Below-fold images: loading=\"lazy\"",
+      "file": "index.html"
+    },
+    {
+      "id": "IMG-03",
+      "name": "Above-fold image priority",
+      "status": "pass",
+      "detail": "gambar hero memakai fetchpriority=\"high\"",
+      "category": "Images",
+      "gate": "hard",
+      "rule": "Above-fold critical images: priority or fetchpriority=\"high\"",
+      "file": "index.html"
+    },
+    {
+      "id": "PERF-01",
+      "name": "Large lists virtualize",
+      "status": "pass",
+      "detail": "tidak ada daftar >50 item yang dirender sekaligus",
+      "category": "Performance",
+      "gate": "hard",
+      "rule": "Large lists (>50 items): virtualize (virtua, content-visibility: auto)",
+      "file": "index.html"
+    },
+    {
+      "id": "PERF-02",
+      "name": "No layout reads in render",
+      "status": "pass",
+      "detail": "tidak ada layout read di JS halaman",
+      "category": "Performance",
+      "gate": "hard",
+      "rule": "No layout reads in render (getBoundingClientRect, offsetHeight…)",
+      "file": "index.html"
+    },
+    {
+      "id": "PERF-03",
+      "name": "Batch DOM reads/writes",
+      "status": "manual",
+      "detail": "apakah baca/tulis DOM di-batch atau diselingi hanya bisa dinilai dari review kode — periksa manual",
+      "category": "Performance",
+      "gate": "hard",
+      "rule": "Batch DOM reads/writes; avoid interleaving",
+      "file": "index.html"
+    },
+    {
+      "id": "PERF-04",
+      "name": "Prefer uncontrolled inputs",
+      "status": "na",
+      "detail": "aturan React (controlled vs uncontrolled input) — tidak ada padanan di HTML statis",
+      "category": "Performance",
+      "gate": "hard",
+      "rule": "Prefer uncontrolled inputs; controlled inputs must be cheap per keystroke",
+      "file": "index.html"
+    },
+    {
+      "id": "PERF-05",
+      "name": "Preconnect for CDN domains",
+      "status": "pass",
+      "detail": "semua domain eksternal di-preconnect (fonts.googleapis.com, fonts.gstatic.com)",
+      "category": "Performance",
+      "gate": "hard",
+      "rule": "Add <link rel=\"preconnect\"> for CDN/asset domains",
+      "file": "index.html"
+    },
+    {
+      "id": "PERF-06",
+      "name": "Critical fonts preload + swap",
+      "status": "fail",
+      "detail": "webfont dipakai tapi tanpa preload as=\"font\"",
+      "category": "Performance",
+      "gate": "hard",
+      "rule": "Critical fonts: <link rel=\"preload\" as=\"font\"> with font-display: swap",
+      "file": "index.html"
+    },
+    {
+      "id": "PERF-07",
+      "name": "Video over animated GIF",
+      "status": "pass",
+      "detail": "tidak ada GIF animasi",
+      "category": "Performance",
+      "gate": "hard",
+      "rule": "Prefer <video autoplay muted loop playsinline> over animated GIF",
+      "file": "index.html"
+    },
+    {
+      "id": "PERF-08",
+      "name": "Short loops: MP4 + reduced-motion + still",
+      "status": "na",
+      "detail": "tidak ada video loop",
+      "category": "Performance",
+      "gate": "hard",
+      "rule": "Short non-essential loops: MP4 <picture> source + reduced-motion + still fallback",
+      "file": "index.html"
+    },
+    {
+      "id": "NAV-01",
+      "name": "URL reflects state",
+      "status": "fail",
+      "detail": "8 panel ber-state (details/tab) tapi state-nya tidak tercermin di URL — refresh/berbagi link kehilangan state (duel D5 W6; pelanggaran harfiah, bukan hard fail)",
+      "category": "Navigation & State",
+      "gate": "minor",
+      "rule": "URL reflects state — filters, tabs, pagination, expanded panels in query params",
+      "file": "index.html"
+    },
+    {
+      "id": "NAV-02",
+      "name": "Links use <a>",
+      "status": "pass",
+      "detail": "navigasi memakai <a href>",
+      "category": "Navigation & State",
+      "gate": "hard",
+      "rule": "Links use <a>/<Link> (Cmd/Ctrl+click, middle-click support)",
+      "file": "index.html"
+    },
+    {
+      "id": "NAV-03",
+      "name": "Deep-link all stateful UI",
+      "status": "fail",
+      "detail": "UI ber-state (FAQ <details>) tidak bisa di-deep-link — cacat dasar yang sama dengan NAV-01, dicatat sekali lagi karena upstream menulisnya sebagai aturan terpisah",
+      "category": "Navigation & State",
+      "gate": "minor",
+      "rule": "Deep-link all stateful UI",
+      "file": "index.html"
+    },
+    {
+      "id": "NAV-04",
+      "name": "Destructive actions need confirmation/undo",
+      "status": "na",
+      "detail": "tidak ada aksi destruktif di halaman",
+      "category": "Navigation & State",
+      "gate": "hard",
+      "rule": "Destructive actions need confirmation modal or undo window — never immediate",
+      "file": "index.html"
+    },
+    {
+      "id": "TOUCH-01",
+      "name": "touch-action: manipulation",
+      "status": "pass",
+      "detail": "touch-action: manipulation ditemukan",
+      "category": "Touch & Interaction",
+      "gate": "hard",
+      "rule": "touch-action: manipulation",
+      "file": "index.html"
+    },
+    {
+      "id": "TOUCH-02",
+      "name": "-webkit-tap-highlight-color set intentionally",
+      "status": "warn",
+      "detail": "tidak ada -webkit-tap-highlight-color — highlight tap default browser akan muncul (biasanya abu-abu)",
+      "category": "Touch & Interaction",
+      "gate": "hard",
+      "rule": "-webkit-tap-highlight-color set intentionally",
+      "file": "index.html"
+    },
+    {
+      "id": "TOUCH-03",
+      "name": "overscroll-behavior: contain in overlays",
+      "status": "na",
+      "detail": "tidak ada modal/drawer/sheet di halaman",
+      "category": "Touch & Interaction",
+      "gate": "hard",
+      "rule": "overscroll-behavior: contain in modals/drawers/sheets",
+      "file": "index.html"
+    },
+    {
+      "id": "TOUCH-04",
+      "name": "Rubber-band suppression on fine pointers",
+      "status": "manual",
+      "detail": "aturan ini punya nuansa hybrid-device (pointer = input utama; none juga mematikan scroll chaining + swipe navigation) — putuskan manual per halaman, jangan diotomasi buta",
+      "category": "Touch & Interaction",
+      "gate": "hard",
+      "rule": "Page rubber-band suppression: overscroll-behavior: none on <html> in @media (pointer: fine)",
+      "file": "index.html"
+    },
+    {
+      "id": "TOUCH-05",
+      "name": "Drag: disable selection + inert",
+      "status": "na",
+      "detail": "tidak ada drag di halaman",
+      "category": "Touch & Interaction",
+      "gate": "hard",
+      "rule": "During drag: disable text selection, inert on dragged elements",
+      "file": "index.html"
+    },
+    {
+      "id": "TOUCH-06",
+      "name": "Gestures need tap/click/keyboard alternatives",
+      "status": "pass",
+      "detail": "gesture punya alternatif tap/click/keyboard",
+      "category": "Touch & Interaction",
+      "gate": "hard",
+      "rule": "Drag/swipe/pinch/path gestures need tap/click and keyboard alternatives",
+      "file": "index.html"
+    },
+    {
+      "id": "TOUCH-07",
+      "name": "autoFocus sparingly",
+      "status": "pass",
+      "detail": "tidak ada autofocus",
+      "category": "Touch & Interaction",
+      "gate": "hard",
+      "rule": "autoFocus sparingly — desktop only, single primary input; avoid on mobile",
+      "file": "index.html"
+    },
+    {
+      "id": "SAFE-01",
+      "name": "Full-bleed needs safe-area-inset",
+      "status": "pass",
+      "detail": "env(safe-area-inset-*) dipakai",
+      "category": "Safe Areas & Layout",
+      "gate": "hard",
+      "rule": "Full-bleed layouts need env(safe-area-inset-*) for notches",
+      "file": "index.html"
+    },
+    {
+      "id": "SAFE-02",
+      "name": "Avoid unwanted scrollbars",
+      "status": "pass",
+      "detail": "overflow-x: clip/hidden di html/body",
+      "category": "Safe Areas & Layout",
+      "gate": "hard",
+      "rule": "Avoid unwanted scrollbars: overflow-x-hidden on containers",
+      "file": "index.html"
+    },
+    {
+      "id": "SAFE-03",
+      "name": "Flex/grid over JS measurement",
+      "status": "pass",
+      "detail": "layout tidak diukur lalu diatur lewat JS",
+      "category": "Safe Areas & Layout",
+      "gate": "hard",
+      "rule": "Flex/grid over JS measurement for layout",
+      "file": "index.html"
+    },
+    {
+      "id": "DARK-01",
+      "name": "color-scheme: dark for dark themes",
+      "status": "pass",
+      "detail": "color-scheme: dark ditemukan",
+      "category": "Dark Mode & Theming",
+      "gate": "hard",
+      "rule": "color-scheme: dark on <html> for dark themes",
+      "file": "index.html"
+    },
+    {
+      "id": "DARK-02",
+      "name": "theme-color matches background",
+      "status": "pass",
+      "detail": "theme-color #1A1512 cocok dengan background",
+      "category": "Dark Mode & Theming",
+      "gate": "hard",
+      "rule": "<meta name=\"theme-color\"> matches page background",
+      "file": "index.html"
+    },
+    {
+      "id": "DARK-03",
+      "name": "Native <select> explicit colors",
+      "status": "na",
+      "detail": "tidak ada <select> di halaman",
+      "category": "Dark Mode & Theming",
+      "gate": "hard",
+      "rule": "Native <select>: explicit background-color and color",
+      "file": "index.html"
+    },
+    {
+      "id": "I18N-01",
+      "name": "Dates via Intl.DateTimeFormat",
+      "status": "manual",
+      "detail": "ada pemformatan tanggal di JS — periksa manual apakah memakai Intl.DateTimeFormat",
+      "category": "Locale & i18n",
+      "gate": "hard",
+      "rule": "Dates/times: use Intl.DateTimeFormat not hardcoded formats",
+      "file": "index.html"
+    },
+    {
+      "id": "I18N-02",
+      "name": "Numbers via Intl.NumberFormat",
+      "status": "manual",
+      "detail": "JS merangkai angka/currency manual — periksa manual apakah harus Intl.NumberFormat",
+      "category": "Locale & i18n",
+      "gate": "hard",
+      "rule": "Numbers/currency: use Intl.NumberFormat not hardcoded formats",
+      "file": "index.html"
+    },
+    {
+      "id": "I18N-03",
+      "name": "Language via Accept-Language, not IP",
+      "status": "na",
+      "detail": "tidak ada deteksi bahasa di halaman",
+      "category": "Locale & i18n",
+      "gate": "hard",
+      "rule": "Detect language via Accept-Language / navigator.languages, not IP",
+      "file": "index.html"
+    },
+    {
+      "id": "I18N-04",
+      "name": "Brand names translate=\"no\"",
+      "status": "warn",
+      "detail": "nama brand/token (ADES, Roda Pagi, WhatsApp, GitHub, GSAP) tidak dibungkus translate=\"no\" — auto-translate bisa mengacaknya",
+      "category": "Locale & i18n",
+      "gate": "hard",
+      "rule": "Brand names, code tokens, identifiers: wrap with translate=\"no\"",
+      "file": "index.html"
+    },
+    {
+      "id": "HYDR-01",
+      "name": "Inputs with value need onChange (or defaultValue)",
+      "status": "na",
+      "detail": "aturan React/SSR hydration — HTML statis ADES tidak punya hydration",
+      "category": "Hydration Safety",
+      "gate": "hard",
+      "rule": "Inputs with value need onChange (or defaultValue)",
+      "file": "index.html"
+    },
+    {
+      "id": "HYDR-02",
+      "name": "Date/time rendering: guard against hydration mismatch",
+      "status": "na",
+      "detail": "aturan React/SSR hydration — HTML statis ADES tidak punya hydration",
+      "category": "Hydration Safety",
+      "gate": "hard",
+      "rule": "Date/time rendering: guard against hydration mismatch",
+      "file": "index.html"
+    },
+    {
+      "id": "HYDR-03",
+      "name": "suppressHydrationWarning only where truly needed",
+      "status": "na",
+      "detail": "aturan React/SSR hydration — HTML statis ADES tidak punya hydration",
+      "category": "Hydration Safety",
+      "gate": "hard",
+      "rule": "suppressHydrationWarning only where truly needed",
+      "file": "index.html"
+    },
+    {
+      "id": "HOVER-01",
+      "name": "Buttons/links need hover state",
+      "status": "pass",
+      "detail": "25 elemen interaktif punya :hover",
+      "category": "Hover & Interactive States",
+      "gate": "hard",
+      "rule": "Buttons/links need hover: state",
+      "file": "index.html"
+    },
+    {
+      "id": "HOVER-02",
+      "name": "Interactive states increase contrast",
+      "status": "manual",
+      "detail": "apakah hover/active/focus lebih menonjol dari keadaan diam hanya bisa dinilai dari render — periksa manual",
+      "category": "Hover & Interactive States",
+      "gate": "hard",
+      "rule": "Interactive states increase contrast: hover/active/focus more prominent",
+      "file": "index.html"
+    },
+    {
+      "id": "COPY-01",
+      "name": "Active voice",
+      "status": "manual",
+      "detail": "tidak ada konstruksi pasif yang terdeteksi secara pola — tetap periksa manual karena aturan ini soal suara kalimat, bukan pola kata",
+      "category": "Content & Copy",
+      "gate": "hard",
+      "rule": "Active voice: \"Install the CLI\" not \"The CLI will be installed\"",
+      "file": "index.html"
+    },
+    {
+      "id": "COPY-02",
+      "name": "Title Case for headings/buttons",
+      "status": "na",
+      "detail": "aturan Title Case Chicago berlaku untuk copy Inggris; copy ADES berbahasa Indonesia memakai sentence case — aturan ini tidak diterapkan, bukan dilanggar",
+      "category": "Content & Copy",
+      "gate": "hard",
+      "rule": "Title Case for headings/buttons (Chicago style)",
+      "file": "index.html"
+    },
+    {
+      "id": "COPY-03",
+      "name": "Numerals for counts",
+      "status": "fail",
+      "detail": "hitungan ditulis kata, bukan angka: satu halaman, Satu halaman, Satu harga, satu landing, Tiga langkah",
+      "category": "Content & Copy",
+      "gate": "hard",
+      "rule": "Numerals for counts: \"8 deployments\" not \"eight\"",
+      "file": "index.html"
+    },
+    {
+      "id": "COPY-04",
+      "name": "Specific button labels",
+      "status": "pass",
+      "detail": "label tombol spesifik",
+      "category": "Content & Copy",
+      "gate": "hard",
+      "rule": "Specific button labels: \"Save API Key\" not \"Continue\"",
+      "file": "index.html"
+    },
+    {
+      "id": "COPY-05",
+      "name": "Error messages include fix",
+      "status": "na",
+      "detail": "tidak ada pesan error di halaman",
+      "category": "Content & Copy",
+      "gate": "hard",
+      "rule": "Error messages include fix/next step, not just problem",
+      "file": "index.html"
+    },
+    {
+      "id": "COPY-06",
+      "name": "Second person; avoid first person",
+      "status": "warn",
+      "detail": "orang pertama 6× (\"kami/saya/kita\") vs orang kedua 3× — upstream menuntut second person; H1 mood line yang sengaja memakai \"kami\" adalah keputusan brief (lihat D3 \"The brief wins\"), bukan pelanggaran otomatis",
+      "category": "Content & Copy",
+      "gate": "hard",
+      "rule": "Second person; avoid first person",
+      "file": "index.html"
+    },
+    {
+      "id": "COPY-07",
+      "name": "& over \"and\" where space-constrained",
+      "status": "na",
+      "detail": "aturan Inggris (\"&\" ganti \"and\"); \"dan\" Indonesia sudah pendek — tidak diterapkan",
+      "category": "Content & Copy",
+      "gate": "hard",
+      "rule": "& over \"and\" where space-constrained",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-01",
+      "name": "user-scalable=no / maximum-scale=1",
+      "status": "pass",
+      "detail": "viewport tidak menonaktifkan zoom",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "user-scalable=no or maximum-scale=1 disabling zoom",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-02",
+      "name": "onPaste with preventDefault",
+      "status": "pass",
+      "detail": "paste tidak diblokir",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "onPaste with preventDefault",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-03",
+      "name": "transition: all",
+      "status": "pass",
+      "detail": "tidak ada transition: all (di aturan yang hidup)",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "transition: all",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-04",
+      "name": "outline-none without replacement",
+      "status": "pass",
+      "detail": "tidak ada outline:none",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "outline-none without focus-visible replacement",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-05",
+      "name": "Inline onClick navigation without <a>",
+      "status": "pass",
+      "detail": "tidak ada navigasi onclick inline",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "Inline onClick navigation without <a>",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-06",
+      "name": "<div>/<span> with click handlers",
+      "status": "pass",
+      "detail": "tidak ada div/span dengan click handler",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "<div> or <span> with click handlers (should be <button>)",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-07",
+      "name": "Images without dimensions",
+      "status": "pass",
+      "detail": "semua gambar berdimensi",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "Images without dimensions",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-08",
+      "name": "Large arrays .map() without virtualization",
+      "status": "na",
+      "detail": "tidak ada .map() di JS halaman (aturan React)",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "Large arrays .map() without virtualization",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-09",
+      "name": "Form inputs without labels",
+      "status": "na",
+      "detail": "tidak ada form control",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "Form inputs without labels",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-10",
+      "name": "Icon buttons without aria-label",
+      "status": "pass",
+      "detail": "tombol ikon punya aria-label",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "Icon buttons without aria-label",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-11",
+      "name": "Hardcoded date/number formats",
+      "status": "pass",
+      "detail": "tidak ada format tanggal/angka hardcoded di JS",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "Hardcoded date/number formats (use Intl.*)",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-12",
+      "name": "autoFocus without justification",
+      "status": "pass",
+      "detail": "tidak ada autofocus",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "autoFocus without clear justification",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-13",
+      "name": "Animated GIF when video is suitable",
+      "status": "pass",
+      "detail": "tidak ada GIF",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "Animated GIF when compressed video is suitable",
+      "file": "index.html"
+    },
+    {
+      "id": "AP-14",
+      "name": "Gesture-only action",
+      "status": "pass",
+      "detail": "gesture punya alternatif",
+      "category": "Anti-patterns",
+      "gate": "hard",
+      "rule": "Gesture-only action without tap/click and keyboard alternative",
+      "file": "index.html"
+    }
+  ]
+}
