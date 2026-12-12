@@ -1,0 +1,456 @@
+{
+  "tool": "qa-ux-rules.mjs (Fase 15C D2 — ui-ux-pro-max-skill)",
+  "source": "data/ux-rules.json: 240 aturan dari quick-reference.md (komit 24355cfc); 38 entri terimplementasi sebagai X01–X31",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
+  "generatedAt": "2026-12-12T11:16:44.818Z",
+  "counts": {
+    "pass": 23,
+    "fail": 2,
+    "warn": 3,
+    "na": 2,
+    "not_verified": 1
+  },
+  "verdict": "FAIL",
+  "checks": [
+    {
+      "id": "X01",
+      "name": "color-contrast",
+      "status": "pass",
+      "detail": "15 pasangan kontras terverifikasi ulang dari klaim kontrak",
+      "rules": [
+        {
+          "ruleId": "color-contrast",
+          "priority": "CRITICAL",
+          "rule": "Kontras teks normal min 4.5:1; teks besar 3:1."
+        },
+        {
+          "ruleId": "contrast-readability",
+          "priority": "MEDIUM",
+          "rule": "Teks lebih gelap di atas latar terang (mis. slate-900 di atas putih)."
+        }
+      ]
+    },
+    {
+      "id": "X02",
+      "name": "color-accessible-pairs",
+      "status": "pass",
+      "detail": "25 pasangan warna CSS memenuhi AA",
+      "rules": [
+        {
+          "ruleId": "color-accessible-pairs",
+          "priority": "MEDIUM",
+          "rule": "Pasangan foreground/background harus memenuhi 4.5:1 (AA) atau 7:1 (AAA); verifikasi dengan tool."
+        }
+      ]
+    },
+    {
+      "id": "X03",
+      "name": "focus-states",
+      "status": "pass",
+      "detail": "2 aturan :focus(-visible) dengan outline/box-shadow terlihat",
+      "rules": [
+        {
+          "ruleId": "focus-states",
+          "priority": "CRITICAL",
+          "rule": "Focus ring terlihat pada semua elemen interaktif (2–4px)."
+        }
+      ]
+    },
+    {
+      "id": "X04",
+      "name": "alt-text",
+      "status": "pass",
+      "detail": "4 <img>, semua punya alt deskriptif",
+      "rules": [
+        {
+          "ruleId": "alt-text",
+          "priority": "CRITICAL",
+          "rule": "Alt deskriptif untuk gambar bermakna."
+        }
+      ]
+    },
+    {
+      "id": "X05",
+      "name": "aria-labels",
+      "status": "pass",
+      "detail": "semua tombol/tautan punya nama aksesibel (teks/aria-label/title)",
+      "rules": [
+        {
+          "ruleId": "aria-labels",
+          "priority": "CRITICAL",
+          "rule": "aria-label untuk tombol ikon-saja."
+        }
+      ]
+    },
+    {
+      "id": "X06",
+      "name": "skip-links",
+      "status": "pass",
+      "detail": "skip link ke konten utama ada",
+      "rules": [
+        {
+          "ruleId": "skip-links",
+          "priority": "CRITICAL",
+          "rule": "Skip link ke konten utama untuk pengguna keyboard."
+        }
+      ]
+    },
+    {
+      "id": "X07",
+      "name": "heading-hierarchy",
+      "status": "pass",
+      "detail": "21 heading, H1 tepat 1, tanpa lompat level",
+      "rules": [
+        {
+          "ruleId": "heading-hierarchy",
+          "priority": "CRITICAL",
+          "rule": "H1→H6 berurutan, tanpa lompat level."
+        }
+      ]
+    },
+    {
+      "id": "X08",
+      "name": "touch-target-size",
+      "status": "pass",
+      "detail": "10 target pointer diukur di 390px, semua ≥24px",
+      "rules": [
+        {
+          "ruleId": "web-target-size",
+          "priority": "CRITICAL",
+          "rule": "Target pointer web min 24×24 CSS px atau pengecualian terdokumentasi (WCAG 2.2 AA)."
+        },
+        {
+          "ruleId": "touch-target-size",
+          "priority": "CRITICAL",
+          "rule": "Min 44×44pt (Apple) / 48×48dp (Material); perluas hit area bila visual lebih kecil."
+        }
+      ]
+    },
+    {
+      "id": "X09",
+      "name": "primary-action",
+      "status": "pass",
+      "detail": "2 CTA primer terisi di 11 section, maks 1 per section",
+      "rules": [
+        {
+          "ruleId": "primary-action",
+          "priority": "HIGH",
+          "rule": "Tiap layar hanya satu CTA primer; aksi sekunder subordinat secara visual."
+        }
+      ]
+    },
+    {
+      "id": "X10",
+      "name": "no-emoji-icons",
+      "status": "pass",
+      "detail": "tidak ada emoji di teks terlihat",
+      "rules": [
+        {
+          "ruleId": "no-emoji-icons",
+          "priority": "HIGH",
+          "rule": "Pakai ikon SVG (Heroicons, Lucide), bukan emoji."
+        }
+      ]
+    },
+    {
+      "id": "X11",
+      "name": "number-tabular",
+      "status": "pass",
+      "detail": "angka tabular (tnum/tabular-nums) dipakai",
+      "rules": [
+        {
+          "ruleId": "number-tabular",
+          "priority": "MEDIUM",
+          "rule": "Pakai angka tabular/monospaced untuk kolom data, harga, dan timer agar tidak ada layout shift."
+        }
+      ]
+    },
+    {
+      "id": "X12",
+      "name": "line-length",
+      "status": "pass",
+      "detail": "maxLineLengthChars kontrak: 68 (batas 75)",
+      "rules": [
+        {
+          "ruleId": "line-length-control",
+          "priority": "HIGH",
+          "rule": "Mobile 35–60 karakter per baris; desktop 60–75 karakter."
+        },
+        {
+          "ruleId": "line-length",
+          "priority": "MEDIUM",
+          "rule": "Batasi 65–75 karakter per baris."
+        }
+      ]
+    },
+    {
+      "id": "X13",
+      "name": "viewport-meta",
+      "status": "pass",
+      "detail": "viewport: width=device-width, initial-scale=1",
+      "rules": [
+        {
+          "ruleId": "viewport-meta",
+          "priority": "HIGH",
+          "rule": "width=device-width initial-scale=1 (jangan pernah menonaktifkan zoom)."
+        }
+      ]
+    },
+    {
+      "id": "X14",
+      "name": "horizontal-scroll",
+      "status": "pass",
+      "detail": "scrollWidth 390px ≤ viewport 390px di 390px",
+      "rules": [
+        {
+          "ruleId": "horizontal-scroll",
+          "priority": "HIGH",
+          "rule": "Tanpa horizontal scroll di mobile; konten muat dalam lebar viewport."
+        }
+      ]
+    },
+    {
+      "id": "X15",
+      "name": "viewport-units",
+      "status": "pass",
+      "detail": "tidak ada 100vh",
+      "rules": [
+        {
+          "ruleId": "viewport-units",
+          "priority": "HIGH",
+          "rule": "Utamakan min-h-dvh daripada 100vh di mobile."
+        }
+      ]
+    },
+    {
+      "id": "X16",
+      "name": "readable-font-size",
+      "status": "fail",
+      "detail": "font body terkecil di 390px: 14px dari 43 elemen (batas 16px)",
+      "rules": [
+        {
+          "ruleId": "readable-font-size",
+          "priority": "HIGH",
+          "rule": "Min 16px teks body di mobile (menghindari auto-zoom iOS)."
+        }
+      ]
+    },
+    {
+      "id": "X17",
+      "name": "image-optimization",
+      "status": "warn",
+      "detail": "4 gambar, tidak ada WebP/AVIF/srcset — lazy OK, format belum optimal",
+      "rules": [
+        {
+          "ruleId": "image-optimization",
+          "priority": "HIGH",
+          "rule": "WebP/AVIF, gambar responsif (srcset/sizes), lazy load aset non-kritis."
+        },
+        {
+          "ruleId": "lazy-loading",
+          "priority": "HIGH",
+          "rule": "Lazy load komponen non-hero via dynamic import / pemisahan rute."
+        },
+        {
+          "ruleId": "lazy-load-below-fold",
+          "priority": "HIGH",
+          "rule": "loading=lazy untuk gambar dan media berat di bawah fold."
+        }
+      ]
+    },
+    {
+      "id": "X18",
+      "name": "image-dimension",
+      "status": "pass",
+      "detail": "4 <img> punya width+height",
+      "rules": [
+        {
+          "ruleId": "image-dimension",
+          "priority": "HIGH",
+          "rule": "Deklarasikan width/height atau aspect-ratio untuk mencegah layout shift (CLS)."
+        }
+      ]
+    },
+    {
+      "id": "X19",
+      "name": "reduced-motion",
+      "status": "pass",
+      "detail": "@media (prefers-reduced-motion: reduce) ada",
+      "rules": [
+        {
+          "ruleId": "reduced-motion",
+          "priority": "CRITICAL",
+          "rule": "Hormati prefers-reduced-motion; kurangi/matikan animasi bila diminta."
+        }
+      ]
+    },
+    {
+      "id": "X20",
+      "name": "color-semantic",
+      "status": "pass",
+      "detail": "komponen memakai var(--…) semua — tidak ada hex mentah di luar :root",
+      "rules": [
+        {
+          "ruleId": "color-semantic",
+          "priority": "MEDIUM",
+          "rule": "Definisikan token warna semantik (primary, secondary, error, surface, on-surface), bukan hex mentah di komponen (sistem warna Material)."
+        }
+      ],
+      "overlap": "W2 hallmark F01 memeriksa CONTRACT mendeklarasikan token; X20 memeriksa CSS hasil build memakai var, bukan hex — keduanya tetap jalan."
+    },
+    {
+      "id": "X21",
+      "name": "spacing-scale",
+      "status": "fail",
+      "detail": "28 nilai spacing bukan kelipatan 4pt: nav.main a padding: 12px 10px (ada 10px); .btn padding: 12px 22px (ada 22px); .cta padding: 12px 22px (ada 22px); .hero-facts gap: 10px 28px (ada 10px); .status padding: 6px 12px (ada 6px); .hero-cta gap: 14px (ada 14px) (+22 lagi)",
+      "rules": [
+        {
+          "ruleId": "spacing-scale",
+          "priority": "HIGH",
+          "rule": "Sistem spacing bertahap 4pt/8dp (Material Design)."
+        }
+      ]
+    },
+    {
+      "id": "X22",
+      "name": "z-index-management",
+      "status": "pass",
+      "detail": "z-index: 2, 3, 20, 100 (maks 100, 4 nilai berbeda)",
+      "rules": [
+        {
+          "ruleId": "z-index-management",
+          "priority": "HIGH",
+          "rule": "Skala z-index berlapis yang didefinisikan (mis. 0/10/20/40/100/1000)."
+        }
+      ]
+    },
+    {
+      "id": "X23",
+      "name": "input-labels",
+      "status": "na",
+      "detail": "tidak ada <form>/<input> — cek tidak berlaku",
+      "rules": [
+        {
+          "ruleId": "form-labels",
+          "priority": "CRITICAL",
+          "rule": "Label memakai atribut for."
+        },
+        {
+          "ruleId": "input-labels",
+          "priority": "MEDIUM",
+          "rule": "Label terlihat per input (bukan placeholder saja)."
+        }
+      ]
+    },
+    {
+      "id": "X24",
+      "name": "error-placement",
+      "status": "na",
+      "detail": "tidak ada <form> — cek tidak berlaku",
+      "rules": [
+        {
+          "ruleId": "error-placement",
+          "priority": "MEDIUM",
+          "rule": "Tampilkan error spesifik di bawah field terkait dan hubungkan dengan aria-describedby."
+        }
+      ]
+    },
+    {
+      "id": "X25",
+      "name": "tap-delay",
+      "status": "pass",
+      "detail": "touch-action: manipulation ada",
+      "rules": [
+        {
+          "ruleId": "tap-delay",
+          "priority": "CRITICAL",
+          "rule": "touch-action: manipulation untuk mengurangi delay 300ms (Web)."
+        }
+      ]
+    },
+    {
+      "id": "X26",
+      "name": "font-loading",
+      "status": "pass",
+      "detail": "font-display: swap (display=swap) — tidak ada FOIT",
+      "rules": [
+        {
+          "ruleId": "font-loading",
+          "priority": "HIGH",
+          "rule": "font-display: swap/optional agar tidak ada teks tak terlihat (FOIT); sediakan ruang untuk mengurangi layout shift."
+        }
+      ]
+    },
+    {
+      "id": "X27",
+      "name": "dark-mode-pairing",
+      "status": "not_verified",
+      "detail": "tidak ada tokens.json (--tokens atau <site>/tokens.json) — tema terang tidak bisa diverifikasi",
+      "rules": [
+        {
+          "ruleId": "dark-mode-pairing",
+          "priority": "HIGH",
+          "rule": "Rancang varian terang/gelap bersamaan agar brand, kontras, dan gaya konsisten."
+        },
+        {
+          "ruleId": "color-dark-mode",
+          "priority": "MEDIUM",
+          "rule": "Dark mode memakai varian tonal yang tidak jenuh / lebih terang, bukan warna terbalik; uji kontras terpisah."
+        }
+      ]
+    },
+    {
+      "id": "X28",
+      "name": "breakpoint-consistency",
+      "status": "warn",
+      "detail": "breakpoint: 640, 860px — tidak mencakup 375 dan/atau 1440; verifikasi manual apakah base styles cukup untuk 375 dan 1440 tidak pecah",
+      "rules": [
+        {
+          "ruleId": "breakpoint-consistency",
+          "priority": "HIGH",
+          "rule": "Breakpoint sistematis (mis. 375/768/1024/1440)."
+        }
+      ]
+    },
+    {
+      "id": "X29",
+      "name": "line-height",
+      "status": "pass",
+      "detail": "body line-height: 1.55 (rentang 1.5–1.75)",
+      "rules": [
+        {
+          "ruleId": "line-height",
+          "priority": "MEDIUM",
+          "rule": "Line-height 1.5–1.75 untuk teks body."
+        }
+      ]
+    },
+    {
+      "id": "X30",
+      "name": "duration-timing",
+      "status": "warn",
+      "detail": "4 durasi berbeda: 150ms, 250ms, 300ms, 500ms — aturan pro-max: satu durasi untuk semua (D6 M09 yang berwenang atas motion)",
+      "rules": [
+        {
+          "ruleId": "duration-timing",
+          "priority": "MEDIUM",
+          "rule": "Pilih token motion bersama dari jarak, kompleksitas, platform, dan konteks pengguna; uji feedback tetap responsif, jangan perlakukan satu rentang durasi sebagai universal."
+        }
+      ],
+      "overlap": "D6 M09 (qa-motion) memiliki kebijakan motion; X30 hanya memeriksa keseragaman durasi."
+    },
+    {
+      "id": "X31",
+      "name": "number-formatting",
+      "status": "pass",
+      "detail": "6 jumlah Rp berformat id-ID (titik ribuan)",
+      "rules": [
+        {
+          "ruleId": "number-formatting",
+          "priority": "LOW",
+          "rule": "Pakai format angka, tanggal, dan mata uang yang sadar locale pada sumbu dan label."
+        }
+      ]
+    }
+  ]
+}
