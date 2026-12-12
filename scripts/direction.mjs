@@ -293,11 +293,73 @@ export function uniquenessReview(dealt, veto) {
   if (brandLum !== null && brandLum <= 0.03 && (vermilion || acid)) {
     fired.push({ cluster: 'V2', signal: 'nearBlackPlusOneAccent', detail: `brand ${brandHex} (luminansi ${brandLum.toFixed(4)}) + aksen ${signalToken.hex} (${vermilion ? 'vermilion' : 'acid'})` });
   }
-  void veto;
+  // Fase 18 (Pekerja C): parameter `veto` TIDAK LAGI dibuang. Bila data
+  // veto (data/anti-default-veto.json) diberikan, SEMUA klaster V1–V8
+  // dievaluasi sebatas yang bisa diputuskan saat deal — dan klaster yang
+  // baru bisa diputuskan dari build (V3/V4/V5/V6) dicatat eksplisit
+  // `not_verified` (diputuskan pasca-build oleh qa-anti-default.mjs),
+  // bukan diam-diam dianggap lolos. Bila veto tidak diberikan (null —
+  // pemakaian lama / test), perilaku lama dipertahankan: hanya V1/V2
+  // inline yang dievaluasi, sisanya tercatat not_verified.
+  const serifDisplays = new Set(['Fraunces', 'Georgia', 'Times New Roman', 'Playfair Display', 'Libre Caslon', 'Cormorant Garamond']);
+  const displayFamily = dealt.typePairing?.display ?? null;
+  if (displayFamily && serifDisplays.has(displayFamily)) {
+    fired.push({ cluster: 'V1', signal: 'serifDisplay', detail: `display memakai serif kontras tinggi (${displayFamily})` });
+  }
+  const vetoClusters = [];
+  const pushVetoCluster = (id, status, detail, signals = []) => {
+    vetoClusters.push({ cluster: id, status, detail, signals });
+  };
+  if (veto && Array.isArray(veto.clusters)) {
+    const firedIds = new Set(fired.map((f) => f.cluster));
+    // V1: fail bila field + aksen keduanya kena; warn bila satu kena.
+    const v1Signals = fired.filter((f) => f.cluster === 'V1').map((f) => f.signal);
+    pushVetoCluster('V1',
+      v1Signals.includes('fieldHexNear') && v1Signals.includes('accentHexNear') ? 'fail'
+        : v1Signals.length ? 'warn' : 'pass',
+      v1Signals.length ? `sinyal V1 kena: ${v1Signals.join(', ')}` : 'tidak ada sinyal V1 pada palet/tipe yang di-deal',
+      v1Signals);
+    // V2: fail bila kedua sinyal kena; satu sinyal = warn (diagnosis).
+    const v2Signals = fired.filter((f) => f.cluster === 'V2').map((f) => f.signal);
+    pushVetoCluster('V2',
+      v2Signals.length >= 2 ? 'fail' : v2Signals.length ? 'warn' : 'pass',
+      v2Signals.length ? `sinyal V2 kena: ${v2Signals.join(', ')}` : 'tidak ada sinyal V2 pada palet yang di-deal',
+      v2Signals);
+    // V3–V6: butuh CSS/HTML build — tidak bisa diputuskan saat deal.
+    for (const id of ['V3', 'V4', 'V5', 'V6']) {
+      pushVetoCluster(id, 'not_verified',
+        `sinyal ${id} baru terbaca dari build (CSS/HTML) — diputuskan pasca-build oleh qa-anti-default.mjs, bukan di-deal`,
+        []);
+    }
+    // V7: deal hanya membawa SATU elemen berani (dealt moment) — lolos
+    // by construction; boldness di luar momen adalah keputusan build.
+    pushVetoCluster('V7', 'pass', 'deal membawa tepat satu elemen berani (dealt moment); boldness di luar momen diputus pasca-build', ['singleBoldElement']);
+    // V8: revealCount hanya bisa dibaca bila input membawa motion.
+    const revealCount = dealt.inputMotion?.revealCount ?? null;
+    if (revealCount === null) {
+      pushVetoCluster('V8', 'not_verified', 'revealCount tidak dideklarasikan di input deal — diputuskan pasca-build oleh qa-anti-default.mjs', []);
+    } else {
+      pushVetoCluster('V8', revealCount > 1 ? 'fail' : 'pass',
+        `revealCount ${revealCount} (maks 1)`, ['revealCount']);
+      if (revealCount > 1) fired.push({ cluster: 'V8', signal: 'revealCount', detail: `revealCount ${revealCount} > 1` });
+    }
+  } else {
+    for (const id of ['V1', 'V2', 'V3', 'V4', 'V5', 'V6', 'V7', 'V8']) {
+      const sigs = fired.filter((f) => f.cluster === id).map((f) => f.signal);
+      pushVetoCluster(id, sigs.length ? 'warn' : 'not_verified',
+        sigs.length ? `sinyal ${id} kena: ${sigs.join(', ')} (data veto tidak diberikan — evaluasi penuh butuh data/anti-default-veto.json)`
+          : `data veto tidak diberikan — ${id} belum dievaluasi penuh saat deal`,
+        sigs);
+    }
+    // V7 tanpa data veto: satu momen = satu elemen berani (pass).
+    const v7 = vetoClusters.find((c) => c.cluster === 'V7');
+    if (v7) { v7.status = 'pass'; v7.detail = 'deal membawa tepat satu elemen berani (dealt moment)'; v7.signals = ['singleBoldElement']; }
+  }
   const similarPromptWouldArriveHere = fired.length > 0;
   return {
     similarPromptWouldArriveHere,
     firedClusters: fired,
+    vetoClusters,
     changes: similarPromptWouldArriveHere
       ? [
           'Palet yang di-deal masuk klaster default — keunikan WAJIB ditebus di luar palet: layout dari framing hero yang di-deal, dan satu elemen berani (dealt moment), bukan dengan mengganti palet bila brief mematoknya.',
@@ -458,7 +520,7 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       ...(isContract ? [] : [String(input.direction?.mustNotDo ?? '')].filter(Boolean)),
     ],
   };
-  const review = uniquenessReview(dealt, null);
+  const review = uniquenessReview({ ...dealt, inputMotion: isContract ? input.motion ?? null : null }, opts.veto ?? null);
   plan.uniquenessReview = review;
 
   const direction = {
@@ -541,6 +603,11 @@ function main(argv) {
   const historyPath = resolve(opts.history ?? join(REPO, 'data', 'direction-history.json'));
   const catalogs = loadJson(catalogsPath);
   const history = existsSync(historyPath) ? loadJson(historyPath) : { entries: [] };
+  // Fase 18: veto anti-default penuh (V1–V8) dimuat di sini dan dibawa
+  // ke deal — uniquenessReview tidak lagi menerima null diam-diam.
+  const vetoPath = join(REPO, 'data', 'anti-default-veto.json');
+  opts.veto = existsSync(vetoPath) ? loadJson(vetoPath) : null;
+  if (!opts.veto) console.error('PERINGATAN: data/anti-default-veto.json tidak ditemukan — uniquenessReview hanya mengevaluasi V1/V2 inline');
   opts.inputPath = inputPath;
   let direction;
   try {

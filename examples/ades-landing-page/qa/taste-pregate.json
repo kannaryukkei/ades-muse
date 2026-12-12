@@ -7,13 +7,12 @@
     "commit": "952435f6",
     "license": "MIT"
   },
-  "site": "examples/ades-landing-page",
-  "gate": "GATE: PASS 0 (round 2 of max 3)",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
+  "gate": "GATE: PASS 0 (round 3 of max 3)",
   "gatePass": true,
-  "round": 2,
+  "round": 3,
   "counts": {
-    "manual": 2,
-    "pass": 13,
+    "pass": 26,
     "warn": 1
   },
   "waivers": {
@@ -24,8 +23,8 @@
     {
       "id": "T03",
       "name": "H1 names the category (2–8 words)",
-      "status": "manual",
-      "detail": "H1 adalah mood line yang di-pin brief (\"The brief wins\"); sub-headline menyebut kategori — T04 (fakta keras di layar pertama) yang menentukan"
+      "status": "pass",
+      "detail": "H1 menyebut kategori (\"Landing page yang hidup. Angkanya bisa dicek.\", 7 kata)"
     },
     {
       "id": "T05",
@@ -42,8 +41,8 @@
     {
       "id": "T07",
       "name": "Buttons: verb + object, 1–5 words",
-      "status": "manual",
-      "detail": "\"Roda Pagi live, bisa di-scroll\" — kata pertama \"Roda\" tidak ada di daftar kata kerja ADES, putuskan manual"
+      "status": "pass",
+      "detail": "8 label tombol = kata kerja + objek, 1–5 kata"
     },
     {
       "id": "T09",
@@ -55,7 +54,7 @@
       "id": "T12",
       "name": "Page <= ~900 words",
       "status": "pass",
-      "detail": "881 kata di halaman (anggaran ~900)"
+      "detail": "894 kata di halaman (anggaran ~900)"
     },
     {
       "id": "T13",
@@ -68,6 +67,54 @@
       "name": "Contrast-frame budget 5",
       "status": "pass",
       "detail": "4 frame kontras di copy positioning (budget 5) — ADES-ADAPT dari budget contrast Inggris repo"
+    },
+    {
+      "id": "T15",
+      "name": "reduced-motion guard",
+      "status": "pass",
+      "detail": "@media prefers-reduced-motion ditemukan (11 aturan transisi/animasi dijaga)"
+    },
+    {
+      "id": "T16",
+      "name": "heading-order",
+      "status": "pass",
+      "detail": "25 heading, 1× h1, tanpa loncat level"
+    },
+    {
+      "id": "T17",
+      "name": "skip-link",
+      "status": "pass",
+      "detail": "skip link ke konten utama ditemukan"
+    },
+    {
+      "id": "T18",
+      "name": "focus-visible",
+      "status": "pass",
+      "detail": ":focus-visible ditemukan di CSS"
+    },
+    {
+      "id": "T19",
+      "name": "lang attribute",
+      "status": "pass",
+      "detail": "<html lang=\"id\">"
+    },
+    {
+      "id": "T20",
+      "name": "page-meta",
+      "status": "pass",
+      "detail": "title \"ADES — Jasa pembuatan landing page 1 hal\" + meta description ada"
+    },
+    {
+      "id": "T21",
+      "name": "img-alt",
+      "status": "pass",
+      "detail": "4 <img>, semua ber-alt"
+    },
+    {
+      "id": "T22",
+      "name": "a11y-name",
+      "status": "pass",
+      "detail": "semua tombol/tautan punya nama aksesibel (teks / aria-label)"
     },
     {
       "id": "T08",
@@ -106,6 +153,12 @@
       "detail": "section kedua hanya mengintip 0px (maks 8px)"
     },
     {
+      "id": "T24-1440x900",
+      "name": "off-viewport: no element sticks past the viewport edge (1440x900)",
+      "status": "pass",
+      "detail": "tidak ada elemen melewati tepi viewport di 1440x900"
+    },
+    {
       "id": "T01-390x844",
       "name": "hero-screen: hero ends at the fold (390x844)",
       "status": "pass",
@@ -116,6 +169,18 @@
       "name": "copy-fact: first screen holds one hard fact (390)",
       "status": "pass",
       "detail": "layar pertama memuat fakta keras (angka/tempat/harga/tanggal)"
+    },
+    {
+      "id": "T23-390",
+      "name": "tap-size: interactive targets >= 44px (390)",
+      "status": "pass",
+      "detail": "target terkecil 342×44px (\"Apa itu ADES?\") di 390px"
+    },
+    {
+      "id": "T24-390x844",
+      "name": "off-viewport: no element sticks past the viewport edge (390x844)",
+      "status": "pass",
+      "detail": "tidak ada elemen melewati tepi viewport di 390x844"
     }
   ]
 }

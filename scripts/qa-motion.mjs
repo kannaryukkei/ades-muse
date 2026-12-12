@@ -8,7 +8,7 @@
  * gsap stays the runtime executor — this script checks the RULES,
  * it does not replace the runtime.
  *
- * Checks M01–M15:
+ * Checks M01–M18:
  *   M01 frequency gate: >=100 uses/day = no animation at all
  *   M02 every animation has a named purpose
  *   M03 easing: ease-out on enter, ease-in-out on movement, ease on
@@ -36,6 +36,9 @@
  *   M15 gsap token conformance: hero load-in 0.55s power3.out;
  *       reveal y:24 0.6s power2.out start 'top 88%' once; Lenis +
  *       lagSmoothing(0)
+ *   M16 transform-origin at the trigger, not center (Fase 18)
+ *   M17 hold/confirm timing: 2s linear + 200ms response (Fase 18)
+ *   M18 spring: critically damped, bounce 0.1–0.3 (Fase 18)
  *
  * Open conflicts this script records (never silently resolves):
  * - Reveal 0.6s passes emilkowalski's marketing allowance (0.5–0.6s)
@@ -48,12 +51,10 @@
  *   with reasons in docs/qa/motion-policy.md, not a repo claim.
  *
  * The canonical motion tokens live in data/motion-policy.json
- * ("aturan compiler motion"). HONEST CAVEAT: compile.mjs does NOT
- * read that file yet — wiring the compiler to it is outside this
- * worker's scope (compile.mjs is forbidden to touch). Until then the
- * file is the documented source of truth that qa-motion checks
- * against; the compiler's actual tokens are read from the contract
- * and from the built HTML/JS.
+ * ("aturan compiler motion"). Fase 18: compile.mjs now READS that
+ * file at build time (checkMotionPolicy — a mismatch is a build
+ * WARNING, not a hard fail, because fixtures legitimately declare
+ * 900/700/0ms; the hard gate stays here, M15).
  *
  * Usage: node scripts/qa-motion.mjs <site-dir>
  *   Writes <site>/qa/motion.json. Exit 0 when no check FAILs, 1 otherwise.
@@ -62,7 +63,7 @@
 import { join, resolve } from 'node:path';
 import {
   loadSite, lineAt, visibleText, allCssRules, parseDeclarations,
-  msValues, check, countByStatus, writeReport,
+  msValues, isDeadRule, check, countByStatus, writeReport,
 } from './qa-review-shared.mjs';
 
 export const MOTION_CANON = {
@@ -392,7 +393,81 @@ export const MOTION_CHECKS = [
   { id: 'M13', run: checkM13 },
   { id: 'M14', run: checkM14 },
   { id: 'M15', run: checkM15 },
+  { id: 'M16', run: checkM16 },
+  { id: 'M17', run: checkM17 },
+  { id: 'M18', run: checkM18 },
 ];
+
+// Fase 18 (aturan emilkowalski 7, 11, 12 — sebelumnya tanpa cek).
+// M16 transform-origin: scale/rotate yang bermakna (>3% atau rotate)
+// wajib mendeklarasikan transform-origin (bukan default center); zoom
+// hover <=3% (mis. scale(1.02)) tidak butuh origin — origin tidak
+// terlihat pada zoom sekecil itu. Hanya translate/opacity = pass.
+function checkM16(site) {
+  const offenders = [];
+  let animated = 0;
+  for (const r of allCssRules(site)) {
+    if (isDeadRule(r, site.html)) continue;
+    const d = parseDeclarations(r.declarations);
+    const transform = d.transform ?? '';
+    const hasTransformAnim = /transform/.test(d.transition ?? '') || /transform/.test(d.animation ?? '') || /scale\(|rotate\(/.test(transform);
+    if (!hasTransformAnim) continue;
+    animated++;
+    const scales = [...transform.matchAll(/scale(?:X|Y)?\(\s*([\d.]+)/g)].map((m) => Number(m[1]));
+    const rotates = [...transform.matchAll(/rotate\(\s*(-?[\d.]+)/g)].map((m) => Number(m[1]));
+    // Press feedback kanonis (M07: scale(0.97) @ :active) dikecualikan:
+    // origin center ADALAH trigger-nya untuk press — bukan pelanggaran
+    // aturan 7. Epsilon 0.031 menahan float 0.97 → 0.030000000000000027.
+    const isPressFeedback = /:active/.test(r.selector) && scales.length === 1 && Math.abs(scales[0] - 0.97) < 0.005;
+    const meaningful = !isPressFeedback
+      && (scales.some((s) => Math.abs(s - 1) > 0.031) || rotates.some((deg) => Math.abs(deg) > 0));
+    if (!meaningful) continue;
+    if (!/transform-origin/.test(r.declarations)) {
+      offenders.push(`${r.selector} (${transform.trim()}, baris ${r.line})`);
+    }
+  }
+  // GSAP inline: scale in JS without transformOrigin nearby.
+  const scripts = [...site.html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join('\n');
+  const jsScales = [...scripts.matchAll(/scale\s*:\s*([\d.]+)/g)].map((m) => Number(m[1]));
+  const jsMeaningful = jsScales.some((s) => Math.abs(s - 1) > 0.03);
+  if (jsMeaningful && !/transformOrigin/.test(scripts)) {
+    offenders.push('gsap/inline-JS: scale bermakna tanpa transformOrigin');
+  }
+  if (offenders.length) {
+    return check('M16', 'transform-origin at the trigger, not center', 'fail', offenders.slice(0, 3).join('; '));
+  }
+  return check('M16', 'transform-origin at the trigger, not center', 'pass',
+    animated ? 'scale/rotate bermakna punya transform-origin; sisanya hanya translate/zoom <=3%' : 'tidak ada animasi scale/rotate — transform-origin tidak relevan');
+}
+
+// M17 hold/asymmetric timing (aturan 11): hold 2s linear + respons
+// 200ms hanya berlaku bila build punya interaksi hold/konfirmasi.
+function checkM17(site) {
+  const motion = site.contract?.motion ?? {};
+  const interactions = motion.interactions ?? [];
+  const hasHold = interactions.some((i) => /hold|confirm|long-press/i.test(`${i.kind ?? ''} ${i.name ?? ''}`))
+    || /data-hold|longpress|press-and-hold/i.test(site.html);
+  if (!hasHold) {
+    return check('M17', 'hold/confirm timing (2s linear + 200ms response)', 'na', 'tidak ada interaksi hold/konfirmasi di build — aturan 11 tidak berlaku');
+  }
+  return check('M17', 'hold/confirm timing (2s linear + 200ms response)', 'manual',
+    'interaksi hold ditemukan — agen: verifikasi hold 2s linear + respons <=200ms di interaksi live');
+}
+
+// M18 spring/bounce (aturan 12): spring critically damped, bounce
+// 0,1–0,3 — hanya berlaku bila build memakai spring easing.
+function checkM18(site) {
+  const springs = site.contract?.motion?.springEasing ?? [];
+  const cssText = site.cssBlocks.map((b) => b.css).join('\n');
+  const overshoot = [...cssText.matchAll(/cubic-bezier\([^)]*\)/g)]
+    .map((m) => m[0].match(/cubic-bezier\(\s*[-\d.]+\s*,\s*([-\d.]+)/))
+    .filter((m) => m && Number(m[1]) > 1).length;
+  if (!springs.length && !overshoot) {
+    return check('M18', 'spring: critically damped, bounce 0.1–0.3', 'na', 'tidak ada spring easing di kontrak maupun CSS — aturan 12 tidak berlaku');
+  }
+  return check('M18', 'spring: critically damped, bounce 0.1–0.3', 'manual',
+    `${springs.length} spring di kontrak + ${overshoot} cubic-bezier overshoot di CSS — agen: baca nilai bounce/stiffness dari konfigurasi GSAP, bukan dari token kubik saja`);
+}
 
 export function runMotion(siteDir) {
   const site = loadSite(siteDir);
@@ -419,7 +494,7 @@ if (isMain) {
     stage: 'D6-motion',
     source: { repo: 'emilkowalski/emilkowalski-skills', skill: 'motion', runtime: 'gsap (executor, unchanged)' },
     site: siteDir,
-    note: 'Canonical tokens: data/motion-policy.json. compile.mjs does NOT read that file yet (outside scope) — this script checks the contract + built HTML/CSS against it.',
+    note: 'Canonical tokens: data/motion-policy.json. Fase 18: compile.mjs reads that file at build time (checkMotionPolicy, warning-level); this script is the hard gate (M15).',
     counts,
     checks,
   };

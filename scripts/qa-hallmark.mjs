@@ -7,6 +7,9 @@
  * gate FAILs), the Reflex gates are waivable only with a reason + a
  * re-derivable guard, and the 6-axis fingerprint blocks a build that
  * repeats more than 3 of 6 axes with any of the last 3 logged builds.
+ * Fase 18 adds Floor 5 as F17 (16 → 17 floor checks; F16 stays the
+ * roll-up) and the Finish F1–F26 structured intake (answered, never
+ * blocking) via runFinishIntake().
  *
  * What this script is and is not:
  * - Floor gates that can be decided from code are decided from code
@@ -230,6 +233,57 @@ export const FLOOR_GATES = [
       if (!clipped) problems.push('html/body tanpa overflow-x: clip');
       if (vw100) problems.push('ada 100vw di CSS yang hidup');
       return check('F04', 'overflow-x: clip; no 100vw', 'fail', problems.join('; '));
+    },
+  },
+  {
+    id: 'F17', floor: 5, name: 'Grid images shrink (minmax(0,1fr) tracks or min-width:0 items); display heads overflow-wrap + min-width:0',
+    run(site) {
+      // Hallmark Floor 5 (audit hallmark.md:41 butir 5): image grids use
+      // minmax(0, 1fr) so items can shrink; display heads get
+      // overflow-wrap: break-word + min-width: 0. ADES ADAPTASI TERCATAT
+      // (Fase 18, lihat docs/qa/orchestration.md §3.4): the literal
+      // minmax(0, 1fr) track form is NOT used on auto-fit card grids —
+      // with min 0, auto-fit fits one track per ITEM, so 3 cards squeeze
+      // into 3 narrow columns at 390px (measured layout regression).
+      // The equivalent guard is min-width: 0 on the grid ITEMS (track
+      // minimum 240/280px still governs column count, so layout is
+      // unchanged; long content inside an item can shrink instead of
+      // blowing the track out). Either form passes; neither = FAIL.
+      const problems = [];
+      const liveRules = allCssRules(site).filter((r) => !isDeadRule(r, site.html));
+      const imageGridRe = /(cards|cases|refs|showcase-grid|gallery|figures|hscroll)/i;
+      for (const r of liveRules) {
+        const d = parseDeclarations(r.declarations);
+        const cols = d['grid-template-columns'] ?? '';
+        if (!imageGridRe.test(r.selector) || !/minmax\(/.test(cols)) continue;
+        const trackOk = /minmax\(\s*0\s*,/.test(cols);
+        const base = r.selector.trim();
+        const itemOk = liveRules.some((ir) => ir.selector.split(',').some((sel) => sel.trim() === `${base}>*`)
+          && /min-width\s*:\s*0/.test(ir.declarations));
+        if (!trackOk && !itemOk) {
+          problems.push(`${r.selector} memakai ${cols.trim()} tanpa minmax(0, …) dan tanpa min-width:0 pada itemnya (baris ${r.line})`);
+        }
+      }
+      // Display heads: per heading LEVEL (h1 / h2) — a property counts
+      // when ANY live rule whose selector ends in that heading declares
+      // it. Contextual overrides (".hero h1 .line", color-only
+      // "section:nth-of-type(odd) h2") are not base head rules and must
+      // not fail the gate by omitting it.
+      for (const level of ['h1', 'h2']) {
+        const endRe = new RegExp(`(^|[\\s>+~])${level}$`);
+        const decls = liveRules
+          .filter((r) => r.selector.split(',').some((sel) => endRe.test(sel.trim())))
+          .map((r) => parseDeclarations(r.declarations));
+        if (!decls.length) continue;
+        const wrapOk = decls.some((d) => d['overflow-wrap'] === 'break-word');
+        const minOk = decls.some((d) => (d['min-width'] ?? '').trim() === '0');
+        if (!wrapOk || !minOk) {
+          problems.push(`display head "${level}" tanpa ${[!wrapOk && 'overflow-wrap:break-word', !minOk && 'min-width:0'].filter(Boolean).join(' + ')}`);
+        }
+      }
+      return problems.length
+        ? check('F17', 'Floor 5: shrinkable image grids + display-head wrap', 'fail', problems.join('; '))
+        : check('F17', 'Floor 5: shrinkable image grids + display-head wrap', 'pass', 'grid gambar bisa menyusut (minmax(0,1fr) atau min-width:0 item); display head overflow-wrap:break-word + min-width:0');
     },
   },
   {
@@ -807,6 +861,39 @@ export function readCritique(path) {
   };
 }
 
+/**
+ * Fase 18 (Pekerja C): Finish F1–F26 sebagai intake terstruktur.
+ * Hallmark Finish checks are ANSWERED, never blocking — before Fase 18
+ * they existed only as the first word of the finish-review prose
+ * (ship/fix/rebuild). The reviewer answers all 26 items in
+ * <site>/qa/finish-intake.json: { items: [{ id: 'F1', status:
+ * 'pass'|'fail'|'na', note }] }. Missing file = not provided (never a
+ * silent pass); a fail item is recorded, not hidden, and does not
+ * block SHIP by itself — it is the judge's structured verdict.
+ */
+export const FINISH_IDS = Array.from({ length: 26 }, (_, i) => `F${i + 1}`);
+export function runFinishIntake(siteDir) {
+  const intakePath = join(siteDir, 'qa', 'finish-intake.json');
+  if (!existsSync(intakePath)) {
+    return { provided: false, note: 'finish-intake.json belum diberikan — 26 Finish F1–F26 belum dijawab reviewer', items: [] };
+  }
+  let raw;
+  try {
+    raw = JSON.parse(readFileSync(intakePath, 'utf8'));
+  } catch (err) {
+    return { provided: false, note: `finish-intake.json tidak bisa dibaca: ${err.message}`, items: [] };
+  }
+  const byId = new Map((raw.items ?? []).map((it) => [String(it.id), it]));
+  const items = FINISH_IDS.map((id) => {
+    const it = byId.get(id);
+    if (!it) return { id, status: 'na', note: 'tidak dijawab reviewer' };
+    const status = ['pass', 'fail', 'na'].includes(it.status) ? it.status : 'na';
+    return { id, status, note: String(it.note ?? '').slice(0, 300) };
+  });
+  const counts = countByStatus(items.map((i) => ({ status: i.status })));
+  return { provided: true, answered: [...byId.keys()].filter((id) => FINISH_IDS.includes(id)).length, counts, items };
+}
+
 // ---------------------------------------------------------------------------
 // Runner + CLI
 // ---------------------------------------------------------------------------
@@ -979,6 +1066,9 @@ if (isMain) {
   const reflexOpenCount = reflexAfterWaiver.filter((c) => c.status === 'fail').length;
   const critiqueBlocks = critique.provided ? critique.blocks : false;
   const verdict = floorFailCount === 0 && reflexOpenCount === 0 && !critiqueBlocks ? 'SHIP' : 'FIX';
+  // Fase 18: Finish F1–F26 intake terstruktur (dijawab reviewer, tidak
+  // blocking — lihat runFinishIntake). Tidak ada di allChecks.
+  const finish = runFinishIntake(siteDir);
 
   const report = {
     tool: 'qa-hallmark.mjs',
@@ -995,6 +1085,7 @@ if (isMain) {
     rendered,
     counts,
     checks: allChecks,
+    finish, // Fase 18: Finish F1–F26 intake terstruktur (dijawab, tidak blocking)
     finishReview: verdict === 'SHIP'
       ? 'ship — 0 Floor FAIL + 0 Reflex terbuka (finish review tetap ditulis reviewer di konteks segar; lihat docs/qa/review-procedure.md)'
       : 'fix/rebuild — ada Floor FAIL atau Reflex terbuka; finish review oleh reviewer di konteks segar harus menyebut kata pertama recapture/rebuild/fix/ship',
@@ -1006,7 +1097,7 @@ if (isMain) {
     writeFileSync(logPath, `${JSON.stringify(log.slice(-10), null, 2)}\n`);
     console.log(`Fingerprint dicatat di ${logPath}`);
   }
-  console.log(`\nHALLMARK ${verdict} — Floor ${floorFailCount} FAIL / ${floorChecks.length} · Reflex terbuka ${reflexOpenCount} · waivers dipakai ${applied.length} · ditolak ${rejected.length}`);
+  console.log(`\nHALLMARK ${verdict} — Floor ${floorFailCount} FAIL / ${floorChecks.length} · Reflex terbuka ${reflexOpenCount} · waivers dipakai ${applied.length} · ditolak ${rejected.length} · Finish ${finish.provided ? `${finish.answered}/26 dijawab` : 'belum dijawab'}`);
   for (const c of allChecks.filter((x) => x.status === 'fail')) {
     console.log(`  FAIL ${c.id}: ${c.detail}`);
   }

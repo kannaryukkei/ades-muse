@@ -7,9 +7,12 @@ test('motion: clean fixture has no fails', (t) => {
   const dir = stageFixture(t, 'clean', CLEAN_CONTRACT);
   const { checks, counts } = runMotion(dir);
   assert.equal(counts.fail ?? 0, 0, JSON.stringify(checks.filter((c) => c.status === 'fail')));
-  assert.equal(checks.length, 15);
+  assert.equal(checks.length, 18);
   assert.equal(byId(checks, 'M13')?.status, 'pass', 'reduced-motion is a softer variant, not zero');
   assert.equal(byId(checks, 'M15')?.status, 'pass', 'gsap tokens match the canon');
+  assert.equal(byId(checks, 'M16')?.status, 'pass', 'transform-origin: no meaningful scale/rotate without origin');
+  assert.equal(byId(checks, 'M17')?.status, 'na', 'no hold interaction in the clean fixture');
+  assert.equal(byId(checks, 'M18')?.status, 'na', 'no spring easing in the clean fixture');
 });
 
 test('motion: sloppy fixture fails the named motion rules', (t) => {

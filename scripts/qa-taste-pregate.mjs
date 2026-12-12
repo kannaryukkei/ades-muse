@@ -14,6 +14,10 @@
  *   decidable on a v9 build (T01–T14 below). Checks that need the
  *   checker's full 11k-line engine (e.g. pixel-level empty-area
  *   measurement) are recorded as NOT_VERIFIED, never guessed.
+ * - Fase 18 ports 10 more consistency ids as T15–T24 (reduced-motion,
+ *   heading-order, skip-link, focus-visible, lang, page-meta, img-alt,
+ *   a11y-name, tap-size, off-viewport) — 12 → 22 machine checks.
+ *   T23/T24 are rendered (Playwright 390px); the other eight are static.
  * - Verdict is binary PASS/FAIL/WARN: passing this gate does NOT mean
  *   the page is good — it means it is not deterministically broken.
  *   Taste-skill itself has no quality gradient ("lolos gate ≠ bagus").
@@ -254,6 +258,100 @@ export const STATIC_CHECKS = [
         : check('T14', 'Contrast-frame budget 5', 'pass', `${frames.length} frame kontras di copy positioning (budget 5) — ADES-ADAPT dari budget contrast Inggris repo`);
     },
   },
+  // --- Fase 18: port 10 id consistency termurah (capacity-measurement §3.3).
+  {
+    id: 'T15', name: 'reduced-motion: motion has a reduced-motion guard',
+    run(site) {
+      const hasMedia = /@media[^{]*prefers-reduced-motion/.test(site.html);
+      const animated = allCssRules(site).filter((r) => /transition|animation/.test(r.declarations)).length;
+      if (!animated) return check('T15', 'reduced-motion guard', 'na', 'tidak ada transisi/animasi di halaman');
+      return hasMedia
+        ? check('T15', 'reduced-motion guard', 'pass', `@media prefers-reduced-motion ditemukan (${animated} aturan transisi/animasi dijaga)`)
+        : check('T15', 'reduced-motion guard', 'fail', `${animated} aturan transisi/animasi tanpa @media prefers-reduced-motion`);
+    },
+  },
+  {
+    id: 'T16', name: 'heading-order: exactly one h1, no skipped levels',
+    run(site) {
+      const levels = [...site.html.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
+      const h1Count = levels.filter((l) => l === 1).length;
+      const problems = [];
+      if (h1Count !== 1) problems.push(`${h1Count}× <h1> (harus tepat 1)`);
+      for (let i = 1; i < levels.length; i++) {
+        if (levels[i] > levels[i - 1] + 1) { problems.push(`loncat level h${levels[i - 1]} → h${levels[i]}`); break; }
+      }
+      return problems.length
+        ? check('T16', 'heading-order', 'fail', problems.join('; '))
+        : check('T16', 'heading-order', 'pass', `${levels.length} heading, 1× h1, tanpa loncat level`);
+    },
+  },
+  {
+    id: 'T17', name: 'skip-link: a skip link to main content exists',
+    run(site) {
+      const ok = /<a\b[^>]*href\s*=\s*"#(?:main|content|konten)"[^>]*>/i.test(site.html)
+        || /class\s*=\s*"[^"]*skip-link[^"]*"/i.test(site.html);
+      return ok
+        ? check('T17', 'skip-link', 'pass', 'skip link ke konten utama ditemukan')
+        : check('T17', 'skip-link', 'fail', 'tidak ada skip link (<a href="#main"> / .skip-link) — keyboard user harus tab melewati seluruh nav');
+    },
+  },
+  {
+    id: 'T18', name: 'focus-visible: :focus-visible rule exists in CSS',
+    run(site) {
+      const ok = allCssRules(site).some((r) => r.selector.includes(':focus-visible'));
+      return ok
+        ? check('T18', 'focus-visible', 'pass', ':focus-visible ditemukan di CSS')
+        : check('T18', 'focus-visible', 'fail', 'tidak ada aturan :focus-visible — fokus keyboard tidak terlihat');
+    },
+  },
+  {
+    id: 'T19', name: 'lang: <html lang> is declared',
+    run(site) {
+      const m = site.html.match(/<html\b[^>]*\blang\s*=\s*"([^"]+)"/i);
+      return m
+        ? check('T19', 'lang attribute', 'pass', `<html lang="${m[1]}">`)
+        : check('T19', 'lang attribute', 'fail', '<html> tanpa atribut lang');
+    },
+  },
+  {
+    id: 'T20', name: 'page-meta: <title> + meta description present',
+    run(site) {
+      const title = (site.html.match(/<title>([\s\S]*?)<\/title>/i) ?? [])[1]?.trim() ?? '';
+      const desc = /<meta\b[^>]*name\s*=\s*"description"[^>]*content\s*=\s*"[^"]+"/i.test(site.html);
+      const problems = [];
+      if (!title) problems.push('tanpa <title>');
+      if (!desc) problems.push('tanpa meta description');
+      return problems.length
+        ? check('T20', 'page-meta', 'fail', problems.join('; '))
+        : check('T20', 'page-meta', 'pass', `title "${title.slice(0, 40)}" + meta description ada`);
+    },
+  },
+  {
+    id: 'T21', name: 'img-alt: every <img> has a non-empty alt',
+    run(site) {
+      const imgs = [...site.html.matchAll(/<img\b[^>]*>/gi)];
+      const bad = imgs.filter((m) => !/\balt\s*=\s*"[^"]+"/.test(m[0]) || /\balt\s*=\s*""/.test(m[0]));
+      if (!imgs.length) return check('T21', 'img-alt', 'na', 'tidak ada <img> di halaman');
+      return bad.length
+        ? check('T21', 'img-alt', 'fail', `${bad.length}/${imgs.length} <img> tanpa alt non-kosong`)
+        : check('T21', 'img-alt', 'pass', `${imgs.length} <img>, semua ber-alt`);
+    },
+  },
+  {
+    id: 'T22', name: 'a11y-name: every button/link has an accessible name',
+    run(site) {
+      const bad = [];
+      for (const m of site.html.matchAll(/<(button|a)\b([^>]*)>([\s\S]*?)<\/(button|a)>/gi)) {
+        const attrs = m[2];
+        const text = visibleText(m[3]).trim();
+        const labelled = /aria-label\s*=\s*"[^"]+"/i.test(attrs) || /aria-labelledby\s*=\s*"/i.test(attrs) || /title\s*=\s*"[^"]+"/i.test(attrs);
+        if (!text && !labelled) bad.push(`<${m[1].toLowerCase()}> tanpa nama (baris ${lineAt(site.html, m.index)})`);
+      }
+      return bad.length
+        ? check('T22', 'a11y-name', 'fail', bad.slice(0, 3).join('; '))
+        : check('T22', 'a11y-name', 'pass', 'semua tombol/tautan punya nama aksesibel (teks / aria-label)');
+    },
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -298,6 +396,47 @@ export async function auditRenderedTaste(page) {
       // first viewport.
       const secondTop = sections[1] ? sections[1].top : null;
       const peekPx = secondTop !== null ? Math.max(0, height - secondTop) : 0;
+      // Fase 18 (T23/T24): smallest interactive target + elements that
+      // stick out past the viewport edge (measured, not guessed).
+      // Measured against the ACTUAL viewport (window.innerWidth), not
+      // the passed width — measure() is called for both widths in one
+      // evaluate, and only the call matching the live viewport is
+      // meaningful for these two checks (the CLI keeps T23/T24 from
+      // the run whose viewport matches, like T01/T04).
+      const vw = window.innerWidth;
+      const tapTargets = [...document.querySelectorAll('button, input, select, summary, a.cta, a.btn, a.ghost, a[class*="btn"]')]
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return { w: r.width, h: r.height, label: (el.innerText ?? el.getAttribute('aria-label') ?? el.tagName).trim().slice(0, 30) };
+        })
+        .filter((t) => t.w > 0 && t.h > 0);
+      const smallestTap = tapTargets.length
+        ? tapTargets.reduce((a, b) => (Math.min(a.w, a.h) <= Math.min(b.w, b.h) ? a : b))
+        : null;
+      const offViewportEls = [...document.querySelectorAll('body *')]
+        .filter((el) => {
+          if (el === document.body || el === document.documentElement) return false;
+          // Intentionally off-screen: skip link / visually-hidden.
+          const cls = typeof el.className === 'string' ? el.className : '';
+          if (/\b(skip-link|visually-hidden|sr-only)\b/.test(cls)) return false;
+          if (el.hasAttribute('hidden') || el.getAttribute('aria-hidden') === 'true') return false;
+          const r = el.getBoundingClientRect();
+          if (!(r.width > 0 && (r.right > vw + 1 || r.left < -1))) return false;
+          // Clipped by an overflow-hidden/clip ancestor (horizontal
+          // scroll container, body overflow-x: clip, decorative
+          // bleed) = not lost content: the page does not overflow and
+          // the element is reachable by design (scroll) or invisible
+          // by design. Only UNCLIPPED overhang counts.
+          let par = el.parentElement;
+          while (par) {
+            const o = getComputedStyle(par);
+            if (o.overflowX === 'hidden' || o.overflowX === 'clip') return false;
+            par = par.parentElement;
+          }
+          return true;
+        });
+      const offViewport = offViewportEls.slice(0, 3)
+        .map((el) => `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''}`);
       return {
         heroBottom: heroRect ? heroRect.bottom : null,
         viewportHeight: height,
@@ -305,6 +444,9 @@ export async function auditRenderedTaste(page) {
         sections,
         ctasInFirstViewport,
         peekPx,
+        smallestTap,
+        offViewportCount: offViewportEls.length,
+        offViewport,
       };
     };
     return { at1440: measure(1440, 900), at390: measure(390, 844) };
@@ -340,6 +482,26 @@ export async function auditRenderedTaste(page) {
   checks.push(peek <= 8
     ? check('T11', 'one-section: a screen shows one section', 'pass', `section kedua hanya mengintip ${Math.round(peek)}px (maks 8px)`)
     : check('T11', 'one-section: a screen shows one section', 'warn', `section kedua mengintip ${Math.round(peek)}px (maks 8px; 24px = WARN)`));
+  // Fase 18 (T23/T24): rendered — tap target at 390px, off-viewport at
+  // both viewports. data.at390 is only meaningful when the live viewport
+  // IS 390px (run 2); the CLI keeps the -390 records from run 2 only,
+  // like T01-390/T04-390.
+  const tap = data.at390.smallestTap;
+  if (!tap) {
+    checks.push(check('T23-390', 'tap-size: interactive targets >= 44px (390)', 'na', 'tidak ada target interaktif yang terukur di 390px'));
+  } else {
+    const minSide = Math.min(tap.w, tap.h);
+    checks.push(minSide >= 44
+      ? check('T23-390', 'tap-size: interactive targets >= 44px (390)', 'pass', `target terkecil ${Math.round(tap.w)}×${Math.round(tap.h)}px ("${tap.label}") di 390px`)
+      : minSide >= 24
+        ? check('T23-390', 'tap-size: interactive targets >= 44px (390)', 'warn', `target terkecil ${Math.round(tap.w)}×${Math.round(tap.h)}px ("${tap.label}") — di bawah 44px, di atas lantai WCAG 24px`)
+        : check('T23-390', 'tap-size: interactive targets >= 44px (390)', 'fail', `target terkecil ${Math.round(tap.w)}×${Math.round(tap.h)}px ("${tap.label}") — di bawah lantai 24px`));
+  }
+  for (const [label, m] of [['1440x900', data.at1440], ['390x844', data.at390]]) {
+    checks.push(m.offViewportCount === 0
+      ? check(`T24-${label}`, `off-viewport: no element sticks past the viewport edge (${label})`, 'pass', `tidak ada elemen melewati tepi viewport di ${label}`)
+      : check(`T24-${label}`, `off-viewport: no element sticks past the viewport edge (${label})`, 'fail', `${m.offViewportCount} elemen melewati tepi viewport (${m.offViewport.join(', ')})`));
+  }
   return { data, checks };
 }
 
@@ -409,10 +571,11 @@ if (isMain) {
       await page.waitForTimeout(300);
       const r390 = await auditRenderedTaste(page);
       // The 390 run re-measures everything; keep only its 390-specific
-      // records (T01-390x844, T04-390) to avoid double counting.
+      // records (T01-390x844, T04-390, T23-390, T24-390x844) to avoid
+      // double counting — the 1440 records stay from the first run.
       renderedChecks = [
-        ...renderedChecks.filter((c) => !c.id.startsWith('T01-390') && !c.id.startsWith('T04-390')),
-        ...r390.checks.filter((c) => c.id.startsWith('T01-390') || c.id.startsWith('T04-390')),
+        ...renderedChecks.filter((c) => !c.id.startsWith('T01-390') && !c.id.startsWith('T04-390') && !c.id.startsWith('T23-390') && !c.id.startsWith('T24-390')),
+        ...r390.checks.filter((c) => c.id.startsWith('T01-390') || c.id.startsWith('T04-390') || c.id.startsWith('T23-390') || c.id.startsWith('T24-390')),
       ];
     } finally {
       await browser.close();
@@ -425,6 +588,9 @@ if (isMain) {
       check('T04', 'copy-fact (rendered)', 'not_verified', 'browser tidak jalan'),
       check('T10', 'action-repeat (rendered)', 'not_verified', 'browser tidak jalan'),
       check('T11', 'one-section (rendered)', 'not_verified', 'browser tidak jalan'),
+      check('T23-390', 'tap-size (rendered)', 'not_verified', 'browser tidak jalan'),
+      check('T24-1440x900', 'off-viewport (rendered)', 'not_verified', 'browser tidak jalan'),
+      check('T24-390x844', 'off-viewport (rendered)', 'not_verified', 'browser tidak jalan'),
     ];
   }
 

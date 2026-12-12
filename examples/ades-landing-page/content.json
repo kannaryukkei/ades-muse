@@ -1,1 +1,441 @@
-{"_meta":"Content pack v12 — Fase 17 (di-build 12 Des 2026). Identitas proof-first (brand stance docs/qa/brand-stance.md) + showcase 3 situs live (Senja featured, Arunika, Roda Pagi) setelah Bukti Angka; kata dipangkas agar tetap ≤900. Testimoni (3) + studi kasus (3) tetap CONTOH FIKTIF atas izin user 12 Des ~07:42 — masing-masing ber-flag example:true dan di-render dengan badge 'Contoh' yang terlihat + catatan di section-nya, tidak pernah disajikan sebagai klien nyata. Fakta nyata tidak berubah (WA, harga, revisi, 7–14 hari, Roda Pagi = contoh internal, validator 467/467, LCP 256 ms, CLS 0, INP 48 ms; verdict owner Senja 9/10 dan Arunika 8,5/10 dari user).","business":{"address":"Online — seluruh Indonesia","city":"Online","kind":"Jasa pembuatan landing page","name":"ADES","shortName":"ADES"},"caseStudies":[{"detail":"Live 9 hari kerja. Menu, jam buka, tombol WhatsApp.","example":true,"kind":"Landing page warung kopi, Yogyakarta","name":"Kopi Langit","quote":"Halaman saya menjelaskan kenapa orang harus mampir.","result":"Reservasi WhatsApp 2,3× dalam 3 minggu."},{"detail":"Live 11 hari kerja. Paket foto, contoh hasil, tombol booking.","example":true,"kind":"Landing page studio foto, Surabaya","name":"Studio Foto Cahaya","result":"42 booking dari halaman dalam bulan pertama."},{"detail":"1 halaman: katalog bunga, harga per buket, tombol WhatsApp.","example":true,"kind":"Landing page toko bunga, Sidoarjo","name":"Toko Bunga Mekar","result":"Pesanan online naik 38% dalam 2 bulan.","timeline":"Brief, kontrak, lalu live 8 hari kerja."}],"ctaBand":{"primaryLabel":"Pesan paket starter","secondaryHref":"#contoh-nyata","secondaryLabel":"Lihat contohnya","tagline":"Ceritakan bisnismu, setujui kontraknya, lalu live. Kontrak disetujui dulu."},"faq":[{"a":"Sistem pembuat landing page 1 halaman: brief jadi kontrak desain, lalu di-build dan dicek QA gate v2.7 sebelum diserahkan.","q":"Apa itu ADES?"},{"a":"Paket starter Rp1.500.000 untuk 1 landing page. Termasuk 2 revisi, selesai 7–14 hari kerja.","q":"Berapa harganya?"},{"a":"Chat WhatsApp +62 812-4602-7946. Ceritakan bisnismu — brief jadi kontrak yang kamu setujui dulu.","q":"Bagaimana cara memesan?"},{"a":"Konsultasi 24 jam via WhatsApp. Brief, revisi, dan serah terima lewat chat.","q":"Kapan bisa konsultasi?"},{"a":"Tidak ada. Yang ada: konsultasi gratis, kontrak disetujui dulu, dan 2 revisi.","q":"Apakah ada garansi uang kembali?"},{"a":"Tidak — keduanya contoh berlabel 'Contoh'. Bukti nyatanya: Roda Pagi yang live dan validator 467/467.","q":"Apakah testimoni dan studi kasus di halaman ini nyata?"}],"faqCta":{"label":"Tanya lewat WhatsApp","url":"https://wa.me/6281246027946"},"footer":{"cols":[{"html":"<p>ADES, jasa pembuatan landing page 1 halaman. Chat WhatsApp +62 812-4602-7946.</p>","title":"ADES"},{"items":["Setiap hari via WhatsApp","Tidak ada hari tutup"],"title":"Konsultasi"},{"items":["Paket Starter, 1 landing page","Tier business belum dijual."],"title":"Layanan"}],"credits":"<p>Halaman ini dibangun dengan ADES. Roda Pagi contoh internal, bukan klien berbayar. Belum ada testimoni klien.</p>"},"gallery":{"captions":{"assets/roda-pagi-desktop.png":{"alt":"Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000","caption":"Roda Pagi di desktop, contoh internal, live."},"assets/roda-pagi-harga.png":{"alt":"Papan harga Roda Pagi: Tune-up dasar Rp150.000","caption":"Papan harga Roda Pagi."},"assets/roda-pagi-mobile.png":{"alt":"Roda Pagi di HP: foto di atas, panel gelap di bawah","caption":"Roda Pagi di HP, contoh internal, live."}},"figures":["assets/roda-pagi-desktop.png","assets/roda-pagi-mobile.png","assets/roda-pagi-harga.png"],"intro":"Roda Pagi dibangun dengan ADES dan live. 1 contoh internal, bukan portofolio."},"headlines":{"Bukti Angka":"Angka yang bisa dicek.","Cara Kerja":"Cara kerja: 3 langkah, situs beres.","Contoh Nyata":"Buktinya, bukan janjinya.","FAQ":"Yang perlu kamu tahu.","Jam & Lokasi":"Konsultasi 24 jam.","Kenapa ADES":"Kenapa ADES, bukan template?","Layanan & Harga":"Harga jelas sebelum mulai.","Siap Pesan?":"Siap pesan paket starter?","Studi Kasus":"Hasilnya, bukan janjinya — contoh.","Testimoni":"Kata mereka — contoh."},"heroAlt":"Tangkapan layar Roda Pagi di desktop: hero bengkel motor dengan foto dan harga Rp150.000","heroFacts":["Jasa pembuatan landing page <b>1 halaman</b>","Validator <b>467/467</b> atas build v5"],"heroPhotoCaption":"Tangkapan layar Roda Pagi — contoh internal ADES yang live. Bukan foto stok.","heroSub":"Jasa pembuatan landing page 1 halaman. Validator 467/467 atas build v5. Konsultasi via WhatsApp.","hours":{"address":{"big":"Online — seluruh Indonesia","label":"Layanan","note":"Layanan online, lewat chat."},"closeHour":24,"closedDayIndex":-1,"openHour":0,"rows":[{"day":"Senin – Minggu","time":"24 jam — konsultasi via WhatsApp"}]},"kenapa":[{"body":"1 harga tetap untuk 1 landing page. Tambahan apa pun kamu tahu dulu.","title":"Harga tetap, tanpa kejutan"},{"body":"Roda Pagi dibangun dengan ADES dan live. Bisa dibuka dan dicek sekarang.","title":"Bukti dulu, janji belakangan"},{"body":"Brief jadi kontrak desain yang kamu setujui dulu, sebelum ada yang di-build.","title":"Kontrak dulu, baru build"},{"body":"Tanya harga, proses, dan revisi lewat WhatsApp setiap hari.","title":"Konsultasi 24 jam"}],"metaDescription":"ADES — jasa pembuatan landing page 1 halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Chat WhatsApp 24 jam.","nav":[{"href":"#bukti-angka","label":"Bukti Angka"},{"href":"#kenapa-ades","label":"Kenapa ADES"},{"href":"#cara-kerja","label":"Cara Kerja"},{"href":"#layanan-harga","label":"Harga"},{"href":"#contoh-nyata","label":"Contoh Nyata"},{"href":"#faq","label":"FAQ"},{"href":"#siap-pesan","label":"Siap Pesan?"}],"proofNumbers":[{"source":"Paket Starter final (brief + kontrak v6).","text":"Rp1.500.000"},{"source":"Validator repo atas build Pilot 1 v5, 12 Des 2026 (laporan Fase 10).","text":"467/467"},{"source":"ades build --validate atas Pilot 1 v5, 12 Des 2026 (laporan Fase 10).","text":"223/223"},{"source":"web-vitals atas build v5, Fase 10.","text":"LCP 256 ms"},{"source":"web-vitals atas build v5, Fase 10.","text":"CLS 0"},{"source":"web-vitals atas build v5, Fase 10.","text":"INP 48 ms"},{"source":"Keputusan user 11 Des 2026: konsultasi 24 jam.","text":"24 jam"},{"source":"Paket Starter final (brief + kontrak v6).","text":"2 revisi"},{"source":"Paket Starter final (brief + kontrak v6).","text":"7–14 hari kerja"}],"proofStrip":[{"label":"Harga tetap Paket Starter.","stat":"Rp1.500.000"},{"label":"Validator repo atas build v5.","stat":"467/467"},{"label":"CLS 0, INP 48 ms (web-vitals build v5).","stat":"LCP 256 ms"}],"referenceRepos":[{"component":"Motion — load-in hero, reveal galeri","icon":"zap","name":"GSAP","state":"dipakai langsung","url":"https://github.com/greensock/GSAP"},{"component":"Reveal galeri saat scroll, satu momen","icon":"layers","name":"ScrollTrigger","state":"dipakai langsung","url":"https://github.com/greensock/GSAP"},{"component":"Smooth scroll seluruh halaman","icon":"move","name":"Lenis","state":"dipakai langsung","url":"https://github.com/darkroomengineering/lenis"},{"component":"Ikon SVG inline di kartu ini","icon":"pen","name":"Lucide","state":"dipakai langsung","url":"https://github.com/lucide-icons/lucide"},{"component":"Tipografi — Space Grotesk + Inter","icon":"type","name":"Google Fonts","state":"dipakai langsung","url":"https://github.com/google/fonts"},{"component":"Pola kartu layanan + kartu aturan","icon":"layout-grid","name":"shadcn-ui","state":"dipakai langsung","url":"https://github.com/shadcn-ui/ui"},{"component":"Pola urutan + komposisi section halaman ini","icon":"book-open","name":"HyperUI","state":"pola diterjemahkan","url":"https://github.com/markmead/hyperui"},{"component":"Pola mockup laptop/phone + jumbotron","icon":"image","name":"Flowbite","state":"pola diterjemahkan","url":"https://github.com/themesberg/flowbite"},{"component":"Lightbox galeri — klik, gambar penuh","icon":"eye","name":"PhotoSwipe","state":"dipakai langsung","url":"https://github.com/dimsemenov/photoswipe"},{"component":"Skala tipe fluid — H1/H2","icon":"scale","name":"Open Props","state":"token disalin","url":"https://github.com/argyleink/open-props"},{"component":"QA performa — LCP/CLS/INP build nyata","icon":"gauge","name":"web-vitals","state":"QA saja","url":"https://github.com/GoogleChrome/web-vitals"},{"component":"QA rendered — klik, overflow, screenshot","icon":"shield-check","name":"Playwright","state":"QA saja","url":"https://github.com/microsoft/playwright"}],"riskReversal":"Konsultasi gratis 24 jam. Kontrak disetujui dulu, baru di-build. 2 revisi termasuk.","showcase":[{"detail":"Harga di depan, kursi ditahan. Potong Reguler Rp45.000.","fact":"Verdict owner: 9/10","featured":true,"kind":"Barbershop, Yogyakarta","name":"Pangkas Senja","url":"https://kannaryukkei.github.io/ades-muse/examples/pangkas-senja/"},{"detail":"Potong rapi, harga jelas. Regular Rp55.000.","fact":"Verdict owner: 8,5/10","kind":"Barbershop, Surabaya","name":"Arunika","url":"https://kannaryukkei.github.io/ades-muse/examples/arunika/"},{"detail":"Tune-up dasar Rp150.000. Bukan klien berbayar.","fact":"Live, dibangun ulang dari kontrak","kind":"Bengkel sepeda, contoh internal","name":"Roda Pagi","url":"https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/"}],"services":{"flat":[{"name":"Paket Starter — Landing page 1 halaman","price":"Rp1.500.000","priceSuffix":""}],"groups":[{"items":[{"desc":"1 landing page statis untuk 1 bisnis, 1 audiens, 1 tujuan konversi. Brief, kontrak, build, QA, deploy. Termasuk 2 revisi, selesai 7–14 hari kerja.","name":"Paket Starter — Landing page 1 halaman","note":"","price":"Rp1.500.000","priceSuffix":""}],"title":"Paket"}]},"statusPillInitial":"Konsultasi 24 jam via WhatsApp","steps":{"items":[{"body":"Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman.","title":"Ceritakan bisnismu"},{"body":"Brief jadi kontrak desain, disetujui dulu sebelum di-build.","title":"Setujui kontraknya"},{"body":"Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu live.","title":"Build, QA, lalu live"}],"photoAlt":"Meja kerja dengan laptop berkode — tempat landing page dibangun","photoCaption":"Foto ilustrasi berlisensi — meja kerja, bukan foto ADES."},"testimonials":[{"area":"Yogyakarta","context":"Warung kopi, Yogyakarta.","example":true,"name":"Rani Wijaya","org":"Kopi Langit","outcome":"Reservasi WhatsApp naik 2,3× dalam 3 minggu.","quote":"Halaman saya menjelaskan kenapa orang harus mampir. Saya kirim linknya.","role":"Owner","service":"Landing page Paket Starter"},{"area":"Surabaya","example":true,"name":"Bimo Prasetyo","org":"Studio Foto Cahaya","outcome":"42 booking dari halaman dalam bulan pertama.","quote":"Klien baca halaman, lalu langsung booking.","role":"Founder","service":"Landing page Paket Starter"},{"area":"Sidoarjo","example":true,"name":"Sinta Maharani","org":"Toko Bunga Mekar","outcome":"Pesanan online naik 38% dalam 2 bulan.","quote":"Saya kira landing page itu buat perusahaan besar. Ternyata toko bunga pun bisa.","rating":"5/5","role":"Owner","service":"Landing page Paket Starter"}],"timezone":"Asia/Jakarta","title":"ADES — Jasa pembuatan landing page 1 halaman, lolos QA"}
+{
+  "_meta": "Content pack v13 — Fase 18 (di-build 12 Des 2026). Layar pertama baru dari D1 seed 7: H1 'Landing page yang hidup. / Angkanya bisa dicek.' (promise, attested), palet hijau-aram registry-proof, Fraunces + Inter, hero editorial-asymmetric (demo iframe dihapus, foto Roda Pagi jadi kolom foto). Identitas proof-first (brand stance docs/qa/brand-stance.md) + showcase 3 situs live (Senja featured, Arunika, Roda Pagi) setelah Bukti Angka; kata dipangkas agar tetap ≤900. Testimoni (3) + studi kasus (3) tetap CONTOH FIKTIF atas izin user 12 Des ~07:42 — masing-masing ber-flag example:true dan di-render dengan badge 'Contoh' yang terlihat + catatan di section-nya, tidak pernah disajikan sebagai klien nyata. Fakta nyata tidak berubah (WA, harga, revisi, 7–14 hari, Roda Pagi = contoh internal, validator 467/467, LCP 256 ms, CLS 0, INP 48 ms; verdict owner Senja 9/10 dan Arunika 8,5/10 dari user).",
+  "business": {
+    "address": "Online — seluruh Indonesia",
+    "city": "Online",
+    "kind": "Jasa pembuatan landing page",
+    "name": "ADES",
+    "shortName": "ADES"
+  },
+  "caseStudies": [
+    {
+      "detail": "Live 9 hari kerja. Menu, jam buka, tombol WhatsApp.",
+      "example": true,
+      "kind": "Landing page warung kopi, Yogyakarta",
+      "name": "Kopi Langit",
+      "quote": "Halaman saya menjelaskan kenapa orang harus mampir.",
+      "result": "Reservasi WhatsApp 2,3× dalam 3 minggu."
+    },
+    {
+      "detail": "Live 11 hari kerja. Paket foto, contoh hasil, tombol booking.",
+      "example": true,
+      "kind": "Landing page studio foto, Surabaya",
+      "name": "Studio Foto Cahaya",
+      "result": "42 booking dari halaman dalam bulan pertama."
+    },
+    {
+      "detail": "1 halaman: katalog bunga, harga per buket, tombol WhatsApp.",
+      "example": true,
+      "kind": "Landing page toko bunga, Sidoarjo",
+      "name": "Toko Bunga Mekar",
+      "result": "Pesanan online naik 38% dalam 2 bulan.",
+      "timeline": "Brief, kontrak, lalu live 8 hari kerja."
+    }
+  ],
+  "ctaBand": {
+    "primaryLabel": "Pesan paket starter",
+    "secondaryHref": "#contoh-nyata",
+    "secondaryLabel": "Lihat contohnya",
+    "tagline": "Ceritakan bisnismu, setujui kontraknya, lalu live. Kontrak disetujui dulu."
+  },
+  "faq": [
+    {
+      "a": "Sistem pembuat landing page 1 halaman: brief jadi kontrak desain, lalu di-build dan dicek QA gate v2.7 sebelum diserahkan.",
+      "q": "Apa itu ADES?"
+    },
+    {
+      "a": "Paket starter Rp1.500.000 untuk 1 landing page. Termasuk 2 revisi, selesai 7–14 hari kerja.",
+      "q": "Berapa harganya?"
+    },
+    {
+      "a": "Chat WhatsApp +62 812-4602-7946. Ceritakan bisnismu — brief jadi kontrak yang kamu setujui dulu.",
+      "q": "Bagaimana cara memesan?"
+    },
+    {
+      "a": "Konsultasi 24 jam via WhatsApp. Brief, revisi, dan serah terima lewat chat.",
+      "q": "Kapan bisa konsultasi?"
+    },
+    {
+      "a": "Tidak ada. Yang ada: konsultasi gratis, kontrak disetujui dulu, dan 2 revisi.",
+      "q": "Apakah ada garansi uang kembali?"
+    },
+    {
+      "a": "Tidak — keduanya contoh berlabel 'Contoh'. Bukti nyatanya: Roda Pagi yang live dan validator 467/467.",
+      "q": "Apakah testimoni dan studi kasus di halaman ini nyata?"
+    }
+  ],
+  "faqCta": {
+    "label": "Tanya lewat WhatsApp",
+    "url": "https://wa.me/6281246027946"
+  },
+  "footer": {
+    "cols": [
+      {
+        "html": "<p>ADES, jasa pembuatan landing page 1 halaman. Chat WhatsApp +62 812-4602-7946.</p>",
+        "title": "ADES"
+      },
+      {
+        "items": [
+          "Setiap hari via WhatsApp",
+          "Tidak ada hari tutup"
+        ],
+        "title": "Konsultasi"
+      },
+      {
+        "items": [
+          "Paket Starter, 1 landing page",
+          "Tier business belum dijual."
+        ],
+        "title": "Layanan"
+      }
+    ],
+    "credits": "<p>Halaman ini dibangun dengan ADES. Roda Pagi contoh internal, bukan klien berbayar. Belum ada testimoni klien.</p>"
+  },
+  "gallery": {
+    "captions": {
+      "assets/roda-pagi-desktop.png": {
+        "alt": "Roda Pagi di desktop: hero dengan foto bengkel dan harga Rp150.000",
+        "caption": "Roda Pagi di desktop, contoh internal, live."
+      },
+      "assets/roda-pagi-harga.png": {
+        "alt": "Papan harga Roda Pagi: Tune-up dasar Rp150.000",
+        "caption": "Papan harga Roda Pagi."
+      },
+      "assets/roda-pagi-mobile.png": {
+        "alt": "Roda Pagi di HP: foto di atas, panel gelap di bawah",
+        "caption": "Roda Pagi di HP, contoh internal, live."
+      }
+    },
+    "figures": [
+      "assets/roda-pagi-desktop.png",
+      "assets/roda-pagi-mobile.png",
+      "assets/roda-pagi-harga.png"
+    ],
+    "intro": "Roda Pagi dibangun dengan ADES dan live. 1 contoh internal, bukan portofolio."
+  },
+  "headlines": {
+    "Bukti Angka": "Angka yang bisa dicek.",
+    "Cara Kerja": "Cara kerja: 3 langkah, situs beres.",
+    "Contoh Nyata": "Buktinya, bukan janjinya.",
+    "FAQ": "Yang perlu kamu tahu.",
+    "Jam & Lokasi": "Konsultasi 24 jam.",
+    "Kenapa ADES": "Kenapa ADES, bukan template?",
+    "Layanan & Harga": "Harga jelas sebelum mulai.",
+    "Siap Pesan?": "Siap pesan paket starter?",
+    "Studi Kasus": "Hasilnya, bukan janjinya — contoh.",
+    "Testimoni": "Kata mereka — contoh."
+  },
+  "heroAlt": "Tangkapan layar Roda Pagi di desktop: hero bengkel motor dengan foto dan harga Rp150.000",
+  "heroFacts": [
+    "Jasa pembuatan landing page <b>1 halaman</b>",
+    "Validator <b>467/467</b> atas build v5"
+  ],
+  "heroPhotoCaption": "Tangkapan layar Roda Pagi — contoh internal ADES yang live. Bukan foto stok.",
+  "heroSub": "Jasa pembuatan landing page 1 halaman. Validator 467/467 atas build v5. Konsultasi via WhatsApp.",
+  "hours": {
+    "address": {
+      "big": "Online — seluruh Indonesia",
+      "label": "Layanan",
+      "note": "Layanan online, lewat chat."
+    },
+    "closeHour": 24,
+    "closedDayIndex": -1,
+    "openHour": 0,
+    "rows": [
+      {
+        "day": "Senin – Minggu",
+        "time": "24 jam — konsultasi via WhatsApp"
+      }
+    ]
+  },
+  "kenapa": [
+    {
+      "body": "1 harga tetap untuk 1 landing page. Tambahan apa pun kamu tahu dulu.",
+      "title": "Harga tetap, tanpa kejutan"
+    },
+    {
+      "body": "Roda Pagi dibangun dengan ADES dan live. Bisa dibuka dan dicek sekarang.",
+      "title": "Bukti dulu, janji belakangan"
+    },
+    {
+      "body": "Brief jadi kontrak desain yang kamu setujui dulu, sebelum ada yang di-build.",
+      "title": "Kontrak dulu, baru build"
+    },
+    {
+      "body": "Tanya harga, proses, dan revisi lewat WhatsApp setiap hari.",
+      "title": "Konsultasi 24 jam"
+    }
+  ],
+  "metaDescription": "ADES — jasa pembuatan landing page 1 halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Chat WhatsApp 24 jam.",
+  "nav": [
+    {
+      "href": "#bukti-angka",
+      "label": "Bukti Angka"
+    },
+    {
+      "href": "#kenapa-ades",
+      "label": "Kenapa ADES"
+    },
+    {
+      "href": "#cara-kerja",
+      "label": "Cara Kerja"
+    },
+    {
+      "href": "#layanan-harga",
+      "label": "Harga"
+    },
+    {
+      "href": "#contoh-nyata",
+      "label": "Contoh Nyata"
+    },
+    {
+      "href": "#faq",
+      "label": "FAQ"
+    },
+    {
+      "href": "#siap-pesan",
+      "label": "Siap Pesan?"
+    }
+  ],
+  "proofNumbers": [
+    {
+      "source": "Paket Starter final (brief + kontrak v6).",
+      "text": "Rp1.500.000"
+    },
+    {
+      "source": "Validator repo atas build Pilot 1 v5, 12 Des 2026 (laporan Fase 10).",
+      "text": "467/467"
+    },
+    {
+      "source": "ades build --validate atas Pilot 1 v5, 12 Des 2026 (laporan Fase 10).",
+      "text": "223/223"
+    },
+    {
+      "source": "web-vitals atas build v5, Fase 10.",
+      "text": "LCP 256 ms"
+    },
+    {
+      "source": "web-vitals atas build v5, Fase 10.",
+      "text": "CLS 0"
+    },
+    {
+      "source": "web-vitals atas build v5, Fase 10.",
+      "text": "INP 48 ms"
+    },
+    {
+      "source": "Keputusan user 11 Des 2026: konsultasi 24 jam.",
+      "text": "24 jam"
+    },
+    {
+      "source": "Paket Starter final (brief + kontrak v6).",
+      "text": "2 revisi"
+    },
+    {
+      "source": "Paket Starter final (brief + kontrak v6).",
+      "text": "7–14 hari kerja"
+    }
+  ],
+  "proofStrip": [
+    {
+      "label": "Harga tetap Paket Starter.",
+      "stat": "Rp1.500.000"
+    },
+    {
+      "label": "Validator repo atas build v5.",
+      "stat": "467/467"
+    },
+    {
+      "label": "CLS 0, INP 48 ms (web-vitals build v5).",
+      "stat": "LCP 256 ms"
+    }
+  ],
+  "referenceRepos": [
+    {
+      "component": "Motion — load-in hero, reveal galeri",
+      "icon": "zap",
+      "name": "GSAP",
+      "state": "dipakai langsung",
+      "url": "https://github.com/greensock/GSAP"
+    },
+    {
+      "component": "Reveal galeri saat scroll, satu momen",
+      "icon": "layers",
+      "name": "ScrollTrigger",
+      "state": "dipakai langsung",
+      "url": "https://github.com/greensock/GSAP"
+    },
+    {
+      "component": "Smooth scroll seluruh halaman",
+      "icon": "move",
+      "name": "Lenis",
+      "state": "dipakai langsung",
+      "url": "https://github.com/darkroomengineering/lenis"
+    },
+    {
+      "component": "Ikon SVG inline di kartu ini",
+      "icon": "pen",
+      "name": "Lucide",
+      "state": "dipakai langsung",
+      "url": "https://github.com/lucide-icons/lucide"
+    },
+    {
+      "component": "Tipografi — Fraunces + Inter",
+      "icon": "type",
+      "name": "Google Fonts",
+      "state": "dipakai langsung",
+      "url": "https://github.com/google/fonts"
+    },
+    {
+      "component": "Pola kartu layanan + kartu aturan",
+      "icon": "layout-grid",
+      "name": "shadcn-ui",
+      "state": "dipakai langsung",
+      "url": "https://github.com/shadcn-ui/ui"
+    },
+    {
+      "component": "Pola urutan + komposisi section halaman ini",
+      "icon": "book-open",
+      "name": "HyperUI",
+      "state": "pola diterjemahkan",
+      "url": "https://github.com/markmead/hyperui"
+    },
+    {
+      "component": "Pola mockup laptop/phone + jumbotron",
+      "icon": "image",
+      "name": "Flowbite",
+      "state": "pola diterjemahkan",
+      "url": "https://github.com/themesberg/flowbite"
+    },
+    {
+      "component": "Lightbox galeri — klik, gambar penuh",
+      "icon": "eye",
+      "name": "PhotoSwipe",
+      "state": "dipakai langsung",
+      "url": "https://github.com/dimsemenov/photoswipe"
+    },
+    {
+      "component": "Skala tipe fluid — H1/H2",
+      "icon": "scale",
+      "name": "Open Props",
+      "state": "token disalin",
+      "url": "https://github.com/argyleink/open-props"
+    },
+    {
+      "component": "QA performa — LCP/CLS/INP build nyata",
+      "icon": "gauge",
+      "name": "web-vitals",
+      "state": "QA saja",
+      "url": "https://github.com/GoogleChrome/web-vitals"
+    },
+    {
+      "component": "QA rendered — klik, overflow, screenshot",
+      "icon": "shield-check",
+      "name": "Playwright",
+      "state": "QA saja",
+      "url": "https://github.com/microsoft/playwright"
+    }
+  ],
+  "riskReversal": "Konsultasi gratis 24 jam. Kontrak disetujui dulu, baru di-build. 2 revisi termasuk.",
+  "showcase": [
+    {
+      "detail": "Harga di depan, kursi ditahan. Potong Reguler Rp45.000.",
+      "fact": "Verdict owner: 9/10",
+      "featured": true,
+      "kind": "Barbershop, Yogyakarta",
+      "name": "Pangkas Senja",
+      "url": "https://kannaryukkei.github.io/ades-muse/examples/pangkas-senja/"
+    },
+    {
+      "detail": "Potong rapi, harga jelas. Regular Rp55.000.",
+      "fact": "Verdict owner: 8,5/10",
+      "kind": "Barbershop, Surabaya",
+      "name": "Arunika",
+      "url": "https://kannaryukkei.github.io/ades-muse/examples/arunika/"
+    },
+    {
+      "detail": "Tune-up dasar Rp150.000. Bukan klien berbayar.",
+      "fact": "Live, dibangun ulang dari kontrak",
+      "kind": "Bengkel sepeda, contoh internal",
+      "name": "Roda Pagi",
+      "url": "https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/"
+    }
+  ],
+  "services": {
+    "flat": [
+      {
+        "name": "Paket Starter — Landing page 1 halaman",
+        "price": "Rp1.500.000",
+        "priceSuffix": ""
+      }
+    ],
+    "groups": [
+      {
+        "items": [
+          {
+            "desc": "1 landing page statis untuk 1 bisnis, 1 audiens, 1 tujuan konversi. Brief, kontrak, build, QA, deploy. Termasuk 2 revisi, selesai 7–14 hari kerja.",
+            "name": "Paket Starter — Landing page 1 halaman",
+            "note": "",
+            "price": "Rp1.500.000",
+            "priceSuffix": ""
+          }
+        ],
+        "title": "Paket"
+      }
+    ]
+  },
+  "statusPillInitial": "Konsultasi via WhatsApp",
+  "steps": {
+    "items": [
+      {
+        "body": "Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman.",
+        "title": "Ceritakan bisnismu"
+      },
+      {
+        "body": "Brief jadi kontrak desain, disetujui dulu sebelum di-build.",
+        "title": "Setujui kontraknya"
+      },
+      {
+        "body": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu live.",
+        "title": "Build, QA, lalu live"
+      }
+    ],
+    "photoAlt": "Meja kerja dengan laptop berkode — tempat landing page dibangun",
+    "photoCaption": "Foto ilustrasi berlisensi — meja kerja, bukan foto ADES."
+  },
+  "testimonials": [
+    {
+      "area": "Yogyakarta",
+      "context": "Warung kopi, Yogyakarta.",
+      "example": true,
+      "name": "Rani Wijaya",
+      "org": "Kopi Langit",
+      "outcome": "Reservasi WhatsApp naik 2,3× dalam 3 minggu.",
+      "quote": "Halaman saya menjelaskan kenapa orang harus mampir. Saya kirim linknya.",
+      "role": "Owner",
+      "service": "Landing page Paket Starter"
+    },
+    {
+      "area": "Surabaya",
+      "example": true,
+      "name": "Bimo Prasetyo",
+      "org": "Studio Foto Cahaya",
+      "outcome": "42 booking dari halaman dalam bulan pertama.",
+      "quote": "Klien baca halaman, lalu langsung booking.",
+      "role": "Founder",
+      "service": "Landing page Paket Starter"
+    },
+    {
+      "area": "Sidoarjo",
+      "example": true,
+      "name": "Sinta Maharani",
+      "org": "Toko Bunga Mekar",
+      "outcome": "Pesanan online naik 38% dalam 2 bulan.",
+      "quote": "Saya kira landing page itu buat perusahaan besar. Ternyata toko bunga pun bisa.",
+      "rating": "5/5",
+      "role": "Owner",
+      "service": "Landing page Paket Starter"
+    }
+  ],
+  "timezone": "Asia/Jakarta",
+  "title": "ADES — Jasa pembuatan landing page 1 halaman, lolos QA"
+}

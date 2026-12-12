@@ -6,12 +6,12 @@
     "commit": "4f0e8f8",
     "license": "MIT"
   },
-  "site": "examples/ades-landing-page",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
   "mode": "light",
   "note": "Unslop has no detector and no automatic score. This is a checklist runner: deterministic sub-checks are measured, judgement calls are MANUAL items for the agent. MANUAL never fails the gate.",
   "counts": {
-    "pass": 11,
-    "manual": 12,
+    "pass": 16,
+    "manual": 7,
     "fail": 3,
     "warn": 1
   },
@@ -48,15 +48,15 @@
       "id": "U2",
       "name": "color",
       "counts": {
-        "pass": 2,
-        "manual": 2
+        "pass": 3,
+        "manual": 1
       },
       "items": [
         {
           "id": "U2-accent",
           "name": "One accent color",
           "status": "pass",
-          "detail": "aksen #F4600C, 2 penempatan (maks 6)"
+          "detail": "aksen #7FB069, 2 penempatan (maks 6)"
         },
         {
           "id": "U2-gradient-text",
@@ -73,8 +73,8 @@
         {
           "id": "U2-light",
           "name": "One light element per screen",
-          "status": "manual",
-          "detail": "agen: di render, apakah ada lebih dari satu elemen \"terang\" (aksen kuat / gambar terang / blok warna) per layar?"
+          "status": "pass",
+          "detail": "1 elemen berlatar aksen di hero (maks 1) — proxy statis layar pertama"
         }
       ]
     },
@@ -91,13 +91,13 @@
           "id": "U3-weight",
           "name": "Heading weight 400–500 (never 700–900)",
           "status": "fail",
-          "detail": "bobot heading di luar 400–500: .hero h1 900 (baris 158); .section-head h2 900 (baris 182)"
+          "detail": "bobot heading di luar 400–500: .hero h1 900 (baris 157); .section-head h2 900 (baris 181)"
         },
         {
           "id": "U3-tracking",
           "name": "Tracking: 0 <16px, -0.02em >=40px, -0.03em >=56px",
           "status": "fail",
-          "detail": "tracking di luar aturan: .hero h1 -.02em @ clamp(2rem, 9vw, 3.5rem) (baris 158); .anno-label .06em @ 12px (baris 169); .hero-time .big -.02em @ clamp(24px,4.5vw,30px) (baris 171); .hero-time .unit .12em @ clamp(18px,2.6vw,26px) (baris 172); .process-now .12em @ 13px (baris 231); .card .note .12em @ 12px (baris 247); .card .pick .12em @ 14px (baris 249); .example-badge .08em @ 12px (baris 320); .case-kind .1em @ 13px (baris 331); .ref-card .ref-state .12em @ 13px (baris 348); .contact-block b .12em @ 14px (baris 411); .price-live .label .12em @ 14px (baris 437); .summary .sum-row span .12em @ 14px (baris 467)"
+          "detail": "tracking di luar aturan: .hero h1 -.02em @ clamp(2rem, 9vw, 3.5rem) (baris 157); .anno-label .06em @ 12px (baris 168); .hero-time .big -.02em @ clamp(24px,4.5vw,30px) (baris 170); .hero-time .unit .12em @ clamp(18px,2.6vw,26px) (baris 171); .process-now .12em @ 13px (baris 230); .card .note .12em @ 12px (baris 253); .card .pick .12em @ 14px (baris 255); .example-badge .08em @ 12px (baris 326); .case-kind .1em @ 13px (baris 337); .ref-card .ref-state .12em @ 13px (baris 354); .contact-block b .12em @ 14px (baris 417); .price-live .label .12em @ 14px (baris 443); .summary .sum-row span .12em @ 14px (baris 473)"
         },
         {
           "id": "U3-hero-size",
@@ -126,7 +126,7 @@
           "id": "U4-radius",
           "name": "Nested radii: control 8–10, card 12–16, panel 14–20",
           "status": "fail",
-          "detail": ".btn 999px (kontrol harus 8–10, baris 140); button.submit 999px (kontrol harus 8–10, baris 439); .hero-demo-load 999px (kartu/panel harus 12–20, baris 613)"
+          "detail": ".btn 999px (kontrol harus 8–10, baris 139); button.submit 999px (kontrol harus 8–10, baris 445); .hero-demo-load 999px (kartu/panel harus 12–20, baris 661)"
         },
         {
           "id": "U4-nesting",
@@ -201,7 +201,7 @@
           "id": "U6-titled-image",
           "name": "Max 1 image with a title per screen",
           "status": "warn",
-          "detail": "6 gambar berjudul di halaman"
+          "detail": "7 gambar berjudul di halaman"
         },
         {
           "id": "U6-real-text",
@@ -221,14 +221,14 @@
       "id": "U7",
       "name": "depth",
       "counts": {
-        "manual": 1
+        "pass": 1
       },
       "items": [
         {
           "id": "U7-depth",
           "name": "Max 3 layers of depth",
-          "status": "manual",
-          "detail": "agen: hitung lapisan kedalaman di render (background / konten / overlay) — maks 3; bila pengguna tidak bisa membedakan lapisan, FAIL"
+          "status": "pass",
+          "detail": "3 lapisan: konten dasar / header fixed/sticky / dialog/lightbox/modal"
         }
       ]
     },
@@ -236,20 +236,20 @@
       "id": "U8",
       "name": "direction",
       "counts": {
-        "manual": 2
+        "pass": 2
       },
       "items": [
         {
           "id": "U8-template",
           "name": "Template test: change the product name — the screen still fits",
-          "status": "manual",
-          "detail": "agen: ganti nama produk/klien di kepala — bila layar tetap cocok tanpa terasa salah, direction gagal (terlalu generik)"
+          "status": "pass",
+          "detail": "sign-off tercatat (qa/unslop-signoff.json): pass — Ganti nama produk/klien di kepala: H1 'Landing page yang hidup. Angkanya bisa dicek.' + foto Roda Pagi + harga Rp1.500.000 + validator 467/467 — layar ini tidak"
         },
         {
           "id": "U8-direction",
           "name": "Direction in 5 lines, not a picture of the idea",
-          "status": "manual",
-          "detail": "agen: tulis direction halaman ini dalam 5 baris — bila direction itu \"gambar dari ide\"-nya (mis. \"landing page modern\"), FAIL"
+          "status": "pass",
+          "detail": "direction 5 baris tercatat: \"Jasa pembuatan landing page yang buktiny\" / \"H1 serif Fraunces dua baris: janji deliv\" / \"Sinyal hijau-daun di atas arang hijau; s\" / \"Kolom foto editorial: tangkapan layar pr\" / \"Satu momen gerak: smooth-scroll Lenis; t\""
         }
       ]
     },
@@ -257,14 +257,14 @@
       "id": "U9",
       "name": "process",
       "counts": {
-        "manual": 1
+        "pass": 1
       },
       "items": [
         {
           "id": "U9-process",
           "name": "2+ directions, user picks one, refine, polish",
-          "status": "manual",
-          "detail": "agen: apakah ada 2+ arah yang dipertimbangkan dan dipilih user sebelum refine? Bila hanya satu arah yang langsung dipoles, catat sebagai proses yang dilewati"
+          "status": "pass",
+          "detail": "sign-off tercatat: 16 arah dipertimbangkan, dipilih oleh operator — 16 deal dijalankan scripts/direction.mjs (seed 1–16) pada brief yang sama; seed 7 dipilih karena tuple-nya baru (registry-proof|editorial-asymmetric|scroll-prog"
         }
       ]
     }

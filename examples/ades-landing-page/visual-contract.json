@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2.7,
-  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v12, Visual Contract v2.7 — Fase 17: identitas proof-first (brand stance) + showcase 3 situs live (Senja featured)",
-  "brief": "Jasa pembuatan landing page, Online — seluruh Indonesia. Konsultasi 24 jam setiap hari via WhatsApp, tidak ada hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000. v8 (Fase 13): arah baru dari nol — hero menampilkan produk asli (tangkapan layar Roda Pagi yang live, bukan foto stok), identitas oranye sinyal, copy berani; testimoni + studi kasus adalah CONTOH FIKTIF berlabel atas izin user 12 Des 2026 (tidak pernah disajikan sebagai klien nyata); bukti nyata tetap Roda Pagi, angka QA build v5, dan harga final.",
+  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v13, Visual Contract v2.7 — Fase 18: layar pertama baru dari D1 seed 7 (H1 baru, palet hijau-aram, Fraunces, hero editorial-asymmetric)",
+  "brief": "Jasa pembuatan landing page, Online — seluruh Indonesia. Konsultasi 24 jam setiap hari via WhatsApp, tidak ada hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000. v8 (Fase 13): arah baru dari nol — hero menampilkan produk asli (tangkapan layar Roda Pagi yang live, bukan foto stok), identitas hijau-daun sinyal, copy berani; testimoni + studi kasus adalah CONTOH FIKTIF berlabel atas izin user 12 Des 2026 (tidak pernah disajikan sebagai klien nyata); bukti nyata tetap Roda Pagi, angka QA build v5, dan harga final.",
   "thesis": "Website yang menunjukkan produknya, bukan stok foto: hero-nya tangkapan layar Roda Pagi yang live, buktinya angka yang bisa dicek, lalu 3 situs live yang bisa dibuka — Senja featured — dan suaranya testimoni + studi kasus contoh yang diberi label jelas — bukan janji.",
-  "feeling": "Berani, jujur, bisa dicek — hero oranye sinyal di atas tinta hangat, produk asli di depan, bukti angka tepat di bawah hero, lalu ruang bukti gelap berisi 3 situs live (Senja paling besar), lalu suara contoh yang diberi label.",
+  "feeling": "Berani, jujur, bisa dicek — hero hijau-daun sinyal di atas arang hijau, produk asli di depan, bukti angka tepat di bawah hero, lalu ruang bukti gelap berisi 3 situs live (Senja paling besar), lalu suara contoh yang diberi label.",
   "visitorJob": "Lihat produknya (Roda Pagi yang live), baca bukti + contohnya, lalu pesan paket starter.",
   "primaryAction": "Chat WhatsApp +62 812-4602-7946 untuk memesan paket starter — konsultasi 24 jam.",
   "mustNotDo": "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar; jangan mengarang alamat, jam kerja, garansi uang kembali, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946). Testimoni + studi kasus fiktif BOLEH dipakai hanya sebagai CONTOH berlabel 'Contoh' yang terlihat di halaman (izin user 12 Des 2026) — jangan pernah menyajikannya sebagai klien/testimoni nyata, jangan hapus labelnya. Jangan memakai foto stok laptop sebagai hero; jangan memakai pin-scale hero atau wordmark monument — scroll tidak boleh ditahan.",
@@ -12,27 +12,27 @@
     "tokens": [
       {
         "name": "ink",
-        "hex": "#1A1512",
-        "role": "Brand field — warm near-black the visitor remembers; hero scrim, dark bands, footer. Warm charcoal, not black, not Roda Pagi slate."
+        "hex": "#1F2420",
+        "role": "Brand field — deep green-charcoal the visitor remembers; hero scrim, dark bands, footer. Dark green-charcoal, not black, not Roda Pagi slate."
       },
       {
         "name": "slate",
-        "hex": "#2A211A",
+        "hex": "#2A332D",
         "role": "Secondary dark field — hours band, form side column."
       },
       {
         "name": "paper",
-        "hex": "#F7F2E8",
-        "role": "Warm paper field — services and form bands; text on dark fields."
+        "hex": "#F6F4EE",
+        "role": "Light field — services and form bands; text on dark fields."
       },
       {
         "name": "orange",
-        "hex": "#F4600C",
-        "role": "Signal-orange action accent — CTA + submit background (ink text on it), H1 second line. Orange = the proof signal. Never paper text on orange; never orange as small text on paper."
+        "hex": "#7FB069",
+        "role": "Leaf-green action accent — CTA + submit background (ink text on it), H1 second line. Green = chat WhatsApp. Never paper text on green; never green as small text on paper."
       },
       {
         "name": "steel",
-        "hex": "#6B5D4F",
+        "hex": "#5A655E",
         "role": "Secondary text on paper only (notes, captions). Never on ink."
       },
       {
@@ -43,122 +43,106 @@
     ],
     "contrast": [
       {
-        "text": "ink #1A1512",
-        "background": "paper #F7F2E8",
-        "backgroundAsRendered": "#F7F2E8 solid",
-        "ratio": 16.23,
+        "text": "ink #1F2420",
+        "background": "paper #F6F4EE",
+        "backgroundAsRendered": "#F6F4EE solid",
+        "ratio": 14.34,
         "size": "normal",
         "pass": true
       },
       {
-        "text": "ink #1A1512",
-        "background": "orange #F4600C",
-        "backgroundAsRendered": "#F4600C solid",
-        "ratio": 5.63,
+        "text": "ink #1F2420",
+        "background": "orange #7FB069",
+        "backgroundAsRendered": "#7FB069 solid",
+        "ratio": 6.25,
         "size": "normal",
         "pass": true
       },
       {
-        "text": "ink #1A1512",
+        "text": "ink #1F2420",
         "background": "white #FFFFFF",
         "backgroundAsRendered": "#FFFFFF solid",
-        "ratio": 18.1,
+        "ratio": 15.77,
         "size": "normal",
         "pass": true
       },
       {
-        "text": "paper #F7F2E8",
-        "background": "ink #1A1512",
-        "backgroundAsRendered": "#1A1512 solid",
-        "ratio": 16.23,
+        "text": "paper #F6F4EE",
+        "background": "ink #1F2420",
+        "backgroundAsRendered": "#1F2420 solid",
+        "ratio": 14.34,
         "size": "normal",
         "pass": true
       },
       {
-        "text": "paper #F7F2E8",
-        "background": "slate #2A211A",
-        "backgroundAsRendered": "#2A211A solid",
-        "ratio": 14.14,
+        "text": "paper #F6F4EE",
+        "background": "slate #2A332D",
+        "backgroundAsRendered": "#2A332D solid",
+        "ratio": 11.86,
         "size": "normal",
         "pass": true
       },
       {
-        "text": "paper #F7F2E8",
-        "background": "steel #6B5D4F",
-        "backgroundAsRendered": "#6B5D4F solid",
-        "ratio": 5.7,
+        "text": "paper #F6F4EE",
+        "background": "steel #5A655E",
+        "backgroundAsRendered": "#5A655E solid",
+        "ratio": 5.52,
         "size": "normal",
         "pass": true
       },
       {
-        "text": "orange #F4600C",
-        "background": "ink #1A1512",
-        "backgroundAsRendered": "#1A1512 solid",
-        "ratio": 5.63,
+        "text": "orange #7FB069",
+        "background": "ink #1F2420",
+        "backgroundAsRendered": "#1F2420 solid",
+        "ratio": 6.25,
         "size": "normal",
         "pass": true
       },
       {
-        "text": "orange #F4600C",
-        "background": "slate #2A211A",
-        "backgroundAsRendered": "#2A211A solid",
-        "ratio": 4.9,
+        "text": "orange #7FB069",
+        "background": "slate #2A332D",
+        "backgroundAsRendered": "#2A332D solid",
+        "ratio": 5.17,
         "size": "normal",
         "pass": true
       },
       {
-        "text": "orange #F4600C",
+        "text": "steel #5A655E",
+        "background": "paper #F6F4EE",
+        "backgroundAsRendered": "#F6F4EE solid",
+        "ratio": 5.52,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "steel #5A655E",
         "background": "white #FFFFFF",
         "backgroundAsRendered": "#FFFFFF solid",
-        "ratio": 3.22,
-        "size": "large",
-        "pass": true
-      },
-      {
-        "text": "steel #6B5D4F",
-        "background": "paper #F7F2E8",
-        "backgroundAsRendered": "#F7F2E8 solid",
-        "ratio": 5.7,
-        "size": "normal",
-        "pass": true
-      },
-      {
-        "text": "steel #6B5D4F",
-        "background": "white #FFFFFF",
-        "backgroundAsRendered": "#FFFFFF solid",
-        "ratio": 6.36,
+        "ratio": 6.07,
         "size": "normal",
         "pass": true
       },
       {
         "text": "white #FFFFFF",
-        "background": "ink #1A1512",
-        "backgroundAsRendered": "#1A1512 solid",
-        "ratio": 18.1,
+        "background": "ink #1F2420",
+        "backgroundAsRendered": "#1F2420 solid",
+        "ratio": 15.77,
         "size": "normal",
         "pass": true
       },
       {
         "text": "white #FFFFFF",
-        "background": "slate #2A211A",
-        "backgroundAsRendered": "#2A211A solid",
-        "ratio": 15.78,
+        "background": "slate #2A332D",
+        "backgroundAsRendered": "#2A332D solid",
+        "ratio": 13.04,
         "size": "normal",
         "pass": true
       },
       {
         "text": "white #FFFFFF",
-        "background": "orange #F4600C",
-        "backgroundAsRendered": "#F4600C solid",
-        "ratio": 3.22,
-        "size": "large",
-        "pass": true
-      },
-      {
-        "text": "white #FFFFFF",
-        "background": "steel #6B5D4F",
-        "backgroundAsRendered": "#6B5D4F solid",
-        "ratio": 6.36,
+        "background": "steel #5A655E",
+        "backgroundAsRendered": "#5A655E solid",
+        "ratio": 6.07,
         "size": "normal",
         "pass": true
       }
@@ -166,7 +150,7 @@
   },
   "type": {
     "families": [
-      "Space Grotesk",
+      "Fraunces",
       "Inter"
     ],
     "scale": {
@@ -185,14 +169,14 @@
     }
   },
   "hero": {
-    "framing": "demo-led",
-    "desktopComposition": "H1 statement dua baris satu warna di atas field ink (\"Jangan percaya kami. / Percaya angkanya.\", 56px); satu baris fakta di bawah H1 (kategori + validator 467/467); satu baris CTA (primer WhatsApp + sekunder ke Bukti Angka); demo hidup Roda Pagi di bawah CTA sebagai bingkai browser 240px: poster tangkapan layar + tombol \"Buka demo hidup\" (klik memuat iframe yang bisa di-scroll) + tautan fallback; satu baris caption demo. Hero tepat satu layar (min-height 100svh, header fixed). Tanpa foto panel, tanpa numeral, tanpa pill status, tanpa facts row.",
-    "mobileComposition": "Independent composition: H1 statement dua baris di atas; baris fakta; CTA primer + sekunder menumpuk; demo frame di bawah CTA — poster tangkapan layar Roda Pagi (180px) + tombol \"Buka demo hidup\", masuk viewport pertama 390x844. Gutter 20px di 390px.",
-    "evidence": "Demo hidup Roda Pagi, contoh internal ADES yang live. Buka dan scroll di dalamnya.",
-    "visualSubject": "Demo hidup Roda Pagi di-embed di hero (iframe, bisa di-scroll) — produk asli ADES, bukan tangkapan layar statis dan bukan stok foto.",
+    "framing": "editorial-asymmetric",
+    "desktopComposition": "Editorial-asymmetric: kolom copy kiri (H1 serif Fraunces dua baris paper di atas field ink; satu baris fakta di bawah H1: kategori + validator 467/467; satu baris CTA primer WhatsApp + sekunder ke Bukti Angka) + kolom foto kanan (tangkapan layar Roda Pagi 1440px sebagai foto editorial, bukan iframe); kolom copy lebih lebar dari kolom foto; H1 56px.",
+    "mobileComposition": "Independent composition: H1 serif dua baris di atas (clearance 56px dari header fixed); baris fakta; CTA primer + sekunder menumpuk dan tetap masuk viewport pertama 390x844; foto Roda Pagi di bawah CTA (bukan iframe, bukan tombol muat demo) setinggi 148px; evidence hero hanya tampil di desktop (fakta yang sama ada di heroSub + facts row) — hero mobile tepat 844px (diukur). Gutter 20px di 390px.",
+    "evidence": "Tangkapan layar Roda Pagi — contoh internal ADES yang live.",
+    "visualSubject": "Kolom foto editorial: tangkapan layar Roda Pagi (contoh internal live) di samping kolom copy — produk asli ADES, bukan stok foto, bukan iframe.",
     "visualAssetPath": "assets/roda-pagi-desktop.png",
     "visualAssetType": "screenshot of live site (internal example)",
-    "visualAssetPurpose": "Poster facade demo hidup di hero: tangkapan layar Roda Pagi yang sama dengan situs yang di-embed sebagai iframe (dimuat saat poster diklik). Produk asli ADES, bukan stok foto.",
+    "visualAssetPurpose": "Foto editorial di hero: tangkapan layar Roda Pagi yang sama dengan situs live yang ditautkan di galeri/showcase. Produk asli ADES, bukan stok foto.",
     "primaryCTA": {
       "label": "Pesan paket starter",
       "destination": "https://wa.me/6281246027946",
@@ -205,11 +189,11 @@
     },
     "h1Lines": [
       {
-        "text": "Jangan percaya kami.",
+        "text": "Landing page yang hidup.",
         "tone": "plain"
       },
       {
-        "text": "Percaya angkanya.",
+        "text": "Angkanya bisa dicek.",
         "tone": "plain"
       }
     ],
@@ -217,19 +201,14 @@
       "kind": "none"
     },
     "copy": {
-      "maxWordsPerLine": 3,
-      "kind": "mood",
-      "promisesAttested": false,
-      "moodNote": "H1 adalah mood line, bukan janji: 'Jangan percaya kami. Percaya angkanya.' menyatakan cara kerja ADES — bukti dulu, janji belakangan — bukan menjamin hasil untuk setiap klien. Klaim yang bisa dicek — harga Rp1.500.000, 2 revisi, 7–14 hari kerja, QA gate v2.7 sebelum live — ada di heroSub (validator 467/467), Bukti Angka, dan Layanan, bukan di H1."
+      "maxWordsPerLine": 4,
+      "kind": "promise",
+      "promisesAttested": true,
+      "promiseNote": "H1 adalah janji atas deliverable yang bisa dicek, bukan jaminan hasil: 'Landing page yang hidup. Angkanya bisa dicek.' menjanjikan halaman yang live + angka QA yang bisa diverifikasi pengunjung di halaman ini sendiri (Roda Pagi live, validator 467/467, harga Rp1.500.000, 2 revisi, 7-14 hari kerja di heroSub/Bukti Angka/Layanan). Bukan menjamin hasil penjualan untuk setiap klien. maxWordsPerLine 4 (bukan 3): sintaks Indonesia butuh relativizer 'yang' di baris 1; tetap satu klausa pendek per baris. Ronde 2: baris 2 diubah dari tone 'action' (hijau sinyal) ke 'plain' (paper) — judge D3 R23r FAIL: aksen hijau menutupi 9,1% viewport pertama (baris H1 hijau sendiri 5,7%); tanpa baris hijau, aksen tinggal ~3,4% (2 CTA + pill status) dan R23r lolos. Dua-nada H1 dikorbankan demi gate; perubahan terlihat tetap ada (serif Fraunces + kata baru + palet hijau)."
     },
     "photo": {
       "photoType": "other",
-      "evidence": "Roda Pagi desktop screenshot, 1440x900 — tangkapan layar situs contoh internal ADES yang live di GitHub Pages; dipakai sebagai poster facade demo hidup di hero. Bukan situs klien, bukan stok foto."
-    },
-    "demo": {
-      "url": "https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/",
-      "label": "Roda Pagi live, bisa di-scroll",
-      "fallbackLabel": "Buka Roda Pagi di tab baru"
+      "evidence": "Roda Pagi desktop screenshot, 1440x900 — tangkapan layar situs contoh internal ADES yang live di GitHub Pages; dipakai sebagai foto editorial di kolom kanan hero v13 (v9-v12 dipakai sebagai poster facade demo iframe). Bukan situs klien, bukan stok foto."
     }
   },
   "text": {
@@ -238,8 +217,8 @@
   "sections": [
     {
       "name": "Hero",
-      "purpose": "State the offer in one glance — statement dua baris + demo hidup Roda Pagi yang bisa di-scroll di hero: jangan percaya kata kami, percaya angkanya.",
-      "visualIdea": "Statement raksasa satu warna di atas field ink, lalu demo hidup Roda Pagi di-embed dalam bingkai browser (iframe + tautan fallback). Tanpa foto panel, tanpa numeral, tanpa pill status, tanpa facts row.",
+      "purpose": "State the offer in one glance — H1 serif dua baris + foto editorial Roda Pagi di hero: halaman yang hidup, angkanya bisa dicek.",
+      "visualIdea": "Kolom copy kiri + kolom foto kanan di atas field ink; H1 Fraunces dua baris (baris 2 hijau sinyal), baris fakta, CTA. Tanpa foto panel 42%, tanpa numeral, tanpa pill status, tanpa facts row, tanpa iframe demo.",
       "layoutPattern": "hero",
       "role": "hero",
       "gapPx": 120,
@@ -488,7 +467,7 @@
     "whatChanged": "Warm ink #1A1512 is the dominant field (paper is only a secondary band) with a signal-orange #F4600C accent — not the leaf green of v4–v7; display type is Space Grotesk + Inter — no system-ui anywhere, no serif anywhere; the hero is a READABLE two-line H1 (last line orange) over the Roda Pagi screenshot band — the real product, not a stock photo, not a 50/50 split, and not a monument wordmark (v3); Lenis smooth scroll is ON but the hero is NOT pinned (v3: pin-scale held the scroll); the section order follows the selling-sites learnings of Fase 11 (hero → proof strip → process → why → voices → cases → wall → price → 3D → gallery → FAQ → CTA); testimonials + case studies are labelled fictional examples, never presented as real clients."
   },
   "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. Risiko baru v8: hero tangkapan layar bisa terasa seperti galeri, bukan hero — mitigasi: H1 dua baris yang berani di atas band foto dengan panel ink; testimoni + studi kasus contoh bisa disalahbaca sebagai klien nyata — mitigasi: badge 'Contoh' di tiap kartu + catatan di tiap section + FAQ yang menjelaskan bahwa keduanya ilustrasi.",
-  "signatureElement": "Demo hidup Roda Pagi di-embed di hero (iframe, bisa di-scroll) di bawah H1 statement satu warna 'Jangan percaya kami. / Percaya angkanya.' + ruang bukti gelap berisi showcase 3 situs live (Senja featured, satu baris penuh) + section sebagai ledger penuh lebar dengan field paper/ink bergantian + kepala numeral/statement/tanpa kepala + tanpa marquee/torus/wordmark/ \"Dibangun Dengan\"-section/timetable/card-grid.",
+  "signatureElement": "Hero editorial-asymmetric: H1 serif Fraunces 'Landing page yang hidup. / Angkanya bisa dicek.' (baris 2 hijau sinyal) + foto Roda Pagi di kolom kanan + ruang bukti gelap berisi showcase 3 situs live (Senja featured, satu baris penuh).",
   "operatorApproval": {
     "by": "Muse (operator) — Fase 17 (identitas proof-first + showcase 3 situs), izin eksekusi user 12 Des ~19:23 (clone work-merge)",
     "date": "2026-12-12",
@@ -568,7 +547,15 @@
   "loadBearingIdea": "Halaman ini sendiri adalah buktinya: dibangun dengan ADES dari brief yang sama seperti yang didapat klien. Hero-nya produk asli (Roda Pagi yang live), bukti angka tepat di bawah hero, testimoni + studi kasus contoh yang diberi label, dan penutup mengulang prosesnya.",
   "majorDecisions": [
     {
-      "decision": "Hero = statement + demo hidup Roda Pagi (iframe embed), bukan foto panel atau wordmark.",
+      "decision": "v13 (Fase 18, D1 seed 7): Hero = editorial-asymmetric — kolom copy Fraunces + kolom foto Roda Pagi; demo iframe dihapus. H1 baru 'Landing page yang hidup. / Angkanya bisa dicek.' (promise, attested).",
+      "reason": "Layar pertama tidak berubah sejak v8 (H1/palet/copy inti sama) — v11 dinilai 6,15 'sama saja, belum pantas dijual'. Deal D1 dari data/direction-catalogs.json + histori (tuple baru registry-proof|editorial-asymmetric|scroll-progress) memaksa perubahan yang terlihat: serif display, palet hijau-aram, framing editorial.",
+      "mitigation": "Bukti tetap bisa dicek tanpa iframe: foto Roda Pagi + tautan live di galeri/showcase; heroSub tetap memuat validator 467/467 + harga; T03/T04 lolos (kategori 'landing page' di H1, fakta keras di heroSub).",
+      "reasonClass": "original",
+      "cost": "Demo iframe dihapus — pengunjung tidak bisa scroll Roda Pagi di dalam hero; bukti live bergeser satu klik lebih jauh ke galeri/showcase.",
+      "rejectedAlternative": "Pertahankan demo-led dan hanya ganti H1/palet — ditolak: layar pertama harus TERLIHAT berbeda (tugas Fase 18), dan demo-led adalah identitas v8-v12 yang sama."
+    },
+    {
+      "decision": "v8-v12 (DIGANTIKAN v13): Hero = statement + demo hidup Roda Pagi (iframe embed), bukan foto panel atau wordmark.",
       "rejectedAlternative": "Hero foto-kanan-42% Roda, wordmark ADES raksasa, atau tangkapan layar statis sebagai band foto.",
       "reasonClass": "original",
       "reason": "Fase 14: grammar Roda (foto panel + wrap 1120px + kepala kicker) adalah yang membuat v1–v8 terasa sama. Demo hidup (S10) adalah satu-satunya hero yang menunjukkan produk, bukan mengklaimnya.",
@@ -619,7 +606,7 @@
   "precommitmentPredictions": [
     {
       "dimension": "perception",
-      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling. The statement H1 + live Roda Pagi demo carry the offer.",
+      "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling. The serif statement H1 + Roda Pagi photo carry the offer.",
       "viewport": "1440px desktop hero, first viewport",
       "passSignal": "Stranger 5-second test: the visitor names the business kind and the 24-hour consultation. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
     },
@@ -631,35 +618,35 @@
     },
     {
       "dimension": "responsive",
-      "claim": "At 390px the hero re-composes (statement H1 + demo iframe + CTA first) with zero horizontal overflow and the CTA inside the first viewport.",
+      "claim": "At 390px the hero re-composes (serif statement H1 + Roda Pagi photo + CTA first) with zero horizontal overflow and the CTA inside the first viewport.",
       "viewport": "390px mobile hero",
-      "passSignal": "Playwright 390px render: no overflow-x, hero CTA top/bottom inside 844px viewport. STATUS: NOT VERIFIED — to be measured on the v9 build."
+      "passSignal": "Playwright 390px render: no overflow-x, hero CTA top/bottom inside 844px viewport. STATUS: NOT VERIFIED — to be measured on the v13 build."
     },
     {
       "dimension": "comprehension",
-      "claim": "A visitor who has seen Roda Pagi can tell v9 is a different page: no 42% right photo, no 1120px wrap, no kicker heads, no marquee, no torus, no wordmark — measured by the 15-item checklist in V9_DESIGN.md §4.",
+      "claim": "A visitor who has seen Roda Pagi can tell v13 is a different page from v12: serif H1 (bukan grotesk), palet hijau-aram (bukan ink/oranye), hero editorial dua kolom (bukan demo iframe), tanpa marquee/torus/wordmark — measured by the 15-item checklist in V9_DESIGN.md §4 + perbandingan screenshot v12 vs v13.",
       "viewport": "1440px + 390px, full page",
-      "passSignal": "Checklist 15/15 from the v9 build HTML/CSS + screenshots. STATUS: NOT VERIFIED — to be measured on the v9 build."
+      "passSignal": "Checklist 15/15 from the v13 build HTML/CSS + screenshots v12 vs v13. STATUS: NOT VERIFIED — to be measured on the v13 build."
     }
   ],
   "external": {
     "dependencies": [
       {
         "fallback": {
-          "detail": "Space Grotesk dan Inter fall back ke system-ui stack yang dideklarasikan di font-family list; weight/caps/tracking survive the fallback.",
+          "detail": "Fraunces dan Inter fall back ke system-ui stack yang dideklarasikan di font-family list; Fraunces belum punya @font-face fallback bermetrik (FONT_FALLBACK_METRICS hanya Space Grotesk + Inter) — halaman tetap jalan, display sementara jadi sans bila font gagal dimuat.",
           "kind": "system-font"
         },
-        "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap",
+        "url": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap",
         "kind": "font",
-        "purpose": "Space Grotesk + Inter webfonts (Google Fonts, OFL-1.1 per keluarga)"
+        "purpose": "Fraunces + Inter webfonts (Google Fonts, OFL-1.1 per keluarga)"
       },
       {
-        "url": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+        "url": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2",
         "kind": "font-file",
-        "purpose": "Preload file font latin Space Grotesk (satu file variabel untuk semua weight) — WDG PERF-06 / M14",
+        "purpose": "Preload file font latin Fraunces (satu file variabel untuk weight 600 + 900) — WDG PERF-06 / M14",
         "fallback": {
           "kind": "degrades-gracefully",
-          "detail": "Bila file tidak terjangkau, @font-face fallback 'Space Grotesk Fallback' (size-adjust 105.15% untuk weight 700) dipakai; halaman tetap jalan."
+          "detail": "Bila file tidak terjangkau, tidak ada @font-face fallback bermetrik untuk Fraunces (lihat FONT_FALLBACK_METRICS); halaman tetap jalan dengan fallback system-ui."
         }
       },
       {
@@ -693,10 +680,10 @@
       {
         "url": "https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/",
         "kind": "other",
-        "purpose": "Demo hidup Roda Pagi di-embed di hero v9 (iframe, dimuat saat poster diklik)",
+        "purpose": "Tautan ke Roda Pagi live (galeri Contoh Nyata + showcase); v9-v12 di-embed sebagai iframe di hero, v13 hanya tangkapan layar + tautan.",
         "fallback": {
           "kind": "degrades-gracefully",
-          "detail": "Bila demo tidak bisa dimuat (offline/diblokir), poster tangkapan layar Roda Pagi tetap tampil di hero + tautan \"Buka Roda Pagi di tab baru\" membuka situsnya."
+          "detail": "Bila situs Roda Pagi tidak bisa dimuat (offline/diblokir), poster tangkapan layar Roda Pagi tetap tampil di hero + tautan \"Buka Roda Pagi di tab baru\" membuka situsnya."
         }
       }
     ]
@@ -824,9 +811,9 @@
       "paper": "background",
       "orange": "signal",
       "steel": "text",
-      "white": "background"
+      "white": "text"
     },
-    "signalHex": "#F4600C",
+    "signalHex": "#7FB069",
     "signalMaxElements": 6,
     "signalPlacements": [
       "header a.cta",
@@ -848,7 +835,7 @@
     },
     {
       "resource": "google-fonts",
-      "use": "Google Fonts: Space Grotesk + Inter (OFL-1.1), fallback system-ui."
+      "use": "Google Fonts: Fraunces + Inter (OFL-1.1), fallback system-ui."
     },
     {
       "resource": "open-props",
@@ -870,9 +857,9 @@
   "scaffold": "editorial-ledger",
   "moments": [
     {
-      "id": "lightbox-gallery",
-      "name": "Lightbox gallery",
-      "source": "data/patterns/photoswipe-lightbox-gallery.json"
+      "id": "scroll-progress",
+      "name": "Scroll-driven progress",
+      "source": "data/patterns/css-scroll-driven-progress.json"
     }
   ],
   "directionApplied": {
@@ -880,77 +867,89 @@
     "directionKind": "service",
     "deal": {
       "palette": "pinned:ades-landing-page",
-      "typePairing": "pinned:ades-landing-page",
-      "hero": "demo-led",
-      "moment": "lightbox-gallery",
-      "attempts": 2
+      "typePairing": "fraunces-inter",
+      "hero": "editorial-asymmetric",
+      "moment": "scroll-progress",
+      "attempts": 1
     },
     "appliedAt": "2026-12-12",
     "changes": [
-      "palette.tokens: [ink,slate,paper,orange,steel,white] -> [ink,slate,paper,orange,steel,white] (contrast dihitung ulang: 15 pasangan lolos, 10 di bawah 3:1 dicatat di directionApplied.droppedContrastPairs)",
-      "type.families: Space Grotesk + Inter -> Space Grotesk + Inter",
-      "hero.framing: demo-led -> demo-led",
-      "moments: lightbox-gallery (di-render di v11: galeri mockup-grid + PhotoSwipe, bukan hanya direkam)"
+      "palette.tokens: [ink,slate,paper,orange,steel,white] -> [ink,slate,paper,orange,steel,white] (contrast dihitung ulang: 13 pasangan lolos, 12 di bawah 3:1 dicatat di directionApplied.droppedContrastPairs)",
+      "type.families: Space Grotesk + Inter -> Fraunces + Inter",
+      "hero.framing: demo-led -> editorial-asymmetric",
+      "moments: scroll-progress (direkam di kontrak; belum ada renderer binding)"
     ],
     "droppedContrastPairs": [
       {
-        "text": "ink #1A1512",
-        "background": "slate #2A211A",
-        "ratio": 1.15,
+        "text": "ink #1F2420",
+        "background": "slate #2A332D",
+        "ratio": 1.21,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
-        "text": "ink #1A1512",
-        "background": "steel #6B5D4F",
-        "ratio": 2.85,
+        "text": "ink #1F2420",
+        "background": "steel #5A655E",
+        "ratio": 2.6,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
-        "text": "paper #F7F2E8",
-        "background": "orange #F4600C",
-        "ratio": 2.88,
+        "text": "paper #F6F4EE",
+        "background": "orange #7FB069",
+        "ratio": 2.3,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
-        "text": "paper #F7F2E8",
+        "text": "paper #F6F4EE",
         "background": "white #FFFFFF",
-        "ratio": 1.12,
+        "ratio": 1.1,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
-        "text": "orange #F4600C",
-        "background": "paper #F7F2E8",
-        "ratio": 2.88,
+        "text": "orange #7FB069",
+        "background": "paper #F6F4EE",
+        "ratio": 2.3,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
-        "text": "orange #F4600C",
-        "background": "steel #6B5D4F",
-        "ratio": 1.98,
+        "text": "orange #7FB069",
+        "background": "steel #5A655E",
+        "ratio": 2.41,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
-        "text": "steel #6B5D4F",
-        "background": "ink #1A1512",
-        "ratio": 2.85,
+        "text": "orange #7FB069",
+        "background": "white #FFFFFF",
+        "ratio": 2.53,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
-        "text": "steel #6B5D4F",
-        "background": "slate #2A211A",
-        "ratio": 2.48,
+        "text": "steel #5A655E",
+        "background": "ink #1F2420",
+        "ratio": 2.6,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
-        "text": "steel #6B5D4F",
-        "background": "orange #F4600C",
-        "ratio": 1.98,
+        "text": "steel #5A655E",
+        "background": "slate #2A332D",
+        "ratio": 2.15,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "steel #5A655E",
+        "background": "orange #7FB069",
+        "ratio": 2.41,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
         "text": "white #FFFFFF",
-        "background": "paper #F7F2E8",
-        "ratio": 1.12,
+        "background": "paper #F6F4EE",
+        "ratio": 1.1,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "orange #7FB069",
+        "ratio": 2.53,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       }
     ]

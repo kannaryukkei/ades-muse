@@ -2,7 +2,7 @@
   "tool": "qa-ux-rules.mjs (Fase 15C D2 — ui-ux-pro-max-skill)",
   "source": "data/ux-rules.json: 240 aturan dari quick-reference.md (komit 24355cfc); 38 entri terimplementasi sebagai X01–X31",
   "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
-  "generatedAt": "2026-12-12T14:02:25.695Z",
+  "generatedAt": "2026-12-12T16:28:19.142Z",
   "counts": {
     "pass": 24,
     "fail": 1,
@@ -16,7 +16,7 @@
       "id": "X01",
       "name": "color-contrast",
       "status": "pass",
-      "detail": "15 pasangan kontras terverifikasi ulang dari klaim kontrak",
+      "detail": "13 pasangan kontras terverifikasi ulang dari klaim kontrak",
       "rules": [
         {
           "ruleId": "color-contrast",
@@ -112,7 +112,7 @@
       "id": "X08",
       "name": "touch-target-size",
       "status": "pass",
-      "detail": "16 target pointer diukur di 390px, semua ≥24px — 3 di antaranya 24–44px (di bawah rekomendasi Apple/Material 44/48)",
+      "detail": "15 target pointer diukur di 390px, semua ≥24px — 3 di antaranya 24–44px (di bawah rekomendasi Apple/Material 44/48)",
       "rules": [
         {
           "ruleId": "web-target-size",
@@ -226,7 +226,7 @@
       "id": "X16",
       "name": "readable-font-size",
       "status": "fail",
-      "detail": "font body terkecil di 390px: 14px dari 55 elemen (batas 16px)",
+      "detail": "font body terkecil di 390px: 14px dari 54 elemen (batas 16px)",
       "rules": [
         {
           "ruleId": "readable-font-size",
@@ -403,7 +403,7 @@
       "id": "X28",
       "name": "breakpoint-consistency",
       "status": "warn",
-      "detail": "breakpoint: 640, 641, 860px — tidak mencakup 375 dan/atau 1440; verifikasi manual apakah base styles cukup untuk 375 dan 1440 tidak pecah",
+      "detail": "breakpoint: 360, 640, 641, 860, 861px — tidak mencakup 375 dan/atau 1440; verifikasi manual apakah base styles cukup untuk 375 dan 1440 tidak pecah",
       "rules": [
         {
           "ruleId": "breakpoint-consistency",

@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "slug": "ades-landing-page",
+  "kind": "service",
+  "kindSource": "keyword \"jasa\" dari \"Jasa pembuatan landing page\"",
+  "generatedFrom": "brief.json",
+  "pinnedBy": {
+    "palette": "brief"
+  },
+  "deal": {
+    "seed": 2477412042,
+    "attempts": 1,
+    "palettePoolNote": "palet difilter trade \"service\" (4 entri)",
+    "palette": {
+      "id": "pinned:ades-landing-page",
+      "name": "Palet dari brief ades-landing-page",
+      "tokens": [
+        {
+          "hex": "#1F2420",
+          "name": "ink",
+          "role": "brand",
+          "roleText": "Brand field — deep green-charcoal the visitor remembers; hero scrim, dark bands, footer. Dark green-charcoal, not black, not Roda Pagi slate."
+        },
+        {
+          "hex": "#2A332D",
+          "name": "slate",
+          "role": "background",
+          "roleText": "Secondary dark field — hours band, form side column."
+        },
+        {
+          "hex": "#F6F4EE",
+          "name": "paper",
+          "role": "background",
+          "roleText": "Light field — services and form bands; text on dark fields."
+        },
+        {
+          "hex": "#7FB069",
+          "name": "orange",
+          "role": "signal",
+          "roleText": "Leaf-green action accent — CTA + submit background (ink text on it), H1 second line. Green = chat WhatsApp. Never paper text on green; never green as small text on paper."
+        },
+        {
+          "hex": "#5A655E",
+          "name": "steel",
+          "role": "text",
+          "roleText": "Secondary text on paper only (notes, captions). Never on ink."
+        },
+        {
+          "hex": "#FFFFFF",
+          "name": "white",
+          "role": "text",
+          "roleText": "Light field — booking form and field backgrounds; ink text on white. Also the H1 lead line text on ink."
+        }
+      ],
+      "source": "brief.json (pinned)"
+    },
+    "typePairing": {
+      "display": "Fraunces",
+      "id": "fraunces-inter",
+      "source": "examples/pangkas-senja/visual-contract.json type.families",
+      "text": "Inter"
+    },
+    "hero": {
+      "id": "editorial-asymmetric",
+      "name": "Editorial asymmetric hero",
+      "source": "examples/arunika/visual-contract.json hero.framing"
+    },
+    "moment": {
+      "id": "scroll-progress",
+      "name": "Scroll-driven progress",
+      "source": "data/patterns/css-scroll-driven-progress.json"
+    },
+    "historyComparedAgainst": 1,
+    "historyClashOnFirstDeal": false
+  },
+  "plan": {
+    "tokens": [
+      {
+        "name": "ink",
+        "hex": "#1F2420"
+      },
+      {
+        "name": "slate",
+        "hex": "#2A332D"
+      },
+      {
+        "name": "paper",
+        "hex": "#F6F4EE"
+      },
+      {
+        "name": "orange",
+        "hex": "#7FB069"
+      },
+      {
+        "name": "steel",
+        "hex": "#5A655E"
+      },
+      {
+        "name": "white",
+        "hex": "#FFFFFF"
+      }
+    ],
+    "typefaces": {
+      "display": "Fraunces",
+      "text": "Inter",
+      "roles": "display \"Fraunces\" untuk H1/kepala section; text \"Inter\" untuk body/label."
+    },
+    "layoutConcept": "Hero editorial asimetris: satu kolom tipe besar, satu kolom foto, tanpa simetri kartu.",
+    "asciiWireframe": "+----------------------------+\n| H1 besar     | foto        |\n| sub pendek   |             |\n| [CTA]        |             |\n+----------------------------+",
+    "alignment": "left",
+    "uniquenessPrinciple": "Satu elemen berani: Scroll-driven progress. Sisanya tenang dan disiplin — tanpa strip all-caps, tanpa numeral kepala section, tanpa kartu identik, tanpa fade di tiap section.",
+    "boldElement": "Scroll-driven progress",
+    "avoid": [
+      "klaster anti-default V1–V5 (lihat data/anti-default-veto.json)",
+      "numeral 01/02/03 pada kepala section yang bukan urutan (V6)",
+      "fade-and-slide di tiap section — hanya satu momen orkestrasi (V8)",
+      "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar atau testimoni; jangan mengarang alamat, jam kerja, testimoni, garansi uang kembali, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946). Jangan memakai foto hero sebagai foto ADES — foto ilustrasi berlisensi, harus dicaption jujur."
+    ],
+    "uniquenessReview": {
+      "similarPromptWouldArriveHere": true,
+      "firedClusters": [
+        {
+          "cluster": "V1",
+          "signal": "fieldHexNear",
+          "detail": "field #F6F4EE dalam jarak 9 dari krem default #F4F1EA"
+        },
+        {
+          "cluster": "V1",
+          "signal": "serifDisplay",
+          "detail": "display memakai serif kontras tinggi (Fraunces)"
+        }
+      ],
+      "vetoClusters": [
+        {
+          "cluster": "V1",
+          "status": "warn",
+          "detail": "sinyal V1 kena: fieldHexNear, serifDisplay",
+          "signals": [
+            "fieldHexNear",
+            "serifDisplay"
+          ]
+        },
+        {
+          "cluster": "V2",
+          "status": "pass",
+          "detail": "tidak ada sinyal V2 pada palet yang di-deal",
+          "signals": []
+        },
+        {
+          "cluster": "V3",
+          "status": "not_verified",
+          "detail": "sinyal V3 baru terbaca dari build (CSS/HTML) — diputuskan pasca-build oleh qa-anti-default.mjs, bukan di-deal",
+          "signals": []
+        },
+        {
+          "cluster": "V4",
+          "status": "not_verified",
+          "detail": "sinyal V4 baru terbaca dari build (CSS/HTML) — diputuskan pasca-build oleh qa-anti-default.mjs, bukan di-deal",
+          "signals": []
+        },
+        {
+          "cluster": "V5",
+          "status": "not_verified",
+          "detail": "sinyal V5 baru terbaca dari build (CSS/HTML) — diputuskan pasca-build oleh qa-anti-default.mjs, bukan di-deal",
+          "signals": []
+        },
+        {
+          "cluster": "V6",
+          "status": "not_verified",
+          "detail": "sinyal V6 baru terbaca dari build (CSS/HTML) — diputuskan pasca-build oleh qa-anti-default.mjs, bukan di-deal",
+          "signals": []
+        },
+        {
+          "cluster": "V7",
+          "status": "pass",
+          "detail": "deal membawa tepat satu elemen berani (dealt moment); boldness di luar momen diputus pasca-build",
+          "signals": [
+            "singleBoldElement"
+          ]
+        },
+        {
+          "cluster": "V8",
+          "status": "not_verified",
+          "detail": "revealCount tidak dideklarasikan di input deal — diputuskan pasca-build oleh qa-anti-default.mjs",
+          "signals": []
+        }
+      ],
+      "changes": [
+        "Palet yang di-deal masuk klaster default — keunikan WAJIB ditebus di luar palet: layout dari framing hero yang di-deal, dan satu elemen berani (dealt moment), bukan dengan mengganti palet bila brief mematoknya.",
+        "Jangan tambah satu pun perangkat template-chrome (strip all-caps, meta string A · B · C, numeral kepala section, kartu identik) — tiap tambahan menguatkan bacaan default."
+      ],
+      "why": "Klaster anti-default menyala pada palet yang di-deal; rencana direvisi dengan kompensasi di atas sebelum build."
+    }
+  },
+  "contractOverrides": {
+    "palette": {
+      "tokens": [
+        {
+          "name": "ink",
+          "hex": "#1F2420",
+          "role": "brand",
+          "roleText": "Brand field — deep green-charcoal the visitor remembers; hero scrim, dark bands, footer. Dark green-charcoal, not black, not Roda Pagi slate."
+        },
+        {
+          "name": "slate",
+          "hex": "#2A332D",
+          "role": "background",
+          "roleText": "Secondary dark field — hours band, form side column."
+        },
+        {
+          "name": "paper",
+          "hex": "#F6F4EE",
+          "role": "background",
+          "roleText": "Light field — services and form bands; text on dark fields."
+        },
+        {
+          "name": "orange",
+          "hex": "#7FB069",
+          "role": "signal",
+          "roleText": "Leaf-green action accent — CTA + submit background (ink text on it), H1 second line. Green = chat WhatsApp. Never paper text on green; never green as small text on paper."
+        },
+        {
+          "name": "steel",
+          "hex": "#5A655E",
+          "role": "text",
+          "roleText": "Secondary text on paper only (notes, captions). Never on ink."
+        },
+        {
+          "name": "white",
+          "hex": "#FFFFFF",
+          "role": "text",
+          "roleText": "Light field — booking form and field backgrounds; ink text on white. Also the H1 lead line text on ink."
+        }
+      ]
+    },
+    "type": {
+      "families": [
+        "Fraunces",
+        "Inter"
+      ]
+    },
+    "hero": {
+      "framing": "editorial-asymmetric"
+    },
+    "moments": [
+      {
+        "id": "scroll-progress",
+        "name": "Scroll-driven progress",
+        "source": "data/patterns/css-scroll-driven-progress.json"
+      }
+    ]
+  },
+  "historyTuple": "registry-proof|editorial-asymmetric|scroll-progress",
+  "paletteIdForHistory": "registry-proof"
+}

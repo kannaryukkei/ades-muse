@@ -46,10 +46,19 @@
  * (full 9 passes), LIGHT when 1–2 groups, NO SLOP when 0 (only the
  * mandatory U5/U6 spot-checks run). Mode is reported, not hidden.
  *
+ * Fase 18: U2-light is now a MACHINE check (static proxy: bright
+ * signal-background elements inside the hero — the first screen);
+ * U7 is now a MACHINE check (depth layers = base + overlay kinds
+ * present in the build, max 3); U8/U9 verdicts must be RECORDED by
+ * the agent in qa/unslop-signoff.json (template test verdict, 5-line
+ * direction, process) — the checker reports the recorded verdict,
+ * it never invents one. Without the file the items stay MANUAL.
+ *
  * Usage: node scripts/qa-unslop.mjs <site-dir>
  *   Writes <site>/qa/unslop.json. Exit 0 when no pass FAILs, 1 otherwise.
  *   MANUAL items never fail the gate — they are the agent's work list.
  */
+import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
@@ -193,9 +202,39 @@ function passU2(site) {
     : check('U2-gradient-text', 'No gradient on text', 'pass', 'tidak ada gradien pada teks'));
   items.push(check('U2-contrast', 'Accent >= 4.5:1 on its background', 'manual',
     'agen: ukur kontras aksen terhadap background tempat ia dipakai (target >= 4.5:1) — tidak bisa diputuskan dari CSS statis'));
-  items.push(check('U2-light', 'One light element per screen', 'manual',
-    'agen: di render, apakah ada lebih dari satu elemen "terang" (aksen kuat / gambar terang / blok warna) per layar?'));
+  // Fase 18: U2-light bermesin via proxy hero (lihat brightElementsInHero).
+  const bright = brightElementsInHero(site);
+  items.push(bright.count <= 1
+    ? check('U2-light', 'One light element per screen', 'pass', `${bright.count} elemen berlatar aksen di hero (maks 1) — proxy statis layar pertama`)
+    : check('U2-light', 'One light element per screen', 'fail', `${bright.count} elemen berlatar aksen di hero (${bright.found.map((f) => f.cls).join(', ')}) — maks 1 elemen terang per layar (proxy statis layar pertama)`));
   return items;
+}
+
+// Fase 18: U2-light bermesin (proxy statis, didokumentasikan) — hitung
+// elemen berlatar aksen DI DALAM hero (layar pertama): <=1 = pass.
+// Proxy: pemetaan selector CSS berlatar signal → class yang muncul di
+// HTML hero. Hitungan per-layar penuh butuh render; hero adalah layar
+// pertama, jadi ini mengukur layar yang paling penting.
+export function brightElementsInHero(site) {
+  const hero = site.html.match(/<section\b[^>]*class\s*=\s*"[^"]*hero[^"]*"[^>]*>([\s\S]*?)<\/section>/i);
+  const heroHtml = hero ? hero[1] : '';
+  if (!heroHtml) return { count: 0, found: [] };
+  const signalBg = [];
+  for (const rule of allCssRules(site)) {
+    if (isDeadRule(rule, site.html)) continue;
+    const d = parseDeclarations(rule.declarations);
+    const bg = d.background ?? d['background-color'] ?? '';
+    if (!/var\(--c-signal\)|var\(--signal\)/.test(bg)) continue;
+    const classes = [...rule.selector.matchAll(/\.([A-Za-z0-9_-]+)/g)].map((m) => m[1]);
+    if (classes.length) signalBg.push({ selector: rule.selector, cls: classes[classes.length - 1] });
+  }
+  const found = [];
+  for (const { selector, cls } of signalBg) {
+    if (new RegExp(`class\\s*=\\s*"[^"]*\\b${cls}\\b`).test(heroHtml) && !found.some((f) => f.cls === cls)) {
+      found.push({ selector, cls });
+    }
+  }
+  return { count: found.length, found };
 }
 
 function passU3(site) {
@@ -326,22 +365,64 @@ function passU6(site) {
 }
 
 function passU7(site) {
-  return [check('U7-depth', 'Max 3 layers of depth', 'manual',
-    'agen: hitung lapisan kedalaman di render (background / konten / overlay) — maks 3; bila pengguna tidak bisa membedakan lapisan, FAIL')];
+  // Fase 18: U7 bermesin — hitung lapisan kedalaman sebagai 1 (konten
+  // dasar) + tiap jenis overlay yang ADA di build: header fixed/sticky,
+  // dialog/lightbox/modal, dropdown/menu overlay. Maks 3 lapisan.
+  // z-index mentah tidak dihitung (angka stacking bukan lapisan yang
+  // dirasakan pengguna — skip-link z-100, misalnya, bukan lapisan).
+  const layers = [{ kind: 'base', detail: 'konten dasar' }];
+  const cssText = site.cssBlocks.map((b) => b.css).join('\n');
+  const fixedHeader = /header[^{]*\{[^}]*position\s*:\s*(fixed|sticky)/i.test(cssText)
+    || /<header\b[^>]*class\s*=\s*"[^"]*site[^"]*"/i.test(site.html);
+  if (fixedHeader) layers.push({ kind: 'header', detail: 'header fixed/sticky' });
+  const hasDialog = /<dialog\b|role\s*=\s*"dialog"|photoswipe|pswp|lightbox/i.test(site.html)
+    || /\.pswp|\.lightbox|\.modal/i.test(cssText);
+  if (hasDialog) layers.push({ kind: 'overlay', detail: 'dialog/lightbox/modal' });
+  const hasDropdown = /aria-haspopup\s*=\s*"true"|role\s*=\s*"menu"/i.test(site.html)
+    || /\.dropdown/i.test(cssText);
+  if (hasDropdown) layers.push({ kind: 'dropdown', detail: 'dropdown/menu overlay' });
+  return [layers.length <= 3
+    ? check('U7-depth', 'Max 3 layers of depth', 'pass', `${layers.length} lapisan: ${layers.map((l) => l.detail).join(' / ')}`)
+    : check('U7-depth', 'Max 3 layers of depth', 'fail', `${layers.length} lapisan: ${layers.map((l) => l.detail).join(' / ')} (maks 3)`)];
 }
 
+// Fase 18: sign-off U8/U9 wajib tercatat di qa/unslop-signoff.json.
+// Checker TIDAK mengarang verdict-nya: ia memverifikasi file itu ada,
+// well-formed, dan melaporkan verdict yang ditandatangani agen di
+// dalamnya (templateTest.verdict, 5 baris direction, jumlah arah yang
+// dipertimbangkan). Tanpa file = MANUAL + instruksi menulisnya —
+// bukan PASS diam-diam. File dimuat runUnslop() ke site.signoff.
 function passU8(site) {
-  return [
-    check('U8-template', 'Template test: change the product name — the screen still fits', 'manual',
-      'agen: ganti nama produk/klien di kepala — bila layar tetap cocok tanpa terasa salah, direction gagal (terlalu generik)'),
-    check('U8-direction', 'Direction in 5 lines, not a picture of the idea', 'manual',
-      'agen: tulis direction halaman ini dalam 5 baris — bila direction itu "gambar dari ide"-nya (mis. "landing page modern"), FAIL'),
-  ];
+  const signoff = site.signoff ?? null;
+  const items = [];
+  const tpl = signoff?.templateTest ?? null;
+  if (tpl && tpl.done === true && (tpl.verdict === 'pass' || tpl.verdict === 'fail')) {
+    items.push(check('U8-template', 'Template test: change the product name — the screen still fits', tpl.verdict,
+      `sign-off tercatat (qa/unslop-signoff.json): ${tpl.verdict} — ${String(tpl.note ?? '').slice(0, 160)}`));
+  } else {
+    items.push(check('U8-template', 'Template test: change the product name — the screen still fits', 'manual',
+      'TIDAK TERCATAT: tulis hasil template test di qa/unslop-signoff.json { templateTest: { done: true, verdict: "pass"|"fail", note } } — ganti nama produk/klien di kepala; bila layar tetap cocok tanpa terasa salah, direction gagal'));
+  }
+  const lines = signoff?.direction5Lines ?? null;
+  if (Array.isArray(lines) && lines.length === 5 && lines.every((l) => String(l).trim().length > 0)) {
+    items.push(check('U8-direction', 'Direction in 5 lines, not a picture of the idea', 'pass',
+      `direction 5 baris tercatat: ${lines.map((l) => `"${String(l).slice(0, 40)}"`).join(' / ')}`));
+  } else {
+    items.push(check('U8-direction', 'Direction in 5 lines, not a picture of the idea', 'manual',
+      'TIDAK TERCATAT: tulis direction 5 baris di qa/unslop-signoff.json { direction5Lines: [5 baris] } — bila direction itu "gambar dari ide"-nya (mis. "landing page modern"), FAIL'));
+  }
+  return items;
 }
 
 function passU9(site) {
+  const signoff = site.signoff ?? null;
+  const proc = signoff?.process ?? null;
+  if (proc && Number(proc.directionsConsidered) >= 2) {
+    return [check('U9-process', '2+ directions, user picks one, refine, polish', 'pass',
+      `sign-off tercatat: ${proc.directionsConsidered} arah dipertimbangkan, dipilih oleh ${proc.pickedBy ?? '?'} — ${String(proc.note ?? '').slice(0, 160)}`)];
+  }
   return [check('U9-process', '2+ directions, user picks one, refine, polish', 'manual',
-    'agen: apakah ada 2+ arah yang dipertimbangkan dan dipilih user sebelum refine? Bila hanya satu arah yang langsung dipoles, catat sebagai proses yang dilewati')];
+    'TIDAK TERCATAT: tulis proses arah di qa/unslop-signoff.json { process: { directionsConsidered: >=2, pickedBy: "user"|"operator", note } } — bila hanya satu arah yang langsung dipoles, catat sebagai proses yang dilewati')];
 }
 
 const PASSES = [
@@ -356,8 +437,19 @@ const PASSES = [
   { id: 'U9', name: 'process', run: passU9 },
 ];
 
+export function loadUnslopSignoff(siteDir) {
+  const signoffPath = join(siteDir, 'qa', 'unslop-signoff.json');
+  if (!existsSync(signoffPath)) return null;
+  try {
+    return JSON.parse(readFileSync(signoffPath, 'utf8'));
+  } catch {
+    return { malformed: true };
+  }
+}
+
 export function runUnslop(siteDir) {
   const site = loadSite(siteDir);
+  site.signoff = loadUnslopSignoff(siteDir);
   const passes = PASSES.map((p) => {
     let items;
     try {

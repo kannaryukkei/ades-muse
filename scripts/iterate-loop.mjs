@@ -73,6 +73,7 @@ const VALIDATOR = join(ROOT, 'scripts', 'qa-creative-contract-v2.7.mjs');
 const CRITIQUE = join(ROOT, 'scripts', 'critique-render.mjs');
 const QA_SITE = join(ROOT, 'scripts', 'qa-site.mjs');
 const QA_COMMERCIAL = join(ROOT, 'scripts', 'qa-commercial.mjs');
+const ORCHESTRATE = join(ROOT, 'scripts', 'orchestrate.mjs');
 
 const USAGE = `usage:
   analyze (no execution):
@@ -394,7 +395,7 @@ function execute(planPath, content, outDir) {
  *  the counts are read from the JSON it writes, never from the exit
  *  code. Returns nulls when a QA script did not produce its JSON. */
 function runQa(siteDir) {
-  const out = { site: null, commercial: null };
+  const out = { site: null, commercial: null, orchestrate: null };
   spawnSync(process.execPath, [QA_SITE, siteDir], { encoding: 'utf8' });
   spawnSync(process.execPath, [QA_COMMERCIAL, siteDir], { encoding: 'utf8' });
   try {
@@ -406,6 +407,16 @@ function runQa(siteDir) {
     const fails = (com.checks ?? []).filter((c) => c.ok === false).map((c) => c.name);
     out.commercial = { passed: com.passed, total: com.total, fails };
   } catch { /* no commercial.json — recorded as null, not faked */ }
+  // Fase 18: tiap iterasi juga menjalankan orkestrator WAJIB (semua
+  // tahap D1–D6 + traceability + eskalasi). Orkestrator menjalankan
+  // ulang qa-site/qa-commercial di dalamnya; hasilnya dicatat di
+  // qa/orchestration.json dan diringkas di sini — tidak ada tahap yang
+  // bisa dilewati dengan hanya menjalankan qa-site + qa-commercial.
+  spawnSync(process.execPath, [ORCHESTRATE, siteDir, '--round', '1'], { encoding: 'utf8' });
+  try {
+    const orch = JSON.parse(readFileSync(join(siteDir, 'qa', 'orchestration.json'), 'utf8'));
+    out.orchestrate = { verdict: orch.verdict, review: orch.review?.verdict ?? null, escalations: orch.escalations ?? [] };
+  } catch { /* no orchestration.json — recorded as null, not faked */ }
   return out;
 }
 
@@ -538,7 +549,7 @@ function explore(contractPath, content, opts) {
     say(`  kritik iter-${i}: skor ${crit.critique.score}${isRegression ? ` — REGRESI vs base ${base.score}` : ''}`);
     for (const f of crit.critique.findings) say(`    [${f.severity}] ${f.code} — ${f.area}: ${f.detail}`);
     const qa = runQa(dir);
-    say(`  QA iter-${i}: qa-site ${qa.site ? `${qa.site.critical ?? '?'} CRITICAL / ${qa.site.major ?? '?'} MAJOR / ${qa.site.minor ?? '?'} MINOR` : 'tidak jalan'} — qa-commercial ${qa.commercial ? `${qa.commercial.passed}/${qa.commercial.total}` : 'tidak jalan'}`);
+    say(`  QA iter-${i}: qa-site ${qa.site ? `${qa.site.critical ?? '?'} CRITICAL / ${qa.site.major ?? '?'} MAJOR / ${qa.site.minor ?? '?'} MINOR` : 'tidak jalan'} — qa-commercial ${qa.commercial ? `${qa.commercial.passed}/${qa.commercial.total}` : 'tidak jalan'} — orchestrate ${qa.orchestrate ? qa.orchestrate.verdict : 'tidak jalan'}`);
     if (qa.commercial?.fails?.length) for (const f of qa.commercial.fails) say(`    FAIL commercial: ${f}`);
 
     deployFiles(dir, deployDir);
@@ -571,7 +582,7 @@ Dari \`${shapeFingerprint(current)}\` (skor kritik ${base.score})
 ke \`${shapeFingerprint(proposed)}\` (skor kritik ${crit.critique.score})${isRegression ? ' — **REGRESI: skor naik vs base; run berhenti setelah iterasi ini.**' : ''}
 
 Gate: PASS (${gate.reason})
-QA: qa-site ${qa.site ? `${qa.site.critical ?? '?'} CRITICAL / ${qa.site.major ?? '?'} MAJOR / ${qa.site.minor ?? '?'} MINOR` : 'tidak jalan'} — qa-commercial ${qa.commercial ? `${qa.commercial.passed}/${qa.commercial.total}` : 'tidak jalan'}${qa.commercial?.fails?.length ? ` (fail: ${qa.commercial.fails.join('; ')})` : ''}
+QA: qa-site ${qa.site ? `${qa.site.critical ?? '?'} CRITICAL / ${qa.site.major ?? '?'} MAJOR / ${qa.site.minor ?? '?'} MINOR` : 'tidak jalan'} — qa-commercial ${qa.commercial ? `${qa.commercial.passed}/${qa.commercial.total}` : 'tidak jalan'}${qa.commercial?.fails?.length ? ` (fail: ${qa.commercial.fails.join('; ')})` : ''} — orchestrate ${qa.orchestrate ? qa.orchestrate.verdict : 'tidak jalan'}${qa.orchestrate?.escalations?.length ? ` (eskalasi: ${qa.orchestrate.escalations.join('; ')})` : ''}
 Ukuran terukur: hero @1440 ${crit.critique.viewports?.['1440']?.hero?.height ?? '?'}px; CTA hero @390 ${crit.critique.viewports?.['390']?.hero ? `top ${crit.critique.viewports['390'].hero.ctaTop} / bottom ${crit.critique.viewports['390'].hero.ctaBottom} (fold 844)` : '?'}; tinggi halaman @1440 ${crit.critique.viewports?.['1440']?.pageHeight ?? '?'}px.
 
 Temuan kritik hasil eksekusi:

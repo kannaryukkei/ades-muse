@@ -2,7 +2,7 @@
   "$schema": "ades-dtcg",
   "version": 1,
   "source": {
-    "contract": "ADES — landing page ADES (Pilot 1 dogfooding) v8, Visual Contract v2.7",
+    "contract": "ADES — landing page ADES (Pilot 1 dogfooding) v13, Visual Contract v2.7 — Fase 18: layar pertama baru dari D1 seed 7 (H1 baru, palet hijau-aram, Fraunces, hero editorial-asymmetric)",
     "generator": "scripts/tokens.mjs (Fase 15C D2)",
     "upstream": "ui-ux-pro-max-skill design_system.py: arsitektur 3 lapis + DTCG + kontras dihitung (MIT, v2.15.0, 24355cfc)",
     "lightThemeDerivation": "ADES: remap peran pada primitif yang sama (background = token paling terang, text = token paling gelap). BUKAN _derive_light_palette pro-max — algoritma persisnya tidak diekstrak audit; bila pro-max diverifikasi, ganti derivasi ini dan catat.",
@@ -11,27 +11,27 @@
   "color": {
     "primitive": {
       "ink": {
-        "$value": "#1A1512",
+        "$value": "#1F2420",
         "$type": "color",
-        "$description": "Brand field — warm near-black the visitor remembers; hero scrim, dark bands, footer. Warm charcoal, not black, not Roda Pagi slate."
+        "$description": "Brand field — deep green-charcoal the visitor remembers; hero scrim, dark bands, footer. Dark green-charcoal, not black, not Roda Pagi slate."
       },
       "slate": {
-        "$value": "#2A211A",
+        "$value": "#2A332D",
         "$type": "color",
         "$description": "Secondary dark field — hours band, form side column."
       },
       "paper": {
-        "$value": "#F7F2E8",
+        "$value": "#F6F4EE",
         "$type": "color",
-        "$description": "Warm paper field — services and form bands; text on dark fields."
+        "$description": "Light field — services and form bands; text on dark fields."
       },
       "orange": {
-        "$value": "#F4600C",
+        "$value": "#7FB069",
         "$type": "color",
-        "$description": "Signal-orange action accent — CTA + submit background (ink text on it), H1 second line. Orange = the proof signal. Never paper text on orange; never orange as small text on paper."
+        "$description": "Leaf-green action accent — CTA + submit background (ink text on it), H1 second line. Green = chat WhatsApp. Never paper text on green; never green as small text on paper."
       },
       "steel": {
-        "$value": "#6B5D4F",
+        "$value": "#5A655E",
         "$type": "color",
         "$description": "Secondary text on paper only (notes, captions). Never on ink."
       },
@@ -166,7 +166,7 @@
   },
   "font": {
     "display": {
-      "$value": "Space Grotesk",
+      "$value": "Fraunces",
       "$type": "fontFamily"
     },
     "text": {
@@ -216,7 +216,7 @@
       "$type": "dimension"
     },
     "gutter": {
-      "$value": "20px",
+      "$value": "24px",
       "$type": "dimension"
     }
   }

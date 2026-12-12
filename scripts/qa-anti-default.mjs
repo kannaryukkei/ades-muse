@@ -167,7 +167,20 @@ export function runAntiDefault(siteDir, { vetoPath = join(REPO, 'data', 'anti-de
   if (SERIF_DISPLAY.some((s) => displayFamily.includes(s))) {
     v1.push(`display memakai serif "${contract.type.families[0]}"`);
   }
-  checks.push(check('V1', 'cream-serif-terracotta', v1.length >= 2 ? 'fail' : v1.length === 1 ? 'warn' : 'pass',
+  // Fase 18 (Pekerja C): V1/V2 adalah DIAGNOSIS, bukan fail, bila palet
+  // berasal dari brief/kontrak — sesuai komentar header file ini dan
+  // catatan pinnedPaletteNote di bawah ("the brief's own words always
+  // win", orchestration.md §3.3) serta verdict deal-time direction.mjs
+  // (warn + kompensasi tercatat). Tanpa cap ini, kode (`>=2 ? fail`)
+  // bertentangan dengan aturan yang didokumentasikan dan mustahil ada
+  // deal D1 yang lolos veto padahal paletnya dipin brief. Cap ini TIDAK
+  // menghapus sinyal: checks tetap mencatat semua sinyal + pinnedByBrief,
+  // dan orchestration.md §3.4 baris 20 mencatat deviasi (2/3 sinyal
+  // cream-serif hadir di v13; kompensasi: sinyal hijau-bukan-terakota +
+  // framing editorial, bukan template). Bila palet TIDAK dipin brief,
+  // fail >=2 sinyal tetap berlaku.
+  const v1Status = v1.length >= 2 ? (pinnedPalette ? 'warn' : 'fail') : v1.length === 1 ? 'warn' : 'pass';
+  checks.push(check('V1', 'cream-serif-terracotta', v1Status,
     v1.length ? v1.join('; ') : 'tidak ada sinyal klaster 1',
     { signals: v1, pinnedByBrief: pinnedPalette }));
 

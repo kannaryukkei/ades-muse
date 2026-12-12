@@ -8,7 +8,7 @@
     {
       "name": "hero evidence text appears in the rendered hero",
       "ok": true,
-      "detail": "\"Demo hidup Roda Pagi, contoh internal ADES yang live. Buka dan scroll di dalamnya.\""
+      "detail": "\"Tangkapan layar Roda Pagi — contoh internal ADES yang live.\""
     },
     {
       "name": "primary CTA text appears in the rendered hero",
@@ -41,7 +41,7 @@
         "id": 16,
         "name": "photo-type/dominance (diagnostic)",
         "status": "info",
-        "detail": "photoType other; photo area 0.22 of the hero (not photo-dominant at the old 0.5 line — informational only)"
+        "detail": "photoType other; photo area 0.24 of the hero (not photo-dominant at the old 0.5 line — informational only)"
       }
     ],
     "measurements": {
@@ -49,17 +49,17 @@
         {
           "tag": "h1",
           "cls": "",
-          "text": "Jangan percaya kami.\n        P",
+          "text": "Landing page yang hidup.\n     ",
           "fontSizePx": 56,
           "fontWeight": 900,
           "bgSaturation": 0,
           "bgLightness": 0,
-          "areaFrac": 0.081,
+          "areaFrac": 0.153,
           "ancestorLoud": false
         }
       ],
-      "perceivedHeroElements1440": 9,
-      "perceivedHeroElements390": 9,
+      "perceivedHeroElements1440": 11,
+      "perceivedHeroElements390": 10,
       "signalElements": [
         {
           "tag": "a",
@@ -80,9 +80,9 @@
           "ancestorSignal": false
         },
         {
-          "tag": "button",
-          "cls": "hero-demo-load",
-          "text": "Roda Pagi live, bisa di-scroll",
+          "tag": "span",
+          "cls": "status",
+          "text": "Buka sekarang",
           "via": "bg",
           "inHero": true,
           "signal": true,
@@ -98,9 +98,9 @@
           "ancestorSignal": false
         }
       ],
-      "signalHex": "#F4600C",
+      "signalHex": "#7FB069",
       "signalCap": 6,
-      "photoAreaFrac": 0.22,
+      "photoAreaFrac": 0.24,
       "photoType": "other"
     }
   },
@@ -145,7 +145,7 @@
           "maxHorizontalSections": 0
         }
       },
-      "maxScroll": 8720,
+      "maxScroll": 8719,
       "scrollError": null
     }
   },

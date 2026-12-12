@@ -11,7 +11,13 @@ const REPO = resolve(HERE, '..');
 const catalogs = JSON.parse(readFileSync(join(REPO, 'data', 'direction-catalogs.json'), 'utf8'));
 const history = JSON.parse(readFileSync(join(REPO, 'data', 'direction-history.json'), 'utf8'));
 const cleanContract = JSON.parse(readFileSync(join(REPO, 'test', 'fixtures', 'd1d2', 'clean-contract.json'), 'utf8'));
-const v9Contract = JSON.parse(readFileSync(join(REPO, 'examples', 'ades-landing-page', 'visual-contract.json'), 'utf8'));
+// Fase 18 (Pekerja C): kontrak v9 DIBEKUKAN sebagai fixture — test ini
+// memverifikasi MEKANISME (palet yang dipatok kontrak dihormati), bukan
+// kontrak live. Dulu test membaca kontrak live
+// (examples/ades-landing-page/visual-contract.json) yang bernama v9;
+// sejak v13 kontrak live berpalet registry-proof + hero editorial, jadi
+// test harus memakai fixture beku, bukan live.
+const v9Contract = JSON.parse(readFileSync(join(REPO, 'test', 'fixtures', 'ades-v9-contract.json'), 'utf8'));
 
 test('mapKind: klausa pertama brief jasa -> service', () => {
   assert.equal(mapKind('Jasa pembuatan landing page untuk usaha kecil', catalogs).kind, 'service');

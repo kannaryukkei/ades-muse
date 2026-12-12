@@ -588,7 +588,7 @@ header.site .cta{flex-shrink:0}
 /* hero — full-bleed photo field with overlapping ink panel */
 .hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden;min-height:100svh}
 .kicker{font-size:16px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-on-dark)}
-.hero h1{font-size:${h1Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch}
+.hero h1{font-size:${h1Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch;overflow-wrap:break-word;min-width:0}
 .hero h1 .line{display:block}
 .hero h1 .hl{color:var(--c-signal-on-dark)}
 .hero h1 .lead{color:${tokenVar(contract, contract.hero?.highlightColor)}}
@@ -612,7 +612,7 @@ header.site .cta{flex-shrink:0}
 /* sections */
 .section-head{margin-bottom:36px;max-width:60ch}
 .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.section-head h2{font-size:${h2Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.01em}
+.section-head h2{font-size:${h2Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0}
 .section-head p{margin-top:10px;color:var(--c-muted)}
 .on-dark .section-head p{color:var(--c-on-dark)}
 hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
@@ -671,6 +671,13 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 
 /* card grids (Fase 6B): service cards, barber cards, rule cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+/* Fase 18 (hallmark Floor 5, F17): grid items must be shrinkable —
+   min-width:0 on the items is the guard that lets long content shrink
+   instead of blowing the track out. The literal minmax(0,1fr) track
+   form is NOT used: with min 0, auto-fit fits one track per item and
+   3 cards squeeze into 3 narrow columns at 390px. Track minima
+   (240/280px) still govern column count, so layout is unchanged. */
+.cards>*,.case-studies .cases>*,.refs>*,.showcase-grid>*,.figures>*{min-width:0}
 .card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
 .card.featured{border-color:var(--c-signal);box-shadow:0 0 0 2px var(--c-signal)}
 .card h3{font-size:20px;font-weight:800}
@@ -956,6 +963,20 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
      wrap-nya (mobile section padding 56px tidak berlaku karena aturan
      .hero{padding-top:0} di atas untuk photo band). */
   .hero-framing-demo-led{padding-top:56px}
+  /* Fase 18 (v13, ronde 3): framing editorial juga butuh clearance yang
+     sama — tanpanya H1 mobile (y=8) tertutup header fixed (57px) dan
+     qa-site menemukan 2 MAJOR overlapping text (REAL, terlihat di
+     screenshot 390: baris H1 pertama hilang di balik header). Clearance
+     +56px menaikkan hero 844 -> 900, jadi foto mobile dipotong 56px
+     (204 -> 148) di bawah supaya hero tetap 844 (T01). */
+  .hero-framing-editorial-asymmetric{padding-top:56px}
+  /* Foto 148px di <=640px — lihat override SETELAH blok media 860px di
+     bawah (aturan 204px di sana lebih akhir di stylesheet, jadi override
+     harus sesudahnya untuk menang cascade). */
+  /* Fase 18 (v13, ronde 3): evidence hero hanya di desktop — hero mobile
+     sudah tepat 844px (T01) dan fakta yang sama ada di heroSub + facts
+     row (25 kata, di bawah ambang F25 40 kata). */
+  .hero-framing-editorial-asymmetric .hero-evidence{display:none}
   .hero-photo{position:relative;width:100%;height:18vh}
   .hero-badge{bottom:48px}
   .hero-photo::after{background:linear-gradient(180deg,var(--grad-dark-0) 60%,var(--c-dark) 100%)}
@@ -1131,7 +1152,7 @@ function bookingScript(content, contract) {
     if (!pill) return;
     var n = nowLocal();
     var text;
-    if (${alwaysOpen}) text = "Buka sekarang — 24 jam";
+    if (${alwaysOpen}) text = "Buka sekarang";
     else if (${closedCheck}) text = "Tutup hari ini — buka Senin 08.00";
     else if (n.hour < ${hours.openHour ?? 8}) text = "Buka ${String(hours.openHour ?? 8).padStart(2, '0')}.00 hari ini";
     else if (n.hour < ${hours.closeHour ?? 17}) text = "Buka sekarang — tutup ${hours.closeHour ?? 17}.00";
@@ -1959,7 +1980,7 @@ function heroFactsHtml(ctx) {
     : String(hero.evidence ?? '').split('·').map((s) => s.trim()).filter(Boolean);
   const factsHtml = facts.map((f) => `<span>${f}</span>`).join('');
   const statusInitial = content.statusPillInitial ?? 'Memeriksa jam buka…';
-  return `      <p class="hero-facts">${factsHtml}<span class="status" id="statusPill" role="status">${escapeHtml(statusInitial)}</span></p>`;
+  return `      <p class="hero-facts">${factsHtml}<span class="status" id="statusPill" role="status" aria-live="polite">${escapeHtml(statusInitial)}</span></p>`;
 }
 function heroCtaHtml(ctx) {
   const hero = ctx.contract.hero ?? {};
@@ -2006,6 +2027,17 @@ ${heroCtaHtml(ctx)}
 }
 function renderHeroEditorial(ctx) {
   const { pin } = heroMarkers(ctx);
+  const hero = ctx.contract.hero ?? {};
+  // Bukti di bawah CTA (qa-commercial #1 KEEP — sama seperti demo-led:
+  // hero.evidence HARUS muncul di render, kalau tidak commercial FAIL).
+  // Di kolom copy (bukan kolom foto): kolom copy 405px vs kolom foto
+  // 695px di 1440 — evidence ~64px tidak mengubah tinggi hero. Di
+  // <=640px evidence disembunyikan (display:none di bawah): hero mobile
+  // sudah tepat 844px (T01) dan fakta yang sama sudah ada di heroSub +
+  // facts row (25 kata < ambang F25 40 kata).
+  const evidenceHtml = hero.evidence
+    ? `      <p class="hero-evidence">${escapeHtml(hero.evidence)}</p>`
+    : '';
   return `  <!-- HERO: editorial-asymmetric — copy column, offset photo column -->
   <section class="hero hero-framing-editorial-asymmetric" aria-labelledby="hero-title"${pin}>
     <div class="wrap hero-editorial">
@@ -2014,6 +2046,7 @@ ${heroKickerHtml(ctx)}
 ${heroH1Html(ctx)}
 ${heroSubHtml(ctx)}
 ${heroCtaHtml(ctx)}
+${evidenceHtml}
       </div>
       <div>
 ${heroPhotoFigure(ctx)}
@@ -3425,6 +3458,51 @@ function checkRHero(contract, warnings) {
   }
 }
 
+// Fase 18 (D6 capacity, rec #8): the compiler READS
+// data/motion-policy.json when it can find it (next to patternsDir)
+// and warns when the contract's declared motion tokens disagree with
+// the canon — it does NOT hard-fail: fixtures and older contracts
+// legitimately declare 900/700/0ms, and a hard gate here would break
+// builds that are otherwise valid. The hard gate stays in qa-motion
+// M15; this warning is the compile-time enforcement that the policy
+// file is actually consulted. A missing/unreadable policy file is
+// skipped silently (the file is optional for ad-hoc builds); the
+// check result is recorded in the build report as motionPolicyChecked.
+export function checkMotionPolicy(contract, warnings, options = {}) {
+  const patternsDir = options.patternsDir ?? null;
+  const candidates = [];
+  if (patternsDir) candidates.push(join(dirname(patternsDir), 'motion-policy.json'));
+  if (options.motionPolicyPath) candidates.push(options.motionPolicyPath);
+  candidates.push(join(process.cwd(), 'data', 'motion-policy.json'));
+  let policy = null;
+  let policyPath = null;
+  for (const cand of candidates) {
+    try {
+      if (existsSync(cand)) {
+        policy = JSON.parse(readFileSync(cand, 'utf8'));
+        policyPath = cand;
+        break;
+      }
+    } catch { /* unreadable — try the next candidate */ }
+  }
+  if (!policy) return { checked: false, policyPath: null, mismatches: [] };
+  const canon = policy.gsapTokens ?? {};
+  const motion = contract.motion ?? {};
+  const mismatches = [];
+  if (typeof motion.heroLoadInMs === 'number' && typeof canon.heroLoadInMs === 'number'
+    && motion.heroLoadInMs !== canon.heroLoadInMs) {
+    mismatches.push(`motion.heroLoadInMs ${motion.heroLoadInMs}ms ≠ kanon ${canon.heroLoadInMs}ms (data/motion-policy.json gsapTokens)`);
+  }
+  const heroEase = motion.heroIntro?.ease ?? motion.heroLoadInEase ?? null;
+  if (typeof heroEase === 'string' && typeof canon.heroLoadInEase === 'string' && heroEase !== canon.heroLoadInEase) {
+    mismatches.push(`hero load-in ease "${heroEase}" ≠ kanon "${canon.heroLoadInEase}"`);
+  }
+  for (const m of mismatches) {
+    warnings.push(`MOTION-POLICY: ${m} — peringatan compile-time (bukan hard-fail; hard gate di qa-motion M15)`);
+  }
+  return { checked: true, policyPath, mismatches };
+}
+
 // R-ORDER (S7, S8, L1): the section order follows the buyer flow, judged
 // from each section's PURPOSE (not its name or rigid position): proof
 // before price, and the closing CTA band as the last content section.
@@ -3877,7 +3955,11 @@ function cssFase14() {
 .hero-framing-immersive-image .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-immersive-image .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-0) 55%,var(--ink-55) 100%)}
 .hero-framing-immersive-image .wrap{margin-top:-160px;position:relative;z-index:2}
-.hero-framing-editorial-asymmetric .hero-photo{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:64vh;margin:0;overflow:hidden}
+.hero-framing-editorial-asymmetric .hero-photo{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:calc(64vh - 3px);margin:0;overflow:hidden}
+/* Fase 18 (v13, T01): hero editorial harus berakhir tepat di fold 900px —
+   kolom foto 64vh membuat hero 903px (88 pad + 695 kolom + 32 wrap + 88
+   pad). Kurangi 3px di sini, bukan di padding, supaya kolom copy tidak
+   ikut bergeser. */
 .hero-framing-editorial-asymmetric .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-editorial-asymmetric .hero-photo::after{display:none}
 .hero-editorial{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
@@ -3914,9 +3996,33 @@ function cssFase14() {
 @media (max-width:860px){
   .hero-editorial{grid-template-columns:1fr}
   .hero-framing-immersive-image .hero-photo{height:52vh}
+  /* Fase 18 (v13, T01-390): foto editorial 64vh = 540px di 390px membuat
+     hero 1180px (fold 844px). Diukur: hero = 640px konten non-foto + tinggi
+     foto — 204px -> hero 844px tepat. 204px juga memperbaiki crop: kotak
+     350x204 (1,75) hampir sama aspeknya dengan tangkapan layar 1440x900
+     (1,6), bukan irisan vertikal 350x540. RONDE 3: di <=640px foto jadi
+     148px (lihat clearance header di blok media 640px) — 204px hanya
+     berlaku 641–860px. */
+  .hero-framing-editorial-asymmetric .hero-photo{height:204px}
   .hero-framing-full-bleed-photo .wrap{padding-top:72px;padding-bottom:72px}
   .hscroll-gallery figure{flex-basis:86vw}
   .hscroll-gallery img{height:52vh}
+}
+/* Fase 18 (v13, ronde 3): foto editorial 148px di <=640px — kompensasi
+   clearance header 56px (blok media 640px di atas) supaya hero mobile
+   tetap 844px (T01). Diletakkan DI SINI (setelah aturan 204px) karena
+   cascade: selektor sama, aturan yang lebih akhir menang. */
+@media (max-width:640px){
+  .hero-framing-editorial-asymmetric .hero-photo{height:148px}
+}
+/* Fase 18 (v13, ronde 4): di <=360px header membungkus jadi 2 baris
+   (112px: brand di atas, CTA di bawah) — clearance 56px tidak cukup dan
+   H1 tertutup CTA (overlap di 320px, REAL). Tambah clearance jadi 112px
+   untuk editorial + demo-led. Tidak ada gate tinggi hero di 320px (T01
+   hanya 1440 + 390), jadi tanpa kompensasi foto. */
+@media (max-width:360px){
+  .hero-framing-editorial-asymmetric{padding-top:112px}
+  .hero-framing-demo-led{padding-top:112px}
 }
 /* Fase 14 (v9) — editorial-ledger: full-bleed alternating fields, varied
    heads, demo-led hero, generic ledger. NOTE (12 Des 2026, R4): the
@@ -3983,6 +4089,9 @@ export function compileContract(contract, content = {}, options = {}) {
   // live on as these checks, each citing its source.
   const diagnostics = [];
   checkRHero(contract, warnings);
+  // Fase 18: compiler membaca data/motion-policy.json (peringatan,
+  // bukan hard-fail — lihat checkMotionPolicy).
+  const motionPolicyChecked = checkMotionPolicy(contract, warnings, options);
   checkROrder(sections, content, warnings);
   checkKindDuplicates(sections, content, diagnostics);
   checkRH1(contract, warnings);
@@ -4213,6 +4322,7 @@ ${faqScript(contract)}
       placeholders,
       revealUsed: revealBudget.used,
       revealDeclared: motion.revealCount ?? 0,
+      motionPolicyChecked,
       signalEmitted,
       signalMax,
       wordCounts,

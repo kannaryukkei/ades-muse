@@ -6,13 +6,14 @@
     "skill": "motion",
     "runtime": "gsap (executor, unchanged)"
   },
-  "site": "examples/ades-landing-page",
-  "note": "Canonical tokens: data/motion-policy.json. compile.mjs does NOT read that file yet (outside scope) — this script checks the contract + built HTML/CSS against it.",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
+  "note": "Canonical tokens: data/motion-policy.json. Fase 18: compile.mjs reads that file at build time (checkMotionPolicy, warning-level); this script is the hard gate (M15).",
   "counts": {
     "manual": 5,
-    "pass": 8,
+    "pass": 9,
     "warn": 1,
-    "deviation": 1
+    "deviation": 1,
+    "na": 2
   },
   "checks": [
     {
@@ -104,6 +105,24 @@
       "name": "GSAP token conformance",
       "status": "pass",
       "detail": "reveal 1 elemen — kanon: y:24, 0.6s, power2.out, start 'top 88%', once (verifikasi nilai di build, bukan di kontrak); parallax 0% — sesuai kanon (tanpa parallax)"
+    },
+    {
+      "id": "M16",
+      "name": "transform-origin at the trigger, not center",
+      "status": "pass",
+      "detail": "scale/rotate bermakna punya transform-origin; sisanya hanya translate/zoom <=3%"
+    },
+    {
+      "id": "M17",
+      "name": "hold/confirm timing (2s linear + 200ms response)",
+      "status": "na",
+      "detail": "tidak ada interaksi hold/konfirmasi di build — aturan 11 tidak berlaku"
+    },
+    {
+      "id": "M18",
+      "name": "spring: critically damped, bounce 0.1–0.3",
+      "status": "na",
+      "detail": "tidak ada spring easing di kontrak maupun CSS — aturan 12 tidak berlaku"
     }
   ]
 }

@@ -7,11 +7,11 @@
     "commit": "04977e15",
     "license": "MIT"
   },
-  "site": "examples/ades-landing-page",
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
   "verdict": "FIX",
   "floor": {
     "fail": 2,
-    "total": 16
+    "total": 17
   },
   "reflex": {
     "open": 0,
@@ -41,10 +41,10 @@
       "heroFits1280x800": null,
       "sections": [
         {
-          "words": 50,
+          "words": 63,
           "height": 900,
-          "perWindow": 50,
-          "padTop": 120
+          "perWindow": 63,
+          "padTop": 88
         },
         {
           "words": 26,
@@ -72,7 +72,7 @@
         },
         {
           "words": 108,
-          "height": 888.921875,
+          "height": 888.640625,
           "perWindow": 108,
           "padTop": 128
         },
@@ -114,22 +114,22 @@
         }
       ],
       "maxWordsPerWindow": 126,
-      "signal": "#F4600C",
-      "accentArea": 44066.58447265625,
+      "signal": "#7FB069",
+      "accentArea": 39824.1845703125,
       "accentCount": 3,
-      "accentPct": 3.400199419186439,
+      "accentPct": 3.072853747709298,
       "medianH2": 40,
-      "photoFracBelowHero": 0.04601933777757619,
+      "photoFracBelowHero": 0.046024615829850256,
       "overflowX": false
     },
     "viewport1280x800": {
-      "heroBottom": 898.671875,
+      "heroBottom": 805.046875,
       "ctaVisible": true,
       "h1Visible": true
     }
   },
   "counts": {
-    "pass": 22,
+    "pass": 23,
     "fail": 3,
     "manual": 1,
     "not_verified": 1
@@ -158,6 +158,12 @@
       "name": "overflow-x: clip; no 100vw",
       "status": "pass",
       "detail": "html/body overflow-x: clip, tanpa 100vw"
+    },
+    {
+      "id": "F17",
+      "name": "Floor 5: shrinkable image grids + display-head wrap",
+      "status": "pass",
+      "detail": "grid gambar bisa menyusut (minmax(0,1fr) atau min-width:0 item); display head overflow-wrap:break-word + min-width:0"
     },
     {
       "id": "F05",
@@ -199,7 +205,7 @@
       "id": "F11",
       "name": "Word budget: <=450 visible words",
       "status": "fail",
-      "detail": "881 kata terlihat di halaman (anggaran hallmark: 450) — potong sebelum bicara soal rasa"
+      "detail": "894 kata terlihat di halaman (anggaran hallmark: 450) — potong sebelum bicara soal rasa"
     },
     {
       "id": "F12",
@@ -217,7 +223,7 @@
       "id": "F14",
       "name": "First CSS line is the stamp",
       "status": "pass",
-      "detail": "stamp: /* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v12, Visual Contract v2."
+      "detail": "stamp: /* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v13, Visual Contract v2."
     },
     {
       "id": "F15",
@@ -235,13 +241,13 @@
       "id": "R23",
       "name": "Accent past ~5% of viewport",
       "status": "manual",
-      "detail": "proxy statis: 11 aturan memakai #f4600c (cap kontrak: 6; penempatan tercatat: header a.cta, hero a.cta) — persentase area aksen di viewport hanya bisa diukur dari render; lihat rendered.accentPct"
+      "detail": "proxy statis: 8 aturan memakai #7fb069 (cap kontrak: 6; penempatan tercatat: header a.cta, hero a.cta) — persentase area aksen di viewport hanya bisa diukur dari render; lihat rendered.accentPct"
     },
     {
       "id": "R59",
       "name": "Section gaps: >=120px and varied",
       "status": "pass",
-      "detail": "gap section bervariasi (120/144/160/128px)"
+      "detail": "gap section bervariasi (144/160/120/128px)"
     },
     {
       "id": "R69",
@@ -283,7 +289,7 @@
       "id": "R23r",
       "name": "Accent render coverage <=8%",
       "status": "pass",
-      "detail": "aksen menutupi 3.4% viewport pertama (3 elemen)"
+      "detail": "aksen menutupi 3.1% viewport pertama (3 elemen)"
     },
     {
       "id": "R78r",
@@ -298,5 +304,146 @@
       "detail": "foto menutupi 5% halaman di bawah hero"
     }
   ],
+  "finish": {
+    "provided": true,
+    "answered": 26,
+    "counts": {
+      "pass": 18,
+      "fail": 6,
+      "na": 2
+    },
+    "items": [
+      {
+        "id": "F1",
+        "status": "pass",
+        "note": "Tidak ada straight quotes di prose terlihat (grep text node: 0)."
+      },
+      {
+        "id": "F2",
+        "status": "pass",
+        "note": "0 elipsis '...' di HTML."
+      },
+      {
+        "id": "F3",
+        "status": "fail",
+        "note": "h1,h2{text-wrap:balance} ada di CSS built (baris 544) — gate melarang balance pada display heads."
+      },
+      {
+        "id": "F4",
+        "status": "pass",
+        "note": "Satu resep filled-primary (.cta/.btn), 3 pemakaian (header, hero, pita CTA) — tidak ada dua tombol filled berdampingan."
+      },
+      {
+        "id": "F5",
+        "status": "pass",
+        "note": "border-radius:50% hanya di .eye-toggle (kontrol) dan .anno-dot (penanda) — bukan ikon di dalam koin berwarna."
+      },
+      {
+        "id": "F6",
+        "status": "pass",
+        "note": "tabular-nums dipakai (5 aturan) untuk angka display."
+      },
+      {
+        "id": "F7",
+        "status": "pass",
+        "note": "6× border-radius:999px, semuanya kontrol/tag/badge (.btn/.cta/.ghost/.status/submit/.hero-demo-load) — kategori yang dikecualikan."
+      },
+      {
+        "id": "F8",
+        "status": "pass",
+        "note": "Satu pola koreografi scroll (Lenis smooth-scroll + satu reveal)."
+      },
+      {
+        "id": "F9",
+        "status": "pass",
+        "note": "Tidak ada avatar / URL stok berkata-kunci orang (grep avatar/unsplash/pexels/randomuser: 0)."
+      },
+      {
+        "id": "F10",
+        "status": "pass",
+        "note": "Tidak ada Lottie."
+      },
+      {
+        "id": "F11",
+        "status": "pass",
+        "note": "Underline hanya default (footer/nav/demo-fallback) — tanpa thickness >2px atau offset >0,25em."
+      },
+      {
+        "id": "F12",
+        "status": "fail",
+        "note": "Probe 1440: 5 flex row tinggi tak sama tanpa align-items:center (.quotes 190/160/194; .ledger-row ×3 dengan leader 2px; .ledger-row 53/43/2/26). Di 390: 3 (.quotes, .ledger-row, .cta-row 57/61)."
+      },
+      {
+        "id": "F13",
+        "status": "fail",
+        "note": "Fraunces memegang 2 peran: display H1 (900) + nav (600). Wajah outlier membawa lebih dari satu peran."
+      },
+      {
+        "id": "F14",
+        "status": "na",
+        "note": "Tidak ada slot helper-text di halaman (tidak ada form dengan helper text)."
+      },
+      {
+        "id": "F15",
+        "status": "pass",
+        "note": "Section-head: 1 centred vs 7 left-aligned; satu resep container; satu gaya tombol primer."
+      },
+      {
+        "id": "F16",
+        "status": "fail",
+        "note": "Tidak ada ::selection, caret-color, atau scrollbar-color di CSS built (grep: 0)."
+      },
+      {
+        "id": "F17",
+        "status": "pass",
+        "note": "Tidak ada text sliver di 1440 (probe: 0). Catatan: satu blockquote di 390 selebar 14,5ch × 4 baris — gate ini hanya 1440."
+      },
+      {
+        "id": "F18",
+        "status": "na",
+        "note": "Tidak ada data-slot di halaman."
+      },
+      {
+        "id": "F19",
+        "status": "fail",
+        "note": "5 bobot dipakai berjalan (400/600/700/800/900) — lebih dari 3."
+      },
+      {
+        "id": "F20",
+        "status": "pass",
+        "note": "Tidak ada baris terakhir grid yang yatim (probe: 0)."
+      },
+      {
+        "id": "F21",
+        "status": "pass",
+        "note": "T16 taste-pregate: 25 heading, 1× h1, tanpa loncat level."
+      },
+      {
+        "id": "F22",
+        "status": "pass",
+        "note": "Tidak ada text-align:justify."
+      },
+      {
+        "id": "F23",
+        "status": "pass",
+        "note": "lang='id', <title>, dan meta description ada."
+      },
+      {
+        "id": "F24",
+        "status": "pass",
+        "note": "Shadow terlebar 32px blur dengan spread 0 (bukan spread negatif) — bukan kasus gate ini."
+      },
+      {
+        "id": "F25",
+        "status": "pass",
+        "note": "Tidak ada konten ≥40 kata yang hilang di 375 (nav dikecualikan); tidak ada tabel yang membuka dengan 2+ kolom off-screen."
+      },
+      {
+        "id": "F26",
+        "status": "fail",
+        "note": "Probe: 7 paragraf/head berakhir satu kata di baris terakhir pada 1440, 13 pada 390 — termasuk H2 yang berakhir stub 'template.' di 390. Caveat: probe memakai fallback font (Google Fonts diblokir tunnel di VM); bungkus bisa bergeser bila Fraunces termuat."
+      }
+    ]
+  },
   "finishReview": "fix/rebuild — ada Floor FAIL atau Reflex terbuka; finish review oleh reviewer di konteks segar harus menyebut kata pertama recapture/rebuild/fix/ship"
 }

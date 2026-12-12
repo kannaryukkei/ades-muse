@@ -1,0 +1,78 @@
+{
+  "tool": "qa-impeccable.mjs",
+  "stage": "D3-impeccable",
+  "source": {
+    "repo": "pbakaus/impeccable",
+    "commit": "66b41918",
+    "license": "Apache-2.0",
+    "rulesPorted": "10/62",
+    "note": "Port statis 10 rule detektor; binary Rust TIDAK di-vendor; skor Nielsen /40 TIDAK diadopsi sebagai verdict (putusan duel D3). Metodologi dual-agent + 5 persona + cognitive load tetap prosedural di docs/qa/review-procedure.md."
+  },
+  "site": "/home/hatch/workspace/ades-phase15c/work-merge/repo/examples/ades-landing-page",
+  "counts": {
+    "pass": 8,
+    "warn": 2
+  },
+  "checks": [
+    {
+      "id": "IMP-01",
+      "name": "nested-cards: no card inside a card",
+      "status": "pass",
+      "detail": "tidak ada kartu di dalam kartu"
+    },
+    {
+      "id": "IMP-02",
+      "name": "kicker-above-heading: no kicker directly above a heading",
+      "status": "pass",
+      "detail": "tidak ada kicker tepat di atas heading"
+    },
+    {
+      "id": "IMP-03",
+      "name": "gradient-text: no gradient clipped to text",
+      "status": "pass",
+      "detail": "tidak ada gradien pada teks"
+    },
+    {
+      "id": "IMP-04",
+      "name": "marquee: no marquee band",
+      "status": "pass",
+      "detail": "tidak ada marquee"
+    },
+    {
+      "id": "IMP-05",
+      "name": "skipped-heading: no skipped levels, exactly one h1",
+      "status": "pass",
+      "detail": "25 heading, 1× h1, tanpa loncat level"
+    },
+    {
+      "id": "IMP-06",
+      "name": "tiny-text: no live font-size below 12px",
+      "status": "pass",
+      "detail": "tidak ada font-size < 12px yang hidup"
+    },
+    {
+      "id": "IMP-07",
+      "name": "low-contrast: declared normal-text pairs >= 4.5:1",
+      "status": "pass",
+      "detail": "13 pasangan teks normal dideklarasikan, semua >= 4.5:1"
+    },
+    {
+      "id": "IMP-08",
+      "name": "hero-eyebrow-chip: no pill/chip/badge in the hero",
+      "status": "pass",
+      "detail": "tidak ada chip/pill/badge di hero (elemen [role=\"status\"] live dikecualikan — ADES-ADAPT)"
+    },
+    {
+      "id": "IMP-09",
+      "name": "ai-color-palette: not the generic cream+terracotta palette",
+      "status": "warn",
+      "detail": "field #F6F4EE dekat krem default #F4F1EA (aksen bukan terakota)"
+    },
+    {
+      "id": "IMP-10",
+      "name": "em-dash-overuse: at most 40 em-dashes in visible copy",
+      "status": "warn",
+      "detail": "28× em-dash di copy terlihat (batas ADES-ADAPT 40; repo Inggris memakai ambang lebih rendah)"
+    }
+  ]
+}

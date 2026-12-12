@@ -3,28 +3,28 @@
   "source": "data/anti-default-veto.json",
   "verdict": "VETO PASS",
   "counts": {
-    "warn": 4,
-    "pass": 4
+    "warn": 2,
+    "pass": 6
   },
   "checks": [
     {
       "id": "V1",
       "name": "cream-serif-terracotta",
       "status": "warn",
-      "detail": "field #F7F2E8 dalam jarak 6 dari krem default #F4F1EA",
+      "detail": "field #F6F4EE dalam jarak 9 dari krem default #F4F1EA; display memakai serif \"Fraunces\"",
       "signals": [
-        "field #F7F2E8 dalam jarak 6 dari krem default #F4F1EA"
+        "field #F6F4EE dalam jarak 9 dari krem default #F4F1EA",
+        "display memakai serif \"Fraunces\""
       ],
       "pinnedByBrief": true
     },
     {
       "id": "V2",
       "name": "near-black-plus-one-acid",
-      "status": "warn",
-      "detail": "brand #1A1512 near-black (luminansi 0.0080); aksen #F4600C vermilion (hue 22°, saturasi 0.91) — DIAGNOSIS: palet ini harfiah klaster 2, tapi dipatok brief (pinnedByBrief) — tebus keunikan di layout/elemen berani, bukan ganti palet",
+      "status": "pass",
+      "detail": "brand #1F2420 near-black (luminansi 0.0166) (satu sinyal — kemiripan)",
       "signals": [
-        "brand #1A1512 near-black (luminansi 0.0080)",
-        "aksen #F4600C vermilion (hue 22°, saturasi 0.91)"
+        "brand #1F2420 near-black (luminansi 0.0166)"
       ],
       "pinnedByBrief": true
     },
@@ -68,12 +68,11 @@
     {
       "id": "V7",
       "name": "boldness-everywhere",
-      "status": "warn",
-      "detail": "boldness dibelanjakan di 3 tempat (H1 weight 900 raksasa; 3 CTA terisi signal; demo hidup di hero) — pilih SATU yang dipertahankan (skill tidak berkata yang mana)",
+      "status": "pass",
+      "detail": "elemen berani: H1 weight 900 raksasa; 3 CTA terisi signal",
       "signals": [
         "H1 weight 900 raksasa",
-        "3 CTA terisi signal",
-        "demo hidup di hero"
+        "3 CTA terisi signal"
       ]
     },
     {

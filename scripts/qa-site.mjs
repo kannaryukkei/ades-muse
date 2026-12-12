@@ -390,6 +390,28 @@ const MEASURE_OVERLAP = `(() => {
     if (!directText) continue;
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    // Fase 18 (Pekerja C): lewati elemen yang sepenuhnya ter-clip oleh
+    // ancestor overflow:hidden/clip (mis. figcaption di dalam figure
+    // .hero-photo yang tingginya fix + overflow:hidden — teksnya ada di
+    // DOM tapi TIDAK PERNAH terlihat; detector ini mengukur teks TERLIHAT,
+    // jadi kotak yang ter-clip penuh adalah false positive, bukan cacat).
+    // <html> dikecualikan: rect-nya = viewport, semua konten di bawah
+    // fold akan salah dikira ter-clip.
+    const r0 = el.getBoundingClientRect();
+    let clipped = false;
+    let anc = el.parentElement;
+    while (anc && anc !== document.documentElement) {
+      const acs = getComputedStyle(anc);
+      const ov = acs.overflowX + ' ' + acs.overflowY + ' ' + acs.overflow;
+      if (/hidden|clip/.test(ov)) {
+        const pr = anc.getBoundingClientRect();
+        const ix = Math.max(0, Math.min(r0.x + r0.width, pr.x + pr.width) - Math.max(r0.x, pr.x));
+        const iy = Math.max(0, Math.min(r0.y + r0.height, pr.y + pr.height) - Math.max(r0.y, pr.y));
+        if (ix * iy <= 0) { clipped = true; break; }
+      }
+      anc = anc.parentElement;
+    }
+    if (clipped) continue;
     // Inline elements are skipped: getBoundingClientRect() on an inline
     // element returns the union box of its line boxes, which overlaps its
     // neighbours by construction — a false positive, not a layout defect.

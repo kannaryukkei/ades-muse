@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1A1512">
+<meta name="theme-color" content="#1F2420">
 <title>ADES — Jasa pembuatan landing page 1 halaman, lolos QA</title>
 <meta name="description" content="ADES — jasa pembuatan landing page 1 halaman. Paket starter Rp1.500.000, 2 revisi, 7–14 hari kerja, lolos QA gate v2.7 sebelum live. Chat WhatsApp 24 jam.">
 <script type="application/ld+json">
@@ -16,22 +16,22 @@
   "priceRange": "Rp1500000"
 }
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="vendor/photoswipe.css">
 <style>
-/* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v12, Visual Contract v2.7 — Fase 17: identitas proof-first (brand stance) + showcase 3 situs live (Senja featured) · schema v2.7 */
+/* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v13, Visual Contract v2.7 — Fase 18: layar pertama baru dari D1 seed 7 (H1 baru, palet hijau-aram, Fraunces, hero editorial-asymmetric) · schema v2.7 */
 :root{
-  --ink:#1A1512;
-  --slate:#2A211A;
-  --paper:#F7F2E8;
-  --orange:#F4600C;
-  --steel:#6B5D4F;
+  --ink:#1F2420;
+  --slate:#2A332D;
+  --paper:#F6F4EE;
+  --orange:#7FB069;
+  --steel:#5A655E;
   --white:#FFFFFF;
-  --font-body:Space Grotesk, 'Space Grotesk Fallback', Inter, 'Inter Fallback',system-ui,sans-serif;
+  --font-body:Fraunces, Inter, 'Inter Fallback',system-ui,sans-serif;
   --ink-0:rgba(0,0,0,0);
   --ink-20:rgba(0,0,0,.2);
   --ink-25:rgba(0,0,0,.25);
@@ -42,27 +42,27 @@
   --ink-60:rgba(0,0,0,.6);
   --paper-12:rgba(255,255,255,.12);
   --paper-25:rgba(255,255,255,.25);
-  --grad-dark-0:rgba(26, 21, 18,0);
-  --grad-dark-55:rgba(26, 21, 18,.55);
-  --wordmark-fill:rgba(244, 96, 12,.22);
-  --wordmark-stroke:rgba(244, 96, 12,.9);
+  --grad-dark-0:rgba(31, 36, 32,0);
+  --grad-dark-55:rgba(31, 36, 32,.55);
+  --wordmark-fill:rgba(127, 176, 105,.22);
+  --wordmark-stroke:rgba(127, 176, 105,.9);
   --panel-error-bg:#FDECE4;
   --panel-confirm-bg:#EAF3E8;
-  --c-bg:#FFFFFF;
-  --c-text:#1A1512;
-  --c-dark:#1A1512;
-  --c-surface:#2A211A;
-  --c-field:#F7F2E8;
-  --c-on-field:#1A1512;
-  --c-muted:#6B5D4F;
-  --c-muted-on-dark:#90867B;
-  --c-signal:#F4600C;
-  --c-signal-on-dark:#F4600C;
-  --c-signal-on-surface:#F4600C;
+  --c-bg:#F6F4EE;
+  --c-text:#1F2420;
+  --c-dark:#1F2420;
+  --c-surface:#2A332D;
+  --c-field:#FFFFFF;
+  --c-on-field:#1F2420;
+  --c-muted:#5A655E;
+  --c-muted-on-dark:#838C86;
+  --c-signal:#7FB069;
+  --c-signal-on-dark:#7FB069;
+  --c-signal-on-surface:#7FB069;
   --c-on-dark:#FFFFFF;
-  --c-on-signal:#1A1512;
-  --c-wa:#F4600C;
-  --c-on-wa:#1A1512;
+  --c-on-signal:#1F2420;
+  --c-wa:#7FB069;
+  --c-on-wa:#1F2420;
   /* Fase 15C (merge, WDG DARK-01): chrome compiler (hero/header/footer/
      steps/cta-band) selalu memakai var(--c-dark) di semua build, jadi
      halaman mendeklarasikan color-scheme:dark — scrollbar & kontrol form
@@ -70,7 +70,6 @@
   color-scheme:dark;
 }
 
-@font-face{font-family:'Space Grotesk Fallback';src:local('Arial'),local('Liberation Sans'),local('Arimo'),local('Helvetica Neue');size-adjust:105.15%;ascent-override:93.58%;descent-override:27.77%;line-gap-override:0%}
 @font-face{font-family:'Inter Fallback';src:local('Arial'),local('Liberation Sans'),local('Arimo'),local('Helvetica Neue');size-adjust:106.58%;ascent-override:90.89%;descent-override:22.63%;line-gap-override:0%}
 *{box-sizing:border-box}
 html{scroll-behavior:auto;scroll-padding-top:76px}
@@ -155,7 +154,7 @@ header.site .cta{flex-shrink:0}
 /* hero — full-bleed photo field with overlapping ink panel */
 .hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden;min-height:100svh}
 .kicker{font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-on-dark)}
-.hero h1{font-size:clamp(2rem, 9vw, 3.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:16px 0 0;max-width:16ch}
+.hero h1{font-size:clamp(2rem, 9vw, 3.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:16px 0 0;max-width:16ch;overflow-wrap:break-word;min-width:0}
 .hero h1 .line{display:block}
 .hero h1 .hl{color:var(--c-signal-on-dark)}
 .hero h1 .lead{color:}
@@ -179,7 +178,7 @@ header.site .cta{flex-shrink:0}
 /* sections */
 .section-head{margin-bottom:40px;max-width:60ch}
 .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.section-head h2{font-size:clamp(1.5rem, 6vw, 2.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.section-head h2{font-size:clamp(1.5rem, 6vw, 2.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0}
 .section-head p{margin-top:8px;color:var(--c-muted)}
 .on-dark .section-head p{color:var(--c-on-dark)}
 hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
@@ -238,6 +237,13 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 
 /* card grids (Fase 6B): service cards, barber cards, rule cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+/* Fase 18 (hallmark Floor 5, F17): grid items must be shrinkable —
+   min-width:0 on the items is the guard that lets long content shrink
+   instead of blowing the track out. The literal minmax(0,1fr) track
+   form is NOT used: with min 0, auto-fit fits one track per item and
+   3 cards squeeze into 3 narrow columns at 390px. Track minima
+   (240/280px) still govern column count, so layout is unchanged. */
+.cards>*,.case-studies .cases>*,.refs>*,.showcase-grid>*,.figures>*{min-width:0}
 .card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
 .card.featured{border-color:var(--c-signal);box-shadow:0 0 0 2px var(--c-signal)}
 .card h3{font-size:20px;font-weight:800}
@@ -523,6 +529,20 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
      wrap-nya (mobile section padding 56px tidak berlaku karena aturan
      .hero{padding-top:0} di atas untuk photo band). */
   .hero-framing-demo-led{padding-top:56px}
+  /* Fase 18 (v13, ronde 3): framing editorial juga butuh clearance yang
+     sama — tanpanya H1 mobile (y=8) tertutup header fixed (57px) dan
+     qa-site menemukan 2 MAJOR overlapping text (REAL, terlihat di
+     screenshot 390: baris H1 pertama hilang di balik header). Clearance
+     +56px menaikkan hero 844 -> 900, jadi foto mobile dipotong 56px
+     (204 -> 148) di bawah supaya hero tetap 844 (T01). */
+  .hero-framing-editorial-asymmetric{padding-top:56px}
+  /* Foto 148px di <=640px — lihat override SETELAH blok media 860px di
+     bawah (aturan 204px di sana lebih akhir di stylesheet, jadi override
+     harus sesudahnya untuk menang cascade). */
+  /* Fase 18 (v13, ronde 3): evidence hero hanya di desktop — hero mobile
+     sudah tepat 844px (T01) dan fakta yang sama ada di heroSub + facts
+     row (25 kata, di bawah ambang F25 40 kata). */
+  .hero-framing-editorial-asymmetric .hero-evidence{display:none}
   .hero-photo{position:relative;width:100%;height:18vh}
   .hero-badge{bottom:48px}
   .hero-photo::after{background:linear-gradient(180deg,var(--grad-dark-0) 60%,var(--c-dark) 100%)}
@@ -559,7 +579,11 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 .hero-framing-immersive-image .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-immersive-image .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-0) 55%,var(--ink-55) 100%)}
 .hero-framing-immersive-image .wrap{margin-top:-160px;position:relative;z-index:2}
-.hero-framing-editorial-asymmetric .hero-photo{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:64vh;margin:0;overflow:hidden}
+.hero-framing-editorial-asymmetric .hero-photo{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:calc(64vh - 3px);margin:0;overflow:hidden}
+/* Fase 18 (v13, T01): hero editorial harus berakhir tepat di fold 900px —
+   kolom foto 64vh membuat hero 903px (88 pad + 695 kolom + 32 wrap + 88
+   pad). Kurangi 3px di sini, bukan di padding, supaya kolom copy tidak
+   ikut bergeser. */
 .hero-framing-editorial-asymmetric .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-editorial-asymmetric .hero-photo::after{display:none}
 .hero-editorial{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
@@ -596,9 +620,33 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 @media (max-width:860px){
   .hero-editorial{grid-template-columns:1fr}
   .hero-framing-immersive-image .hero-photo{height:52vh}
+  /* Fase 18 (v13, T01-390): foto editorial 64vh = 540px di 390px membuat
+     hero 1180px (fold 844px). Diukur: hero = 640px konten non-foto + tinggi
+     foto — 204px -> hero 844px tepat. 204px juga memperbaiki crop: kotak
+     350x204 (1,75) hampir sama aspeknya dengan tangkapan layar 1440x900
+     (1,6), bukan irisan vertikal 350x540. RONDE 3: di <=640px foto jadi
+     148px (lihat clearance header di blok media 640px) — 204px hanya
+     berlaku 641–860px. */
+  .hero-framing-editorial-asymmetric .hero-photo{height:204px}
   .hero-framing-full-bleed-photo .wrap{padding-top:72px;padding-bottom:72px}
   .hscroll-gallery figure{flex-basis:86vw}
   .hscroll-gallery img{height:52vh}
+}
+/* Fase 18 (v13, ronde 3): foto editorial 148px di <=640px — kompensasi
+   clearance header 56px (blok media 640px di atas) supaya hero mobile
+   tetap 844px (T01). Diletakkan DI SINI (setelah aturan 204px) karena
+   cascade: selektor sama, aturan yang lebih akhir menang. */
+@media (max-width:640px){
+  .hero-framing-editorial-asymmetric .hero-photo{height:148px}
+}
+/* Fase 18 (v13, ronde 4): di <=360px header membungkus jadi 2 baris
+   (112px: brand di atas, CTA di bawah) — clearance 56px tidak cukup dan
+   H1 tertutup CTA (overlap di 320px, REAL). Tambah clearance jadi 112px
+   untuk editorial + demo-led. Tidak ada gate tinggi hero di 320px (T01
+   hanya 1440 + 390), jadi tanpa kompensasi foto. */
+@media (max-width:360px){
+  .hero-framing-editorial-asymmetric{padding-top:112px}
+  .hero-framing-demo-led{padding-top:112px}
 }
 /* Fase 14 (v9) — editorial-ledger: full-bleed alternating fields, varied
    heads, demo-led hero, generic ledger. NOTE (12 Des 2026, R4): the
@@ -687,27 +735,30 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
   </div>
 </header>
 <main id="utama" tabindex="-1">
-  <!-- HERO: demo-led — statement H1 + live product demo embedded -->
-  <section class="hero hero-framing-demo-led" id="hero" aria-labelledby="hero-title">
-    <div class="wrap">
+  <!-- HERO: editorial-asymmetric — copy column, offset photo column -->
+  <section class="hero hero-framing-editorial-asymmetric" aria-labelledby="hero-title">
+    <div class="wrap hero-editorial">
+      <div>
+
       <h1 id="hero-title">
-        <span class="line">Jangan percaya kami.</span><br>
-        <span class="line">Percaya angkanya.</span>
+        <span class="line">Landing page yang hidup.</span><br>
+        <span class="line">Angkanya bisa dicek.</span>
       </h1>
       <p class="hero-sub">Jasa pembuatan landing page 1 halaman. Validator 467/467 atas build v5. Konsultasi via WhatsApp.</p>
       <div class="hero-cta">
         <a class="cta btn" href="https://wa.me/6281246027946">Pesan paket starter</a>
         <a class="ghost" href="#bukti-angka">Lihat angka QA</a>
       </div>
-      <div class="hero-demo-frame">
-        <div class="hero-demo-facade" data-demo-url="https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/">
-          <img src="assets/roda-pagi-desktop.png" alt="Roda Pagi desktop screenshot, 1440x900 — tangkapan layar situs contoh internal ADES yang live di GitHub Pages; dipakai sebagai poster facade demo hidup di hero. Bukan situs klien, bukan stok foto." width="1440" height="900" fetchpriority="high">
-          <button type="button" class="hero-demo-load">Roda Pagi live, bisa di-scroll</button>
-        </div>
-        <p class="hero-demo-fallback"><a href="https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/" target="_blank" rel="noopener">Buka Roda Pagi di tab baru</a></p>
+      <p class="hero-evidence">Tangkapan layar Roda Pagi — contoh internal ADES yang live.</p>
       </div>
-      <script>(function(){var f=document.querySelector('.hero-demo-facade');if(!f)return;var b=f.querySelector('.hero-demo-load');if(!b)return;b.addEventListener('click',function(){var u=f.getAttribute('data-demo-url');if(!u)return;var fr=document.createElement('iframe');fr.src=u;fr.title='Demo hidup';fr.setAttribute('loading','lazy');fr.setAttribute('sandbox','allow-scripts allow-same-origin');f.replaceWith(fr);});})();</script>
-      <p class="hero-evidence">Demo hidup Roda Pagi, contoh internal ADES yang live. Buka dan scroll di dalamnya.</p>
+      <div>
+    <figure class="hero-photo">
+      <img src="assets/roda-pagi-desktop.png" alt="Tangkapan layar Roda Pagi di desktop: hero bengkel motor dengan foto dan harga Rp150.000" width="1440" height="900" fetchpriority="high">
+      <figcaption>Tangkapan layar Roda Pagi — contoh internal ADES yang live. Bukan foto stok.</figcaption>
+    </figure>
+
+      <p class="hero-facts"><span>Jasa pembuatan landing page <b>1 halaman</b></span><span>Validator <b>467/467</b> atas build v5</span><span class="status" id="statusPill" role="status" aria-live="polite">Konsultasi via WhatsApp</span></p>
+      </div>
     </div>
   </section>
 
@@ -1025,7 +1076,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
       </div>
       <div class="credits">
         <p>Halaman ini dibangun dengan ADES. Roda Pagi contoh internal, bukan klien berbayar. Belum ada testimoni klien.</p>
-        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — GSAP 3.12.5 lokal: 1 reveal galeri + hero load-in 550ms.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 lokal: memicu 1 reveal galeri.; Lenis (MIT) — Lenis 1.1.18 lokal: smooth scroll, mati di touch + reduced motion.; Google Fonts (OFL-1.1 (per font family)) — Google Fonts: Space Grotesk + Inter (OFL-1.1), fallback system-ui.; Open Props (MIT) — Open Props: token fluid H1/H2 disalin ke kontrak.; PhotoSwipe (MIT) — PhotoSwipe 5.4.4 lokal: lightbox galeri Contoh Nyata.; Playwright (Apache-2.0) — Playwright: QA rendered (klik, overflow, screenshot).; web-vitals (Apache-2.0) — web-vitals: LCP/CLS/INP build nyata saat QA..</p>
+        <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — GSAP 3.12.5 lokal: 1 reveal galeri + hero load-in 550ms.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 lokal: memicu 1 reveal galeri.; Lenis (MIT) — Lenis 1.1.18 lokal: smooth scroll, mati di touch + reduced motion.; Google Fonts (OFL-1.1 (per font family)) — Google Fonts: Fraunces + Inter (OFL-1.1), fallback system-ui.; Open Props (MIT) — Open Props: token fluid H1/H2 disalin ke kontrak.; PhotoSwipe (MIT) — PhotoSwipe 5.4.4 lokal: lightbox galeri Contoh Nyata.; Playwright (Apache-2.0) — Playwright: QA rendered (klik, overflow, screenshot).; web-vitals (Apache-2.0) — web-vitals: LCP/CLS/INP build nyata saat QA..</p>
       </div>
     </div>
   </footer>
@@ -1045,7 +1096,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
     if (!pill) return;
     var n = nowLocal();
     var text;
-    if (true) text = "Buka sekarang — 24 jam";
+    if (true) text = "Buka sekarang";
     else if (false) text = "Tutup hari ini — buka Senin 08.00";
     else if (n.hour < 0) text = "Buka 00.00 hari ini";
     else if (n.hour < 24) text = "Buka sekarang — tutup 24.00";

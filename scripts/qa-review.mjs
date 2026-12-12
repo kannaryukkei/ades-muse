@@ -5,9 +5,20 @@
  * Runs the review + QA stages in order and collects their verdicts:
  *   1. taste-pregate  (D3 pre-gate, deterministic; must pass first)
  *   2. hallmark       (D3 review gate: Floor hard gate + fingerprint)
- *   3. unslop         (D4 anti-slop checklist)
- *   4. wdg            (D5 compliance render QA, 104 rules)
- *   5. motion         (D6 motion rules + gsap token conformance)
+ *   3. impeccable     (D3 judge: 10 static detector rules, Fase 18)
+ *   4. unslop         (D4 anti-slop checklist)
+ *   5. ux-rules       (D2: 38 implemented UX rules as X01–X31, Fase 18)
+ *   6. anti-default   (D1 veto V1–V8, full post-build run, Fase 18)
+ *   7. wdg            (D5 compliance render QA, 104 rules)
+ *   8. motion         (D6 motion rules + gsap token conformance)
+ *
+ * Fase 18 (Pekerja C): ux-rules and anti-default used to run ONLY when
+ * the operator remembered to run them — they were not in STAGES at
+ * all. They are stages now: a stage that cannot run (missing script,
+ * crash) is recorded as NOT_VERIFIED and fails the run. No stage can
+ * be skipped: this runner is the mandatory QA entry point (see
+ * scripts/orchestrate.mjs), and it fails the whole run when any stage
+ * is missing, crashes, or FAILs.
  *
  * The taste pre-gate runs first on purpose: a page that fails the
  * deterministic checks is not worth a human-style review yet.
@@ -28,9 +39,19 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const STAGES = [
-  { id: 'taste-pregate', script: 'qa-taste-pregate.mjs', args: (round) => ['--round', String(round)] },
+  // Fase 18: taste-pregate hanya menerima --round 1–3 (TASTE_MAX_ROUNDS);
+  // ronde orkestrator bisa lebih besar (ronde 4 = iterasi ke-4 sesudah
+  // perbaikan). Tanpa clamp, --round 4 membuat taste exit 2 TANPA
+  // mengukur dan review membaca laporan basi (ditemukan live 12 Des:
+  // orchestrate ronde 4 melaporkan T12 909 kata dari ronde 3, padahal
+  // HTML saat itu sudah 894 kata). Clamp ke 3: ronde taste adalah
+  // hitungan iterasi taste dalam satu run, bukan ronde orkestrator.
+  { id: 'taste-pregate', script: 'qa-taste-pregate.mjs', args: (round) => ['--round', String(Math.min(Math.max(round, 1), 3))] },
   { id: 'hallmark', script: 'qa-hallmark.mjs', args: () => [] },
+  { id: 'impeccable', script: 'qa-impeccable.mjs', args: () => [] },
   { id: 'unslop', script: 'qa-unslop.mjs', args: () => [] },
+  { id: 'ux-rules', script: 'qa-ux-rules.mjs', args: () => [] },
+  { id: 'anti-default', script: 'qa-anti-default.mjs', args: () => [] },
   { id: 'wdg', script: 'qa-wdg.mjs', args: () => [] },
   { id: 'motion', script: 'qa-motion.mjs', args: () => [] },
 ];
@@ -69,7 +90,7 @@ export function runReview(siteDir, round = 1) {
     } else if (report && report.gatePass === false) {
       status = 'fail';
       detail = report.gate ?? 'gate FAIL';
-    } else if (report && report.verdict && report.verdict !== 'PASS' && report.verdict !== 'SHIP') {
+    } else if (report && report.verdict && !['PASS', 'SHIP', 'VETO PASS'].includes(report.verdict)) {
       status = 'fail';
       detail = report.verdict;
     }
@@ -101,7 +122,7 @@ if (isMain) {
   const outPath = join(resolve(siteDir), 'qa', 'review.json');
   const { mkdirSync, writeFileSync } = await import('node:fs');
   mkdirSync(join(resolve(siteDir), 'qa'), { recursive: true });
-  writeFileSync(outPath, `${JSON.stringify({ tool: 'qa-review.mjs', stages: ['taste-pregate', 'hallmark', 'unslop', 'wdg', 'motion'], site: siteDir, round, verdict, results }, null, 2)}\n`);
+  writeFileSync(outPath, `${JSON.stringify({ tool: 'qa-review.mjs', stages: ['taste-pregate', 'hallmark', 'impeccable', 'unslop', 'ux-rules', 'anti-default', 'wdg', 'motion'], site: siteDir, round, verdict, results }, null, 2)}\n`);
   console.log(`\nREVIEW ${verdict} (round ${round})`);
   for (const r of results) {
     const c = r.counts ? ` — ${JSON.stringify(r.counts)}` : '';
