@@ -1,0 +1,112 @@
+{
+  "stage": "D1 anti-default veto (frontend-design)",
+  "source": "data/anti-default-veto.json",
+  "verdict": "VETO FAIL 4",
+  "counts": {
+    "warn": 3,
+    "pass": 1,
+    "fail": 4
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "name": "cream-serif-terracotta",
+      "status": "warn",
+      "detail": "field #F7F2E8 dalam jarak 6 dari krem default #F4F1EA",
+      "signals": [
+        "field #F7F2E8 dalam jarak 6 dari krem default #F4F1EA"
+      ],
+      "pinnedByBrief": true
+    },
+    {
+      "id": "V2",
+      "name": "near-black-plus-one-acid",
+      "status": "warn",
+      "detail": "brand #1A1512 near-black (luminansi 0.0080); aksen #F4600C vermilion (hue 22°, saturasi 0.91) — DIAGNOSIS: palet ini harfiah klaster 2, tapi dipatok brief (pinnedByBrief) — tebus keunikan di layout/elemen berani, bukan ganti palet",
+      "signals": [
+        "brand #1A1512 near-black (luminansi 0.0080)",
+        "aksen #F4600C vermilion (hue 22°, saturasi 0.91)"
+      ],
+      "pinnedByBrief": true
+    },
+    {
+      "id": "V3",
+      "name": "broadsheet",
+      "status": "pass",
+      "detail": "7 aturan hairline (border 1px solid) — hanya 1 sinyal: kemiripan, bukan vonis (butuh ≥2 untuk warn)",
+      "signals": [
+        "7 aturan hairline (border 1px solid)"
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "saas-card-kit",
+      "status": "fail",
+      "detail": "3× <figure.quote reveal> identik, 3× <article.case reveal> identik; gradient wash dekoratif di 4 aturan",
+      "signals": [
+        "3× <figure.quote reveal> identik, 3× <article.case reveal> identik",
+        "gradient wash dekoratif di 4 aturan"
+      ],
+      "identicalGroups": [
+        {
+          "key": "figure.quote reveal",
+          "count": 3,
+          "childSig": "span.example-badge|span.outcome"
+        },
+        {
+          "key": "article.case reveal",
+          "count": 3,
+          "childSig": "p.case-kind|p.case-result|span.example-badge"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "name": "template-chrome",
+      "status": "fail",
+      "detail": "eyebrow all-caps tracked-out: 22 selector (.strip, .brand, .btn, .cta, …); meta string \"A · B · C\": 2× (\" yang di-build. Konsultasi 24 jam 24 jam · setiap hari · via…\"); label \"WORD — fragment\": 2× (\"ADES — b\")",
+      "signals": [
+        "eyebrow all-caps tracked-out: 22 selector (.strip, .brand, .btn, .cta, …)",
+        "meta string \"A · B · C\": 2× (\" yang di-build. Konsultasi 24 jam 24 jam · setiap hari · via…\")",
+        "label \"WORD — fragment\": 2× (\"ADES — b\")"
+      ]
+    },
+    {
+      "id": "V6",
+      "name": "numbered-non-sequence",
+      "status": "fail",
+      "detail": "kepala section bernomor (01, 02, 03) padahal section bukan urutan — numeral hanya benar di dalam langkah proses (3 pstep-num di Cara Kerja dipertahankan)",
+      "signals": [
+        "kepala section bernomor (01, 02, 03) padahal section bukan urutan — numeral hanya benar di dalam langkah proses (3 pstep-num di Cara Kerja dipertahankan)"
+      ],
+      "sectionHeadNumerals": [
+        "01",
+        "02",
+        "03"
+      ],
+      "trueSequenceNumerals": 3
+    },
+    {
+      "id": "V7",
+      "name": "boldness-everywhere",
+      "status": "warn",
+      "detail": "boldness dibelanjakan di 6 tempat (H1 weight 900 raksasa; 3 CTA terisi signal; numeral kepala section raksasa (3); top strip atas header; demo hidup di hero; dotted leaders dominan (17×)) — pilih SATU yang dipertahankan (skill tidak berkata yang mana)",
+      "signals": [
+        "H1 weight 900 raksasa",
+        "3 CTA terisi signal",
+        "numeral kepala section raksasa (3)",
+        "top strip atas header",
+        "demo hidup di hero",
+        "dotted leaders dominan (17×)"
+      ]
+    },
+    {
+      "id": "V8",
+      "name": "scattered-motion",
+      "status": "fail",
+      "detail": "34 reveal (fade-and-slide di tiap section) — satu momen orkestrasi saja yang diizinkan",
+      "revealCount": 34
+    }
+  ],
+  "pinnedPaletteNote": "Palet berasal dari kontrak (brief) — V1/V2 hanya diagnosis (warn), bukan fail: \"the brief's own words always win\"."
+}
