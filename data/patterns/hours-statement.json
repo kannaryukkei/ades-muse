@@ -1,0 +1,18 @@
+{
+  "name": "hours-statement",
+  "what": "Opening hours as one plain statement sentence (\"Senin – Minggu 24 jam — konsultasi via WhatsApp\"), not a timetable slate with a closed-day row in signal colour. No grid, no per-day rows.",
+  "whenToUse": "When hours are simple (same every day, or 24-hour online service) — a sentence says it faster than a table. The visitor reads it once and moves on.",
+  "whenNotToUse": "Do not use when hours genuinely vary by day and the visitor must check a specific day (then a real timetable earns its space); do not hide a closed day inside a sentence.",
+  "prevents": "Timetable slates that dominate a section for information a sentence carries, and the closed-day-in-signal-colour trap (a closed day is not a call to action).",
+  "sourceSite": "Pilot 1 v9 (ADES landing page) — Jam & Lokasi section",
+  "sourceUrl": "https://kannaryukkei.github.io/ades-muse/examples/ades-landing-page/ (live after Fase 14 push; local build in repo examples/ades-landing-page/)",
+  "measurements": {
+    "words": 21,
+    "status": "VERIFIED — Rendered in Pilot 1 v9 (editorial-ledger), 12 Des 2026 — Playwright/Chromium, build structural 96/96 + validator 259/259, qa-site 0 CRITICAL / 10 MAJOR (Google Fonts tunnel only) / 10 MINOR, qa-commercial 4/4; screenshots workspace/ades-phase14/proof/v9-1440-hero.png, v9-1440-full.png, v9-390-hero.png (binary upload to data/patterns/renders/ pending, user-side)",
+    "verifiedViewport": "1440 + 390 widths, Playwright/Chromium 12 Des 2026"
+  },
+  "renders": {
+    "1440": "workspace/ades-phase14/proof/v9-1440-full.png — captured 12 Des 2026 (Playwright/Chromium, smoke build); binary upload to data/patterns/renders/ pending",
+    "390": "workspace/ades-phase14/proof/v9-390-hero.png — captured 12 Des 2026 (Playwright/Chromium, smoke build); binary upload to data/patterns/renders/ pending"
+  }
+}
