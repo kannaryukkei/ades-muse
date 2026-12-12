@@ -1,6 +1,6 @@
 {
-  "site": "/home/hatch/workspace/ades-phase11/repo/examples/ades-landing-page",
-  "date": "2026-12-11T22:53:18.057Z",
+  "site": "/home/hatch/workspace/ades-phase12/iter-1-executed",
+  "date": "2026-12-12T00:05:40.942Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -11,70 +11,70 @@
         {
           "element": "div",
           "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1987,
+          "right": 1986,
           "scrollWidth": 2001,
           "clientWidth": 2001
         },
         {
           "element": "span",
           "text": "KONSULTASI 24 JAM",
-          "right": 1987,
+          "right": 1986,
           "scrollWidth": 181,
           "clientWidth": 181
         },
         {
           "element": "span",
           "text": "LOLOS QA GATE V2.7",
-          "right": 1774,
+          "right": 1773,
           "scrollWidth": 185,
           "clientWidth": 185
         },
         {
           "element": "span",
           "text": "7–14 HARI KERJA",
-          "right": 1557,
+          "right": 1556,
           "scrollWidth": 151,
           "clientWidth": 151
         },
         {
           "element": "span",
           "text": "2 REVISI",
-          "right": 1374,
+          "right": 1373,
           "scrollWidth": 76,
           "clientWidth": 76
         },
         {
           "element": "span",
           "text": "PAKET STARTER · RP1.500.000",
-          "right": 1266,
+          "right": 1265,
           "scrollWidth": 264,
           "clientWidth": 264
         },
         {
           "element": "span",
           "text": "KONSULTASI 24 JAM",
-          "right": 970,
+          "right": 969,
           "scrollWidth": 181,
           "clientWidth": 181
         },
         {
           "element": "span",
           "text": "LOLOS QA GATE V2.7",
-          "right": 757,
+          "right": 756,
           "scrollWidth": 185,
           "clientWidth": 185
         },
         {
           "element": "span",
           "text": "7–14 HARI KERJA",
-          "right": 541,
+          "right": 540,
           "scrollWidth": 151,
           "clientWidth": 151
         },
         {
           "element": "span",
           "text": "2 REVISI",
-          "right": 358,
+          "right": 357,
           "scrollWidth": 76,
           "clientWidth": 76
         },
@@ -111,21 +111,21 @@
         {
           "element": "div",
           "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1989,
+          "right": 1988,
           "scrollWidth": 2001,
           "clientWidth": 2001
         },
         {
           "element": "span",
           "text": "KONSULTASI 24 JAM",
-          "right": 1989,
+          "right": 1988,
           "scrollWidth": 181,
           "clientWidth": 181
         },
         {
           "element": "span",
           "text": "LOLOS QA GATE V2.7",
-          "right": 1776,
+          "right": 1775,
           "scrollWidth": 185,
           "clientWidth": 185
         },
@@ -167,7 +167,7 @@
         {
           "element": "span",
           "text": "7–14 HARI KERJA",
-          "right": 543,
+          "right": 542,
           "scrollWidth": 151,
           "clientWidth": 151
         },
@@ -311,21 +311,21 @@
         {
           "element": "div",
           "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1988,
+          "right": 1987,
           "scrollWidth": 2001,
           "clientWidth": 2001
         },
         {
           "element": "span",
           "text": "KONSULTASI 24 JAM",
-          "right": 1988,
+          "right": 1987,
           "scrollWidth": 181,
           "clientWidth": 181
         },
         {
           "element": "span",
           "text": "LOLOS QA GATE V2.7",
-          "right": 1775,
+          "right": 1774,
           "scrollWidth": 185,
           "clientWidth": 185
         },
@@ -584,6 +584,13 @@
           "right": 820,
           "scrollWidth": 249,
           "clientWidth": 232
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "SATU HALAMAN. LOLOS QA.",
+          "right": 21,
+          "scrollWidth": 459,
+          "clientWidth": 1
         }
       ],
       "consoleErrors": [
@@ -604,21 +611,21 @@
         {
           "element": "div",
           "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1988,
+          "right": 1987,
           "scrollWidth": 2001,
           "clientWidth": 2001
         },
         {
           "element": "span",
           "text": "KONSULTASI 24 JAM",
-          "right": 1988,
+          "right": 1987,
           "scrollWidth": 181,
           "clientWidth": 181
         },
         {
           "element": "span",
           "text": "LOLOS QA GATE V2.7",
-          "right": 1775,
+          "right": 1774,
           "scrollWidth": 185,
           "clientWidth": 185
         },
@@ -725,14 +732,14 @@
         {
           "element": "span",
           "text": "7–14 HARI KERJA",
-          "right": 1558,
+          "right": 1559,
           "scrollWidth": 151,
           "clientWidth": 151
         },
         {
           "element": "span",
           "text": "2 REVISI",
-          "right": 1375,
+          "right": 1376,
           "scrollWidth": 76,
           "clientWidth": 76
         },
@@ -758,6 +765,13 @@
           "clientWidth": 1280
         },
         {
+          "element": "div",
+          "text": "JASA PEMBUATAN LANDING PAGE — ONLINE SATU HALAMAN. LOLOS QA. ADE",
+          "right": 1200,
+          "scrollWidth": 1200,
+          "clientWidth": 1120
+        },
+        {
           "element": "span",
           "text": "",
           "right": 1070,
@@ -777,13 +791,6 @@
           "right": 352,
           "scrollWidth": 277,
           "clientWidth": 237
-        },
-        {
-          "element": "p",
-          "text": "RP1.500.000",
-          "right": 352,
-          "scrollWidth": 257,
-          "clientWidth": 217
         }
       ],
       "consoleErrors": [
@@ -825,7 +832,7 @@
         {
           "element": "span",
           "text": "7–14 HARI KERJA",
-          "right": 1558,
+          "right": 1559,
           "scrollWidth": 151,
           "clientWidth": 151
         },
@@ -849,6 +856,13 @@
           "right": 1440,
           "scrollWidth": 2001,
           "clientWidth": 1440
+        },
+        {
+          "element": "div",
+          "text": "JASA PEMBUATAN LANDING PAGE — ONLINE SATU HALAMAN. LOLOS QA. ADE",
+          "right": 1280,
+          "scrollWidth": 1280,
+          "clientWidth": 1120
         },
         {
           "element": "span",
@@ -877,13 +891,6 @@
           "right": 432,
           "scrollWidth": 257,
           "clientWidth": 217
-        },
-        {
-          "element": "p",
-          "text": "467/467 validator · 223/223 struktural (build v5)",
-          "right": 406,
-          "scrollWidth": 212,
-          "clientWidth": 200
         }
       ],
       "consoleErrors": [
@@ -937,6 +944,13 @@
           "clientWidth": 1920
         },
         {
+          "element": "div",
+          "text": "JASA PEMBUATAN LANDING PAGE — ONLINE SATU HALAMAN. LOLOS QA. ADE",
+          "right": 1520,
+          "scrollWidth": 1520,
+          "clientWidth": 1120
+        },
+        {
           "element": "span",
           "text": "",
           "right": 1390,
@@ -970,6 +984,13 @@
           "right": 646,
           "scrollWidth": 212,
           "clientWidth": 200
+        },
+        {
+          "element": "h1#hero-title",
+          "text": "SATU HALAMAN. LOLOS QA.",
+          "right": 421,
+          "scrollWidth": 459,
+          "clientWidth": 1
         }
       ],
       "consoleErrors": [
@@ -1362,8 +1383,8 @@
         "verified": true
       },
       {
-        "text": "Satu halaman.",
-        "color": "rgb(255, 255, 255)",
+        "text": "ADES",
+        "color": "rgba(255, 255, 255, 0.9)",
         "fontSizePx": 56,
         "fontWeight": 900,
         "size": "large",
@@ -1378,26 +1399,6 @@
           "image": false
         },
         "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Lolos QA.",
-        "color": "rgb(127, 176, 105)",
-        "fontSizePx": 56,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            31,
-            36,
-            32
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.25,
         "pass": true,
         "verified": true
       },
