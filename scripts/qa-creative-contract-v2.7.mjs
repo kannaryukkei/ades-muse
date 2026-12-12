@@ -25,6 +25,12 @@
  * Usage: node scripts/qa-creative-contract-v2.7.mjs <contract.json> [--assets-manifest <manifest.json>]
  * Exit 0 only if every check passes; exit 1 otherwise.
  *
+ * Fase 14 (2026-12-12, QA_MAP.md §2): the ACTIVE v2.7 path
+ * (validateV2_2–validateV2_7) was rebuilt — form checks (closed enums,
+ * caps, mandatory techniques) were DELETEd or DEMOTEd to warnings, each
+ * with its reason written at the site. The frozen v2 / v2.1 / v1.2
+ * branches below are untouched.
+ *
  * The validator dispatches on schemaVersion: 1.2 -> the v1.2 branch below,
  * 2 -> validateV2(), 2.1 -> validateV2_1() (v2 concepts + restored v1.2
  * gates), 2.2 -> validateV2_2() + validateV2_3() + validateV2_4() +
@@ -61,6 +67,14 @@ const checks = []; // { name, ok, detail }
 function check(name, ok, detail = '') {
   checks.push({ name, ok: !!ok, detail });
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`);
+}
+
+// Fase 14 (QA_MAP §0/§2): DEMOTE — a warning is diagnostic only. It is
+// printed, never recorded in `checks`, and never changes the exit code.
+// Only checks that stay hard gates use check(); everything the map demotes
+// uses warn(), and only fires when the old condition would have failed.
+function warn(name, detail = '') {
+  console.log(`WARN  ${name}${detail ? ` — ${detail}` : ''}`);
 }
 
 // ---------------------------------------------------------------- WCAG colour
@@ -567,6 +581,9 @@ function validateV2_1(c) {
 // fallback, every external URL in the built page is declared, and no
 // declaration is a phantom. The v1.2 / v2 / v2.1 branches are untouched.
 // Design: DESIGN-v22.md (archive/docs/v2.2/validator-design.md in the repo).
+// Fase 14 (QA_MAP §2a): rebuilt 2026-12-12 — framing/maxElements/word-cap/
+// unknown-field gates DELETEd, prose/families/evidence/MajorDecisions/
+// Predictions/visualIdea DEMOTEd to warnings; see the per-site notes.
 function validateV2_2(c) {
   const REQUIRED_V22 = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
     'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',
@@ -640,7 +657,14 @@ function validateV2_2(c) {
   const V23_TOP_LEVEL = ['proof', 'rhythm'];
   const V24_TOP_LEVEL = ['patterns', 'colorRoles'];
   const V27_TOP_LEVEL = ['resources', 'scaffold'];
-  for (const k of Object.keys(c)) check(`no unexpected top-level field: ${k}`, REQUIRED_V22.includes(k) || V23_TOP_LEVEL.includes(k) || V24_TOP_LEVEL.includes(k) || V27_TOP_LEVEL.includes(k));
+  // Fase 14 (QA_MAP §2a): DELETE the "no unexpected top-level field" hard
+  // gate — an unknown field is an extension, not a defect. Unknown fields
+  // are now a warning ("field baru, belum dikenali validator").
+  for (const k of Object.keys(c)) {
+    if (!(REQUIRED_V22.includes(k) || V23_TOP_LEVEL.includes(k) || V24_TOP_LEVEL.includes(k) || V27_TOP_LEVEL.includes(k))) {
+      warn(`unknown top-level field (extension, not a failure): ${k}`, 'field baru, belum dikenali validator');
+    }
+  }
   // v2.4 (THIS FILE ONLY — the frozen v2.3 validator keeps "2.2 or 2.3"):
   // validateV2_2 is the base layer for a 2.4 contract too (the dispatcher
   // runs validateV2_2 + validateV2_3 + validateV2_4 for schemaVersion 2.4),
@@ -663,17 +687,19 @@ function validateV2_2(c) {
     !('cta' in c), 'cta' in c ? 'migrate cta.primary -> hero.primaryCTA.label, cta.placement -> hero.primaryCTA.placement' : 'CTA is at hero.primaryCTA');
 
   // --- one-line fields (v1.2 branch) ---
-  check('thesis is one sentence (>= 10 chars)', nonEmptyString(c.thesis, 10));
-  check('feeling present', nonEmptyString(c.feeling, 3));
-  check('visitorJob present', nonEmptyString(c.visitorJob, 3));
-  check('primaryAction present', nonEmptyString(c.primaryAction, 3));
-  check('mustNotDo present', nonEmptyString(c.mustNotDo, 3));
-  check('hardestConstraint present', nonEmptyString(c.hardestConstraint, 3));
-  check('aestheticRisk is one justified risk (>= 10 chars)', nonEmptyString(c.aestheticRisk, 10));
-  check('signatureElement present (>= 5 chars)', nonEmptyString(c.signatureElement, 5));
-  check('project present', nonEmptyString(c.project));
-  check('brief present', nonEmptyString(c.brief));
-  check('loadBearingIdea present (>= 10 chars)', nonEmptyString(c.loadBearingIdea, 10));
+  // Fase 14 (QA_MAP §2a): prose minimum lengths (3/5/10 chars) are DEMOTED
+  // to warnings — "arah terlalu pendek untuk dinilai", not a fail.
+  if (!nonEmptyString(c.thesis, 10)) warn('thesis is one sentence (>= 10 chars)', 'arah terlalu pendek untuk dinilai');
+  if (!nonEmptyString(c.feeling, 3)) warn('feeling present', 'arah terlalu pendek untuk dinilai');
+  if (!nonEmptyString(c.visitorJob, 3)) warn('visitorJob present', 'arah terlalu pendek untuk dinilai');
+  if (!nonEmptyString(c.primaryAction, 3)) warn('primaryAction present', 'arah terlalu pendek untuk dinilai');
+  if (!nonEmptyString(c.mustNotDo, 3)) warn('mustNotDo present', 'arah terlalu pendek untuk dinilai');
+  if (!nonEmptyString(c.hardestConstraint, 3)) warn('hardestConstraint present', 'arah terlalu pendek untuk dinilai');
+  if (!nonEmptyString(c.aestheticRisk, 10)) warn('aestheticRisk is one justified risk (>= 10 chars)', 'arah terlalu pendek untuk dinilai');
+  if (!nonEmptyString(c.signatureElement, 5)) warn('signatureElement present (>= 5 chars)', 'arah terlalu pendek untuk dinilai');
+  if (!nonEmptyString(c.project)) warn('project present', 'arah terlalu pendek untuk dinilai');
+  if (!nonEmptyString(c.brief)) warn('brief present', 'arah terlalu pendek untuk dinilai');
+  if (!nonEmptyString(c.loadBearingIdea, 10)) warn('loadBearingIdea present (>= 10 chars)', 'arah terlalu pendek untuk dinilai');
 
   // --- palette: tokens + contrast RECOMPUTED (v2-style, 3 checks per pair) ---
   // NOTE: this follows the draft, not the v1.2 branch's 8-checks-per-pair
@@ -725,7 +751,9 @@ function validateV2_2(c) {
   // --- type (v1.2 branch) ---
   if (!isPlainObject(c.type)) check('type is an object', false);
   else {
-    check('type.families has 1–2 families', Array.isArray(c.type.families) && c.type.families.length >= 1 && c.type.families.length <= 2);
+    // Fase 14 (QA_MAP §2a): type families 1–2 DEMOTED to a warning — a
+    // 3-family design (display+serif+mono) may be harmonious; the cap was taste.
+    if (!(Array.isArray(c.type.families) && c.type.families.length >= 1 && c.type.families.length <= 2)) warn('type.families has 1–2 families', `${Array.isArray(c.type.families) ? c.type.families.length : 0} families declared`);
     check('type.bodyMinPx >= 15', typeof c.type.bodyMinPx === 'number' && c.type.bodyMinPx >= 15);
     check('type.labelMinPx >= 11', typeof c.type.labelMinPx === 'number' && c.type.labelMinPx >= 11);
     check('type.scale is valid', isPlainObject(c.type.scale) && c.type.scale.basePx > 0 && c.type.scale.ratio > 1);
@@ -735,23 +763,24 @@ function validateV2_2(c) {
   if (!isPlainObject(c.hero)) check('hero is an object', false);
   else {
     const h = c.hero;
-    check('hero.framing is one of the five framings', HERO_FRAMINGS.includes(h.framing));
+    // Fase 14 (QA_MAP §2a): DELETE the hero.framing closed enum (738) —
+    // framing is declared freely; a 6th framing (video-led, map-led) is not
+    // a defect. (HERO_FRAMINGS stays: the frozen v2 / v2.1 branches use it.)
     check('hero.desktopComposition present (>= 10 chars)', nonEmptyString(h.desktopComposition, 10));
     check('hero.mobileComposition present and independent (>= 10 chars)', nonEmptyString(h.mobileComposition, 10));
-    check('hero.mobileComposition differs from desktopComposition', h.mobileComposition !== h.desktopComposition);
-    check('hero.evidence is short evidence text below the hero (10–140 chars)',
-      typeof h.evidence === 'string' && h.evidence.trim().length >= 10 && h.evidence.trim().length <= 140,
-      typeof h.evidence === 'string' ? `"${h.evidence}"` : 'missing');
+    // Fase 14 (QA_MAP §2a): DELETE "hero mobile ≠ desktop" (741) — a mobile
+    // layout that stacks the desktop composition is legitimate.
+    // Fase 14 (QA_MAP §2a): hero evidence 10–140 chars DEMOTED to a
+    // warning — evidence too short/long is noted, not failed.
+    if (!(typeof h.evidence === 'string' && h.evidence.trim().length >= 10 && h.evidence.trim().length <= 140)) {
+      warn('hero.evidence is short evidence text below the hero (10–140 chars)',
+        typeof h.evidence === 'string' ? `"${h.evidence}"` : 'missing');
+    }
     check('hero.visualSubject states what the hero visual depicts (>= 3 chars)', nonEmptyString(h.visualSubject, 3));
-    // v2.4 (THIS FILE ONLY): a 2.4 contract counts PERCEIVED elements, not
-    // wrap children — perceived counts run 11-17 on the measured heroes
-    // (Arunika 14, rematch 17, R2 11), so the ceiling is 20 for a 2.4
-    // contract. A 2.2/2.3 contract keeps the frozen 1-10 ceiling.
-    // v2.5 (THIS FILE ONLY): a 2.5 contract counts perceived elements too.
-    // v2.6 (THIS FILE ONLY): a 2.6 contract counts perceived elements too.
-    const maxElCeiling = (c.schemaVersion === 2.4 || c.schemaVersion === 2.5 || c.schemaVersion === 2.6 || c.schemaVersion === 2.7) ? 20 : 10;
-    check(`hero.maxElements is a crowding budget (integer 1–${maxElCeiling})`,
-      Number.isInteger(h.maxElements) && h.maxElements >= 1 && h.maxElements <= maxElCeiling, `maxElements=${h.maxElements}`);
+    // Fase 14 (QA_MAP §2a): DELETE hero.maxElements (753) — the crowding
+    // budget (1–10 / 1–20 perceived elements) is a Roda Pagi element budget,
+    // not a quality gate. A hero declaring many elements is judged from
+    // the render, not from a cap.
     for (const k of ['visualAssetPath', 'visualAssetType', 'visualAssetPurpose'])
       check(`hero.${k} is non-empty`, nonEmptyString(h[k], k === 'visualAssetPath' ? 1 : 3));
     const ap = h.visualAssetPath;
@@ -797,17 +826,22 @@ function validateV2_2(c) {
   }
 
   // --- text discipline (v1.2 branch, restored) ---
+  // Fase 14 (QA_MAP §2a): DELETE text.maxWordsPerSection (801) — a word cap
+  // per section is not a readability measure. The text object itself stays
+  // required: a missing text block still fails once.
   if (!isPlainObject(c.text)) check('text is an object', false);
-  else check('text.maxWordsPerSection is a cap (20–300 words)',
-    typeof c.text.maxWordsPerSection === 'number' && c.text.maxWordsPerSection >= 20 && c.text.maxWordsPerSection <= 300,
-    `maxWordsPerSection=${c.text.maxWordsPerSection}`);
 
   // --- motion budget (v1.2 branch, restored — incl. the parallax rules) ---
-  const MOTION_LIBS_V22 = ['gsap', 'css-only', 'vanilla-js', 'none'];
+  // Fase 14 (QA_MAP §2a): MOTION_LIBS_V22 deleted with the library enum below — any library is legitimate.
   if (!isPlainObject(c.motion)) check('motion is an object', false);
   else {
     const m = c.motion;
-    check('motion.library is gsap | css-only | vanilla-js | none', MOTION_LIBS_V22.includes(m.library));
+    // Fase 14 (QA_MAP §2a): DELETE the motion.library closed enum — any
+    // library is legitimate (Three.js, Motion One, raw WebGL, ...); what is
+    // gated is that a library is DECLARED and its files exist (the
+    // motion.files checks below, KEPT).
+    check('motion.library is declared (any library)', nonEmptyString(m.library),
+      `library=${m.library ?? 'missing'}`);
     check('motion.files is an array', Array.isArray(m.files));
     if (Array.isArray(m.files)) m.files.forEach((f, i) => {
       const isUrl = typeof f === 'string' && (/^https?:\/\//i.test(f) || f.startsWith('//'));
@@ -841,7 +875,9 @@ function validateV2_2(c) {
     c.sections.forEach((s, i) => check(`sections[${i}] (${s?.name ?? '?'}) has a named visualIdea`,
       isPlainObject(s) && nonEmptyString(s.name) && nonEmptyString(s.purpose, 3) && nonEmptyString(s.visualIdea, 5)));
     const ideas = c.sections.map((s) => (s?.visualIdea ?? '').trim().toLowerCase()).filter(Boolean);
-    check('sections visualIdea values are all distinct (no monotony)', new Set(ideas).size === ideas.length);
+    // Fase 14 (QA_MAP §2a): visualIdea distinct DEMOTED to a warning —
+    // deliberate repetition as rhythm (e.g. two galleries) is legitimate.
+    if (new Set(ideas).size !== ideas.length) warn('sections visualIdea values are all distinct (no monotony)', 'two sections share a visual idea');
   }
 
   // --- spacing (v1.2 branch) ---
@@ -876,8 +912,10 @@ function validateV2_2(c) {
   // --- ban list + anti-default (v1.2 branch) ---
   check('banList is a non-empty array', Array.isArray(c.banList) && c.banList.length >= 1);
   if (isPlainObject(c.antiDefault)) {
-    check('antiDefault.genericDefault present (>= 10 chars)', nonEmptyString(c.antiDefault.genericDefault, 10));
-    check('antiDefault.whatChanged present (>= 10 chars)', nonEmptyString(c.antiDefault.whatChanged, 10));
+    // Fase 14 (QA_MAP §2a): antiDefault prose minima (≥10) DEMOTED to
+    // warnings — recording the anti-default intent is process, not a fail.
+    if (!nonEmptyString(c.antiDefault.genericDefault, 10)) warn('antiDefault.genericDefault present (>= 10 chars)', 'genericDefault too short to judge');
+    if (!nonEmptyString(c.antiDefault.whatChanged, 10)) warn('antiDefault.whatChanged present (>= 10 chars)', 'whatChanged too short to judge');
   } else check('antiDefault is an object', false);
 
   // --- stance (v2 branch, kept) ---
@@ -897,7 +935,10 @@ function validateV2_2(c) {
   }
 
   // --- major decisions (v2 branch, kept) ---
-  check('has 3–5 major decisions', Array.isArray(c.majorDecisions) && c.majorDecisions.length >= 3 && c.majorDecisions.length <= 5);
+  // Fase 14 (QA_MAP §2a): MajorDecisions 3–5 DEMOTED to a warning —
+  // "kurang dari 3 keputusan tercatat" is noted, not failed. The
+  // per-decision format checks below stay hard gates.
+  if (!(Array.isArray(c.majorDecisions) && c.majorDecisions.length >= 3 && c.majorDecisions.length <= 5)) warn('has 3–5 major decisions', `${Array.isArray(c.majorDecisions) ? c.majorDecisions.length : 0} major decision(s) recorded`);
   if (Array.isArray(c.majorDecisions)) c.majorDecisions.forEach((d, i) => {
     for (const k of ['decision', 'rejectedAlternative', 'reasonClass', 'reason', 'cost', 'mitigation'])
       check(`decision[${i}].${k} present`, nonEmptyString(d?.[k], 5));
@@ -907,7 +948,10 @@ function validateV2_2(c) {
   // --- precommitment predictions (v2 branch, kept) — shape only; the CLAIM
   // is verified after the build (rendered QA / stranger tests), never by
   // this script. ---
-  check('has 2–3 pre-render predictions', Array.isArray(c.precommitmentPredictions) && c.precommitmentPredictions.length >= 2 && c.precommitmentPredictions.length <= 3);
+  // Fase 14 (QA_MAP §2a): Predictions 2–3 DEMOTED to a warning — the count
+  // is process, not quality. The per-prediction format checks below stay
+  // hard gates.
+  if (!(Array.isArray(c.precommitmentPredictions) && c.precommitmentPredictions.length >= 2 && c.precommitmentPredictions.length <= 3)) warn('has 2–3 pre-render predictions', `${Array.isArray(c.precommitmentPredictions) ? c.precommitmentPredictions.length : 0} pre-render prediction(s) recorded`);
   if (Array.isArray(c.precommitmentPredictions)) c.precommitmentPredictions.forEach((p, i) => {
     check(`prediction[${i}] has dimension, claim, viewport and passSignal`,
       isPlainObject(p) && ['dimension', 'claim', 'viewport', 'passSignal'].every((k) => nonEmptyString(p[k], 5)));
@@ -1076,107 +1120,45 @@ function validateV2_2(c) {
 // base layer owns existence, so a missing parent there is skipped, not
 // re-failed; proof and rhythm are new top-level fields, so v2.3 owns
 // their existence and fails them itself.
+// Fase 14 (QA_MAP §2b): rebuilt 2026-12-12 — the v2.3 hero/section/type/
+// proof/motion/rhythm form gates are DELETEd (only the proof container,
+// the labelled-omission rule and named-person format survive); the header
+// description above is historical, the per-site notes are authoritative.
 function validateV2_3(c) {
-  const LAYOUT_PATTERNS = ['price-board', 'card-grid', 'option-widget', 'steps', 'gallery', 'timetable', 'form', 'testimonials', 'faq', 'cta-band', 'marquee', 'reference-grid', 'editorial-split', 'single-column', 'process', 'hero', 'proof-strip', 'case-study']; // Fase 11: proof-strip (stat cards below the hero) is its own composition, not a service card-grid; Fase 13: case-study (result cards with an attached number) is its own composition too
-  const sectionNames = Array.isArray(c.sections)
-    ? c.sections.map((s) => s?.name).filter((n) => typeof n === 'string')
-    : [];
+  // Fase 14 (QA_MAP §2b): LAYOUT_PATTERNS + sectionNames deleted with the
+  // v2.3 layout/proof/rhythm gates below — no v2.3 check reads them anymore.
 
   // --- hero: benefit lines, not a mood sentence (teardown §1) ---
   // Arunika's H1 is three promises ("POTONG RAPI. / TANPA ANTRE. /
   // HARGA JELAS."), one highlighted; Senja's is a mood sentence and its
   // biggest element is a time. Size is not the issue — weight + caps +
   // words + layers are. These checks measure strength, not count.
-  if (isPlainObject(c.hero)) {
-    const h = c.hero;
-    const h1ok = Array.isArray(h.h1Lines) && h.h1Lines.length >= 2;
-    check('v2.3 hero.h1Lines is an array of >= 2 benefit lines', h1ok,
-      h1ok ? '' : 'hero.h1Lines missing — v2.3: H1 must be benefit lines, not a mood sentence (teardown §1)');
-    if (Array.isArray(h.h1Lines)) {
-      h.h1Lines.forEach((line, i) => check(`v2.3 hero.h1Lines[${i}] is a benefit line (>= 3 chars)`,
-        typeof line === 'string' && line.trim().length >= 3,
-        typeof line === 'string' ? `"${line}"` : 'not a string — a benefit line is verb + outcome, e.g. "POTONG RAPI."'));
-      check('v2.3 hero.highlightedLine is an index into h1Lines',
-        Number.isInteger(h.highlightedLine) && h.highlightedLine >= 0 && h.highlightedLine < h.h1Lines.length,
-        `highlightedLine=${h.highlightedLine}, h1Lines.length=${h.h1Lines.length} — v2.3: one H1 line is highlighted (teardown §1)`);
-    }
-    const tokens = Array.isArray(c.palette?.tokens) ? c.palette.tokens : [];
-    const tokenByHex = (hex) => (typeof hex === 'string'
-      ? tokens.find((t) => typeof t?.hex === 'string' && t.hex.toLowerCase() === hex.toLowerCase())
-      : undefined);
-    check('v2.3 hero.highlightColor is a palette token', !!tokenByHex(h.highlightColor),
-      'hero.highlightColor missing or not a palette token — v2.3: the highlighted H1 line must use a palette token (teardown §1)');
-    check('v2.3 hero.liveStatus is a live-status element (>= 3 chars)', nonEmptyString(h.liveStatus, 3),
-      'hero.liveStatus missing — v2.3: a live-status element above the H1 is mandatory (teardown §1)');
-    const actionToken = tokenByHex(h.actionColor);
-    check('v2.3 hero.actionColor is a palette token whose role contains "action"',
-      !!actionToken && typeof actionToken.role === 'string' && /action/i.test(actionToken.role),
-      !actionToken
-        ? 'hero.actionColor missing or not a palette token — v2.3: the primary CTA needs a third colour, an action colour, not the accent (teardown §1)'
-        : `token "${actionToken.name}" has no "action" in its role — v2.3: the action colour must be declared as the action colour (teardown §1)`);
-    if (typeof h.actionColor === 'string' && typeof h.highlightColor === 'string') {
-      check('v2.3 hero.actionColor differs from hero.highlightColor',
-        h.actionColor.toLowerCase() !== h.highlightColor.toLowerCase(),
-        'hero.actionColor equals hero.highlightColor — v2.3: the CTA colour is a third colour, distinct from the accent (teardown §1)');
-    }
-    check('v2.3 hero.handoff.kind is marquee | ticker',
-      isPlainObject(h.handoff) && (c.schemaVersion === 2.7 ? ['marquee', 'ticker', 'static-proof', 'none'].includes(h.handoff.kind) : ['marquee', 'ticker'].includes(h.handoff.kind)),
-      'hero.handoff missing — v2.3: the hero must hand off to motion below it, not stop at a flat edge (teardown §1)');
-  }
+  // Fase 14 (QA_MAP §2b): DELETE the whole v2.3 hero block (1093–1122) —
+  // h1Lines ≥2 benefit lines, per-line ≥3 chars, highlightedLine,
+  // highlightColor token, liveStatus, actionColor role + ≠ highlight, and
+  // handoff.kind marquee/ticker. An H1 may be one mood sentence, a highlight
+  // may use any means, and a hero may end cleanly without a marquee/ticker
+  // handoff. (H1 honesty still lives in v2.4: copy.kind / promisesAttested
+  // / moodNote, KEPT.)
 
   // --- sections: rhythm is layout variety per section (teardown §2) ---
   // Senja has a named idea per section but executes them all in one
   // one-column template with the same spacing. No two adjacent sections
   // may share a layoutPattern, every section needs kicker + H2 + sub, and
   // every section declares its empty-field budget and component minimum.
-  if (Array.isArray(c.sections)) {
-    c.sections.forEach((s, i) => {
-      const label = `sections[${i}] (${s?.name ?? '?'})`;
-      check(`v2.3 ${label} layoutPattern is a declared pattern`,
-        LAYOUT_PATTERNS.includes(s?.layoutPattern),
-        `layoutPattern=${s?.layoutPattern ?? 'missing'} — v2.3: every section declares its layout pattern (teardown §2)`);
-      check(`v2.3 ${label} kicker present (>= 3 chars)`, nonEmptyString(s?.kicker, 3),
-        'kicker missing — v2.3: "no kicker" is a FAIL, not a probe gap (teardown §2/§3)');
-      check(`v2.3 ${label} sub present (>= 3 chars)`, nonEmptyString(s?.sub, 3),
-        'sub missing — v2.3: every section has kicker + H2 + sub (teardown §2)');
-      check(`v2.3 ${label} maxEmptyFieldRatio is 0–0.6`,
-        typeof s?.maxEmptyFieldRatio === 'number' && s.maxEmptyFieldRatio >= 0 && s.maxEmptyFieldRatio <= 0.6,
-        `maxEmptyFieldRatio=${s?.maxEmptyFieldRatio ?? 'missing'} — v2.3: the empty-field budget caps bone voids (teardown §2; measured from the render by qa-site)`);
-      check(`v2.3 ${label} minComponents is an integer >= 3`,
-        Number.isInteger(s?.minComponents) && s.minComponents >= 3,
-        `minComponents=${s?.minComponents ?? 'missing'} — v2.3: one idea per section, executed once, is AI slop (teardown §5)`);
-    });
-    for (let i = 0; i + 1 < c.sections.length; i++) {
-      const a = c.sections[i]?.layoutPattern;
-      const b = c.sections[i + 1]?.layoutPattern;
-      // Only comparable when both patterns are declared: a missing pattern
-      // already fails its own check, and must not also fail its neighbour.
-      if (LAYOUT_PATTERNS.includes(a) && LAYOUT_PATTERNS.includes(b)) {
-        check(`v2.3 sections[${i}] and sections[${i + 1}] have different layoutPattern values`, a !== b,
-          `"${a}" twice in a row ("${c.sections[i]?.name}" then "${c.sections[i + 1]?.name}") — v2.3: no two adjacent sections share a layout (teardown §2)`);
-      }
-    }
-  }
+  // Fase 14 (QA_MAP §2b): DELETE the whole v2.3 sections block (1135–1155) —
+  // layoutPattern ∈ 18, kicker+sub mandatory, maxEmptyFieldRatio 0–0.6,
+  // minComponents ≥3, and no two adjacent sections sharing a layout. A
+  // section declares its own composition; repetition is not a defect.
 
   // --- type: three gears, enforced (teardown §3) ---
   // Display / label / body. Senja runs on two weights and no labels;
   // Arunika's hierarchy reads even in a fallback font because 900 + caps
   // + tracking survive. The label gear is uppercase + tracking >= .12em.
-  if (isPlainObject(c.type)) {
-    check('v2.3 type.displayWeight is an integer >= 800',
-      Number.isInteger(c.type.displayWeight) && c.type.displayWeight >= 800,
-      `displayWeight=${c.type.displayWeight ?? 'missing'} — v2.3: display weight >= 800 (teardown §3)`);
-    if (!isPlainObject(c.type.label)) {
-      check('v2.3 type.label is an object', false,
-        'type.label missing — v2.3: the label gear (uppercase + tracking >= .12em) is mandatory in every section (teardown §3)');
-    } else {
-      check('v2.3 type.label.uppercase is exactly true', c.type.label.uppercase === true,
-        `label.uppercase=${c.type.label.uppercase} — v2.3: labels are uppercase (teardown §3)`);
-      check('v2.3 type.label.letterSpacingEm is >= 0.12',
-        typeof c.type.label.letterSpacingEm === 'number' && c.type.label.letterSpacingEm >= 0.12,
-        `label.letterSpacingEm=${c.type.label.letterSpacingEm ?? 'missing'} — v2.3: label tracking >= .12em (teardown §3)`);
-    }
-  }
+  // Fase 14 (QA_MAP §2b): DELETE the v2.3 type block (1166–1175) —
+  // displayWeight ≥800 and the label gear (uppercase + tracking ≥0.12em)
+  // are Arunika typography, not universal hierarchy. (Body/label minimum
+  // sizes stay gated in the v2.2 base layer, KEPT.)
 
   // --- proof without invention (teardown §5) ---
   // The honesty rule is correct and it left a proof vacuum: no named
@@ -1202,101 +1184,50 @@ function validateV2_3(c) {
       && Array.isArray(p.namedPeople) && p.namedPeople.length === 0
       && p.namedPeopleForbiddenByBrief === true
       && nonEmptyString(p.namedPeopleOmissionReason, 20);
-    check('v2.3 proof.namedPeople is an array of >= 1 named person',
-      (Array.isArray(p.namedPeople) && p.namedPeople.length >= 1) || namedPeopleOmission,
-      namedPeopleOmission
-        ? `WAIVED — brief-driven exception: ${p.namedPeopleOmissionReason}`
-        : 'proof.namedPeople missing or empty — v2.3: at least one named person with a specialty (teardown §5)');
+    // Fase 14 (QA_MAP §2b): DELETE proof.namedPeople ≥1 (1205) — a named
+    // staff member is one proof strategy, not a requirement. KEEP (a) the
+    // labelled-omission check below and the per-person format check.
     if (c.schemaVersion === 2.7) {
       const omissionFieldsPresent = p.namedPeopleForbiddenByBrief !== undefined
         || p.namedPeopleOmissionReason !== undefined;
+      // Fase 14 (koordinator, 12 Des 2026 — regresi T2): the V2_3 rewrite
+      // deleted the >= 1 check AND the WAIVED detail with it, so a waived
+      // omission became indistinguishable in the report from a contract
+      // with no named people at all. The kept check still promises the
+      // waiver "is recorded in the check detail as WAIVED" — restore it:
+      // when the brief-driven exception applies, the PASS detail says so.
       check('v2.7 proof.namedPeople omission is labelled, not silent',
         !omissionFieldsPresent || namedPeopleOmission,
-        'namedPeople omission fields present without a valid brief-driven exception — the waiver requires an empty namedPeople array AND namedPeopleForbiddenByBrief === true AND namedPeopleOmissionReason >= 20 chars; it never applies when named people are present');
+        namedPeopleOmission
+          ? 'WAIVED — brief-driven exception: namedPeople empty per brief (namedPeopleForbiddenByBrief === true, reason >= 20 chars)'
+          : 'namedPeople omission fields present without a valid brief-driven exception — the waiver requires an empty namedPeople array AND namedPeopleForbiddenByBrief === true AND namedPeopleOmissionReason >= 20 chars; it never applies when named people are present');
     }
     if (Array.isArray(p.namedPeople)) {
       p.namedPeople.forEach((person, i) => check(`v2.3 proof.namedPeople[${i}] has a name and a specialty (>= 3 chars)`,
         isPlainObject(person) && nonEmptyString(person.name, 1) && nonEmptyString(person.specialty, 3),
         `namedPeople[${i}] has no usable name/specialty — v2.3: a named person is a name + a specialty (teardown §5)`));
     }
-    check('v2.3 proof.galleryMin is an integer >= 4',
-      Number.isInteger(p.galleryMin) && p.galleryMin >= 4,
-      `galleryMin=${p.galleryMin ?? 'missing'} — v2.3: captioned gallery of >= 4 (teardown §5)`);
-    check('v2.3 proof.faqMin is an integer >= 4',
-      Number.isInteger(p.faqMin) && p.faqMin >= 4,
-      `faqMin=${p.faqMin ?? 'missing'} — v2.3: FAQ of >= 4, answering real objections (teardown §5)`);
-    check('v2.3 proof.processSection names a real section',
-      typeof p.processSection === 'string' && sectionNames.includes(p.processSection),
-      `processSection="${p.processSection ?? 'missing'}" — v2.3: the process section must be one of the contract's sections: ${sectionNames.join(', ') || '(no sections)'} (teardown §5)`);
+    // Fase 14 (QA_MAP §2b): DELETE proof.galleryMin ≥4 (1222), proof.faqMin
+    // ≥4 (1225), and proof.processSection (1228) — the 4/4 proof package
+    // and process-as-closer are Senja/Arunika shapes, not trust itself.
+    // The proof object itself stays (KEEP, container) and named people,
+    // when present, still need name + specialty (below).
   }
 
   // --- motion floor (frozen versions) / optional declarations (v2.7) ---
-  if (isPlainObject(c.motion)) {
-    const m = c.motion;
-    if (c.schemaVersion !== 2.7) {
-      const SPRING_RE = /^cubic-bezier\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)$/;
-      const springProblem = (e) => {
-        if (!isPlainObject(e) || !nonEmptyString(e.name, 1) || typeof e.cubicBezier !== 'string') return 'invalid spring record';
-        const match = e.cubicBezier.match(SPRING_RE);
-        if (!match) return 'not a 4-number cubic-bezier';
-        if (!(Number(match[2]) > 1)) return 'spring overshoot value must be > 1';
-        return null;
-      };
-      check('v2.3 motion.springEasing is an array of >= 1 spring', Array.isArray(m.springEasing) && m.springEasing.length >= 1);
-      if (Array.isArray(m.springEasing)) m.springEasing.forEach((e, i) => {
-        const problem = springProblem(e);
-        check('v2.3 motion.springEasing[' + i + '] is a named spring', problem === null, problem ?? '');
-      });
-      check('v2.3 motion.persistentMotion.kind is marquee | ticker', isPlainObject(m.persistentMotion) && ['marquee', 'ticker'].includes(m.persistentMotion.kind));
-      check('v2.3 motion.statefulWidget.kind is option-grid | accordion | tabs', isPlainObject(m.statefulWidget) && ['option-grid', 'accordion', 'tabs'].includes(m.statefulWidget.kind));
-      check('v2.3 motion.minHoverRules is an integer >= 10', Number.isInteger(m.minHoverRules) && m.minHoverRules >= 10);
-      check('v2.3 motion.minTransitionRules is an integer >= 10', Number.isInteger(m.minTransitionRules) && m.minTransitionRules >= 10);
-    } else {
-      if (m.springEasing !== undefined) {
-        const springRe = /^cubic-bezier\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)$/;
-        check('v2.7 motion.springEasing is an array when declared', Array.isArray(m.springEasing));
-        if (Array.isArray(m.springEasing)) m.springEasing.forEach((spring, index) => {
-          const match = isPlainObject(spring) && typeof spring.cubicBezier === 'string' ? spring.cubicBezier.match(springRe) : null;
-          check('v2.7 motion.springEasing[' + index + '] is a named spring with overshoot when declared',
-            isPlainObject(spring) && nonEmptyString(spring.name) && !!match && Number(match[2]) > 1,
-            'a declared spring requires a name and cubic-bezier whose second control value is > 1');
-        });
-      }
-      if (m.persistentMotion !== undefined) check('v2.7 persistentMotion is a supported declaration', isPlainObject(m.persistentMotion) && ['marquee', 'ticker'].includes(m.persistentMotion.kind));
-      if (m.statefulWidget !== undefined) check('v2.7 statefulWidget is a supported declaration', isPlainObject(m.statefulWidget) && ['option-grid', 'accordion', 'tabs'].includes(m.statefulWidget.kind));
-      for (const field of ['minHoverRules', 'minTransitionRules']) {
-        if (m[field] !== undefined) check('v2.7 ' + field + ' is a non-negative integer', Number.isInteger(m[field]) && m[field] >= 0);
-      }
-    }
-  }
+  // Fase 14 (QA_MAP §2b): DELETE the whole v2.3 motion floor (1245–1268) —
+  // springEasing mandatory (and the v2.7 "when declared" relaxation with
+  // it), persistentMotion marquee/ticker, statefulWidget 3 kinds,
+  // minHoverRules/minTransitionRules ≥10. No technique quota is a gate.
 
   // --- rhythm: one jolt in the middle third (teardown §2) ---
   // Arunika's page is two dark tones + one amber jolt (the marquee).
   // Senja is one bone field after another. The jolt must land mid-page:
   // indices floor(N/3) .. ceil(2N/3)-1 of the sections list.
-  if (!isPlainObject(c.rhythm)) {
-    check('v2.3 rhythm is an object', false,
-      'rhythm missing — v2.3: one mid-page jolt (marquee, dark slab, or gallery) is mandatory (teardown §2)');
-  } else if (!isPlainObject(c.rhythm.jolt)) {
-    check('v2.3 rhythm.jolt is an object', false,
-      'rhythm.jolt missing — v2.3: the jolt (kind + section) is mandatory (teardown §2)');
-  } else {
-    const j = c.rhythm.jolt;
-    check('v2.3 rhythm.jolt.kind is marquee | dark-slab | gallery',
-      ['marquee', 'dark-slab', 'gallery'].includes(j.kind),
-      `jolt.kind=${j.kind ?? 'missing'} — v2.3: the jolt is a marquee, a dark slab, or a gallery (teardown §2)`);
-    const namesReal = typeof j.section === 'string' && sectionNames.includes(j.section);
-    check('v2.3 rhythm.jolt.section names a real section', namesReal,
-      `jolt.section="${j.section ?? 'missing'}" — v2.3: the jolt section must be one of the contract's sections: ${sectionNames.join(', ') || '(no sections)'} (teardown §2)`);
-    if (namesReal) {
-      const idx = sectionNames.indexOf(j.section);
-      const n = sectionNames.length;
-      const lo = Math.floor(n / 3);
-      const hi = Math.ceil((2 * n) / 3) - 1;
-      check('v2.3 rhythm.jolt.section is in the middle third of sections', idx >= lo && idx <= hi,
-        `jolt.section "${j.section}" is index ${idx} of ${n} (middle third ${lo}..${hi}) — v2.3: the jolt must land mid-page (teardown §2)`);
-    }
-  }
+  // Fase 14 (QA_MAP §2b): DELETE the whole v2.3 rhythm block (1278–1296) —
+  // rhythm.jolt object + kind marquee/dark-slab/gallery + section + the
+  // middle-third rule. A mid-page jolt is one drama strategy, not a
+  // requirement; a page without a jolt is legitimate.
 }
 
 // ------------------------------------------------------------------ v2.4: pattern library
@@ -1384,53 +1315,25 @@ function loadPatternLibrary() {
 // existence, so a missing hero is skipped, not re-failed; patterns and
 // colorRoles are new top-level fields, so v2.4 owns their existence and
 // fails them itself.
+// Fase 14 (QA_MAP §2c): rebuilt 2026-12-12 — patterns/signal-cap/
+// focal-point/photoType/column-balance gates DELETEd, role values opened;
+// the header description above is historical, the per-site notes rule.
 function validateV2_4(c) {
-  const KEBAB_RE = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
-  const COLOR_ROLES = ['brand', 'signal', 'background', 'text'];
-  const PHOTO_TYPES = ['humanMoment', 'interior', 'product', 'illustration', 'other'];
-  // SIGNAL_CAP is the system cap on signal-colour usage, calibrated from
-  // live renders at 1440px (2026-12-02): Arunika uses its signal green
-  // (#22c064) on 4 elements page-wide; the rematch on 8, R2 on 9. 6 sits
-  // between — it passes the 8/10 reference with headroom for one or two more
-  // legitimate signal uses and fails the 8-9-element pattern by a clear
-  // margin. A cap of 4 would pass Arunika only exactly (one added toast
-  // breaks a good build); 7+ would pass the rematch.
-  const SIGNAL_CAP = 6;
-  const MIN_COLUMN_BALANCE = 0.4;
-  const MAX_COLUMN_BALANCE = 0.9;
+  // Fase 14 (QA_MAP §2c): KEBAB_RE deleted with the patterns gate below.
+  // Fase 14 (QA_MAP §2c): COLOR_ROLES deleted — role values are free now (see below); only coverage is gated.
+  // Fase 14 (QA_MAP §2c): PHOTO_TYPES deleted with the photoType enum below.
+  // Fase 14 (QA_MAP §2c): SIGNAL_CAP deleted with the signal cap below —
+  // the 1–6 budget was calibrated from three sites, not perception.
+  // Fase 14 (QA_MAP §2c): MIN/MAX_COLUMN_BALANCE deleted with the minColumnBalance gate below.
 
   // --- patterns: mined, named, from the library (the method fix) ---
   // Arunika was built by assembling named patterns mined from ~18 repos;
   // ADES builds invent each section from the model's prior. A contract
   // that names no patterns is still inventing, whatever its gates say.
-  if (!Array.isArray(c.patterns)) {
-    check('v2.4 patterns is an array of >= 3 named patterns', false,
-      'patterns missing — v2.4: the build must name >= 3 mined patterns from data/patterns/ (the method fix — owner verdicts #11-#13)');
-  } else {
-    check('v2.4 patterns is an array of >= 3 named patterns',
-      c.patterns.length >= 3,
-      `${c.patterns.length} pattern(s) — v2.4: a build that mines one pattern is still inventing (min 3)`);
-    c.patterns.forEach((p, i) => check(`v2.4 patterns[${i}] has a kebab-case pattern name and a source`,
-      isPlainObject(p) && KEBAB_RE.test(p.pattern ?? '') && nonEmptyString(p.source, 1),
-      isPlainObject(p) ? `pattern="${p.pattern ?? '?'}" source="${p.source ?? '?'}" — v2.4: a pattern is a kebab-case library name + the site it was mined from`
-        : 'not an object — v2.4: a pattern is { pattern, source }'));
-    const names = c.patterns.map((p) => p?.pattern).filter((n) => typeof n === 'string');
-    check('v2.4 pattern names are unique', new Set(names).size === names.length,
-      'a pattern named twice is one pattern counted twice — v2.4: the patterns list is a set of distinct mined patterns');
-    const lib = loadPatternLibrary();
-    if (!lib.found || lib.names.size === 0) {
-      check('v2.4 pattern library (data/patterns/) is present and non-empty', false,
-        `library dir ${lib.dir} is missing or empty — NOT VERIFIED, never a silent pass: a contract cannot be certified against a library that is not there`);
-    } else {
-      c.patterns.forEach((p, i) => {
-        if (typeof p?.pattern === 'string' && KEBAB_RE.test(p.pattern)) {
-          check(`v2.4 patterns[${i}] "${p.pattern}" exists in the pattern library`,
-            lib.names.has(p.pattern),
-            lib.names.has(p.pattern) ? `found in ${lib.dir}` : `"${p.pattern}" is not in the pattern library (${lib.names.size} patterns: ${[...lib.names].sort().join(', ')}) — v2.4: a referenced pattern must exist in data/patterns/`);
-        }
-      });
-    }
-  }
+  // Fase 14 (QA_MAP §2c): DELETE the whole v2.4 patterns block (1407–1427) —
+  // patterns ≥3 + kebab-case + source + unique + library present +
+  // exists-in-library. Mining named patterns is a method, not a quality
+  // gate; an original design with no mined pattern is legitimate.
 
   // --- colorRoles: every colour's role + the signal cap (the green fix) ---
   // R2's bright-green action colour sits on ~10 buttons, outside the dusk
@@ -1450,22 +1353,20 @@ function validateV2_4(c) {
       tokenNames.length > 0 && tokenNames.every((n) => n in roles) && Object.keys(roles).every((n) => tokenNames.includes(n)),
       tokenNames.length === 0 ? 'the contract has no palette tokens to cover — the palette is the base layer\'s job, and it already failed'
         : `tokens: ${tokenNames.join(', ')}; roles given for: ${Object.keys(roles).join(', ') || '(none)'} — v2.4: every token gets exactly one role, no token left role-less, no role for a token that does not exist`);
-    const badValues = Object.entries(roles).filter(([, v]) => !COLOR_ROLES.includes(v));
-    check('v2.4 colorRoles.roles values are brand | signal | background | text',
-      badValues.length === 0,
-      badValues.length ? `bad roles: ${badValues.map(([k, v]) => `${k}="${v}"`).join(', ')} — v2.4: a colour is brand, signal, background, or text` : '');
+    // Fase 14 (QA_MAP §2c): DELETE the colorRoles values enum — roles are
+    // free (brand/signal/background/text/accent/...); only coverage (every
+    // token exactly once) and ≥1 brand / ≥1 background are gated.
     const roleList = Object.values(roles);
     check('v2.4 colorRoles has at least one brand role', roleList.includes('brand'),
       'no brand role — v2.4: the palette needs a brand voice (the colour the visitor remembers)');
     check('v2.4 colorRoles has at least one background role', roleList.includes('background'),
       'no background role — v2.4: the palette needs a field colour (a page is mostly field, not voice)');
-    const signalCount = roleList.filter((r) => r === 'signal').length;
-    check('v2.4 colorRoles has at most 2 signal roles', signalCount <= 2,
-      `${signalCount} signal roles — v2.4: at most 2 colours may shout "action/live"; more than 2 is a palette with no quiet colours`);
-    check('v2.4 colorRoles.signalMaxElements is an integer 1–6 (system cap 6)',
-      Number.isInteger(cr.signalMaxElements) && cr.signalMaxElements >= 1 && cr.signalMaxElements <= SIGNAL_CAP,
-      `signalMaxElements=${cr.signalMaxElements ?? 'missing'} — v2.4: the declared signal budget is 1-6; the system cap is 6 (Arunika 4, rematch 8, R2 9)`);
+    // Fase 14 (QA_MAP §2c): DELETE "at most 2 signal roles" (1463) — a
+    // palette with 3 shouting colours is not a defect; signalHex = the
+    // signal token (below) still keeps the declaration consistent.
     const signalHex = typeof cr.signalHex === 'string' ? normaliseHex(cr.signalHex) : null;
+    // Fase 14 (QA_MAP §2c): DELETE signalMaxElements 1–6 (1465) — the system
+    // cap 6 was calibrated from Arunika 4 / rematch 8 / R2 9, not perception.
     check('v2.4 colorRoles.signalHex is a valid hex', !!signalHex,
       `signalHex="${cr.signalHex ?? 'missing'}" — v2.4: the signal colour as rendered, e.g. "#25D366"`);
     if (signalHex) {
@@ -1479,14 +1380,8 @@ function validateV2_4(c) {
     // colour or a brand colour. (Arunika's WhatsApp CTA is green = signal;
     // a terracotta/amber CTA is brand. Either is legitimate — what the cap
     // measures is the COUNT, not the hue.)
-    const actionHex = typeof c.hero?.actionColor === 'string' ? normaliseHex(c.hero.actionColor) : null;
-    if (actionHex) {
-      const actionToken = tokens.find((t) => normaliseHex(t.hex) === actionHex);
-      check('v2.4 hero.actionColor token role is signal or brand',
-        !!actionToken && (roles[actionToken.name] === 'signal' || roles[actionToken.name] === 'brand'),
-        !actionToken ? `hero.actionColor ${c.hero.actionColor} is not a palette token — the base layer already failed this; v2.4 cannot role it`
-          : `token "${actionToken.name}" has role "${roles[actionToken.name] ?? '?'}" — v2.4: the action colour must be the signal colour or a brand colour, never a background or text colour`);
-    }
+    // Fase 14 (QA_MAP §2c): DELETE the hero.actionColor role rule (1485) —
+    // a CTA in a text/background colour with passing contrast is legitimate.
   }
 
   // --- hero.copy: H1 lines are customer promises — or a declared mood line (v2.7, Fase 3C) ---
@@ -1512,55 +1407,32 @@ function validateV2_4(c) {
   // is certified against its own version, never re-judged by a newer gate.
   if (isPlainObject(c.hero)) {
     const h = c.hero;
-    if (!isPlainObject(h.copy)) {
-      check('v2.4 hero.copy is an object', false,
-        'hero.copy missing — v2.4: the H1 must be customer promises (verb + outcome), each short enough to fit one visual line');
-    } else {
-      check('v2.4 hero.copy.maxWordsPerLine is an integer 1–5',
-        Number.isInteger(h.copy.maxWordsPerLine) && h.copy.maxWordsPerLine >= 1 && h.copy.maxWordsPerLine <= 5,
-        `maxWordsPerLine=${h.copy.maxWordsPerLine ?? 'missing'} — v2.4: a promise-shaped line is at most 5 words (Arunika 2, R2 3)`);
-      if (c.schemaVersion === 2.7) {
-        const kind = h.copy.kind;
-        check('v2.7 hero.copy.kind is "promise" or "mood"',
-          kind === 'promise' || kind === 'mood',
-          `kind=${kind ?? 'missing'} — v2.7 (Fase 3C): the builder must declare whether the H1 is a customer promise or a mood line; a missing kind is a FAIL, not a default`);
-        check('v2.7 hero.copy.promisesAttested matches kind (true for promise, false for mood)',
-          (kind === 'promise' && h.copy.promisesAttested === true)
-            || (kind === 'mood' && h.copy.promisesAttested === false),
-          `kind=${kind ?? 'missing'} promisesAttested=${h.copy.promisesAttested ?? 'missing'} — v2.7 (Fase 3C): a promise H1 attests true; a mood H1 attests false explicitly — the false is a declaration, not a failure. Never attest true for a mood line`);
-        check('v2.7 hero.copy.moodNote explains the mood line when kind is "mood" (>= 20 chars)',
-          kind !== 'mood' || (typeof h.copy.moodNote === 'string' && h.copy.moodNote.trim().length >= 20),
-          kind === 'mood'
-            ? `moodNote=${typeof h.copy.moodNote === 'string' ? `${h.copy.moodNote.trim().length} chars` : 'missing'} — v2.7 (Fase 3C): a mood H1 must say why it is not a promise and where the checkable claims live (heroSub / evidence / rules); the critic verifies it from the render`
-            : 'kind is not "mood" — no mood note required');
-      } else {
-        check('v2.4 hero.copy.promisesAttested is exactly true', h.copy.promisesAttested === true,
-          `promisesAttested=${h.copy.promisesAttested ?? 'missing'} — v2.4: the builder attests every H1 line is a customer promise, not a slogan; the critic checks the attestation from the render`);
-      }
-      if (Array.isArray(h.h1Lines) && Number.isInteger(h.copy.maxWordsPerLine)) {
-        h.h1Lines.forEach((line, i) => {
-          const words = typeof line === 'string' ? line.trim().split(/\s+/).filter(Boolean).length : 0;
-          check(`v2.4 hero.h1Lines[${i}] is <= ${h.copy.maxWordsPerLine} words (a promise, not a sentence)`,
-            words >= 1 && words <= h.copy.maxWordsPerLine,
-            `"${typeof line === 'string' ? line : '?'}" is ${words} word(s) — v2.4: a line over ${h.copy.maxWordsPerLine} words is a sentence, not a promise-shaped line`);
-        });
-      }
+    // Fase 14 (QA_MAP §2c): DELETE the hero.copy object gate + maxWordsPerLine
+    // 1–5 (1516–1519), promisesAttested === true for contracts <2.7 (1537 —
+    // the "every H1 is a promise" rule, itself recognised as a false
+    // universal), and per-line H1 ≤ maxWords (1543). KEEP (a) the v2.7
+    // Fase 3C honesty checks below: kind promise/mood, promisesAttested
+    // matches kind, moodNote ≥20 when mood.
+    if (isPlainObject(h.copy) && c.schemaVersion === 2.7) {
+      const kind = h.copy.kind;
+      check('v2.7 hero.copy.kind is "promise" or "mood"',
+        kind === 'promise' || kind === 'mood',
+        `kind=${kind ?? 'missing'} — v2.7 (Fase 3C): the builder must declare whether the H1 is a customer promise or a mood line; a missing kind is a FAIL, not a default`);
+      check('v2.7 hero.copy.promisesAttested matches kind (true for promise, false for mood)',
+        (kind === 'promise' && h.copy.promisesAttested === true)
+          || (kind === 'mood' && h.copy.promisesAttested === false),
+        `kind=${kind ?? 'missing'} promisesAttested=${h.copy.promisesAttested ?? 'missing'} — v2.7 (Fase 3C): a promise H1 attests true; a mood H1 attests false explicitly — the false is a declaration, not a failure. Never attest true for a mood line`);
+      check('v2.7 hero.copy.moodNote explains the mood line when kind is "mood" (>= 20 chars)',
+        kind !== 'mood' || (typeof h.copy.moodNote === 'string' && h.copy.moodNote.trim().length >= 20),
+        kind === 'mood'
+          ? `moodNote=${typeof h.copy.moodNote === 'string' ? `${h.copy.moodNote.trim().length} chars` : 'missing'} — v2.7 (Fase 3C): a mood H1 must say why it is not a promise and where the checkable claims live (heroSub / evidence / rules); the critic verifies it from the render`
+          : 'kind is not "mood" — no mood note required');
     }
 
-    // --- hero.focalPoint: exactly one loud element ---
-    // Arunika has one loud thing (the H1) and everything else quiet. The
-    // count itself is the render's job (qa-commercial --v24, loud proxy);
-    // the validator checks the contract DECLARES one loud element, and that
-    // it is the H1.
-    if (!isPlainObject(h.focalPoint)) {
-      check('v2.4 hero.focalPoint is an object', false,
-        'hero.focalPoint missing — v2.4: exactly one loud element in the hero (the H1), everything else quiet');
-    } else {
-      check('v2.4 hero.focalPoint.loudElement is exactly "h1"', h.focalPoint.loudElement === 'h1',
-        `loudElement="${h.focalPoint.loudElement ?? 'missing'}" — v2.4: the one loud element is the H1 (displayWeight >= 800 already makes it the loudest)`);
-      check('v2.4 hero.focalPoint.maxLoudElements is exactly 1', h.focalPoint.maxLoudElements === 1,
-        `maxLoudElements=${h.focalPoint.maxLoudElements ?? 'missing'} — v2.4: the quiet/loud budget is exactly 1 (one loud thing, everything else quiet)`);
-    }
+    // Fase 14 (QA_MAP §2c): DELETE the hero.focalPoint block (1556–1561) —
+    // "exactly 1 loud element and it must be the H1" is an Arunika focus
+    // budget. Any element (wordmark, price, photo, H1) may dominate first
+    // impression; that is judged from the render (R-FOCUS).
 
     // --- hero.photo: the photo's type + evidence (human-attested) ---
     // Arunika's photo is a human moment (barber + client, faces, warm skin)
@@ -1577,9 +1449,9 @@ function validateV2_4(c) {
       check('v2.4 hero.photo is an object', false,
         'hero.photo missing — v2.4: the hero photo\'s type (humanMoment vs other) + evidence of what it shows must be declared');
     } else {
-      check('v2.4 hero.photo.photoType is humanMoment | interior | product | illustration | other',
-        PHOTO_TYPES.includes(h.photo.photoType),
-        `photoType="${h.photo.photoType ?? 'missing'}" — v2.4: say what the photo is (Arunika: humanMoment; R2: interior)`);
+      // Fase 14 (QA_MAP §2c): DELETE the hero.photo.photoType closed enum
+      // (1577) — a photo may be aerial, flat-lay, or anything else; the
+      // evidence check below (what the photo shows, ≥10 chars) is KEPT (a).
       check('v2.4 hero.photo.evidence describes what the photo shows (>= 10 chars)',
         nonEmptyString(h.photo.evidence, 10),
         typeof h.photo.evidence === 'string' ? `"${h.photo.evidence}" — v2.4: evidence names what the photo shows + its source; a one-word claim is not evidence` : 'evidence missing — v2.4: what does the photo show, and where is it from?');
@@ -1598,11 +1470,9 @@ function validateV2_4(c) {
   // at 0.51; R2 booking is 0.38, rematch booking 0.35. Below 0.4 is not a
   // budget (it would pass R2's 0.38 void); above 0.9 demands near-identical
   // columns no real row meets.
-  if (Array.isArray(c.sections)) {
-    c.sections.forEach((s, i) => check(`v2.4 sections[${i}] (${s?.name ?? '?'}) minColumnBalance is 0.4–0.9`,
-      typeof s?.minColumnBalance === 'number' && s.minColumnBalance >= MIN_COLUMN_BALANCE && s.minColumnBalance <= MAX_COLUMN_BALANCE,
-      `minColumnBalance=${s?.minColumnBalance ?? 'missing'} — v2.4: the column-balance budget (default 0.45); measured from the render by qa-site --v24`));
-  }
+  // Fase 14 (QA_MAP §2c): DELETE the minColumnBalance block (1602) — the
+  // 0.4–0.9 column-balance budget was calibrated from Arunika 0.51 vs R2
+  // 0.38, not a universal defect threshold.
 }
 
 
@@ -1651,9 +1521,12 @@ function validateV2_4(c) {
 // The render-measured companions (Lenis off under reduced motion, WebGL
 // fallback renders, scrub scrubs, pin pins, no overflow / layout shift
 // from scrub/pin) live in qa-site / qa-commercial --v25.
+// Fase 14 (QA_MAP §2d): rebuilt 2026-12-12 — motion.patterns/scrub+pin/
+// budget-caps/page-count gates DELETEd, markers DEMOTEd to diagnostics,
+// webgl.library enum opened; the header description above is historical.
 function validateV2_5(c) {
-  const KEBAB_RE = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
-  const WEBGL_LIBS = ['ogl', 'threejs', 'none'];
+  // Fase 14 (QA_MAP §2d): KEBAB_RE deleted with the motion.patterns gate below.
+  // Fase 14 (QA_MAP §2d): WEBGL_LIBS deleted with the webgl.library enum below — any library is legitimate.
   // The site sits beside the contract. The page checks below need it;
   // a bare contract (no index.html next to it) cannot prove its markers,
   // so those checks fail as NOT VERIFIED rather than passing silently.
@@ -1672,10 +1545,7 @@ function validateV2_5(c) {
   // "data-pin" in a string without an element is caught by the QA render
   // count, not here; this is the declaration-side count.
   const pageNoComments = pageSrc.replace(/<!--[\s\S]*?-->/g, '');
-  function countMarker(re) {
-    if (!pageFound) return null;
-    return (pageNoComments.match(re) || []).length;
-  }
+  // Fase 14 (QA_MAP §2d): countMarker deleted with the budget-count checks below.
 
   if (!isPlainObject(c.motion)) return; // base layer owns motion's existence
   const m = c.motion;
@@ -1689,61 +1559,20 @@ function validateV2_5(c) {
   const declaredNames = Array.isArray(m.patterns)
     ? m.patterns.map((p) => p?.pattern).filter((n) => typeof n === 'string')
     : [];
-  if (!Array.isArray(m.patterns)) {
-    check('v2.5 motion.patterns is an array of >= 2 named motion patterns', false,
-      'motion.patterns missing — v2.5: the build must name >= 2 mined motion patterns from data/patterns/ (verdict #14: the site must feel alive, by named technique, not by vibe)');
-  } else {
-    check('v2.5 motion.patterns is an array of >= 2 named motion patterns',
-      c.schemaVersion === 2.7 || m.patterns.length >= 2,
-      `${m.patterns.length} pattern(s) — v2.5: a build that mines one motion pattern is still inventing (min 2)`);
-    m.patterns.forEach((p, i) => check(`v2.5 motion.patterns[${i}] has a kebab-case pattern name and a source`,
-      isPlainObject(p) && KEBAB_RE.test(p.pattern ?? '') && nonEmptyString(p.source, 1),
-      isPlainObject(p) ? `pattern="${p.pattern ?? '?'}" source="${p.source ?? '?'}" — v2.5: a motion pattern is a kebab-case library name + the site it was mined from`
-        : 'not an object — v2.5: a motion pattern is { pattern, source }'));
-    check('v2.5 motion pattern names are unique', new Set(declaredNames).size === declaredNames.length,
-      'a motion pattern named twice is one pattern counted twice — v2.5: the patterns list is a set of distinct mined patterns');
-    const lib = loadPatternLibrary();
-    if (!lib.found || lib.names.size === 0) {
-      check('v2.5 motion pattern library (data/patterns/) is present and non-empty', false,
-        `library dir ${lib.dir} is missing or empty — NOT VERIFIED, never a silent pass: a contract cannot be certified against a library that is not there`);
-    } else {
-      m.patterns.forEach((p, i) => {
-        if (typeof p?.pattern === 'string' && KEBAB_RE.test(p.pattern)) {
-          check(`v2.5 motion.patterns[${i}] "${p.pattern}" exists in the pattern library`,
-            lib.names.has(p.pattern),
-            lib.names.has(p.pattern) ? `found in ${lib.dir}` : `"${p.pattern}" is not in the pattern library (${lib.names.size} patterns: ${[...lib.names].sort().join(', ')}) — v2.5: a referenced motion pattern must exist in data/patterns/`);
-        }
-      });
-    }
-    if (c.schemaVersion !== 2.7) {
-    // A v2.5 build scrubs AND pins. The direction is ScrollTrigger
-    // advanced FIRST (research step 1: scrubbed parallax at multiple
-    // speeds, one pinned hero/section) — a build with Lenis + a shader
-    // but no scrub and no pin has bought smoothness, not aliveness.
-    check('v2.5 motion.patterns includes at least one scrub pattern',
-      declaredNames.some((n) => n.includes('scrub')),
-      `declared motion patterns: ${declaredNames.join(', ') || '(none)'} — v2.5: at least one pattern name must contain "scrub" (scrubbed parallax is the first motion step)`);
-    check('v2.5 motion.patterns includes at least one pin pattern',
-      declaredNames.some((n) => n.includes('pin')),
-      `declared motion patterns: ${declaredNames.join(', ') || '(none)'} — v2.5: at least one pattern name must contain "pin" (one pinned hero/section is the first motion step)`);
-    }
-  }
+  // Fase 14 (QA_MAP §2d): DELETE the whole v2.5 motion.patterns block
+  // (1693–1726) — patterns ≥2 + kebab/source/unique/library/in-library,
+  // and the mandatory ≥1 scrub AND ≥1 pin. Motion is judged by behaviour
+  // from the render, not by named techniques. (declaredNames above is
+  // KEPT: the demoted marker diagnostics below still read it.)
 
   // --- motion.budget: small, checkable caps ---
   if (!isPlainObject(m.budget)) {
     check('v2.5 motion.budget is an object', false,
       'motion.budget missing — v2.5: the per-build motion budget (maxPinnedSections 0-2, maxWebGL 0-1, maxHorizontalSections 0-1) caps the spectacle; without a budget every section gets pinned');
   } else {
-    const b = m.budget;
-    check('v2.5 motion.budget.maxPinnedSections is an integer 0–2',
-      Number.isInteger(b.maxPinnedSections) && b.maxPinnedSections >= 0 && b.maxPinnedSections <= 2,
-      `maxPinnedSections=${b.maxPinnedSections ?? 'missing'} — v2.5: at most 2 pinned sections (one pinned chapter is the norm; two is the ceiling)`);
-    check('v2.5 motion.budget.maxWebGL is an integer 0–1',
-      Number.isInteger(b.maxWebGL) && b.maxWebGL >= 0 && b.maxWebGL <= 1,
-      `maxWebGL=${b.maxWebGL ?? 'missing'} — v2.5: at most 1 WebGL canvas (one signature moment, never the whole page)`);
-    check('v2.5 motion.budget.maxHorizontalSections is an integer 0–1',
-      Number.isInteger(b.maxHorizontalSections) && b.maxHorizontalSections >= 0 && b.maxHorizontalSections <= 1,
-      `maxHorizontalSections=${b.maxHorizontalSections ?? 'missing'} — v2.5: at most 1 horizontal-scroll section`);
+    // Fase 14 (QA_MAP §2d): DELETE the budget caps (1738–1744) —
+    // maxPinned 0–2 / maxWebGL 0–1 / maxHorizontal 0–1 are spectacle caps,
+    // not quality gates. The budget OBJECT check above stays (KEEP, wadah).
   }
 
   // --- motion.lenis: smooth scroll, off on touch + reduced motion ---
@@ -1773,10 +1602,13 @@ function validateV2_5(c) {
       'motion.webgl missing — v2.5: the one WebGL signature must be declared (library ogl/threejs/none + fallback); "no WebGL" is a declaration (library "none"), not a silence');
   } else {
     const w = m.webgl;
-    check('v2.5 motion.webgl.library is ogl | threejs | none',
-      WEBGL_LIBS.includes(w.library),
-      `webgl.library="${w.library ?? 'missing'}" — v2.5: ogl first, threejs only for a real 3D scene, none for no WebGL`);
-    const fbOk = WEBGL_LIBS.includes(w.library)
+    // Fase 14 (QA_MAP §2d): DELETE the webgl.library closed enum (1776) —
+    // any WebGL library is legitimate (Babylon.js, raw WebGL, ...). What is
+    // gated is that a library is DECLARED and the fallback rule holds.
+    check('v2.5 motion.webgl.library is declared (any library)',
+      nonEmptyString(w.library),
+      `webgl.library="${w.library ?? 'missing'}"`);
+    const fbOk = nonEmptyString(w.library)
       && (w.library === 'none' ? w.fallback === 'none' : w.fallback === 'static-image');
     check('v2.5 motion.webgl.fallback is "static-image" when a WebGL library is used, "none" when library is "none"',
       fbOk,
@@ -1794,48 +1626,36 @@ function validateV2_5(c) {
   // find the motion from the render — and a build whose motion exists
   // only in the contract is not a motion build.
   const pageDetail = pageFound ? '' : 'index.html not found — NOT VERIFIED';
-  if (declaredNames.some((n) => n.includes('scrub'))) {
-    check('v2.5 page marks scrubbed elements with data-scrub',
-      pageFound && pageNoComments.includes('data-scrub'), pageDetail || 'a declared scrub pattern needs a data-scrub element in index.html');
+  // Fase 14 (QA_MAP §2d): markers data-scrub/pin/horizontal are DEMOTED to
+  // diagnostics — they help QA find motion, but motion without a marker is
+  // not a fail (render QA measures behaviour directly, checks 17/18).
+  if (declaredNames.some((n) => n.includes('scrub')) && !(pageFound && pageNoComments.includes('data-scrub'))) {
+    warn('v2.5 page marks scrubbed elements with data-scrub', pageDetail || 'a declared scrub pattern needs a data-scrub element in index.html');
   }
-  if (declaredNames.some((n) => n.includes('pin'))) {
-    check('v2.5 page marks pinned elements with data-pin',
-      pageFound && pageNoComments.includes('data-pin'), pageDetail || 'a declared pin pattern needs a data-pin element in index.html');
+  if (declaredNames.some((n) => n.includes('pin')) && !(pageFound && pageNoComments.includes('data-pin'))) {
+    warn('v2.5 page marks pinned elements with data-pin', pageDetail || 'a declared pin pattern needs a data-pin element in index.html');
   }
-  if (declaredNames.some((n) => n.includes('horizontal'))) {
-    check('v2.5 page marks horizontal sections with data-horizontal',
-      pageFound && pageNoComments.includes('data-horizontal'), pageDetail || 'a declared horizontal pattern needs a data-horizontal element in index.html');
+  if (declaredNames.some((n) => n.includes('horizontal')) && !(pageFound && pageNoComments.includes('data-horizontal'))) {
+    warn('v2.5 page marks horizontal sections with data-horizontal', pageDetail || 'a declared horizontal pattern needs a data-horizontal element in index.html');
   }
   if (isPlainObject(m.lenis) && m.lenis.enabled === true) {
     check('v2.5 page loads Lenis when motion.lenis.enabled is true',
       pageFound && /lenis/i.test(pageNoComments), pageDetail || 'lenis.enabled is true but no "lenis" reference in index.html (vendored file or declared CDN script)');
   }
-  if (isPlainObject(m.webgl) && (m.webgl.library === 'ogl' || m.webgl.library === 'threejs')) {
-    check('v2.5 page has a WebGL canvas (data-webgl) when motion.webgl.library is not "none"',
-      pageFound && pageNoComments.includes('data-webgl="'), pageDetail || 'a WebGL library is declared but no data-webgl canvas in index.html');
+  // Fase 14 (QA_MAP §2d): the data-webgl canvas marker is DEMOTED to a
+  // diagnostic (same reason as above); the condition is opened to any
+  // non-'none' library now that the enum is gone. The static-image
+  // fallback check below stays a hard gate (a).
+  if (isPlainObject(m.webgl) && m.webgl.library && m.webgl.library !== 'none') {
+    if (!(pageFound && pageNoComments.includes('data-webgl="'))) {
+      warn('v2.5 page has a WebGL canvas (data-webgl) when motion.webgl.library is not "none"', pageDetail || 'a WebGL library is declared but no data-webgl canvas in index.html');
+    }
     check('v2.5 page has a static-image fallback (data-webgl-fallback) for the WebGL canvas',
       pageFound && pageNoComments.includes('data-webgl-fallback'), pageDetail || 'a WebGL library is declared but no data-webgl-fallback image in index.html — the fallback is the contract');
   }
 
-  // --- budget counts from the page (declaration-side; QA re-counts live) ---
-  if (isPlainObject(m.budget)) {
-    const b = m.budget;
-    const pinCount = countMarker(/data-pin\b/g);
-    check('v2.5 pinned elements in the page (data-pin) <= motion.budget.maxPinnedSections',
-      pinCount !== null && Number.isInteger(b.maxPinnedSections) && pinCount <= b.maxPinnedSections,
-      pinCount === null ? 'index.html not found — NOT VERIFIED'
-        : `${pinCount} data-pin element(s) in index.html, budget maxPinnedSections ${b.maxPinnedSections}`);
-    const webglCount = countMarker(/data-webgl="/g);
-    check('v2.5 WebGL canvases in the page (data-webgl) <= motion.budget.maxWebGL',
-      webglCount !== null && Number.isInteger(b.maxWebGL) && webglCount <= b.maxWebGL,
-      webglCount === null ? 'index.html not found — NOT VERIFIED'
-        : `${webglCount} data-webgl canvas(es) in index.html, budget maxWebGL ${b.maxWebGL}`);
-    const horizCount = countMarker(/data-horizontal\b/g);
-    check('v2.5 horizontal sections in the page (data-horizontal) <= motion.budget.maxHorizontalSections',
-      horizCount !== null && Number.isInteger(b.maxHorizontalSections) && horizCount <= b.maxHorizontalSections,
-      horizCount === null ? 'index.html not found — NOT VERIFIED'
-        : `${horizCount} data-horizontal element(s) in index.html, budget maxHorizontalSections ${b.maxHorizontalSections}`);
-  }
+  // Fase 14 (QA_MAP §2d): DELETE the budget-count checks (1824–1834) —
+  // page data-pin/webgl/horizontal counts ≤ caps, with the caps (Q35).
 }
 
 // ------------------------------------------------------------------- v2.6
@@ -1885,164 +1705,74 @@ function validateV2_5(c) {
 //     (a count of zero is the presence failure, not a second failure).
 // The render-measured companion (the pin entry/exit continuity gate —
 // check (20)) lives in qa-commercial --v26.
+// Fase 14 (QA_MAP §2e): rebuilt 2026-12-12 — vocabulary/interactions/
+// signature/budget/page-marker gates DELETEd (only the WebGL-signature
+// consistency check survives), rejected DEMOTEd to a warning; the header
+// description above is historical, the per-site notes rule.
 function validateV2_6(c) {
-  const VOCABULARY = ['zoom-through', 'pop-in', 'liquid-transition',
-    'count-up', 'particles', 'mask-transition', 'kinetic-typography',
-    'shape-morph', 'shape-transition', 'typewriter', 'flip',
-    'liquid-motion', 'line-draw', 'overshoot-easing', 'light-sweep'];
-  const TRIGGERS = ['hover', 'drag', 'scroll', 'click'];
-  const FALLBACKS = ['static', 'tap', 'scroll-reveal', 'none-if-decorative'];
-  // The site sits beside the contract. The page checks below need it;
-  // a bare contract (no index.html next to it) cannot prove its marker,
-  // so those checks fail as NOT VERIFIED rather than passing silently.
-  const siteDir = dirname(resolve(contractPath));
-  const pagePath = join(siteDir, 'index.html');
-  let pageSrc = '';
-  let pageFound = false;
-  try { pageSrc = readFileSync(pagePath, 'utf8'); pageFound = true; } catch { /* reported by the checks that need the page */ }
-  // Count attribute markers in the page source. The \b keeps
-  // data-signature from matching data-signatured. HTML comments are
-  // stripped first: a marker named in a comment is documentation, not an
-  // element — the fixture stub names its own marker in a comment and must
-  // not count twice.
-  const pageNoComments = pageSrc.replace(/<!--[\s\S]*?-->/g, '');
-  function countMarker(re) {
-    if (!pageFound) return null;
-    return (pageNoComments.match(re) || []).length;
-  }
+  // Fase 14 (QA_MAP §2e): VOCABULARY / TRIGGERS / FALLBACKS deleted with the
+  // vocabulary + interactions gates below — no closed effect/trigger lists.
+  // Fase 14 (QA_MAP §2e): the page-reading block + countMarker deleted —
+  // the only page checks in v2.6 (data-signature presence / exactly-one)
+  // are deleted below, so nothing here reads the page anymore.
 
   if (!isPlainObject(c.motion)) return; // base layer owns motion's existence
   const m = c.motion;
-  const sectionNames = Array.isArray(c.sections)
-    ? c.sections.map((s) => s?.name).filter((n) => typeof n === 'string')
-    : [];
-  const vocabNames = Array.isArray(m.vocabulary)
-    ? m.vocabulary.filter((n) => typeof n === 'string')
-    : [];
-  // The vocabulary is the parent of the membership checks (I3, S2):
-  // when it is missing or empty there is nothing to check membership
-  // against, so those checks are not emitted — V1 is the one failure
-  // (parent-gate pattern, §2.2). Without this guard a missing vocabulary
-  // would fail V1 + three I3 + S2 for a single root cause.
+  // Fase 14 (QA_MAP §2e): sectionNames / vocabNames deleted with the
+  // vocabulary + interactions + signature gates below.
 
   // --- motion.vocabulary: the §8.4 effect list, this build's subset ---
   // The vocabulary binds the effects: an interaction or signature effect
   // that is not in it is an effect the build never committed to. The enum
   // check (V2) is per entry so one bad name fails exactly its own check.
-  if (!Array.isArray(m.vocabulary)) {
-    check('v2.6 motion.vocabulary is an array of >= 1 effect name from the §8.4 list', false,
-      'motion.vocabulary missing — v2.6: the build must name its motion vocabulary (>= 1 effect from the §8.4 list); without it every interaction effect is unbound');
-  } else {
-    check('v2.6 motion.vocabulary is an array of >= 1 effect name from the §8.4 list',
-      c.schemaVersion === 2.7 || m.vocabulary.length >= 1,
-      `${m.vocabulary.length} effect(s) — v2.6: a build with an empty vocabulary has no motion language to check its interactions against`);
-    m.vocabulary.forEach((name, i) => check(`v2.6 motion.vocabulary[${i}] "${name}" is in the §8.4 vocabulary enum`,
-      VOCABULARY.includes(name),
-      VOCABULARY.includes(name) ? `"${name}" is one of the 15 §8.4 names`
-        : `"${name}" is not in the §8.4 vocabulary enum (${VOCABULARY.join(', ')}) — v2.6: decorative parallax, glitch, decorative burst, motion-trail and impact-shake are not in the list`));
-    check('v2.6 motion.vocabulary names are unique', new Set(m.vocabulary).size === m.vocabulary.length,
-      'an effect name listed twice is one effect counted twice — v2.6: the vocabulary is a set of distinct §8.4 names');
-  }
+  // Fase 14 (QA_MAP §2e): DELETE the whole v2.6 vocabulary block (1933–
+  // 1943) — vocabulary ≥1 + the closed §8.4 enum of 15 effects + unique.
+  // glitch / decorative parallax / motion-trail / impact-shake and any
+  // other effect are legitimate; no effect list is a gate.
 
   // --- motion.interactions + G1: at most 1 strong interaction per section ---
   // G1 counts motion.interactions[] per section. The signature is never
   // in this list, so it is never counted here — that exclusion is the
   // whole v2.6 fix, and it is enforced by I5 (a signature pair that also
   // appears here fails) rather than by silently subtracting it.
-  if (!Array.isArray(m.interactions)) {
-    check('v2.6 motion.interactions is an array of >= 1 strong interaction', false,
-      'motion.interactions missing — v2.6: the build must name its strong interactions (>= 1); a build with no named interaction has nothing for G1 to count');
-  } else {
-    check('v2.6 motion.interactions is an array of >= 1 strong interaction',
-      c.schemaVersion === 2.7 || m.interactions.length >= 1,
-      `${m.interactions.length} interaction(s) — v2.6: at least one strong interaction must be declared`);
-    m.interactions.forEach((it, i) => check(`v2.6 motion.interactions[${i}] (${isPlainObject(it) && typeof it.section === 'string' ? it.section : '?'}) has section + effect + trigger + purpose + fallback`,
-      isPlainObject(it) && nonEmptyString(it.section) && nonEmptyString(it.effect)
-        && TRIGGERS.includes(it.trigger) && nonEmptyString(it.purpose, 10) && FALLBACKS.includes(it.fallback),
-      isPlainObject(it)
-        ? `section="${it.section ?? '?'}" effect="${it.effect ?? '?'}" trigger="${it.trigger ?? '?'}" purpose="${(it.purpose ?? '').slice(0, 30)}" fallback="${it.fallback ?? '?'}" — v2.6: an interaction is a section + an effect + a trigger (hover/drag/scroll/click) + a purpose (>= 10 chars) + a fallback (static/tap/scroll-reveal/none-if-decorative)`
-        : 'not an object — v2.6: an interaction is { section, effect, trigger, purpose, fallback }'));
-    m.interactions.forEach((it, i) => {
-      // Only when the vocabulary is usable: see the vocabNames note above.
-      if (vocabNames.length >= 1 && isPlainObject(it) && nonEmptyString(it.effect)) {
-        check(`v2.6 motion.interactions[${i}] effect "${it.effect}" is in motion.vocabulary`,
-          vocabNames.includes(it.effect),
-          vocabNames.includes(it.effect) ? `"${it.effect}" is in this build's vocabulary`
-            : `"${it.effect}" is not in motion.vocabulary (${vocabNames.join(', ') || '(no vocabulary declared)'}) — v2.6: an interaction effect must be one the build committed to in its vocabulary, not merely a §8.4 name`);
-      }
-    });
-    const perSection = new Map();
-    m.interactions.forEach((it) => {
-      if (isPlainObject(it) && nonEmptyString(it.section)) {
-        perSection.set(it.section, (perSection.get(it.section) ?? 0) + 1);
-      }
-    });
-    for (const [section, count] of perSection) {
-      check(`v2.6 section "${section}" has at most 1 strong interaction (signature excluded)`,
-        count <= (c.schemaVersion === 2.7 ? (m.budget?.maxInteractionsPerSection ?? 1) : 1),
-        `${count} strong interaction(s) in "${section}" — v2.6 (G1): at most 1 per section, not counting the signature, which is declared once per build in motion.signature and never listed in motion.interactions[]`);
-    }
-  }
+  // Fase 14 (QA_MAP §2e): DELETE the whole v2.6 interactions block
+  // (1953–1981) — interactions ≥1 + section/effect/trigger/purpose/
+  // fallback format + effect-in-vocabulary + at most 1 strong interaction
+  // per section (G1). A section with two interactions is legitimate.
 
   // --- motion.signature: declared once per build, never also in interactions ---
   // I5 is only emitted when the signature is an object: when it is
   // missing, S0 is the one failure and there is no pair to compare.
   // (The same rule holds for the page checks P1/P2 below.)
-  if (c.schemaVersion === 2.7 && m.signature === null) {
-    check('v2.7 motion.signature is null when no signature is selected', true);
-  } else if (!isPlainObject(m.signature)) {
-    check('v2.6 motion.signature is an object', false,
-      'motion.signature missing — v2.6: the build must declare its one signature element (DM-3: the one remembered thing) at build level, with section + effect + justification + webgl');
-  } else {
-    const sig = m.signature;
-    check('v2.6 motion.signature.section names a section in sections[]',
-      nonEmptyString(sig.section) && sectionNames.includes(sig.section),
-      `signature.section="${sig.section ?? 'missing'}" — v2.6: the signature lives in one named section (sections[]: ${sectionNames.join(', ') || '(none)'}); without it the G1 exclusion is ambiguous`);
-    // Only when the vocabulary is usable: see the vocabNames note above.
-    if (vocabNames.length >= 1) {
-      check('v2.6 motion.signature.effect is in motion.vocabulary',
-        nonEmptyString(sig.effect) && vocabNames.includes(sig.effect),
-        `signature.effect="${sig.effect ?? 'missing'}" — v2.6: the signature effect must be in motion.vocabulary (${vocabNames.join(', ')})`);
-    }
-    check('v2.6 motion.signature.justification is present (>= 20 chars)',
-      nonEmptyString(sig.justification, 20),
-      typeof sig.justification === 'string' ? `"${sig.justification.slice(0, 60)}" (${sig.justification.length} chars) — v2.6 (DM-3): without a justification the signature is not built`
-        : 'justification missing — v2.6 (DM-3): without a justification the signature is not built');
-    check('v2.6 motion.signature.webgl is a boolean',
-      typeof sig.webgl === 'boolean',
-      `signature.webgl=${sig.webgl ?? 'missing'} — v2.6: say whether the signature uses the build's only WebGL slot (true/false)`);
+  // Fase 14 (QA_MAP §2e): DELETE motion.signature as a requirement
+  // (1994–2011: object + section + effect-in-vocabulary + justification +
+  // webgl boolean), the "signature not in interactions" rule (2024), and
+  // the v2.7 null-signature vacuous pass (1992) with it — a build needs no
+  // single "remembered thing". KEEP (a) the one consistency check (2014),
+  // re-homed here: a signature that DOES claim WebGL still needs the
+  // WebGL slot + a WebGL library.
+  if (isPlainObject(m.signature) && m.signature.webgl === true) {
     check('v2.6 motion.signature.webgl true requires budget.maxWebGL 1 and a WebGL library',
-      sig.webgl !== true
-        || (isPlainObject(m.budget) && m.budget.maxWebGL === 1
-          && isPlainObject(m.webgl) && m.webgl.library !== 'none'),
-      sig.webgl === true
-        ? `signature.webgl is true but budget.maxWebGL=${isPlainObject(m.budget) ? m.budget.maxWebGL : 'no budget'} and motion.webgl.library="${isPlainObject(m.webgl) ? m.webgl.library : 'no webgl'}" — v2.6: a WebGL signature needs the one WebGL slot (budget.maxWebGL 1) and a WebGL library`
-        : 'signature.webgl is false — no WebGL slot is claimed (vacuous pass)');
-    if (Array.isArray(m.interactions)) {
-      const doubled = m.interactions.some((it) => isPlainObject(it)
-        && it.section === sig.section && it.effect === sig.effect);
-      check('v2.6 motion.signature is declared at build level only, not also in motion.interactions',
-        !doubled,
-        doubled ? `the (${sig.section}, ${sig.effect}) pair is declared both as the signature and as an interaction — v2.6: the signature is counted at build level, never per section`
-          : 'the signature pair is not listed in motion.interactions[] — it is counted at build level only');
-    }
+      isPlainObject(m.budget) && m.budget.maxWebGL === 1
+        && isPlainObject(m.webgl) && m.webgl.library !== 'none',
+      `signature.webgl is true but budget.maxWebGL=${isPlainObject(m.budget) ? m.budget.maxWebGL : 'no budget'} and motion.webgl.library="${isPlainObject(m.webgl) ? m.webgl.library : 'no webgl'}" — v2.6: a WebGL signature needs the one WebGL slot (budget.maxWebGL 1) and a WebGL library`);
   }
 
   // --- motion.rejected: the effects considered, then rejected ---
   // Plain strings, each carrying its one-line reason ("glitch — reads as
   // an error"). Membership in the five rejected names is NOT checked:
   // the strings are the record of a decision, not an enum.
+  // Fase 14 (QA_MAP §2e): motion.rejected is DEMOTED to a warning —
+  // recording rejections is good process, not a requirement.
   if (!Array.isArray(m.rejected)) {
-    check('v2.6 motion.rejected is a non-empty array', false,
-      'motion.rejected missing — v2.6: the build must record at least one effect it considered then rejected (a build that rejected nothing has not chosen)');
+    warn('v2.6 motion.rejected is a non-empty array', 'motion.rejected missing — recording at least one considered-then-rejected effect is good process, not a requirement');
   } else {
-    check('v2.6 motion.rejected is a non-empty array',
-      m.rejected.length >= 1,
-      `${m.rejected.length} rejected effect(s) — v2.6: at least one rejected effect must be recorded`);
-    m.rejected.forEach((entry, i) => check(`v2.6 motion.rejected[${i}] names a rejected effect (>= 3 chars)`,
-      typeof entry === 'string' && entry.trim().length >= 3,
-      typeof entry === 'string' ? `"${entry}" — v2.6: a rejected effect is a name plus its one-line reason, as a plain string`
-        : 'not a string — v2.6: a rejected effect is a plain string naming the effect and its reason'));
+    if (m.rejected.length < 1) warn('v2.6 motion.rejected is a non-empty array', '0 rejected effect(s) recorded — recording rejections is good process, not a requirement');
+    m.rejected.forEach((entry, i) => {
+      if (!(typeof entry === 'string' && entry.trim().length >= 3)) {
+        warn(`v2.6 motion.rejected[${i}] names a rejected effect (>= 3 chars)`, 'a rejected effect is a plain string naming the effect and its reason');
+      }
+    });
   }
 
   // --- motion.budget caps (v2.6): exactly 1 interaction per section, exactly 1 signature ---
@@ -2050,71 +1780,53 @@ function validateV2_6(c) {
   // checks are skipped. A missing budget already fails the v2.5 gate —
   // this gate exists so a v2.4/v2.2 contract fails exactly one v2.6
   // budget check, the same parent-gate pattern as v2.5.
-  if (!isPlainObject(m.budget)) {
-    check('v2.6 motion.budget is an object', false,
-      'motion.budget missing — v2.6: the budget must carry maxInteractionsPerSection 1 and maxSignatureElements 1 (the v2.5 gate already fails the missing budget itself)');
-  } else {
-    check('v2.6 motion.budget.maxInteractionsPerSection is exactly 1',
-      c.schemaVersion === 2.7 ? Number.isInteger(m.budget.maxInteractionsPerSection) && m.budget.maxInteractionsPerSection >= 0 && m.budget.maxInteractionsPerSection <= 1 : m.budget.maxInteractionsPerSection === 1,
-      `maxInteractionsPerSection=${m.budget.maxInteractionsPerSection ?? 'missing'} — v2.6 (G1/DM-1): at most 1 strong interaction per section`);
-    check('v2.6 motion.budget.maxSignatureElements is exactly 1',
-      c.schemaVersion === 2.7 ? Number.isInteger(m.budget.maxSignatureElements) && m.budget.maxSignatureElements >= 0 && m.budget.maxSignatureElements <= 1 : m.budget.maxSignatureElements === 1,
-      `maxSignatureElements=${m.budget.maxSignatureElements ?? 'missing'} — v2.6 (DM-3): exactly 1 signature element per build`);
-  }
+  // Fase 14 (QA_MAP §2e): DELETE the v2.6 budget block (2054–2060) —
+  // the budget object + maxInteractionsPerSection === 1 +
+  // maxSignatureElements === 1 caps. (The v2.5 budget-object check,
+  // KEEP as wadah, already covers a missing budget.)
 
   // --- page presence: the signature element, marked data-signature ---
   // Only emitted when the signature is an object (same rule as I5). The
   // exactly-one check is only emitted when the presence check passes: a
   // count of zero IS the presence failure, not a second failure.
-  if (isPlainObject(m.signature)) {
-    const pageDetail = pageFound ? '' : 'index.html not found — NOT VERIFIED';
-    const hasSig = pageFound && pageNoComments.includes('data-signature');
-    check('v2.6 page marks the signature element with data-signature',
-      hasSig, pageDetail || 'the declared signature needs a data-signature element in index.html — QA finds the signature from the render by this marker');
-    if (hasSig) {
-      const sigCount = countMarker(/data-signature\b/g);
-      check('v2.6 exactly one data-signature element in the page',
-        sigCount === 1,
-        `${sigCount} data-signature element(s) in index.html — v2.6: exactly one element carries the signature (the build has one remembered thing, not two)`);
-    }
-  }
+  // Fase 14 (QA_MAP §2e): DELETE the signature page block (2072–2076) —
+  // the data-signature marker and the exactly-one-data-signature rule.
+  // A build may mark zero, one, or several signature moments.
 }
 
 // Visual Contract v2.7: task-led motion policy. All v2.2-v2.6 visual,
 // content, contrast, image, density and safety gates stay active.
 // Motion can be none. Selected effects must still be declared and measured.
+// Fase 14 (QA_MAP §2f): rebuilt 2026-12-12 — mode enum opened, rationale
+// DEMOTEd, mode-none purity checks + handoff/scaffold enums DELETEd;
+// selective-consistency + resources checks survive (see per-site notes).
 function validateV2_7(c) {
   const m = c.motion;
   const mode = m?.mode;
-  check('v2.7 motion.mode is none | selective', ['none', 'selective'].includes(mode));
-  check('v2.7 motion.rationale explains the motion decision (>= 20 chars)', nonEmptyString(m?.rationale, 20));
+  // Fase 14 (QA_MAP §2f): motion.mode enum OPENED — any mode may be declared
+  // (none/selective/rich/...). What is gated is consistency between the
+  // declared mode and the techniques used, not the value itself.
+  check('v2.7 motion.mode is declared (any mode)', nonEmptyString(mode),
+    `mode=${mode ?? 'missing'} — Fase 14: the mode is declared freely; consistency with the techniques used is what is checked below`);
+  // Fase 14 (QA_MAP §2f): motion.rationale ≥20 DEMOTED to a warning.
+  if (!nonEmptyString(m?.rationale, 20)) warn('v2.7 motion.rationale explains the motion decision (>= 20 chars)', 'no rationale recorded for the motion choice');
   const handoff = c.hero?.handoff?.kind;
-  check('v2.7 hero.handoff is none, static-proof, marquee or ticker', ['none', 'static-proof', 'marquee', 'ticker'].includes(handoff));
+  // Fase 14 (QA_MAP §2f): DELETE the hero.handoff closed enum (2092) — the
+  // handoff is declared freely (video-loop, fade, ...).
   const patterns = Array.isArray(m?.patterns) ? m.patterns : [];
   const vocab = Array.isArray(m?.vocabulary) ? m.vocabulary : [];
   const interactions = Array.isArray(m?.interactions) ? m.interactions : [];
   const signature = isPlainObject(m?.signature);
   const persistent = isPlainObject(m?.persistentMotion);
   if (mode === 'none') {
-    check('v2.7 none mode has no patterns', patterns.length === 0);
-    check('v2.7 none mode has no motion vocabulary', vocab.length === 0);
-    check('v2.7 none mode has no motion interactions', interactions.length === 0);
-    check('v2.7 none mode has a null signature', m?.signature === null);
-    check('v2.7 none mode has no persistent motion', !persistent);
-    check('v2.7 none mode uses no motion library', m?.library === 'none' && Array.isArray(m?.files) && m.files.length === 0);
-    check('v2.7 none mode has no hero load-in, reveals or parallax', m?.heroLoadInMs === 0 && m?.revealCount === 0 && m?.parallaxPct === 0);
-    check('v2.7 none mode has no spring easing', m?.springEasing === undefined || (Array.isArray(m.springEasing) && m.springEasing.length === 0));
-    check('v2.7 none mode disables Lenis and WebGL', m?.lenis?.enabled === false && m?.webgl?.library === 'none');
-    check('v2.7 none mode disables CSS scroll-driven animation', m?.cssScrollDriven === false);
-    check('v2.7 none mode has zero motion budgets', m?.budget?.maxPinnedSections === 0 && m?.budget?.maxWebGL === 0 && m?.budget?.maxHorizontalSections === 0 && m?.budget?.maxInteractionsPerSection === 0 && m?.budget?.maxSignatureElements === 0);
-    check('v2.7 none mode uses a static or absent hero handoff', handoff === 'none' || handoff === 'static-proof');
+    // Fase 14 (QA_MAP §2f): DELETE the 12 mode-none purity checks (2099–
+    // 2110) and the no-marker loop (2114) — mode none means "no motion is
+    // claimed", verified from the render, not from a prohibition list.
+    // KEEP (a) the index.html existence check (2116): the render-side
+    // marker audit needs a page to inspect.
     const page = join(dirname(resolve(contractPath)), 'index.html');
-    if (existsSync(page)) {
-      const html = readFileSync(page, 'utf8').replace(/<!--[^]*?-->/g, '');
-      for (const marker of ['data-scrub', 'data-pin', 'data-horizontal', 'data-webgl', 'data-signature']) check('v2.7 none mode has no ' + marker + ' marker', !html.includes(marker));
-    } else {
-      check('v2.7 none mode marker audit has index.html to inspect', false, 'NOT VERIFIED');
-    }
+    check('v2.7 none mode marker audit has index.html to inspect', existsSync(page),
+      existsSync(page) ? '' : 'NOT VERIFIED — no index.html beside the contract');
   } else if (mode === 'selective') {
     const anyDeclared = patterns.length > 0 || vocab.length > 0 || interactions.length > 0 || signature || persistent
       || (typeof m?.heroLoadInMs === 'number' && m.heroLoadInMs > 0)
@@ -2146,9 +1858,9 @@ function validateV2_7(c) {
   // The compiler renders three genuinely different shapes; the value
   // must name one of them. Absent = "monument" (the historic shape, so
   // every pre-Fase-12 contract is unaffected).
-  check('v2.7 scaffold (optional): monument | proof-first | narrative',
-    c.scaffold === undefined || ['monument', 'proof-first', 'narrative'].includes(c.scaffold),
-    `scaffold=${c.scaffold ?? '(absent → monument)'}`);
+  // Fase 14 (QA_MAP §2f): DELETE the scaffold closed enum (2149) — the
+  // scaffold is declared freely; the compiler must support an open
+  // registry of shapes (compiler spec §6, other worker).
 }
 
 // Version dispatch: ONE branch runs, then the process exits after the
