@@ -1,5 +1,5 @@
 {
-  "_meta": "Content pack v6 — Fase 11 (di-build 12 Des 2026). Perubahan dari v5: section Bukti Angka baru (posisi 2, data proofStrip, layoutPattern proof-strip); stat berangka di tiap kartu Kenapa (M2); proofNumbers + riskReversal + testimonials (kosong, jujur) untuk check M3–M5; FAQ ke-5 soal garansi; tagline penutup menggemakan 3 langkah (M7); batasan diakui di footer (T6). Semua angka dari laporan Fase 10 / paket final — tidak ada yang dikarang. revealCount dihitung ulang dari build: 42.",
+  "_meta": "Content pack v7 — Fase 12 (di-build 12 Des 2026). Perubahan dari v6: tidak ada perubahan konten (semua copy, angka, dan proof sama) — hanya scaffold \"monument\" di kontrak (wordmark hero kembali) + operatorApproval/prediksi diperbarui. Semua angka dari laporan Fase 10/11 — tidak ada yang dikarang. revealCount dihitung ulang dari build loop: 42.",
   "business": {
     "address": "Online — seluruh Indonesia",
     "city": "Online",
