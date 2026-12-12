@@ -207,6 +207,16 @@ export function probeAvailability(manifest, repoRoot) {
           else detail = `not installed — run: ades tools install impeccable (pinned ${t.pinned?.release ?? '?'}, platform ${key})`;
           break;
         }
+        case 'craft-anything': {
+          const { key, asset } = platformAsset(t);
+          const envBin = process.env.CRAFT_ANYTHING_BIN;
+          const extracted = asset ? join(dir, asset.file.replace(/\.tar\.gz$/, ''), 'bin', 'craft-anything-cli') : null;
+          if (envBin && existsSync(envBin)) { installed = true; detail = `CRAFT_ANYTHING_BIN=${envBin}`; }
+          else if (extracted && existsSync(extracted)) { installed = true; detail = `cached: ${extracted}`; }
+          else if (which('craft-anything-cli')) { installed = true; detail = 'craft-anything-cli on PATH'; }
+          else detail = `not installed — run: ades tools install craft-anything (pinned ${t.pinned?.version ?? '?'}, platform ${key}); ADES hanya memakai web-pixels-compare (builder/MCP dilarang)`;
+          break;
+        }
         case 'sloplint': {
           const cached = join(dir, 'sloplint.mjs');
           installed = existsSync(cached);
