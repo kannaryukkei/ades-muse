@@ -236,6 +236,27 @@ function h1ActionLineIndex(hero) {
   return hl === last ? -1 : last;
 }
 
+// Fase 12 — page scaffolds: three genuinely different shapes for the
+// same contract, so the iteration loop can challenge one shape with
+// another instead of nudging numbers on a single scaffold.
+//   monument    — the historic shape: giant outline wordmark hero
+//                  (pattern monument-wordmark-hero) + marquee handoff,
+//                  photo field at the hero's right (42%).
+//   proof-first — compact hero (narrower photo, smaller H1, tighter
+//                  padding, no marquee band) so the proof strip below
+//                  it is the dominant second element; price moves up.
+//   narrative   — text-led hero: the photo leaves the side and becomes
+//                  a full-width band BELOW the headline (story chapter
+//                  order), process section moves up to position 2.
+// The scaffold is a rendering choice, not a gate: every scaffold must
+// pass the same structural + repo-validator gates, and the compiler
+// warns (never silently defaults) on an unknown value.
+export const SCAFFOLDS = ['monument', 'proof-first', 'narrative'];
+export function scaffoldFor(contract) {
+  const s = contract?.scaffold;
+  return SCAFFOLDS.includes(s) ? s : 'monument';
+}
+
 // ---------------------------------------------------------------- CSS ---
 
 function cssFor(contract) {
@@ -368,6 +389,21 @@ header.site .cta{flex-shrink:0}
 .hero-facts b{color:var(--c-on-dark)}
 .status{display:inline-flex;align-items:center;min-height:32px;background:var(--c-wa);color:var(--c-on-wa);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:${labelLsCss}em;padding:6px 12px;border-radius:999px}
 .hero-cta{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+/* Fase 12 scaffolds — shape differences the compiler actually renders.
+   monument: the base rules above ARE the monument shape (42% side photo,
+   marquee handoff); nothing to override. proof-first: compact hero so the
+   proof strip dominates. narrative: text-led hero, photo as a band below. */
+.scaffold-proof-first .hero-photo{width:30%}
+.scaffold-proof-first .hero .wrap{padding-top:28px;padding-bottom:32px}
+.scaffold-proof-first .hero h1{font-size:clamp(1.75rem,7vw,2.75rem);max-width:20ch}
+.scaffold-proof-first .proof-strip{padding-top:40px;padding-bottom:40px}
+.scaffold-proof-first .proof-strip .proof-stat .stat{font-size:clamp(32px,4.5vw,44px)}
+.scaffold-narrative .hero{display:flex;flex-direction:column}
+.scaffold-narrative .hero .wrap{order:1;padding-top:40px;padding-bottom:32px}
+.scaffold-narrative .hero h1{max-width:24ch}
+.scaffold-narrative .hero-sub{max-width:68ch}
+.scaffold-narrative .hero-photo{position:relative;width:100%;height:38vh;order:2}
+.scaffold-narrative .hero-photo::after{background:linear-gradient(180deg,rgba(${theme.darkRgb},0) 55%,var(--c-dark) 100%)}
 
 /* marquee handoff band (Arunika): signal band under the hero, items looped x2 */
 .marquee{background:var(--c-signal);color:var(--c-on-signal);overflow:hidden;padding:0}
@@ -684,6 +720,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   .hero-facts{margin-top:8px;font-size:14px;gap:8px 16px}
   .hero-cta{margin-top:16px;gap:10px}
   .hero-cta .cta{padding:8px 18px}
+  /* Fase 12 scaffolds on mobile: narrative keeps text first (photo band
+     below, shorter than desktop); proof-first keeps its compact hero. */
+  .scaffold-narrative .hero-photo{height:26vh}
+  .scaffold-proof-first .hero .wrap{padding-top:16px;padding-bottom:16px}
   .strip{padding:4px 16px;font-size:12px}
   /* Fase 10: the mobile H1 follows the same type scale as desktop
      (type.scale.h1 — Open Props fluid-3 in v5), not a second hardcoded
@@ -1122,12 +1162,22 @@ ${hasAnno ? `  var btn = document.getElementById("anno-toggle");
   }
 ` : ''}${hasWordmark ? `  var wm = document.querySelector(".hero-wordmark");
   if (wm && !reduced) {
-    if (${hasPin ? 'window.gsap && window.ScrollTrigger && ' : ''}window.matchMedia('(min-width: 1021px)').matches) {
+    // Fase 12 fix: the pin branch used to be EMITTED for every wordmark
+    // hero and ran whenever the viewport was desktop-wide, even when the
+    // contract declared NO pin motion pattern (hasPin false only removed
+    // the gsap guard, not the pin itself) — so a wordmark hero silently
+    // pinned + grew a ~60%-of-hero pin-spacer that no motion budget
+    // counted (Pilot 1 v7 pre-fix: proof strip pushed from y≈839 to
+    // y≈1338). The pin code is now emitted ONLY when the contract
+    // declares a pin motion pattern, exactly as this function's comment
+    // always said; without it only the vanilla scroll listener ships,
+    // scaling + fading the wordmark with no pin and no spacer. Senja
+    // declares pinned-hero-chapter, so its pin is unchanged.
+${hasPin ? `    if (window.gsap && window.ScrollTrigger && window.matchMedia('(min-width: 1021px)').matches) {
       gsap.registerPlugin(ScrollTrigger);
       gsap.to(wm, { scale: 0.3, ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=60%', pin: true, pinType: 'transform', scrub: true, anticipatePin: 1, invalidateOnRefresh: true } });
-    } else {
-      var hero = wm.closest(".hero");
+    } else {` : ''}      var hero = wm.closest(".hero");
       var ticking = false;
       var update = function () {
         ticking = false;
@@ -1141,8 +1191,7 @@ ${hasAnno ? `  var btn = document.getElementById("anno-toggle");
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       update();
-    }
-  }
+${hasPin ? '    }' : ''}  }
 ` : ''}})();
 </script>`;
 }
@@ -2794,6 +2843,11 @@ export function compileContract(contract, content = {}, options = {}) {
   const warnings = [];
   const placeholders = [];
   const motion = contract.motion ?? {};
+  // Fase 12: an unknown scaffold never silently renders as monument.
+  const scaffold = scaffoldFor(contract);
+  if (contract.scaffold !== undefined && contract.scaffold !== scaffold) {
+    warnings.push(`unknown scaffold "${contract.scaffold}" — rendering as "monument"; declare monument | proof-first | narrative`);
+  }
   const revealBudget = { remaining: motion.revealCount ?? 0, used: 0 };
   const sections = contract.sections ?? [];
   // Fase 9B learnings — build-time warnings (never errors; see the
@@ -2947,7 +3001,7 @@ ${cssVendorLinks(requiredResult)}
 ${cssFor(contract)}
 </style>
 </head>
-<body>
+<body class="scaffold-${scaffold}">
 <a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
 <header class="site">
   <div class="strip">${escapeHtml(strip)}</div>
@@ -3001,6 +3055,7 @@ ${galleryScript(contract)}
   return {
     html,
     report: {
+      scaffold,
       warnings,
       placeholders,
       revealUsed: revealBudget.used,
