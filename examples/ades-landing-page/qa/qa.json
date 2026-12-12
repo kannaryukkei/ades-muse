@@ -1,6 +1,6 @@
 {
-  "site": "/home/hatch/workspace/ades-phase12/explore-run1b/iter-2",
-  "date": "2026-12-12T00:30:57.253Z",
+  "site": "/home/hatch/workspace/ades-phase13/explore-run2/iter-2",
+  "date": "2026-12-12T01:05:46.701Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -9,25 +9,25 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "img",
-          "text": "",
-          "right": 330,
-          "scrollWidth": 320,
-          "clientWidth": 320
-        },
-        {
-          "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 320,
-          "scrollWidth": 330,
-          "clientWidth": 320
-        },
-        {
           "element": "span",
           "text": "",
           "right": 290,
           "scrollWidth": 249,
           "clientWidth": 232
+        },
+        {
+          "element": "figure",
+          "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub",
+          "right": 96,
+          "scrollWidth": 99,
+          "clientWidth": 96
+        },
+        {
+          "element": "figcaption",
+          "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub",
+          "right": 84,
+          "scrollWidth": 78,
+          "clientWidth": 72
         }
       ],
       "consoleErrors": [
@@ -46,25 +46,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "img",
-          "text": "",
-          "right": 371,
-          "scrollWidth": 360,
-          "clientWidth": 360
-        },
-        {
-          "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 360,
-          "scrollWidth": 371,
-          "clientWidth": 360
-        },
-        {
           "element": "span",
           "text": "",
           "right": 310,
           "scrollWidth": 249,
           "clientWidth": 232
+        },
+        {
+          "element": "figure",
+          "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub",
+          "right": 108,
+          "scrollWidth": 111,
+          "clientWidth": 108
         }
       ],
       "consoleErrors": [
@@ -83,25 +76,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "img",
-          "text": "",
-          "right": 402,
-          "scrollWidth": 390,
-          "clientWidth": 390
-        },
-        {
-          "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 390,
-          "scrollWidth": 402,
-          "clientWidth": 390
-        },
-        {
           "element": "span",
           "text": "",
           "right": 325,
           "scrollWidth": 249,
           "clientWidth": 232
+        },
+        {
+          "element": "figure",
+          "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub",
+          "right": 117,
+          "scrollWidth": 121,
+          "clientWidth": 117
         }
       ],
       "consoleErrors": [
@@ -120,25 +106,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "img",
-          "text": "",
-          "right": 659,
-          "scrollWidth": 640,
-          "clientWidth": 640
-        },
-        {
-          "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 640,
-          "scrollWidth": 659,
-          "clientWidth": 640
-        },
-        {
           "element": "span",
           "text": "",
           "right": 450,
           "scrollWidth": 249,
           "clientWidth": 232
+        },
+        {
+          "element": "figure",
+          "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub",
+          "right": 192,
+          "scrollWidth": 198,
+          "clientWidth": 192
         }
       ],
       "consoleErrors": [
@@ -159,16 +138,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 791,
-          "scrollWidth": 768,
-          "clientWidth": 768
+          "right": 775,
+          "scrollWidth": 230,
+          "clientWidth": 230
         },
         {
           "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub",
           "right": 768,
-          "scrollWidth": 791,
-          "clientWidth": 768
+          "scrollWidth": 237,
+          "clientWidth": 230
         },
         {
           "element": "span",
@@ -181,14 +160,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 245,
-          "scrollWidth": 221,
+          "scrollWidth": 244,
           "clientWidth": 210
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 245,
-          "scrollWidth": 201,
+          "scrollWidth": 224,
           "clientWidth": 190
         }
       ],
@@ -210,16 +189,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 927,
-          "scrollWidth": 900,
-          "clientWidth": 900
+          "right": 908,
+          "scrollWidth": 270,
+          "clientWidth": 270
         },
         {
           "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub",
           "right": 900,
-          "scrollWidth": 927,
-          "clientWidth": 900
+          "scrollWidth": 278,
+          "clientWidth": 270
         },
         {
           "element": "span",
@@ -227,6 +206,20 @@
           "right": 820,
           "scrollWidth": 249,
           "clientWidth": 232
+        },
+        {
+          "element": "div",
+          "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
+          "right": 289,
+          "scrollWidth": 280,
+          "clientWidth": 254
+        },
+        {
+          "element": "p",
+          "text": "RP1.500.000",
+          "right": 289,
+          "scrollWidth": 260,
+          "clientWidth": 234
         }
       ],
       "consoleErrors": [
@@ -247,16 +240,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 1055,
-          "scrollWidth": 1024,
-          "clientWidth": 1024
+          "right": 1033,
+          "scrollWidth": 307,
+          "clientWidth": 307
         },
         {
           "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub",
           "right": 1024,
-          "scrollWidth": 1055,
-          "clientWidth": 1024
+          "scrollWidth": 316,
+          "clientWidth": 307
         },
         {
           "element": "span",
@@ -269,14 +262,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 248,
-          "scrollWidth": 277,
+          "scrollWidth": 301,
           "clientWidth": 213
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 248,
-          "scrollWidth": 257,
+          "scrollWidth": 281,
           "clientWidth": 193
         }
       ],
@@ -298,16 +291,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 1318,
-          "scrollWidth": 1280,
-          "clientWidth": 1280
+          "right": 1292,
+          "scrollWidth": 384,
+          "clientWidth": 384
         },
         {
           "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub",
           "right": 1280,
-          "scrollWidth": 1318,
-          "clientWidth": 1280
+          "scrollWidth": 396,
+          "clientWidth": 384
         },
         {
           "element": "span",
@@ -327,14 +320,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 352,
-          "scrollWidth": 277,
+          "scrollWidth": 301,
           "clientWidth": 237
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 352,
-          "scrollWidth": 257,
+          "scrollWidth": 281,
           "clientWidth": 217
         },
         {
@@ -363,16 +356,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 1483,
-          "scrollWidth": 1440,
-          "clientWidth": 1440
+          "right": 1453,
+          "scrollWidth": 432,
+          "clientWidth": 432
         },
         {
           "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub",
           "right": 1440,
-          "scrollWidth": 1483,
-          "clientWidth": 1440
+          "scrollWidth": 445,
+          "clientWidth": 432
         },
         {
           "element": "span",
@@ -392,14 +385,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 432,
-          "scrollWidth": 277,
+          "scrollWidth": 301,
           "clientWidth": 237
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 432,
-          "scrollWidth": 257,
+          "scrollWidth": 281,
           "clientWidth": 217
         },
         {
@@ -428,16 +421,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 1978,
-          "scrollWidth": 1920,
-          "clientWidth": 1920
+          "right": 1937,
+          "scrollWidth": 576,
+          "clientWidth": 576
         },
         {
           "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di GitHub",
           "right": 1920,
-          "scrollWidth": 1978,
-          "clientWidth": 1920
+          "scrollWidth": 593,
+          "clientWidth": 576
         },
         {
           "element": "span",
@@ -457,14 +450,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 672,
-          "scrollWidth": 277,
+          "scrollWidth": 301,
           "clientWidth": 237
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 672,
-          "scrollWidth": 257,
+          "scrollWidth": 281,
           "clientWidth": 217
         },
         {
@@ -489,8 +482,8 @@
   "images": [
     {
       "tag": "img",
-      "src": "assets/hero.jpg",
-      "naturalWidth": 1400,
+      "src": "assets/roda-pagi-desktop.png",
+      "naturalWidth": 1440,
       "loaded": true
     },
     {
@@ -502,7 +495,7 @@
     {
       "tag": "img",
       "src": "assets/roda-pagi-desktop.png",
-      "naturalWidth": 0,
+      "naturalWidth": 1440,
       "loaded": false
     },
     {
@@ -606,2587 +599,1787 @@
     "pairs": [
       {
         "text": "Lewati ke konten utama",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 17,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Dibangun dengan ADES — brief → kontrak → build → QA",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 13,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "ADES",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 20,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Bukti Angka",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 600,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Kenapa ADES",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 600,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Cara Kerja",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 600,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Dibangun Dengan",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 600,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Layanan & Harga",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 600,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Contoh Nyata",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 600,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Jam & Lokasi",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 600,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Pesan paket starter",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 14,
         "fontWeight": 900,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            127,
-            176,
-            105
+            244,
+            96,
+            12
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 6.25,
+        "ratio": 5.63,
         "pass": true,
         "verified": true
       },
       {
-        "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-        "color": "rgb(246, 244, 238)",
+        "text": "Tangkapan layar Roda Pagi — contoh internal ADES, live di Gi",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 12,
         "fontWeight": 700,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "JASA PEMBUATAN LANDING PAGE — ONLINE",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
-        "text": "Satu halaman.",
+        "text": "Jangan percaya kami.",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 56,
+        "fontSizePx": 44,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 15.77,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
       {
-        "text": "Lolos QA.",
-        "color": "rgb(127, 176, 105)",
-        "fontSizePx": 56,
+        "text": "Percaya angkanya.",
+        "color": "rgb(244, 96, 12)",
+        "fontSizePx": 44,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 6.25,
+        "ratio": 5.63,
         "pass": true,
         "verified": true
       },
       {
         "text": "24",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 30,
         "fontWeight": 700,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "jam · konsultasi via WhatsApp",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 26,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
-        "text": "Halaman ini dibangun dengan ADES, dari brief yang sama seper",
-        "color": "rgb(246, 244, 238)",
+        "text": "ADES membangun landing page satu halaman dari brief → kontra",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 17,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Paket starter Rp1.500.000",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Rp1.500.000",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 700,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
-        "text": "Lolos QA gate v2.7 sebelum live",
-        "color": "rgb(246, 244, 238)",
+        "text": "Roda Pagi live — contoh nyata, bisa dibuka",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
-        "text": "QA gate v2.7",
-        "color": "rgb(246, 244, 238)",
+        "text": "contoh nyata, bisa dibuka",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 700,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Konsultasi 24 jam via WhatsApp",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "24 jam",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 700,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Buka sekarang — 24 jam",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 13,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            127,
-            176,
-            105
+            244,
+            96,
+            12
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 6.25,
+        "ratio": 5.63,
         "pass": true,
         "verified": true
       },
       {
         "text": "Pesan paket starter",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 14,
         "fontWeight": 900,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            127,
-            176,
-            105
+            244,
+            96,
+            12
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 6.25,
+        "ratio": 5.63,
         "pass": true,
         "verified": true
       },
       {
         "text": "Lihat contoh Roda Pagi",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "BUKTI ANGKA",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Angka yang bisa dicek.",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Angka yang bisa dicek, bukan klaim.",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 17,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Rp1.500.000",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 44,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Harga tetap Paket Starter — tanpa biaya diam-diam.",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 15,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "467/467",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 44,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Validator repo atas build v5 — lolos penuh (Fase 10).",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 15,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "LCP 256 ms",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 44,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "CLS 0 · INP 48 ms — semua good (web-vitals build v5).",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 15,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "24 jam",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 44,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Konsultasi via WhatsApp, setiap hari, tanpa hari tutup.",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 15,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
-        "text": "CARA KERJA",
-        "color": "rgb(90, 101, 94)",
+        "text": "KENAPA ADES",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
-        "text": "Cara kerja: tiga langkah, situs beres.",
-        "color": "rgb(31, 36, 32)",
+        "text": "Kenapa ADES, bukan template?",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
-        "text": "Ceritakan bisnismu, setujui kontraknya, situs live.",
-        "color": "rgb(90, 101, 94)",
+        "text": "Empat alasan yang bisa dicek, bukan janji.",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 17,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga tetap, tanpa kejutan",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Satu harga tetap untuk satu landing page. Kalau ada tambahan",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp1.500.000 — harga tetap Paket Starter",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bukti dulu, janji belakangan",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bi",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "467/467 validator · 223/223 struktural (build v5)",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kontrak dulu, baru build",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Brief diubah jadi kontrak desain yang kamu setujui dulu. Har",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "2 revisi termasuk · 7–14 hari kerja",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Konsultasi 24 jam",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, se",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "24 jam · setiap hari · via WhatsApp",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "KATA MEREKA — CONTOH",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kata mereka — contoh.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tiga suara, tiga hasil — semuanya contoh ilustrasi.",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Testimoni di bawah ini adalah contoh ilustrasi — bukan kata-",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "“Halaman saya akhirnya menjelaskan sendiri kenapa orang haru",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rani Wijaya · Owner, Kopi Langit Contoh — ilustrasi, bukan k",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rani Wijaya",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Contoh — ilustrasi, bukan klien nyata",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 12,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Reservasi WhatsApp naik 2,3× dalam tiga minggu.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "“Klien tidak lagi tanya harga di chat — mereka sudah baca se",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bimo Prasetyo · Founder, Studio Foto Cahaya Contoh — ilustra",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bimo Prasetyo",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Contoh — ilustrasi, bukan klien nyata",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 12,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "42 booking dari halaman dalam bulan pertama.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "“Saya kira landing page itu buat perusahaan besar. Ternyata ",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sinta Maharani · Owner, Toko Bunga Mekar Contoh — ilustrasi,",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Sinta Maharani",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Contoh — ilustrasi, bukan klien nyata",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 12,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pesanan online naik 38% dalam dua bulan.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "CARA KERJA",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cara kerja: tiga langkah, situs beres.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ceritakan bisnismu, setujui kontraknya, situs live.",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "01",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 120,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Langkah yang sedang kamu baca",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 13,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "01",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 48,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Ceritakan bisnismu",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 20,
         "fontWeight": 800,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman.",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 16,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "02",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 48,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Setujui kontraknya",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 20,
         "fontWeight": 800,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Brief diubah jadi kontrak desain yang kamu setujui dulu — ha",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 16,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "03",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 48,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Build, QA, lalu live",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 20,
         "fontWeight": 800,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-d",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 16,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "KENAPA ADES",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Kenapa ADES, bukan template?",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 40,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Empat alasan yang bisa dicek, bukan janji.",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 17,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Harga tetap, tanpa kejutan",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 20,
-        "fontWeight": 800,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Satu harga tetap untuk satu landing page. Kalau ada tambahan",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 15,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Rp1.500.000 — harga tetap Paket Starter",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Bukti dulu, janji belakangan",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 20,
-        "fontWeight": 800,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Roda Pagi dibangun dengan ADES dan live di GitHub Pages — bi",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 15,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "467/467 validator · 223/223 struktural (build v5)",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Kontrak dulu, baru build",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 20,
-        "fontWeight": 800,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Brief diubah jadi kontrak desain yang kamu setujui dulu. Har",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 15,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "2 revisi termasuk · 7–14 hari kerja",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Konsultasi 24 jam",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 20,
-        "fontWeight": 800,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Tanya harga, tanya proses, tanya revisi — lewat WhatsApp, se",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 15,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "24 jam · setiap hari · via WhatsApp",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "DIBANGUN DENGAN",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Empat belas pemain.",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 40,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Runtime, pola, dan QA.",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 17,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "GSAP",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Motion — load-in, reveal, parallax foto hero",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "dipakai langsung",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/greensock/GSAP",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "ScrollTrigger",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Scrub parallax foto hero (tanpa pin)",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "dipakai langsung",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/greensock/GSAP",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Lenis",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Smooth scroll seluruh halaman",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "dipakai langsung",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/darkroomengineering/lenis",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Lucide",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Ikon SVG inline di kartu ini",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "dipakai langsung",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/lucide-icons/lucide",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Google Fonts",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Tipografi — Space Grotesk + Inter",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "dipakai langsung",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/google/fonts",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "shadcn-ui",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Pola kartu layanan + kartu aturan",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "dipakai langsung",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/shadcn-ui/ui",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "magic-ui",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Efek — marquee band di bawah hero",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "dipakai langsung",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/magicuidesign/magicui",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "three.js",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Adegan 3D — torus knot + fallback",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "dipakai langsung",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/mrdoob/three.js",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "HyperUI",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Pola urutan + komposisi section halaman ini",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "pola diterjemahkan",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/markmead/hyperui",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Flowbite",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Pola mockup laptop/phone + jumbotron",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "pola diterjemahkan",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/themesberg/flowbite",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "PhotoSwipe",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Lightbox galeri — klik, gambar penuh",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "dipakai langsung",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/dimsemenov/photoswipe",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Open Props",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Skala tipe fluid — H1/H2",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "token disalin",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/argyleink/open-props",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "web-vitals",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "QA performa — LCP/CLS/INP build nyata",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "QA saja",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/GoogleChrome/web-vitals",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Playwright",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 17,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "QA rendered — klik, overflow, screenshot",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "QA saja",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "https://github.com/microsoft/playwright",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 13,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "LAYANAN & HARGA",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Harga jelas sebelum mulai.",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 17,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Paket Starter — Landing page satu halaman",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 20,
         "fontWeight": 800,
         "size": "large",
@@ -3200,13 +2393,13 @@
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 15.77,
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
       {
         "text": "Satu landing page statis untuk satu bisnis, satu audiens, sa",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
@@ -3220,13 +2413,13 @@
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 6.07,
+        "ratio": 6.36,
         "pass": true,
         "verified": true
       },
       {
         "text": "Rp1.500.000",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 32,
         "fontWeight": 900,
         "size": "large",
@@ -3240,413 +2433,1993 @@
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 6.07,
+        "ratio": 6.36,
         "pass": true,
         "verified": true
       },
       {
         "text": "Pilih layanan ini",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "STUDI KASUS — CONTOH",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Hasilnya, bukan janjinya — contoh.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tiga contoh, angka di depan.",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Studi kasus di bawah ini adalah contoh ilustrasi — bukan has",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kopi Langit",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Landing page warung kopi, Yogyakarta",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Brief → kontrak → live 9 hari kerja. Satu halaman: menu, jam",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Reservasi WhatsApp 2,3× dalam tiga minggu.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Studi kasus contoh — ilustrasi, bukan klien nyata",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 12,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Studio Foto Cahaya",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Landing page studio foto, Surabaya",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Brief → kontrak → live 11 hari kerja. Satu halaman: paket fo",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "42 booking dari halaman dalam bulan pertama.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Studi kasus contoh — ilustrasi, bukan klien nyata",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 12,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Toko Bunga Mekar",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 19,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Landing page toko bunga, Sidoarjo",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Brief → kontrak → live 8 hari kerja. Satu halaman: katalog b",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pesanan online naik 38% dalam dua bulan.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Studi kasus contoh — ilustrasi, bukan klien nyata",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 12,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "DIBANGUN DENGAN",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Empat belas pemain.",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Runtime, pola, dan QA.",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "GSAP",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Motion — load-in, reveal, parallax foto hero",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "dipakai langsung",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/greensock/GSAP",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "ScrollTrigger",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Scrub parallax foto hero (tanpa pin)",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "dipakai langsung",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/greensock/GSAP",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lenis",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Smooth scroll seluruh halaman",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "dipakai langsung",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/darkroomengineering/lenis",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lucide",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ikon SVG inline di kartu ini",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "dipakai langsung",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/lucide-icons/lucide",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Google Fonts",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tipografi — Space Grotesk + Inter",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "dipakai langsung",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/google/fonts",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "shadcn-ui",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pola kartu layanan + kartu aturan",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "dipakai langsung",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/shadcn-ui/ui",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "magic-ui",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Efek — marquee band di bawah hero",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "dipakai langsung",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/magicuidesign/magicui",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "three.js",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Adegan 3D — torus knot + fallback",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "dipakai langsung",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/mrdoob/three.js",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "HyperUI",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pola urutan + komposisi section halaman ini",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "pola diterjemahkan",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/markmead/hyperui",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Flowbite",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pola mockup laptop/phone + jumbotron",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "pola diterjemahkan",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/themesberg/flowbite",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "PhotoSwipe",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lightbox galeri — klik, gambar penuh",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "dipakai langsung",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/dimsemenov/photoswipe",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Open Props",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Skala tipe fluid — H1/H2",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "token disalin",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/argyleink/open-props",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "web-vitals",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "QA performa — LCP/CLS/INP build nyata",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "QA saja",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/GoogleChrome/web-vitals",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Playwright",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "QA rendered — klik, overflow, screenshot",
+        "color": "rgb(107, 93, 79)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.36,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "QA saja",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "https://github.com/microsoft/playwright",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 18.1,
         "pass": true,
         "verified": true
       },
       {
         "text": "THREE.JS — SATU ADEGAN 3D",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Satu adegan 3D di tengah halaman.",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Torus knot berputar pelan. Bila WebGL mati, fallback statis ",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 17,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Status 3D: memuat…",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 13,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "CONTOH NYATA",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Buktinya, bukan janjinya.",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Roda Pagi dibangun dengan ADES, live di GitHub Pages — satu ",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 17,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Foto: Roda Pagi di desktop — contoh internal, live.",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 13,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Foto: Roda Pagi di HP — contoh internal, live.",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 13,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Foto: Papan harga Roda Pagi.",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 13,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "PERTANYAAN UMUM",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Yang perlu kamu tahu.",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Jawaban singkat tentang harga, cara pesan, dan garansi.",
-        "color": "rgb(90, 101, 94)",
+        "color": "rgb(107, 93, 79)",
         "fontSizePx": 17,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 5.52,
+        "ratio": 5.7,
         "pass": true,
         "verified": true
       },
       {
         "text": "Apa itu ADES?",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 17,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Berapa harganya?",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 17,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Bagaimana cara memesan?",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 17,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Kapan bisa konsultasi?",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 17,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Apakah ada garansi uang kembali?",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 17,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            246,
-            244,
-            238
+            247,
+            242,
+            232
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apakah testimoni dan studi kasus di halaman ini nyata?",
+        "color": "rgb(26, 21, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            247,
+            242,
+            232
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Masih ada pertanyaan? Chat WhatsApp",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 14,
         "fontWeight": 900,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "JAM & LOKASI",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
@@ -3654,19 +4427,19 @@
         "background": {
           "rgb": [
             42,
-            51,
-            45
+            33,
+            26
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 11.86,
+        "ratio": 14.14,
         "pass": true,
         "verified": true
       },
       {
         "text": "Konsultasi 24 jam, setiap hari.",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
@@ -3674,19 +4447,19 @@
         "background": {
           "rgb": [
             42,
-            51,
-            45
+            33,
+            26
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 11.86,
+        "ratio": 14.14,
         "pass": true,
         "verified": true
       },
       {
         "text": "Konsultasi 24 jam, setiap hari — layanan online.",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 17,
         "fontWeight": 400,
         "size": "normal",
@@ -3694,19 +4467,19 @@
         "background": {
           "rgb": [
             42,
-            51,
-            45
+            33,
+            26
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 11.86,
+        "ratio": 14.14,
         "pass": true,
         "verified": true
       },
       {
         "text": "Senin – Minggu",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 17,
         "fontWeight": 800,
         "size": "normal",
@@ -3714,19 +4487,19 @@
         "background": {
           "rgb": [
             42,
-            51,
-            45
+            33,
+            26
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 11.86,
+        "ratio": 14.14,
         "pass": true,
         "verified": true
       },
       {
         "text": "24 jam — konsultasi via WhatsApp",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 28,
         "fontWeight": 900,
         "size": "large",
@@ -3734,19 +4507,19 @@
         "background": {
           "rgb": [
             42,
-            51,
-            45
+            33,
+            26
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 11.86,
+        "ratio": 14.14,
         "pass": true,
         "verified": true
       },
       {
         "text": "Layanan",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 18,
         "fontWeight": 400,
         "size": "normal",
@@ -3754,19 +4527,19 @@
         "background": {
           "rgb": [
             42,
-            51,
-            45
+            33,
+            26
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 11.86,
+        "ratio": 14.14,
         "pass": true,
         "verified": true
       },
       {
         "text": "Online — seluruh Indonesia",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 34,
         "fontWeight": 900,
         "size": "large",
@@ -3774,19 +4547,19 @@
         "background": {
           "rgb": [
             42,
-            51,
-            45
+            33,
+            26
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 11.86,
+        "ratio": 14.14,
         "pass": true,
         "verified": true
       },
       {
         "text": "Layanan online — brief, revisi, dan serah terima lewat chat.",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 18,
         "fontWeight": 400,
         "size": "normal",
@@ -3794,373 +4567,373 @@
         "background": {
           "rgb": [
             42,
-            51,
-            45
+            33,
+            26
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 11.86,
+        "ratio": 14.14,
         "pass": true,
         "verified": true
       },
       {
         "text": "Pesan paket starter",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 14,
         "fontWeight": 900,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "PESAN PAKET STARTER",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Siap pesan paket starter?",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Chat WhatsApp — ceritakan bisnismu, kontrak disetujui dulu, ",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 17,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Ceritakan bisnismu → setujui kontraknya → live dalam 7–14 ha",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Pesan paket starter",
-        "color": "rgb(31, 36, 32)",
+        "color": "rgb(26, 21, 18)",
         "fontSizePx": 14,
         "fontWeight": 900,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            127,
-            176,
-            105
+            244,
+            96,
+            12
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 6.25,
+        "ratio": 5.63,
         "pass": true,
         "verified": true
       },
       {
         "text": "Lihat contohnya",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "ADES",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "ADES — jasa pembuatan landing page satu halaman, dibangun da",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Konsultasi",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Setiap hari: 24 jam via WhatsApp",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Tidak ada hari tutup",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Layanan",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 14,
         "fontWeight": 800,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Paket Starter — Landing page satu halaman — Rp1.500.000",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Tier business belum dijual.",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Halaman ini dibangun dengan ADES (compiler + QA gate v2.7) m",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Belum ada testimoni klien — ADES belum punya klien berbayar;",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       },
       {
         "text": "Dibangun dengan: GSAP (GreenSock Standard License (no-charge",
-        "color": "rgb(246, 244, 238)",
+        "color": "rgb(247, 242, 232)",
         "fontSizePx": 15,
         "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
           "rgb": [
-            31,
-            36,
-            32
+            26,
+            21,
+            18
           ],
           "source": "opaque background-color",
           "image": false
         },
-        "ratio": 14.34,
+        "ratio": 16.23,
         "pass": true,
         "verified": true
       }
@@ -4179,11 +4952,17 @@
         "leftPx": 20
       },
       "h1": {
-        "text": "Satu halaman.\n        Lolos QA.",
+        "text": "Jangan percaya kami.\n        Percaya ang",
         "leftPx": 20
       }
     },
-    "overlaps": [],
+    "overlaps": [
+      {
+        "a": "ADES",
+        "b": "Tangkapan layar Roda Pagi — contoh inter",
+        "overlapAreaPx2": 2315
+      }
+    ],
     "touchTargets": [
       {
         "tag": "a",
@@ -4264,7 +5043,7 @@
         "fallbackLocalRequests": [
           "index.html",
           "photoswipe.css",
-          "hero.jpg",
+          "roda-pagi-desktop.png",
           "gsap.min.js",
           "ScrollTrigger.min.js",
           "lenis.min.js"
@@ -4281,7 +5060,7 @@
         "fallbackLocalRequests": [
           "index.html",
           "photoswipe.css",
-          "hero.jpg",
+          "roda-pagi-desktop.png",
           "gsap.min.js",
           "ScrollTrigger.min.js",
           "lenis.min.js"
@@ -4291,7 +5070,7 @@
     "fallbackRequests": [
       "index.html",
       "photoswipe.css",
-      "hero.jpg",
+      "roda-pagi-desktop.png",
       "gsap.min.js",
       "ScrollTrigger.min.js",
       "lenis.min.js"
@@ -4328,7 +5107,7 @@
           "meetsLabelSpec": true
         },
         "signature": "children:2|grid:0|img:1|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.19,
+        "emptyFieldRatio": 0,
         "maxEmptyFieldRatio": 0.3,
         "componentKinds": [
           "image",
@@ -4350,34 +5129,13 @@
           "meetsLabelSpec": true
         },
         "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.32,
+        "emptyFieldRatio": 0.22,
         "maxEmptyFieldRatio": 0.3,
         "componentKinds": [
           "kicker",
           "heading",
           "divider",
           "stat"
-        ],
-        "componentCount": 4,
-        "minComponents": 4
-      },
-      {
-        "name": "Cara kerja: tiga langkah, situs beres.",
-        "kicker": {
-          "text": "CARA KERJA",
-          "textTransform": "uppercase",
-          "letterSpacingPx": 1.68,
-          "fontSizePx": 14,
-          "meetsLabelSpec": true
-        },
-        "signature": "children:2|grid:1|img:0|list:1|form:0|first:block",
-        "emptyFieldRatio": 0.24,
-        "maxEmptyFieldRatio": 0.3,
-        "componentKinds": [
-          "kicker",
-          "heading",
-          "badge",
-          "divider"
         ],
         "componentCount": 4,
         "minComponents": 4
@@ -4404,6 +5162,92 @@
         "minComponents": 4
       },
       {
+        "name": "Kata mereka — contoh.",
+        "kicker": {
+          "text": "KATA MEREKA — CONTOH",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.17,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "image",
+          "gallery-figure",
+          "badge"
+        ],
+        "componentCount": 5,
+        "minComponents": 3
+      },
+      {
+        "name": "Cara kerja: tiga langkah, situs beres.",
+        "kicker": {
+          "text": "CARA KERJA",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:2|grid:1|img:0|list:1|form:0|first:block",
+        "emptyFieldRatio": 0.24,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "badge",
+          "divider"
+        ],
+        "componentCount": 4,
+        "minComponents": 4
+      },
+      {
+        "name": "Harga jelas sebelum mulai.",
+        "kicker": {
+          "text": "LAYANAN & HARGA",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:3|grid:1|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.26,
+        "maxEmptyFieldRatio": 0.4,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "divider",
+          "price-row",
+          "button"
+        ],
+        "componentCount": 5,
+        "minComponents": 5
+      },
+      {
+        "name": "Hasilnya, bukan janjinya — contoh.",
+        "kicker": {
+          "text": "STUDI KASUS — CONTOH",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:4|grid:1|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.25,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "divider",
+          "badge"
+        ],
+        "componentCount": 4,
+        "minComponents": 3
+      },
+      {
         "name": "Empat belas pemain.",
         "kicker": {
           "text": "DIBANGUN DENGAN",
@@ -4422,28 +5266,6 @@
         ],
         "componentCount": 3,
         "minComponents": 3
-      },
-      {
-        "name": "Harga jelas sebelum mulai.",
-        "kicker": {
-          "text": "LAYANAN & HARGA",
-          "textTransform": "uppercase",
-          "letterSpacingPx": 1.68,
-          "fontSizePx": 14,
-          "meetsLabelSpec": true
-        },
-        "signature": "children:3|grid:1|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.28,
-        "maxEmptyFieldRatio": 0.4,
-        "componentKinds": [
-          "kicker",
-          "heading",
-          "divider",
-          "price-row",
-          "button"
-        ],
-        "componentCount": 5,
-        "minComponents": 5
       },
       {
         "name": "Satu adegan 3D di tengah halaman.",
@@ -4497,7 +5319,7 @@
           "meetsLabelSpec": true
         },
         "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.23,
+        "emptyFieldRatio": 0.21,
         "maxEmptyFieldRatio": 0.3,
         "componentKinds": [
           "kicker",
@@ -4540,7 +5362,7 @@
           "meetsLabelSpec": true
         },
         "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.37,
+        "emptyFieldRatio": 0.35,
         "maxEmptyFieldRatio": 0.3,
         "componentKinds": [
           "kicker",
@@ -4580,16 +5402,37 @@
         "name": "Angka yang bisa dicek.",
         "rows": [
           {
-            "balance": 0.72,
+            "balance": 0.71,
             "heights": [
-              114,
-              114,
-              158,
-              137
+              118,
+              118,
+              167,
+              141
             ]
           }
         ],
-        "worstBalance": 0.72,
+        "worstBalance": 0.71,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Kenapa ADES, bukan template?",
+        "rows": [
+          {
+            "balance": 0.78,
+            "heights": [
+              395,
+              395,
+              307
+            ]
+          }
+        ],
+        "worstBalance": 0.78,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Kata mereka — contoh.",
+        "rows": [],
+        "worstBalance": null,
         "minColumnBalance": 0.45
       },
       {
@@ -4607,18 +5450,24 @@
         "minColumnBalance": 0.45
       },
       {
-        "name": "Kenapa ADES, bukan template?",
+        "name": "Harga jelas sebelum mulai.",
+        "rows": [],
+        "worstBalance": null,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Hasilnya, bukan janjinya — contoh.",
         "rows": [
           {
-            "balance": 0.78,
+            "balance": 1,
             "heights": [
-              395,
-              395,
-              307
+              279,
+              279,
+              279
             ]
           }
         ],
-        "worstBalance": 0.78,
+        "worstBalance": 1,
         "minColumnBalance": 0.45
       },
       {
@@ -4660,12 +5509,6 @@
           }
         ],
         "worstBalance": 0.85,
-        "minColumnBalance": 0.45
-      },
-      {
-        "name": "Harga jelas sebelum mulai.",
-        "rows": [],
-        "worstBalance": null,
         "minColumnBalance": 0.45
       },
       {
@@ -4763,9 +5606,9 @@
       "clsMeasured": true,
       "maxOverflowPx": 0,
       "overflowSteps": [],
-      "steps": 25,
+      "steps": 28,
       "pass": true,
-      "detail": "CLS 0 over 25 scroll steps (must be < 0.1); max horizontal overflow 0px"
+      "detail": "CLS 0 over 28 scroll steps (must be < 0.1); max horizontal overflow 0px"
     }
   },
   "renderedAudit": {
@@ -4901,7 +5744,7 @@
       "severity": "MAJOR",
       "area": "images",
       "message": "image not loaded: assets/roda-pagi-desktop.png",
-      "evidence": "naturalWidth=0"
+      "evidence": "naturalWidth=1440"
     },
     {
       "severity": "MAJOR",
@@ -4917,6 +5760,12 @@
     },
     {
       "severity": "MAJOR",
+      "area": "layout",
+      "message": "overlapping text: \"ADES\" / \"Tangkapan layar Roda Pagi — contoh inter\"",
+      "evidence": "overlap 2315px²"
+    },
+    {
+      "severity": "MAJOR",
       "area": "v2.5",
       "message": "v2.5 WebGL fallback does not render with WebGL disabled — the static image must show, with zero JS errors (verdict #14: the fallback is the contract)",
       "evidence": "1 JS error(s) with WebGL disabled: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
@@ -4925,7 +5774,7 @@
   "summary": {
     "rendered": true,
     "critical": 0,
-    "major": 24,
+    "major": 25,
     "minor": 0,
     "contrastFails": 0,
     "contrastUnverifiedImageBackground": 0,
