@@ -1,0 +1,19 @@
+{
+  "name": "ledger-sections",
+  "what": "Argument sections as ledgers: each point is one row — bold name left, dot leader, short description, and (where it fits) the number right. No card grid, no icon, no badge. The argument is read top to bottom like a bill of items.",
+  "whenToUse": "When an argument section has 3–6 points each with a name + one-line reason (+ optionally a number). Works for \"why us\", features, and price.",
+  "whenNotToUse": "Do not use when a point needs an image or a long explanation (a ledger row cannot carry a paragraph + a photo); do not force unrelated content into rows to avoid cards.",
+  "prevents": "Card grids as the default section shape (Fase 14 audit: the card-grid was the Roda Pagi form every site inherited) and icon-led feature lists that say nothing checkable.",
+  "sourceSite": "Pilot 1 v9 (ADES landing page) — Kenapa ADES + Layanan & Harga sections",
+  "sourceUrl": "https://kannaryukkei.github.io/ades-muse/examples/ades-landing-page/ (live after Fase 14 push; local build in repo examples/ades-landing-page/)",
+  "measurements": {
+    "rowsKenapa": 4,
+    "rowsHarga": 1,
+    "status": "VERIFIED — Rendered in Pilot 1 v9 (editorial-ledger), 12 Des 2026 — Playwright/Chromium, build structural 96/96 + validator 259/259, qa-site 0 CRITICAL / 10 MAJOR (Google Fonts tunnel only) / 10 MINOR, qa-commercial 4/4; screenshots workspace/ades-phase14/proof/v9-1440-hero.png, v9-1440-full.png, v9-390-hero.png (binary upload to data/patterns/renders/ pending, user-side)",
+    "verifiedViewport": "1440 + 390 widths, Playwright/Chromium 12 Des 2026"
+  },
+  "renders": {
+    "1440": "workspace/ades-phase14/proof/v9-1440-full.png — captured 12 Des 2026 (Playwright/Chromium, smoke build); binary upload to data/patterns/renders/ pending",
+    "390": "workspace/ades-phase14/proof/v9-390-hero.png — captured 12 Des 2026 (Playwright/Chromium, smoke build); binary upload to data/patterns/renders/ pending"
+  }
+}
