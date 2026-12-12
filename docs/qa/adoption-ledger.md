@@ -1,14 +1,14 @@
-# Fase 19 — Adoption Ledger Konsolidasi (73 record registry)
+# Fase 19 — Adoption Ledger Konsolidasi (74 record registry — 73 + craft-anything LAYAK MASUK, Fase 23 K15)
 
-Sumber: `work-cli/adoption-cli.json` + `work-skill/adoption-skill.json` + `work-test/adoption-test.fixed.json`.
+Sumber: `work-cli/adoption-cli.json` + `work-skill/adoption-skill.json` + `work-test/adoption-test.fixed.json` + craft-anything LAYAK MASUK (Fase 23 K15, audit `~/workspace/ades-phase23/CRAFT_ANYTHING_AUDIT.md`).
 
 ## Ringkasan
 
-- Total record: **73**
-- CLI: adopted 8 / not_adopted 65
-- Skill: adopted 27 / not_adopted 46
-- Test: adopted 32 / not_adopted 41
-- Diadopsi di ≥1 lapis: **46** — tidak diadopsi di lapis mana pun: **27** (lihat alasan per lapis di tabel; mayoritas adalah DITOLAK / prosedur / bukan-aturan).
+- Total record: **74** (73 Fase 19 + 1 craft-anything)
+- CLI: adopted 9 / not_adopted 65
+- Skill: adopted 27 / not_adopted 47
+- Test: adopted 33 / not_adopted 41
+- Diadopsi di ≥1 lapis: **47** — tidak diadopsi di lapis mana pun: **27** (lihat alasan per lapis di tabel; mayoritas adalah DITOLAK / prosedur / bukan-aturan). craft-anything (LAYAK MASUK) termasuk di 47 itu — jalur adopsi K15 "Studi Referensi & Cek Fidelity": tahap S2/S3 + stage QA fidelity S8, ambang similarity diputus operator per proyek, binary runtime-download, builder + MCP + Deep mode DILARANG (guard trade-dress).
 
 ## Catatan perbaikan file sumber
 
@@ -32,6 +32,7 @@ Sumber: `work-cli/adoption-cli.json` + `work-skill/adoption-skill.json` + `work-
 | code-review-and-quality | layak_masuk | not_adopted | adopted — skills/code-review-and-quality/SKILL.md + data/skill-rules/code-review-and-quality.json | adopted — scripts/qa-security.mjs (secret grep, OWASP Top 10:2025) + scripts/code-review-gate.mjs CR01-CR06 (pra-merge, bukan qa-*) |
 | content-strategy | antre | not_adopted | adopted — skills/content-strategy/SKILL.md + data/skill-rules/content-strategy.json | not_adopted |
 | copywriting | layak_masuk | not_adopted | adopted — skills/copywriting/SKILL.md + data/skill-rules/copywriting.json | adopted — scripts/qa-copy-seo.mjs CP01-CP07 |
+| craft-anything | layak_masuk | adopted — ades tools run craft-anything pixels-compare + scripts/tools/craft-anything.mjs | not_adopted | adopted — scripts/qa-fidelity.mjs (stage S8) + scripts/qa-trade-dress.mjs (guard) |
 | daisyui | layak_masuk | not_adopted | not_adopted | adopted — scripts/qa-components.mjs CM01-CM08 |
 | design-md | antre | adopted — ades tools run design-md-lint + scripts/tools/design-md-lint.mjs | adopted — skills/design-md/SKILL.md + data/skill-rules/design-md.json | not_adopted |
 | emilkowalski-skills | layak_masuk | not_adopted | adopted — skills/emilkowalski-skills/emil-design-eng/SKILL.md + data/skill-rules/emilkowalski-skills.json | adopted — scripts/qa-motion.mjs M01-M18 |
