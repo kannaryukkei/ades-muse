@@ -237,8 +237,8 @@ test('CLI: build --validate passes the golden contract when vendor + photo asset
   assert.equal(res.status, 0, res.stdout + res.stderr);
   assert.ok(existsSync(join(out, 'index.html')));
   assert.ok(existsSync(join(out, 'visual-contract.json')));
-  assert.match(res.stdout, /143\/143 checks passed/);
-  assert.match(res.stdout, /395\/395 repo-validator checks passed/);
+  assert.match(res.stdout, /144\/144 checks passed/); // Fase 12: +1 scaffold check (was 143/143)
+  assert.match(res.stdout, /396\/396 repo-validator checks passed/); // Fase 12: +1 scaffold check in validateV2_7 (was 395/395)
 });
 
 test('CLI: build without --validate generates a scaffold and reports its limits', () => {
