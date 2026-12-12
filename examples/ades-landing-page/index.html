@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="vendor/photoswipe.css">
 <style>
-/* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v10, Visual Contract v2.7 — Fase 15C: arah D1 (deal lightbox-gallery) + review D3–D6 + wiring 44 repo · schema v2.7 */
+/* ADES · ADES — landing page ADES (Pilot 1 dogfooding) v12, Visual Contract v2.7 — Fase 17: identitas proof-first (brand stance) + showcase 3 situs live (Senja featured) · schema v2.7 */
 :root{
   --ink:#1A1512;
   --slate:#2A211A;
@@ -115,6 +115,18 @@ section{padding:88px 0}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .big-statement{color:var(--c-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .example-note,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep p,.scaffold-editorial-ledger main section:nth-of-type(odd) .hscroll-gallery figcaption{color:var(--c-muted-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num{color:var(--c-on-dark)}
+/* Fase 17 — card interiors on a dark field (phase-shift fix): a card
+   keeps a LIGHT field inside a dark section, so its text must stay
+   dark. The odd-section override above paints every h3 near-white and
+   the section color inherits near-white into cards; measured 1.12:1
+   (invisible) in the first v12 qa-site run. These rules restore
+   --c-text for exactly the elements that sit on a light card and carry
+   no explicit muted color of their own. Muted elements (.showcase-kind,
+   .showcase-detail, .case-kind, .case-timeline) keep --c-muted, which
+   already passes on the light card. The mockup-grid figcaption sits
+   directly on the dark field (not on a card) and takes --c-muted-on-dark. */
+.scaffold-editorial-ledger main section:nth-of-type(odd) .showcase-card h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .showcase-card .showcase-fact,.scaffold-editorial-ledger main section:nth-of-type(odd) .case h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .case .case-result,.scaffold-editorial-ledger main section:nth-of-type(odd) .case .case-quote,.scaffold-editorial-ledger main section:nth-of-type(odd) .case p:not(.case-kind):not(.case-timeline){color:var(--c-text)}
+.scaffold-editorial-ledger main section:nth-of-type(odd) .figures figcaption{color:var(--c-muted-on-dark)}
 /* header — fixed (Fase 16): strip dihapus, header menempel di atas
    halaman; clearance datang dari padding section (gap ≥120px desktop,
    56px mobile), bukan dari header in-flow. */
@@ -243,6 +255,8 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .proof-strip .strip{display:flex;flex-wrap:wrap;gap:32px;margin-top:8px}
 .proof-strip .proof-stat{flex:1 1 200px;min-width:200px;border-left:3px solid var(--c-signal);padding-left:24px}
 .proof-strip .proof-stat .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
+/* Fase 17 (brand stance): proof numbers are tabular — checkable figures must not wobble when read. */
+.ledger-price,.proof-stat .stat,.showcase-fact{font-variant-numeric:tabular-nums}
 .proof-strip .proof-stat p{color:var(--c-muted);font-size:16px}
 .dim-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px;font-size:16px;font-weight:800}
 .dim-note .dim-track{flex:1;min-width:24px;height:2px;background:var(--c-text);position:relative}
@@ -335,6 +349,28 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .ref-card a{display:inline-block;margin-top:8px;font-size:13px;word-break:break-all}
 .ref-card .ref-icon{display:block;width:24px;height:24px;margin-bottom:8px;color:var(--c-text)}
 .ref-card .ref-icon svg{display:block}
+
+/* showcase (Fase 17): the proof room — live sites, no images */
+.showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.showcase-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:24px}
+.showcase-card.featured{grid-column:1/-1;padding:32px;border-left:6px solid var(--c-signal)}
+.showcase-card h3{font-size:20px;font-weight:800}
+.showcase-card.featured h3{font-size:clamp(28px,4vw,40px);font-weight:900}
+.showcase-kind{font-size:16px;color:var(--c-muted);margin-top:8px}
+.showcase-fact{font-size:20px;font-weight:900;margin-top:16px;font-variant-numeric:tabular-nums}
+.showcase-card.featured .showcase-fact{font-size:clamp(22px,3vw,28px)}
+.showcase-detail{font-size:16px;color:var(--c-muted);margin-top:8px;line-height:1.5}
+.showcase-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:16px;font-weight:800;color:var(--c-text)}
+.showcase-link svg{width:20px;height:20px;flex:none}
+/* Fase 17: the featured card is full-width — on desktop its verdict
+   fact becomes a right-hand score column so the card is not half
+   empty (first v12 screenshot: content filled only the left half).
+   Single column below 861px (mobile keeps the stacked order). */
+@media (min-width:861px){
+.showcase-card.featured{display:grid;grid-template-columns:1.15fr .85fr;column-gap:48px;align-items:center}
+.showcase-card.featured h3,.showcase-card.featured .showcase-kind,.showcase-card.featured .showcase-detail,.showcase-card.featured .showcase-link{grid-column:1}
+.showcase-card.featured .showcase-fact{grid-column:2;grid-row:1/span 4;margin-top:0;text-align:right;font-size:clamp(32px,4vw,48px)}
+}
 
 /* threejs-signature-scene (Fase 8): one WebGL stage + static fallback image */
 .three-stage{position:relative;width:100%;height:70vh;min-height:420px;border-radius:8px;overflow:hidden;background:var(--c-dark)}
@@ -607,6 +643,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 @media (min-width:641px){
 section#hero{padding:120px 0}
 section#bukti-angka{padding:144px 0}
+section#tiga-situs-tiga-bentuk{padding:160px 0}
 section#kenapa-ades{padding:120px 0}
 section#cara-kerja{padding:160px 0}
 section#testimoni{padding:128px 0}
@@ -698,6 +735,39 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
     </div>
   </section>
 
+  <!-- TIGA SITUS, TIGA BENTUK: showcase of live sites -->
+    <section class="showcase" id="tiga-situs-tiga-bentuk" aria-labelledby="tiga-situs-tiga-bentuk-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tiga-situs-tiga-bentuk-title">3 situs, 3 bentuk.</h2>
+        <p>Buka ketiganya, bukan mockup.</p>
+      </div>
+      <div class="showcase-grid">
+        <article class="showcase-card featured">
+          <h3>Pangkas Senja</h3>
+          <p class="showcase-kind">Barbershop, Yogyakarta</p>
+          <p class="showcase-fact">Verdict owner: 9/10</p>
+          <p class="showcase-detail">Harga di depan, kursi ditahan. Potong Reguler Rp45.000.</p>
+          <a class="showcase-link" href="https://kannaryukkei.github.io/ades-muse/examples/pangkas-senja/" target="_blank" rel="noopener">Buka situs live <svg data-lucide="arrow-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+        </article>
+        <article class="showcase-card">
+          <h3>Arunika</h3>
+          <p class="showcase-kind">Barbershop, Surabaya</p>
+          <p class="showcase-fact">Verdict owner: 8,5/10</p>
+          <p class="showcase-detail">Potong rapi, harga jelas. Regular Rp55.000.</p>
+          <a class="showcase-link" href="https://kannaryukkei.github.io/ades-muse/examples/arunika/" target="_blank" rel="noopener">Buka situs live <svg data-lucide="arrow-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+        </article>
+        <article class="showcase-card">
+          <h3>Roda Pagi</h3>
+          <p class="showcase-kind">Bengkel sepeda, contoh internal</p>
+          <p class="showcase-fact">Live, dibangun ulang dari kontrak</p>
+          <p class="showcase-detail">Tune-up dasar Rp150.000. Bukan klien berbayar.</p>
+          <a class="showcase-link" href="https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/" target="_blank" rel="noopener">Buka situs live <svg data-lucide="arrow-right" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- KENAPA ADES: ledger -->
   <section class="ledger" id="kenapa-ades" aria-labelledby="kenapa-ades-title">
     <div class="wrap">
@@ -770,12 +840,12 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
           <p class="context">Warung kopi, Yogyakarta.</p>
         </figure>
         <figure class="quote">
-          <blockquote>&ldquo;Klien tidak lagi tanya harga di chat. Mereka baca halaman, lalu langsung booking.&rdquo;</blockquote>
+          <blockquote>&ldquo;Klien baca halaman, lalu langsung booking.&rdquo;</blockquote>
           <figcaption><b>Bimo Prasetyo</b> &mdash; Founder, Studio Foto Cahaya <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span></figcaption>
           <p class="outcome">42 booking dari halaman dalam bulan pertama.</p>
         </figure>
         <figure class="quote">
-          <blockquote>&ldquo;Saya kira landing page itu buat perusahaan besar. Ternyata toko bunga saya pun punya halaman serius.&rdquo;</blockquote>
+          <blockquote>&ldquo;Saya kira landing page itu buat perusahaan besar. Ternyata toko bunga pun bisa.&rdquo;</blockquote>
           <figcaption><b>Sinta Maharani</b> &mdash; Owner, Toko Bunga Mekar <span class="example-badge">Contoh &mdash; ilustrasi, bukan klien nyata</span></figcaption>
           <p class="outcome">Pesanan online naik 38% dalam 2 bulan.</p>
           <p class="rating">5/5</p>
@@ -796,7 +866,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
         <article class="case">
           <h3>Kopi Langit</h3>
           <p class="case-kind">Landing page warung kopi, Yogyakarta</p>
-          <p>Brief, kontrak, lalu live 9 hari kerja. Menu, jam buka, tombol WhatsApp.</p>
+          <p>Live 9 hari kerja. Menu, jam buka, tombol WhatsApp.</p>
           
           <p class="case-result">Reservasi WhatsApp 2,3× dalam 3 minggu.</p>
           <blockquote class="case-quote">&ldquo;Halaman saya menjelaskan kenapa orang harus mampir.&rdquo;</blockquote>
@@ -805,7 +875,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
         <article class="case">
           <h3>Studio Foto Cahaya</h3>
           <p class="case-kind">Landing page studio foto, Surabaya</p>
-          <p>Brief, kontrak, lalu live 11 hari kerja. Paket foto, contoh hasil, tombol booking.</p>
+          <p>Live 11 hari kerja. Paket foto, contoh hasil, tombol booking.</p>
           
           <p class="case-result">42 booking dari halaman dalam bulan pertama.</p>
           
@@ -880,7 +950,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
       <div class="faq">
         <details id="faq-1">
           <summary>Apa itu ADES?</summary>
-          <p>ADES adalah sistem pembuat landing page 1 halaman: brief jadi kontrak desain, lalu di-build dan dicek QA gate v2.7 sebelum diserahkan.</p>
+          <p>Sistem pembuat landing page 1 halaman: brief jadi kontrak desain, lalu di-build dan dicek QA gate v2.7 sebelum diserahkan.</p>
         </details>
         <details id="faq-2">
           <summary>Berapa harganya?</summary>
@@ -888,7 +958,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
         </details>
         <details id="faq-3">
           <summary>Bagaimana cara memesan?</summary>
-          <p>Chat WhatsApp ke +62 812-4602-7946. Ceritakan bisnismu, lalu brief jadi kontrak yang kamu setujui dulu.</p>
+          <p>Chat WhatsApp +62 812-4602-7946. Ceritakan bisnismu — brief jadi kontrak yang kamu setujui dulu.</p>
         </details>
         <details id="faq-4">
           <summary>Kapan bisa konsultasi?</summary>
@@ -896,11 +966,11 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
         </details>
         <details id="faq-5">
           <summary>Apakah ada garansi uang kembali?</summary>
-          <p>Tidak ada garansi uang kembali. Yang ada: konsultasi gratis, kontrak disetujui dulu, dan 2 revisi.</p>
+          <p>Tidak ada. Yang ada: konsultasi gratis, kontrak disetujui dulu, dan 2 revisi.</p>
         </details>
         <details id="faq-6">
           <summary>Apakah testimoni dan studi kasus di halaman ini nyata?</summary>
-          <p>Tidak. Keduanya contoh ilustrasi berlabel 'Contoh'. Bukti nyatanya: Roda Pagi yang live dan validator 467/467.</p>
+          <p>Tidak — keduanya contoh berlabel 'Contoh'. Bukti nyatanya: Roda Pagi yang live dan validator 467/467.</p>
         </details>
       </div>
       <p class="faq-cta"><a class="btn" href="https://wa.me/6281246027946" target="_blank" rel="noopener">Tanya lewat WhatsApp</a></p>
@@ -954,7 +1024,7 @@ nav.main a:hover{opacity:.75;text-decoration:underline}
       </div>
       </div>
       <div class="credits">
-        <p>Halaman ini dibangun dengan ADES (compiler + QA gate v2.7). Runtime, pola, dan QA: lihat baris Dibangun dengan di bawah. Roda Pagi adalah contoh internal, bukan klien berbayar.</p><p>Belum ada testimoni klien: ADES belum punya klien berbayar. Yang ada contoh internal Roda Pagi dan angka QA di atas. Gambar hero: tangkapan layar Roda Pagi, bukan foto stok.</p>
+        <p>Halaman ini dibangun dengan ADES. Roda Pagi contoh internal, bukan klien berbayar. Belum ada testimoni klien.</p>
         <p class="built-with">Dibangun dengan: GSAP (GreenSock Standard License (no-charge, proprietary)) — GSAP 3.12.5 lokal: 1 reveal galeri + hero load-in 550ms.; GSAP ScrollTrigger (GreenSock Standard License (no-charge, proprietary)) — ScrollTrigger 3.12.5 lokal: memicu 1 reveal galeri.; Lenis (MIT) — Lenis 1.1.18 lokal: smooth scroll, mati di touch + reduced motion.; Google Fonts (OFL-1.1 (per font family)) — Google Fonts: Space Grotesk + Inter (OFL-1.1), fallback system-ui.; Open Props (MIT) — Open Props: token fluid H1/H2 disalin ke kontrak.; PhotoSwipe (MIT) — PhotoSwipe 5.4.4 lokal: lightbox galeri Contoh Nyata.; Playwright (Apache-2.0) — Playwright: QA rendered (klik, overflow, screenshot).; web-vitals (Apache-2.0) — web-vitals: LCP/CLS/INP build nyata saat QA..</p>
       </div>
     </div>

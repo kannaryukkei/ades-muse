@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2.7,
-  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v10, Visual Contract v2.7 — Fase 15C: arah D1 (deal lightbox-gallery) + review D3–D6 + wiring 44 repo",
+  "project": "ADES — landing page ADES (Pilot 1 dogfooding) v12, Visual Contract v2.7 — Fase 17: identitas proof-first (brand stance) + showcase 3 situs live (Senja featured)",
   "brief": "Jasa pembuatan landing page, Online — seluruh Indonesia. Konsultasi 24 jam setiap hari via WhatsApp, tidak ada hari tutup. Services: Paket Starter — Landing page satu halaman Rp1.500.000. v8 (Fase 13): arah baru dari nol — hero menampilkan produk asli (tangkapan layar Roda Pagi yang live, bukan foto stok), identitas oranye sinyal, copy berani; testimoni + studi kasus adalah CONTOH FIKTIF berlabel atas izin user 12 Des 2026 (tidak pernah disajikan sebagai klien nyata); bukti nyata tetap Roda Pagi, angka QA build v5, dan harga final.",
-  "thesis": "Website yang menunjukkan produknya, bukan stok foto: hero-nya tangkapan layar Roda Pagi yang live, buktinya angka yang bisa dicek, dan suaranya testimoni + studi kasus contoh yang diberi label jelas — bukan janji.",
-  "feeling": "Berani, jujur, bisa dicek — hero oranye sinyal di atas tinta hangat, produk asli di depan, bukti angka tepat di bawah hero, lalu suara contoh yang diberi label.",
+  "thesis": "Website yang menunjukkan produknya, bukan stok foto: hero-nya tangkapan layar Roda Pagi yang live, buktinya angka yang bisa dicek, lalu 3 situs live yang bisa dibuka — Senja featured — dan suaranya testimoni + studi kasus contoh yang diberi label jelas — bukan janji.",
+  "feeling": "Berani, jujur, bisa dicek — hero oranye sinyal di atas tinta hangat, produk asli di depan, bukti angka tepat di bawah hero, lalu ruang bukti gelap berisi 3 situs live (Senja paling besar), lalu suara contoh yang diberi label.",
   "visitorJob": "Lihat produknya (Roda Pagi yang live), baca bukti + contohnya, lalu pesan paket starter.",
   "primaryAction": "Chat WhatsApp +62 812-4602-7946 untuk memesan paket starter — konsultasi 24 jam.",
   "mustNotDo": "Jangan pernah menampilkan Roda Pagi sebagai klien berbayar; jangan mengarang alamat, jam kerja, garansi uang kembali, atau klaim tier business; nomor WhatsApp di halaman ini adalah nomor yang diberikan user untuk dipublikasikan (+62 812-4602-7946). Testimoni + studi kasus fiktif BOLEH dipakai hanya sebagai CONTOH berlabel 'Contoh' yang terlihat di halaman (izin user 12 Des 2026) — jangan pernah menyajikannya sebagai klien/testimoni nyata, jangan hapus labelnya. Jangan memakai foto stok laptop sebagai hero; jangan memakai pin-scale hero atau wordmark monument — scroll tidak boleh ditahan.",
@@ -260,6 +260,20 @@
       }
     },
     {
+      "name": "Tiga Situs, Tiga Bentuk",
+      "purpose": "Bukti hidup: 3 situs yang dibangun dengan ADES dan bisa dibuka langsung — Senja featured (verdict owner 9/10), Arunika, Roda Pagi. Bukti dalam bentuk situs, bukan angka saja (S1, T7).",
+      "visualIdea": "Ruang bukti di field gelap: kartu Senja satu baris penuh (nama besar, fakta verdict 9/10, tautan live), Arunika + Roda Pagi setengah lebar di bawah — kartu teks + tautan, tanpa gambar (foto Senja/Arunika tidak ada di repo).",
+      "layoutPattern": "showcase",
+      "role": "showcase",
+      "gapPx": 160,
+      "head": {
+        "style": "statement",
+        "title": "3 situs, 3 bentuk.",
+        "sub": "Buka ketiganya, bukan mockup."
+      },
+      "contentKey": "showcase"
+    },
+    {
       "name": "Kenapa ADES",
       "purpose": "Empat alasan memilih ADES — klaim dijawab di copy-nya (S4). Tanpa stat berangka di sini: angka audit tinggal di Bukti Angka (satu rumah per fakta).",
       "visualIdea": "Empat baris ledger: klaim di kiri, penjelasan di kanan — bukan kartu, tanpa stat berangka.",
@@ -474,11 +488,11 @@
     "whatChanged": "Warm ink #1A1512 is the dominant field (paper is only a secondary band) with a signal-orange #F4600C accent — not the leaf green of v4–v7; display type is Space Grotesk + Inter — no system-ui anywhere, no serif anywhere; the hero is a READABLE two-line H1 (last line orange) over the Roda Pagi screenshot band — the real product, not a stock photo, not a 50/50 split, and not a monument wordmark (v3); Lenis smooth scroll is ON but the hero is NOT pinned (v3: pin-scale held the scroll); the section order follows the selling-sites learnings of Fase 11 (hero → proof strip → process → why → voices → cases → wall → price → 3D → gallery → FAQ → CTA); testimonials + case studies are labelled fictional examples, never presented as real clients."
   },
   "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. Risiko baru v8: hero tangkapan layar bisa terasa seperti galeri, bukan hero — mitigasi: H1 dua baris yang berani di atas band foto dengan panel ink; testimoni + studi kasus contoh bisa disalahbaca sebagai klien nyata — mitigasi: badge 'Contoh' di tiap kartu + catatan di tiap section + FAQ yang menjelaskan bahwa keduanya ilustrasi.",
-  "signatureElement": "Demo hidup Roda Pagi di-embed di hero (iframe, bisa di-scroll) di bawah H1 statement satu warna 'Jangan percaya kami. / Percaya angkanya.' + section sebagai ledger penuh lebar dengan field paper/ink bergantian + kepala numeral/statement/tanpa kepala + tanpa marquee/torus/wordmark/ \"Dibangun Dengan\"-section/timetable/card-grid.",
+  "signatureElement": "Demo hidup Roda Pagi di-embed di hero (iframe, bisa di-scroll) di bawah H1 statement satu warna 'Jangan percaya kami. / Percaya angkanya.' + ruang bukti gelap berisi showcase 3 situs live (Senja featured, satu baris penuh) + section sebagai ledger penuh lebar dengan field paper/ink bergantian + kepala numeral/statement/tanpa kepala + tanpa marquee/torus/wordmark/ \"Dibangun Dengan\"-section/timetable/card-grid.",
   "operatorApproval": {
-    "by": "Muse (operator) — Fase 14 rebuild (QA_MAP + COMPILER_REBUILD_SPEC + V9_DESIGN), izin eksekusi user 12 Des ~08:25",
+    "by": "Muse (operator) — Fase 17 (identitas proof-first + showcase 3 situs), izin eksekusi user 12 Des ~19:23 (clone work-merge)",
     "date": "2026-12-12",
-    "version": "2.7 (Pilot 1 v9: editorial-ledger — rebuild destruktif Fase 14)"
+    "version": "2.7 (Pilot 1 v12: brand stance + showcase — Senja featured)"
   },
   "motion": {
     "library": "gsap",
@@ -546,7 +560,7 @@
     }
   },
   "stance": {
-    "sourceTruth": "Satu-satunya bukti yang sah adalah situs yang sudah live dan lolos QA — Roda Pagi, dibangun ulang dari kontrak dan di-diff dengan HTML emas — ditambah angka QA build v5 yang sudah diukur.",
+    "sourceTruth": "Satu-satunya bukti yang sah adalah situs yang sudah live — Pangkas Senja, Arunika, Roda Pagi — ditambah angka QA build v5 yang sudah diukur.",
     "sourceTruthEvidence": "VERIFIED",
     "for": "Menunjukkan proses dan bukti yang bisa dicek: brief, kontrak, build, QA — lalu harga yang jelas.",
     "against": "Janji kosong, testimoni karangan yang disajikan sebagai nyata, angka tanpa sumber, dan daftar klien yang tidak ada. Contoh fiktif hanya boleh tampil dengan label 'Contoh' yang terlihat."
@@ -592,6 +606,14 @@
       "reason": "Satu paket tidak butuh papan kartu; ledger (baris isi + harga + risk reversal + proof menempel) menyajikan harga + bukti + langkah berikut dalam satu pandangan (R3, S2).",
       "cost": "Tidak ada kartu \"featured\" yang menonjolkan harga.",
       "mitigation": "Harga Rp1.500.000 adalah satu-satunya angka besar di ledger harga."
+    },
+    {
+      "decision": "Showcase 3 situs live setelah Bukti Angka (Senja featured satu baris penuh, Arunika + Roda Pagi setengah lebar) sebagai ruang bukti; kartu teks + tautan live, tanpa gambar — foto Senja/Arunika tidak ada di repo, dan tangkapan layar palsu adalah karangan.",
+      "rejectedAlternative": "Portofolio sebagai klaim teks ('dipercaya 100+ klien') atau mockup tangkapan layar buatan.",
+      "reasonClass": "original",
+      "reason": "Fase 17 (brand stance D4): bukti harus bisa dibuka, bukan diklaim. Senja paling ditekankan karena verdict owner 9/10 — situs ADES terkuat. Kata dipangkas di footer/FAQ/studi kasus/testimoni agar total tetap ≤900 (T12).",
+      "cost": "Satu section gelap lagi setelah Bukti Angka (paper) — field gelap bergeser satu fase untuk semua section sesudahnya; 6 majorDecisions (batas 3–5) memicu warning.",
+      "mitigation": "Pergeseran fase dicatat sebagai deviasi di docs/qa/brand-stance.md dan diverifikasi visual lewat screenshot 1440 + 390."
     }
   ],
   "precommitmentPredictions": [
@@ -600,6 +622,12 @@
       "claim": "A first-time visitor at 1440px can state the offer — jasa pembuatan landing page with 24-hour consultation — within 5 seconds of the hero, without scrolling. The statement H1 + live Roda Pagi demo carry the offer.",
       "viewport": "1440px desktop hero, first viewport",
       "passSignal": "Stranger 5-second test: the visitor names the business kind and the 24-hour consultation. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
+    },
+    {
+      "dimension": "perception",
+      "claim": "A first-time visitor who reaches the showcase can state that ADES built three different sites — Senja is the biggest — and can open each one, because the cards are live links, not mockups.",
+      "viewport": "1440px + 390px, showcase section",
+      "passSignal": "Stranger test: the visitor names Senja as the featured site and opens at least one live link. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
     },
     {
       "dimension": "responsive",
@@ -751,6 +779,10 @@
     {
       "pattern": "testimonial-rhythm-break",
       "source": "Fase 11: Linear, Stripe, Superhuman"
+    },
+    {
+      "pattern": "showcase-live-sites",
+      "source": "ADES (Fase 17: ruang bukti — 3 situs live, Senja featured; kartu teks + tautan, tanpa gambar karena foto Senja/Arunika tidak ada di repo)"
     },
     {
       "pattern": "photoswipe-lightbox-gallery",
