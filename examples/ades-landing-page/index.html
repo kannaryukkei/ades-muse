@@ -457,7 +457,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 }
 </style>
 </head>
-<body class="scaffold-monument">
+<body class="scaffold-proof-first">
 <a href="#utama" style="position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Lewati ke konten utama</a>
 <header class="site">
   <div class="strip">Dibangun dengan ADES — brief → kontrak → build → QA</div>
@@ -484,11 +484,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
     </figure>
     <div class="wrap">
       <p class="kicker">JASA PEMBUATAN LANDING PAGE — ONLINE</p>
-      <h1 id="hero-title" class="visually-hidden">
+      <h1 id="hero-title">
         <span class="line lead">Satu halaman.</span><br>
         <span class="line hl">Lolos QA.</span>
       </h1>
-      <p class="hero-wordmark" aria-hidden="true">ADES</p>
       <div class="hero-time" aria-label="24 jam · konsultasi via WhatsApp">
         <span class="big">24</span><span class="unit">jam · konsultasi via WhatsApp</span>
       </div>
@@ -500,11 +499,6 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
       </div>
     </div>
   </section>
-
-  <!-- MARQUEE HANDOFF: price + promise band under the hero -->
-  <div class="marquee" aria-label="Harga dan janji layanan">
-    <div class="marquee-track"><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span><span>Paket Starter · Rp1.500.000</span><span>2 revisi</span><span>7–14 hari kerja</span><span>Lolos QA gate v2.7</span><span>Konsultasi 24 jam</span></div>
-  </div>
 
   <!-- BUKTI ANGKA: proof strip -->
   <section class="proof-strip" id="bukti-angka" aria-labelledby="bukti-angka-title">
@@ -601,6 +595,28 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
             <p>Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-deploy. Bukti QA diserahkan bersama halamannya.</p>
           </li>
         </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYANAN & HARGA: service cards -->
+  <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
+        <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
+        <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
+      </div>
+      <hr class="divider" aria-hidden="true">
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Paket Starter — Landing page satu halaman</h3>
+          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja. Konsultasi gratis 24 jam; kontrak disetujui dulu, baru di-build.</p>
+          
+          <p class="price">Rp1.500.000</p>
+          
+          <a class="pick btn" href="https://wa.me/6281246027946" data-pick-service="Paket Starter — Landing page satu halaman">Pilih layanan ini</a>
+        </article>
       </div>
     </div>
   </section>
@@ -711,28 +727,6 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
           <p class="ref-component">QA rendered — klik, overflow, screenshot</p>
           <p class="ref-state">QA saja</p>
           <a href="https://github.com/microsoft/playwright" target="_blank" rel="noopener">https://github.com/microsoft/playwright</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- LAYANAN & HARGA: service cards -->
-  <section class="services-cards" id="layanan-harga" aria-labelledby="layanan-harga-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker kicker-dark">LAYANAN &amp; HARGA</p>
-        <h2 id="layanan-harga-title">Harga jelas sebelum mulai.</h2>
-        <p>1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.</p>
-      </div>
-      <hr class="divider" aria-hidden="true">
-      <div class="cards">
-        <article class="card reveal">
-          <h3>Paket Starter — Landing page satu halaman</h3>
-          <p>Satu landing page statis untuk satu bisnis, satu audiens, satu tujuan konversi — brief → kontrak → ades build → lolos QA gate v2.7 → deploy ke GitHub Pages. Termasuk 2 putaran revisi, selesai 7–14 hari kerja. Konsultasi gratis 24 jam; kontrak disetujui dulu, baru di-build.</p>
-          
-          <p class="price">Rp1.500.000</p>
-          
-          <a class="pick btn" href="https://wa.me/6281246027946" data-pick-service="Paket Starter — Landing page satu halaman">Pilih layanan ini</a>
         </article>
       </div>
     </div>
@@ -1032,40 +1026,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   });
 })();
 </script>
-<script>
-(function () {
-  "use strict";
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wm = document.querySelector(".hero-wordmark");
-  if (wm && !reduced) {
-    // Fase 12 fix: the pin branch used to be EMITTED for every wordmark
-    // hero and ran whenever the viewport was desktop-wide, even when the
-    // contract declared NO pin motion pattern (hasPin false only removed
-    // the gsap guard, not the pin itself) — so a wordmark hero silently
-    // pinned + grew a ~60%-of-hero pin-spacer that no motion budget
-    // counted (Pilot 1 v7 pre-fix: proof strip pushed from y≈839 to
-    // y≈1338). The pin code is now emitted ONLY when the contract
-    // declares a pin motion pattern, exactly as this function's comment
-    // always said; without it only the vanilla scroll listener ships,
-    // scaling + fading the wordmark with no pin and no spacer. Senja
-    // declares pinned-hero-chapter, so its pin is unchanged.
-      var hero = wm.closest(".hero");
-      var ticking = false;
-      var update = function () {
-        ticking = false;
-        var r = hero.getBoundingClientRect();
-        var progress = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
-        wm.style.transform = "scale(" + (1 - 0.7 * progress).toFixed(3) + ")";
-        wm.style.opacity = String(1 - 0.4 * progress);
-      };
-      var onScroll = function () {
-        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      update();
-  }
-})();
-</script>
+
 <script>
 (function () {
   "use strict";
