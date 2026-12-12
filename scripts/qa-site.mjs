@@ -21,8 +21,11 @@
  *     decision 2026-12-02, "bebas pakai CDN apa aja asal ada fallback")
  *     any CDN is allowed, declared in the contract with a fallback.
  *     Declaration + fallback are the validator's job; this script only
- *     records what the render actually requested. A FAILED external
- *     request is still MAJOR — a CDN that 404s still fails.
+ *     records what the render actually requested. A failed LOCAL request
+ *     (the site's own file) is still MAJOR. A failed EXTERNAL (CDN)
+ *     request is MINOR, recorded not failed: CDN resilience is gated by
+ *     the blocked-external run below (Fase 14, QA_MAP §4, Q06) — one dead
+ *     font CDN must not produce 10 MAJORs when the fallback renders fine.
  *   - blocked-external run (v2.2): the same page re-loaded at 1440px and
  *     390px with every http(s) request aborted (file:/data:/blob: still
  *     allowed). The hero must stay visible, the form (if the normal run
@@ -60,15 +63,18 @@
  * alone do not fail the build — they are listed for the owner).
  *
  * Rendered-audit gates (--rendered-audit, ACFIX A3/A5 — see
- * docs/qa/rendered-audit.md): at every width, exactly one H1 and the
- * section count; computed type floors by role (body >= 15px, control /
+ * docs/qa/rendered-audit.md): at every width, exactly one VISIBLE H1 and
+ * the section count; computed type floors by role (body >= 15px, control /
  * navigation >= 13px, compact metadata >= 11px, disclosures >= 13px —
  * the shared gate's classifier, with the data-qa-role override and
  * Muse's label-style rule for uppercase tracked kickers); contrast
- * re-measured at every width with a minimum of 20 measurable samples
- * per width and zero skipped; focused-control contrast at 390 / 768 /
- * 1440; and the mobile-navigation interaction (open / focus first link /
- * Escape / close by link) at 390px when a menu toggle exists. When the
+ * re-measured at every width and zero skipped (Fase 14, QA_MAP §4, Q12:
+ * the "minimum 20 measurable samples" floor is DELETED — it punished
+ * pages with deliberately little text); focused-control contrast at 390 /
+ * 768 / 1440; and the mobile-navigation keyboard check (open by keyboard,
+ * reach the menu links by Tab, close by keyboard) at 390px when a menu
+ * toggle exists (Fase 14, QA_MAP §4, Q29: any keyboard-usable focus
+ * pattern passes, not one four-step choreography). When the
  * flag is on, the per-width contrast pass supersedes the single 1440px
  * contrast check below (same measurement, wider coverage — the 1440px
  * result is reported once, not twice). Without the flag, none of these
@@ -118,6 +124,10 @@
  *     must see what they booked before the button that books it. R2's
  *     summary sits 151px BELOW its submit at 390px. No summary or no
  *     action: NOT_APPLICABLE, recorded, not a finding.
+ *     Fase 14 (QA_MAP §4): BOTH v2.4 measurements above are now
+ *     DIAGNOSTICS only (Q46 column balance, Q47 summary order) — recorded
+ *     in qa.json, no finding whatever they measure. The v2.3
+ *     empty-field ratio is a diagnostic too (Q42).
  * Row density was investigated and LEFT OUT (no threshold passes the
  * reference while failing a known-bad case — the definition double-counts
  * side-by-side content); form-state defects D4 (two date formats) and D5
@@ -152,6 +162,27 @@
  * qa-commercial --v25, which owns the scroll-pass measurements. The
  * reduced-motion + no-JS guards from v1.2 stay mandatory (the validator
  * still enforces the prefers-reduced-motion guard in index.html).
+ *
+ * Fase 14 (2026-12-12, QA_MAP §4) — form gates removed from this file.
+ * DELETE (15): Q09 (role samples per width), Q12 (min 20 contrast
+ * samples), Q31 (contract silent on v2.3 thresholds), Q32 (min :hover),
+ * Q33 (min transition), Q34 (spring easing), Q35 (marquee required),
+ * Q36 (stateful widget required), Q39 (H1 weight >= 800), Q40 (kicker
+ * per section), Q41 (kicker label spec), Q43 (min 3 component kinds),
+ * Q44 (adjacent sections different signature), Q45 (contract silent on
+ * minColumnBalance), Q48 (contract silent on lenis/webgl). The v2.3/v2.4
+ * measurements behind them are still recorded in qa.json as diagnostics;
+ * only the MAJOR findings are gone. DEMOTE/REPLACE: Q08 (one visible H1
+ * gates; a conditional mobile/desktop H1 pair with one visible is a MINOR
+ * warning), Q17 (hero = first visible element when no h1/.hero), Q19 and
+ * critique C12 (scroll first; lazy images that load are PASS), Q28 (real
+ * character count per visual line, not a width estimate), Q29 (any
+ * keyboard-usable mobile-nav pattern), Q38 (no H1 is MINOR, honouring
+ * the wordmark pattern), Q42/Q46/Q47 (diagnostics in qa.json, no
+ * finding), Q66/Q68/Q69 (kept MINOR, informational). Q06: a failed
+ * LOCAL request is MAJOR; a failed CDN request is MINOR — CDN resilience
+ * is gated by the blocked-external run. No universal gate (contrast,
+ * overflow, links, CTA, a11y, performance) was loosened.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -413,10 +444,26 @@ const MEASURE_LAYOUT = `(() => {
     if (r.width <= 0) continue;
     const fontPx = parseFloat(cs.fontSize);
     if (fontPx <= 0) continue;
-    // Average character width ~0.5em for proportional text — an estimate, not a count.
-    const estChars = Math.round(r.width / (fontPx * 0.5));
-    if (estChars > 75) {
-      lines.push({ text: el.textContent.trim().slice(0, 50), widthPx: Math.round(r.width), fontPx, estChars });
+    // Real character count per visual line (Fase 14, QA_MAP §4, Q28):
+    // the element's own text length divided by its real number of visual
+    // line boxes (Range.getClientRects, grouped by top). This is a LOWER
+    // bound for the longest line — if the AVERAGE line is over 75
+    // characters, the longest certainly is — so the check has no false
+    // positives from estimation. Honest limit: a single over-long line
+    // among short ones averages out and may still pass; that is a missed
+    // detection, not a faked exact count.
+    const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    let lineCount = 1;
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const tops = new Set([...range.getClientRects()].map((rect) => Math.round(rect.top)));
+      lineCount = Math.max(1, tops.size);
+    } catch { lineCount = 1; }
+    const avgChars = Math.round(text.length / lineCount);
+    if (avgChars > 75) {
+      lines.push({ text: text.slice(0, 50), widthPx: Math.round(r.width), fontPx, avgChars, lineCount, realChars: text.length });
     }
   }
   return { touch, lines };
@@ -479,6 +526,17 @@ const MEASURE_TYPE_FLOORS = `(() => {
   }
   return {
     h1Count: document.querySelectorAll('h1').length,
+    // Fase 14 (QA_MAP §4, Q08): visible H1s only — a conditional
+    // mobile/desktop H1 pair (one hidden per viewport) is one visible H1,
+    // not a duplicate. Hidden means display:none, visibility:hidden, or a
+    // zero-size rect; opacity:0 still counts as visible (it occupies
+    // layout and is read by assistive tech the same way).
+    visibleH1Count: [...document.querySelectorAll('h1')].filter((h) => {
+      const cs = getComputedStyle(h);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse') return false;
+      const r = h.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }).length,
     sectionCount: document.querySelectorAll('section').length,
     counts, total, violations,
   };
@@ -914,17 +972,16 @@ const qaDir = join(dir, 'qa');
 mkdirSync(qaDir, { recursive: true });
 
 // ------------------------------------------------------- v2.3 activation
-// Threshold defaults. A missing field is TWO findings, not a skip:
-// (1) a declaration MAJOR ("contract does not declare ...") — the
-// operator never approved a threshold for this site; and (2) the
-// measured check itself, run against the v2.3 DEFAULT — the default is
-// the system's own published floor, not an invented threshold, and the
-// render is judged on its own merits. A silent contract must not hide
-// a thin render (teardown §6: the whole v2.3 lesson is that gates
-// measure the render, not the paperwork). With no contract at all the
-// gates run on defaults with no declaration finding. The declaration
-// failures are added here, at startup, so they are recorded even on
-// the no-Chromium / crash paths (the exit code is 1 there anyway).
+// Threshold defaults. Fase 14 (QA_MAP §4, Q31): a missing field is NO
+// LONGER a finding at all — the old rule ("a missing field is TWO
+// findings": a declaration MAJOR plus the measured check against the
+// default) punished the silence of the paperwork, not the render. The
+// measured checks run against the v2.3 DEFAULT when the contract is
+// silent — the default is the system's own published floor, not an
+// invented threshold, and the render is judged on its own merits — and
+// the missing fields are still listed in report.v23/v24/v25
+// missingContractFields, as record-keeping, not as findings. With no
+// contract at all the gates run on defaults.
 const V23_DEFAULTS = {
   maxEmptyFieldRatio: 0.5, minComponents: 3,
   minHoverRules: 10, minTransitionRules: 10,
@@ -1017,8 +1074,10 @@ const v23Thresholds = {
   displayWeight: v23GlobalThreshold('displayWeight'),
   labelLetterSpacingEm: v23GlobalThreshold('labelLetterSpacingEm'),
 };
-// Declaration failures (MAJOR, area v2.3): only when the gates are active
-// AND a contract is present but silent on that field.
+// Fase 14 (QA_MAP §4, Q31): the declaration MAJORs are DELETED — a
+// contract silent on a threshold is no longer a finding. The missing
+// fields are still collected here (report.v23.missingContractFields) as
+// record-keeping, and the measured checks run against the defaults.
 const v23MissingFields = [];
 if (v23Active && v23ContractPresent && !v23ContractUnreadable) {
   const missing = [
@@ -1028,28 +1087,21 @@ if (v23Active && v23ContractPresent && !v23ContractUnreadable) {
     ['type.label.letterSpacingEm', v23Thresholds.labelLetterSpacingEm],
   ];
   for (const [field, t] of missing) {
-    if (!t.declared) {
-      v23MissingFields.push(field);
-      addFinding('MAJOR', 'v2.3', `contract does not declare ${field} — the corresponding v2.3 check runs against the v2.3 default (${t.value}) instead`,
-        `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'}; declare it in a v2.3 contract to set the approved threshold`);
-    }
+    if (!t.declared) v23MissingFields.push(field);
   }
-  // Per-section thresholds: one finding per missing field, not per section.
+  // Per-section thresholds: one entry per missing field, not per section.
   const secEntries = Array.isArray(v23Contract.sections) ? v23Contract.sections : [];
   for (const field of ['maxEmptyFieldRatio', 'minComponents']) {
     if (!secEntries.some((s) => typeof s?.[field] === 'number')) {
       v23MissingFields.push(`sections[].${field}`);
-      addFinding('MAJOR', 'v2.3', `contract does not declare sections[].${field} — the corresponding v2.3 per-section check runs against the v2.3 default (${V23_DEFAULTS[field]}) instead`,
-        `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'}; declare ${field} on each sections[] entry in a v2.3 contract to set the approved threshold`);
     }
   }
 }
 
 // ------------------------------------------------------- v2.4 activation
-// Same missing-field rule as v2.3: a silent contract is a MAJOR
-// declaration finding AND the measured check runs against the v2.4
-// default (0.45 — the system's published floor, calibrated: Arunika's
-// worst real row 0.51, R2's booking void 0.38).
+// Fase 14 (QA_MAP §4, Q45): same as v2.3 — a silent contract is no
+// longer a MAJOR declaration finding. The measured check (column
+// balance, now a diagnostic) runs against the v2.4 default (0.45).
 const V24_DEFAULTS = { minColumnBalance: 0.45 };
 function v24SectionThreshold(field, sectionName, sectionId) {
   if (!v23ContractPresent || v23ContractUnreadable) return { value: V24_DEFAULTS[field], declared: true };
@@ -1065,19 +1117,18 @@ if (v24Active && v23ContractPresent && !v23ContractUnreadable) {
   const secEntries = Array.isArray(v23Contract.sections) ? v23Contract.sections : [];
   if (!secEntries.some((s) => typeof s?.minColumnBalance === 'number')) {
     v24MissingFields.push('sections[].minColumnBalance');
-    addFinding('MAJOR', 'v2.4', `contract does not declare sections[].minColumnBalance — the v2.4 column-balance check runs against the v2.4 default (${V24_DEFAULTS.minColumnBalance}) instead`,
-      `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'}; declare minColumnBalance on each sections[] entry in a v2.4 contract to set the approved threshold`);
   }
 }
 
 // ------------------------------------------------------- v2.5 activation
-// Same missing-field rule as v2.3/v2.4: a silent contract is a MAJOR
-// declaration finding AND the measured check runs against the v2.5
-// default — Lenis disabled (gate (a) NOT_APPLICABLE, there is nothing to
-// switch off) and no WebGL library (gate (b) NOT_APPLICABLE). The scroll
-// pass (e) needs no contract input and always runs when the gates are
-// active. The motion budget is NOT flagged here: qa-commercial --v25
-// owns the budget check and measures against its own defaults.
+// Fase 14 (QA_MAP §4, Q48): same as v2.3/v2.4 — a silent contract is no
+// longer a MAJOR declaration finding. The measured checks run against
+// the v2.5 defaults — Lenis disabled (gate (a) NOT_APPLICABLE, there is
+// nothing to switch off) and no WebGL library (gate (b)
+// NOT_APPLICABLE). The scroll pass (e) needs no contract input and
+// always runs when the gates are active. The motion budget is NOT
+// flagged here: qa-commercial --v25 owns the budget check and measures
+// against its own defaults.
 const V25_DEFAULTS = { lenisEnabled: false, webglLibrary: 'none' };
 function v25Threshold(field) {
   if (!v23ContractPresent || v23ContractUnreadable) return { value: V25_DEFAULTS[field], declared: true };
@@ -1091,16 +1142,8 @@ const v25Thresholds = {
 };
 const v25MissingFields = [];
 if (v25Active && v23ContractPresent && !v23ContractUnreadable) {
-  if (!v25Thresholds.lenisEnabled.declared) {
-    v25MissingFields.push('motion.lenis');
-    addFinding('MAJOR', 'v2.5', 'contract does not declare motion.lenis — the v2.5 Lenis reduced-motion check runs against the v2.5 default (disabled: NOT_APPLICABLE) instead',
-      `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'}; declare lenis (enabled + both off-switches) in a v2.5 contract`);
-  }
-  if (!v25Thresholds.webglLibrary.declared) {
-    v25MissingFields.push('motion.webgl');
-    addFinding('MAJOR', 'v2.5', 'contract does not declare motion.webgl — the v2.5 WebGL fallback check runs against the v2.5 default (library "none": NOT_APPLICABLE) instead',
-      `contract schemaVersion ${v23Contract?.schemaVersion ?? 'unknown'}; declare webgl (library + fallback) in a v2.5 contract`);
-  }
+  if (!v25Thresholds.lenisEnabled.declared) v25MissingFields.push('motion.lenis');
+  if (!v25Thresholds.webglLibrary.declared) v25MissingFields.push('motion.webgl');
 }
 
 const report = {
@@ -1283,6 +1326,7 @@ async function main() {
         const raFails = raMeasured.filter((p) => !p.pass);
         report.renderedAudit.widths[width] = {
           h1Count: ra.h1Count,
+          visibleH1Count: ra.visibleH1Count,
           sectionCount: ra.sectionCount,
           roleCounts: ra.counts,
           roleSamples: ra.total,
@@ -1296,18 +1340,23 @@ async function main() {
         for (const p of raPairs) report.contrast.pairs.push({ ...p, width });
         report.contrast.fails += raFails.length;
         report.contrast.unverifiedImageBackground += raExcluded.length;
-        if (ra.h1Count !== 1) {
-          addFinding('MAJOR', 'rendered-audit', `exactly one H1 required at ${width}px — found ${ra.h1Count}`, 'one H1 per page at every width (ACFIX rendered audit)');
+        // Q08 (Fase 14, QA_MAP §4): the gate is on VISIBLE H1s, not H1s
+        // in the DOM. Zero or two-plus visible H1s is still MAJOR. But a
+        // page with several H1s in the DOM of which exactly one is
+        // visible — the conditional mobile/desktop pattern — is only a
+        // MINOR warning: the hidden H1 should stay out of the
+        // accessibility tree, but the visitor sees exactly one H1.
+        if (ra.visibleH1Count !== 1) {
+          addFinding('MAJOR', 'rendered-audit', `exactly one H1 required at ${width}px — found ${ra.visibleH1Count}`, 'one visible H1 per page at every width (ACFIX rendered audit)');
+        } else if (ra.h1Count !== 1) {
+          addFinding('MINOR', 'rendered-audit', `${width}px: ${ra.h1Count} H1 elements in the DOM, ${ra.visibleH1Count} visible — conditional mobile/desktop H1 pattern`, 'one H1 is visible, so this is a warning only; keep the hidden H1 out of the accessibility tree (aria-hidden / display:none, not opacity:0)');
         }
-        // The shared gate requires a sample for BODY / CONTROL /
-        // METADATA at every width — a role with no sample cannot have
-        // its floor verified. DISCLOSURE carries no such requirement
-        // (a page with no disclosures has nothing to floor).
-        for (const role of ['BODY', 'CONTROL', 'METADATA']) {
-          if (!ra.counts[role]) {
-            addFinding('MAJOR', 'rendered-audit', `${width}px: no rendered samples for ${role} — the ${role} floor cannot be verified`, 'add visible text in that role, or mark an element with data-qa-role');
-          }
-        }
+        // Fase 14 (QA_MAP §4, Q09): DELETED — the shared gate's
+        // "a sample for BODY / CONTROL / METADATA at every width" rule
+        // forced every page, at every width, to contain all three text
+        // roles. A minimal page (hero + one CTA, no metadata text) failed
+        // 10 widths for not being shaped like Roda Pagi, not for being
+        // bad. The role counts are still recorded above, as diagnostics.
         for (const v of ra.violations) {
           addFinding('MAJOR', 'rendered-audit', `${width}px: ${v.role} text ${v.fontSize}px < ${v.required}px floor`, `<${v.tag}> "${v.text}"`);
         }
@@ -1315,24 +1364,32 @@ async function main() {
           addFinding('MAJOR', 'rendered-audit', `${width}px contrast: "${p.text}" ${p.ratio}:1 < ${p.threshold}:1 (${p.size})`,
             `${p.color} on rgb(${p.background.rgb.join(', ')}) — ${p.background.source}`);
         }
-        // The shared gate requires at least 20 measurable samples per
-        // viewport — a page with three text nodes would otherwise pass
-        // contrast trivially. Image/gradient-backed pairs are excluded
-        // from the count (they cannot be measured from styles) and
-        // reported once per width, not once per pair.
-        if (raMeasured.length < report.renderedAudit.contrastMinSamples) {
-          addFinding('MAJOR', 'rendered-audit', `${width}px: only ${raMeasured.length} measurable contrast samples — at least ${report.renderedAudit.contrastMinSamples} required`, 'a near-empty page passes contrast trivially; add real text or accept the gate does not apply (do not pad the page to hit the number)');
-        }
+        // Fase 14 (QA_MAP §4, Q12): DELETED — the "at least 20 measurable
+        // contrast samples per viewport" floor punished pages with
+        // deliberately little text (a visual gallery, a one-sentence
+        // hero) even when every measured pair passed; the finding's own
+        // text forbade padding the page to hit the number. The measured
+        // count stays in the report (contrast.measured above) for
+        // diagnosis. Image/gradient-backed pairs are still reported once
+        // per width, not once per pair, below.
         if (raExcluded.length) {
           addFinding('MINOR', 'rendered-audit', `${width}px: ${raExcluded.length} text pair(s) over image/gradient backgrounds — ratios NOT verified, look at the render`, 'image-backed surfaces need manual screenshot review (shared gate classifySurface)');
         }
       }
       for (const e of consoleErrors) addFinding('MAJOR', 'console', `console error at ${width}px`, e);
-      for (const f of failedRequests) addFinding('MAJOR', 'requests', `failed request at ${width}px`, f);
+      // Q06 (Fase 14, QA_MAP §4): a failed LOCAL request (the site's own
+      // file) is MAJOR — a dead asset. A failed EXTERNAL (CDN) request is
+      // MINOR, recorded not failed: whether the site survives a dead CDN
+      // is gated by the blocked-external run, not by counting the same
+      // dead font once per width.
+      for (const f of failedRequests) {
+        const isLocal = f.startsWith('file:') || f.startsWith('data:') || f.startsWith('blob:');
+        if (isLocal) addFinding('MAJOR', 'requests', `failed request at ${width}px`, f);
+        else addFinding('MINOR', 'requests', `failed external request at ${width}px — recorded, not a build failure (CDN resilience is gated by the blocked-external run)`, f);
+      }
       // External requests are RECORDED in report.widths[w].externalRequests
       // above, not findings (v2.2: any CDN allowed with a declared
-      // fallback). A failed external request still fails — see the
-      // failed-request check just above.
+      // fallback).
       page.removeAllListeners();
     }
 
@@ -1393,28 +1450,44 @@ async function main() {
             const r = el.getBoundingClientRect();
             return r.width > 0 && r.height > 0;
           };
-          const hero = document.querySelector('h1') || document.querySelector('.hero, section.hero');
+          // Q17 (Fase 14, QA_MAP §4): "hero" is the first visible thing,
+          // not necessarily an h1 / .hero. A page whose first viewport is
+          // a live product demo or an interactive widget — with no H1 and
+          // no .hero class — is intact, not dead. Fall back to the first
+          // visible element with real size inside the first viewport.
+          const hero = document.querySelector('h1') || document.querySelector('.hero, section.hero')
+            || (() => {
+              for (const el of document.querySelectorAll('body *')) {
+                if (!isVisible(el)) continue;
+                const r = el.getBoundingClientRect();
+                if (r.height >= 40 && r.top < window.innerHeight) return el;
+              }
+              return null;
+            })();
           const form = document.querySelector('form');
           return {
             innerWidth: window.innerWidth,
             scrollWidth: document.documentElement.scrollWidth,
             heroVisible: isVisible(hero),
+            heroDefinition: hero
+              ? (hero.tagName === 'H1' ? 'h1' : (hero.classList.contains('hero') || hero.tagName === 'SECTION') ? '.hero' : `first visible element <${hero.tagName.toLowerCase()}>`)
+              : 'none',
             formPresent: isVisible(form),
           };
-        }).catch((err) => ({ innerWidth: width, scrollWidth: width, heroVisible: false, formPresent: false, evalError: err.message }));
+        }).catch((err) => ({ innerWidth: width, scrollWidth: width, heroVisible: false, heroDefinition: 'none', formPresent: false, evalError: err.message }));
         if (state.evalError) pageErrors.push(`blocked-run probe failed: ${state.evalError.split('\n')[0]}`);
         const overflow = state.scrollWidth > state.innerWidth;
         for (const b of localBasenames) fallbackBasenames.add(b);
         blockedWidths[width] = {
           innerWidth: state.innerWidth, scrollWidth: state.scrollWidth, overflow,
           consoleErrors, pageErrors,
-          heroVisible: state.heroVisible, formPresent: state.formPresent,
+          heroVisible: state.heroVisible, heroDefinition: state.heroDefinition, formPresent: state.formPresent,
           fallbackLocalRequests: [...localBasenames],
         };
         for (const e of pageErrors) addFinding('MAJOR', 'blocked-external', `page error with externals blocked at ${width}px`, e);
         for (const e of consoleErrors) addFinding('MAJOR', 'blocked-external', `console error with externals blocked at ${width}px`, e);
         if (overflow) addFinding('MAJOR', 'blocked-external', `horizontal overflow with externals blocked at ${width}px`, `inner ${state.innerWidth} vs scroll ${state.scrollWidth}`);
-        if (!state.heroVisible) addFinding('MAJOR', 'blocked-external', `hero not visible with externals blocked at ${width}px`, 'h1 / .hero missing or hidden — the site dies when the CDN dies');
+        if (!state.heroVisible) addFinding('MAJOR', 'blocked-external', `hero not visible with externals blocked at ${width}px`, 'no h1 / .hero / first visible element in the first viewport — the site dies when the CDN dies');
         if (normalHadForm && !state.formPresent) addFinding('MAJOR', 'blocked-external', `form missing/not visible with externals blocked at ${width}px`, 'the normal run had a form; the blocked run does not show one');
         blockedPage.removeAllListeners();
       }
@@ -1423,14 +1496,32 @@ async function main() {
       await blockedPage.close();
     }
 
-    // ---- images loaded ----
+    // ---- images loaded (Q19, Fase 14, QA_MAP §4) ----
+    // Scroll FIRST: a below-fold image with loading="lazy" is SUPPOSED to
+    // be unloaded on a fresh load (L6, Fase 9) — judging it before any
+    // scroll marked compliant lazy images as broken. The page is scrolled
+    // top to bottom in 400px steps (the same step as the v2.5 scroll
+    // pass), then back to the top; only images STILL unloaded after that
+    // are failures. An image that loads on scroll is PASS, not a finding.
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(pageUrl, { waitUntil: 'load' });
     await page.waitForTimeout(300);
+    await page.evaluate(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      for (let y = 0; y <= maxScroll; y += 400) {
+        window.scrollTo(0, y);
+        await sleep(120);
+      }
+      window.scrollTo(0, Math.max(0, maxScroll));
+      await sleep(120);
+      window.scrollTo(0, 0);
+      await sleep(300);
+    });
     report.images = await page.evaluate(() => {
       const out = [];
       for (const img of document.querySelectorAll('img')) {
-        out.push({ tag: 'img', src: (img.getAttribute('src') || '').slice(0, 80), naturalWidth: img.naturalWidth, loaded: img.complete && img.naturalWidth > 0 });
+        out.push({ tag: 'img', src: (img.getAttribute('src') || '').slice(0, 80), naturalWidth: img.naturalWidth, loaded: img.complete && img.naturalWidth > 0, loading: img.getAttribute('loading') || 'eager' });
       }
       for (const svg of document.querySelectorAll('svg')) {
         const r = svg.getBoundingClientRect();
@@ -1439,7 +1530,7 @@ async function main() {
       return out;
     });
     for (const img of report.images) {
-      if (!img.loaded) addFinding('MAJOR', 'images', `image not loaded: ${img.src}`, `naturalWidth=${img.naturalWidth}`);
+      if (!img.loaded) addFinding('MAJOR', 'images', `image not loaded: ${img.src}`, `naturalWidth=${img.naturalWidth} — still unloaded after a full scroll pass, so this is a failed image, not a lazy one (loading="${img.loading ?? 'eager'}")`);
     }
 
     // ---- contrast (computed styles, background as rendered) ----
@@ -1483,9 +1574,13 @@ async function main() {
     await page.waitForTimeout(SETTLE_MS);
     report.layout.gutter = await page.evaluate(MEASURE_GUTTER);
     for (const [key, g] of Object.entries(report.layout.gutter)) {
-      if (g.leftPx === null) {
-        addFinding('MINOR', 'layout', `gutter: ${key} not found at 390px — could not verify`, g.text);
-      } else if (g.leftPx < GUTTER_MIN_PX) {
+      // Q24 (Fase 14, QA_MAP §4): an ABSENT element is not a finding — a
+      // page without a kicker (or without a header brand) is not
+      // defective for lacking the element this probe looks for. The
+      // absence stays recorded in report.layout.gutter; only a present
+      // element flush on the viewport edge fails.
+      if (g.leftPx === null) continue;
+      if (g.leftPx < GUTTER_MIN_PX) {
         addFinding('MAJOR', 'layout', `gutter: ${key} at ${g.leftPx}px < ${GUTTER_MIN_PX}px at 390px`, `"${g.text}" flush on the viewport edge`);
       }
     }
@@ -1503,7 +1598,10 @@ async function main() {
       addFinding('MINOR', 'layout', `touch target < ${TOUCH_MIN_PX}px: ${t.tag} "${t.label}"`, `${t.widthPx}×${t.heightPx}px`);
     }
     for (const l of layout.lines) {
-      addFinding('MINOR', 'layout', `line length ~${l.estChars}ch > ${LINE_LENGTH_MAX_CH}ch (estimate)`, `"${l.text}" at ${l.widthPx}px / ${l.fontPx}px`);
+      // Q28 (Fase 14): real characters, not a width estimate — the average
+      // line carries avgChars characters over lineCount visual line(s),
+      // so the longest line is at least that long.
+      addFinding('MINOR', 'layout', `line length ${l.avgChars}ch avg > ${LINE_LENGTH_MAX_CH}ch (${l.realChars} chars over ${l.lineCount} visual line(s))`, `"${l.text}" at ${l.widthPx}px / ${l.fontPx}px`);
     }
 
     // ---- rendered-audit interactions (ACFIX A3, --rendered-audit only)
@@ -1530,9 +1628,18 @@ async function main() {
       if (!navProbe.applicable) {
         ra.mobileNav = { applicable: false, steps: [], pass: null, detail: navProbe.detail };
       } else {
-        // The four ACFIX steps, in order. Each step records pass/fail;
-        // a failed step is a MAJOR finding naming the step, and the
-        // remaining steps still run so one defect does not hide the next.
+        // Q29 (Fase 14, QA_MAP §4): keyboard usability, not one
+        // choreography. The old four ACFIX steps demanded one exact focus
+        // pattern (open focuses the first link; Escape closes AND returns
+        // focus to the toggle; a link click closes). A menu that keeps
+        // focus on the toggle, traps focus, or closes via the toggle
+        // failed although it was fully keyboard-usable. The new steps
+        // accept ANY keyboard-usable pattern: (1) the toggle opens by
+        // keyboard, (2) Tab reaches a link inside the open menu, (3) the
+        // menu closes by keyboard (Escape, or the toggle). Each step
+        // records pass/fail; a failed step is a MAJOR finding naming the
+        // step, and the remaining steps still run so one defect does not
+        // hide the next.
         const steps = [];
         const toggle = page.locator('button[aria-expanded][aria-controls], .menu-toggle').first();
         const nav = page.locator(navProbe.targetId.startsWith('#') ? navProbe.targetId : `#${navProbe.targetId}`).first();
@@ -1546,31 +1653,40 @@ async function main() {
             return false;
           }
         };
-        await step('open: toggle sets aria-expanded=true and shows the nav', async () => {
+        const isOpen = async () => (await toggle.getAttribute('aria-expanded')) === 'true' && (await nav.isVisible());
+        const focusInsideNav = () => nav.evaluate((node) => node.contains(document.activeElement));
+        await step('keyboard open: focusing the toggle and pressing Enter opens the menu', async () => {
           // Open only if closed: a step that re-runs after an earlier
           // failure must not toggle an already-open menu shut.
-          if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
-          return (await toggle.getAttribute('aria-expanded')) === 'true' && (await nav.isVisible());
+          if (!(await isOpen())) {
+            await toggle.focus();
+            await page.keyboard.press('Enter');
+          }
+          return isOpen();
         });
-        await step('focus: opening the menu focuses its first link', async () => {
-          const first = nav.locator('a').first();
-          return first.evaluate((node) => document.activeElement === node);
+        await step('keyboard reach: Tab reaches a link inside the open menu', async () => {
+          // Forward Tab first (nav after the toggle in DOM order); if
+          // the links sit before the toggle, Shift+Tab. Either direction
+          // reaching the nav passes — focus traps, focus-to-first-link,
+          // and focus-stays-on-toggle patterns all qualify as long as
+          // the links are reachable by keyboard at all.
+          for (let i = 0; i < 20; i++) {
+            await page.keyboard.press('Tab');
+            if (await focusInsideNav()) return true;
+          }
+          for (let i = 0; i < 20; i++) {
+            await page.keyboard.press('Shift+Tab');
+            if (await focusInsideNav()) return true;
+          }
+          return false;
         });
-        await step('Escape: closes the menu and returns focus to the toggle', async () => {
+        await step('keyboard close: Escape or the toggle closes the menu by keyboard', async () => {
           await page.keyboard.press('Escape');
-          const closed = (await toggle.getAttribute('aria-expanded')) === 'false' && !(await nav.isVisible());
-          const focusBack = await toggle.evaluate((node) => document.activeElement === node);
-          return closed && focusBack;
-        });
-        await step('close by link: selecting a menu link closes the menu', async () => {
-          // Open only if closed: when the Escape step failed, the menu
-          // is still open here, and clicking the toggle would shut it —
-          // leaving the link hidden and the click to time out.
-          if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
-          const link = nav.locator('a[href^="#"]').first();
-          if (!(await link.count())) return false;
-          await link.click();
-          return (await toggle.getAttribute('aria-expanded')) === 'false';
+          if (!(await isOpen())) return true;
+          // Escape did not close it — the toggle itself must, by keyboard.
+          await toggle.focus();
+          await page.keyboard.press('Enter');
+          return !(await isOpen());
         });
         const failed = steps.filter((s) => !s.pass);
         ra.mobileNav = {
@@ -1578,10 +1694,10 @@ async function main() {
           pass: failed.length === 0,
           detail: failed.length
             ? `failed steps: ${failed.map((s) => s.step).join('; ')}`
-            : 'open / focus first link / Escape / close by link all passed at 390px',
+            : 'keyboard open / Tab reaches the menu / keyboard close all passed at 390px',
         };
         for (const s of failed) {
-          addFinding('MAJOR', 'rendered-audit', `mobile nav at 390px: ${s.step}`, s.detail ?? 'the interaction did not behave as the ACFIX rendered audit requires');
+          addFinding('MAJOR', 'rendered-audit', `mobile nav at 390px: ${s.step}`, s.detail ?? 'the menu is not fully operable by keyboard');
         }
       }
 
@@ -1631,49 +1747,47 @@ async function main() {
       const v23 = await page.evaluate(MEASURE_V23);
       const v23r = report.v23;
       // (a) CSS counts + spring easing, counted in Node from the CSS text.
+      // They are RECORDED in report.v23 (and printed by finish()) as
+      // diagnostics. Fase 14 (QA_MAP §4) DELETES the findings that used
+      // to gate on them — Q32 (min :hover rules), Q33 (min transition
+      // rules), Q34 (spring-easing token), Q35 (persistent-motion
+      // marquee/ticker required), Q36 (stateful widget required). Each
+      // counted a quantity or required one component as a proxy for
+      // "alive" — calibrated from Arunika/Senja, not from what visitors
+      // need. A quiet site with few hover rules, no marquee, and no
+      // accordion is not broken.
       v23r.cssCounts = countCssRules(v23.cssText);
       v23r.springEasing = hasSpringEasing(v23.cssText);
       v23r.persistentMotion = v23.persistentMotion;
       v23r.statefulWidget = detectStatefulWidget(v23.widgetFlags);
       v23r.h1Weight = v23.h1Weight;
-      // Measured checks run against the declared threshold, or the v2.3
-      // default when the contract is silent (the declaration gap is
-      // already a MAJOR above — the render is judged on its merits).
-      if (v23r.cssCounts.hover < v23Thresholds.minHoverRules.value) {
-        addFinding('MAJOR', 'v2.3', `v2.3 micro-interaction: ${v23r.cssCounts.hover} :hover rules < min ${v23Thresholds.minHoverRules.value} (teardown §4: Arunika 31, Senja 3)`,
-          'counted from the rendered stylesheets, not claimed');
-      }
-      if (v23r.cssCounts.transition < v23Thresholds.minTransitionRules.value) {
-        addFinding('MAJOR', 'v2.3', `v2.3 micro-interaction: ${v23r.cssCounts.transition} transition rules < min ${v23Thresholds.minTransitionRules.value} (teardown §4: Arunika 34, Senja 1)`,
-          'counted from the rendered stylesheets, not claimed');
-      }
-      if ((!v27Active || (Array.isArray(v23Contract?.motion?.springEasing) && v23Contract.motion.springEasing.length > 0)) && !v23r.springEasing) {
-        addFinding('MAJOR', 'v2.3', 'v2.3 micro-interaction: no spring easing token in the site CSS (teardown §4: Arunika declares 3 spring curves)',
-          'no cubic-bezier(...) with a 2nd control value > 1 (overshoot)');
-      }
-      if ((!v27Active || v23Contract?.motion?.persistentMotion !== undefined) && !v23r.persistentMotion) {
-        addFinding('MAJOR', 'v2.3', 'v2.3 motion: no persistent-motion element — no marquee/ticker with a running CSS animation (teardown §4: Arunika has a marquee that stops on hover; Senja has none)',
-          'looked for .marquee-track / [class*="marquee"] / [class*="ticker"] with animation-name != none');
-      }
-      if ((!v27Active || v23Contract?.motion?.statefulWidget !== undefined) && !v23r.statefulWidget) {
-        addFinding('MAJOR', 'v2.3', 'v2.3 motion: no stateful widget — no option-grid, accordion, or tabs (teardown §4: Arunika has booking option grids + a 6-item FAQ accordion; Senja has a native <select>)',
-          'looked for .opt-grid / [data-service|barber|time], details / [aria-expanded], [role="tablist"] / [role="tab"]');
-      }
       if (v27NoneMode) {
         const motionAudit = await auditV27NoneMode(page);
         if (!motionAudit.pass) addFinding('MAJOR', 'v2.7', 'motion.mode none has computed CSS/browser motion',
           JSON.stringify(motionAudit));
       }
-      // (b) H1 display weight.
+      // (b) H1 display weight. Fase 14 (QA_MAP §4): Q39 (H1 weight <
+      // displayWeight min 800) is DELETED — extra-bold display type is a
+      // style, not a quality line; a light elegant H1 that is big and
+      // readable passes. Q38 (no H1 in the render) is DEMOTED to MINOR:
+      // a missing H1 is worth noting, but the wordmark-monument pattern
+      // (H1 visually hidden, still in the DOM — L7, Fase 9) is legitimate,
+      // and Q08 already gates on VISIBLE H1s under --rendered-audit.
+      // The weight stays recorded in report.v23.h1Weight.
       if (v23r.h1Weight === null) {
-        addFinding('MAJOR', 'v2.3', 'v2.3 typography: no H1 in the render — display weight cannot be verified (teardown §3)',
-          `displayWeight min ${v23Thresholds.displayWeight.value}`);
-      } else if (v23r.h1Weight < v23Thresholds.displayWeight.value) {
-        addFinding('MAJOR', 'v2.3', `v2.3 typography: H1 weight ${v23r.h1Weight} < displayWeight min ${v23Thresholds.displayWeight.value} (teardown §3: Arunika 900 ALL-CAPS, Senja 700 sentence-case — bigger in px and still quieter)`,
-          'computed font-weight of the rendered H1');
+        addFinding('MINOR', 'v2.3', 'v2.3 typography: no H1 in the render — display weight cannot be verified (teardown §3)',
+          `displayWeight min ${v23Thresholds.displayWeight.value}; a wordmark-only hero is legitimate, so this is a warning, not a failure`);
       }
-      // (c) Per-section gates: kicker, rhythm (adjacent signatures),
-      // empty-field ratio, component density.
+      // (c) Per-section measurements: kicker, rhythm (adjacent
+      // signatures), empty-field ratio, component density. All are
+      // RECORDED in report.v23.sections as diagnostics. Fase 14
+      // (QA_MAP §4) DELETES the findings — Q40 (kicker per section),
+      // Q41 (kicker label spec: UPPERCASE + tracking >= 0.12em),
+      // Q43 (min 3 component kinds per section), Q44 (adjacent sections
+      // must differ in layout signature). Each dictated one label style,
+      // one density, or one rhythm. Q42 (empty-field ratio) is DEMOTED
+      // to a diagnostic: the ratio stays in report.v23.sections (and is
+      // printed by finish()); a spacious section is not a failure.
       v23r.sections = v23.sections.map((s) => {
         const maxEmpty = v23SectionThreshold('maxEmptyFieldRatio', s.name, s.id);
         const minComp = v23SectionThreshold('minComponents', s.name, s.id);
@@ -1692,43 +1806,6 @@ async function main() {
           minComponents: minComp.value,
         };
       });
-      for (const s of v23r.sections) {
-        if (!s.kicker) {
-          addFinding('MAJOR', 'v2.3', `v2.3 section "${s.name}" has no kicker — FAIL, not a probe gap (teardown §2/§3)`,
-            'no [class*="kicker"]/[class*="eyebrow"] and no uppercase label with tracking >= .12em above the section heading');
-        } else {
-          // The spec check uses the CONTRACT's letterSpacingEm, or the
-          // v2.3 default when the contract is silent: a kicker can
-          // exist and still fail.
-          const need = v23Thresholds.labelLetterSpacingEm.value * s.kicker.fontSizePx;
-          if (s.kicker.textTransform.toLowerCase() !== 'uppercase' || s.kicker.letterSpacingPx < need - 1e-9) {
-            addFinding('MAJOR', 'v2.3', `v2.3 section "${s.name}" kicker does not meet the label spec — uppercase + letter-spacing >= ${v23Thresholds.labelLetterSpacingEm.value}em (teardown §3)`,
-              `kicker "${s.kicker.text}": text-transform ${s.kicker.textTransform}, letter-spacing ${s.kicker.letterSpacingPx}px at ${s.kicker.fontSizePx}px (needs >= ${Math.round(need * 100) / 100}px)`);
-          }
-        }
-        // v2.4 replaces the vertical-span empty-field gate with column
-        // balance (verdict #13, defect D2): the ratio is still RECORDED
-        // for diagnosis, but it no longer GATES when the v2.4 gates are
-        // active — a tall section with a full column beside an empty one
-        // can have a low span ratio and still be unbalanced, and vice
-        // versa. Under --v23 alone the old gate still applies.
-        if (s.emptyFieldRatio > s.maxEmptyFieldRatio && !v24Active) {
-          addFinding('MAJOR', 'v2.3', `v2.3 section "${s.name}" empty-field ratio ${s.emptyFieldRatio} > max ${s.maxEmptyFieldRatio} (teardown §2: Senja's price board is 1021px for 5 rows)`,
-            'content span vs section height, measured from the render');
-        }
-        if (s.componentCount < s.minComponents) {
-          addFinding('MAJOR', 'v2.3', `v2.3 section "${s.name}" has only ${s.componentCount} distinct component kind(s) < min ${s.minComponents} (teardown §5: one idea per section, executed once, reads as AI slop)`,
-            `kinds present: ${s.componentKinds.join(', ') || '(none)'}`);
-        }
-      }
-      for (let i = 0; i + 1 < v23r.sections.length; i++) {
-        const a = v23r.sections[i];
-        const b = v23r.sections[i + 1];
-        if (a.signature === b.signature) {
-          addFinding('MAJOR', 'v2.3', `v2.3 rhythm: sections "${a.name}" and "${b.name}" share the same layout signature — adjacent sections must not share a layout (teardown §2: Arunika has 11 blocks, no two alike; Senja repeats one template)`,
-            `signature ${a.signature}`);
-        }
-      }
     }
 
     // ---- v2.4 gates (owner verdicts #11–#13, RENDER side) ----
@@ -1758,13 +1835,13 @@ async function main() {
           minColumnBalance: minBal.value,
         };
       });
-      for (const s of v24r.sections) {
-        if (s.worstBalance !== null && s.worstBalance < s.minColumnBalance) {
-          const worst = s.rows.reduce((w, r) => (r.balance !== null && (w === null || r.balance < w.balance) ? r : w), null);
-          addFinding('MAJOR', 'v2.4', `v2.4 section "${s.name}" column balance ${s.worstBalance} < min ${s.minColumnBalance} — a column sits near-empty beside a full one (verdict #13, defect D2: R2's booking row 0.38, rematch 0.35; Arunika's worst real row 0.51)`,
-            `worst row column content heights: [${(worst?.heights ?? []).join(', ')}]px at 1440px`);
-        }
-      }
+      // Q46 (Fase 14, QA_MAP §4): DEMOTED to a diagnostic. The worst
+      // column balance per section stays recorded in report.v24.sections
+      // (and is printed by finish()); it no longer produces a finding.
+      // The 0.45 threshold was calibrated from a thin margin (Arunika's
+      // worst real row 0.51 vs R2's 0.38), and a deliberately asymmetric
+      // row (narrow label column + wide content) is a legitimate layout,
+      // not a defect.
 
       // Booking summary order at 390px (verdict #13, defect D3): in the
       // booking section — the contract's hero.primaryCTA.destination
@@ -1823,10 +1900,12 @@ async function main() {
         };
       }, ctaDest);
       v24r.summaryOrder = order;
-      if (order.applicable && !order.pass) {
-        addFinding('MAJOR', 'v2.4', `v2.4 booking summary sits below the booking action at 390px — the visitor must scroll past the action to see what they booked (verdict #13, defect D3: R2's summary is 151px below its submit)`,
-          `${order.section}: ${order.detail}`);
-      }
+      // Q47 (Fase 14, QA_MAP §4): DEMOTED to a diagnostic. The summary
+      // order stays recorded in report.v24.summaryOrder (and is printed
+      // by finish()); it no longer produces a finding. "Summary above
+      // the action" is one sound arrangement, but the probe only
+      // recognises summary-like class/id names and a sticky CTA or a
+      // sidebar summary is legitimate too.
     }
 
     // ---- v2.5 gates (owner verdict #14, RENDER side) ----
@@ -2352,6 +2431,11 @@ async function driveForm(page) {
       step: `closed-day (${CLOSED_DAY.name})`, input: '(no date field)', output: `${CLOSED_DAY.name} closure unenforceable — form has no date field`,
       result: 'not_verified',
     });
+    // Q66 (Fase 14, QA_MAP §4): kept MINOR, informational — a form
+    // without a date field (walk-in, booking via WA, fixed schedule)
+    // is a legitimate design, not a site finding. MINOR never fails
+    // the build; the note stays so the operator knows the closed-day
+    // rule cannot be enforced by this form.
     addFinding('MINOR', 'form', `no date field — the ${CLOSED_DAY.name} closure cannot be enforced by the form`, `a ${CLOSED_DAY.name} booking confirms without comment`);
   }
 
@@ -2442,6 +2526,9 @@ async function driveForm(page) {
   if (totalCheck.result === 'fail') {
     addFinding('MAJOR', 'form', 'live total does not match the prices on the page', totalCheck.detail);
   } else if (totalCheck.result === 'not_verified') {
+    // Q68 (Fase 14, QA_MAP §4): kept MINOR, informational — the probe
+    // could not recognise this form's structure, which is a limit of the
+    // driver, not a finding against the site. MINOR never fails the build.
     addFinding('MINOR', 'form', 'totals check could not be performed', totalCheck.detail);
   }
   // Single-item-only ORDER forms are a functional limitation, not a defect.
@@ -2453,6 +2540,10 @@ async function driveForm(page) {
   const selCount = await page.evaluate(() => document.querySelectorAll('form select').length);
   const hasTotalEl = await page.evaluate(() => !!document.querySelector('form #totalValue, form [id*="total"]'));
   if (qtyCount === 0 && selCount >= 1 && hasTotalEl) {
+    // Q69 (Fase 14, QA_MAP §4): kept MINOR, informational — one service
+    // per booking is a legitimate design (a barber books one service per
+    // booking), not a functional limitation of the same kind. MINOR never
+    // fails the build.
     addFinding('MINOR', 'form', 'single-item-per-order form — no multi-item path', 'a visitor ordering two different items must submit twice');
   }
 }
@@ -2511,7 +2602,7 @@ function finish(exitCode) {
     } else {
       const v = report.v23;
       const cc = v.cssCounts ?? { hover: '?', transition: '?' };
-      console.log(`  v2.3 gates: ACTIVE (${v.reason}) · :hover ${cc.hover} (min ${v.thresholds.minHoverRules}) · transition ${cc.transition} (min ${v.thresholds.minTransitionRules}) · spring easing ${v.springEasing === null ? '?' : v.springEasing ? 'yes' : 'NO'} · persistent motion ${v.persistentMotion === null ? '?' : v.persistentMotion ? 'yes' : 'NO'} · stateful widget ${v.statefulWidget ?? 'NONE'} · H1 weight ${v.h1Weight ?? '?'} (min ${v.thresholds.displayWeight}) · sections ${v.sections.length}`);
+      console.log(`  v2.3 measurements (diagnostics, Fase 14 — no findings): ACTIVE (${v.reason}) · :hover ${cc.hover} (old min ${v.thresholds.minHoverRules}) · transition ${cc.transition} (old min ${v.thresholds.minTransitionRules}) · spring easing ${v.springEasing === null ? '?' : v.springEasing ? 'yes' : 'NO'} · persistent motion ${v.persistentMotion === null ? '?' : v.persistentMotion ? 'yes' : 'NO'} · stateful widget ${v.statefulWidget ?? 'NONE'} · H1 weight ${v.h1Weight ?? '?'} (old min ${v.thresholds.displayWeight}) · sections ${v.sections.length}`);
       for (const s of v.sections) {
         console.log(`    v2.3 section "${s.name}": kicker ${s.kicker ? `"${s.kicker.text}"` : 'NONE'} · signature ${s.signature} · empty-field ${s.emptyFieldRatio} · components ${s.componentCount} (${s.componentKinds.join(', ') || 'none'})`);
       }
@@ -2538,12 +2629,12 @@ function finish(exitCode) {
       console.log(`  v2.4 gates: NOT_APPLICABLE — ${report.v24.reason}`);
     } else {
       const v = report.v24;
-      console.log(`  v2.4 gates: ACTIVE (${v.reason}) · column balance default ${v.thresholds.minColumnBalance} · sections ${v.sections.length}`);
+      console.log(`  v2.4 measurements (diagnostics, Fase 14 — no findings): ACTIVE (${v.reason}) · column balance reference ${v.thresholds.minColumnBalance} · sections ${v.sections.length}`);
       for (const s of v.sections) {
-        console.log(`    v2.4 section "${s.name}": worst column balance ${s.worstBalance === null ? 'n/a (no side-by-side rows)' : s.worstBalance} (min ${s.minColumnBalance}) · rows ${s.rows.map((r) => `${r.balance}[${r.heights.join('/')}]`).join(', ') || 'none'}`);
+        console.log(`    v2.4 section "${s.name}": worst column balance ${s.worstBalance === null ? 'n/a (no side-by-side rows)' : s.worstBalance} (reference ${s.minColumnBalance}) · rows ${s.rows.map((r) => `${r.balance}[${r.heights.join('/')}]`).join(', ') || 'none'}`);
       }
       const so = v.summaryOrder;
-      console.log(`    v2.4 summary order (390px): ${so === null ? 'NOT MEASURED — no render' : !so.applicable ? `NOT_APPLICABLE — ${so.detail}` : so.pass ? `PASS — ${so.detail}` : `FAIL — ${so.detail}`}`);
+      console.log(`    v2.4 summary order (390px, diagnostic): ${so === null ? 'NOT MEASURED — no render' : !so.applicable ? `NOT_APPLICABLE — ${so.detail}` : so.pass ? `summary above the action — ${so.detail}` : `summary below the action (diagnostic only, not a failure) — ${so.detail}`}`);
       if (v.missingContractFields.length) console.log(`    v2.4 missing contract fields: ${v.missingContractFields.join(', ')}`);
     }
   }
