@@ -81,9 +81,39 @@
  *   loaded by the page.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { escapeAttr, escapeHtml, sectionId, wordCount } from './util.mjs';
 import { contrastRatio, parseHex, relativeLuminance } from './contrast.mjs';
+
+// ---------------------------------------------------------------------------
+// Fase 15C (merge): the motion policy is the compiler's source of truth for
+// canonical motion values (emilkowalski-skills, data/motion-policy.json).
+// It is read once at module load; a missing or invalid file FAILS the
+// build loudly — a stale/absent policy must never silently ship with
+// hardcoded fallbacks. Canon values used below: heroLoadInMs (550),
+// heroLoadInEase (power3.out), reveal { y, durationMs, ease, start, once }.
+// ---------------------------------------------------------------------------
+const MOTION_POLICY = (() => {
+  const path = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'data', 'motion-policy.json');
+  let raw;
+  try {
+    raw = readFileSync(path, 'utf8');
+  } catch {
+    throw new Error(`motion-policy.json tidak bisa dibaca (${path}) — compiler menolak build tanpa kebijakan gerak kanonis`);
+  }
+  const policy = JSON.parse(raw);
+  const heroLoadInMs = policy?.gsapTokens?.heroLoadInMs;
+  const reveal = policy?.gsapTokens?.reveal ?? {};
+  if (!Number.isInteger(heroLoadInMs) || heroLoadInMs <= 0) {
+    throw new Error('motion-policy.json: gsapTokens.heroLoadInMs harus integer > 0');
+  }
+  if (!Number.isInteger(reveal.durationMs) || typeof reveal.ease !== 'string'
+    || typeof reveal.start !== 'string' || typeof reveal.y !== 'number' || typeof reveal.once !== 'boolean') {
+    throw new Error('motion-policy.json: gsapTokens.reveal tidak lengkap (y/durationMs/ease/start/once)');
+  }
+  return policy;
+})();
 
 const TODO = (label) => `<p class="todo">TODO: ${escapeHtml(label)} — isi dari brief, jangan dikarang.</p>`;
 
@@ -303,9 +333,35 @@ export function scaffoldFor(contract) {
 
 // ---------------------------------------------------------------- CSS ---
 
-function cssFor(contract) {
+function cssFor(contract, options = {}) {
   const tokens = contract.palette?.tokens ?? [];
-  const vars = tokens.map((t) => `  --${t.name}:${t.hex};`).join('\n');
+  let vars;
+  if (options.tokens) {
+    // Fase 15C D2 (minimal compiler wiring): the token file is the
+    // source of truth for the :root palette vars. Any mismatch between
+    // the token file's primitive layer and the contract FAILS the
+    // build (throw) — a stale token file must never silently ship.
+    // Without options.tokens the path below is byte-identical to before.
+    const prim = options.tokens?.color?.primitive ?? null;
+    if (!prim || typeof prim !== 'object') {
+      throw new Error('options.tokens tidak punya color.primitive — token file DTCG tidak valid');
+    }
+    for (const t of tokens) {
+      const p = prim[t.name];
+      if (!p) throw new Error(`token mismatch: primitif ${t.name} (kontrak) hilang di token file`);
+      if (String(p.$value ?? '').toUpperCase() !== String(t.hex).toUpperCase()) {
+        throw new Error(`token mismatch: ${t.name} kontrak ${t.hex} vs token file ${p.$value}`);
+      }
+    }
+    for (const name of Object.keys(prim)) {
+      if (!tokens.some((t) => t.name === name)) {
+        throw new Error(`token mismatch: primitif ${name} (token file) tidak ada di kontrak`);
+      }
+    }
+    vars = tokens.map((t) => `  --${t.name}:${prim[t.name].$value};`).join('\n');
+  } else {
+    vars = tokens.map((t) => `  --${t.name}:${t.hex};`).join('\n');
+  }
   const theme = themeFor(contract);
   const type = contract.type ?? {};
   const scale = type.scale ?? {};
@@ -355,8 +411,34 @@ function cssFor(contract) {
 
   const scaffold = scaffoldFor(contract);
   const framing = contract.hero?.framing;
-  return `:root{
+  // Fase 15C (merge, F01): semua warna/font di luar :root HARUS lewat token.
+  // Token turunan di bawah ini menampung setiap literal warna yang dulu
+  // ditulis mentah di CSS (shadow, gradien, panel) + font stack body.
+  // --grad-dark-* diturunkan dari theme.darkRgb (sama dengan v.theme di
+  // cssScaffold); --wordmark-* dari nilai wordmark yang dihitung di atas.
+  const stampId = String(contract.project ?? 'site').replace(/\*\//g, '').replace(/\s+/g, ' ').trim();
+  const rootExtra = `  --font-body:${fontStack};
+  --ink-0:rgba(0,0,0,0);
+  --ink-20:rgba(0,0,0,.2);
+  --ink-25:rgba(0,0,0,.25);
+  --ink-28:rgba(0,0,0,.28);
+  --ink-35:rgba(0,0,0,.35);
+  --ink-50:rgba(0,0,0,.5);
+  --ink-55:rgba(0,0,0,.55);
+  --ink-60:rgba(0,0,0,.6);
+  --paper-12:rgba(255,255,255,.12);
+  --paper-25:rgba(255,255,255,.25);
+  --grad-dark-0:rgba(${theme.darkRgb},0);
+  --grad-dark-55:rgba(${theme.darkRgb},.55);
+  --wordmark-fill:${wordmarkFill};
+  --wordmark-stroke:${wordmarkStroke};
+  --panel-error-bg:#FDECE4;
+  --panel-confirm-bg:#EAF3E8;`;
+  // Fase 15C (merge, F14): baris pertama CSS adalah stamp build.
+  return `/* ADES \u00b7 ${stampId} \u00b7 schema v2.7 */
+:root{
 ${vars}
+${rootExtra}
   --c-bg:${theme.bg};
   --c-text:${theme.text};
   --c-dark:${theme.dark};
@@ -372,14 +454,32 @@ ${vars}
   --c-on-signal:${theme.onSignal};
   --c-wa:${theme.wa};
   --c-on-wa:${theme.onWa};
+  /* Fase 15C (merge, WDG DARK-01): chrome compiler (hero/header/footer/
+     steps/cta-band) selalu memakai var(--c-dark) di semua build, jadi
+     halaman mendeklarasikan color-scheme:dark — scrollbar & kontrol form
+     mengikuti tema gelap, bukan terang. */
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:${selective && !lenisOn ? 'smooth' : 'auto'}}
-body{margin:0;font-family:${fontStack};background:var(--c-bg);color:var(--c-text);font-size:${basePx}px;line-height:1.55}
+html{scroll-behavior:${selective && !lenisOn ? 'smooth' : 'auto'};scroll-padding-top:76px}
+/* Fase 15C (merge, hallmark F04 + WDG SAFE-02): overflow-x:clip HANYA di
+   body — BUKAN di html. Terbukti A/B 12 Des: clip di html merusak reveal
+   GSAP ScrollTrigger untuk galeri horizontal (figure ketiga tetap
+   opacity:0) sehingga gambar lazy roda-pagi-harga.png tidak pernah
+   dimuat (naturalWidth 0 setelah scroll penuh); body saja memuat normal
+   (1440). F04/SAFE-02 menerima body saja (selector html|body). */
+body{overflow-x:clip}
+section[id]{scroll-margin-top:76px}
+h1,h2{text-wrap:balance}
+a,button{touch-action:manipulation}
+body{margin:0;font-family:var(--font-body);background:var(--c-bg);color:var(--c-text);font-size:${basePx}px;line-height:1.55}
 h1,h2,h3{line-height:1.08;margin:0}
 p{margin:0}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
+/* Fase 15C (merge, CM02): state disabled terlihat — kontrol nonaktif
+   meredup + kursor not-allowed, pasangan dari :focus-visible di atas. */
+:disabled{opacity:.55;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--c-text);outline-offset:2px;box-shadow:0 0 0 5px var(--c-bg)}
 .todo{border:2px dashed var(--c-muted);border-radius:4px;padding:12px 16px;color:var(--c-muted);font-size:14px;margin:12px 0}
 .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;line-height:0}
@@ -396,20 +496,26 @@ header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-he
 .brand{font-weight:900;font-size:20px;letter-spacing:${labelLsCss}em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
 .brand b{color:var(--c-on-dark)}
 nav.main{margin-left:auto;display:flex;gap:4px}
-nav.main a{color:var(--c-on-dark);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
-nav.main a:hover{color:var(--c-on-dark);text-decoration:underline}
+nav.main a{color:var(--c-on-dark);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center;transition:opacity .15s ease}
+nav.main a:hover{opacity:.75;text-decoration:underline}
 header.site .cta{flex-shrink:0}
 /* In-page button (ink pill, NOT signal orange — the signal budget is spent
    on the six structural placements, so section CTAs use ink). Shared by the
    price-board and hours buttons. This rule MUST precede .cta: the hero CTA
    carries both classes ("cta btn", for the v2.3 button kind), and .cta's
    orange background must win over .btn's ink one. */
-.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
 .btn:hover{transform:translateY(-2px)}
-.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;${selective ? 'transition:transform .25s ease,box-shadow .25s ease' : ''}}
-.cta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.ghost:hover{border-color:var(--c-on-dark);color:var(--c-on-dark);background:rgba(255,255,255,.12)}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;${selective ? 'transition:transform .25s ease' : ''}}
+/* Fase 15C (merge, emilkowalski M05): .cta HANYA menganimasikan transform —
+   box-shadow dihapus dari transition DAN dari :hover (angkat cukup dari
+   translateY; bayangan yang ikut beranimasi = motion yang tidak perlu). */
+.cta:hover{transform:translateY(-2px)}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:${labelLsCss}em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.ghost:hover{transform:translateY(-2px)}
+/* Fase 15C (merge, emilkowalski M07): umpan balik tekan — semua tombol
+   mengecil 3% saat :active, bukan hanya saat hover. */
+.btn:active,.cta:active,.ghost:active{transform:scale(0.97)}
 
 /* hero — full-bleed photo field with overlapping ink panel */
 .hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden}
@@ -421,11 +527,11 @@ header.site .cta{flex-shrink:0}
 .hero h1 br{display:none}
 /* Annotated hero photo (Pangkas Senja): expert dots + labels over the
    photo, toggled by the round eye button; off until the visitor opens it. */
-.eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px var(--ink-35)}
 .eye-toggle[aria-pressed="true"]{background:var(--c-dark);color:var(--c-signal);border-color:var(--c-signal)}
 .hero-anno{position:absolute;inset:0;z-index:2;pointer-events:none}
-.anno-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c-signal);border:2px solid var(--c-on-dark);box-shadow:0 0 0 4px rgba(0,0,0,.25)}
-.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-on-dark);text-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap}
+.anno-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c-signal);border:2px solid var(--c-on-dark);box-shadow:0 0 0 4px var(--ink-25)}
+.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-on-dark);text-shadow:0 1px 6px var(--ink-60);white-space:nowrap}
 .hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:12px}
 .hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--c-on-dark);line-height:.9}
 .hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:${labelLsCss}em;color:var(--c-on-dark)}
@@ -527,7 +633,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .workshop{background:var(--c-bg)}
 .figures{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
 .figures figure{margin:0}
-.figures img{width:100%;height:280px;object-fit:cover;border-radius:4px;${selective ? 'transition:transform .5s ease' : ''}}
+.figures figure img{width:100%;height:280px;object-fit:cover;border-radius:4px;${selective ? 'transition:transform .5s ease' : ''}}
 .figures figure:hover img{transform:scale(1.02)}
 .hero-photo img{will-change:transform}
 @media (prefers-reduced-motion: reduce){.svc,.cta,.figures img{transition:none}}
@@ -552,7 +658,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .mockup-laptop .mockup-screen{aspect-ratio:16/10}
 .mockup-base{position:relative;height:17px;max-width:116%;margin:0 -8%;background:var(--c-text);border-radius:0 0 12px 12px}
 .mockup-base .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:8px;background:var(--c-field);border-radius:0 0 8px 8px}
-.mockup-phone{max-width:260px;margin:0 auto;border:14px solid var(--c-text);border-radius:28px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.mockup-phone{max-width:260px;margin:0 auto;border:14px solid var(--c-text);border-radius:28px;box-shadow:0 12px 32px var(--ink-28)}
 .mockup-phone .mockup-notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:96px;height:14px;background:var(--c-text);border-radius:0 0 12px 12px;z-index:2}
 .mockup-phone .mockup-btn{position:absolute;width:3px;background:var(--c-text);border-radius:2px;z-index:2}
 .mockup-phone .mockup-btn.left1{left:-17px;top:72px;height:32px}
@@ -615,7 +721,8 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .faq h3{font-size:20px;font-weight:800;margin:0 0 4px}
 .faq .lede{color:var(--c-muted);font-size:15px;margin-bottom:8px}
 .faq details{border-bottom:2px solid var(--c-text);padding:14px 0}
-.faq summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.faq summary{font-weight:800;font-size:17px;cursor:pointer;min-height:44px;display:flex;align-items:center;transition:opacity .15s ease}
+.faq summary:hover{opacity:.75}
 .faq details p{color:var(--c-muted);font-size:15px;margin-top:8px;max-width:62ch}
 /* A <p> inside a CLOSED <details> still has a full layout box (Chrome
    lays it out as if open) and overlaps the next <summary> — users see
@@ -632,7 +739,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .hours{background:var(--c-surface);color:var(--c-on-dark);padding:56px 0}
 .hours-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
 .timetable{width:100%}
-.timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid rgba(255,255,255,.25)}
+.timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid var(--paper-25)}
 .timetable .day{font-weight:800;text-transform:uppercase;letter-spacing:${labelLsCss}em}
 .timetable .time{margin-left:auto;font-size:clamp(20px,3vw,28px);font-weight:900;font-variant-numeric:tabular-nums}
 .timetable .closed .day{color:var(--c-signal-on-surface)}
@@ -643,7 +750,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase}
 /* Hairline paper rule closing the dark hours band (same 2px / 25% paper
    weight as the timetable row separators). */
-.hours hr.divider{border:0;border-top:2px solid rgba(255,255,255,.25);margin:36px 0 0;height:0}
+.hours hr.divider{border:0;border-top:2px solid var(--paper-25);margin:36px 0 0;height:0}
 .hours .btn{margin-top:24px}
 
 /* form */
@@ -672,10 +779,10 @@ button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--
 button.submit.wa{background:var(--c-wa);color:var(--c-on-wa)}
 button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .error-panel,.confirm-panel{border:2px solid var(--c-text);border-radius:4px;padding:18px 20px;margin-bottom:20px;color:var(--c-dark)}
-.error-panel{background:#FDECE4}
+.error-panel{background:var(--panel-error-bg)}
 .error-panel h3,.confirm-panel h3{font-size:17px;margin-bottom:8px}
 .error-panel ul{margin:0;padding-left:20px}
-.confirm-panel{background:#EAF3E8}
+.confirm-panel{background:var(--panel-confirm-bg)}
 .confirm-panel p{margin-bottom:6px}
 .confirm-panel .demo-note,.error-panel .demo-note{color:var(--c-dark)}
 .demo-note{font-size:13px;color:var(--c-muted);margin-top:14px}
@@ -703,7 +810,7 @@ button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .meter-wrap{margin-top:14px}
 .meter-label{font-size:13px;color:var(--c-muted)}
 .meter{height:8px;background:var(--c-muted);opacity:.35;border-radius:99px;margin-top:8px;overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:var(--c-signal);border-radius:99px;transition:width .3s ease}
+.meter i{display:block;height:100%;width:100%;background:var(--c-signal);border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 .meter i.full{background:var(--c-wa)}
 .summary .sum-note{font-size:13px;color:var(--c-muted);margin-top:14px;line-height:1.6}
 /* Dark summary panel (sticky aside): these MUST come after the base
@@ -753,7 +860,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   .hero{padding-top:0}
   .hero-photo{position:relative;width:100%;height:18vh}
   .hero-badge{bottom:48px}
-  .hero-photo::after{background:linear-gradient(180deg,rgba(${theme.darkRgb},0) 60%,var(--c-dark) 100%)}
+  .hero-photo::after{background:linear-gradient(180deg,var(--grad-dark-0) 60%,var(--c-dark) 100%)}
   .hero .wrap{padding-top:20px;padding-bottom:20px}
   .hero h1{margin-top:8px}
   .hero-time{margin-top:8px}
@@ -789,7 +896,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 ` : '')
     + (framing === 'monument-wordmark' ? `/* Monument wordmark (Pangkas Senja): the visible H1 is the giant outline
    wordmark; the text H1 is visually hidden. Size from type.scale.display. */
-.hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:${displaySize};font-weight:${displayWeight};line-height:1.36;letter-spacing:.01em;color:${wordmarkStroke};-webkit-text-fill-color:${wordmarkFill};-webkit-text-stroke:2.5px ${wordmarkStroke};will-change:transform}
+.hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:${displaySize};font-weight:${displayWeight};line-height:1.36;letter-spacing:.01em;color:var(--wordmark-stroke);-webkit-text-fill-color:var(--wordmark-fill);-webkit-text-stroke:2.5px var(--wordmark-stroke);will-change:transform}
 ` : '')
     + cssFase14();
 }
@@ -806,10 +913,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
  * (cssFor emits it only when handoff.kind is 'marquee').
  */
 function cssScaffold(scaffold, v) {
-  const wrap = `.wrap{max-width:1120px;margin:0 auto;padding:0 ${v.gutter}px}\n`;
+  const wrap = `.wrap{max-width:1120px;margin:0 auto;padding:0 max(${v.gutter}px, env(safe-area-inset-right)) 0 max(${v.gutter}px, env(safe-area-inset-left))}\n`;
   const rhythm = `section{padding:72px 0}\n`;
-  const grad90 = `background:linear-gradient(90deg,var(--c-dark) 0%,rgba(${v.theme.darkRgb},.55) 22%,rgba(${v.theme.darkRgb},0) 55%)`;
-  const grad180 = `background:linear-gradient(180deg,rgba(${v.theme.darkRgb},0) 55%,var(--c-dark) 100%)`;
+  const grad90 = `background:linear-gradient(90deg,var(--c-dark) 0%,var(--grad-dark-55) 22%,var(--grad-dark-0) 55%)`;
+  const grad180 = `background:linear-gradient(180deg,var(--grad-dark-0) 55%,var(--c-dark) 100%)`;
   const cap = `.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}`;
   const badge = `.hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}`;
   if (scaffold === 'proof-first') {
@@ -832,7 +939,7 @@ function cssScaffold(scaffold, v) {
     // .scaffold-editorial-ledger) — never in shared cssFase14 (R4: global
     // nth-of-type broke Senja/Arunika contrast). The hero has no photo
     // rules — demo-led uses an iframe frame.
-    return `.wrap{max-width:1240px;margin:0 auto;padding:0 ${v.gutter}px}\n` +
+    return `.wrap{max-width:1240px;margin:0 auto;padding:0 max(${v.gutter}px, env(safe-area-inset-right)) 0 max(${v.gutter}px, env(safe-area-inset-left))}\n` +
       `section{padding:88px 0}\n` + `
 .scaffold-editorial-ledger .hero{background:var(--c-dark);color:var(--c-on-dark)}
 .scaffold-editorial-ledger .hero h1{font-size:clamp(2.5rem,8vw,5rem);max-width:20ch}
@@ -867,7 +974,7 @@ function cssScaffold(scaffold, v) {
   return wrap + rhythm + `
 .hero-photo{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0;overflow:hidden}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-dark) 0%,rgba(${v.theme.darkRgb},.55) 22%,rgba(${v.theme.darkRgb},0) 55%)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-dark) 0%,var(--grad-dark-55) 22%,var(--grad-dark-0) 55%)}
 .hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}
 .hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}
 .hero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:48px}`;
@@ -1010,7 +1117,7 @@ ${pillBlock}
     var total = document.getElementById("sum-total");
     if (total) total.textContent = rp(svc.price);
     if (meterFill) {
-      meterFill.style.width = (filled / STEPS.length * 100) + "%";
+      meterFill.style.transform = "scaleX(" + (filled / STEPS.length) + ")";
       meterFill.classList.toggle("full", filled === STEPS.length);
     }
     if (meterLabel) {
@@ -1129,14 +1236,19 @@ ${pillBlock}
 function motionScript(contract, vendorTags = []) {
   const m = contract.motion ?? {};
   if (m.library !== 'gsap') return '';
-  const loadInMs = m.heroLoadInMs ?? 900;
+  // Fase 15C: default kanon dari motion-policy.json (550ms), bukan 900ms.
+  // Kontrak boleh mendeklarasikan heroLoadInMs sendiri; M15 (qa-motion)
+  // gagal bila nilainya bukan kanon — ketiganya (kontrak/kanon/build)
+  // harus sama.
+  const loadInMs = m.heroLoadInMs ?? MOTION_POLICY.gsapTokens.heroLoadInMs;
+  const rv = MOTION_POLICY.gsapTokens.reveal;
   // Fase 14 (C-12): the hero intro is declared per contract
   // (motion.heroIntro: { selector?, y?, opacity?, duration?, stagger?, ease? }).
   // Without a declaration there is NO hero load-in animation.
   const heroIntro = m.heroIntro ?? null;
   const parallaxPct = m.parallaxPct ?? 0;
   const oversizePct = m.parallaxOversizePct ?? 0;
-  const duration = 0.55;
+  const duration = MOTION_POLICY.gsapTokens.heroLoadInMs / 1000;
   const stagger = Math.max(0.02, ((loadInMs / 1000 - duration) / 5));
   const deps = (contract.external?.dependencies ?? []);
   const seen = new Set();
@@ -1174,15 +1286,16 @@ function motionScript(contract, vendorTags = []) {
 ${heroIntro ? `
   /* Hero load-in (declared: motion.heroIntro). */
   gsap.from(${JSON.stringify(heroIntro.selector ?? '.hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta')},
-    { y: ${heroIntro.y ?? 18}, opacity: ${heroIntro.opacity ?? 0}, duration: ${heroIntro.duration ?? duration}, stagger: ${typeof heroIntro.stagger === 'number' ? heroIntro.stagger.toFixed(2) : stagger.toFixed(2)}, ease: '${heroIntro.ease ?? 'power3.out'}', clearProps: 'all' });` : `
+    { y: ${heroIntro.y ?? 18}, opacity: ${heroIntro.opacity ?? 0}, duration: ${heroIntro.duration ?? duration}, stagger: ${typeof heroIntro.stagger === 'number' ? heroIntro.stagger.toFixed(2) : stagger.toFixed(2)}, ease: '${heroIntro.ease ?? MOTION_POLICY.gsapTokens.heroLoadInEase}', clearProps: 'all' });` : `
   /* Fase 14 (C-12): motion.heroIntro tidak dideklarasikan — tidak ada animasi load-in hero. */`}
 ${parallaxBlock}
 
   /* Scroll reveals: one per section element, once, then the inline styles are cleared
      so the final state is exactly the authored CSS. */
+  // Fase 15C: nilai reveal dari motion-policy.json (kanon gsapTokens.reveal).
   gsap.utils.toArray('.reveal').forEach(function (el) {
-    gsap.from(el, { y: 24, opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'all',
-      scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    gsap.from(el, { y: ${rv.y}, opacity: 0, duration: ${rv.durationMs / 1000}, ease: '${rv.ease}', clearProps: 'all',
+      scrollTrigger: { trigger: el, start: '${rv.start}', once: ${rv.once} } });
   });
 })();
 </script>`;
@@ -1308,9 +1421,17 @@ function lenisScript(contract) {
  */
 function externalDepsHead(contract) {
   const deps = (contract.external?.dependencies ?? []).filter((d) =>
-    (d?.kind === 'font' || d?.kind === 'css') && typeof d?.url === 'string' && d.url.length > 0);
+    (d?.kind === 'font' || d?.kind === 'css' || d?.kind === 'preconnect') && typeof d?.url === 'string' && d.url.length > 0);
   if (deps.length === 0) return '';
-  return deps.map((d) => `<link rel="stylesheet" href="${d.url}">`).join('\n');
+  // Fase 15C (merge, WDG PERF-05): kind 'preconnect' dideklarasikan di
+  // kontrak seperti dependensi lain (url + fallback degrades-gracefully)
+  // dan di-emit sebagai <link rel="preconnect"> — BUKAN stylesheet.
+  // Validator repo menuntut setiap URL eksternal di halaman dideklarasikan,
+  // jadi origin preconnect harus masuk external.dependencies; sebaliknya
+  // preconnect akan gagal gate "external URL is declared".
+  return deps.map((d) => d?.kind === 'preconnect'
+    ? `<link rel="preconnect" href="${d.url}"${d?.crossorigin === true ? ' crossorigin' : ''}>`
+    : `<link rel="stylesheet" href="${d.url}">`).join('\n');
 }
 
 /** <link> tags for vendored CSS artifacts (Fase 10: kind 'css' in
@@ -3554,11 +3675,11 @@ function cssFase14() {
 /* Fase 14 — hero framings */
 .hero-framing-full-bleed-photo .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
 .hero-framing-full-bleed-photo .hero-photo img{width:100%;height:100%;object-fit:cover}
-.hero-framing-full-bleed-photo .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.55) 100%)}
+.hero-framing-full-bleed-photo .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-25) 0%,var(--ink-55) 100%)}
 .hero-framing-full-bleed-photo .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:120px}
 .hero-framing-immersive-image .hero-photo{position:relative;width:100%;height:70vh;margin:0;overflow:hidden}
 .hero-framing-immersive-image .hero-photo img{width:100%;height:100%;object-fit:cover}
-.hero-framing-immersive-image .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.hero-framing-immersive-image .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-0) 55%,var(--ink-55) 100%)}
 .hero-framing-immersive-image .wrap{margin-top:-160px;position:relative;z-index:2}
 .hero-framing-editorial-asymmetric .hero-photo{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:64vh;margin:0;overflow:hidden}
 .hero-framing-editorial-asymmetric .hero-photo img{width:100%;height:100%;object-fit:cover}
@@ -3570,7 +3691,7 @@ function cssFase14() {
 .hero-framing-interaction-led .hero-demo{margin-top:24px;border:2px solid var(--c-on-dark);border-radius:8px;padding:24px}
 .hero-framing-monument-wordmark .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
 .hero-framing-monument-wordmark .hero-photo img{width:100%;height:100%;object-fit:cover}
-.hero-framing-monument-wordmark .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.5) 100%)}
+.hero-framing-monument-wordmark .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-20) 0%,var(--ink-50) 100%)}
 /* Fase 14 — horizontal-scroll gallery (scroll-snap, numbered captions) */
 .hscroll-gallery{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
 .hscroll-gallery figure{flex:0 0 78vw;max-width:900px;scroll-snap-align:start;margin:0}
@@ -3612,7 +3733,8 @@ function cssFase14() {
 .hero-demo-frame{margin:32px 0 24px}
 .hero-demo-facade{position:relative;border:1px solid var(--c-muted);border-radius:12px;overflow:hidden;background:var(--c-surface)}
 .hero-demo-facade img{display:block;width:100%;height:auto}
-.hero-demo-load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--c-signal);color:var(--c-on-signal);font-weight:800;font-size:15px;padding:12px 20px;min-height:44px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap}
+.hero-demo-load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--c-signal);color:var(--c-on-signal);font-weight:800;font-size:15px;padding:12px 20px;min-height:44px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .25s ease}
+.hero-demo-load:hover{transform:translateX(-50%) translateY(-2px)}
 .hero-demo-frame iframe{display:block;width:100%;height:70vh;border:1px solid var(--c-muted);border-radius:12px;background:var(--c-surface)}
 .hero-demo-fallback{margin-top:12px;font-size:14px}
 .hero-demo-fallback a{color:var(--c-on-dark);text-decoration:underline}
@@ -3651,6 +3773,9 @@ export function compileContract(contract, content = {}, options = {}) {
   // Fase 14 (C-01): scaffoldFor THROWS on a missing/unknown scaffold —
   // there is no silent default and no warning-only fallback.
   const scaffold = scaffoldFor(contract);
+  // Fase 15C (merge, WDG DARK-02): theme-color meta memakai warna gelap
+  // tema agar bilah browser/ponsel selaras dengan chrome halaman.
+  const theme = themeFor(contract);
   const revealBudget = { remaining: motion.revealCount ?? 0, used: 0 };
   const sections = contract.sections ?? [];
   // Fase 9B learnings — build-time warnings (never errors; see the
@@ -3820,13 +3945,14 @@ export function compileContract(contract, content = {}, options = {}) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="${theme.dark}">
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeAttr(metaDescription)}">
 ${jsonLdFor(content, contract)}
 ${externalDepsHead(contract)}
 ${cssVendorLinks(requiredResult)}
 <style>
-${cssFor(contract)}
+${cssFor(contract, options)}
 </style>
 </head>
 <body class="scaffold-${scaffold}">
