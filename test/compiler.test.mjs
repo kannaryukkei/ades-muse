@@ -42,6 +42,44 @@ const PILOT_CONTENT = join(ROOT, 'examples', 'ades-landing-page', 'content.json'
 const pilotContract = JSON.parse(readFileSync(PILOT_CONTRACT, 'utf8'));
 const pilotContent = JSON.parse(readFileSync(PILOT_CONTENT, 'utf8'));
 
+// Fase 14 (C-01/C-20): the rebuild requires an explicit scaffold and
+// declared form steps before a contract compiles — the example contracts
+// on disk carry neither yet, so tests compile annotated clones. The step
+// declarations mirror the legacy forms (Roda: service/date/time; Senja:
+// barber/date/time; Arunika: service/barber/date/time).
+function compilable(contract, steps) {
+  const c = JSON.parse(JSON.stringify(contract));
+  c.scaffold = 'monument';
+  if (steps) c.form = { steps };
+  return c;
+}
+const RODA_STEPS = [
+  { label: 'Pilih layanan', kind: 'service' },
+  { label: 'Tanggal', kind: 'date' },
+  { label: 'Jam', kind: 'time' },
+];
+const SENJA_STEPS = [
+  { label: 'Pilih barber', kind: 'person', anyLabel: 'Siapa saja' },
+  { label: 'Tanggal', kind: 'date' },
+  { label: 'Pilih jam', kind: 'time' },
+];
+const ARUNIKA_STEPS = [
+  { label: 'Pilih layanan', kind: 'service' },
+  { label: 'Pilih barber', kind: 'person', anyLabel: 'Siapa saja' },
+  { label: 'Tanggal', kind: 'date' },
+  { label: 'Pilih jam', kind: 'time' },
+];
+// Fase 14 (C-11): the wordmark is a hero framing, not a pattern flag —
+// Senja's monument wordmark only renders with framing 'monument-wordmark'
+// (+ a declared wordmark text). The live Senja contract still declares
+// 'full-bleed-photo', so tests declare the framing on the clone.
+function senjaCompilable(contract) {
+  const c = compilable(contract, SENJA_STEPS);
+  c.hero.framing = 'monument-wordmark';
+  c.hero.wordmark = { text: 'SENJA' };
+  return c;
+}
+
 function countReveals(html) {
   return (html.match(/class="[^"]*\breveal\b[^"]*"/g) ?? []).length;
 }
@@ -64,9 +102,13 @@ test('sectionId is the full slug of the section name (Fase 6B: no Roda Pagi mapp
   assert.equal(sectionId('Kata Pelanggan'), 'kata-pelanggan');
   assert.equal(sectionId('Dibangun Dengan'), 'dibangun-dengan');
   assert.equal(sectionId('Footer'), 'footer');
-  // The "(form)" marker in the name is the only form exception.
-  assert.equal(sectionId('Booking (form)'), 'pesan');
-  assert.equal(sectionId({ name: 'Booking (form)', layoutPattern: 'form' }), 'pesan');
+  // Fase 14 (F42): the "(form)" marker no longer maps to "pesan" — a form
+  // section slugs from its name like any other section. Its anchor comes
+  // from an explicit `anchor` field instead (see below).
+  assert.equal(sectionId('Booking (form)'), 'booking-form');
+  assert.equal(sectionId({ name: 'Booking (form)', layoutPattern: 'form' }), 'booking-form');
+  // ...unless the section declares an anchor explicitly.
+  assert.equal(sectionId({ name: 'Booking (form)', layoutPattern: 'form', anchor: 'pesan' }), 'pesan');
   // A form section WITHOUT the marker slugs from its name.
   assert.equal(sectionId({ name: 'Booking Kursi Kamu', layoutPattern: 'form' }), 'booking-kursi-kamu');
 });
@@ -87,12 +129,15 @@ test('validateContract: golden contract passes structural validation (Fase 4A)',
   assert.equal(result.failures.length, 0);
 });
 
-test('validateContract: an extra colorRoles key still fails the schema-strict check', () => {
+test('validateContract: an extra colorRoles key warns as an unknown extension, no longer fails', () => {
+  // Fase 14 (QA_MAP §2a/§3): unknown fields are warnings now, not
+  // failures — a contract may carry a new field (e.g. signalElements)
+  // without failing structural validation.
   const contract = JSON.parse(JSON.stringify(goldenContract));
   contract.colorRoles.signalElements = ['header a.cta (background)'];
   const result = validateContract(contract, { patternsDir: join(ROOT, 'data', 'patterns') });
-  assert.equal(result.ok, false);
-  assert.ok(result.failures.some((f) => f.check.includes('no extra keys')), 'an extra colorRoles key must fail (schema additionalProperties: false)');
+  assert.ok(result.warnings.some((w) => w.check.includes('colorRoles: unknown key') && w.check.includes('signalElements')), 'an extra colorRoles key must warn as an unknown extension');
+  assert.ok(!result.failures.some((f) => f.check.includes('colorRoles') || f.check.includes('signalElements')), 'the extra key must not fail validation any more');
 });
 
 test('validateContract: kind=mood without moodNote fails the moodNote check (Fase 3C)', () => {
@@ -128,7 +173,7 @@ test('validateContract: kind=promise with promisesAttested=true passes the copy 
 });
 
 test('compileContract: golden contract + content pack reproduces the golden structure', () => {
-  const { html, report } = compileContract(goldenContract, goldenContent);
+  const { html, report } = compileContract(compilable(goldenContract, RODA_STEPS), goldenContent);
   assert.equal(report.placeholders.length, 0, `unexpected TODO placeholders: ${report.placeholders.join('; ')}`);
   assert.equal(report.revealUsed, 21);
   assert.equal(report.revealDeclared, 21);
@@ -141,9 +186,12 @@ test('compileContract: golden contract + content pack reproduces the golden stru
   assert.match(html, /Sepeda kembali/);
   assert.match(html, /jalan hari ini\./);
   assert.match(html, /assets\/workshop\.jpg/);
-  assert.match(html, /<details>/);
+  // Fase 14 (C-19): the legacy FAQ accordion inside the gallery is
+  // deleted — FAQ renders only from a dedicated faq section, and Roda
+  // Pagi has none, so the body carries no <details> at all (the raw html
+  // still mentions '<details>' twice, in CSS comments inside <style>).
   const bodyOnly = html.split('</style>')[1] ?? html;
-  assert.equal((bodyOnly.match(/<details>/g) ?? []).length, 5, 'faqMin 5');
+  assert.equal((bodyOnly.match(/<details>/g) ?? []).length, 0, 'no FAQ accordion in the gallery any more (C-19)');
   assert.equal((html.match(/<figure/g) ?? []).length, 4, 'galleryMin 4 captioned figures page-wide');
   assert.match(html, /data-scrub/);
   assert.match(html, /prefers-reduced-motion/);
@@ -153,7 +201,7 @@ test('compileContract: golden contract + content pack reproduces the golden stru
 });
 
 test('compileContract: without a content pack it emits TODO placeholders, never invented copy', () => {
-  const { html, report } = compileContract(goldenContract, {});
+  const { html, report } = compileContract(compilable(goldenContract, RODA_STEPS), {});
   assert.ok(report.placeholders.length > 0, 'missing copy must be reported');
   assert.match(html, /TODO:/);
   // NOTE: the contract's own `brief` string names the services, so it may
@@ -170,11 +218,16 @@ test('briefToContract: Roda Pagi brief produces a 32-key DRAFT contract + conten
   assert.equal(contract.schemaVersion, 2.7);
   assert.equal(contract.operatorApproval.by, 'DRAFT — not operator-approved');
   assert.equal(contract.hero.copy.promisesAttested, false, 'a draft cannot attest');
-  assert.equal(contract.sections.length, 7);
+  // Fase 14 (B-02/B-03): the brief declares no sections and no hero
+  // framing, so the draft carries EMPTY sections + explicit TODO warnings
+  // instead of the old 7-section bengkel template — the operator must
+  // choose them before the build can run.
+  assert.equal(contract.sections.length, 0);
+  assert.ok(warnings.some((w) => w.includes('TODO: section belum dipilih')), 'draft must TODO the missing sections');
+  assert.ok(warnings.some((w) => w.includes('TODO: hero framing belum dipilih')), 'draft must TODO the missing hero framing');
   assert.equal(content.services.groups.length, 2);
   assert.equal(content.faq.length, 5);
   assert.equal(content.services.flat.length, 6);
-  assert.ok(warnings.length === 0, `unexpected warnings: ${warnings.join('; ')}`);
   const check = validateContract(contract, { patternsDir: join(ROOT, 'data', 'patterns') });
   assert.ok(check.failures.some((f) => f.check.includes('hero.copy.kind')), 'draft must fail the kind gate: the operator must declare promise or mood');
 });
@@ -185,10 +238,18 @@ test('CLI: --help exits 0', () => {
   assert.match(res.stdout, /ades build/);
 });
 
-test('CLI: build --validate refuses a contract with an extra colorRoles key and writes nothing', () => {
-  const src = mkdtempSync(join(tmpdir(), 'ades-strict-src-'));
+test('CLI: build --validate no longer refuses a contract for an extra colorRoles key (warning, not a fail)', () => {
+  // Fase 14 (QA_MAP §2a/§3): an unknown field is a warning now, not a
+  // failure — the extra key must warn in validation and must never be the
+  // reason a build refuses. (The staged build below still exits 1, but
+  // for the missing assets in the temp dir — no FAIL line may name
+  // signalElements — and it writes nothing.)
   const bad = JSON.parse(JSON.stringify(goldenContract));
   bad.colorRoles.signalElements = ['header a.cta (background)'];
+  const check = validateContract(bad, { patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(check.warnings.some((w) => w.check.includes('colorRoles: unknown key') && w.check.includes('signalElements')), 'the extra key must warn as an unknown extension');
+  assert.ok(!check.failures.some((f) => f.check.includes('signalElements')), 'the extra key must not fail validation');
+  const src = mkdtempSync(join(tmpdir(), 'ades-strict-src-'));
   writeFileSync(join(src, 'visual-contract.json'), `${JSON.stringify(bad, null, 2)}\n`);
   const contentPath = join(src, 'content.json');
   copyFileSync(GOLDEN_CONTENT, contentPath);
@@ -197,8 +258,13 @@ test('CLI: build --validate refuses a contract with an extra colorRoles key and 
     [CLI, 'build', join(src, 'visual-contract.json'), '--content', contentPath, '-o', out, '--validate'],
     { encoding: 'utf8' });
   assert.equal(res.status, 1);
-  assert.equal(existsSync(join(out, 'index.html')), false, 'strict failure must not leave a generated file');
-  assert.match(res.stdout + res.stderr, /signalElements/);
+  assert.equal(existsSync(join(out, 'index.html')), false, 'refused build must not leave a generated file');
+  // Fase 14 (koordinator, 12 Des 2026): bin/ades.mjs printValidation now
+  // PRINTS structural warnings — so the CLI output DOES name
+  // signalElements, on a WARN line. The rule that still holds: no FAIL
+  // line may name it (the key is a warning, not a refusal).
+  assert.ok((res.stdout + res.stderr).includes('WARN') && (res.stdout + res.stderr).includes('signalElements'), 'the extra key must surface as a warning in CLI output');
+  assert.ok(!(res.stdout + res.stderr).split('\n').some((l) => l.includes('FAIL') && l.includes('signalElements')), 'no FAIL line may name signalElements — the key is a warning, not a refusal');
 });
 
 test('CLI: build --validate passes the golden contract when vendor + photo assets are staged (Fase 4A)', () => {
@@ -237,14 +303,19 @@ test('CLI: build --validate passes the golden contract when vendor + photo asset
   assert.equal(res.status, 0, res.stdout + res.stderr);
   assert.ok(existsSync(join(out, 'index.html')));
   assert.ok(existsSync(join(out, 'visual-contract.json')));
-  assert.match(res.stdout, /144\/144 checks passed/); // Fase 12: +1 scaffold check (was 143/143)
-  assert.match(res.stdout, /396\/396 repo-validator checks passed/); // Fase 12: +1 scaffold check in validateV2_7 (was 395/395)
+  assert.match(res.stdout, /64\/64 checks passed/); // Fase 14 (QA_MAP §2/§3): form gates deleted — structural checks 144 -> 64 for the golden contract
+  assert.match(res.stdout, /228\/228 repo-validator checks passed/); // Fase 14 (QA_MAP §2): repo-validator checks 396 -> 228 (deleted form gates, 0 new failures)
 });
 
 test('CLI: build without --validate generates a scaffold and reports its limits', () => {
   const out = mkdtempSync(join(tmpdir(), 'ades-build-'));
+  const src = mkdtempSync(join(tmpdir(), 'ades-build-src-'));
+  // Fase 14 (C-01/C-20): the on-disk golden contract carries no scaffold
+  // and no declared form steps, so the build stages an annotated copy.
+  const stagedPath = join(src, 'visual-contract.json');
+  writeFileSync(stagedPath, `${JSON.stringify(compilable(goldenContract, RODA_STEPS), null, 2)}\n`);
   const res = spawnSync(process.execPath,
-    [CLI, 'build', GOLDEN_CONTRACT, '--content', GOLDEN_CONTENT, '-o', out],
+    [CLI, 'build', stagedPath, '--content', GOLDEN_CONTENT, '-o', out],
     { encoding: 'utf8' });
   assert.equal(res.status, 0, res.stdout + res.stderr);
   assert.ok(existsSync(join(out, 'index.html')));
@@ -265,7 +336,7 @@ test('validateContract: Senja + Arunika contracts pass structural validation (Fa
 });
 
 test('compileContract: Senja renders every section with a dedicated renderer (Fase 6B)', () => {
-  const { html, report } = compileContract(senjaContract, senjaContent);
+  const { html, report } = compileContract(senjaCompilable(senjaContract), senjaContent);
   assert.equal(report.placeholders.length, 0, `unexpected TODO placeholders: ${report.placeholders.join('; ')}`);
   assert.equal(report.revealUsed, 0);
   assert.equal(report.revealDeclared, 0);
@@ -284,8 +355,11 @@ test('compileContract: Senja renders every section with a dedicated renderer (Fa
   assert.match(html, /class="process-list"/);
   assert.doesNotMatch(html, /class="process-sticky"/);
   // Generic booking form: barber picker, time slots, live summary.
-  assert.match(html, /name="barber"/);
-  assert.match(html, /name="jam"/);
+  // Fase 14 (C-20): the form is step-driven — fields are named step-N
+  // after the declared steps (0 person/barber, 2 time/jam), not
+  // name="barber"/name="jam" from the deleted legacy form.
+  assert.match(html, /name="step-0"/);
+  assert.match(html, /name="step-2"/);
   assert.match(html, /id="summary"/);
   assert.match(html, /id="meter-label"/);
   assert.match(html, /Siapa saja/);
@@ -293,7 +367,7 @@ test('compileContract: Senja renders every section with a dedicated renderer (Fa
 });
 
 test('compileContract: Arunika renders dark + marquee + sticky process + WA handoff (Fase 6B)', () => {
-  const { html, report } = compileContract(arunikaContract, arunikaContent);
+  const { html, report } = compileContract(compilable(arunikaContract, ARUNIKA_STEPS), arunikaContent);
   assert.equal(report.placeholders.length, 0, `unexpected TODO placeholders: ${report.placeholders.join('; ')}`);
   assert.equal(report.revealUsed, 62);
   assert.equal(report.revealDeclared, 62);
@@ -306,10 +380,22 @@ test('compileContract: Arunika renders dark + marquee + sticky process + WA hand
   assert.match(html, /--c-signal:#E8A33D/);
   assert.match(html, /--c-wa:#22C064/);
   assert.doesNotMatch(html, /background:var\(--paper\)/);
-  // H1: only the LAST line is amber; line 2 is plain.
-  assert.match(html, /<span class="line hl">Harga jelas\.<\/span>/);
-  assert.match(html, /<span class="line">Tanpa antre\.<\/span>/);
+  // Fase 14 (C-04): H1 colour is a per-line DECLARATION, not the old law
+  // "last line is always action". Arunika declares highlightedLine 0, so
+  // line 1 is the lead and lines 2–3 are plain — no line is 'hl'.
   assert.match(html, /<span class="line lead">Potong rapi\.<\/span>/);
+  assert.match(html, /<span class="line">Tanpa antre\.<\/span>/);
+  assert.match(html, /<span class="line">Harga jelas\.<\/span>/);
+  assert.doesNotMatch(html, /class="line hl"/, 'no line declares tone action');
+  // ...and a line that DOES declare tone 'action' renders 'line hl':
+  const actionH1 = compilable(arunikaContract, ARUNIKA_STEPS);
+  actionH1.hero.h1Lines = [
+    { text: 'Potong rapi.', tone: 'plain' },
+    { text: 'Tanpa antre.', tone: 'plain' },
+    { text: 'Harga jelas.', tone: 'action' },
+  ];
+  const { html: actionHtml } = compileContract(actionH1, arunikaContent);
+  assert.match(actionHtml, /<span class="line hl">Harga jelas\.<\/span>/, 'a line declared tone action renders hl (C-04)');
   // Marquee handoff, service cards + dim-note, lead rule card, sticky process.
   assert.match(html, /class="marquee"/);
   assert.match(html, /Tanpa Antre/);
@@ -335,9 +421,9 @@ test('compileContract: Arunika renders dark + marquee + sticky process + WA hand
 });
 
 test('compileContract: signal list is computed, not hardcoded (Fase 6B)', () => {
-  const { report: senja } = compileContract(senjaContract, senjaContent);
+  const { report: senja } = compileContract(senjaCompilable(senjaContract), senjaContent);
   assert.deepEqual(senja.signalEmitted, ['header a.cta', 'hero a.cta', 'button.submit', 'span.status', '.timetable .closed .day', 'h1 .line.hl']);
-  const { report: arunika } = compileContract(arunikaContract, arunikaContent);
+  const { report: arunika } = compileContract(compilable(arunikaContract, ARUNIKA_STEPS), arunikaContent);
   assert.ok(!arunika.signalEmitted.includes('.timetable .closed .day'), 'Arunika never closes — no closed-day marker is emitted');
   assert.equal(arunika.signalEmitted.length, 5);
 });
@@ -345,7 +431,7 @@ test('compileContract: signal list is computed, not hardcoded (Fase 6B)', () => 
 // ------------------------------------------------- Fase 6B round 3 ---
 
 test('compileContract round 3: barber photos + pick links preselect the form (Fase 6B)', () => {
-  const { html } = compileContract(senjaContract, senjaContent);
+  const { html } = compileContract(senjaCompilable(senjaContract), senjaContent);
   // One photo per barber, from the content pack (asset + verbatim alt).
   for (const [file, alt] of [
     ['assets/barber-bimo.jpg', 'Marcelo Verfe'],
@@ -355,7 +441,15 @@ test('compileContract round 3: barber photos + pick links preselect the form (Fa
     assert.match(html, new RegExp(`<img class="card-photo" src="${file}" alt="[^"]*${alt}`));
   }
   assert.match(html, /width="900" height="1125"/, 'photo dims come from the contract imagery entry');
+  // Fase 14 (C-20): the form is step-driven — fields are named step-N
+  // after the declared steps (0 person/barber, 2 time/jam), not
+  // name="barber"/name="jam" from the deleted legacy form.
+  assert.match(html, /name="step-0"/);
+  assert.match(html, /name="step-2"/);
   // Pick links are real buttons with the data the form script reads.
+  // MENUNGGU PERBAIKAN ANCHOR KOORDINATOR (Fase 14): the pick link below
+  // still asserts href="#pesan" — it flips to the form id once the form
+  // section gets its explicit `anchor: 'pesan'`. Left as-is on purpose.
   assert.match(html, /<a class="pick btn" href="#pesan" data-pick-barber="Bimo">Pilih Bimo<\/a>/);
   assert.match(html, /document\.addEventListener\("click", function \(ev\)/);
   assert.match(html, /a\[data-pick-service\], a\[data-pick-barber\]/);
@@ -366,8 +460,8 @@ test('compileContract round 3: barber photos + pick links preselect the form (Fa
 });
 
 test('compileContract round 3: live summary is outside the <form> in a sticky dark aside (Fase 6B)', () => {
-  for (const [label, contract, content] of [['Senja', senjaContract, senjaContent], ['Arunika', arunikaContract, arunikaContent]]) {
-    const { html } = compileContract(contract, content);
+  for (const [label, contract, content, steps] of [['Senja', senjaContract, senjaContent, SENJA_STEPS], ['Arunika', arunikaContract, arunikaContent, ARUNIKA_STEPS]]) {
+    const { html } = compileContract(compilable(contract, steps), content);
     const formBlock = html.match(/<form class="booking[^>]*>[\s\S]*?<\/form>/)[0];
     assert.ok(!formBlock.includes('id="summary"'), `${label}: the summary must not sit inside the form (qa-site reads it as a confirmation)`);
     assert.match(html, /<div class="order-grid generic">/, `${label}: generic grid, form left + aside right`);
@@ -380,12 +474,12 @@ test('compileContract round 3: live summary is outside the <form> in a sticky da
 });
 
 test('compileContract round 3: on-dark contrast vars pass 4.5:1 on the dark surfaces (Fase 6B)', () => {
-  for (const [label, contract, content, darkBg] of [
-    ['Senja', senjaContract, senjaContent, '#26160E'],
-    ['Arunika', arunikaContract, arunikaContent, '#141311'],
-    ['Roda', goldenContract, goldenContent, '#1E2A2E'],
+  for (const [label, contract, content, darkBg, steps] of [
+    ['Senja', senjaContract, senjaContent, '#26160E', SENJA_STEPS],
+    ['Arunika', arunikaContract, arunikaContent, '#141311', ARUNIKA_STEPS],
+    ['Roda', goldenContract, goldenContent, '#1E2A2E', RODA_STEPS],
   ]) {
-    const { html } = compileContract(contract, content);
+    const { html } = compileContract(compilable(contract, steps), content);
     const varOf = (name) => (html.match(new RegExp(`--${name}:([^;]+);`)) ?? [])[1];
     for (const name of ['c-muted-on-dark', 'c-signal-on-dark', 'c-signal-on-surface']) {
       const v = varOf(name);
@@ -397,7 +491,7 @@ test('compileContract round 3: on-dark contrast vars pass 4.5:1 on the dark surf
     if (label === 'Arunika') assert.equal(varOf('c-signal-on-dark'), '#E8A33D');
   }
   // The H1 action line and the closed day use the on-dark variants.
-  const { html: senjaHtml } = compileContract(senjaContract, senjaContent);
+  const { html: senjaHtml } = compileContract(senjaCompilable(senjaContract), senjaContent);
   assert.match(senjaHtml, /\.hero h1 \.hl\{color:var\(--c-signal-on-dark\)\}/);
   assert.match(senjaHtml, /\.timetable \.closed \.day\{color:var\(--c-signal-on-surface\)\}/);
   // CTA band is a dark section: it carries on-dark so its kicker + sub
@@ -406,13 +500,13 @@ test('compileContract round 3: on-dark contrast vars pass 4.5:1 on the dark surf
 });
 
 test('compileContract round 3: layout fixes — FAQ box, pin type, process rail, dividers, Kunjungi (Fase 6B)', () => {
-  const { html: senjaHtml } = compileContract(senjaContract, senjaContent);
+  const { html: senjaHtml } = compileContract(senjaCompilable(senjaContract), senjaContent);
   assert.match(senjaHtml, /\.faq details:not\(\[open\]\) p\{display:none\}/, 'closed-details answer must not keep a layout box');
   assert.match(senjaHtml, /\.visually-hidden\{[^}]*line-height:0/, 'hidden H1 spans must not overlay the wordmark');
   assert.match(senjaHtml, /pinType: 'transform'/, 'transform pin, not fixed-position pin (CLS 0.4735)');
   assert.match(senjaHtml, /<div class="process-rail divider" aria-hidden="true"><\/div>/, 'non-sticky process gets the divider rail');
   assert.match(senjaHtml, /header\.site \.wrap\{display:flex;flex-wrap:wrap/, 'header wraps at 320px');
-  const { html: arunikaHtml } = compileContract(arunikaContract, arunikaContent);
+  const { html: arunikaHtml } = compileContract(compilable(arunikaContract, ARUNIKA_STEPS), arunikaContent);
   // Sticky process: the section head lives inside the pin column, and the
   // caption is a badge (the section's 4th component kind).
   assert.match(arunikaHtml, /<div class="process-pin">\s*<div class="section-head/, 'head moves into the pin');
@@ -440,12 +534,12 @@ test('compileContract: form-less site links order CTAs to the primary CTA, never
   const noForm = JSON.parse(JSON.stringify(goldenContract));
   noForm.sections = noForm.sections.filter((s) => s.layoutPattern !== 'form');
   noForm.hero.primaryCTA = { label: 'Pesan paket starter', destination: 'https://wa.me/6281246027946', expectedResult: 'Opens WhatsApp chat', placement: 'Hero' };
-  const { html } = compileContract(noForm, goldenContent);
+  const { html } = compileContract(compilable(noForm, RODA_STEPS), goldenContent);
   assert.doesNotMatch(html, /href="#pesan"/, 'no dead #pesan anchor on a form-less site');
   assert.match(html, /href="https:\/\/wa\.me\/6281246027946">Pesan paket starter<\/a>/, 'price-board order CTA goes to WhatsApp');
   assert.match(html, /<a class="btn" href="https:\/\/wa\.me\/6281246027946">Pesan paket starter<\/a>/, 'timetable order CTA goes to WhatsApp');
   // A site WITH a form is unchanged: order CTAs keep the form anchor.
-  const { html: withForm } = compileContract(goldenContract, goldenContent);
+  const { html: withForm } = compileContract(compilable(goldenContract, RODA_STEPS), goldenContent);
   assert.match(withForm, /href="#pesan"/, 'Roda Pagi keeps its form anchor');
 });
 
@@ -453,7 +547,7 @@ test('compileContract: mobile hero has no dead padding above the photo band (Fas
   // The generic section padding (56px top at <=640px) sat above the mobile
   // photo band and pushed the Pilot 1 hero CTA below the 844px fold (top
   // 894px in v1). The mobile query must zero the hero's top padding.
-  const { html } = compileContract(goldenContract, goldenContent);
+  const { html } = compileContract(compilable(goldenContract, RODA_STEPS), goldenContent);
   const mobile = html.match(/@media \(max-width:640px\)\{([\s\S]*?)\n\}/);
   assert.ok(mobile, 'mobile media query must exist');
   assert.match(mobile[1], /\.hero\{padding-top:0\}/, 'hero top padding is zeroed on mobile');
@@ -465,21 +559,30 @@ test('compileContract: mobile hero has no dead padding above the photo band (Fas
 function mWarnings(contract, content) {
   return compileContract(contract, content, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') }).report.warnings;
 }
+function mReport(contract, content) {
+  return compileContract(contract, content, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') }).report;
+}
 function hasWarning(warnings, needle) {
   return warnings.some((w) => w.includes(needle));
 }
 
 test('M1: Pilot 1 v6 (proof strip at position 2) passes; a contract with no proof in the first 2 sections warns', () => {
   const w6 = mWarnings(pilotContract, pilotContent);
-  assert.ok(!hasWarning(w6, 'no proof element within the first 2 sections'), `v6 must not warn M1: ${w6.join('; ')}`);
+  assert.ok(!hasWarning(w6, 'proof.placement'), `v6 must not warn M1: ${w6.join('; ')}`);
+  // Fase 14 (C-16): M1 is declaration-gated — the warning fires ONLY when
+  // the contract declares proof.placement; without the declaration there
+  // is no warning even with no proof early.
   const noProof = JSON.parse(JSON.stringify(goldenContract));
+  noProof.scaffold = 'monument';
   noProof.sections = [
     goldenContract.sections[0],
-    { ...goldenContract.sections[1], name: 'Tentang Kami', layoutPattern: 'single-column' },
-    { ...goldenContract.sections[2], name: 'Layanan', layoutPattern: 'single-column' },
+    { ...goldenContract.sections[1], name: 'Tentang Kami' },
+    { ...goldenContract.sections[2], name: 'Layanan' },
   ];
+  assert.ok(!hasWarning(mWarnings(noProof, goldenContent), 'proof.placement'), 'no proof.placement declared must not warn M1 (C-16)');
+  noProof.proof = { ...(noProof.proof ?? {}), placement: { withinSectionsAfterHero: 2 } };
   const w = mWarnings(noProof, goldenContent);
-  assert.ok(hasWarning(w, 'no proof element within the first 2 sections'), 'no proof early must warn M1');
+  assert.ok(hasWarning(w, 'proof.placement: no proof element within the first 2 sections after the hero'), 'declared proof.placement with no proof early must warn M1');
 });
 
 test('M2: all four v6 Kenapa cards carry a stat; one card without a number warns', () => {
@@ -493,7 +596,11 @@ test('M2: all four v6 Kenapa cards carry a stat; one card without a number warns
 test('M3: empty testimonials warn informatively; a testimonial without org warns; examples are labelled', () => {
   const empty = JSON.parse(JSON.stringify(pilotContent));
   empty.testimonials = [];
-  assert.ok(hasWarning(mWarnings(pilotContract, empty), 'no named testimonials on this page'), 'empty testimonials must record the M3 fact');
+  // Fase 14 (C-16 / QA_MAP §6 R-NOTESTI): zero named testimonials is an
+  // INFO diagnostic, not a warning — trust rests on internal proof only.
+  const dEmpty = mReport(pilotContract, empty).diagnostics;
+  assert.ok(dEmpty.some((d) => d.includes('R-NOTESTI') && d.includes('no named testimonials on this page')), 'empty testimonials must record the R-NOTESTI info diagnostic');
+  assert.ok(!hasWarning(mWarnings(pilotContract, empty), 'no named testimonials'), 'empty testimonials must NOT warn (R-NOTESTI is info, not a warning)');
   const bad = JSON.parse(JSON.stringify(pilotContent));
   bad.testimonials = [{ name: 'Budi', role: 'Owner', org: '', outcome: 'Omzet naik' }];
   assert.ok(hasWarning(mWarnings(pilotContract, bad), 'testimonials without full attribution'), 'unattributed testimonial must warn M3');
@@ -528,18 +635,29 @@ test('M5: v6 numeric claims are attributed; dropping proofNumbers warns', () => 
 
 test('M6: v6 hero has primary + secondary CTA; dropping the secondary warns', () => {
   const w6 = mWarnings(pilotContract, pilotContent);
-  assert.ok(!hasWarning(w6, 'hero has no secondary CTA'), `v6 must not warn M6: ${w6.join('; ')}`);
+  assert.ok(!hasWarning(w6, 'dualCTA'), `v6 must not warn M6: ${w6.join('; ')}`);
+  // Fase 14 (C-16): M6 is declaration-gated — hero.dualCTA must be
+  // declared true before the missing secondary CTA warns; without the
+  // declaration, dropping it is silent.
   const c = JSON.parse(JSON.stringify(pilotContract));
   delete c.hero.secondaryCTA;
-  assert.ok(hasWarning(mWarnings(c, pilotContent), 'hero has no secondary CTA'), 'hero without secondary CTA must warn M6');
+  assert.ok(!hasWarning(mWarnings(c, pilotContent), 'dualCTA'), 'hero without secondary CTA must NOT warn M6 when dualCTA is not declared (C-16)');
+  c.hero.dualCTA = true;
+  assert.ok(hasWarning(mWarnings(c, pilotContent), 'hero.dualCTA is declared but the hero has no secondary CTA'), 'declared dualCTA without a secondary CTA must warn M6');
 });
 
 test('M7: v6 closing tagline echoes the process steps; a tagline that echoes none warns', () => {
   const w6 = mWarnings(pilotContract, pilotContent);
-  assert.ok(!hasWarning(w6, 'closing CTA band does not echo any process step'), `v6 must not warn M7: ${w6.join('; ')}`);
+  assert.ok(!hasWarning(w6, 'echoesProcess'), `v6 must not warn M7: ${w6.join('; ')}`);
+  // Fase 14 (C-16): M7 is declaration-gated — closing.echoesProcess must
+  // be declared true before a non-echoing tagline warns; without the
+  // declaration the same tagline stays silent.
+  const c = JSON.parse(JSON.stringify(pilotContract));
+  c.closing = { echoesProcess: true };
   const bad = JSON.parse(JSON.stringify(pilotContent));
   bad.ctaBand.tagline = 'Pesan sekarang, jangan tunggu lagi!';
-  assert.ok(hasWarning(mWarnings(pilotContract, bad), 'closing CTA band does not echo any process step'), 'non-echoing tagline must warn M7');
+  assert.ok(hasWarning(mWarnings(c, bad), 'closing.echoesProcess is declared but the closing CTA band does not echo any process step'), 'declared echoesProcess with a non-echoing tagline must warn M7');
+  assert.ok(!hasWarning(mWarnings(pilotContract, bad), 'echoesProcess'), 'non-echoing tagline must NOT warn M7 when echoesProcess is not declared (C-16)');
 });
 
 test('M8: v6 answers an objection outside the FAQ; scrubbing objection words from copy warns', () => {
@@ -550,17 +668,38 @@ test('M8: v6 answers an objection outside the FAQ; scrubbing objection words fro
   assert.ok(hasWarning(mWarnings(c, pilotContent), 'no section outside the FAQ answers an objection'), 'no objection in copy must warn M8');
 });
 
-test('C1: v6 proof strip renders 4 stat blocks in a flex strip (not a card grid), 0 cards-empty placeholder', () => {
+test('C1: v9 proof ledger renders rows from proofNumbers (not a card grid); proof-strip renderer still works when declared', () => {
+  // Fase 14 (v9): Pilot 1's "Bukti Angka" is a proof-LEDGER now, not a
+  // proof-strip — the strip renderer is kept as a registry choice, not
+  // deleted. Both shapes are asserted: the live v9 ledger, and the strip
+  // on a contract that still declares layoutPattern 'proof-strip'.
   const { html, report } = compileContract(pilotContract, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
-  assert.strictEqual((html.match(/class="proof-stat/g) ?? []).length, 4, 'proof strip must render 4 stat blocks');
-  assert.ok(html.includes('<div class="strip">'), 'proof strip must use the flex .strip, not the .cards grid');
-  assert.ok(!html.includes('cards-empty'), 'v6 must not contain a cards-empty placeholder');
-  assert.ok(html.includes('id="bukti-angka"'), 'proof strip section id must be bukti-angka');
-  assert.ok(report.placeholders.length === 0, `v6 must have 0 placeholders, got: ${report.placeholders.join('; ')}`);
+  assert.ok(html.includes('<section class="ledger" id="bukti-angka"'), 'v9 Bukti Angka must render as a ledger section');
+  const bukti = html.split('id="bukti-angka"')[1].split('</section>')[0];
+  assert.strictEqual((bukti.match(/class="ledger-row/g) ?? []).length, 9, 'v9 proof ledger must render 9 ledger rows (proofNumbers)');
+  assert.ok(!html.includes('cards-empty'), 'v9 must not contain a cards-empty placeholder');
+  assert.ok(html.includes('id="bukti-angka"'), 'proof ledger section id must be bukti-angka');
+  // Fase 14 (C-14): no 3D scene is emitted without a declared
+  // motion.webgl.scene — v9 declares no 3D section at all, so the build
+  // records no placeholder here. The C-14 rule itself is asserted below
+  // on a clone that adds an undeclared scene section.
+  assert.deepEqual(report.placeholders, []);
+  const scene = JSON.parse(JSON.stringify(pilotContract));
+  scene.sections.push({ name: 'Adegan 3D', role: 'scene', layoutPattern: 'single-column', purpose: 'Adegan 3D', visualIdea: 'Adegan 3D' });
+  scene.patterns = [...(scene.patterns ?? []), { pattern: 'threejs-signature-scene' }];
+  const r3 = compileContract(scene, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(r3.report.placeholders.includes('3D scene for "Adegan 3D" not declared (motion.webgl.scene) — no 3D scene emitted (Fase 14 C-14)'), 'an undeclared 3D scene must be an honest placeholder, never a hardcoded TorusKnot');
+  // Strip renderer regression (v6/v8 shape, still a registry choice):
+  const strip = JSON.parse(JSON.stringify(pilotContract));
+  strip.sections.find((s) => s.name === 'Bukti Angka').layoutPattern = 'proof-strip';
+  const r2 = compileContract(strip, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.strictEqual((r2.html.match(/class="proof-stat/g) ?? []).length, 4, 'proof strip must render 4 stat blocks');
+  assert.ok(r2.html.includes('<div class="strip">'), 'proof strip must use the flex .strip, not the .cards grid');
+  assert.ok(!r2.html.includes('cards-empty'), 'proof strip must not contain a cards-empty placeholder');
 });
 
 test('C1 regression: contracts without proofStrip keep the old behaviour (Roda Pagi)', () => {
-  const { html } = compileContract(goldenContract, goldenContent);
+  const { html } = compileContract(compilable(goldenContract, RODA_STEPS), goldenContent);
   assert.ok(!html.includes('<section class="proof-strip"'), 'Roda Pagi has no proofStrip and must not render a proof-strip section');
   assert.ok(!html.includes('cards-empty'), 'Roda Pagi must not gain a cards-empty placeholder');
 });
@@ -578,30 +717,45 @@ test('Fase 13: case-study section renders result cards with the Contoh badge; em
   assert.ok(r2.report.placeholders.some((p) => p.includes('case studies')), 'empty caseStudies must be a TODO placeholder, never invented cases');
 });
 
-test('Fase 13: proof strip directly after the hero carries data-static-handoff (qa-commercial check 11)', () => {
+test('Fase 13/14: handoff is declared, not assumed — v9 declares none; a proof strip directly after the hero still carries data-static-handoff', () => {
+  // Fase 14 (v9): Pilot 1 declares hero.handoff.kind 'none' — no band,
+  // no marker. The marker itself is kept: a proof-strip section directly
+  // after the hero still carries data-static-handoff (qa-commercial
+  // check 11, Fase 13), and one moved away from the hero does not.
   const { html } = compileContract(pilotContract, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
-  assert.ok(html.includes('<section class="proof-strip" data-static-handoff'), 'v8 proof strip follows the hero and must carry the handoff marker');
-  const noProofFirst = JSON.parse(JSON.stringify(pilotContract));
+  assert.ok(!html.includes('data-static-handoff'), 'v9 declares handoff none and must carry no handoff marker');
+  const strip = JSON.parse(JSON.stringify(pilotContract));
+  strip.sections.find((s) => s.name === 'Bukti Angka').layoutPattern = 'proof-strip';
+  const r2 = compileContract(strip, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(r2.html.includes('<section class="proof-strip" data-static-handoff'), 'a proof strip directly after the hero must carry the handoff marker');
+  const noProofFirst = JSON.parse(JSON.stringify(strip));
   noProofFirst.sections = [noProofFirst.sections[0], noProofFirst.sections[2], noProofFirst.sections[1], ...noProofFirst.sections.slice(3)];
-  const r2 = compileContract(noProofFirst, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
-  assert.ok(!r2.html.includes('<section class="proof-strip" data-static-handoff'), 'a proof strip NOT directly after the hero must not claim to be the handoff');
+  const r3 = compileContract(noProofFirst, pilotContent, { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') });
+  assert.ok(!r3.html.includes('<section class="proof-strip" data-static-handoff'), 'a proof strip NOT directly after the hero must not claim to be the handoff');
 });
 
 test('Fase 13: scaffold orders include Testimoni + Studi Kasus and stay order-safe', async () => {
-  const { SCAFFOLD_ORDERS, isOrderSafe, orderSectionsFor } = await import('../src/compiler/iterate.mjs');
-  for (const [name, order] of Object.entries(SCAFFOLD_ORDERS)) {
-    assert.ok(order.includes('Testimoni'), `${name}: order must include Testimoni`);
-    assert.ok(order.includes('Studi Kasus'), `${name}: order must include Studi Kasus`);
-    assert.strictEqual(order[0], 'Hero', `${name}: Hero first`);
-    assert.strictEqual(order[order.length - 1], 'Footer', `${name}: Footer last`);
-    const ordered = orderSectionsFor(pilotContract.sections, name).map((s) => s.name);
-    assert.ok(isOrderSafe(orderSectionsFor(pilotContract.sections, name)), `${name}: reordered v8 sections must stay order-safe (got ${ordered.join(' > ')})`);
+  const { SCAFFOLD_ROLE_ORDERS, isOrderSafe, orderSectionsFor } = await import('../src/compiler/iterate.mjs');
+  // Fase 14 (I-01): orders are ROLE orders now, not section-name lists —
+  // Testimoni is role 'voices', Studi Kasus is role 'evidence'. The
+  // sections below are the live Pilot 1 sections annotated with their
+  // roles (the live contract carries no roles yet — that annotation is
+  // the coordinator's job; the test annotates its own fixture).
+  const ROLE_BY_NAME = { Hero: 'hero', 'Bukti Angka': 'proof', 'Kenapa ADES': 'argument', Testimoni: 'voices', 'Cara Kerja': 'process', 'Layanan & Harga': 'price', 'Studi Kasus': 'evidence', 'Dibangun Dengan': 'wall', 'Adegan 3D': 'scene', 'Contoh Nyata': 'jolt', FAQ: 'objection', 'Jam & Lokasi': 'info', 'Siap Pesan?': 'closing', Footer: 'footer' };
+  const sections = pilotContract.sections.map((s) => ({ ...s, role: ROLE_BY_NAME[s.name] }));
+  for (const [name, order] of Object.entries(SCAFFOLD_ROLE_ORDERS)) {
+    assert.ok(order.includes('voices'), `${name}: order must include voices (Testimoni)`);
+    assert.ok(order.includes('evidence'), `${name}: order must include evidence (Studi Kasus)`);
+    assert.strictEqual(order[0], 'hero', `${name}: hero first`);
+    assert.strictEqual(order[order.length - 1], 'footer', `${name}: footer last`);
+    const ordered = orderSectionsFor(sections, name).map((s) => s.name);
+    assert.ok(isOrderSafe(orderSectionsFor(sections, name)), `${name}: reordered v8 sections must stay order-safe (got ${ordered.join(' > ')})`);
   }
 });
 
 test('Fase 11 regression: Roda Pagi, Senja, Arunika and Pilot 1 v6 all compile; warnings grow only by the new M-checks', () => {
-  for (const [label, c, content] of [['Roda Pagi', goldenContract, goldenContent], ['Senja', senjaContract, senjaContent], ['Arunika', arunikaContract, arunikaContent], ['Pilot 1 v6', pilotContract, pilotContent]]) {
-    const { report } = compileContract(c, content);
+  for (const [label, c, content, steps] of [['Roda Pagi', goldenContract, goldenContent, RODA_STEPS], ['Senja', senjaContract, senjaContent, SENJA_STEPS], ['Arunika', arunikaContract, arunikaContent, ARUNIKA_STEPS], ['Pilot 1 v6', pilotContract, pilotContent, null]]) {
+    const { report } = compileContract(steps ? compilable(c, steps) : c, content);
     assert.ok(Array.isArray(report.warnings), `${label}: warnings must be an array`);
     // No warning may be an error in disguise: M-checks are warnings by design.
     assert.ok(report.warnings.every((w) => typeof w === 'string'), `${label}: all warnings must be strings`);
