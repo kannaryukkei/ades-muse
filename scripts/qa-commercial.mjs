@@ -23,11 +23,16 @@
  *      the hero (wrap children + decorative visual + ticker) is at most
  *      hero.maxElements, at 1440px and at 390px. The hero must not be
  *      crowded (owner verdicts 1–2).
+ *      Fase 14 (QA_MAP §1): DELETED — replaced by R-HERO, a result check
+ *      ("one thing asked of the visitor visible in 5s", measured from the
+ *      render) that lives in src/compiler/compile.mjs.
  *   3. Text discipline — every <section>'s visible word count is at most
  *      text.maxWordsPerSection. Too much text makes visitors scroll
  *      mindlessly past crowded content (owner verdict 9). Repeated
  *      decorative content (ticker track, aria-hidden duplicates) is
  *      excluded from the count.
+ *      Fase 14 (QA_MAP §1): DELETED — a per-section word cap is form, not
+ *      readability; a long readable section (e.g. closing FAQ) is legitimate.
  *   4. Primary CTA in the hero — the contract's primary CTA text
  *      (`hero.primaryCTA.label` in v2.1, `cta.primary` in v1.2) appears
  *      in the rendered hero. The hero is the first impression and
@@ -42,6 +47,9 @@
  *      equals motion.revealCount in the contract. The Roda Pagi motion pass
  *      proved motion is what the owner judges (7/10 verdict); the contract
  *      must describe the build, not a wish.
+ *      Fase 14 (QA_MAP §1): DELETED — replaced by R-MOTION ("elements
+ *      claimed to move actually move", class-agnostic) in
+ *      src/compiler/compile.mjs.
  * v2.1 moves the primary CTA to `hero.primaryCTA.label` (check 4 reads it,
  * falling back to `cta.primary` for v1.2 contracts) and adds check 7
  * (hero visual matches the declared hero asset, when the contract
@@ -137,6 +145,17 @@
  * v2.5 build) — that is a ScrollTrigger start-position bug, not a
  * pin-position discontinuity, and needs its own gate.
  *
+ * Fase 14 (2026-12-12, QA_MAP §1) — form gates removed from this file.
+ * KEEP as hard render gates: 1 (hero evidence), 4 (primary CTA in hero),
+ * 5 (hero visual), 7 (hero asset), 17 (scrub scrubs), 18 (pin pins),
+ * 20 (pin continuity). DELETE: 3 (word cap), v2.3 (7) H1 benefit lines,
+ * v2.3 (8) highlighted line, v2.3 (9) live status, v2.3 (10) action colour,
+ * v2.3 (11) handoff, v2.4 (13) H1-wrap, v2.4 (15) signal cap, v2.5 (19)
+ * motion budget. REPLACE (old check deleted here; the result check lives
+ * in src/compiler/compile.mjs): 2 → R-HERO, 6 → R-MOTION, v2.3 (12) →
+ * R-PROOF, v2.4 (14) → R-FOCUS. DEMOTE: v2.4 (16) photo dominance →
+ * diagnostic info, no verdict. Hard render gates left: 7.
+ *
  * Exit 1 if any check fails; 0 otherwise.
  *
  * Graceful degradation: if Chromium cannot launch, the script does NOT fake
@@ -148,16 +167,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-  countLoudElements,
-  countSignalElements,
-  countVisualLines,
   isLoud,
   photoDominant,
 } from './v24-measure.mjs';
 import {
   scrubChanged,
   pinHeld,
-  withinBudget,
 } from './v25-measure.mjs';
 import {
   pinContinuityOk,
@@ -278,18 +293,14 @@ const v23Reason = v23Flag && String(contract.schemaVersion) !== '2.3'
     : v24Active
       ? `v2.4 gates active (${v24Reason}) — v2.3 gates run as part of v2.4`
       : `contract schemaVersion ${contract.schemaVersion ?? 'unknown'} and no --v23 flag`;
-// v2.4 check records: same shape as v23Checks. When the gates are
-// inactive every entry is NOT_APPLICABLE; when active they mirror the
-// appended checks (pass/fail) or NOT_VERIFIED if no render was produced.
+// Fase 14 (QA_MAP §1): the v2.4 check helpers are gone with the checks
+// they served. (13) H1-wrap and (15) signal cap are DELETED, (14)
+// focal-point is REPLACED by R-FOCUS in compile.mjs, and (16) photo
+// dominance is a diagnostic info record (pushed directly to v24Checks
+// at the check site, not via a check() call) — so v24check no longer
+// exists. The v24 measurements below (loud/signal/photo) are still
+// recorded as diagnostics.
 const v24Checks = [];
-function v24check(id, name, ok, detail = '') {
-  const rec = { id, name, status: ok ? 'pass' : 'fail', detail };
-  v24Checks.push(rec);
-  // Reuse the normal check() line so the console shows one stream; the
-  // v24 object in commercial.json carries the structured record.
-  check(`v2.4 (${id}) ${name}`, ok, detail);
-  return ok;
-}
 // v2.4 thresholds, resolved from the contract with system defaults. The
 // validator owns declarations; QA measures whenever the measurement is
 // possible, so a missing field falls back to the default here (and the
@@ -301,8 +312,10 @@ const V24_DEFAULTS = { signalMaxElements: 6, maxLoudElements: 1 };
 const v24SignalHex = contract.colorRoles?.signalHex ?? contract.hero?.actionColor ?? null;
 const v24SignalCap = typeof contract.colorRoles?.signalMaxElements === 'number'
   ? contract.colorRoles.signalMaxElements : V24_DEFAULTS.signalMaxElements;
-const v24MaxLoud = typeof contract.hero?.focalPoint?.maxLoudElements === 'number'
-  ? contract.hero.focalPoint.maxLoudElements : V24_DEFAULTS.maxLoudElements;
+// Fase 14 (QA_MAP §1): v24MaxLoud is gone with check (14) — the
+// focal-point budget is REPLACED by R-FOCUS in compile.mjs. The signal
+// hex/cap above are still resolved because the v24 measurements object
+// records them as diagnostics.
 function isPlainObject(v) {
   return v !== null && typeof v === 'object' && !Array.isArray(v);
 }
@@ -352,18 +365,11 @@ const v25MotionNames = Array.isArray(contract.motion?.patterns)
   : [];
 const v25ScrubDeclared = v25MotionNames.some((n) => n.includes('scrub'));
 const v25PinDeclared = v25MotionNames.some((n) => n.includes('pin'));
-// v2.3 check records: { id, name, status, detail }. When the gates are
-// inactive every entry is NOT_APPLICABLE; when active they mirror the
-// appended checks (pass/fail) or NOT_VERIFIED if no render was produced.
+// Fase 14 (QA_MAP §1): v23check is gone with the v2.3 render checks
+// (7)–(12) — all DELETED except (12), REPLACED by R-PROOF in
+// compile.mjs. The v23 object in commercial.json remains as a shell
+// ({ active, reason, checks: [] }) for report compatibility.
 const v23Checks = [];
-function v23check(id, name, ok, detail = '') {
-  const rec = { id, name, status: ok ? 'pass' : 'fail', detail };
-  v23Checks.push(rec);
-  // Reuse the normal check() line so the console shows one stream; the
-  // v23 object in commercial.json carries the structured record.
-  check(`v2.3 (${id}) ${name}`, ok, detail);
-  return ok;
-}
 
 let rendered = false;
 let renderError = null;
@@ -382,188 +388,41 @@ try {
   await page.goto(pathToFileURL(indexPath).href, { waitUntil: 'load' });
   rendered = true;
 
-  // The primary CTA label (check 4) is derived BEFORE the evaluate:
-  // the v2.3 CTA-colour measurement (check 10) needs it as an argument.
+  // The primary CTA label (check 4) is derived here for the Node-side
+  // check below. (Fase 14: it used to be passed into the evaluate for
+  // the v2.3 CTA-colour measurement (check 10) — check 10 is DELETED per
+  // QA_MAP §1, so the evaluate no longer takes a ctaLabel argument.)
   // (v2.1: canonical location is hero.primaryCTA.label; fall back to
   // cta.primary for v1.2 contracts, which keep the top-level cta object.)
   const cta = contract.hero?.primaryCTA?.label ?? contract.cta?.primary ?? '';
   ctaSource = contract.hero?.primaryCTA?.label ? 'hero.primaryCTA.label'
     : contract.cta?.primary ? 'cta.primary (v1.2 contract)' : 'none';
 
-  data = await page.evaluate(({ ctaLabel, signalHex }) => {
+  data = await page.evaluate(({ signalHex }) => {
     const hero = document.querySelector('section.hero') || document.querySelector('.hero');
     const heroText = hero ? hero.innerText : '';
-    // Visible block-level elements in the hero: the wrap's children plus
-    // the hero's own non-wrap children (decorative visual, ticker).
-    let heroElements = 0;
-    if (hero) {
-      for (const child of hero.children) {
-        if (child.classList.contains('wrap')) {
-          heroElements += [...child.children].filter(
-            (el) => getComputedStyle(el).display !== 'none',
-          ).length;
-        } else if (getComputedStyle(child).display !== 'none') {
-          heroElements += 1;
-        }
-      }
-    }
-    // Visible word count per section, excluding repeated decorative content.
-    const sections = [...document.querySelectorAll('section')].map((sec) => {
-      const clone = sec.cloneNode(true);
-      clone.querySelectorAll('.ticker-track, [aria-hidden="true"], script, style').forEach((el) => el.remove());
-      const words = (clone.innerText || '').split(/\s+/).filter(Boolean).length;
-      return { name: sec.className || sec.id || 'section', words };
-    });
+    // Fase 14 (QA_MAP §1): the hero element count is gone with check 2 —
+    // REPLACED by R-HERO in src/compiler/compile.mjs (one thing asked of
+    // the visitor visible in 5s, measured from the render, not counted
+    // against a cap). The perceived-element list below is still measured:
+    // it feeds the v24 diagnostics in commercial.json.
+    // Fase 14 (QA_MAP §1): the per-section word count is gone with check 3
+    // (DELETED — a word cap is form, not readability).
     const hasVisual = hero ? !!hero.querySelector('img, svg, picture, figure, video') : false;
     // First image inside the hero, resolved against the page URL (check 7).
     const heroImg = hero ? hero.querySelector('img') : null;
     const heroImgSrc = heroImg && heroImg.getAttribute('src')
       ? new URL(heroImg.getAttribute('src'), location.href).pathname : '';
-    // Scroll-reveal elements exist in the DOM whether or not they have been
-    // scrolled into view, so the count is stable on a fresh load.
-    const revealCount = document.querySelectorAll('.reveal').length;
-    // ---- v2.3 measurements (teardown §6, proposals 1/2/5) ----
-    // H1 lines: per-line spans when the H1 uses them, else <br>-separated
-    // lines (colour then falls back to the H1's own colour — a <br>-only
-    // H1 cannot carry a per-line highlight). One unbroken line is NOT
-    // separable: a highlight on it cannot be verified.
-    const h1 = hero ? hero.querySelector('h1') : document.querySelector('h1');
-    let h1Lines = [];
-    let h1Separable = false;
-    if (h1) {
-      const spans = [...h1.querySelectorAll('span')];
-      const hasBr = !!h1.querySelector('br');
-      h1Separable = hasBr || spans.length > 1;
-      const baseColor = getComputedStyle(h1).color;
-      if (spans.length) {
-        h1Lines = spans.map((s) => ({ text: s.innerText.trim(), color: getComputedStyle(s).color }));
-      } else if (hasBr) {
-        h1Lines = h1.innerText.split('\n').map((t) => t.trim()).filter(Boolean)
-          .map((t) => ({ text: t, color: baseColor }));
-      } else {
-        h1Lines = [{ text: h1.innerText.trim(), color: baseColor }];
-      }
-    }
-    // Live-status indicator in the hero: a running CSS animation, or a
-    // dot/pulse/live class (Arunika's pulsing green dot; Senja has a
-    // static status line and no indicator).
-    let liveIndicator = null;
-    if (hero) {
-      const cand = [...hero.querySelectorAll('*')].find((el) => {
-        if (getComputedStyle(el).animationName !== 'none') return true;
-        return /dot|pulse|live/i.test(el.className || '');
-      });
-      if (cand) {
-        liveIndicator = getComputedStyle(cand).animationName !== 'none'
-          ? `animated element .${String(cand.className).split(' ')[0] || cand.tagName.toLowerCase()}`
-          : `class "${String(cand.className).split(' ')[0] || cand.tagName.toLowerCase()}" contains dot/pulse/live`;
-      }
-    }
-    // Primary CTA's rendered background: the element whose text matches
-    // the CTA label (exact match first, then contains). Its own
-    // background if opaque, else the nearest ancestor's — a CTA whose
-    // colour lives on a wrapper is still that colour to the eye.
-    let primaryCtaBg = null;
-    let primaryCtaFound = null;
-    if (ctaLabel) {
-      const norm = (s) => s.trim().toLowerCase();
-      const els = [...document.querySelectorAll('a, button')];
-      const el = els.find((e) => norm(e.innerText) === norm(ctaLabel))
-        || els.find((e) => norm(e.innerText).includes(norm(ctaLabel)));
-      if (el) {
-        primaryCtaFound = `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0] || '(no class)'} "${el.innerText.trim().slice(0, 40)}"`;
-        let node = el;
-        while (node && node !== document.documentElement) {
-          const bg = getComputedStyle(node).backgroundColor;
-          if (bg && !/^rgba?\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)$/.test(bg) && bg !== 'transparent') {
-            primaryCtaBg = bg;
-            break;
-          }
-          node = node.parentElement;
-        }
-      }
-    }
-    // Handoff directly below the hero: the hero's next sibling, or the
-    // first child of the section following it (Arunika's amber marquee
-    // is its own block right under the hero; Senja's hero just stops).
-    let handoff = null;
-    let staticHandoff = null;
-    const HANDOFF_SEL = '.marquee-track, [class*="marquee"], [class*="ticker"]';
-    const STATIC_HANDOFF_SEL = '[data-static-handoff], .hero-proof-strip, .hero-evidence-strip';
-    if (hero) {
-      if (hero.nextElementSibling && hero.nextElementSibling.matches(HANDOFF_SEL)) {
-        handoff = 'next sibling of the hero';
-      } else {
-        const heroSection = hero.closest('section') || hero;
-        const secs = [...document.querySelectorAll('section')];
-        const next = secs[secs.indexOf(heroSection) + 1];
-        if (next && next.firstElementChild && next.firstElementChild.matches(HANDOFF_SEL)) {
-          handoff = 'first child of the section following the hero';
-        }
-      }
-      // A GSAP pin wraps the hero in a .pin-spacer, so the hero then has
-      // no next sibling of its own and the handoff sits after the spacer.
-      // (Pilot 1 v2: monument-wordmark pin + marquee handoff combined —
-      // the marquee is still the block directly below the hero.)
-      if (!handoff && hero.parentElement && hero.parentElement.nextElementSibling
-          && hero.parentElement.nextElementSibling.matches(HANDOFF_SEL)) {
-        handoff = 'next sibling of the hero pin-spacer';
-      }
-      if (hero.nextElementSibling && hero.nextElementSibling.matches(STATIC_HANDOFF_SEL)) staticHandoff = 'next sibling of the hero';
-      else {
-        const heroSection = hero.closest('section') || hero;
-        const sections = [...document.querySelectorAll('section')];
-        const next = sections[sections.indexOf(heroSection) + 1];
-        if (next && (next.matches(STATIC_HANDOFF_SEL) || (next.firstElementChild && next.firstElementChild.matches(STATIC_HANDOFF_SEL)))) staticHandoff = 'first block following the hero';
-      }
-      if (!staticHandoff && hero.parentElement && hero.parentElement.nextElementSibling
-          && hero.parentElement.nextElementSibling.matches(STATIC_HANDOFF_SEL)) {
-        staticHandoff = 'next sibling of the hero pin-spacer';
-      }
-    }
-    // Proof in the render: captioned gallery figures, FAQ items, and
-    // the identifiers of every section (process-section match is done
-    // in Node against the contract's proof.processSection).
-    const galleryFigures = [...document.querySelectorAll('figure')]
-      .filter((f) => f.querySelector('img') && f.querySelector('figcaption')).length;
-    const faqCount = document.querySelectorAll('details, .faq-item').length;
-    const sectionIdentifiers = [...document.querySelectorAll('section')].map((sec) => ({
-      id: sec.id || '',
-      name: sec.className || '',
-      heading: (sec.querySelector('h2')?.textContent || '').trim(),
-    }));
+    // Fase 14 (QA_MAP §1): the .reveal count is gone with check 6 —
+    // REPLACED by R-MOTION in src/compiler/compile.mjs (elements claimed
+    // to move actually move, class-agnostic).
+    // Fase 14 (QA_MAP §1): the v2.3 in-page measurements are gone with
+    // checks (7)–(12) — (7) H1 benefit lines, (8) highlighted line,
+    // (9) live status, (10) action colour, (11) handoff DELETED;
+    // (12) proof REPLACED by R-PROOF in src/compiler/compile.mjs.
     // ---- v2.4 measurements (owner verdicts #11-#13) ----
-    // (a) H1 wrap: for each LOGICAL H1 line (childNodes split on <br>),
-    // the number of VISUAL lines it occupies, from Range.getClientRects
-    // tops. A line that fits its panel is 1 visual line; R2's three lines
-    // are 2 each (6 visual lines in the 45% panel).
-    const h1WrapLines = [];
-    if (h1) {
-      const logical = [];
-      let cur = [];
-      for (const n of h1.childNodes) {
-        if (n.nodeName === 'BR') { logical.push(cur); cur = []; } else cur.push(n);
-      }
-      logical.push(cur);
-      for (const nodes of logical) {
-        let text = '';
-        for (const n of nodes) text += n.textContent;
-        text = text.trim();
-        if (!text) continue;
-        let tops = [];
-        try {
-          const first = nodes.find((n) => (n.nodeType === 3 && n.textContent.trim()) || n.nodeType === 1);
-          const last = [...nodes].reverse().find((n) => (n.nodeType === 3 && n.textContent.trim()) || n.nodeType === 1);
-          if (first && last) {
-            const range = document.createRange();
-            range.setStart(first, 0);
-            range.setEnd(last, last.nodeType === 3 ? last.textContent.length : last.childNodes.length);
-            tops = [...range.getClientRects()].map((r) => Math.round(r.top));
-          }
-        } catch { tops = []; }
-        h1WrapLines.push({ text: text.slice(0, 40), tops });
-      }
-    }
+    // Fase 14 (QA_MAP §1): the H1-wrap measurement is gone with check
+    // (13) (DELETED — an editorial H1 that wraps is legitimate).
     // Shared in-page helpers for (b)-(d).
     const heroRect = hero ? hero.getBoundingClientRect() : null;
     const heroArea = heroRect ? heroRect.width * heroRect.height : 0;
@@ -653,14 +512,10 @@ try {
       photoAreaFrac = Math.round(((ir.width * ir.height) / heroArea) * 100) / 100;
     }
     return {
-      heroText, heroElements, sections, hasVisual, revealCount, heroImgSrc,
-      h1Text: h1 ? h1.innerText : '', h1Lines, h1Separable,
-      liveIndicator, primaryCtaBg, primaryCtaFound, handoff, staticHandoff,
-      pageText: document.body.innerText || '',
-      galleryFigures, faqCount, sectionIdentifiers,
-      h1WrapLines, loudItems, perceivedList, signalItems, photoAreaFrac,
+      heroText, hasVisual, heroImgSrc,
+      loudItems, perceivedList, signalItems, photoAreaFrac,
     };
-  }, { ctaLabel: cta, signalHex: v24SignalHex });
+  }, { signalHex: v24SignalHex });
 
   // 1. Hero evidence
   const evidence = contract.hero?.evidence ?? '';
@@ -668,31 +523,16 @@ try {
     normalise(data.heroText).includes(normalise(evidence)),
     evidence ? `"${evidence}"` : 'contract has no hero.evidence');
 
-  // 2. Hero element budget (1440px). Under --v24 the budget counts
-  // PERCEIVED elements (visible text-bearing elements + media + controls,
-  // the H1 counting once) — the v2.3 wrap-children count reported 2–3 for
-  // every hero and hid the crowding. The wrap count is still recorded.
-  const maxEl = contract.hero?.maxElements;
-  const heroCount1440 = v24Active ? data.perceivedList.length : data.heroElements;
-  const heroCountLabel = v24Active ? 'perceived hero elements' : 'visible hero elements';
-  check(`hero element count ${heroCount1440} <= maxElements ${maxEl} (1440px)`,
-    typeof maxEl === 'number' && heroCount1440 <= maxEl,
-    `${heroCount1440} ${heroCountLabel} at 1440px${v24Active ? ` (wrap-children count ${data.heroElements})` : ''}`);
-
-  // 2b. Same count at 390px (mobile hero is a re-composition, not a stack —
-  // it must not be more crowded than the desktop hero).
+  // Fase 14 (QA_MAP §1): check 2 (hero element budget, 1440px + 390px)
+  // is DELETED — REPLACED by R-HERO in src/compiler/compile.mjs. The
+  // element budget counted how Roda Pagi stacks a hero; R-HERO judges
+  // the result instead (one thing asked of the visitor visible in 5s).
+  // The 390px perceived-element count below is still measured: it feeds
+  // the v24 diagnostics in commercial.json.
   await page.setViewportSize({ width: 390, height: 844 });
   mobile = await page.evaluate(() => {
     const hero = document.querySelector('section.hero') || document.querySelector('.hero');
-    if (!hero) return { elements: 0, perceived: 0 };
-    let n = 0;
-    for (const child of hero.children) {
-      if (child.classList.contains('wrap')) {
-        n += [...child.children].filter((el) => getComputedStyle(el).display !== 'none').length;
-      } else if (getComputedStyle(child).display !== 'none') {
-        n += 1;
-      }
-    }
+    if (!hero) return { perceived: 0 };
     // Perceived elements at 390px (same definition as at 1440px).
     const isVis = (el) => { const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
     const hasDirectText = (el) => [...el.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim().length > 0);
@@ -710,23 +550,14 @@ try {
         if (!insideText) perceived += 1;
       }
     }
-    return { elements: n, perceived };
+    return { perceived };
   });
-  const heroCount390 = v24Active ? mobile.perceived : mobile.elements;
-  check(`hero element count ${heroCount390} <= maxElements ${maxEl} (390px)`,
-    typeof maxEl === 'number' && heroCount390 <= maxEl,
-    `${heroCount390} ${heroCountLabel} at 390px${v24Active ? ` (wrap-children count ${mobile.elements})` : ''}`);
 
-  // 3. Text discipline per section
-  const cap = contract.text?.maxWordsPerSection;
-  for (const s of data.sections) {
-    check(`section "${s.name}" word count ${s.words} <= maxWordsPerSection ${cap}`,
-      typeof cap === 'number' && s.words <= cap,
-      `${s.words} words`);
-  }
+  // Fase 14 (QA_MAP §1): check 3 (per-section word cap) is DELETED — a
+  // word cap is form, not readability; a long readable section is
+  // legitimate.
 
-  // 4. Primary CTA in the hero — the label was derived before the
-  // evaluate (check 10's colour measurement needs it there).
+  // 4. Primary CTA in the hero
   check('primary CTA text appears in the rendered hero',
     normalise(data.heroText).includes(normalise(cta)),
     cta ? `"${cta}" (from ${ctaSource})` : 'contract has no primary CTA');
@@ -736,11 +567,10 @@ try {
     data.hasVisual,
     data.hasVisual ? 'visual present in hero' : 'no visual in the hero — imagery is mandatory');
 
-  // 6. Reveal count matches the contract (v1.2)
-  const declaredReveals = contract.motion?.revealCount;
-  check(`rendered .reveal count ${data.revealCount} == motion.revealCount ${declaredReveals}`,
-    typeof declaredReveals === 'number' && data.revealCount === declaredReveals,
-    `${data.revealCount} .reveal elements in the render`);
+  // Fase 14 (QA_MAP §1): check 6 (rendered .reveal count ==
+  // motion.revealCount) is DELETED — REPLACED by R-MOTION in
+  // src/compiler/compile.mjs (elements claimed to move actually move,
+  // without binding the implementation to a .reveal class).
 
   // 7. Hero visual is the declared hero asset (v2.1). Only applies when
   // the contract declares hero.visualAssetPath — v1.2 contracts never had
@@ -757,278 +587,37 @@ try {
       `hero img src ends with "${declaredBase}"`);
   }
 
-  // ---- v2.3 checks (7)–(12) (teardown §6, proposals 1/2/5) ----
-  // Run only when the gates are active; otherwise each is recorded
-  // NOT_APPLICABLE in the v23 object below and never touches the
-  // checks array or the exit code. When active and a contract field is
-  // missing, the check FAILS with "contract does not declare ...".
-  if (v23Active) {
-    // 7. H1 benefit lines: every contract hero.h1Lines entry appears
-    // in the rendered H1 (teardown §1: an H1 of benefit lines, not mood).
-    const h1Lines = contract.hero?.h1Lines;
-    if (!Array.isArray(h1Lines) || !h1Lines.length) {
-      v23check(7, 'H1 benefit lines appear in the rendered H1', false,
-        'contract does not declare hero.h1Lines');
-    } else {
-      const missing = h1Lines.filter((l) => !normalise(data.h1Text).includes(normalise(l)));
-      v23check(7, 'H1 benefit lines appear in the rendered H1', missing.length === 0,
-        missing.length ? `missing from the rendered H1: ${missing.map((l) => `"${l}"`).join(', ')}`
-          : `${h1Lines.length} benefit line(s) in the H1`);
-    }
-
-    // 8. Highlighted line: the hero.highlightedLine-th line of the H1
-    // has computed colour == hero.highlightColor AND differs from the
-    // other lines' colours (teardown §1: one line highlighted, amber +
-    // underline — a highlight the same colour as the rest is not one).
-    const highlightedLine = contract.hero?.highlightedLine;
-    const highlightColor = contract.hero?.highlightColor;
-    if (typeof highlightedLine !== 'number' || !highlightColor) {
-      v23check(8, 'highlighted H1 line uses hero.highlightColor', false,
-        'contract does not declare hero.highlightedLine / hero.highlightColor');
-    } else if (!data.h1Separable) {
-      v23check(8, 'highlighted H1 line uses hero.highlightColor', false,
-        'H1 lines not separable — highlight cannot be verified');
-    } else if (highlightedLine < 0 || highlightedLine >= data.h1Lines.length) {
-      v23check(8, 'highlighted H1 line uses hero.highlightColor', false,
-        `hero.highlightedLine ${highlightedLine} is out of range for ${data.h1Lines.length} H1 line(s)`);
-    } else {
-      const want = hexToRgb(highlightColor);
-      const got = parseRgbTriplet(data.h1Lines[highlightedLine].color);
-      const others = data.h1Lines.filter((_, i) => i !== highlightedLine).map((l) => l.color);
-      const differs = others.every((c) => c !== data.h1Lines[highlightedLine].color);
-      v23check(8, 'highlighted H1 line uses hero.highlightColor',
-        !!want && sameRgb(want, got) && differs,
-        !want ? `"${highlightColor}" is not a hex colour`
-          : !sameRgb(want, got) ? `line ${highlightedLine} renders as ${data.h1Lines[highlightedLine].color}, expected ${highlightColor}`
-            : !differs ? `line ${highlightedLine} is ${highlightColor} but so is another line — the highlight does not stand out`
-              : `line ${highlightedLine} "${data.h1Lines[highlightedLine].text}" is ${highlightColor}, other lines differ`);
-    }
-
-    // 9. Live status: the contract's hero.liveStatus text appears in
-    // the hero AND an animated indicator exists there (teardown §1:
-    // Arunika's pulsing "BUKA HARI INI" pill; Senja's status line is
-    // static text under the CTA).
-    const liveStatus = contract.hero?.liveStatus;
-    if (!liveStatus) {
-      v23check(9, 'live status text + animated indicator in the hero', false,
-        'contract does not declare hero.liveStatus');
-    } else {
-      const textFound = normalise(data.heroText).includes(normalise(liveStatus));
-      v23check(9, v27Active ? 'live status text appears in the hero (motion optional)' : 'live status text + animated indicator in the hero',
-        textFound && (v27Active || !!data.liveIndicator),
-        !textFound ? `"${liveStatus}" not found in the rendered hero`
-          : !v27Active && !data.liveIndicator ? `"${liveStatus}" is present but no animated indicator exists in the hero`
-            : `"${liveStatus}"${data.liveIndicator ? ` + ${data.liveIndicator}` : ' (static indicator accepted by v2.7)'}`);
-    }
-
-    // 10. Action colour: the primary CTA's rendered background equals
-    // hero.actionColor AND differs from hero.highlightColor (teardown
-    // §1: the action gets its own colour — a third colour, not the
-    // palette accent reused as a button).
-    const actionColor = contract.hero?.actionColor;
-    if (!actionColor) {
-      v23check(10, 'primary CTA background is hero.actionColor', false,
-        'contract does not declare hero.actionColor');
-    } else if (!data.primaryCtaFound) {
-      v23check(10, 'primary CTA background is hero.actionColor', false,
-        `primary CTA "${cta || '(no CTA declared)'}" not found in the render`);
-    } else {
-      const want = hexToRgb(actionColor);
-      const got = parseRgbTriplet(data.primaryCtaBg);
-      const highlight = hexToRgb(highlightColor ?? '');
-      v23check(10, 'primary CTA background is hero.actionColor',
-        !!want && sameRgb(want, got) && !(highlight && sameRgb(want, highlight)),
-        !want ? `"${actionColor}" is not a hex colour`
-          : !got ? `CTA ${data.primaryCtaFound} has no opaque background colour to compare`
-            : !sameRgb(want, got) ? `CTA renders as ${data.primaryCtaBg}, expected ${actionColor}`
-              : highlight && sameRgb(want, highlight) ? `CTA background ${actionColor} is the same as hero.highlightColor — the action colour must differ from the highlight`
-                : `CTA ${data.primaryCtaFound} renders ${actionColor}, distinct from highlight ${highlightColor}`);
-    }
-
-    // 11. Handoff: a marquee/ticker sits directly below the hero
-    // (teardown §1: Arunika's hero does not end, it hands off to
-    // motion; Senja's hero stops at a navy line).
-    const handoff = contract.hero?.handoff;
-    if (!handoff?.kind) {
-      v23check(11, 'handoff (marquee/ticker) directly below the hero', false,
-        'contract does not declare hero.handoff');
-    } else {
-      if (v27Active && handoff.kind === 'none') {
-        v23check(11, 'no animated or static handoff is rendered when handoff.kind is none', !data.handoff && !data.staticHandoff,
-          data.handoff ? `unexpected animated handoff found at ${data.handoff}` : data.staticHandoff ? `unexpected static proof handoff found at ${data.staticHandoff}` : 'no handoff element found; hero ends naturally');
-      } else if (v27Active && handoff.kind === 'static-proof') {
-        v23check(11, 'static proof handoff directly follows the hero', !!data.staticHandoff,
-          data.staticHandoff || 'no [data-static-handoff], .hero-proof-strip, .hero-evidence-strip or .trust-strip immediately follows the hero');
-      } else {
-        v23check(11, v27Active ? 'animated hero handoff matches the declared kind' : 'handoff (marquee/ticker) directly below the hero', !!data.handoff,
-          data.handoff ? `${handoff.kind} found — ${data.handoff}` : `no marquee/ticker directly below the hero (declared kind: ${handoff.kind})`);
-      }
-    }
-
-    // 12. Proof in the render: named people, captioned gallery, FAQ,
-    // process section (teardown §5: the honesty rule left a proof
-    // vacuum — the fix is honest proof, built from real things).
-    // NOTE (honest limit): names appearing anywhere on the page proves
-    // the names are PRESENT, not that they are presented as people with
-    // specialties — that presentation judgment belongs to the critique,
-    // not to this check.
-    const proof = contract.proof;
-    if (!proof) {
-      v23check(12, 'proof in the render (named people, gallery, FAQ, process)', false,
-        'contract does not declare proof');
-    } else {
-      const subs = [];
-      let ok = true;
-      // v2.7 brief-driven exception (2026-12-05, ADES consolidation Phase 3):
-      // when the brief explicitly forbids staff identities, an empty
-      // namedPeople array with namedPeopleForbiddenByBrief === true and a
-      // namedPeopleOmissionReason (>= 20 chars) is recorded as a labelled
-      // omission, not a failure. Narrower than Muse PR #28's draft waiver
-      // (unmerged, not adopted). Never invent a name to satisfy this check.
-      const namedPeopleOmission = contract.schemaVersion === 2.7
-        && Array.isArray(proof.namedPeople) && proof.namedPeople.length === 0
-        && proof.namedPeopleForbiddenByBrief === true
-        && typeof proof.namedPeopleOmissionReason === 'string'
-        && proof.namedPeopleOmissionReason.trim().length >= 20;
-      if (namedPeopleOmission) {
-        subs.push(`namedPeople omitted by brief (labelled exception): ${proof.namedPeopleOmissionReason}`);
-      } else if (!Array.isArray(proof.namedPeople) || !proof.namedPeople.length) {
-        ok = false;
-        subs.push('contract does not declare proof.namedPeople');
-      } else {
-        const missing = proof.namedPeople.filter((p) => !normalise(data.pageText).includes(normalise(p.name)));
-        if (missing.length) {
-          ok = false;
-          subs.push(`named people missing from the page: ${missing.map((p) => p.name).join(', ')}`);
-        } else {
-          subs.push(`${proof.namedPeople.length} named people present (${proof.namedPeople.map((p) => p.name).join(', ')})`);
-        }
-      }
-      if (typeof proof.galleryMin !== 'number') {
-        ok = false;
-        subs.push('contract does not declare proof.galleryMin');
-      } else if (data.galleryFigures < proof.galleryMin) {
-        ok = false;
-        subs.push(`captioned gallery figures ${data.galleryFigures} < galleryMin ${proof.galleryMin}`);
-      } else {
-        subs.push(`captioned gallery figures ${data.galleryFigures} >= ${proof.galleryMin}`);
-      }
-      if (typeof proof.faqMin !== 'number') {
-        ok = false;
-        subs.push('contract does not declare proof.faqMin');
-      } else if (data.faqCount < proof.faqMin) {
-        ok = false;
-        subs.push(`FAQ items ${data.faqCount} < faqMin ${proof.faqMin}`);
-      } else {
-        subs.push(`FAQ items ${data.faqCount} >= ${proof.faqMin}`);
-      }
-      if (!proof.processSection) {
-        ok = false;
-        subs.push('contract does not declare proof.processSection');
-      } else {
-        const want = normalise(proof.processSection);
-        const found = data.sectionIdentifiers.some((s) =>
-          normalise(s.id).includes(want) || normalise(s.name).includes(want) || normalise(s.heading).includes(want));
-        if (!found) {
-          ok = false;
-          subs.push(`no section matches processSection "${proof.processSection}"`);
-        } else {
-          subs.push(`process section "${proof.processSection}" exists`);
-        }
-      }
-      v23check(12, 'proof in the render (named people, gallery, FAQ, process)', ok, subs.join(' · '));
-    }
-  }
-
-  // ---- v2.4 checks (13)–(16) (owner verdicts #11–#13) ----
-  // Run only when the gates are active; otherwise each is recorded
-  // NOT_APPLICABLE in the v24 object below. The missing-field rule differs
-  // from v2.3's on purpose: the validator owns declarations, so QA measures
-  // whenever the measurement is possible — (14) and (15) run against system
-  // defaults and only record the missing declaration, while (13) and (16)
-  // cannot run without their contract input and FAIL with "contract does
-  // not declare ...".
+  // Fase 14 (QA_MAP §1): v2.3 checks (7)–(12) are gone from this file.
+  // (7) H1 benefit lines, (8) highlighted line, (9) live status,
+  // (10) action colour, (11) handoff: DELETED — each forced one
+  // Arunika/Senja form (benefit-line H1, one highlighted line, pulsing
+  // status pill, third-colour CTA, marquee handoff). (12) proof
+  // four-piece package: REPLACED by R-PROOF in src/compiler/compile.mjs
+  // ("checkable evidence at the decision point": named testimonial,
+  // attributed number, gallery, OR case study — at least 1 kind, not 4).
+  // The v23 object in commercial.json remains as a shell (empty checks).
+  // Fase 14 (QA_MAP §1): v2.4 checks (13)–(15) are gone from this file.
+  // (13) H1-wrap: DELETED — an editorial H1 that wraps is legitimate.
+  // (14) focal-point budget: REPLACED by R-FOCUS in
+  // src/compiler/compile.mjs ("one thing dominates the first impression",
+  // whatever its tag — wordmark, giant price, photo, or H1).
+  // (15) signal-colour cap: DELETED — cap 6 was calibrated from three
+  // sites; per-element signal contrast stays a universal gate (qa-site).
+  // (16) photo dominance survives only as a DIAGNOSTIC: the hero photo
+  // share is measured and recorded, with no verdict — it is hierarchy
+  // information, not a failure. Status 'info' never touches the checks
+  // array or the exit code.
   if (v24Active) {
-    // 13. H1-wrap: every declared H1 line fits ONE visual line at the hero
-    // panel width (verdict #13, hero point 2: R2's three lines wrap to 6
-    // visual lines). The validator already checks the WORD count per line;
-    // this check measures the RENDERED line count.
-    const h1LinesDeclared = contract.hero?.h1Lines;
-    if (!Array.isArray(h1LinesDeclared) || !h1LinesDeclared.length) {
-      v24check(13, 'each H1 line fits one visual line at the hero panel width', false,
-        'contract does not declare hero.h1Lines');
-    } else if (!data.h1WrapLines.length) {
-      v24check(13, 'each H1 line fits one visual line at the hero panel width', false,
-        'no H1 lines measured in the render (no H1 in the hero)');
-    } else {
-      const measured = data.h1WrapLines
-        .map((l) => ({ ...l, visualLines: countVisualLines(l.tops) }))
-        .filter((l) => Array.isArray(l.tops) && l.tops.length > 0);
-      if (!measured.length) {
-        v24check(13, 'each H1 line fits one visual line at the hero panel width', false,
-          'H1 lines found but line boxes could not be measured in the render');
-      } else {
-        const wrapped = measured.filter((l) => l.visualLines !== 1);
-        v24check(13, 'each H1 line fits one visual line at the hero panel width', wrapped.length === 0,
-          wrapped.length
-            ? `lines wrapping to more than one visual line: ${wrapped.map((l) => `"${l.text}" (${l.visualLines} lines)`).join(', ')}`
-            : `${measured.length} H1 line(s), each exactly one visual line`);
-      }
-    }
-
-    // 14. Focal-point budget: exactly one loud element in the hero, and it
-    // must be the H1 (verdict #13, hero point 3: Arunika's H1 is the one
-    // loud thing; Senja v2.2 has NONE — its H1 is 700 weight). Loud proxy:
-    // font-weight >= 800 AND font-size >= 32px, or a saturated background
-    // covering >= 5% of the hero area and not too light to read as a
-    // colour (lightness <= 0.75); outermost-only. Loudness is re-derived
-    // here with isLoud from the raw measurements — the in-page flag is
-    // not trusted for the count.
-    const loudElems = data.loudItems.filter((it) => isLoud(it) && !it.ancestorLoud);
-    const loud = countLoudElements(data.loudItems);
-    const loudOk = loud === v24MaxLoud && loudElems.every((it) => it.tag === 'h1');
-    const loudDetail = loudElems.length
-      ? `${loud} loud element(s): ${loudElems.map((it) => `<${it.tag} class="${it.cls}"> "${it.text}"`).join(', ')} (max ${v24MaxLoud})`
-      : `no loud element in the hero — the hero has no focal point (max ${v24MaxLoud})`;
-    v24check(14, `focal-point budget: exactly ${v24MaxLoud} loud element in the hero, and it is the H1`, loudOk,
-      contract.hero?.focalPoint
-        ? loudDetail
-        : `${loudDetail} · contract does not declare hero.focalPoint (measured against the system default max ${V24_DEFAULTS.maxLoudElements})`);
-
-    // 15. Signal-colour count: visible elements carrying the declared signal
-    // colour, at most the declared cap (verdict #13, hero point 7: Arunika
-    // 4 page-wide, rematch 8, R2 9; system cap 6). Counts the ONE declared
-    // signalHex (or hero.actionColor as fallback).
-    const sigCount = countSignalElements(data.signalItems);
-    const sigDetail = v24SignalHex
-      ? `${sigCount} element(s) carry signal colour ${v24SignalHex} (cap ${v24SignalCap})`
-        + (sigCount > v24SignalCap
-          ? `: ${data.signalItems.filter((it) => it.signal && !it.ancestorSignal).map((it) => `<${it.tag} class="${it.cls}"> "${it.text}"${it.inHero ? ' [hero]' : ''}`).join(', ')}`
-          : '')
-      : 'no signal colour declared (no colorRoles.signalHex, no hero.actionColor) — nothing to count';
-    v24check(15, `signal-colour usage <= cap ${v24SignalCap}`, v24SignalHex ? sigCount <= v24SignalCap : false,
-      contract.colorRoles?.signalHex ? sigDetail
-        : `${sigDetail} · contract does not declare colorRoles.signalHex (measured against hero.actionColor, cap ${v24SignalCap})`);
-
-    // 16. Photo-type/dominance: a non-humanMoment hero must NOT be
-    // photo-dominant (photo area < 50% of hero area; verdict #13, hero
-    // point 1: Arunika's photo is a human moment, so it may dominate;
-    // R2's empty interior room may not). The human-moment judgment itself
-    // is human-attested — this check only enforces the declared type.
     const photoType = contract.hero?.photo?.photoType;
-    if (!photoType) {
-      v24check(16, 'photo-type/dominance: non-humanMoment hero is not photo-dominant', false,
-        'contract does not declare hero.photo.photoType');
-    } else if (photoType === 'humanMoment') {
-      v24check(16, 'photo-type/dominance: non-humanMoment hero is not photo-dominant', true,
-        `photoType humanMoment (human-attested) — exempt from the dominance rule; photo area ${data.photoAreaFrac ?? 'unknown'} of the hero`);
-    } else if (data.photoAreaFrac === null) {
-      v24check(16, 'photo-type/dominance: non-humanMoment hero is not photo-dominant', false,
-        `photoType ${photoType} but no hero photo measured (no img in the hero)`);
-    } else {
-      v24check(16, 'photo-type/dominance: non-humanMoment hero is not photo-dominant', !photoDominant(data.photoAreaFrac),
-        `photoType ${photoType}; photo area ${data.photoAreaFrac} of the hero (must be < 0.5)`);
-    }
+    const photoDetail = !photoType
+      ? 'contract does not declare hero.photo.photoType — no dominance context'
+      : photoType === 'humanMoment'
+        ? `photoType humanMoment (human-attested); photo area ${data.photoAreaFrac ?? 'unknown'} of the hero`
+        : data.photoAreaFrac === null
+          ? `photoType ${photoType} but no hero photo measured (no img in the hero)`
+          : `photoType ${photoType}; photo area ${data.photoAreaFrac} of the hero (${photoDominant(data.photoAreaFrac) ? 'photo-dominant' : 'not photo-dominant'} at the old 0.5 line — informational only)`;
+    v24Checks.push({ id: 16, name: 'photo-type/dominance (diagnostic)', status: 'info', detail: photoDetail });
+    console.log(`INFO  v2.4 (16) photo-type/dominance (diagnostic) — ${photoDetail}`);
   }
 
   // ---- v2.5 checks (17)–(19) (owner verdict #14) ----
@@ -1173,22 +762,12 @@ try {
         held ? `every pinned element holds its top across its range (${tops})`
           : `a pinned element does not hold its top across >= 100px of scroll (${tops})`);
     }
-    // 19. Motion budget: the live-DOM counts fit the declared caps
-    // (verdict #14: one pinned section, one WebGL canvas, one horizontal
-    // section at most — a build that pins, scrubs and WebGLs everything
-    // is a showreel, not a shop). The validator counts the same markers
-    // in index.html text; the two counts must agree, and both must fit.
-    if (!v25Motion) {
-      v25check(19, 'motion budget: pinned / WebGL / horizontal counts fit the declared caps', false,
-        v25ScrollError ? `scroll pass failed: ${v25ScrollError.split('\n')[0]}` : 'no scroll pass was produced');
-    } else {
-      const ok = withinBudget(v25Motion.pinnedCount, v25CapPinned)
-        && withinBudget(v25Motion.webglCount, v25CapWebGL)
-        && withinBudget(v25Motion.horizontalCount, v25CapHorizontal);
-      v25check(19, 'motion budget: pinned / WebGL / horizontal counts fit the declared caps', ok,
-        `pinned ${v25Motion.pinnedCount} <= ${v25CapPinned} · WebGL ${v25Motion.webglCount} <= ${v25CapWebGL} · horizontal ${v25Motion.horizontalCount} <= ${v25CapHorizontal}`
-        + (isPlainObject(contract.motion?.budget) ? '' : ' · contract does not declare motion.budget (measured against the system defaults 1/1/0)'));
-    }
+    // Fase 14 (QA_MAP §1): check (19) motion budget is DELETED — caps
+    // 1/1/0 were a spectacle budget inherited from Roda Pagi/Senja, not
+    // a quality line. What stays universal is performance (CLS and long
+    // tasks, gated by qa-site) and the behaviour checks (17)/(18) above.
+    // The live-DOM pin/WebGL/horizontal counts are still recorded in
+    // the v25 measurements below, as diagnostics.
 
     // 20. Pin entry/exit continuity (v2.6): a pinned section's follower
     // holds its DOCUMENT position across pin entry and exit (verdict
@@ -1263,16 +842,11 @@ try {
 
 const qaDir = join(siteDir, 'qa');
 mkdirSync(qaDir, { recursive: true });
-// v2.3 records when the checks never ran: NOT_APPLICABLE when the gates
-// are inactive, NOT_VERIFIED when they are active but no render exists.
-const V23_CHECK_NAMES = {
-  7: 'H1 benefit lines appear in the rendered H1',
-  8: 'highlighted H1 line uses hero.highlightColor',
-  9: v27Active ? 'live status text appears in the hero (motion optional)' : 'live status text + animated indicator in the hero',
-  10: 'primary CTA background is hero.actionColor',
-  11: v27Active ? 'hero handoff matches the declared static/animated treatment' : 'handoff (marquee/ticker) directly below the hero',
-  12: 'proof in the render (named people, gallery, FAQ, process)',
-};
+// Fase 14 (QA_MAP §1): no v2.3 render checks remain — (7)–(11) DELETED,
+// (12) REPLACED by R-PROOF in compile.mjs — so there is nothing to
+// record as NOT_APPLICABLE / NOT_VERIFIED here. The loops below stay as
+// no-ops over an empty map, keeping the report shape stable.
+const V23_CHECK_NAMES = {};
 if (!v23Active) {
   for (const [id, name] of Object.entries(V23_CHECK_NAMES)) {
     v23Checks.push({ id: Number(id), name, status: 'not_applicable', detail: v23Reason });
@@ -1283,10 +857,11 @@ if (!v23Active) {
   }
 }
 // v2.5 records when the checks never ran (same rule as v2.3/v2.4).
+// Fase 14 (QA_MAP §1): (19) motion budget is DELETED, so only (17)/(18)
+// are recorded here.
 const V25_CHECK_NAMES = {
   17: 'scrub actually scrubs: a scrubbed element moves between two scroll positions',
   18: 'pin actually pins: a pinned element holds its viewport position across its pin range',
-  19: 'motion budget: pinned / WebGL / horizontal counts fit the declared caps',
 };
 if (!v25Active) {
   for (const [id, name] of Object.entries(V25_CHECK_NAMES)) {
@@ -1313,13 +888,12 @@ if (!v26Active) {
     v26Checks.push({ id: Number(id), name, status: 'not_verified', detail: 'no render was produced' });
   }
 }
-// v2.4 records when the checks never ran (same rule as v2.3).
-const V24_CHECK_NAMES = {
-  13: 'each H1 line fits one visual line at the hero panel width',
-  14: 'focal-point budget: exactly one loud element in the hero, and it is the H1',
-  15: 'signal-colour usage <= cap',
-  16: 'photo-type/dominance: non-humanMoment hero is not photo-dominant',
-};
+// Fase 14 (QA_MAP §1): no v2.4 GATING checks remain — (13)/(15) DELETED,
+// (14) REPLACED by R-FOCUS in compile.mjs. The only v2.4 record left is
+// the (16) photo-dominance DIAGNOSTIC (status 'info'), which is pushed at
+// the check site when the measurement runs — never as NOT_APPLICABLE /
+// NOT_VERIFIED here. The loops below stay as no-ops over an empty map.
+const V24_CHECK_NAMES = {};
 if (!v24Active) {
   for (const [id, name] of Object.entries(V24_CHECK_NAMES)) {
     v24Checks.push({ id: Number(id), name, status: 'not_applicable', detail: v24Reason });
@@ -1330,8 +904,6 @@ if (!v24Active) {
   }
 }
 const failed = checks.filter((x) => !x.ok);
-const v23Passed = v23Checks.filter((x) => x.status === 'pass').length;
-const v24Passed = v24Checks.filter((x) => x.status === 'pass').length;
 const v25Passed = v25Checks.filter((x) => x.status === 'pass').length;
 const v26Passed = v26Checks.filter((x) => x.status === 'pass').length;
 const result = {
@@ -1356,7 +928,6 @@ const result = {
     // if the render failed mid-way, data/mobile may not exist even though
     // rendered is true (the evaluate or a check threw after goto).
     measurements: (rendered && data) ? {
-      h1WrapLines: data.h1WrapLines.map((l) => ({ text: l.text, visualLines: countVisualLines(l.tops) })),
       loudElements: data.loudItems.filter((it) => isLoud(it) && !it.ancestorLoud),
       perceivedHeroElements1440: data.perceivedList.length,
       perceivedHeroElements390: mobile ? mobile.perceived : null,
@@ -1432,9 +1003,15 @@ const result = {
 };
 writeFileSync(join(qaDir, 'commercial.json'), JSON.stringify(result, null, 2));
 console.log(`\n${result.passed}/${result.total} commercial checks passed.`);
-if (v23Active) console.log(`v2.3 gates: ${v23Passed}/${v23Checks.length} passed (${v23Reason}).`);
+// Fase 14 (QA_MAP §1): no v2.3 render gates remain — (7)–(11) DELETED,
+// (12) REPLACED by R-PROOF in compile.mjs. The v23 object is an empty
+// shell; only the activation reason is still reported.
+if (v23Active) console.log(`v2.3 gates: REMOVED per QA_MAP §1 — no v2.3 render gates remain (${v23Reason}).`);
 else console.log(`v2.3 gates: NOT_APPLICABLE — ${v23Reason}.`);
-if (v24Active) console.log(`v2.4 gates: ${v24Passed}/${v24Checks.length} passed (${v24Reason}).`);
+// Fase 14 (QA_MAP §1): no v2.4 GATING checks remain — (13)/(15) DELETED,
+// (14) REPLACED by R-FOCUS in compile.mjs; (16) is a diagnostic only.
+// The info record (if any) is in commercial.json v24.checks.
+if (v24Active) console.log(`v2.4 gates: REMOVED per QA_MAP §1 — no v2.4 gating checks remain; (16) photo dominance is a diagnostic only (${v24Reason}).`);
 else console.log(`v2.4 gates: NOT_APPLICABLE — ${v24Reason}.`);
 if (v25Active) console.log(`v2.5 gates: ${v25Passed}/${v25Checks.length} passed (${v25Reason}).`);
 else console.log(`v2.5 gates: NOT_APPLICABLE — ${v25Reason}.`);
@@ -1451,9 +1028,9 @@ if (!rendered || failed.length) {
   // must not print on a FAIL run.
   const motionSummary = v27Active
     ? `v2.7 motion mode: ${contract.motion?.mode}; scrub ${v25ScrubDeclared ? 'selected/measured' : 'NOT_APPLICABLE'}; pin ${v25PinDeclared ? 'selected/measured' : 'NOT_APPLICABLE'}; pin continuity ${v25PinDeclared ? `${v26Passed}/${v26Checks.length} measured` : 'NOT_APPLICABLE'}.`
-    : `${v25Active ? `The v2.5 gates also pass (${v25Passed}/${v25Checks.length}): the scrub moves, the pin holds, and the motion budget fits.` : ''}${v26Active ? ` The v2.6 gate also passes (${v26Passed}/${v26Checks.length}): the pinned section's follower holds its document position across pin entry and exit.` : ''}`;
+    : `${v25Active ? `The v2.5 behaviour gates also pass (${v25Passed}/${v25Checks.length}): the scrub moves and the pin holds (Fase 14: the motion-budget cap is deleted).` : ''}${v26Active ? ` The v2.6 gate also passes (${v26Passed}/${v26Checks.length}): the pinned section's follower holds its document position across pin entry and exit.` : ''}`;
   const visualSummary = v27Active
     ? 'The visual/content/contrast/imagery gates pass; hero status and handoff use the declared static or animated treatment.'
-    : `The render does what the verdicts require: evidence under the hero, an uncrowded hero, disciplined text, the CTA in the hero, a visual in the hero, the declared motion (reveal count), and the hero shows the asset the contract declares (check 7).${v23Active ? ` The v2.3 gates also pass (${v23Passed}/${v23Checks.length}): benefit-line H1 with a highlighted line, live status, action-colour CTA, marquee handoff, and proof in the render.` : ''}${v24Active ? ` The v2.4 gates also pass (${v24Passed}/${v24Checks.length}): H1 lines fit one visual line each, exactly one loud element (the H1), signal colour within the cap, and a non-humanMoment hero is not photo-dominant.` : ''}`;
+    : `The render does what the verdicts require: evidence under the hero, the CTA in the hero, a visual in the hero, and the hero shows the asset the contract declares (check 7). (Fase 14: hero crowding, word caps, reveal counts, H1 benefit lines, highlight/live-status/action-colour/handoff, H1-wrap, focal-point budget, signal cap and motion budget are no longer hard gates here — see the Fase 14 note in the file header.)`;
   console.log(`\nCOMMERCIAL PASS — ${visualSummary} ${motionSummary}`);
 }
