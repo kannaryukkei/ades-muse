@@ -1,6 +1,6 @@
 {
-  "site": "/home/hatch/workspace/ades-phase12/iter-1-executed",
-  "date": "2026-12-12T00:05:40.942Z",
+  "site": "/home/hatch/workspace/ades-phase12/explore-run1b/iter-1",
+  "date": "2026-12-12T00:30:01.193Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -9,88 +9,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1986,
-          "scrollWidth": 2001,
-          "clientWidth": 2001
-        },
-        {
           "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 1986,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 1773,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 1556,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
-          "element": "span",
-          "text": "2 REVISI",
-          "right": 1373,
-          "scrollWidth": 76,
-          "clientWidth": 76
-        },
-        {
-          "element": "span",
-          "text": "PAKET STARTER · RP1.500.000",
-          "right": 1265,
-          "scrollWidth": 264,
-          "clientWidth": 264
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 969,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 756,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 540,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
-          "element": "span",
-          "text": "2 REVISI",
-          "right": 357,
-          "scrollWidth": 76,
-          "clientWidth": 76
-        },
-        {
-          "element": "img",
           "text": "",
-          "right": 330,
-          "scrollWidth": 320,
-          "clientWidth": 320
+          "right": 290,
+          "scrollWidth": 249,
+          "clientWidth": 232
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 320,
-          "scrollWidth": 330,
-          "clientWidth": 320
+          "right": 96,
+          "scrollWidth": 99,
+          "clientWidth": 96
         }
       ],
       "consoleErrors": [
@@ -109,88 +39,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1988,
-          "scrollWidth": 2001,
-          "clientWidth": 2001
-        },
-        {
           "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 1988,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 1775,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 1559,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
-          "element": "span",
-          "text": "2 REVISI",
-          "right": 1376,
-          "scrollWidth": 76,
-          "clientWidth": 76
-        },
-        {
-          "element": "span",
-          "text": "PAKET STARTER · RP1.500.000",
-          "right": 1268,
-          "scrollWidth": 264,
-          "clientWidth": 264
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 972,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 759,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 542,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
-          "element": "img",
           "text": "",
-          "right": 371,
-          "scrollWidth": 360,
-          "clientWidth": 360
+          "right": 310,
+          "scrollWidth": 249,
+          "clientWidth": 232
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 360,
-          "scrollWidth": 371,
-          "clientWidth": 360
-        },
-        {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 360,
-          "scrollWidth": 2001,
-          "clientWidth": 360
+          "right": 108,
+          "scrollWidth": 111,
+          "clientWidth": 108
         }
       ],
       "consoleErrors": [
@@ -209,88 +69,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1988,
-          "scrollWidth": 2001,
-          "clientWidth": 2001
-        },
-        {
           "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 1988,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 1775,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 1559,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
-          "element": "span",
-          "text": "2 REVISI",
-          "right": 1376,
-          "scrollWidth": 76,
-          "clientWidth": 76
-        },
-        {
-          "element": "span",
-          "text": "PAKET STARTER · RP1.500.000",
-          "right": 1268,
-          "scrollWidth": 264,
-          "clientWidth": 264
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 972,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 759,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 542,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
-          "element": "img",
           "text": "",
-          "right": 402,
-          "scrollWidth": 390,
-          "clientWidth": 390
+          "right": 325,
+          "scrollWidth": 249,
+          "clientWidth": 232
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 390,
-          "scrollWidth": 402,
-          "clientWidth": 390
-        },
-        {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 390,
-          "scrollWidth": 2001,
-          "clientWidth": 390
+          "right": 117,
+          "scrollWidth": 121,
+          "clientWidth": 117
         }
       ],
       "consoleErrors": [
@@ -309,88 +99,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1987,
-          "scrollWidth": 2001,
-          "clientWidth": 2001
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 1987,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 1774,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 1558,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
-          "element": "span",
-          "text": "2 REVISI",
-          "right": 1375,
-          "scrollWidth": 76,
-          "clientWidth": 76
-        },
-        {
-          "element": "span",
-          "text": "PAKET STARTER · RP1.500.000",
-          "right": 1267,
-          "scrollWidth": 264,
-          "clientWidth": 264
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 971,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 758,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "img",
-          "text": "",
-          "right": 659,
-          "scrollWidth": 640,
-          "clientWidth": 640
-        },
-        {
-          "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 640,
-          "scrollWidth": 659,
-          "clientWidth": 640
-        },
-        {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 640,
-          "scrollWidth": 2001,
-          "clientWidth": 640
-        },
-        {
           "element": "span",
           "text": "",
           "right": 450,
           "scrollWidth": 249,
           "clientWidth": 232
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 192,
+          "scrollWidth": 198,
+          "clientWidth": 192
         }
       ],
       "consoleErrors": [
@@ -409,74 +129,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1988,
-          "scrollWidth": 2001,
-          "clientWidth": 2001
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 1988,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 1775,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 1558,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
-          "element": "span",
-          "text": "2 REVISI",
-          "right": 1375,
-          "scrollWidth": 76,
-          "clientWidth": 76
-        },
-        {
-          "element": "span",
-          "text": "PAKET STARTER · RP1.500.000",
-          "right": 1267,
-          "scrollWidth": 264,
-          "clientWidth": 264
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 971,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
           "element": "img",
           "text": "",
-          "right": 778,
-          "scrollWidth": 323,
-          "clientWidth": 323
+          "right": 775,
+          "scrollWidth": 230,
+          "clientWidth": 230
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 768,
-          "scrollWidth": 332,
-          "clientWidth": 323
-        },
-        {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 768,
-          "scrollWidth": 2001,
-          "clientWidth": 768
+          "scrollWidth": 237,
+          "clientWidth": 230
         },
         {
           "element": "span",
@@ -489,8 +153,15 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 245,
-          "scrollWidth": 221,
+          "scrollWidth": 244,
           "clientWidth": 210
+        },
+        {
+          "element": "p",
+          "text": "RP1.500.000",
+          "right": 245,
+          "scrollWidth": 224,
+          "clientWidth": 190
         }
       ],
       "consoleErrors": [
@@ -509,74 +180,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1988,
-          "scrollWidth": 2001,
-          "clientWidth": 2001
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 1988,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 1775,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 1558,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
-          "element": "span",
-          "text": "2 REVISI",
-          "right": 1375,
-          "scrollWidth": 76,
-          "clientWidth": 76
-        },
-        {
-          "element": "span",
-          "text": "PAKET STARTER · RP1.500.000",
-          "right": 1267,
-          "scrollWidth": 264,
-          "clientWidth": 264
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 971,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
           "element": "img",
           "text": "",
-          "right": 911,
-          "scrollWidth": 378,
-          "clientWidth": 378
+          "right": 908,
+          "scrollWidth": 270,
+          "clientWidth": 270
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 900,
-          "scrollWidth": 389,
-          "clientWidth": 378
-        },
-        {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 900,
-          "scrollWidth": 2001,
-          "clientWidth": 900
+          "scrollWidth": 278,
+          "clientWidth": 270
         },
         {
           "element": "span",
@@ -586,11 +201,18 @@
           "clientWidth": 232
         },
         {
-          "element": "h1#hero-title",
-          "text": "SATU HALAMAN. LOLOS QA.",
-          "right": 21,
-          "scrollWidth": 459,
-          "clientWidth": 1
+          "element": "div",
+          "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
+          "right": 289,
+          "scrollWidth": 280,
+          "clientWidth": 254
+        },
+        {
+          "element": "p",
+          "text": "RP1.500.000",
+          "right": 289,
+          "scrollWidth": 260,
+          "clientWidth": 234
         }
       ],
       "consoleErrors": [
@@ -609,67 +231,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1987,
-          "scrollWidth": 2001,
-          "clientWidth": 2001
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 1987,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 1774,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 1558,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
-          "element": "span",
-          "text": "2 REVISI",
-          "right": 1375,
-          "scrollWidth": 76,
-          "clientWidth": 76
-        },
-        {
-          "element": "span",
-          "text": "PAKET STARTER · RP1.500.000",
-          "right": 1267,
-          "scrollWidth": 264,
-          "clientWidth": 264
-        },
-        {
           "element": "img",
           "text": "",
-          "right": 1037,
-          "scrollWidth": 430,
-          "clientWidth": 430
+          "right": 1033,
+          "scrollWidth": 307,
+          "clientWidth": 307
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 1024,
-          "scrollWidth": 443,
-          "clientWidth": 430
-        },
-        {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1024,
-          "scrollWidth": 2001,
-          "clientWidth": 1024
+          "scrollWidth": 316,
+          "clientWidth": 307
         },
         {
           "element": "span",
@@ -682,14 +255,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 248,
-          "scrollWidth": 277,
+          "scrollWidth": 301,
           "clientWidth": 213
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 248,
-          "scrollWidth": 257,
+          "scrollWidth": 281,
           "clientWidth": 193
         }
       ],
@@ -709,67 +282,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1988,
-          "scrollWidth": 2001,
-          "clientWidth": 2001
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 1988,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 1775,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 1559,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
-          "element": "span",
-          "text": "2 REVISI",
-          "right": 1376,
-          "scrollWidth": 76,
-          "clientWidth": 76
-        },
-        {
           "element": "img",
           "text": "",
-          "right": 1296,
-          "scrollWidth": 538,
-          "clientWidth": 538
+          "right": 1292,
+          "scrollWidth": 384,
+          "clientWidth": 384
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 1280,
-          "scrollWidth": 554,
-          "clientWidth": 538
-        },
-        {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1280,
-          "scrollWidth": 2001,
-          "clientWidth": 1280
-        },
-        {
-          "element": "div",
-          "text": "JASA PEMBUATAN LANDING PAGE — ONLINE SATU HALAMAN. LOLOS QA. ADE",
-          "right": 1200,
-          "scrollWidth": 1200,
-          "clientWidth": 1120
+          "scrollWidth": 396,
+          "clientWidth": 384
         },
         {
           "element": "span",
@@ -789,8 +313,22 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 352,
-          "scrollWidth": 277,
+          "scrollWidth": 301,
           "clientWidth": 237
+        },
+        {
+          "element": "p",
+          "text": "RP1.500.000",
+          "right": 352,
+          "scrollWidth": 281,
+          "clientWidth": 217
+        },
+        {
+          "element": "p",
+          "text": "467/467 validator · 223/223 struktural (build v5)",
+          "right": 326,
+          "scrollWidth": 212,
+          "clientWidth": 200
         }
       ],
       "consoleErrors": [
@@ -809,60 +347,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1988,
-          "scrollWidth": 2001,
-          "clientWidth": 2001
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 1988,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
-          "element": "span",
-          "text": "LOLOS QA GATE V2.7",
-          "right": 1775,
-          "scrollWidth": 185,
-          "clientWidth": 185
-        },
-        {
-          "element": "span",
-          "text": "7–14 HARI KERJA",
-          "right": 1559,
-          "scrollWidth": 151,
-          "clientWidth": 151
-        },
-        {
           "element": "img",
           "text": "",
-          "right": 1458,
-          "scrollWidth": 605,
-          "clientWidth": 605
+          "right": 1453,
+          "scrollWidth": 432,
+          "clientWidth": 432
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 1440,
-          "scrollWidth": 623,
-          "clientWidth": 605
-        },
-        {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1440,
-          "scrollWidth": 2001,
-          "clientWidth": 1440
-        },
-        {
-          "element": "div",
-          "text": "JASA PEMBUATAN LANDING PAGE — ONLINE SATU HALAMAN. LOLOS QA. ADE",
-          "right": 1280,
-          "scrollWidth": 1280,
-          "clientWidth": 1120
+          "scrollWidth": 445,
+          "clientWidth": 432
         },
         {
           "element": "span",
@@ -882,15 +378,22 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 432,
-          "scrollWidth": 277,
+          "scrollWidth": 301,
           "clientWidth": 237
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 432,
-          "scrollWidth": 257,
+          "scrollWidth": 281,
           "clientWidth": 217
+        },
+        {
+          "element": "p",
+          "text": "467/467 validator · 223/223 struktural (build v5)",
+          "right": 406,
+          "scrollWidth": 212,
+          "clientWidth": 200
         }
       ],
       "consoleErrors": [
@@ -909,46 +412,18 @@
       "overflow": false,
       "offenders": [
         {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1988,
-          "scrollWidth": 2001,
-          "clientWidth": 2001
-        },
-        {
-          "element": "span",
-          "text": "KONSULTASI 24 JAM",
-          "right": 1988,
-          "scrollWidth": 181,
-          "clientWidth": 181
-        },
-        {
           "element": "img",
           "text": "",
-          "right": 1944,
-          "scrollWidth": 806,
-          "clientWidth": 806
+          "right": 1937,
+          "scrollWidth": 576,
+          "clientWidth": 576
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 1920,
-          "scrollWidth": 831,
-          "clientWidth": 806
-        },
-        {
-          "element": "div",
-          "text": "PAKET STARTER · RP1.500.000 2 REVISI 7–14 HARI KERJA LOLOS QA GA",
-          "right": 1920,
-          "scrollWidth": 2001,
-          "clientWidth": 1920
-        },
-        {
-          "element": "div",
-          "text": "JASA PEMBUATAN LANDING PAGE — ONLINE SATU HALAMAN. LOLOS QA. ADE",
-          "right": 1520,
-          "scrollWidth": 1520,
-          "clientWidth": 1120
+          "scrollWidth": 593,
+          "clientWidth": 576
         },
         {
           "element": "span",
@@ -968,14 +443,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 672,
-          "scrollWidth": 277,
+          "scrollWidth": 301,
           "clientWidth": 237
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 672,
-          "scrollWidth": 257,
+          "scrollWidth": 281,
           "clientWidth": 217
         },
         {
@@ -984,13 +459,6 @@
           "right": 646,
           "scrollWidth": 212,
           "clientWidth": 200
-        },
-        {
-          "element": "h1#hero-title",
-          "text": "SATU HALAMAN. LOLOS QA.",
-          "right": 421,
-          "scrollWidth": 459,
-          "clientWidth": 1
         }
       ],
       "consoleErrors": [
@@ -1383,9 +851,9 @@
         "verified": true
       },
       {
-        "text": "ADES",
-        "color": "rgba(255, 255, 255, 0.9)",
-        "fontSizePx": 56,
+        "text": "Satu halaman.",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 44,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -1399,6 +867,26 @@
           "image": false
         },
         "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lolos QA.",
+        "color": "rgb(127, 176, 105)",
+        "fontSizePx": 44,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.25,
         "pass": true,
         "verified": true
       },
@@ -1643,206 +1131,6 @@
         "verified": true
       },
       {
-        "text": "Paket Starter · Rp1.500.000",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 15,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            127,
-            176,
-            105
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.25,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "2 revisi",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 15,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            127,
-            176,
-            105
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.25,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "7–14 hari kerja",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 15,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            127,
-            176,
-            105
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.25,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Lolos QA gate v2.7",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 15,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            127,
-            176,
-            105
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.25,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Konsultasi 24 jam",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 15,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            127,
-            176,
-            105
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.25,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Paket Starter · Rp1.500.000",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 15,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            127,
-            176,
-            105
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.25,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "2 revisi",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 15,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            127,
-            176,
-            105
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.25,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "7–14 hari kerja",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 15,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            127,
-            176,
-            105
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.25,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Lolos QA gate v2.7",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 15,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            127,
-            176,
-            105
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.25,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Konsultasi 24 jam",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 15,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            127,
-            176,
-            105
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.25,
-        "pass": true,
-        "verified": true
-      },
-      {
         "text": "BUKTI ANGKA",
         "color": "rgb(90, 101, 94)",
         "fontSizePx": 14,
@@ -1905,7 +1193,7 @@
       {
         "text": "Rp1.500.000",
         "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
+        "fontSizePx": 44,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -1945,7 +1233,7 @@
       {
         "text": "467/467",
         "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
+        "fontSizePx": 44,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -1985,7 +1273,7 @@
       {
         "text": "LCP 256 ms",
         "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
+        "fontSizePx": 44,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -2025,7 +1313,7 @@
       {
         "text": "24 jam",
         "color": "rgb(90, 101, 94)",
-        "fontSizePx": 40,
+        "fontSizePx": 44,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -2639,6 +1927,146 @@
           "image": false
         },
         "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "LAYANAN & HARGA",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga jelas sebelum mulai.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Paket Starter — Landing page satu halaman",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Satu landing page statis untuk satu bisnis, satu audiens, sa",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp1.500.000",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 32,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih layanan ini",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
         "pass": true,
         "verified": true
       },
@@ -3823,146 +3251,6 @@
         "verified": true
       },
       {
-        "text": "LAYANAN & HARGA",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Harga jelas sebelum mulai.",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 40,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 17,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Paket Starter — Landing page satu halaman",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 20,
-        "fontWeight": 800,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Satu landing page statis untuk satu bisnis, satu audiens, sa",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 15,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Rp1.500.000",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 32,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Pilih layanan ini",
-        "color": "rgb(246, 244, 238)",
-        "fontSizePx": 14,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            31,
-            36,
-            32
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
         "text": "THREE.JS — SATU ADEGAN 3D",
         "color": "rgb(90, 101, 94)",
         "fontSizePx": 14,
@@ -5012,7 +4300,7 @@
       "transition": 6
     },
     "springEasing": false,
-    "persistentMotion": true,
+    "persistentMotion": false,
     "statefulWidget": "accordion",
     "h1Weight": 900,
     "sections": [
@@ -5048,7 +4336,7 @@
           "meetsLabelSpec": true
         },
         "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.32,
+        "emptyFieldRatio": 0.22,
         "maxEmptyFieldRatio": 0.3,
         "componentKinds": [
           "kicker",
@@ -5102,26 +4390,6 @@
         "minComponents": 4
       },
       {
-        "name": "Empat belas pemain.",
-        "kicker": {
-          "text": "DIBANGUN DENGAN",
-          "textTransform": "uppercase",
-          "letterSpacingPx": 1.68,
-          "fontSizePx": 14,
-          "meetsLabelSpec": true
-        },
-        "signature": "children:2|grid:1|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.14,
-        "maxEmptyFieldRatio": 0.3,
-        "componentKinds": [
-          "kicker",
-          "heading",
-          "stat"
-        ],
-        "componentCount": 3,
-        "minComponents": 3
-      },
-      {
         "name": "Harga jelas sebelum mulai.",
         "kicker": {
           "text": "LAYANAN & HARGA",
@@ -5142,6 +4410,26 @@
         ],
         "componentCount": 5,
         "minComponents": 5
+      },
+      {
+        "name": "Empat belas pemain.",
+        "kicker": {
+          "text": "DIBANGUN DENGAN",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:2|grid:1|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.14,
+        "maxEmptyFieldRatio": 0.3,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "stat"
+        ],
+        "componentCount": 3,
+        "minComponents": 3
       },
       {
         "name": "Satu adegan 3D di tengah halaman.",
@@ -5278,16 +4566,16 @@
         "name": "Angka yang bisa dicek.",
         "rows": [
           {
-            "balance": 0.72,
+            "balance": 0.71,
             "heights": [
-              114,
-              114,
-              158,
-              137
+              118,
+              118,
+              167,
+              141
             ]
           }
         ],
-        "worstBalance": 0.72,
+        "worstBalance": 0.71,
         "minColumnBalance": 0.45
       },
       {
@@ -5317,6 +4605,12 @@
           }
         ],
         "worstBalance": 0.68,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Harga jelas sebelum mulai.",
+        "rows": [],
+        "worstBalance": null,
         "minColumnBalance": 0.45
       },
       {
@@ -5358,12 +4652,6 @@
           }
         ],
         "worstBalance": 0.85,
-        "minColumnBalance": 0.45
-      },
-      {
-        "name": "Harga jelas sebelum mulai.",
-        "rows": [],
-        "worstBalance": null,
         "minColumnBalance": 0.45
       },
       {
