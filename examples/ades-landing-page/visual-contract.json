@@ -137,7 +137,7 @@
     }
   },
   "hero": {
-    "framing": "full-bleed-photo",
+    "framing": "text-led",
     "desktopComposition": "H1 teks TERLIHAT (bukan wordmark monument): dua baris di panel ink — baris 1 putih, baris 2 sebagai action; foto workspace di kanan 42% dengan scrub parallax 6%, Lenis smooth scroll menggerakkan semuanya. TANPA pin — hero tidak ditahan saat scroll. Panel ink membawa numeral 24 jam, evidence line, dan satu baris CTA; marquee harga di bawah hero.",
     "mobileComposition": "Independent composition: foto sebagai top band (18vh, full-bleed, tanpa teks di atasnya); wordmark ADES di bawah foto; numeral 24 jam, evidence line, dan CTA menumpuk di panel ink — evidence line dan CTA HARUS masuk viewport pertama 390x844. Gutter 20px di 390px. (Hero mobile memakai H1 teks dua baris.)",
     "evidence": "Paket starter Rp1.500.000 · Lolos QA gate v2.7 sebelum live · Konsultasi 24 jam via WhatsApp",
@@ -209,17 +209,6 @@
       "minColumnBalance": 0.45
     },
     {
-      "name": "Kenapa ADES",
-      "purpose": "Empat alasan memilih ADES — masing-masing membawa stat yang bisa diaudit, menempel pada klaimnya (S2: bukti menempel pada klaim, Webflow/Vercel/Shopify). Keberatan 'mahal? ribet? bisa dipercaya?' dijawab di copy-nya (S4).",
-      "visualIdea": "Empat kartu aturan, tiap kartu dengan stat berangka: harga tetap; 467/467 validator; 2 revisi · 7–14 hari; 24 jam WhatsApp.",
-      "layoutPattern": "card-grid",
-      "kicker": "KENAPA ADES",
-      "sub": "Empat alasan yang bisa dicek, bukan janji.",
-      "maxEmptyFieldRatio": 0.3,
-      "minComponents": 4,
-      "minColumnBalance": 0.45
-    },
-    {
       "name": "Cara Kerja",
       "purpose": "Explain the three steps — tell us about the business, approve the contract, build + QA + deploy — sebagai timeline yang bisa diikuti saat scroll. Urutan mengikuti alur pembeli (S7).",
       "visualIdea": "Sticky scrollytelling ala Arunika: kepala section + angka besar menempel di kolom kiri sementara tiga langkah bergulir di kanan, dengan rail progres yang terisi. Tanpa foto — angkanya yang jadi dekorasi.",
@@ -231,14 +220,14 @@
       "minColumnBalance": 0.45
     },
     {
-      "name": "Layanan & Harga",
-      "purpose": "Satu harga tetap + risk reversal proses (T3): konsultasi gratis, kontrak disetujui dulu baru di-build, 2 revisi termasuk. Keberatan 'mahal?' dijawab di sini, di dalam copy (S4).",
-      "visualIdea": "Satu kartu layanan ala Arunika: nama, deskripsi singkat, harga Rp1.500.000 sebagai numeral terbesar di kartu, risk reversal tertulis di bawah harga, dan tombol Pilih yang mengarah ke WhatsApp.",
+      "name": "Kenapa ADES",
+      "purpose": "Empat alasan memilih ADES — masing-masing membawa stat yang bisa diaudit, menempel pada klaimnya (S2: bukti menempel pada klaim, Webflow/Vercel/Shopify). Keberatan 'mahal? ribet? bisa dipercaya?' dijawab di copy-nya (S4).",
+      "visualIdea": "Empat kartu aturan, tiap kartu dengan stat berangka: harga tetap; 467/467 validator; 2 revisi · 7–14 hari; 24 jam WhatsApp.",
       "layoutPattern": "card-grid",
-      "kicker": "LAYANAN & HARGA",
-      "sub": "1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.",
-      "maxEmptyFieldRatio": 0.4,
-      "minComponents": 5,
+      "kicker": "KENAPA ADES",
+      "sub": "Empat alasan yang bisa dicek, bukan janji.",
+      "maxEmptyFieldRatio": 0.3,
+      "minComponents": 4,
       "minColumnBalance": 0.45
     },
     {
@@ -250,6 +239,17 @@
       "sub": "Runtime, pola, dan QA.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 3,
+      "minColumnBalance": 0.45
+    },
+    {
+      "name": "Layanan & Harga",
+      "purpose": "Satu harga tetap + risk reversal proses (T3): konsultasi gratis, kontrak disetujui dulu baru di-build, 2 revisi termasuk. Keberatan 'mahal?' dijawab di sini, di dalam copy (S4).",
+      "visualIdea": "Satu kartu layanan ala Arunika: nama, deskripsi singkat, harga Rp1.500.000 sebagai numeral terbesar di kartu, risk reversal tertulis di bawah harga, dan tombol Pilih yang mengarah ke WhatsApp.",
+      "layoutPattern": "card-grid",
+      "kicker": "LAYANAN & HARGA",
+      "sub": "1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.",
+      "maxEmptyFieldRatio": 0.4,
+      "minComponents": 5,
       "minColumnBalance": 0.45
     },
     {
@@ -417,9 +417,9 @@
   "aestheticRisk": "Halaman yang menjual alat pembuat halaman berisiko terasa meta dan membingungkan. Mitigasi: satu pesan saja — pesan paket starter — dengan Roda Pagi sebagai jangkar konkret yang bisa dibuka dan dicek. Risiko baru v6: strip bukti angka tepat di bawah hero bisa terasa seperti pamer — mitigasi: tiap angka ber-atribusi di proofNumbers (M5) dan hanya 4 angka; dinding \"Dibangun Dengan\" yang pindah ke bawah bisa terasa jauh — mitigasi: proof strip sudah mengisi slot bukti dini.",
   "signatureElement": "Bukti langsung: wordmark ADES outline raksasa di hero (H1 teks tetap di DOM, visually-hidden) + strip 4 angka yang bisa dicek tepat di bawah hero + harga Rp1.500.000 di depan (hero facts + marquee + proof strip) + satu adegan 3D three.js yang berputar + section \"Dibangun Dengan\" empat belas pemain berikon Lucide + galeri Roda Pagi yang live dan bisa diklik sampai ukuran penuh + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.",
   "operatorApproval": {
-    "by": "Muse (operator) — explore pilot1-explore-1 iter-1: scaffold monument → proof-first, tanpa ACC per iterasi (mode eksplorasi, batas maks 2 iterasi)",
+    "by": "Muse (operator) — explore pilot1-explore-1 iter-2: scaffold proof-first → narrative, tanpa ACC per iterasi (mode eksplorasi, batas maks 2 iterasi)",
     "date": "2026-12-12",
-    "version": "2.7 (pilot1-explore-1 iter-1: scaffold proof-first — bentuk dieksplorasi live; keputusan akhir tetap butuh verdict operator)"
+    "version": "2.7 (pilot1-explore-1 iter-2: scaffold narrative — bentuk dieksplorasi live; keputusan akhir tetap butuh verdict operator)"
   },
   "motion": {
     "library": "gsap",
@@ -752,5 +752,5 @@
       "use": "QA performa halaman ini — LCP/CLS/INP build nyata diukur dengan web-vitals saat QA; bukan runtime halaman."
     }
   ],
-  "scaffold": "proof-first"
+  "scaffold": "narrative"
 }
