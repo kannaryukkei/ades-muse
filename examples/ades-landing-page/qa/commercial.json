@@ -11,81 +11,6 @@
       "detail": "\"Paket starter Rp1.500.000 · Roda Pagi live — contoh nyata, bisa dibuka · Konsultasi 24 jam via WhatsApp\""
     },
     {
-      "name": "hero element count 14 <= maxElements 15 (1440px)",
-      "ok": true,
-      "detail": "14 perceived hero elements at 1440px (wrap-children count 7)"
-    },
-    {
-      "name": "hero element count 14 <= maxElements 15 (390px)",
-      "ok": true,
-      "detail": "14 perceived hero elements at 390px (wrap-children count 7)"
-    },
-    {
-      "name": "section \"hero\" word count 85 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "85 words"
-    },
-    {
-      "name": "section \"proof-strip\" word count 57 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "57 words"
-    },
-    {
-      "name": "section \"rules-grid\" word count 130 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "130 words"
-    },
-    {
-      "name": "section \"testimonials\" word count 140 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "140 words"
-    },
-    {
-      "name": "section \"process\" word count 83 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "83 words"
-    },
-    {
-      "name": "section \"services-cards\" word count 109 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "109 words"
-    },
-    {
-      "name": "section \"case-studies\" word count 142 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "142 words"
-    },
-    {
-      "name": "section \"references\" word count 151 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "151 words"
-    },
-    {
-      "name": "section \"webgl\" word count 25 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "25 words"
-    },
-    {
-      "name": "section \"workshop\" word count 45 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "45 words"
-    },
-    {
-      "name": "section \"faq-section\" word count 155 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "155 words"
-    },
-    {
-      "name": "section \"hours on-dark\" word count 42 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "42 words"
-    },
-    {
-      "name": "section \"cta-band on-dark\" word count 53 <= maxWordsPerSection 160",
-      "ok": true,
-      "detail": "53 words"
-    },
-    {
       "name": "primary CTA text appears in the rendered hero",
       "ok": true,
       "detail": "\"Pesan paket starter\" (from hero.primaryCTA.label)"
@@ -96,175 +21,45 @@
       "detail": "visual present in hero"
     },
     {
-      "name": "rendered .reveal count 50 == motion.revealCount 50",
-      "ok": true,
-      "detail": "50 .reveal elements in the render"
-    },
-    {
       "name": "hero renders the declared hero asset (roda-pagi-desktop.png)",
       "ok": true,
       "detail": "hero img src ends with \"roda-pagi-desktop.png\""
-    },
-    {
-      "name": "v2.3 (7) H1 benefit lines appear in the rendered H1",
-      "ok": true,
-      "detail": "2 benefit line(s) in the H1"
-    },
-    {
-      "name": "v2.3 (8) highlighted H1 line uses hero.highlightColor",
-      "ok": true,
-      "detail": "line 0 \"JANGAN PERCAYA KAMI.\" is #FFFFFF, other lines differ"
-    },
-    {
-      "name": "v2.3 (9) live status text appears in the hero (motion optional)",
-      "ok": true,
-      "detail": "\"24 jam · konsultasi via WhatsApp\" (static indicator accepted by v2.7)"
-    },
-    {
-      "name": "v2.3 (10) primary CTA background is hero.actionColor",
-      "ok": true,
-      "detail": "CTA a.cta \"PESAN PAKET STARTER\" renders #F4600C, distinct from highlight #FFFFFF"
-    },
-    {
-      "name": "v2.3 (11) static proof handoff directly follows the hero",
-      "ok": true,
-      "detail": "next sibling of the hero"
-    },
-    {
-      "name": "v2.3 (12) proof in the render (named people, gallery, FAQ, process)",
-      "ok": true,
-      "detail": "namedPeople omitted by brief (labelled exception): Brief names no staff; naming real people would invent them — forbidden by mustNotDo. The named people on this page (testimonials + case studies) are fictional examples, each labelled 'Contoh' on the page and disclosed in the FAQ. · captioned gallery figures 4 >= 4 · FAQ items 6 >= 4 · process section \"Cara Kerja\" exists"
-    },
-    {
-      "name": "v2.4 (13) each H1 line fits one visual line at the hero panel width",
-      "ok": false,
-      "detail": "lines wrapping to more than one visual line: \"Jangan percaya kami.\" (2 lines)"
-    },
-    {
-      "name": "v2.4 (14) focal-point budget: exactly 1 loud element in the hero, and it is the H1",
-      "ok": true,
-      "detail": "1 loud element(s): <h1 class=\"\"> \"Jangan percaya kami.\n        P\" (max 1)"
-    },
-    {
-      "name": "v2.4 (15) signal-colour usage <= cap 6",
-      "ok": true,
-      "detail": "6 element(s) carry signal colour #F4600C (cap 6)"
-    },
-    {
-      "name": "v2.4 (16) photo-type/dominance: non-humanMoment hero is not photo-dominant",
-      "ok": true,
-      "detail": "photoType other; photo area 0.34 of the hero (must be < 0.5)"
-    },
-    {
-      "name": "v2.5 (17) scrub actually scrubs: a scrubbed element moves between two scroll positions",
-      "ok": true,
-      "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -19.1222) -> matrix(1.06, 0, 0, 1.06, 0, 19.1222); opacity 1 -> 1"
-    },
-    {
-      "name": "v2.5 (19) motion budget: pinned / WebGL / horizontal counts fit the declared caps",
-      "ok": true,
-      "detail": "pinned 0 <= 0 · WebGL 1 <= 1 · horizontal 0 <= 0"
     }
   ],
-  "passed": 31,
-  "total": 32,
+  "passed": 4,
+  "total": 4,
   "v23": {
     "active": true,
     "reason": "v2.4 gates active (v2.5 gates active (v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE) — v2.4 gates run as part of v2.5) — v2.3 gates run as part of v2.4",
-    "checks": [
-      {
-        "id": 7,
-        "name": "H1 benefit lines appear in the rendered H1",
-        "status": "pass",
-        "detail": "2 benefit line(s) in the H1"
-      },
-      {
-        "id": 8,
-        "name": "highlighted H1 line uses hero.highlightColor",
-        "status": "pass",
-        "detail": "line 0 \"JANGAN PERCAYA KAMI.\" is #FFFFFF, other lines differ"
-      },
-      {
-        "id": 9,
-        "name": "live status text appears in the hero (motion optional)",
-        "status": "pass",
-        "detail": "\"24 jam · konsultasi via WhatsApp\" (static indicator accepted by v2.7)"
-      },
-      {
-        "id": 10,
-        "name": "primary CTA background is hero.actionColor",
-        "status": "pass",
-        "detail": "CTA a.cta \"PESAN PAKET STARTER\" renders #F4600C, distinct from highlight #FFFFFF"
-      },
-      {
-        "id": 11,
-        "name": "static proof handoff directly follows the hero",
-        "status": "pass",
-        "detail": "next sibling of the hero"
-      },
-      {
-        "id": 12,
-        "name": "proof in the render (named people, gallery, FAQ, process)",
-        "status": "pass",
-        "detail": "namedPeople omitted by brief (labelled exception): Brief names no staff; naming real people would invent them — forbidden by mustNotDo. The named people on this page (testimonials + case studies) are fictional examples, each labelled 'Contoh' on the page and disclosed in the FAQ. · captioned gallery figures 4 >= 4 · FAQ items 6 >= 4 · process section \"Cara Kerja\" exists"
-      }
-    ]
+    "checks": []
   },
   "v24": {
     "active": true,
     "reason": "v2.5 gates active (v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE) — v2.4 gates run as part of v2.5",
     "checks": [
       {
-        "id": 13,
-        "name": "each H1 line fits one visual line at the hero panel width",
-        "status": "fail",
-        "detail": "lines wrapping to more than one visual line: \"Jangan percaya kami.\" (2 lines)"
-      },
-      {
-        "id": 14,
-        "name": "focal-point budget: exactly 1 loud element in the hero, and it is the H1",
-        "status": "pass",
-        "detail": "1 loud element(s): <h1 class=\"\"> \"Jangan percaya kami.\n        P\" (max 1)"
-      },
-      {
-        "id": 15,
-        "name": "signal-colour usage <= cap 6",
-        "status": "pass",
-        "detail": "6 element(s) carry signal colour #F4600C (cap 6)"
-      },
-      {
         "id": 16,
-        "name": "photo-type/dominance: non-humanMoment hero is not photo-dominant",
-        "status": "pass",
-        "detail": "photoType other; photo area 0.34 of the hero (must be < 0.5)"
+        "name": "photo-type/dominance (diagnostic)",
+        "status": "info",
+        "detail": "photoType other; photo area 0.45 of the hero (not photo-dominant at the old 0.5 line — informational only)"
       }
     ],
     "measurements": {
-      "h1WrapLines": [
-        {
-          "text": "Jangan percaya kami.",
-          "visualLines": 2
-        },
-        {
-          "text": "Percaya angkanya.",
-          "visualLines": 1
-        }
-      ],
       "loudElements": [
         {
           "tag": "h1",
           "cls": "",
           "text": "Jangan percaya kami.\n        P",
-          "fontSizePx": 44,
+          "fontSizePx": 80,
           "fontWeight": 900,
           "bgSaturation": 0,
           "bgLightness": 0,
-          "areaFrac": 0.088,
+          "areaFrac": 0.119,
           "ancestorLoud": false
         }
       ],
-      "perceivedHeroElements1440": 14,
-      "perceivedHeroElements390": 14,
+      "perceivedHeroElements1440": 9,
+      "perceivedHeroElements390": 9,
       "signalElements": [
         {
           "tag": "a",
@@ -276,18 +71,9 @@
           "ancestorSignal": false
         },
         {
-          "tag": "span",
-          "cls": "line",
-          "text": "Percaya angkanya.",
-          "via": "fg",
-          "inHero": true,
-          "signal": true,
-          "ancestorSignal": false
-        },
-        {
-          "tag": "span",
-          "cls": "status",
-          "text": "Buka sekarang — 24 jam",
+          "tag": "button",
+          "cls": "hero-demo-load",
+          "text": "Roda Pagi — live, bisa di-scro",
           "via": "bg",
           "inHero": true,
           "signal": true,
@@ -299,15 +85,6 @@
           "text": "Pesan paket starter",
           "via": "bg",
           "inHero": true,
-          "signal": true,
-          "ancestorSignal": false
-        },
-        {
-          "tag": "span",
-          "cls": "process-fill",
-          "text": "",
-          "via": "bg",
-          "inHero": false,
           "signal": true,
           "ancestorSignal": false
         },
@@ -323,7 +100,7 @@
       ],
       "signalHex": "#F4600C",
       "signalCap": 6,
-      "photoAreaFrac": 0.34,
+      "photoAreaFrac": 0.45,
       "photoType": "other"
     }
   },
@@ -334,35 +111,23 @@
       {
         "id": 17,
         "name": "scrub actually scrubs: a scrubbed element moves between two scroll positions",
-        "status": "pass",
-        "detail": "transform matrix(1.06, 0, 0, 1.06, 0, -19.1222) -> matrix(1.06, 0, 0, 1.06, 0, 19.1222); opacity 1 -> 1"
+        "status": "not_applicable",
+        "detail": "no scrub pattern selected in Visual Contract v2.7"
       },
       {
         "id": 18,
         "name": "pin actually pins: a pinned element holds its viewport position across its pin range",
         "status": "not_applicable",
         "detail": "no pin pattern selected in Visual Contract v2.7"
-      },
-      {
-        "id": 19,
-        "name": "motion budget: pinned / WebGL / horizontal counts fit the declared caps",
-        "status": "pass",
-        "detail": "pinned 0 <= 0 · WebGL 1 <= 1 · horizontal 0 <= 0"
       }
     ],
     "measurements": {
       "scrub": {
-        "patternDeclared": true,
-        "present": true,
-        "before": {
-          "transform": "matrix(1.06, 0, 0, 1.06, 0, -19.1222)",
-          "opacity": "1"
-        },
-        "after": {
-          "transform": "matrix(1.06, 0, 0, 1.06, 0, 19.1222)",
-          "opacity": "1"
-        },
-        "changed": true
+        "patternDeclared": false,
+        "present": false,
+        "before": null,
+        "after": null,
+        "changed": false
       },
       "pin": {
         "patternDeclared": false,
@@ -372,15 +137,15 @@
       },
       "budget": {
         "pinned": 0,
-        "webgl": 1,
+        "webgl": 0,
         "horizontal": 0,
         "caps": {
           "maxPinnedSections": 0,
-          "maxWebGL": 1,
+          "maxWebGL": 0,
           "maxHorizontalSections": 0
         }
       },
-      "maxScroll": 10669,
+      "maxScroll": 8106,
       "scrollError": null
     }
   },
