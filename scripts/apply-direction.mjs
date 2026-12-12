@@ -1,0 +1,306 @@
+#!/usr/bin/env node
+/**
+ * apply-direction.mjs — ADES-Muse Fase 15 Bagian C, tahap D1 (arah desain).
+ *
+ * Applies a direction record (scripts/direction.mjs output) to a DRAFT
+ * Visual Contract. This is the step that makes D1 a CONTRACT INPUT:
+ * the direction changes the contract's palette, type, hero framing and
+ * dealt moment BEFORE the build — it is not a report about the build.
+ *
+ * What it changes (and what it refuses to invent):
+ * - palette.tokens: replaced wholesale by the direction's tokens.
+ *   Short roles are normalised to brand|signal|background|text
+ *   (prose roles from a contract are mapped: /brand/ -> brand,
+ *   /signal|accent/ -> signal, /background|field/ -> background,
+ *   else text). colorRoles.roles + colorRoles.signalHex are rebuilt
+ *   from the same tokens, and palette.contrast pairs are RECOMPUTED
+ *   with the repo's contrast module using the same texts/bgs
+ *   derivation as brief-to-contract.mjs — never copied from the old
+ *   palette, never trusted from the direction file.
+ * - type.families: replaced by the dealt pairing.
+ * - hero.framing: replaced. hero.highlightColor is updated ONLY when
+ *   it exactly equals the old signal hex (a stale pointer to the old
+ *   accent); otherwise it is left alone and reported.
+ * - moments: contract.moments is set to the dealt moment
+ *   [{id, name, source}]. NOTE — honest debt: no compiler renderer
+ *   consumes contract.moments yet (see docs/qa/direction-procedure.md
+ *   § "Hutang"). The moment IS in the contract; wiring a renderer
+ *   binding for it is a compiler change, not a direction change.
+ * - sections order: ONLY when the operator supplies --sections-order
+ *   <file> (array of section names, in the new order). The direction
+ *   itself does not deal an order — section order comes from the
+ *   brief's section roles / Fase 11 proof-first logic. The file must
+ *   list every existing section exactly once; anything else fails.
+ * - directionApplied: an audit block recording what changed, from
+ *   which direction file, and the previous values (so the change is
+ *   reversible by hand).
+ *
+ * The merged contract is validated with the repo validator
+ * (src/compiler/validate-contract.mjs) before it is written. A
+ * validation failure FAILS this script (exit 1) and writes nothing.
+ *
+ * Usage:
+ *   node scripts/apply-direction.mjs <contract.json> <direction.json>
+ *     [--out <contract.json>] [--sections-order <order.json>]
+ *   Exit 0 on success, 1 on an invalid merge or a failed validation,
+ *   2 on usage error.
+ */
+import { readFileSync, existsSync, writeFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { contrastRatio } from '../src/compiler/contrast.mjs';
+import { validateContract } from '../src/compiler/validate-contract.mjs';
+
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+export const SHORT_ROLES = ['brand', 'signal', 'background', 'text'];
+
+/** Normalise a role (short enum or prose) to a short role. */
+export function shortRoleOf(token) {
+  const role = String(token?.role ?? '');
+  if (SHORT_ROLES.includes(role)) return role;
+  const prose = `${token?.role ?? ''} ${token?.roleText ?? ''}`;
+  if (/brand/i.test(prose)) return 'brand';
+  if (/signal|accent/i.test(prose)) return 'signal';
+  if (/background|field/i.test(prose)) return 'background';
+  return 'text';
+}
+
+/** Prose role for a contract token (brief-to-contract shape: role is prose). */
+export function proseRoleOf(token) {
+  if (token?.roleText) return token.roleText;
+  if (token?.role && !SHORT_ROLES.includes(token.role)) return token.role;
+  return `${shortRoleOf(token)} token ${token?.name ?? ''}`;
+}
+
+/**
+ * Recompute palette.contrast from tokens, using the SAME derivation as
+ * brief-to-contract.mjs buildPalette(): text candidates are `text`-role
+ * tokens plus light background/brand tokens; background candidates are
+ * background/brand/signal-role tokens. Ratios are computed, never trusted.
+ */
+export function recomputeContrast(tokens) {
+  // Text candidates: text-role tokens, light background/brand tokens,
+  // dark brand tokens (usable as text on light fields — e.g. ink on
+  // paper/orange/white, which the v9 contract declares and
+  // brief-to-contract's derivation would MISS), and signal tokens
+  // (usable as large display text on dark fields — e.g. orange on
+  // ink). Background candidates: every other token. Size is 'normal'
+  // at >= 4.5:1, else 'large' at >= 3:1 (large text only). Pairs below
+  // 3:1 are NOT declared — unusable as text — and are returned in
+  // `dropped` so they are recorded, never silently hidden.
+  const shortRole = new Map(tokens.map((t) => [t.name, shortRoleOf(t)]));
+  const isLight = (hex) => {
+    const r = contrastRatio(hex, '#000000');
+    return r !== null && r > 4.5;
+  };
+  const texts = tokens.filter((t) => {
+    const role = shortRole.get(t.name) ?? '';
+    if (role === 'text') return true;
+    if ((role === 'background' || role === 'brand') && isLight(t.hex)) return true;
+    if (role === 'brand' && !isLight(t.hex)) return true;
+    if (role === 'signal') return true;
+    return false;
+  });
+  const pairs = [];
+  const dropped = [];
+  for (const text of texts) {
+    for (const bg of tokens) {
+      if (text.name === bg.name) continue;
+      const ratio = contrastRatio(text.hex, bg.hex);
+      if (ratio === null) continue;
+      if (ratio >= 4.5) {
+        pairs.push({
+          text: `${text.name} ${text.hex}`,
+          background: `${bg.name} ${bg.hex}`,
+          backgroundAsRendered: `${bg.hex} solid`,
+          ratio: Math.round(ratio * 100) / 100,
+          size: 'normal',
+          pass: true,
+        });
+      } else if (ratio >= 3) {
+        pairs.push({
+          text: `${text.name} ${text.hex}`,
+          background: `${bg.name} ${bg.hex}`,
+          backgroundAsRendered: `${bg.hex} solid`,
+          ratio: Math.round(ratio * 100) / 100,
+          size: 'large',
+          pass: true,
+        });
+      } else {
+        dropped.push({
+          text: `${text.name} ${text.hex}`,
+          background: `${bg.name} ${bg.hex}`,
+          ratio: Math.round(ratio * 100) / 100,
+          reason: 'di bawah 3:1 — tidak bisa dipakai sebagai teks',
+        });
+      }
+    }
+  }
+  return { pairs, dropped };
+}
+
+/**
+ * Merge direction overrides into a contract object (pure — does not
+ * write). Returns { contract, changes[] }. Throws on an invalid merge.
+ */
+export function applyDirection(contract, direction, { sectionsOrder = null } = {}) {
+  if (typeof contract !== 'object' || contract === null) {
+    throw new Error('kontrak bukan objek');
+  }
+  const overrides = direction?.contractOverrides;
+  if (!overrides || typeof overrides !== 'object') {
+    throw new Error('direction tidak membawa contractOverrides — jalankan scripts/direction.mjs dulu');
+  }
+  const out = JSON.parse(JSON.stringify(contract));
+  const changes = [];
+  const droppedContrastPairs = [];
+  const oldSignalHex = out.colorRoles?.signalHex ?? null;
+
+  // Palette.
+  if (Array.isArray(overrides.palette?.tokens) && overrides.palette.tokens.length > 0) {
+    const tokens = overrides.palette.tokens.map((t) => ({
+      name: t.name,
+      hex: t.hex,
+      role: proseRoleOf(t),
+    }));
+    const roles = {};
+    for (const t of overrides.palette.tokens) roles[t.name] = shortRoleOf(t);
+    // Signal hex: first signal-role token that is not the WA token
+    // (wa is a separate job); else the first signal token.
+    const signalToken = overrides.palette.tokens.find(
+      (t) => shortRoleOf(t) === 'signal' && String(t.name).toLowerCase() !== 'wa',
+    ) ?? overrides.palette.tokens.find((t) => shortRoleOf(t) === 'signal');
+    const oldNames = (out.palette?.tokens ?? []).map((t) => t.name).join(',');
+    const { pairs, dropped } = recomputeContrast(overrides.palette.tokens);
+    out.palette = out.palette ?? {};
+    out.palette.tokens = tokens;
+    out.palette.contrast = pairs;
+    out.colorRoles = out.colorRoles ?? {};
+    out.colorRoles.roles = roles;
+    if (signalToken) out.colorRoles.signalHex = signalToken.hex;
+    changes.push(`palette.tokens: [${oldNames}] -> [${tokens.map((t) => t.name).join(',')}] (contrast dihitung ulang: ${pairs.length} pasangan lolos, ${dropped.length} di bawah 3:1 dicatat di directionApplied.droppedContrastPairs)`);
+    droppedContrastPairs.push(...dropped);
+    if (out.hero && oldSignalHex && out.hero.highlightColor === oldSignalHex && signalToken) {
+      out.hero.highlightColor = signalToken.hex;
+      changes.push(`hero.highlightColor: ${oldSignalHex} -> ${signalToken.hex} (mengikuti signal baru)`);
+    }
+  }
+
+  // Type.
+  if (Array.isArray(overrides.type?.families) && overrides.type.families.length > 0) {
+    const old = (out.type?.families ?? []).join(' + ');
+    out.type = out.type ?? {};
+    out.type.families = [...overrides.type.families];
+    changes.push(`type.families: ${old || '(kosong)'} -> ${overrides.type.families.join(' + ')}`);
+  }
+
+  // Hero framing.
+  if (overrides.hero?.framing) {
+    const old = out.hero?.framing ?? '(tidak ada)';
+    out.hero = out.hero ?? {};
+    out.hero.framing = overrides.hero.framing;
+    changes.push(`hero.framing: ${old} -> ${overrides.hero.framing}`);
+  }
+
+  // Dealt moment — recorded in the contract; no renderer consumes it
+  // yet (see the header debt note).
+  if (Array.isArray(overrides.moments) && overrides.moments.length > 0) {
+    out.moments = overrides.moments.map((m) => ({ id: m.id, name: m.name ?? m.id, source: m.source ?? '' }));
+    changes.push(`moments: ${out.moments.map((m) => m.id).join(', ')} (direkam di kontrak; belum ada renderer binding)`);
+  }
+
+  // Section order — operator-supplied only, never dealt.
+  if (sectionsOrder !== null) {
+    const names = (out.sections ?? []).map((s) => s.name);
+    if (!Array.isArray(sectionsOrder) || sectionsOrder.length !== names.length
+      || new Set(sectionsOrder).size !== sectionsOrder.length
+      || sectionsOrder.some((n) => !names.includes(n))) {
+      throw new Error('--sections-order harus memuat SEMUA nama section yang ada, masing-masing tepat sekali');
+    }
+    const byName = new Map((out.sections ?? []).map((s) => [s.name, s]));
+    out.sections = sectionsOrder.map((n) => byName.get(n));
+    changes.push(`sections order: ${sectionsOrder.join(' > ')}`);
+  }
+
+  out.directionApplied = {
+    directionSlug: direction.slug ?? null,
+    directionKind: direction.kind ?? null,
+    deal: direction.deal ? {
+      palette: direction.deal.palette?.id ?? null,
+      typePairing: direction.deal.typePairing?.id ?? null,
+      hero: direction.deal.hero?.id ?? null,
+      moment: direction.deal.moment?.id ?? null,
+      attempts: direction.deal.attempts ?? null,
+    } : null,
+    appliedAt: new Date().toISOString().slice(0, 10),
+    changes,
+    droppedContrastPairs,
+  };
+  return { contract: out, changes };
+}
+
+function main(argv) {
+  const args = argv.slice(2);
+  const positional = [];
+  const opts = {};
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--out') opts.out = args[++i];
+    else if (a === '--sections-order') opts.sectionsOrder = args[++i];
+    else if (a === '--help' || a === '-h') {
+      console.log('Usage: node scripts/apply-direction.mjs <contract.json> <direction.json> [--out <contract.json>] [--sections-order <order.json>]');
+      process.exit(0);
+    } else if (a.startsWith('--')) {
+      console.error(`unknown flag ${a}`);
+      process.exit(2);
+    } else positional.push(a);
+  }
+  if (positional.length !== 2) {
+    console.error('Usage: node scripts/apply-direction.mjs <contract.json> <direction.json> [--out <contract.json>]');
+    process.exit(2);
+  }
+  const [contractPath, directionPath] = positional.map((p) => resolve(p));
+  for (const p of [contractPath, directionPath]) {
+    if (!existsSync(p)) {
+      console.error(`file tidak ditemukan: ${p}`);
+      process.exit(1);
+    }
+  }
+  const contract = JSON.parse(readFileSync(contractPath, 'utf8'));
+  const direction = JSON.parse(readFileSync(directionPath, 'utf8'));
+  let sectionsOrder = null;
+  if (opts.sectionsOrder) {
+    const p = resolve(opts.sectionsOrder);
+    if (!existsSync(p)) {
+      console.error(`file tidak ditemukan: ${p}`);
+      process.exit(1);
+    }
+    sectionsOrder = JSON.parse(readFileSync(p, 'utf8'));
+  }
+  let merged;
+  try {
+    merged = applyDirection(contract, direction, { sectionsOrder });
+  } catch (e) {
+    console.error(`APPLY-DIRECTION FAIL: ${e.message}`);
+    process.exit(1);
+  }
+  const result = validateContract(merged.contract, {
+    contractDir: dirname(contractPath),
+    patternsDir: resolve(REPO, 'data', 'patterns'),
+    resourcesDir: resolve(REPO, 'data', 'resources'),
+  });
+  if (!result.ok) {
+    console.error('APPLY-DIRECTION FAIL: kontrak hasil merge TIDAK lolos validator — tidak ada yang ditulis:');
+    for (const f of result.failures) console.error(`  FAIL: ${typeof f === 'string' ? f : `${f.check ?? JSON.stringify(f)} — ${f.detail ?? ''}`}`);
+    process.exit(1);
+  }
+  const outPath = resolve(opts.out ?? contractPath);
+  writeFileSync(outPath, `${JSON.stringify(merged.contract, null, 2)}\n`);
+  console.log(`APPLY-DIRECTION OK (${result.passes.length}/${result.total} validator checks pass, ${result.warnings.length} warnings) -> ${outPath}`);
+  for (const c of merged.changes) console.log(`  - ${c}`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main(process.argv);
+}
