@@ -195,7 +195,8 @@
       "sub": "Bengkel sepeda Bandung — buka 08.00, Minggu tutup.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 5,
-      "minColumnBalance": 0.45
+      "minColumnBalance": 0.45,
+      "role": "hero"
     },
     {
       "name": "Layanan & Harga",
@@ -206,7 +207,8 @@
       "sub": "Enam layanan, harga tetap. Kalau ada tambahan, kami bilang dulu sebelum dikerjakan.",
       "maxEmptyFieldRatio": 0.4,
       "minComponents": 5,
-      "minColumnBalance": 0.45
+      "minColumnBalance": 0.45,
+      "role": "price"
     },
     {
       "name": "Cara Booking",
@@ -217,7 +219,8 @@
       "sub": "Pilih layanan, pesan sebelum 10.00, drop-off di toko.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 4,
-      "minColumnBalance": 0.45
+      "minColumnBalance": 0.45,
+      "role": "process"
     },
     {
       "name": "Di Dalam Bengkel",
@@ -228,7 +231,8 @@
       "sub": "Tempat kerja yang kelihatan.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 3,
-      "minColumnBalance": 0.45
+      "minColumnBalance": 0.45,
+      "role": "evidence"
     },
     {
       "name": "Jam & Lokasi",
@@ -239,7 +243,8 @@
       "sub": "Senin–Sabtu 08.00–17.00, Minggu tutup.",
       "maxEmptyFieldRatio": 0.4,
       "minComponents": 5,
-      "minColumnBalance": 0.45
+      "minColumnBalance": 0.45,
+      "role": "info"
     },
     {
       "name": "Booking (form)",
@@ -250,7 +255,9 @@
       "sub": "Pilih layanan — harga langsung terlihat.",
       "maxEmptyFieldRatio": 0.3,
       "minComponents": 5,
-      "minColumnBalance": 0.45
+      "minColumnBalance": 0.45,
+      "role": "closing",
+      "anchor": "pesan"
     },
     {
       "name": "Footer",
@@ -261,7 +268,8 @@
       "sub": "Foto berlisensi, status demo — ditulis terang-terangan.",
       "maxEmptyFieldRatio": 0.2,
       "minComponents": 3,
-      "minColumnBalance": 0.45
+      "minColumnBalance": 0.45,
+      "role": "footer"
     }
   ],
   "spacing": {
@@ -521,5 +529,24 @@
     },
     "signalHex": "#FF7A2F",
     "signalMaxElements": 6
+  },
+  "scaffold": "monument",
+  "form": {
+    "steps": [
+      {
+        "label": "Layanan",
+        "kind": "service"
+      },
+      {
+        "label": "Nama pemesan",
+        "kind": "text",
+        "placeholder": "Nama Anda"
+      },
+      {
+        "label": "Tanggal drop-off",
+        "kind": "date",
+        "hint": "Minggu tutup — pilih hari Senin–Sabtu. Pesan sebelum 10.00 untuk hari yang sama."
+      }
+    ]
   }
 }
