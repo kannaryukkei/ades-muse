@@ -1,6 +1,6 @@
 {
-  "site": "/home/hatch/workspace/ades-phase12/explore-run1b/iter-1",
-  "date": "2026-12-12T00:30:01.193Z",
+  "site": "/home/hatch/workspace/ades-phase12/explore-run1b/iter-2",
+  "date": "2026-12-12T00:30:57.253Z",
   "rendered": true,
   "widths": {
     "320": {
@@ -9,18 +9,25 @@
       "overflow": false,
       "offenders": [
         {
+          "element": "img",
+          "text": "",
+          "right": 330,
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 320,
+          "scrollWidth": 330,
+          "clientWidth": 320
+        },
+        {
           "element": "span",
           "text": "",
           "right": 290,
           "scrollWidth": 249,
           "clientWidth": 232
-        },
-        {
-          "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 96,
-          "scrollWidth": 99,
-          "clientWidth": 96
         }
       ],
       "consoleErrors": [
@@ -39,18 +46,25 @@
       "overflow": false,
       "offenders": [
         {
+          "element": "img",
+          "text": "",
+          "right": 371,
+          "scrollWidth": 360,
+          "clientWidth": 360
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 360,
+          "scrollWidth": 371,
+          "clientWidth": 360
+        },
+        {
           "element": "span",
           "text": "",
           "right": 310,
           "scrollWidth": 249,
           "clientWidth": 232
-        },
-        {
-          "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 108,
-          "scrollWidth": 111,
-          "clientWidth": 108
         }
       ],
       "consoleErrors": [
@@ -69,18 +83,25 @@
       "overflow": false,
       "offenders": [
         {
+          "element": "img",
+          "text": "",
+          "right": 402,
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 390,
+          "scrollWidth": 402,
+          "clientWidth": 390
+        },
+        {
           "element": "span",
           "text": "",
           "right": 325,
           "scrollWidth": 249,
           "clientWidth": 232
-        },
-        {
-          "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 117,
-          "scrollWidth": 121,
-          "clientWidth": 117
         }
       ],
       "consoleErrors": [
@@ -99,18 +120,25 @@
       "overflow": false,
       "offenders": [
         {
+          "element": "img",
+          "text": "",
+          "right": 659,
+          "scrollWidth": 640,
+          "clientWidth": 640
+        },
+        {
+          "element": "figure",
+          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
+          "right": 640,
+          "scrollWidth": 659,
+          "clientWidth": 640
+        },
+        {
           "element": "span",
           "text": "",
           "right": 450,
           "scrollWidth": 249,
           "clientWidth": 232
-        },
-        {
-          "element": "figure",
-          "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
-          "right": 192,
-          "scrollWidth": 198,
-          "clientWidth": 192
         }
       ],
       "consoleErrors": [
@@ -131,16 +159,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 775,
-          "scrollWidth": 230,
-          "clientWidth": 230
+          "right": 791,
+          "scrollWidth": 768,
+          "clientWidth": 768
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 768,
-          "scrollWidth": 237,
-          "clientWidth": 230
+          "scrollWidth": 791,
+          "clientWidth": 768
         },
         {
           "element": "span",
@@ -153,14 +181,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 245,
-          "scrollWidth": 244,
+          "scrollWidth": 221,
           "clientWidth": 210
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 245,
-          "scrollWidth": 224,
+          "scrollWidth": 201,
           "clientWidth": 190
         }
       ],
@@ -182,16 +210,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 908,
-          "scrollWidth": 270,
-          "clientWidth": 270
+          "right": 927,
+          "scrollWidth": 900,
+          "clientWidth": 900
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 900,
-          "scrollWidth": 278,
-          "clientWidth": 270
+          "scrollWidth": 927,
+          "clientWidth": 900
         },
         {
           "element": "span",
@@ -199,20 +227,6 @@
           "right": 820,
           "scrollWidth": 249,
           "clientWidth": 232
-        },
-        {
-          "element": "div",
-          "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
-          "right": 289,
-          "scrollWidth": 280,
-          "clientWidth": 254
-        },
-        {
-          "element": "p",
-          "text": "RP1.500.000",
-          "right": 289,
-          "scrollWidth": 260,
-          "clientWidth": 234
         }
       ],
       "consoleErrors": [
@@ -233,16 +247,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 1033,
-          "scrollWidth": 307,
-          "clientWidth": 307
+          "right": 1055,
+          "scrollWidth": 1024,
+          "clientWidth": 1024
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 1024,
-          "scrollWidth": 316,
-          "clientWidth": 307
+          "scrollWidth": 1055,
+          "clientWidth": 1024
         },
         {
           "element": "span",
@@ -255,14 +269,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 248,
-          "scrollWidth": 301,
+          "scrollWidth": 277,
           "clientWidth": 213
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 248,
-          "scrollWidth": 281,
+          "scrollWidth": 257,
           "clientWidth": 193
         }
       ],
@@ -284,16 +298,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 1292,
-          "scrollWidth": 384,
-          "clientWidth": 384
+          "right": 1318,
+          "scrollWidth": 1280,
+          "clientWidth": 1280
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 1280,
-          "scrollWidth": 396,
-          "clientWidth": 384
+          "scrollWidth": 1318,
+          "clientWidth": 1280
         },
         {
           "element": "span",
@@ -313,14 +327,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 352,
-          "scrollWidth": 301,
+          "scrollWidth": 277,
           "clientWidth": 237
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 352,
-          "scrollWidth": 281,
+          "scrollWidth": 257,
           "clientWidth": 217
         },
         {
@@ -349,16 +363,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 1453,
-          "scrollWidth": 432,
-          "clientWidth": 432
+          "right": 1483,
+          "scrollWidth": 1440,
+          "clientWidth": 1440
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 1440,
-          "scrollWidth": 445,
-          "clientWidth": 432
+          "scrollWidth": 1483,
+          "clientWidth": 1440
         },
         {
           "element": "span",
@@ -378,14 +392,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 432,
-          "scrollWidth": 301,
+          "scrollWidth": 277,
           "clientWidth": 237
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 432,
-          "scrollWidth": 281,
+          "scrollWidth": 257,
           "clientWidth": 217
         },
         {
@@ -414,16 +428,16 @@
         {
           "element": "img",
           "text": "",
-          "right": 1937,
-          "scrollWidth": 576,
-          "clientWidth": 576
+          "right": 1978,
+          "scrollWidth": 1920,
+          "clientWidth": 1920
         },
         {
           "element": "figure",
           "text": "Foto ilustrasi berlisensi — bukan foto ADES.",
           "right": 1920,
-          "scrollWidth": 593,
-          "clientWidth": 576
+          "scrollWidth": 1978,
+          "clientWidth": 1920
         },
         {
           "element": "span",
@@ -443,14 +457,14 @@
           "element": "div",
           "text": "RP1.500.000 HARGA TETAP PAKET STARTER — TANPA BIAYA DIAM-DIAM.",
           "right": 672,
-          "scrollWidth": 301,
+          "scrollWidth": 277,
           "clientWidth": 237
         },
         {
           "element": "p",
           "text": "RP1.500.000",
           "right": 672,
-          "scrollWidth": 281,
+          "scrollWidth": 257,
           "clientWidth": 217
         },
         {
@@ -853,7 +867,7 @@
       {
         "text": "Satu halaman.",
         "color": "rgb(255, 255, 255)",
-        "fontSizePx": 44,
+        "fontSizePx": 56,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -873,7 +887,7 @@
       {
         "text": "Lolos QA.",
         "color": "rgb(127, 176, 105)",
-        "fontSizePx": 44,
+        "fontSizePx": 56,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -1193,7 +1207,7 @@
       {
         "text": "Rp1.500.000",
         "color": "rgb(90, 101, 94)",
-        "fontSizePx": 44,
+        "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -1233,7 +1247,7 @@
       {
         "text": "467/467",
         "color": "rgb(90, 101, 94)",
-        "fontSizePx": 44,
+        "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -1273,7 +1287,7 @@
       {
         "text": "LCP 256 ms",
         "color": "rgb(90, 101, 94)",
-        "fontSizePx": 44,
+        "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -1313,7 +1327,7 @@
       {
         "text": "24 jam",
         "color": "rgb(90, 101, 94)",
-        "fontSizePx": 44,
+        "fontSizePx": 40,
         "fontWeight": 900,
         "size": "large",
         "threshold": 3,
@@ -1335,6 +1349,286 @@
         "color": "rgb(90, 101, 94)",
         "fontSizePx": 15,
         "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "CARA KERJA",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cara kerja: tiga langkah, situs beres.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ceritakan bisnismu, setujui kontraknya, situs live.",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "01",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 120,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Langkah yang sedang kamu baca",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 13,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "01",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ceritakan bisnismu",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman.",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "02",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Setujui kontraknya",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Brief diubah jadi kontrak desain yang kamu setujui dulu — ha",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "03",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Build, QA, lalu live",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-d",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
         "size": "normal",
         "threshold": 4.5,
         "background": {
@@ -1647,426 +1941,6 @@
           "image": false
         },
         "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "CARA KERJA",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Cara kerja: tiga langkah, situs beres.",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 40,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Ceritakan bisnismu, setujui kontraknya, situs live.",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 17,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "01",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 120,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Langkah yang sedang kamu baca",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 13,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "01",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 48,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Ceritakan bisnismu",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 20,
-        "fontWeight": 800,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Ceritakan bisnismu: layanan, harga, jam, dan tujuan halaman.",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 16,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "02",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 48,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Setujui kontraknya",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 20,
-        "fontWeight": 800,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Brief diubah jadi kontrak desain yang kamu setujui dulu — ha",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 16,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "03",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 48,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Build, QA, lalu live",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 20,
-        "fontWeight": 800,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Kontrak di-build jadi halaman, dicek QA gate v2.7, lalu di-d",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 16,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "LAYANAN & HARGA",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 14,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Harga jelas sebelum mulai.",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 40,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 17,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            246,
-            244,
-            238
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 5.52,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Paket Starter — Landing page satu halaman",
-        "color": "rgb(31, 36, 32)",
-        "fontSizePx": 20,
-        "fontWeight": 800,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 15.77,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Satu landing page statis untuk satu bisnis, satu audiens, sa",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 15,
-        "fontWeight": 400,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Rp1.500.000",
-        "color": "rgb(90, 101, 94)",
-        "fontSizePx": 32,
-        "fontWeight": 900,
-        "size": "large",
-        "threshold": 3,
-        "background": {
-          "rgb": [
-            255,
-            255,
-            255
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 6.07,
-        "pass": true,
-        "verified": true
-      },
-      {
-        "text": "Pilih layanan ini",
-        "color": "rgb(246, 244, 238)",
-        "fontSizePx": 14,
-        "fontWeight": 800,
-        "size": "normal",
-        "threshold": 4.5,
-        "background": {
-          "rgb": [
-            31,
-            36,
-            32
-          ],
-          "source": "opaque background-color",
-          "image": false
-        },
-        "ratio": 14.34,
         "pass": true,
         "verified": true
       },
@@ -3251,6 +3125,146 @@
         "verified": true
       },
       {
+        "text": "LAYANAN & HARGA",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga jelas sebelum mulai.",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 40,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "1 layanan, harga tetap. Kalau ada tambahan, kami bilang dulu",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            246,
+            244,
+            238
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.52,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Paket Starter — Landing page satu halaman",
+        "color": "rgb(31, 36, 32)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 15.77,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Satu landing page statis untuk satu bisnis, satu audiens, sa",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp1.500.000",
+        "color": "rgb(90, 101, 94)",
+        "fontSizePx": 32,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih layanan ini",
+        "color": "rgb(246, 244, 238)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            31,
+            36,
+            32
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.34,
+        "pass": true,
+        "verified": true
+      },
+      {
         "text": "THREE.JS — SATU ADEGAN 3D",
         "color": "rgb(90, 101, 94)",
         "fontSizePx": 14,
@@ -4314,7 +4328,7 @@
           "meetsLabelSpec": true
         },
         "signature": "children:2|grid:0|img:1|list:0|form:0|first:block",
-        "emptyFieldRatio": 0,
+        "emptyFieldRatio": 0.19,
         "maxEmptyFieldRatio": 0.3,
         "componentKinds": [
           "image",
@@ -4336,28 +4350,7 @@
           "meetsLabelSpec": true
         },
         "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.22,
-        "maxEmptyFieldRatio": 0.3,
-        "componentKinds": [
-          "kicker",
-          "heading",
-          "divider",
-          "stat"
-        ],
-        "componentCount": 4,
-        "minComponents": 4
-      },
-      {
-        "name": "Kenapa ADES, bukan template?",
-        "kicker": {
-          "text": "KENAPA ADES",
-          "textTransform": "uppercase",
-          "letterSpacingPx": 1.68,
-          "fontSizePx": 14,
-          "meetsLabelSpec": true
-        },
-        "signature": "children:3|grid:1|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.18,
+        "emptyFieldRatio": 0.32,
         "maxEmptyFieldRatio": 0.3,
         "componentKinds": [
           "kicker",
@@ -4390,26 +4383,25 @@
         "minComponents": 4
       },
       {
-        "name": "Harga jelas sebelum mulai.",
+        "name": "Kenapa ADES, bukan template?",
         "kicker": {
-          "text": "LAYANAN & HARGA",
+          "text": "KENAPA ADES",
           "textTransform": "uppercase",
           "letterSpacingPx": 1.68,
           "fontSizePx": 14,
           "meetsLabelSpec": true
         },
         "signature": "children:3|grid:1|img:0|list:0|form:0|first:block",
-        "emptyFieldRatio": 0.28,
-        "maxEmptyFieldRatio": 0.4,
+        "emptyFieldRatio": 0.18,
+        "maxEmptyFieldRatio": 0.3,
         "componentKinds": [
           "kicker",
           "heading",
           "divider",
-          "price-row",
-          "button"
+          "stat"
         ],
-        "componentCount": 5,
-        "minComponents": 5
+        "componentCount": 4,
+        "minComponents": 4
       },
       {
         "name": "Empat belas pemain.",
@@ -4430,6 +4422,28 @@
         ],
         "componentCount": 3,
         "minComponents": 3
+      },
+      {
+        "name": "Harga jelas sebelum mulai.",
+        "kicker": {
+          "text": "LAYANAN & HARGA",
+          "textTransform": "uppercase",
+          "letterSpacingPx": 1.68,
+          "fontSizePx": 14,
+          "meetsLabelSpec": true
+        },
+        "signature": "children:3|grid:1|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.28,
+        "maxEmptyFieldRatio": 0.4,
+        "componentKinds": [
+          "kicker",
+          "heading",
+          "divider",
+          "price-row",
+          "button"
+        ],
+        "componentCount": 5,
+        "minComponents": 5
       },
       {
         "name": "Satu adegan 3D di tengah halaman.",
@@ -4566,31 +4580,16 @@
         "name": "Angka yang bisa dicek.",
         "rows": [
           {
-            "balance": 0.71,
+            "balance": 0.72,
             "heights": [
-              118,
-              118,
-              167,
-              141
+              114,
+              114,
+              158,
+              137
             ]
           }
         ],
-        "worstBalance": 0.71,
-        "minColumnBalance": 0.45
-      },
-      {
-        "name": "Kenapa ADES, bukan template?",
-        "rows": [
-          {
-            "balance": 0.78,
-            "heights": [
-              395,
-              395,
-              307
-            ]
-          }
-        ],
-        "worstBalance": 0.78,
+        "worstBalance": 0.72,
         "minColumnBalance": 0.45
       },
       {
@@ -4608,9 +4607,18 @@
         "minColumnBalance": 0.45
       },
       {
-        "name": "Harga jelas sebelum mulai.",
-        "rows": [],
-        "worstBalance": null,
+        "name": "Kenapa ADES, bukan template?",
+        "rows": [
+          {
+            "balance": 0.78,
+            "heights": [
+              395,
+              395,
+              307
+            ]
+          }
+        ],
+        "worstBalance": 0.78,
         "minColumnBalance": 0.45
       },
       {
@@ -4652,6 +4660,12 @@
           }
         ],
         "worstBalance": 0.85,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Harga jelas sebelum mulai.",
+        "rows": [],
+        "worstBalance": null,
         "minColumnBalance": 0.45
       },
       {
@@ -4749,9 +4763,9 @@
       "clsMeasured": true,
       "maxOverflowPx": 0,
       "overflowSteps": [],
-      "steps": 24,
+      "steps": 25,
       "pass": true,
-      "detail": "CLS 0 over 24 scroll steps (must be < 0.1); max horizontal overflow 0px"
+      "detail": "CLS 0 over 25 scroll steps (must be < 0.1); max horizontal overflow 0px"
     }
   },
   "renderedAudit": {
