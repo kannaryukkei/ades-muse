@@ -1,0 +1,274 @@
+{
+  "tool": "qa-unslop.mjs",
+  "stage": "D4-unslop",
+  "source": {
+    "repo": "codybarr/unslop",
+    "commit": "4f0e8f8",
+    "license": "MIT"
+  },
+  "site": "examples/ades-landing-page",
+  "mode": "heavy",
+  "note": "Unslop has no detector and no automatic score. This is a checklist runner: deterministic sub-checks are measured, judgement calls are MANUAL items for the agent. MANUAL never fails the gate.",
+  "counts": {
+    "fail": 4,
+    "warn": 3,
+    "manual": 12,
+    "pass": 8
+  },
+  "passes": [
+    {
+      "id": "U1",
+      "name": "grid & spacing",
+      "counts": {
+        "fail": 1,
+        "warn": 1,
+        "manual": 1
+      },
+      "items": [
+        {
+          "id": "U1-grid",
+          "name": "Spacing on the 4px grid",
+          "status": "fail",
+          "detail": "51 nilai di luar grid 4px: nav.main a padding:10px (baris 121); .btn padding:22px (baris 124); .cta padding:22px (baris 131); .anno-dot margin:-7px (baris 155)"
+        },
+        {
+          "id": "U1-scale",
+          "name": "Space tokens on the 4/8/16/32/48/64 scale",
+          "status": "warn",
+          "detail": "54 nilai di luar skala token: .todo padding:12px (baris 91); .skip-link padding:12px (baris 94); .wrap padding:20px (baris 97)"
+        },
+        {
+          "id": "U1-judgement",
+          "name": "Grid judgement (agent)",
+          "status": "manual",
+          "detail": "agen: apakah ritme jarak terasa konsisten di render, atau ada jarak \"aneh\" yang lolos angka?"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "name": "color",
+      "counts": {
+        "pass": 2,
+        "manual": 2
+      },
+      "items": [
+        {
+          "id": "U2-accent",
+          "name": "One accent color",
+          "status": "pass",
+          "detail": "aksen #F4600C, 2 penempatan (maks 6)"
+        },
+        {
+          "id": "U2-gradient-text",
+          "name": "No gradient on text",
+          "status": "pass",
+          "detail": "tidak ada gradien pada teks"
+        },
+        {
+          "id": "U2-contrast",
+          "name": "Accent >= 4.5:1 on its background",
+          "status": "manual",
+          "detail": "agen: ukur kontras aksen terhadap background tempat ia dipakai (target >= 4.5:1) — tidak bisa diputuskan dari CSS statis"
+        },
+        {
+          "id": "U2-light",
+          "name": "One light element per screen",
+          "status": "manual",
+          "detail": "agen: di render, apakah ada lebih dari satu elemen \"terang\" (aksen kuat / gambar terang / blok warna) per layar?"
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "name": "typography",
+      "counts": {
+        "fail": 2,
+        "pass": 1,
+        "manual": 1
+      },
+      "items": [
+        {
+          "id": "U3-weight",
+          "name": "Heading weight 400–500 (never 700–900)",
+          "status": "fail",
+          "detail": "bobot heading di luar 400–500: .hero h1 900 (baris 145); .section-head h2 900 (baris 169)"
+        },
+        {
+          "id": "U3-tracking",
+          "name": "Tracking: 0 <16px, -0.02em >=40px, -0.03em >=56px",
+          "status": "fail",
+          "detail": "tracking di luar aturan: .strip .12em @ 13px (baris 114); .btn .12em @ 14px (baris 124); .cta .12em @ 14px (baris 131); .ghost .12em @ 14px (baris 136); .kicker .12em @ 14px (baris 144); .hero h1 -.02em @ clamp(2rem, 9vw, 3.5rem) (baris 145); .anno-label .06em @ 12px (baris 156); .hero-time .big -.02em @ clamp(24px,4.5vw,30px) (baris 158); .hero-time .unit .12em @ clamp(18px,2.6vw,26px) (baris 159); .status .12em @ 13px (baris 163); .svc-group h3 .12em @ 14px (baris 184); .process-now .12em @ 13px (baris 219); .card .note .12em @ 12px (baris 235); .card .pick .12em @ 14px (baris 237); .example-badge .08em @ 12px (baris 304); .case-kind .1em @ 13px (baris 315); .ref-card .ref-state .12em @ 13px (baris 330); .contact-block b .12em @ 14px (baris 372); .price-live .label .12em @ 14px (baris 398); button.submit .12em @ 15px (baris 400); .summary .sum-row span .12em @ 14px (baris 428); footer h3 .12em @ 14px (baris 455); .ledger-group h3 .12em @ 14px (baris 539)"
+        },
+        {
+          "id": "U3-hero-size",
+          "name": "Hero 56–72 desktop / 36–44 mobile",
+          "status": "pass",
+          "detail": "hero clamp(2.5rem,8vw,5rem), clamp(2rem, 9vw, 3.5rem), clamp(2rem, 9vw, 3.5rem) (mobile)"
+        },
+        {
+          "id": "U3-scale",
+          "name": "Type scale 1.25 or 1.333",
+          "status": "manual",
+          "detail": "agen: hitung rasio skala tipe dari ukuran heading/body yang ter-render"
+        }
+      ]
+    },
+    {
+      "id": "U4",
+      "name": "radii & shadows",
+      "counts": {
+        "fail": 1,
+        "manual": 1,
+        "pass": 1
+      },
+      "items": [
+        {
+          "id": "U4-radius",
+          "name": "Nested radii: control 8–10, card 12–16, panel 14–20",
+          "status": "fail",
+          "detail": ".btn 999px (kontrol harus 8–10, baris 124); .card 4px (kartu/panel harus 12–20, baris 229); .card .note 999px (kartu/panel harus 12–20, baris 235); .card .card-photo 4px (kartu/panel harus 12–20, baris 236)"
+        },
+        {
+          "id": "U4-nesting",
+          "name": "Inner radius = outer - padding (min 4px)",
+          "status": "manual",
+          "detail": "agen: untuk kartu bersarang, periksa inner = outer - padding (min 4px) di render — tidak bisa diputuskan dari CSS statis"
+        },
+        {
+          "id": "U4-shadow",
+          "name": "Shadow: one offset + blur",
+          "status": "pass",
+          "detail": "semua shadow satu lapis"
+        }
+      ]
+    },
+    {
+      "id": "U5",
+      "name": "motion",
+      "counts": {
+        "pass": 2,
+        "warn": 1,
+        "manual": 2
+      },
+      "items": [
+        {
+          "id": "U5-easing",
+          "name": "One easing: cubic-bezier(0.22, 1, 0.36, 1)",
+          "status": "pass",
+          "detail": "satu easing (cubic-bezier(0.22, 1, 0.36, 1)) di seluruh CSS"
+        },
+        {
+          "id": "U5-hover-dur",
+          "name": "Hover 120–180ms",
+          "status": "pass",
+          "detail": "durasi hover dalam 120–180ms"
+        },
+        {
+          "id": "U5-entrance",
+          "name": "Max 1 entrance on load",
+          "status": "warn",
+          "detail": "34 elemen .reveal dianimasikan saat load — unslop mengizinkan maks 1 entrance saat load; sisanya harus scroll-triggered"
+        },
+        {
+          "id": "U5-purpose",
+          "name": "Every motion has a purpose",
+          "status": "manual",
+          "detail": "agen: untuk tiap animasi, sebutkan tujuannya dalam satu kalimat — animasi tanpa tujuan dihapus"
+        },
+        {
+          "id": "U5-stagger",
+          "name": "Stagger 40–60ms, max 6 items",
+          "status": "manual",
+          "detail": "agen: periksa stagger di render (40–60ms, maks 6 item) — tidak terbaca dari CSS statis"
+        }
+      ]
+    },
+    {
+      "id": "U6",
+      "name": "layout",
+      "counts": {
+        "pass": 2,
+        "warn": 1,
+        "manual": 1
+      },
+      "items": [
+        {
+          "id": "U6-hero-actions",
+          "name": "Max 1 primary + 1 secondary action in hero",
+          "status": "pass",
+          "detail": "2 aksi di hero"
+        },
+        {
+          "id": "U6-titled-image",
+          "name": "Max 1 image with a title per screen",
+          "status": "warn",
+          "detail": "6 gambar berjudul di halaman"
+        },
+        {
+          "id": "U6-real-text",
+          "name": "Real text, no lorem",
+          "status": "pass",
+          "detail": "tidak ada lorem ipsum"
+        },
+        {
+          "id": "U6-one-idea",
+          "name": "One idea per screen",
+          "status": "manual",
+          "detail": "agen: tiap layar menyampaikan satu ide, atau ada layar yang mencoba menyampaikan dua hal sekaligus?"
+        }
+      ]
+    },
+    {
+      "id": "U7",
+      "name": "depth",
+      "counts": {
+        "manual": 1
+      },
+      "items": [
+        {
+          "id": "U7-depth",
+          "name": "Max 3 layers of depth",
+          "status": "manual",
+          "detail": "agen: hitung lapisan kedalaman di render (background / konten / overlay) — maks 3; bila pengguna tidak bisa membedakan lapisan, FAIL"
+        }
+      ]
+    },
+    {
+      "id": "U8",
+      "name": "direction",
+      "counts": {
+        "manual": 2
+      },
+      "items": [
+        {
+          "id": "U8-template",
+          "name": "Template test: change the product name — the screen still fits",
+          "status": "manual",
+          "detail": "agen: ganti nama produk/klien di kepala — bila layar tetap cocok tanpa terasa salah, direction gagal (terlalu generik)"
+        },
+        {
+          "id": "U8-direction",
+          "name": "Direction in 5 lines, not a picture of the idea",
+          "status": "manual",
+          "detail": "agen: tulis direction halaman ini dalam 5 baris — bila direction itu \"gambar dari ide\"-nya (mis. \"landing page modern\"), FAIL"
+        }
+      ]
+    },
+    {
+      "id": "U9",
+      "name": "process",
+      "counts": {
+        "manual": 1
+      },
+      "items": [
+        {
+          "id": "U9-process",
+          "name": "2+ directions, user picks one, refine, polish",
+          "status": "manual",
+          "detail": "agen: apakah ada 2+ arah yang dipertimbangkan dan dipilih user sebelum refine? Bila hanya satu arah yang langsung dipoles, catat sebagai proses yang dilewati"
+        }
+      ]
+    }
+  ]
+}
