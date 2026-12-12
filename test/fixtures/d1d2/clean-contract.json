@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 2.7,
+  "project": "d1d2-fixture",
+  "status": "DRAFT",
+  "brief": "Jasa pembuatan landing page untuk usaha kecil, contoh fiktif ber-label.",
+  "palette": {
+    "id": "fixture-clean",
+    "tokens": [
+      {
+        "name": "ink",
+        "hex": "#1A1512",
+        "role": "brand",
+        "roleText": "brand"
+      },
+      {
+        "name": "paper",
+        "hex": "#F7F2E8",
+        "role": "background",
+        "roleText": "background"
+      },
+      {
+        "name": "orange",
+        "hex": "#F4600C",
+        "role": "signal",
+        "roleText": "signal"
+      },
+      {
+        "name": "steel",
+        "hex": "#6B5D4F",
+        "role": "text",
+        "roleText": "text"
+      },
+      {
+        "name": "white",
+        "hex": "#FFFFFF",
+        "role": "background",
+        "roleText": "field"
+      }
+    ],
+    "contrast": [
+      {
+        "text": "ink #1A1512",
+        "background": "paper #F7F2E8",
+        "ratio": 16.23,
+        "size": "normal"
+      },
+      {
+        "text": "steel #6B5D4F",
+        "background": "paper #F7F2E8",
+        "ratio": 5.7,
+        "size": "normal"
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "ink #1A1512",
+        "ratio": 18.1,
+        "size": "normal"
+      },
+      {
+        "text": "ink #1A1512",
+        "background": "orange #F4600C",
+        "ratio": 5.63,
+        "size": "large"
+      }
+    ]
+  },
+  "colorRoles": {
+    "roles": {
+      "ink": "brand",
+      "paper": "background",
+      "orange": "signal",
+      "steel": "text",
+      "white": "background"
+    },
+    "signalHex": "#F4600C"
+  },
+  "type": {
+    "families": [
+      "Space Grotesk",
+      "Inter"
+    ],
+    "scale": {
+      "basePx": 17,
+      "ratio": 1.25,
+      "h1": "clamp(2rem, 9vw, 3.5rem)",
+      "h2": "clamp(1.5rem, 6vw, 2.5rem)"
+    },
+    "bodyMinPx": 16,
+    "labelMinPx": 12,
+    "label": {
+      "letterSpacingEm": 0.12
+    }
+  },
+  "spacing": {
+    "minSideGutterPx": 20,
+    "maxLineLengthChars": 72
+  },
+  "hero": {
+    "framing": "promise-h1",
+    "copy": {
+      "kind": "mood",
+      "promisesAttested": false
+    }
+  },
+  "motion": {
+    "mode": "selective",
+    "revealCount": 1
+  },
+  "sections": [
+    {
+      "id": "hero"
+    },
+    {
+      "id": "proof"
+    }
+  ]
+}
