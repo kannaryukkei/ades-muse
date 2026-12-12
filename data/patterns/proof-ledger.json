@@ -1,0 +1,18 @@
+{
+  "name": "proof-ledger",
+  "what": "Proof as a ledger, not cards: each checkable number is one row — big stat left, dot leader, source/attribution right. No card, no badge, no icon. The row IS the proof; the source is the audit trail.",
+  "whenToUse": "When the site has 4+ checkable numbers (price, validator score, web-vitals, turnaround) and the visitor must verify each one before deciding. One row per number; source always visible.",
+  "whenNotToUse": "Do not use for a single hero number (that belongs in the hero evidence line); do not use when the numbers cannot be sourced — an unsourced ledger row is a claim, not proof.",
+  "prevents": "Proof as decoration (stat cards with no source) and the Fase 11 finding that proof detached from its claim does not build trust.",
+  "sourceSite": "Pilot 1 v9 (ADES landing page) — Bukti Angka section",
+  "sourceUrl": "https://kannaryukkei.github.io/ades-muse/examples/ades-landing-page/ (live after Fase 14 push; local build in repo examples/ades-landing-page/)",
+  "measurements": {
+    "rows": 9,
+    "status": "VERIFIED — Rendered in Pilot 1 v9 (editorial-ledger), 12 Des 2026 — Playwright/Chromium, build structural 96/96 + validator 259/259, qa-site 0 CRITICAL / 10 MAJOR (Google Fonts tunnel only) / 10 MINOR, qa-commercial 4/4; screenshots workspace/ades-phase14/proof/v9-1440-hero.png, v9-1440-full.png, v9-390-hero.png (binary upload to data/patterns/renders/ pending, user-side)",
+    "verifiedViewport": "1440 + 390 widths, Playwright/Chromium 12 Des 2026"
+  },
+  "renders": {
+    "1440": "workspace/ades-phase14/proof/v9-1440-full.png — captured 12 Des 2026 (Playwright/Chromium, smoke build); binary upload to data/patterns/renders/ pending",
+    "390": "workspace/ades-phase14/proof/v9-390-hero.png — captured 12 Des 2026 (Playwright/Chromium, smoke build); binary upload to data/patterns/renders/ pending"
+  }
+}
