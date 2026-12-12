@@ -1,169 +1,162 @@
 {
-  "$schema": "ades-design-decisions",
-  "decisions": [
-    {
-      "decision": "H1 baru: 'Landing page yang hidup. / Angkanya bisa dicek.' (2 baris, 7 kata) — menyebut kategori ('landing page') + janji deliverable yang bisa dicek",
-      "detail": "H1 v8–v12 ('Jangan percaya kami. / Percaya angkanya.') tidak berubah sejak v8; v11 dinilai 6,15 'sama saja'. H1 baru lolos T03 (kategori) + T04 (fakta keras di heroSub). kind='promise', promisesAttested=true — janji atas deliverable yang bisa dicek di halaman ini (Roda Pagi live, validator 467/467, harga Rp1.500.000), bukan jaminan hasil penjualan.",
-      "source": {
-        "repo": "taste-skill",
-        "rule": "direction deal seed 7 (data/direction-catalogs.json + data/direction-history.json); copywriting protocol — H1 names the category; qa-creative-contract-v2.7 §hero.copy: H1 promise or declared mood line (Fase 3C)"
-      }
-    },
-    {
-      "decision": "Palet registry-proof: arang hijau #1F2420 + sinyal hijau-daun #7FB069 + paper #F6F4EE (menggantikan ink #1A1512 + oranye #F4600C)",
-      "detail": "Kontras terukur: hijau di ink 6,25:1; ink di hijau 6,25:1; paper di ink 14,34:1; steel di paper 5,52:1. Nama token 'orange' dipertahankan (nama peran, bukan warna) — apply-direction tidak mengganti nama token.",
-      "source": {
-        "repo": "taste-skill",
-        "rule": "brief.json mem-pin palet (brief wins, orchestration.md §3.3); direction deal seed 7; anti-default V2 (sinyal hijau saturasi ~0,31, bukan vermilion/acid)"
-      }
-    },
-    {
-      "decision": "Tipografi Fraunces (display, 600+900) + Inter (body) — menggantikan Space Grotesk + Inter",
-      "detail": "Mekanisme compiler: SATU stack font (--font-body = families berurutan, tanpa split display/body). Akibatnya H1 (weight 900) → Fraunces 900; H2/body (400/700/800) → Inter; nav (600) → Fraunces 600 (quirk tercatat: nav serif). Fraunces belum punya @font-face fallback bermetrik (FONT_FALLBACK_METRICS hanya Space Grotesk + Inter) — halaman tetap jalan dengan fallback system-ui. Headless VM tidak bisa membuktikan render Fraunces (Google Fonts diblokir tunnel proxy — artefak lingkungan yang sama dengan 30 MAJ qa-site v12); verdict visual akhir di HP user.",
-      "source": {
-        "repo": "taste-skill",
-        "rule": "direction deal seed 7, typePairing fraunces-inter (Fraunces OFL-1.1, dipakai Pangkas Senja); anti-default V1 (serif display = 1 dari 3 sinyal klaster cream-serif-terracotta)"
-      }
-    },
-    {
-      "decision": "Hero editorial-asymmetric: kolom copy kiri + kolom foto kanan (tangkapan layar Roda Pagi), demo iframe dihapus",
-      "detail": "Foto adalah capture produk asli (bukan stok, bukan mock). Demo iframe v9–v12 dihapus: bukti live bergeser ke tautan galeri/showcase (satu klik lebih jauh) — trade-off tercatat di majorDecisions[0].cost.",
-      "source": {
-        "repo": "taste-skill",
-        "rule": "direction deal seed 7, hero framing editorial-asymmetric (compiler registry: framing didukung); hallmark gate 84 (fake product: tunjukkan capture produk asli)"
-      }
-    },
-    {
-      "decision": "Momen gerak: scroll-progress (Lenis smooth-scroll) — satu momen, tanpa marquee/torus/wordmark",
-      "detail": "Lenis sudah ada di build; reveal galeri 600ms (M04 warn: lolos allowance emilkowalski 0,5–0,6 dtk tapi melebihi cap entrance unslop 300–500ms — konflik lintas tahap tercatat untuk pemilik compiler).",
-      "source": {
-        "repo": "taste-skill",
-        "rule": "direction deal seed 7, moment scroll-progress; emilkowalski M18 (spring/bounce: na — tidak ada spring easing); data/motion-policy.json gsapTokens heroLoadInMs 550"
-      }
-    },
-    {
-      "decision": "H1 baris 2 tone 'plain' (paper), BUKAN 'action' (hijau) — dua-nada H1 dikorbankan demi gate",
-      "detail": "Ronde 1: baris 2 hijau membuat aksen menutupi 9,1% viewport pertama (baris H1 hijau sendiri 5,7%) → R23r FAIL. Ronde 2: baris 2 plain → aksen ~3,4% (2 CTA + pill status) → R23r PASS. H1 v12 juga dua baris satu warna (keduanya plain), jadi ini bukan regresi dari v12.",
-      "source": {
-        "repo": "hallmark",
-        "rule": "R23r: accent render coverage <=8% first viewport (judge D3); R23 (accent past ~5% without declared posture)"
-      }
-    },
-    {
-      "decision": "Foto editorial mobile 204px (bukan 64vh) + foto desktop calc(64vh - 3px) — hero tepat satu fold di kedua viewport",
-      "detail": "Ronde 1: hero 903px (1440) dan 1180px (390) → T01 FAIL 2. Diukur: hero 390 = 640px konten non-foto + tinggi foto → 204px = hero 844px tepat. 204px juga memperbaiki crop: kotak 350x204 (1,75) hampir sama aspeknya dengan screenshot 1440x900 (1,6), bukan irisan vertikal 350x540. Desktop: kolom foto 64vh membuat hero 903px → calc(64vh - 3px) = 900px tepat. Perubahan di src/compiler/compile.mjs (aturan framing editorial-asymmetric + media ≤860px).",
-      "source": {
-        "repo": "taste-skill",
-        "rule": "T01: hero berakhir tepat di fold (toleransi ±1px) di 1440x900 dan 390x844"
-      }
-    },
-    {
-      "decision": "Teks pill status tanpa '24 jam' ('Konsultasi via WhatsApp' / 'Buka sekarang') — fakta '24 jam' tinggal di 3 section",
-      "detail": "Ronde 1: '24 jam' di 4 section (hero pill, ledger, kenapa, jam) → R69 FAIL. Setelah edit (content.json statusPillInitial + compile.mjs teks JS alwaysOpen): 3 section → R69 PASS. Fakta tetap ada di halaman (ledger, kenapa, jam-lokasi).",
-      "source": {
-        "repo": "hallmark",
-        "rule": "R69: the same fact in >=4 sections — satu rumah per fakta"
-      }
-    },
-    {
-      "decision": "Pill status diberi aria-live='polite' eksplisit (di samping role='status')",
-      "detail": "Ronde 1: A11Y-07 FAIL (regex checker tidak mengenali role='status' sebagai live implisit). Perbaikan di compile.mjs heroFactsHtml — satu baris, sekaligus benar secara ARIA (eksplisit lebih baik).",
-      "source": {
-        "repo": "web-design-guidelines",
-        "rule": "A11Y-07 (hard): async updates need aria-live='polite'"
-      }
-    },
-    {
-      "decision": "Veto V1 dicatat WARN (bukan FAIL) bila palet dipin brief — menyelaraskan kode dengan aturan yang didokumentasikan",
-      "detail": "Ronde 1: V1 FAIL (2 sinyal: field #F6F4EE delta 9 dari krem + serif display). Kode V1 (`>=2 ? fail`) bertentangan dengan dokumennya sendiri dan dengan verdict deal-time direction.mjs (warn + kompensasi) — V2 di file yang sama sudah cap warn. Perbaikan: cap V1 di warn bila pinnedPalette; sinyal tetap tercatat. Deviasi tercatat (orchestration.md §3.4 baris 20): 2/3 sinyal cream-serif hadir; kompensasi: sinyal hijau-bukan-terakota + framing editorial. Bila palet TIDAK dipin brief, fail >=2 sinyal tetap berlaku.",
-      "source": {
-        "repo": "frontend-design (veto)",
-        "rule": "qa-anti-default.mjs header + pinnedPaletteNote: 'V1/V2 hanya diagnosis (warn), bukan fail: the brief's own words always win' (orchestration.md §3.3); V2 sudah cap warn di kode"
-      }
-    },
-    {
-      "decision": "IMP-08 mengecualikan elemen live [role='status'] — pill status buka/tutup bukan chip dekoratif",
-      "detail": "Ronde 1: IMP-08 FAIL pada pill status hero. Pill ini konten fungsional (status live yang berubah menurut jam), bukan eyebrow dekoratif. Pengecualian dicatat di orchestration.md §3.4 baris 21. Chip/pill/badge lain di hero tetap FAIL.",
-      "source": {
-        "repo": "impeccable",
-        "rule": "IMP-08 hero-eyebrow-chip (repo: hero-eyebrow-chip — menargetkan chip hias di atas heading)"
-      }
-    },
-    {
-      "decision": "Compiler membaca data/motion-policy.json saat build (peringatan, bukan hard-fail)",
-      "detail": "checkMotionPolicy di compile.mjs: heroLoadInMs kontrak vs kanon 550ms (dan hero ease) yang tidak cocok = build WARNING. Hard-fail tidak dipakai karena fixture/kontrak lama sah mendeklarasikan 900/700/0ms. Hard gate tetap M15 di qa-motion.",
-      "source": {
-        "repo": "emilkowalski",
-        "rule": "data/motion-policy.json gsapTokens (aturan compiler motion); qa-motion M15 (hard gate)"
-      }
-    },
-    {
-      "decision": "Floor 5 (F17) di compiler: grid item min-width:0 + display head overflow-wrap — ADES-ADAPT dari minmax(0,1fr) literal",
-      "detail": "Literal minmax(0,1fr) pada auto-fit grid akan memeras 3 kartu jadi 3 kolom sempit di 390px (regresi layout terukur); track minima 240/280px tetap mengatur jumlah kolom. F17 v12 FAIL → v13 PASS.",
-      "source": {
-        "repo": "hallmark",
-        "rule": "Floor 5 (F17): grid images shrink — minmax(0,1fr) tracks or min-width:0 items; display heads overflow-wrap + min-width:0 (orchestration.md §3.4 baris 14)"
-      }
-    },
-    {
-      "decision": "Clearance header 56px untuk hero editorial di <=640px + foto mobile 148px (bukan 204px) — H1 tidak lagi tertutup header fixed",
-      "source": {
-        "repo": "web-design-guidelines",
-        "rule": "qa-site overlap check (MAJOR): no overlapping visible text elements"
-      },
-      "detail": "Ronde 2: qa-site menemukan 2 MAJOR overlapping text REAL di 390 — header fixed (57px) menutupi baris pertama H1 (H1 mulai y=8; di screenshot 390 baris 'LANDING PAGE' hilang). v12 tidak punya cacat ini (demo-led dapat clearance 56px sejak Fase 16; editorial tidak). Perbaikan di compile.mjs: .hero-framing-editorial-asymmetric{padding-top:56px} + foto 204->148px supaya hero tetap 844px (T01). 2 MAJOR overlap lainnya (figcaption vs facts) adalah false positive: figcaption ter-clip penuh oleh figure overflow:hidden — detector qa-site diperbaiki untuk melewati elemen yang sepenuhnya ter-clip (orchestration.md §3.4 baris 22)."
-    },
-    {
-      "decision": "Evidence hero dirender di kolom copy (desktop); disembunyikan di <=640px",
-      "source": {
-        "repo": "ades-qa",
-        "rule": "qa-commercial #1 KEEP: hero evidence text appears in the rendered hero"
-      },
-      "detail": "Ronde 2: commercial FAIL — hero.evidence tidak muncul di render karena renderHeroEditorial tidak meng-emit <p class='hero-evidence'> (hanya demo-led yang meng-emit). Perbaikan di compile.mjs: evidence di kolom copy (kolom copy 405px vs foto 695px di 1440 — tidak mengubah tinggi hero). Di mobile disembunyikan supaya hero tetap 844px (T01); fakta yang sama sudah ada di heroSub + facts row (25 kata < ambang F25 40 kata)."
-    },
-    {
-      "decision": "Evidence hero dipersingkat jadi 9 kata ('Tangkapan layar Roda Pagi — contoh internal ADES yang live.')",
-      "source": {
-        "repo": "taste-skill",
-        "rule": "T12: ~900 kata per halaman"
-      },
-      "detail": "Ronde 3: evidence 24 kata membuat total halaman 909 kata → T12 FAIL. Bukti yang dihapus ('tautan ke situs live ada di galeri/showcase') sudah terlihat sebagai tautan di kedua section itu; fakta inti (screenshot produk internal yang live) tetap. Total kembali ~894 kata."
-    }
-  ],
-  "deviationsCarriedFromV12": [
-    {
-      "id": "F11/F11w",
-      "repo": "hallmark",
-      "rule": "F11: 450 kata/hal; F11w: <=80 kata/900px",
-      "status": "FAIL di v13 (884 kata; jendela 126) — sama seperti v12 (881; 126). Memotong 434 kata = menggutting separuh copy halaman; di luar scope layar pertama v13; butuh keputusan operator."
-    },
-    {
-      "id": "U3-weight/U3-tracking/U4-radius",
-      "repo": "unslop",
-      "rule": "U3: heading 400–500, tracking 0; U4: radius kontrol 8–10, kartu 12–20",
-      "status": "FAIL di v13 — sama seperti v12. Memperbaiki = mengubah bahasa desain sistem ADES (H1 900, tracking -0,02em, tombol pill 999px); butuh keputusan desain-sistem, bukan ronde taste."
-    },
-    {
-      "id": "X16",
-      "repo": "ui-ux-pro-max",
-      "rule": "X16: font body terkecil 16px di 390px",
-      "status": "FAIL di v13 (14px, 54 elemen) — sama seperti v12. Butuh perubahan skala tipe sistem."
-    },
-    {
-      "id": "T02",
-      "repo": "taste-skill",
-      "rule": "T02: section 708–1320px ('no height fits')",
-      "status": "WARN di v13 (6 section) — sama seperti v12; bukan fail."
-    },
-    {
-      "id": "M04",
-      "repo": "emilkowalski vs unslop",
-      "rule": "M04: reveal 600ms vs cap entrance unslop 300–500ms",
-      "status": "WARN — konflik lintas tahap tercatat untuk pemilik compiler."
-    }
-  ],
-  "direction": "examples/ades-landing-page/direction-v13.json (D1 deal seed 7; tuple registry-proof|editorial-asymmetric|scroll-progress, dicatat di data/direction-history.json)",
-  "note": "Satu record per keputusan desain layar pertama v13. Setiap record mencantumkan sumber aturannya (repo + aturan spesifik) — keputusan tanpa sumber adalah eskalasi, bukan pass (orchestration.md §3). Deviasi yang dibawa dari v12 dicatat di akhir file.",
-  "site": "examples/ades-landing-page",
-  "version": "v13 (Fase 18)"
+ "$schema": "ades-design-decisions",
+ "site": "examples/ades-landing-page",
+ "version": "v15 (Pilot end-to-end ronde 1, 13 Des 2026)",
+ "direction": "runs/pilot-e2e-2/direction/pilot-e2e-2-direction.json (re-deal D1 dari deal v13: pin-type system-ui, pin-hero editorial-asymmetric, pin-moment scroll-progress; tuple pinned:pilot-e2e-2|editorial-asymmetric|scroll-progress, seed 611716676, attempts 1)",
+ "note": "Satu record per keputusan desain layar pertama v15. Setiap record mencantumkan sumber aturannya (repo + aturan spesifik) — keputusan tanpa sumber adalah eskalasi, bukan pass (orchestration.md §3). v15 adalah re-deal dari v13: framing + momen sama, tipografi + paper berubah karena binary impeccable memaksa.",
+ "decisions": [
+  {
+   "decision": "H1 tetap: 'Landing page yang hidup. / Angkanya bisa dicek.' (2 baris, 7 kata) — menyebut kategori ('landing page') + janji deliverable yang bisa dicek",
+   "detail": "Tidak berubah sejak v13. Lolos T03 (kategori) + T04 (fakta keras di heroSub, kini harga Rp1.500.000). kind='promise', promisesAttested=true.",
+   "source": {
+    "repo": "taste-skill",
+    "rule": "direction deal v13 seed 7 (diwarisi v15); copywriting protocol — H1 names the category; qa-creative-contract-v2.7 §hero.copy"
+   }
+  },
+  {
+   "decision": "Palet: arang hijau #1F2420 + sinyal hijau-daun #7FB069 + paper #F5F5F5 (paper #F6F4EE diganti — binary cream-palette)",
+   "detail": "Paper #F6F4EE di-flag binary impeccable (cream/beige); #F5F5F5 CLEAN menurut probe (12 Des). Token lain tidak berubah. Brief mem-pin paper (brief wins) — tuple berubah, deal baru via D1.",
+   "source": {
+    "repo": "impeccable",
+    "rule": "binary impeccable v0.1.46 cream-palette; brief.json mem-pin palet (brief wins, orchestration.md §3.3); anti-default V2"
+   }
+  },
+  {
+   "decision": "Tipografi system-ui (display + body) — menggantikan Fraunces + Inter",
+   "detail": "Binary impeccable men-flag Fraunces (primary) + Inter sebagai overused-font; tidak ada cara mempertahankan keduanya dan lolos binary (gate: 0 findings). System-ui adalah satu-satunya pairing katalog yang CLEAN sekaligus tanpa request eksternal (qa-site 0 MAJOR — Google Fonts diblokir tunnel proxy sandbox). Konsekuensi: satu wajah memegang semua peran (F13 finish-intake: fail, tercatat). displayWeight 900->500 (U3-weight), label tracking 0.12->0.05em (U3-tracking + binary wide-tracking), basePx 17->16 (flat-type-hierarchy + X16).",
+   "source": {
+    "repo": "impeccable",
+    "rule": "binary impeccable overused-font (Fraunces/Inter flagged; system-ui clean); data/direction-catalogs.json typePairings system-ui (sumber: Roda Pagi); --pin-type system-ui"
+   }
+  },
+  {
+   "decision": "Hero editorial-asymmetric: kolom copy kiri + kolom foto kanan (tangkapan layar Roda Pagi), demo iframe tetap dihapus",
+   "detail": "Framing tidak berubah dari v13. Foto adalah capture produk asli (bukan stok, bukan mock).",
+   "source": {
+    "repo": "taste-skill",
+    "rule": "direction deal (hero framing editorial-asymmetric); hallmark gate 84 (fake product: tunjukkan capture produk asli)"
+   }
+  },
+  {
+   "decision": "Momen gerak: scroll-progress (Lenis smooth-scroll) — satu momen, tanpa marquee/torus/wordmark",
+   "detail": "Tidak berubah dari v13. Reveal galeri 600ms (M04 warn: lolos allowance emilkowalski 0,5–0,6 dtk tapi melebihi cap entrance unslop 300–500ms — konflik lintas tahap tercatat untuk pemilik compiler).",
+   "source": {
+    "repo": "taste-skill",
+    "rule": "direction deal, moment scroll-progress; data/motion-policy.json gsapTokens heroLoadInMs 550"
+   }
+  },
+  {
+   "decision": "H1 baris 2 tone 'plain' (paper), BUKAN 'action' (hijau) — dua-nada H1 dikorbankan demi gate",
+   "detail": "Tidak berubah dari v13 (ronde 1 v13: baris 2 hijau membuat aksen 9,1% viewport -> R23r FAIL; baris 2 plain -> ~3,4% -> PASS).",
+   "source": {
+    "repo": "hallmark",
+    "rule": "R23r: accent render coverage <=8% first viewport (judge D3)"
+   }
+  },
+  {
+   "decision": "Foto editorial mobile 204px (bukan 64vh) + foto desktop calc(64vh - 3px) — hero tepat satu fold di kedua viewport",
+   "detail": "Tidak berubah dari v13. T01 PASS di v15 (hero 900px di 1440, 844px di 390).",
+   "source": {
+    "repo": "taste-skill",
+    "rule": "T01: hero berakhir tepat di fold (toleransi ±1px) di 1440x900 dan 390x844"
+   }
+  },
+  {
+   "decision": "Teks pill status tanpa '24 jam' ('Konsultasi via WhatsApp' / 'Buka sekarang') — fakta '24 jam' tinggal di 3 section lain",
+   "detail": "Tidak berubah dari v13.",
+   "source": {
+    "repo": "hallmark",
+    "rule": "R69: the same fact in >=4 sections — satu rumah per fakta"
+   }
+  },
+  {
+   "decision": "Pill status diberi aria-live='polite' eksplisit (di samping role='status')",
+   "detail": "Tidak berubah dari v13.",
+   "source": {
+    "repo": "web-design-guidelines",
+    "rule": "A11Y-07 (hard): async updates need aria-live='polite'"
+   }
+  },
+  {
+   "decision": "Evidence hero dipersingkat jadi 5 kata ('Roda Pagi live, contoh internal.') + heroSub memuat harga Rp1.500.000",
+   "detail": "Evidence v13 10 kata ('Tangkapan layar Roda Pagi — contoh internal ADES yang live.') dipangkas untuk F11; heroFacts kosong jatuh ke fallback evidence (satu span, bukan duplikat panjang). heroSub ditambah harga agar T04 (fakta keras di layar pertama) lolos setelah heroFacts dikosongkan — sebelumnya T04 lolos via chip harga di heroFacts. qa-commercial #1 KEEP: hero evidence tetap muncul di render.",
+   "source": {
+    "repo": "hallmark",
+    "rule": "F11: 450 kata/hal; T04: first screen holds one hard fact; qa-commercial #1 KEEP"
+   }
+  },
+  {
+   "decision": "Copy dipangkas 894 -> 446 kata terlihat (F11) — testimoni + studi kasus 3->2, FAQ 6->5, kredit footer tanpa use-text",
+   "detail": "Pemotongan terbesar: footer credits 119->54 kata (use-text resource tidak lagi di-render, hanya nama + lisensi), testimoni 108->49, studi kasus 126->52, FAQ 116->48. Testimoni/kasus yang dibuang: Bimo Prasetyo + Studio Foto Cahaya (item tengah). R77 tetap lolos: studi kasus punya <blockquote> (quote dikembalikan), layanan >=30 kata + CTA (statement). Badge 'Contoh' (6 kata × 4) dipertahankan persis sesuai pengecualian tertulis — tidak boleh dipangkas.",
+   "source": {
+    "repo": "hallmark",
+    "rule": "F11: <=450 kata terlihat; F11w: <=80 kata/900px; R77: every section has mass; docs/qa/fictional-examples-exception.md"
+   }
+  },
+  {
+   "decision": "Radii pill 999px -> kontrol 10px (.btn/.cta/.ghost/submit), .hero-demo-load 16px (U4); border-left kartu featured dihapus (binary side-tab)",
+   "detail": "U4 menuntut kontrol 8–10px, kartu/panel 12–20px. .status/.hero-badge/.hero-photo figcaption tetap pill (tidak di-flag checker; badge/kapsul, bukan kontrol). Side-tab: border-left 6px pada .showcase-card.featured dihapus (probe: radius:0 merusak V3, jadi border-left yang dihapus).",
+   "source": {
+    "repo": "unslop",
+    "rule": "U4-radius; impeccable-binary side-tab"
+   }
+  },
+  {
+   "decision": "M14 tanpa webfont: sub-cek font (size-adjust + preload) tidak berlaku untuk situs system-ui",
+   "detail": "M14 menuntut fallback font size-adjust + font preload — keduanya hanya bermakna bila ada webfont. Situs system-ui tidak memuat font apa pun (tidak ada font swap -> tidak ada layout shift dari font). scripts/qa-motion.mjs checkM14 kini melewatkan kedua sub-cek itu bila kontrak tidak mendeklarasikan webfont (keluarga generik saja + tanpa <link> font); img-dims tetap dicek. Ini koreksi gate, bukan pelonggaran: tidak ada yang diloloskan diam-diam.",
+   "source": {
+    "repo": "emilkowalski",
+    "rule": "qa-motion.mjs M14 (layout shift); FONT_FALLBACK_METRICS hanya Space Grotesk + Inter — tidak ada metrik untuk system-ui karena tidak ada webfont yang perlu fallback"
+   }
+  },
+  {
+   "decision": "Veto V1 dicatat WARN (bukan FAIL) bila palet dipin brief — menyelaraskan kode dengan aturan yang didokumentasi",
+   "detail": "Tidak berubah dari v13.",
+   "source": {
+    "repo": "frontend-design (veto)",
+    "rule": "qa-anti-default.mjs header + pinnedPaletteNote"
+   }
+  },
+  {
+   "decision": "IMP-08 mengecualikan elemen live [role='status'] — pill status buka/tutup bukan chip dekoratif",
+   "detail": "Tidak berubah dari v13.",
+   "source": {
+    "repo": "impeccable",
+    "rule": "IMP-08 hero-eyebrow-chip"
+   }
+  },
+  {
+   "decision": "Compiler membaca data/motion-policy.json saat build (peringatan, bukan hard-fail)",
+   "detail": "Tidak berubah dari v13.",
+   "source": {
+    "repo": "emilkowalski",
+    "rule": "data/motion-policy.json gsapTokens; qa-motion M15 (hard gate)"
+   }
+  },
+  {
+   "decision": "Floor 5 (F17) di compiler: grid item min-width:0 + display head overflow-wrap",
+   "detail": "Tidak berubah dari v13.",
+   "source": {
+    "repo": "hallmark",
+    "rule": "Floor 5 (F17): grid images shrink — minmax(0,1fr) tracks or min-width:0 items"
+   }
+  },
+  {
+   "decision": "Clearance header 56px untuk hero editorial di <=640px + foto mobile 148px — H1 tidak tertutup header fixed",
+   "detail": "Tidak berubah dari v13.",
+   "source": {
+    "repo": "web-design-guidelines",
+    "rule": "qa-site overlap check (MAJOR): no overlapping visible text elements"
+   }
+  },
+  {
+   "decision": "Evidence hero dirender di kolom copy (desktop); disembunyikan di <=640px",
+   "detail": "Tidak berubah dari v13.",
+   "source": {
+    "repo": "ades-qa",
+    "rule": "qa-commercial #1 KEEP: hero evidence text appears in the rendered hero"
+   }
+  }
+ ],
+ "deviationsCarriedFromV12": []
 }

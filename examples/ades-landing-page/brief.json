@@ -189,7 +189,7 @@
     "roleText": "Secondary dark field — hours band, form side column."
    },
    {
-    "hex": "#F6F4EE",
+    "hex": "#F5F5F5",
     "name": "paper",
     "role": "background",
     "roleText": "Light field — services and form bands; text on dark fields."

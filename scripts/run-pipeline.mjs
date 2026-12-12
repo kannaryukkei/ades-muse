@@ -574,10 +574,28 @@ export function runPipeline(opts) {
   if (existsSync(join(contractDir, 'assets'))) cpSync(join(contractDir, 'assets'), join(siteDir, 'assets'), { recursive: true });
   const rBuild = runCmd(process.execPath, [ADES_CLI, 'build', draftContract, '--content', contentPath, '-o', siteDir, '--validate']);
   const buildOk = rBuild.exitCode === 0 && existsSync(join(siteDir, 'index.html'));
+  // Atestasi operator (bukan hasil build): design-decisions, finish-intake,
+  // unslop-signoff ditulis OPERATOR untuk versi ini dan ikut disalin dari
+  // direktori sumber kontrak bila ada — judge (tahap 7) membacanya dari
+  // site/qa/. Runner TIDAK mengarang isinya; bila tidak ada, judge
+  // mengeskalasi seperti biasa. Tanpa jalur ini, judge pada run segar
+  // tidak pernah bisa lolos (tiga file selalu tidak ada).
+  const operatorQa = [];
+  if (buildOk && contractSource) {
+    const qaSrc = join(dirname(contractSource), 'qa');
+    for (const f of ['design-decisions.json', 'finish-intake.json', 'unslop-signoff.json']) {
+      const src = join(qaSrc, f);
+      if (existsSync(src)) {
+        mkdirSync(join(siteDir, 'qa'), { recursive: true });
+        copyFileSync(src, join(siteDir, 'qa', f));
+        operatorQa.push(f);
+      }
+    }
+  }
   stepReport(6, 'build', buildOk ? 'PASS' : 'FAIL',
     { contract: draftContract, content: contentPath },
     { site: siteDir, indexHtml: buildOk ? join(siteDir, 'index.html') : null },
-    { commands: [rBuild.command], rules: ['bin/ades.mjs build --validate: kontrak harus lolos structural check + repo validator v2.7, kalau tidak TIDAK ADA yang di-generate', 'run-pipeline: build gagal = eskalasi langsung (mengulang input yang sama tidak akan mengubah hasil)'], decisions: [], notes: buildOk ? [`Build lolos --validate. ${rBuild.stdout.split('\n').slice(-3).join(' ')}`] : [`Build gagal (exit ${rBuild.exitCode}). stdout: ${rBuild.stdout.slice(-800)} stderr: ${rBuild.stderr.slice(-500)}`] },
+    { commands: [rBuild.command], rules: ['bin/ades.mjs build --validate: kontrak harus lolos structural check + repo validator v2.7, kalau tidak TIDAK ADA yang di-generate', 'run-pipeline: build gagal = eskalasi langsung (mengulang input yang sama tidak akan mengubah hasil)'], decisions: [], notes: buildOk ? [`Build lolos --validate. ${rBuild.stdout.split('\n').slice(-3).join(' ')}`, ...(operatorQa.length ? [`Atestasi operator disalin ke site/qa/: ${operatorQa.join(', ')} (ditulis operator, bukan pipeline).`] : ['Tidak ada atestasi operator di direktori sumber kontrak — judge akan mengeskalasi.'])] : [`Build gagal (exit ${rBuild.exitCode}). stdout: ${rBuild.stdout.slice(-800)} stderr: ${rBuild.stderr.slice(-500)}`] },
     { startedAt: t6, ...(buildOk ? {} : { error: `ades build --validate exit ${rBuild.exitCode}` }) });
   if (!buildOk) return finish('FAIL', 1, 'build --validate gagal — kontrak tidak lolos; perbaiki brief/kontrak, jangan longgarkan gate');
   if (checkStop('build')) return finish('STOPPED_AT', 12, 'berhenti di --stop-after build');

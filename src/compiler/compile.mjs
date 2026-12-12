@@ -575,12 +575,12 @@ header.site .cta{flex-shrink:0}
    price-board and hours buttons. This rule MUST precede .cta: the hero CTA
    carries both classes ("cta btn", for the v2.3 button kind), and .cta's
    orange background must win over .btn's ink one. */
-.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
-.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;${selective ? 'transition:transform .25s ease' : ''}}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:10px;text-decoration:none;white-space:nowrap;${selective ? 'transition:transform .25s ease' : ''}}
 /* Fase 15C (merge, emilkowalski M05): .cta HANYA menganimasikan transform —
    box-shadow dihapus dari transition DAN dari :hover (angkat cukup dari
    translateY; bayangan yang ikut beranimasi = motion yang tidak perlu). */
-.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 20px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
 /* Fase 15C (merge, emilkowalski M07): umpan balik tekan — semua tombol
    mengecil 3% saat :active, bukan hanya saat hover. */
 .btn:active,.cta:active,.ghost:active{transform:scale(0.97)}
@@ -588,7 +588,7 @@ header.site .cta{flex-shrink:0}
 /* hero — full-bleed photo field with overlapping ink panel */
 .hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden;min-height:100svh}
 .kicker{font-size:16px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-on-dark)}
-.hero h1{font-size:${h1Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:12px 0 0;max-width:16ch;overflow-wrap:break-word;min-width:0}
+.hero h1{font-size:${h1Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.03em;line-height:1.05;margin:12px 0 0;max-width:16ch;overflow-wrap:break-word;min-width:0}
 .hero h1 .line{display:block}
 .hero h1 .hl{color:var(--c-signal-on-dark)}
 .hero h1 .lead{color:${tokenVar(contract, contract.hero?.highlightColor)}}
@@ -599,10 +599,10 @@ header.site .cta{flex-shrink:0}
 .eye-toggle[aria-pressed="true"]{background:var(--c-dark);color:var(--c-signal);border-color:var(--c-signal)}
 .hero-anno{position:absolute;inset:0;z-index:2;pointer-events:none}
 .anno-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c-signal);border:2px solid var(--c-on-dark);box-shadow:0 0 0 4px var(--ink-25)}
-.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--c-on-dark);text-shadow:0 1px 6px var(--ink-60);white-space:nowrap}
+.anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:0;color:var(--c-on-dark);text-shadow:0 1px 6px var(--ink-60);white-space:nowrap}
 .hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:12px}
-.hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--c-on-dark);line-height:.9}
-.hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:${labelLsCss}em;color:var(--c-on-dark)}
+.hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.03em;color:var(--c-on-dark);line-height:.9}
+.hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;color:var(--c-on-dark)}
 .hero-sub{max-width:56ch;color:var(--c-on-dark);font-size:17px;margin-top:12px}
 .hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--c-on-dark);font-size:15px;align-items:center}
 .hero-facts b{color:var(--c-on-dark)}
@@ -661,7 +661,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .process-sticky{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:start}
 .process-pin{position:sticky;top:88px}
 .process-big{font-size:clamp(72px,9vw,120px);font-weight:900;line-height:1;color:var(--c-text);font-variant-numeric:tabular-nums}
-.process-now{font-size:13px;font-weight:800;letter-spacing:${labelLsCss}em;color:var(--c-muted);margin-top:12px}
+.process-now{font-size:13px;font-weight:800;letter-spacing:0;color:var(--c-muted);margin-top:12px}
 .process-rail{height:4px;background:var(--c-text);margin:0 0 8px}
 .process-track{width:4px;height:160px;background:var(--c-muted);opacity:.35;border-radius:99px;margin-top:16px;overflow:hidden}
 .process-fill{display:block;width:100%;height:25%;background:var(--c-signal);border-radius:99px;transition:height .3s ease}
@@ -684,9 +684,9 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .card .price{font-size:clamp(24px,3.4vw,32px);font-weight:900}
 .card .dur{font-size:14px;color:var(--c-muted);font-weight:700}
 .card p{color:var(--c-muted);font-size:16px}
-.card .note{display:inline-block;align-self:flex-start;background:var(--c-signal);color:var(--c-on-signal);font-size:12px;font-weight:800;letter-spacing:${labelLsCss}em;padding:4px 10px;border-radius:12px}
+.card .note{display:inline-block;align-self:flex-start;background:var(--c-signal);color:var(--c-on-signal);font-size:12px;font-weight:800;letter-spacing:0;padding:4px 10px;border-radius:12px}
 .card .card-photo{width:100%;height:220px;object-fit:cover;border-radius:12px}
-.card .pick{margin-top:auto;padding-top:12px;font-weight:800;font-size:14px;letter-spacing:${labelLsCss}em}
+.card .pick{margin-top:auto;padding-top:12px;font-weight:800;font-size:14px;letter-spacing:0}
 .card .handles{font-size:14px;color:var(--c-muted)}
 .card .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
 .rules-grid .card.lead{grid-column:1 / -1}
@@ -755,23 +755,23 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .quote figcaption{margin-top:16px;font-size:14px;color:var(--c-muted)}
 .quote figcaption b{color:var(--c-text)}
 .quote .outcome{display:block;margin-top:8px;font-weight:700;color:var(--c-text)}
-.quote .context{margin-top:8px;font-size:14px;color:var(--c-muted)}
+.quote .context{margin-top:8px;font-size:16px;color:var(--c-muted)}
 .quote .rating{margin-top:8px;font-weight:800;color:var(--c-text)}
 
 /* Fase 13: "Contoh" badges — fictional illustrations, labelled on the
  * page. Ink text on the light field (the signal orange alone is 2.88:1
  * on white, too low for small text), signal colour only as the border. */
-.example-badge{display:inline-block;margin-top:8px;padding:2px 10px;border:1.5px solid var(--c-signal);border-radius:8px;color:var(--c-text);font-size:12px;font-weight:700;letter-spacing:.08em}
+.example-badge{display:inline-block;margin-top:8px;padding:2px 10px;border:1.5px solid var(--c-signal);border-radius:8px;color:var(--c-text);font-size:12px;font-weight:700;letter-spacing:0}
 .example-note{margin-top:12px;font-size:16px;color:var(--c-muted)}
 
 /* case studies (Fase 13) */
 .case-studies .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .case{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px}
 .case h3{font-size:19px;font-weight:800}
-.case-kind{font-size:13px;letter-spacing:.1em;color:var(--c-muted);margin-top:6px}
+.case-kind{font-size:13px;letter-spacing:0;color:var(--c-muted);margin-top:6px}
 .case p{margin-top:10px;font-size:16px;line-height:1.5}
 .case-result{font-size:20px;font-weight:900}
-.case .case-timeline{font-size:15px;color:var(--c-muted)}
+.case .case-timeline{font-size:16px;color:var(--c-muted)}
 .case .case-quote{margin:10px 0 0;font-size:18px;font-style:italic;line-height:1.45}
 
 /* cta band (Fase 6B) */
@@ -785,7 +785,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .ref-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:20px}
 .ref-card h3{font-size:17px;font-weight:800}
 .ref-card .ref-component{font-size:16px;color:var(--c-muted);margin-top:6px}
-.ref-card .ref-state{font-size:13px;font-weight:800;letter-spacing:${labelLsCss}em;margin-top:10px}
+.ref-card .ref-state{font-size:13px;font-weight:800;letter-spacing:0;margin-top:10px}
 .ref-card a{display:inline-block;margin-top:10px;font-size:13px;word-break:break-all}
 .ref-card .ref-icon{display:block;width:24px;height:24px;margin-bottom:10px;color:var(--c-text)}
 .ref-card .ref-icon svg{display:block}
@@ -793,7 +793,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 /* showcase (Fase 17): the proof room — live sites, no images */
 .showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
 .showcase-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:24px}
-.showcase-card.featured{grid-column:1/-1;padding:32px;border-left:6px solid var(--c-signal)}
+.showcase-card.featured{grid-column:1/-1;padding:32px}
 .showcase-card h3{font-size:20px;font-weight:800}
 .showcase-card.featured h3{font-size:clamp(28px,4vw,40px);font-weight:900}
 .showcase-kind{font-size:16px;color:var(--c-muted);margin-top:6px}
@@ -848,7 +848,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .address{font-size:18px}
 .address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:8px 0 12px}
 .maps-link,.contact-block{margin-top:16px;font-size:16px}
-.contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:${labelLsCss}em}
+.contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:0}
 /* Hairline paper rule closing the dark hours band (same 2px / 25% paper
    weight as the timetable row separators). */
 .hours hr.divider{border:0;border-top:2px solid var(--paper-25);margin:36px 0 0;height:0}
@@ -874,9 +874,9 @@ form.booking{background:var(--c-field);border:2px solid var(--c-text);border-rad
 .field select,.field input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--c-text);border-radius:8px;background:var(--c-field);color:var(--c-text)}
 .field .hint{font-size:13px;color:var(--c-muted);margin-top:4px}
 .price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--c-text);padding-top:16px;margin-bottom:20px}
-.price-live .label{font-weight:800;font-size:14px;letter-spacing:${labelLsCss}em}
+.price-live .label{font-weight:800;font-size:14px;letter-spacing:0}
 .price-live .value{font-size:clamp(26px,3.6vw,36px);font-weight:900}
-button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:999px;font:inherit;font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;cursor:pointer}
+button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:10px;font:inherit;font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;cursor:pointer}
 button.submit.wa{background:var(--c-wa);color:var(--c-on-wa)}
 button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .error-panel,.confirm-panel{border:2px solid var(--c-text);border-radius:16px;padding:18px 20px;margin-bottom:20px;color:var(--c-dark)}
@@ -904,7 +904,7 @@ button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .summary{border:2px solid var(--c-text);border-radius:4px;padding:20px;margin-bottom:20px;background:var(--c-bg)}
 .summary h3{font-size:17px;font-weight:800;margin-bottom:12px}
 .summary .sum-row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--c-muted)}
-.summary .sum-row span{color:var(--c-muted);font-size:14px;font-weight:700;letter-spacing:${labelLsCss}em}
+.summary .sum-row span{color:var(--c-muted);font-size:14px;font-weight:700;letter-spacing:0}
 .summary .sum-row strong{text-align:right}
 .summary .sum-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0 4px}
 .summary .sum-total strong{font-size:clamp(26px,3.6vw,34px);font-weight:900}
@@ -932,7 +932,7 @@ button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 footer{background:var(--c-dark);color:var(--c-on-dark);padding:56px 0 32px}
 footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
 footer h3{font-size:16px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-on-dark);margin-bottom:12px}
-footer p,footer li{font-size:15px;color:var(--c-on-dark)}
+footer p,footer li{font-size:16px;color:var(--c-on-dark)}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin-bottom:6px}
 footer .credits{margin-top:40px;padding-top:20px;border-top:1px solid var(--c-surface);font-size:13px;color:var(--c-on-dark)}
@@ -984,7 +984,7 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   .hero h1{margin-top:8px}
   .hero-time{margin-top:8px}
   .hero-sub{margin-top:6px}
-  .hero-facts{margin-top:8px;font-size:14px;gap:8px 16px}
+  .hero-facts{margin-top:8px;font-size:16px;gap:8px 16px}
   .hero-cta{margin-top:16px;gap:10px}
   .hero-cta .cta{padding:8px 18px}
   /* Fase 12 scaffolds on mobile: narrative keeps text first (photo band
@@ -2499,11 +2499,11 @@ function renderTestimonials(ctx, section) {
     const rating = t.rating ? `\n          <p class="rating">${escapeHtml(t.rating)}</p>` : '';
     return `        <figure class="quote${ctx.rv()}">
           <blockquote>&ldquo;${escapeHtml(t.quote)}&rdquo;</blockquote>
-          <figcaption><b>${escapeHtml(t.name)}</b>${who ? ` &mdash; ${escapeHtml(who)}` : ''}${badge}</figcaption>${outcome}${context}${rating}
+          <figcaption><b>${escapeHtml(t.name)}</b>${who ? `, ${escapeHtml(who)}` : ''}${badge}</figcaption>${outcome}${context}${rating}
         </figure>`;
   }).join('\n');
   const noteHtml = hasExample
-    ? `\n      <p class="example-note">Testimoni di bawah ini adalah contoh ilustrasi &mdash; bukan kata-kata klien nyata.</p>` : '';
+    ? `\n      <p class="example-note">Contoh ilustrasi, bukan kata klien nyata.</p>` : '';
   return `  <!-- ${section.name.toUpperCase()}: testimonials -->
   <section class="testimonials" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
@@ -2535,7 +2535,7 @@ function renderCaseStudies(ctx, section) {
           ${c.example === true ? `<p><span class="example-badge">Studi kasus contoh &mdash; ilustrasi, bukan klien nyata</span></p>` : ''}
         </article>`).join('\n');
   const noteHtml = hasExample
-    ? `\n      <p class="example-note">Studi kasus di bawah ini adalah contoh ilustrasi &mdash; bukan hasil klien nyata.</p>` : '';
+    ? `\n      <p class="example-note">Contoh ilustrasi, bukan hasil klien nyata.</p>` : '';
   return `  <!-- ${section.name.toUpperCase()}: case studies -->
   <section class="case-studies" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
@@ -2841,7 +2841,7 @@ function renderHorizontalScrollGallery(ctx, section) {
 ${sectionHead(ctx, section, { skipSub: true })}
       <hr class="divider" aria-hidden="true">
       <p>${escapeHtml(intro)}</p>
-      <div class="hscroll-gallery" tabindex="0" role="region" aria-label="Galeri contoh — geser horizontal untuk melihat semua gambar">
+      <div class="hscroll-gallery" tabindex="0" role="region" aria-label="Galeri contoh, geser horizontal untuk melihat semua gambar">
 ${figuresHtml || `        ${TODO(`gallery figures for "${section.name}"`)}`}
       </div>
     </div>
@@ -3235,7 +3235,7 @@ function resolveResources(contract, resourcesDir) {
       continue;
     }
     used.push(r.resource);
-    items.push(`${escapeHtml(rec.displayName ?? r.resource)} (${escapeHtml(rec.license ?? 'license unknown')}) — ${escapeHtml(r?.use ?? '')}`);
+    items.push(`${escapeHtml(rec.displayName ?? r.resource)} (${escapeHtml(rec.license ?? 'license unknown')})`);
   }
   if (items.length === 0) return { html: '', warnings, placeholders, used };
   return {
@@ -3321,7 +3321,7 @@ function renderProcessLedger(ctx, section) {
   <section class="process" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
 ${sectionHead(ctx, section)}
-      <ol class="process-ledger" tabindex="0" aria-label="Cara kerja — geser horizontal untuk melihat semua langkah">
+      <ol class="process-ledger" tabindex="0" aria-label="Cara kerja, geser horizontal untuk melihat semua langkah">
 ${stepsHtml || `        <li>${TODO(`steps for "${section.name}"`)}</li>`}
       </ol>
     </div>
@@ -3981,7 +3981,7 @@ function cssFase14() {
 .ledger-group h3{font-size:16px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 4px}
 .ledger-row{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--c-muted)}
 .ledger-row .ledger-name{font-weight:800;font-size:17px}
-.ledger-row .ledger-desc{color:var(--c-muted);font-size:14px}
+.ledger-row .ledger-desc{color:var(--c-muted);font-size:16px}
 .ledger-row .ledger-dots{flex:1;border-bottom:2px dotted var(--c-muted);min-width:24px}
 .ledger-row .ledger-price{font-weight:900;white-space:nowrap}
 /* Fase 14 — horizontal process ledger */
@@ -4034,13 +4034,13 @@ function cssFase14() {
 .hero-demo-frame{margin:32px 0 24px}
 .hero-demo-facade{position:relative;border:1px solid var(--c-muted);border-radius:12px;overflow:hidden;background:var(--c-surface)}
 .hero-demo-facade img{display:block;width:100%;height:216px;object-fit:cover;object-position:top}
-.hero-demo-load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--c-signal);color:var(--c-on-signal);font-weight:800;font-size:15px;padding:12px 20px;min-height:44px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;transition:transform .25s ease}
+.hero-demo-load{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--c-signal);color:var(--c-on-signal);font-weight:800;font-size:15px;padding:12px 20px;min-height:44px;border:0;border-radius:16px;cursor:pointer;white-space:nowrap;transition:transform .25s ease}
 .hero-demo-frame iframe{display:block;width:100%;height:216px;border:1px solid var(--c-muted);border-radius:12px;background:var(--c-surface)}
 .hero-demo-fallback{margin-top:12px;font-size:16px}
 .hero-demo-fallback a{color:var(--c-on-dark);text-decoration:underline}
 .ledger-item{padding:16px 0;border-bottom:1px solid var(--c-muted)}
 .ledger-item .ledger-row{border-bottom:0;padding:0 0 8px}
-.ledger-item .ledger-desc{color:var(--c-muted);font-size:15px;line-height:1.6;margin:8px 0 0;max-width:68ch}
+.ledger-item .ledger-desc{color:var(--c-muted);font-size:16px;line-height:1.6;margin:8px 0 0;max-width:68ch}
 .hero-evidence{margin-top:16px;font-size:16px;color:var(--c-muted-on-dark)}
 /* Kartu .quote/.case SELALU di atas field -> teksnya warna on-field
    (kontras terbaik terhadap field, dihitung themeFor). Dulu --c-dark

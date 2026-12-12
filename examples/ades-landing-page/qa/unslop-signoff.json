@@ -1,1 +1,22 @@
-{"$schema":"ades-unslop-signoff","direction5Lines":["Jasa pembuatan landing page yang buktinya bisa dicek pengunjung sendiri.","H1 serif Fraunces dua baris: janji deliverable, bukan slogan.","Sinyal hijau-daun di atas arang hijau; satu tombol hijau, sisanya gelap.","Kolom foto editorial: tangkapan layar produk asli, bukan stok.","Satu momen gerak: smooth-scroll Lenis; tanpa marquee, tanpa torus, tanpa wordmark."],"process":{"directionsConsidered":16,"note":"16 deal dijalankan scripts/direction.mjs (seed 1–16) pada brief yang sama; seed 7 dipilih karena tuple-nya baru (registry-proof|editorial-asymmetric|scroll-progress) dan memberi perubahan terlihat (serif display). Seed 9 (grotesk-inter, hero/momen sama) ditolak karena tipografi tidak berubah dari v12. Deal dicatat di data/direction-history.json; direction record di examples/ades-landing-page/direction-v13.json.","pickedBy":"operator"},"site":"examples/ades-landing-page","templateTest":{"done":true,"note":"Ganti nama produk/klien di kepala: H1 'Landing page yang hidup. Angkanya bisa dicek.' + foto Roda Pagi + harga Rp1.500.000 + validator 467/467 — layar ini tidak cocok untuk jasa lain tanpa terasa salah (harga, angka QA, dan foto produk internal mengikat ke ADES); hero editorial dua kolom + serif display bukan template generik.","verdict":"pass"},"version":"v13 (Fase 18)"}
+{
+ "$schema": "ades-unslop-signoff",
+ "site": "examples/ades-landing-page",
+ "version": "v15 (Pilot end-to-end ronde 1)",
+ "direction5Lines": [
+  "Jasa pembuatan landing page yang buktinya bisa dicek pengunjung sendiri.",
+  "H1 dua baris: janji deliverable, bukan slogan; harga Rp1.500.000 di heroSub.",
+  "Sinyal hijau-daun di atas arang hijau; satu tombol hijau, sisanya gelap.",
+  "Kolom foto editorial: tangkapan layar produk asli, bukan stok.",
+  "Satu momen gerak: smooth-scroll Lenis; tanpa marquee, tanpa torus, tanpa wordmark; tipografi system-ui, tanpa webfont."
+ ],
+ "templateTest": {
+  "done": true,
+  "verdict": "pass",
+  "note": "Ganti nama produk/klien di kepala: H1 'Landing page yang hidup. Angkanya bisa dicek.' + foto Roda Pagi + harga Rp1.500.000 + validator 467/467 — layar ini tidak cocok untuk jasa lain tanpa terasa salah (harga, angka QA, dan foto produk internal mengikat ke ADES); hero editorial dua kolom bukan template generik."
+ },
+ "process": {
+  "directionsConsidered": 2,
+  "pickedBy": "operator",
+  "note": "2 deal dijalankan scripts/direction.mjs pada brief yang sama: deal v13 (seed 7, fraunces-inter) dan re-deal v15 (seed 611716676, system-ui). Re-deal dipaksa binary impeccable (Fraunces/Inter overused) + qa-site (Google Fonts diblokir tunnel sandbox): pin-type diubah ke system-ui, paper brief #F6F4EE->#F5F5F5 (cream-palette). Hero + momen tidak berubah. Deal dicatat di runs/pilot-e2e-2/direction/pilot-e2e-2-direction.json; direction record v15 di sana."
+ }
+}

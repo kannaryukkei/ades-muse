@@ -22,7 +22,7 @@
       },
       {
         "name": "paper",
-        "hex": "#F6F4EE",
+        "hex": "#F5F5F5",
         "role": "Light field — services and form bands; text on dark fields."
       },
       {
@@ -44,9 +44,9 @@
     "contrast": [
       {
         "text": "ink #1F2420",
-        "background": "paper #F6F4EE",
-        "backgroundAsRendered": "#F6F4EE solid",
-        "ratio": 14.34,
+        "background": "paper #F5F5F5",
+        "backgroundAsRendered": "#F5F5F5 solid",
+        "ratio": 14.47,
         "size": "normal",
         "pass": true
       },
@@ -67,26 +67,26 @@
         "pass": true
       },
       {
-        "text": "paper #F6F4EE",
+        "text": "paper #F5F5F5",
         "background": "ink #1F2420",
         "backgroundAsRendered": "#1F2420 solid",
-        "ratio": 14.34,
+        "ratio": 14.47,
         "size": "normal",
         "pass": true
       },
       {
-        "text": "paper #F6F4EE",
+        "text": "paper #F5F5F5",
         "background": "slate #2A332D",
         "backgroundAsRendered": "#2A332D solid",
-        "ratio": 11.86,
+        "ratio": 11.96,
         "size": "normal",
         "pass": true
       },
       {
-        "text": "paper #F6F4EE",
+        "text": "paper #F5F5F5",
         "background": "steel #5A655E",
         "backgroundAsRendered": "#5A655E solid",
-        "ratio": 5.52,
+        "ratio": 5.57,
         "size": "normal",
         "pass": true
       },
@@ -108,9 +108,9 @@
       },
       {
         "text": "steel #5A655E",
-        "background": "paper #F6F4EE",
-        "backgroundAsRendered": "#F6F4EE solid",
-        "ratio": 5.52,
+        "background": "paper #F5F5F5",
+        "backgroundAsRendered": "#F5F5F5 solid",
+        "ratio": 5.57,
         "size": "normal",
         "pass": true
       },
@@ -150,29 +150,28 @@
   },
   "type": {
     "families": [
-      "Fraunces",
-      "Inter"
+      "system-ui"
     ],
     "scale": {
-      "basePx": 17,
+      "basePx": 16,
       "ratio": 1.4,
       "h1": "clamp(2rem, 9vw, 3.5rem)",
       "h2": "clamp(1.5rem, 6vw, 2.5rem)",
       "display": "clamp(2rem, 9vw, 3.5rem)"
     },
-    "bodyMinPx": 17,
+    "bodyMinPx": 16,
     "labelMinPx": 12,
-    "displayWeight": 900,
+    "displayWeight": 500,
     "label": {
       "uppercase": true,
-      "letterSpacingEm": 0.12
+      "letterSpacingEm": 0.05
     }
   },
   "hero": {
     "framing": "editorial-asymmetric",
     "desktopComposition": "Editorial-asymmetric: kolom copy kiri (H1 serif Fraunces dua baris paper di atas field ink; satu baris fakta di bawah H1: kategori + validator 467/467; satu baris CTA primer WhatsApp + sekunder ke Bukti Angka) + kolom foto kanan (tangkapan layar Roda Pagi 1440px sebagai foto editorial, bukan iframe); kolom copy lebih lebar dari kolom foto; H1 56px.",
     "mobileComposition": "Independent composition: H1 serif dua baris di atas (clearance 56px dari header fixed); baris fakta; CTA primer + sekunder menumpuk dan tetap masuk viewport pertama 390x844; foto Roda Pagi di bawah CTA (bukan iframe, bukan tombol muat demo) setinggi 148px; evidence hero hanya tampil di desktop (fakta yang sama ada di heroSub + facts row) — hero mobile tepat 844px (diukur). Gutter 20px di 390px.",
-    "evidence": "Tangkapan layar Roda Pagi — contoh internal ADES yang live.",
+    "evidence": "Roda Pagi live, contoh internal.",
     "visualSubject": "Kolom foto editorial: tangkapan layar Roda Pagi (contoh internal live) di samping kolom copy — produk asli ADES, bukan stok foto, bukan iframe.",
     "visualAssetPath": "assets/roda-pagi-desktop.png",
     "visualAssetType": "screenshot of live site (internal example)",
@@ -632,52 +631,6 @@
   "external": {
     "dependencies": [
       {
-        "fallback": {
-          "detail": "Fraunces dan Inter fall back ke system-ui stack yang dideklarasikan di font-family list; Fraunces belum punya @font-face fallback bermetrik (FONT_FALLBACK_METRICS hanya Space Grotesk + Inter) — halaman tetap jalan, display sementara jadi sans bila font gagal dimuat.",
-          "kind": "system-font"
-        },
-        "url": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap",
-        "kind": "font",
-        "purpose": "Fraunces + Inter webfonts (Google Fonts, OFL-1.1 per keluarga)"
-      },
-      {
-        "url": "https://fonts.gstatic.com/s/fraunces/v40/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2",
-        "kind": "font-file",
-        "purpose": "Preload file font latin Fraunces (satu file variabel untuk weight 600 + 900) — WDG PERF-06 / M14",
-        "fallback": {
-          "kind": "degrades-gracefully",
-          "detail": "Bila file tidak terjangkau, tidak ada @font-face fallback bermetrik untuk Fraunces (lihat FONT_FALLBACK_METRICS); halaman tetap jalan dengan fallback system-ui."
-        }
-      },
-      {
-        "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
-        "kind": "font-file",
-        "purpose": "Preload file font latin Inter (satu file variabel untuk semua weight) — WDG PERF-06 / M14",
-        "fallback": {
-          "kind": "degrades-gracefully",
-          "detail": "Bila file tidak terjangkau, @font-face fallback 'Inter Fallback' (size-adjust 106.58% untuk weight 400) dipakai; halaman tetap jalan."
-        }
-      },
-      {
-        "url": "https://fonts.googleapis.com",
-        "kind": "preconnect",
-        "purpose": "Preconnect WDG PERF-05 ke origin Google Fonts CSS agar font pertama tiba lebih cepat; bukan stylesheet, di-emit sebagai <link rel=\"preconnect\">",
-        "fallback": {
-          "kind": "degrades-gracefully",
-          "detail": "Bila origin tidak terjangkau, preconnect diabaikan browser dan font tetap dimuat lewat stylesheet seperti biasa — halaman tetap jalan dengan fallback system-ui."
-        }
-      },
-      {
-        "url": "https://fonts.gstatic.com",
-        "kind": "preconnect",
-        "crossorigin": true,
-        "purpose": "Preconnect WDG PERF-05 ke origin file font Google Fonts (crossorigin, tempat file woff2 tinggal); bukan stylesheet, di-emit sebagai <link rel=\"preconnect\" crossorigin>",
-        "fallback": {
-          "kind": "degrades-gracefully",
-          "detail": "Bila origin tidak terjangkau, preconnect diabaikan browser dan font tetap dimuat lewat stylesheet seperti biasa — halaman tetap jalan dengan fallback system-ui."
-        }
-      },
-      {
         "url": "https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/",
         "kind": "other",
         "purpose": "Tautan ke Roda Pagi live (galeri Contoh Nyata + showcase); v9-v12 di-embed sebagai iframe di hero, v13 hanya tangkapan layar + tautan.",
@@ -823,35 +776,31 @@
   "resources": [
     {
       "resource": "gsap",
-      "use": "GSAP 3.12.5 lokal: 1 reveal galeri + hero load-in 550ms."
+      "use": "reveal galeri"
     },
     {
       "resource": "scrolltrigger",
-      "use": "ScrollTrigger 3.12.5 lokal: memicu 1 reveal galeri."
+      "use": "reveal galeri"
     },
     {
       "resource": "lenis",
-      "use": "Lenis 1.1.18 lokal: smooth scroll, mati di touch + reduced motion."
-    },
-    {
-      "resource": "google-fonts",
-      "use": "Google Fonts: Fraunces + Inter (OFL-1.1), fallback system-ui."
+      "use": "smooth scroll"
     },
     {
       "resource": "open-props",
-      "use": "Open Props: token fluid H1/H2 disalin ke kontrak."
+      "use": "token fluid"
     },
     {
       "resource": "photoswipe",
-      "use": "PhotoSwipe 5.4.4 lokal: lightbox galeri Contoh Nyata."
+      "use": "lightbox galeri"
     },
     {
       "resource": "playwright",
-      "use": "Playwright: QA rendered (klik, overflow, screenshot)."
+      "use": "QA rendered"
     },
     {
       "resource": "web-vitals",
-      "use": "web-vitals: LCP/CLS/INP build nyata saat QA."
+      "use": "LCP/CLS/INP"
     }
   ],
   "scaffold": "editorial-ledger",
@@ -863,11 +812,11 @@
     }
   ],
   "directionApplied": {
-    "directionSlug": "ades-landing-page",
+    "directionSlug": "pilot-e2e-3",
     "directionKind": "service",
     "deal": {
-      "palette": "pinned:ades-landing-page",
-      "typePairing": "fraunces-inter",
+      "palette": "pinned:pilot-e2e-3",
+      "typePairing": "system-ui",
       "hero": "editorial-asymmetric",
       "moment": "scroll-progress",
       "attempts": 1
@@ -875,8 +824,8 @@
     "appliedAt": "2026-12-12",
     "changes": [
       "palette.tokens: [ink,slate,paper,orange,steel,white] -> [ink,slate,paper,orange,steel,white] (contrast dihitung ulang: 13 pasangan lolos, 12 di bawah 3:1 dicatat di directionApplied.droppedContrastPairs)",
-      "type.families: Space Grotesk + Inter -> Fraunces + Inter",
-      "hero.framing: demo-led -> editorial-asymmetric",
+      "type.families: Fraunces + Inter -> system-ui",
+      "hero.framing: editorial-asymmetric -> editorial-asymmetric",
       "moments: scroll-progress (direkam di kontrak; belum ada renderer binding)"
     ],
     "droppedContrastPairs": [
@@ -893,21 +842,21 @@
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
-        "text": "paper #F6F4EE",
+        "text": "paper #F5F5F5",
         "background": "orange #7FB069",
-        "ratio": 2.3,
+        "ratio": 2.32,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
-        "text": "paper #F6F4EE",
+        "text": "paper #F5F5F5",
         "background": "white #FFFFFF",
-        "ratio": 1.1,
+        "ratio": 1.09,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
         "text": "orange #7FB069",
-        "background": "paper #F6F4EE",
-        "ratio": 2.3,
+        "background": "paper #F5F5F5",
+        "ratio": 2.32,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {
@@ -942,8 +891,8 @@
       },
       {
         "text": "white #FFFFFF",
-        "background": "paper #F6F4EE",
-        "ratio": 1.1,
+        "background": "paper #F5F5F5",
+        "ratio": 1.09,
         "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
       },
       {

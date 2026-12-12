@@ -348,12 +348,27 @@ function checkM14(site) {
   const imgs = [...site.html.matchAll(/<img\b[^>]*>/gi)];
   const noDims = imgs.filter((m) => !/width\s*=/.test(m[0]) || !/height\s*=/.test(m[0]));
   if (noDims.length) fails.push(`${noDims.length}/${imgs.length} <img> tanpa width+height`);
-  const cssText = site.cssBlocks.map((b) => b.css).join('\n');
-  if (!/size-adjust/.test(cssText)) fails.push('fallback font tanpa size-adjust');
-  if (!/<link\b[^>]*rel\s*=\s*"preload"[^>]*font/i.test(site.html)) fails.push('font tidak di-preload');
+  // Sub-cek font (size-adjust + preload) hanya berlaku bila situs memakai
+  // webfont. Situs system-ui tidak memuat font apa pun — tidak ada font
+  // swap, jadi tidak ada layout shift dari font dan tidak ada yang perlu
+  // di-preload. Melewatkan kedua sub-cek itu untuk situs tanpa webfont
+  // bukan melonggarkan gate, melainkan menerapkannya pada kasus yang
+  // relevan (img-dims tetap dicek). Deteksi webfont: keluarga
+  // non-generik di kontrak, atau <link> font di HTML.
+  const GENERIC = ['serif', 'sans-serif', 'monospace', 'system-ui', 'cursive', 'fantasy'];
+  const families = site.contract?.type?.families ?? [];
+  const hasWebfont = families.some((f) => !GENERIC.includes(String(f).toLowerCase()))
+    || /<link\b[^>]*font/i.test(site.html);
+  if (hasWebfont) {
+    const cssText = site.cssBlocks.map((b) => b.css).join('\n');
+    if (!/size-adjust/.test(cssText)) fails.push('fallback font tanpa size-adjust');
+    if (!/<link\b[^>]*rel\s*=\s*"preload"[^>]*font/i.test(site.html)) fails.push('font tidak di-preload');
+  }
   return fails.length
     ? check('M14', 'Layout shift: img dims, font size-adjust + preload, skeleton', 'fail', fails.join('; '))
-    : check('M14', 'Layout shift: img dims, font size-adjust + preload, skeleton', 'pass', 'img berdimensi, fallback font size-adjust + preload');
+    : check('M14', 'Layout shift: img dims, font size-adjust + preload, skeleton', 'pass',
+      hasWebfont ? 'img berdimensi, fallback font size-adjust + preload'
+        : 'img berdimensi; tanpa webfont (system-ui) — sub-cek font tidak berlaku');
 }
 
 function checkM15(site) {
