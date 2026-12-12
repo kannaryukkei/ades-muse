@@ -42,7 +42,7 @@ function v6Shaped() {
   // sections carry their roles (the live Pilot contract has none yet —
   // that annotation is the coordinator's job; the test annotates its own
   // fixture).
-  const ROLE_BY_NAME = { Hero: 'hero', 'Bukti Angka': 'proof', 'Kenapa ADES': 'argument', Testimoni: 'voices', 'Cara Kerja': 'process', 'Layanan & Harga': 'price', 'Studi Kasus': 'evidence', 'Dibangun Dengan': 'wall', 'Adegan 3D': 'scene', 'Contoh Nyata': 'jolt', FAQ: 'objection', 'Jam & Lokasi': 'info', 'Siap Pesan?': 'closing', Footer: 'footer' };
+  const ROLE_BY_NAME = { Hero: 'hero', 'Bukti Angka': 'proof', 'Tiga Situs, Tiga Bentuk': 'showcase', 'Kenapa ADES': 'argument', Testimoni: 'voices', 'Cara Kerja': 'process', 'Layanan & Harga': 'price', 'Studi Kasus': 'evidence', 'Dibangun Dengan': 'wall', 'Adegan 3D': 'scene', 'Contoh Nyata': 'jolt', FAQ: 'objection', 'Jam & Lokasi': 'info', 'Siap Pesan?': 'closing', Footer: 'footer' };
   c.sections.forEach((s) => { s.role = ROLE_BY_NAME[s.name]; });
   return c;
 }

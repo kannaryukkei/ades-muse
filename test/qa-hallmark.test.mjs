@@ -2,9 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import {
-  runHallmarkStatic, auditRenderedHallmark, fingerprint, applyWaivers,
+  runHallmarkStatic, auditRenderedHallmark, fingerprint, applyWaivers, hasCardInCard,
 } from '../scripts/qa-hallmark.mjs';
 import { stageFixture, byId, CLEAN_CONTRACT, SLOPPY_CONTRACT } from './fixtures/d3d6/stage.mjs';
+
+test('hallmark F09: card-in-card means NESTING, not siblings (Fase 17 correction)', () => {
+  // The old F09 regex matched any two "card" classes within 2000 chars —
+  // including SIBLING cards in a grid (v12 showcase: 3 sibling
+  // .showcase-card articles; Roda Pagi: 6 sibling .opt-card labels).
+  // A card-in-card is a card NESTED inside another card.
+  assert.equal(hasCardInCard('<div class="showcase-grid"><article class="showcase-card">A</article><article class="showcase-card">B</article></div>'), false, 'sibling cards in a grid are not card-in-card');
+  assert.equal(hasCardInCard('<div class="cards"><div class="card">A</div><div class="card">B</div></div>'), false, 'a plural "cards" container is not itself a card');
+  assert.equal(hasCardInCard('<div class="opt-grid"><label class="opt-card">A</label><label class="opt-card">B</label></div>'), false, 'sibling opt-cards (Roda Pagi) are not card-in-card');
+  assert.equal(hasCardInCard('<article class="card"><div class="card">nested</div></article>'), true, 'a card nested inside a card must fail');
+  assert.equal(hasCardInCard('<article class="showcase-card"><div class="showcase-card">nested</div></article>'), true, 'a showcase-card nested inside a showcase-card must fail');
+  assert.equal(hasCardInCard('<div class="card"><p>text</p></div>'), false, 'a lone card is not card-in-card');
+});
 
 test('hallmark fingerprint has 6 axes and differs between clean and sloppy', (t) => {
   const cleanDir = stageFixture(t, 'clean', CLEAN_CONTRACT);
