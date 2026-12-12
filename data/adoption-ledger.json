@@ -2,20 +2,20 @@
   "generated": "2026-12-13",
   "source": "Fase 19: adoption-cli.json + adoption-skill.json + adoption-test.fixed.json (perbaikan 2 record rusak di adoption-test.json asli — lihat catatan di ADOPTION_LEDGER.md)",
   "summary": {
-    "total": 73,
+    "total": 74,
     "cli": {
-      "adopted": 8,
+      "adopted": 9,
       "not_adopted": 65
     },
     "skill": {
       "adopted": 27,
-      "not_adopted": 46
+      "not_adopted": 47
     },
     "test": {
-      "adopted": 32,
+      "adopted": 33,
       "not_adopted": 41
     },
-    "adoptedInAnyLayer": 46,
+    "adoptedInAnyLayer": 47,
     "adoptedInNoLayer": 27
   },
   "records": [
@@ -283,6 +283,25 @@
         "status": "adopted",
         "as": "scripts/qa-copy-seo.mjs CP01-CP07",
         "reason": "Protokol copy: AI-tells blacklist, CTA generik terlarang, eyebrow maks 2 tempat, klaim harus didukung; CP06 (three-question gate) MANUAL / stranger test."
+      }
+    },
+    {
+      "slug": "craft-anything",
+      "class": "layak_masuk",
+      "cli": {
+        "status": "adopted",
+        "as": "ades tools run craft-anything pixels-compare + scripts/tools/craft-anything.mjs (web_pixels_compare only)",
+        "reason": "LAYAK MASUK Fase 23 (K15 'Studi Referensi & Cek Fidelity'): prebuilt resmi v0.7.0 storytold/craft-anything, MIT OR Apache-2.0, early alpha; 334 tool terverifikasi via 'craft-anything-cli commands'; SHA-256 linux-x64 terverifikasi 841e9967... (SHA256SUMS.txt v0.7.0); binary runtime-download (tidak masuk repo); doctor healthy:true. Builder (rebuild) + MCP + Deep mode untuk referensi pihak ketiga DILARANG (ditegakkan scripts/qa-trade-dress.mjs)."
+      },
+      "skill": {
+        "status": "not_adopted",
+        "as": null,
+        "reason": "Bukan skill; tidak ada SKILL.md yang di-vendor. Yang relevan adalah permukaan CLI Study/Check, bukan skill."
+      },
+      "test": {
+        "status": "adopted",
+        "as": "scripts/qa-fidelity.mjs (stage S8 fidelity-vs-reference, ambang diputus operator per proyek) + scripts/qa-trade-dress.mjs (guard)",
+        "reason": "Stage fidelity jalan live: web_pixels_compare atas PNG uji 200x100 -> layout 46%, detail 68% (rumus similarity = (layout+detail)/2 terverifikasi dari kode); guard trade-dress + stage fidelity diuji di test/qa-craft-anything.test.mjs."
       }
     },
     {
