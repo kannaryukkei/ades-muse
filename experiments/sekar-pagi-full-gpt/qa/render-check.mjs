@@ -95,9 +95,13 @@ for (const variant of variants) {
         history.replaceState(null, "", location.pathname + location.search);
         shippingFaq.open = false;
       }
+      const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = "auto";
       window.scrollTo(0, 0);
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
       checks.screenshotStartsAtTop = window.scrollY === 0;
+      document.documentElement.style.scrollBehavior = previousScrollBehavior;
       return checks;
     });
 
