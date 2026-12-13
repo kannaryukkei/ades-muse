@@ -59,6 +59,45 @@ for (const variant of variants) {
     });
     await page.addScriptTag({ path: axePath });
 
+    const interactionChecks = await page.evaluate(async () => {
+      const checks = {};
+      const filterButton = document.querySelector('[data-filter="Ungkapan"]');
+      if (filterButton) {
+        filterButton.click();
+        const visible = [...document.querySelectorAll(".flower-card")].filter(card => !card.hidden);
+        checks.catalogueFilter = visible.length > 0 && visible.every(card => card.dataset.group === "Ungkapan");
+        document.querySelector('[data-filter="all"]')?.click();
+      }
+
+      const momentButton = document.querySelector('[data-moment="wisuda"]');
+      if (momentButton) {
+        momentButton.click();
+        const visible = [...document.querySelectorAll(".dispatch-product")].filter(card => !card.hidden);
+        checks.momentFilter = visible.length > 0 && visible.every(card => card.dataset.moments.split(" ").includes("wisuda"));
+        document.querySelector('[data-moment="all"]')?.click();
+      }
+
+      const photoButton = document.querySelector(".photo-trigger");
+      const dialog = document.querySelector("#photo-dialog");
+      if (photoButton && dialog) {
+        photoButton.click();
+        const image = dialog.querySelector("img.dialog-image");
+        checks.photoDialogOpens = dialog.open && !!image && !!image.src && !!image.alt;
+        document.querySelector("#dialog-close")?.click();
+        checks.photoDialogCloses = !dialog.open;
+      }
+
+      const shippingFaq = document.querySelector("#faq-shipping");
+      if (shippingFaq) {
+        location.hash = "#faq-shipping";
+        await new Promise(resolve => setTimeout(resolve, 60));
+        checks.faqDeepLinkOpens = shippingFaq.open;
+        history.replaceState(null, "", location.pathname + location.search);
+        shippingFaq.open = false;
+      }
+      return checks;
+    });
+
     const measured = await page.evaluate(async (expectedProducts) => {
       const text = document.body.innerText.replace(/\s+/g, " ").trim();
       const allText = document.body.textContent.replace(/\s+/g, " ").trim();
@@ -144,6 +183,11 @@ for (const variant of variants) {
     await page.screenshot({ path: screenshot, fullPage: true, animations: "disabled" });
 
     const checks = {
+      catalogueFilter: interactionChecks.catalogueFilter !== false,
+      momentFilter: interactionChecks.momentFilter !== false,
+      photoDialogOpens: interactionChecks.photoDialogOpens !== false,
+      photoDialogCloses: interactionChecks.photoDialogCloses !== false,
+      faqDeepLinkOpens: interactionChecks.faqDeepLinkOpens !== false,
       visibleCopyAtMost450Words: measured.words <= 450,
       oneH1: measured.h1Count === 1,
       headingOrder: !measured.skippedHeadingLevel,
@@ -169,6 +213,7 @@ for (const variant of variants) {
       height: viewport.height,
       screenshot: screenshot.replace(root + "/", ""),
       measured,
+      interactions: interactionChecks,
       checks,
       pageErrors,
       failedRequests
@@ -195,6 +240,7 @@ for (const variant of result.variants) {
     for (const [name, pass] of Object.entries(viewport.checks)) {
       lines.push("- " + (pass ? "PASS" : "FAIL") + " — " + name);
     }
+    lines.push("- Interaction results: " + JSON.stringify(viewport.interactions));
     lines.push("- Screenshot: " + viewport.screenshot);
     lines.push("- Visible words: " + viewport.measured.words);
     lines.push("- Images loaded: " + (viewport.measured.images.length - viewport.measured.imageLoadFailures) + "/" + viewport.measured.images.length);
