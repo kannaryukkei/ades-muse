@@ -146,6 +146,7 @@ for (const variant of variants) {
       oneH1: measured.h1Count === 1,
       headingOrder: !measured.skippedHeadingLevel,
       noHorizontalOverflow: !measured.overflow,
+      interactiveTargetsAtLeast44px: measured.tapTargetsBelow44.length === 0,
       bodyTextAtLeast16px: Number.parseFloat(measured.bodyFont) >= 16
         && (measured.minParagraphFont === null || measured.minParagraphFont >= 16),
       allImagesHaveAlt: measured.missingImageAlt === 0,
