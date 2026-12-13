@@ -253,16 +253,17 @@ test('kanvas: brief hangat/netral -> off-white menang; brief sejuk TANPA kata ha
   );
 });
 
-test('tipografi: brief pembayaran (squareup pertama) -> GEIST MENANG atas Manrope (6 vs 1)', () => {
+test('tipografi: brief pembayaran (squareup pertama) -> Geist DIEKSKLUSI binary, Manrope menang seri Nunito (Fase 30)', () => {
   const { sel, out } = derive(payBrief, 'service', 'jasa pembayaran');
   assert.deepEqual(sel.map((s) => s.brand), ['squareup', 'mastercard', 'paypal']);
   const type = entryOf(out.derivation, 'type');
-  assert.equal(type.choice.winner, 'type-geist');
-  assert.equal(type.choice.tieBreak, null);
-  // Geist: briefFit 0 + refSupport 2 (squareup terpilih pertama, menyebut
-  // Geist sebagai substitute) + corpus 2 (11 brand) = 0+4+2 = 6.
-  assert.deepEqual(candOf(out.derivation, 'type', 'type-geist').scores, { briefFit: 0, refSupport: 2, corpusSupport: 2, gateMargin: 0 });
-  assert.equal(candOf(out.derivation, 'type', 'type-geist').total, 6);
+  assert.equal(type.choice.winner, 'type-manrope');
+  assert.equal(type.choice.tieBreak, 'candidate-order');
+  // Geist: corpus terbesar (11 brand) TAPI dieksklusi binary overused-font
+  // (probed 14 Des 2026 judge Lensa Timur) — tidak di-skor, seperti Inter.
+  assert.equal(candOf(out.derivation, 'type', 'type-geist').scores, null);
+  assert.equal(candOf(out.derivation, 'type', 'type-geist').total, null);
+  assert.match(candOf(out.derivation, 'type', 'type-geist').excluded, /overused-font/);
   assert.equal(candOf(out.derivation, 'type', 'type-geist').corpusCount, 11);
   assert.deepEqual(candOf(out.derivation, 'type', 'type-geist').carriers, ['squareup']);
   // Manrope/Nunito: carriers hanya korpus (starbucks tidak terpilih) ->
@@ -270,15 +271,15 @@ test('tipografi: brief pembayaran (squareup pertama) -> GEIST MENANG atas Manrop
   assert.equal(candOf(out.derivation, 'type', 'type-manrope').total, 1);
   assert.equal(candOf(out.derivation, 'type', 'type-nunito-sans').total, 1);
   assert.equal(candOf(out.derivation, 'type', 'type-inter').scores, null);
-  assert.deepEqual(out.deal.typePairing.display, 'Geist');
-  assert.deepEqual(out.deal.typePairing.text, 'Geist');
+  assert.deepEqual(out.deal.typePairing.display, 'Manrope');
+  assert.deepEqual(out.deal.typePairing.text, 'Manrope');
   // Isolasi: hanya tipografi yang berubah — kanvas tetap jejak hangat
   // (brief menyukai hangat), ritme tetap LY-S3 penuh.
   assert.equal(tokensOf(out.deal).canvas, '#E9E9E7');
   assert.equal(out.deal.layout.spacing.sectionPaddingPx, 160);
 });
 
-test('tipografi: Kalimas + Kopi tetap Manrope (starbucks terpilih mengalahkan corpus Geist)', () => {
+test('tipografi: Kalimas + Kopi tetap Manrope (Geist dieksklusi binary sejak Fase 30)', () => {
   for (const [brief, manrope, geist] of [[kalimasBrief, 3, 2], [kopiBrief, 5, 2]]) {
     const { out } = derive(brief);
     const type = entryOf(out.derivation, 'type');
@@ -286,7 +287,7 @@ test('tipografi: Kalimas + Kopi tetap Manrope (starbucks terpilih mengalahkan co
     assert.equal(type.choice.tieBreak, 'candidate-order', 'seri Manrope vs Nunito tetap diputus urutan kandidat');
     assert.equal(candOf(out.derivation, 'type', 'type-manrope').total, manrope);
     assert.equal(candOf(out.derivation, 'type', 'type-nunito-sans').total, manrope);
-    assert.equal(candOf(out.derivation, 'type', 'type-geist').total, geist, 'Geist (corpus 2, refSupport 0) kalah dari Manrope yang dibawa starbucks');
+    assert.equal(candOf(out.derivation, 'type', 'type-geist').total, null, 'Geist dieksklusi binary overused-font (Fase 30), tidak di-skor');
     assert.deepEqual(out.deal.typePairing.display, 'Manrope');
   }
 });
@@ -334,10 +335,13 @@ test('jarak: tiap variasi menggerakkan sumbu jarak vs baseline Kalimas', () => {
   const { out: cool } = derive(coolKopi);
   assert.equal(axisStatus(cool.deal, 'palette.canvas'), 'different');
   assert.equal(axisStatus(cool.deal, 'layout.spacing'), 'same', 'kanvas saja yang berubah pada klon sejuk (vs Kopi: ritme sama)');
-  // Geist -> type.display + type.text beda (2 poin jarak).
+  // Fase 30: Geist dieksklusi binary -> brief pembayaran kini Manrope,
+  // sama dengan Kalimas. Sumbu tipografi TIDAK lagi bervariasi antar
+  // brief (Manrope vs Nunito seri selalu diputus urutan kandidat) —
+  // variasi tipe mati sampai kandidat bersih baru masuk pool.
   const { out: pay } = derive(payBrief, 'service', 'jasa pembayaran');
-  assert.equal(axisStatus(pay.deal, 'type.display'), 'different');
-  assert.equal(axisStatus(pay.deal, 'type.text'), 'different');
+  assert.equal(axisStatus(pay.deal, 'type.display'), 'same');
+  assert.equal(axisStatus(pay.deal, 'type.text'), 'same');
   assert.equal(axisStatus(pay.deal, 'palette.canvas'), 'same', 'tipografi saja yang berubah pada brief pembayaran (vs Kalimas: kanvas sama)');
 });
 

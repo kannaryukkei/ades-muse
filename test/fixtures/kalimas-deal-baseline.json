@@ -613,8 +613,8 @@
       "notes": [
         "Inter disebut sebagai substitute oleh: airbnb, starbucks, apple",
         "Manrope disebut sebagai substitute oleh: starbucks (starbucks: \"substitutes Inter, Manrope, or Nunito Sans\")",
-        "Geist disebut sebagai substitute oleh: 1win, mintlify, monday, opencode.ai, replicate, resend, retool, squareup, supabase, v0, vercel (1win: \"Substitute: Manrope or Geist if Inter unavailable\"; vercel/v0 memakai Geist sebagai keluarga utama) — corpusSupport 2 (11 brand) vs 1 Manrope/Nunito (4 brand); Geist menang bila referensi terpilih tidak membawa starbucks",
-        "Inter FAIL binary overused-font (probed 13 Des 2026), Manrope PASS — keluarga diganti, render tidak berubah (tanpa file webfont)",
+        "Geist disebut sebagai substitute oleh: 1win, mintlify, monday, opencode.ai, replicate, resend, retool, squareup, supabase, v0, vercel (1win: \"Substitute: Manrope or Geist if Inter unavailable\"; vercel/v0 memakai Geist sebagai keluarga utama) — corpusSupport 2 (11 brand) vs 1 Manrope/Nunito (4 brand); Geist DIEKSKLUSI binary overused-font (Fase 30) walau corpus-nya terbesar",
+        "Inter FAIL binary overused-font (probed 13 Des 2026) dan Geist FAIL (probed 14 Des 2026, judge Lensa Timur); Manrope + Nunito Sans PASS — keluarga terpilih adalah anggota pool substitute yang lolos binary",
         "displayWeight 700 (airbnb \"Display 28px/700\") di-cap 500 oleh unslop U3; h2Weight = displayWeight - 100 = 400 (langkah bobot dipertahankan)",
         "briefFit 0 untuk semua kandidat keluarga font (tidak ada brief yang menyebut tipografi) — pemenang diputus refSupport + corpusSupport + urutan kandidat"
       ],
@@ -679,13 +679,9 @@
             "vercel"
           ],
           "corpusCount": 11,
-          "scores": {
-            "briefFit": 0,
-            "refSupport": 0,
-            "corpusSupport": 2,
-            "gateMargin": 0
-          },
-          "total": 2
+          "scores": null,
+          "total": null,
+          "excluded": "binary overused-font (probed 14 Des 2026 di judge Lensa Timur: \"Primary font: geist\" FAIL; Manrope + Nunito Sans PASS) — kandidat DIKELUARKAN, bukan di-skor"
         }
       ],
       "choice": {

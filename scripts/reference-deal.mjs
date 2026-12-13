@@ -2102,6 +2102,15 @@ export function deriveDeal({ selected, principles, brief, brandsData, benchmarks
   // (Manrope yang tidak disebut di tier mana pun BUKAN throw lagi:
   // kandidat lain (Nunito Sans) masih bisa menang lewat skor. Yang
   // melempar adalah: TIDAK ADA kandidat sama sekali — lihat di bawah.)
+  // Fase 30 (judge Lensa Timur): GEIST juga ditandai binary
+  // 'overused-font' (probed 14 Des 2026: "Primary font: geist" FAIL di
+  // build nyata; Manrope + Nunito Sans PASS). Kandidat Geist Fase 28
+  // tidak pernah di-probe terhadap binary sebelum masuk pool — cacat
+  // mesin: board Lensa Timur disetujui operator dengan Geist, lalu
+  // judge menolaknya di stage impeccable-binary. Geist kini DIEKSKLUSI
+  // seperti Inter. Probe yang sama: Instrument Sans, Plus Jakarta
+  // Sans, Space Grotesk juga FAIL overused-font (belum jadi kandidat);
+  // DM Sans/Figtree/Outfit/Public Sans/Sora/Work Sans bersih.
   // Fase 27 Bagian 1 — PILIHAN keluarga font (bukan lagi "Inter konsensus
   // lalu diganti Manrope" yang tak terlihat): kandidat = keluarga yang
   // disebut sebagai substitute oleh >= 1 referensi (tier mana pun).
@@ -2146,6 +2155,9 @@ export function deriveDeal({ selected, principles, brief, brandsData, benchmarks
     .map((c) => {
       if (c.family === 'Inter') {
         return { ...c, scores: null, total: null, excluded: 'binary overused-font (probed 13 Des 2026: "Primary font: inter" FAIL; Manrope PASS) — kandidat DIKELUARKAN, bukan di-skor' };
+      }
+      if (c.family === 'Geist') {
+        return { ...c, scores: null, total: null, excluded: 'binary overused-font (probed 14 Des 2026 di judge Lensa Timur: "Primary font: geist" FAIL; Manrope + Nunito Sans PASS) — kandidat DIKELUARKAN, bukan di-skor' };
       }
       const scores = {
         briefFit: 0,
@@ -2201,7 +2213,7 @@ export function deriveDeal({ selected, principles, brief, brandsData, benchmarks
     value: `${typeFamily} (satu keluarga); H1 ${typeSystem.scale.h1} / ${displayWeight}; H2 ${typeSystem.scale.h2} / ${h2Weight} — ukuran sama, beda bobot + warna`,
     rule: 'TY-1/2/3: satu keluarga (substitute konsensus referensi — Inter >= 2 brand, dipakai Manrope karena Inter ditandai overused-font oleh binary); hierarki dari bobot + warna pada ukuran yang sama (starbucks); H1 modest (airbnb); bobot heading di-cap 500 oleh gate unslop U3',
     principles: cite([...weightColor, ...modest]),
-    notes: [`Inter disebut sebagai substitute oleh: ${interBrands.join(', ')}`, `Manrope disebut sebagai substitute oleh: ${manropeBrands.join(', ')} (starbucks: "substitutes Inter, Manrope, or Nunito Sans")`, `Geist disebut sebagai substitute oleh: ${geistBrands.join(', ')} (1win: "Substitute: Manrope or Geist if Inter unavailable"; vercel/v0 memakai Geist sebagai keluarga utama) — corpusSupport 2 (11 brand) vs 1 Manrope/Nunito (4 brand); Geist menang bila referensi terpilih tidak membawa starbucks`, 'Inter FAIL binary overused-font (probed 13 Des 2026), Manrope PASS — keluarga diganti, render tidak berubah (tanpa file webfont)', 'displayWeight 700 (airbnb "Display 28px/700") di-cap 500 oleh unslop U3; h2Weight = displayWeight - 100 = 400 (langkah bobot dipertahankan)', ...(typePool ? ['POOL direction-axes.json: satu atau lebih bukti tipografi (konsensus Inter / Manrope / hierarki bobot+warna) dari nilai pool tip-substitute-inter / tip-substitute-manrope / tip-h1-modest — referensi terpilih maupun korpus tidak membawanya'] : []), 'briefFit 0 untuk semua kandidat keluarga font (tidak ada brief yang menyebut tipografi) — pemenang diputus refSupport + corpusSupport + urutan kandidat'],
+    notes: [`Inter disebut sebagai substitute oleh: ${interBrands.join(', ')}`, `Manrope disebut sebagai substitute oleh: ${manropeBrands.join(', ')} (starbucks: "substitutes Inter, Manrope, or Nunito Sans")`, `Geist disebut sebagai substitute oleh: ${geistBrands.join(', ')} (1win: "Substitute: Manrope or Geist if Inter unavailable"; vercel/v0 memakai Geist sebagai keluarga utama) — corpusSupport 2 (11 brand) vs 1 Manrope/Nunito (4 brand); Geist DIEKSKLUSI binary overused-font (Fase 30) walau corpus-nya terbesar`, 'Inter FAIL binary overused-font (probed 13 Des 2026) dan Geist FAIL (probed 14 Des 2026, judge Lensa Timur); Manrope + Nunito Sans PASS — keluarga terpilih adalah anggota pool substitute yang lolos binary', 'displayWeight 700 (airbnb "Display 28px/700") di-cap 500 oleh unslop U3; h2Weight = displayWeight - 100 = 400 (langkah bobot dipertahankan)', ...(typePool ? ['POOL direction-axes.json: satu atau lebih bukti tipografi (konsensus Inter / Manrope / hierarki bobot+warna) dari nilai pool tip-substitute-inter / tip-substitute-manrope / tip-h1-modest — referensi terpilih maupun korpus tidak membawanya'] : []), 'briefFit 0 untuk semua kandidat keluarga font (tidak ada brief yang menyebut tipografi) — pemenang diputus refSupport + corpusSupport + urutan kandidat'],
     candidates: typeCandidates,
     choice: { winner: typeChoice.winner.id, tieBreak: typeChoice.tieBreak, weights: { ...CHOICE_WEIGHTS } },
   });

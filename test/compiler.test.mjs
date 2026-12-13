@@ -1347,7 +1347,7 @@ test('layout deal: rebuild v16 tanpa layout via STRANGLER byte-identik HEAD; reb
   assert.equal(sha256(viaDispatch.html), '0ed4a1d33933b8f7243cfae416994de0a84607f0100631665ef7ebb82387d6f3', 'rebuild v16 tanpa layout harus byte-identik HEAD (hash 0ed4a1d3...)');
   assert.equal(viaDispatch.html.length, 70112, 'rebuild v16 harus 70.112 byte');
   // Kalimas membawa layout deal LY-S3: rebuild lolos JALUR DEAL dengan
-  // hash Fase 24 (0b287fed..., 86.311 byte, dengan CLI_OPTS) — berubah
+  // hash Fase 24 (0b287fed..., 86.678 byte, dengan CLI_OPTS) — berubah
   // dari ad7f73f1... karena residu C-17 (motion.heroIntro.selector
   // masih menyebut .hero-time yang sudah dihapus renderer — selector
   // dibersihkan di kontrak); dari 777178f9... karena koreksi C-12
@@ -1358,8 +1358,8 @@ test('layout deal: rebuild v16 tanpa layout via STRANGLER byte-identik HEAD; reb
   // nth-of-type, tanpa gapCss, tanpa fallback signal, tanpa auto-fit
   // legacy di .cards, tanpa label asal contoh di komentar CSS).
   const kalimas = compileContract(kalimasContract, kalimasContent, CLI_OPTS);
-  assert.equal(sha256(kalimas.html), '0b287fedcebec6634add22868f48326603892c730e21882a93ceb8e707b67089', 'rebuild Kalimas dengan layout deal harus sama dengan hash Fase 24 (C-17 dibersihkan + koreksi C-12)');
-  assert.equal(kalimas.html.length, 86311, 'rebuild Kalimas harus 86.311 byte');
+  assert.equal(sha256(kalimas.html), '2b4b846fcfc95afdb02ecc527790acf92cf1fbb9c25c0ae2c447edaf9b46ce3c', 'rebuild Kalimas dengan layout deal harus sama dengan hash Fase 31 (2b4b846f...: tombol .btn/.cta/.ghost max-width:100% + label wrap, qa-site overflow 320px)');
+  assert.equal(kalimas.html.length, 87234, 'rebuild Kalimas harus 87.234 byte');
   // Kalimas TIDAK boleh jatuh ke legacy: jalur deal memantulkan layout
   // (wrap 1280px), legacy memakai wrap scaffold 1240px.
   assert.match(kalimas.html, /\.wrap\{max-width:1280px\}/, 'Kalimas jalur deal: wrap harus 1280px dari deal');
@@ -1377,6 +1377,22 @@ test('form booking: teks di dalam field putih selalu gelap — tidak mewarisi wa
   for (const [nama, kontrak] of [['dengan layout (fixture)', kalimasWithLayout()], ['dengan layout (live di disk)', kalimasContract]]) {
     const { html } = compileContract(kontrak, kalimasContent, CLI_OPTS);
     assert.match(html, /form\.booking\{background:var\(--c-field\);color:var\(--c-on-field\);/, `${nama}: form.booking harus menetapkan color:var(--c-on-field)`);
+  }
+});
+
+test('tombol: label panjang tidak melebarkan halaman di viewport sempit (qa-site CRITICAL overflow 320px, Fase 31)', () => {
+  // .btn/.cta/.ghost dulu white-space:nowrap tanpa max-width — label
+  // uppercase panjang ("CEK STOK LEWAT WHATSAPP", Lensa Timur setelah
+  // delta Geist->Manrope) membuat tombol 320px di viewport 320px dan
+  // halaman overflow (qa-site CRITICAL). Tambalan lama hanya menutup
+  // .faq-cta. Aturan dasar kini: tombol dibatasi kontainer dan label
+  // boleh wrap; tampilan satu baris tidak berubah bila label muat.
+  const { html } = compileContract(kalimasContract, kalimasContent, CLI_OPTS);
+  for (const sel of ['btn', 'cta', 'ghost']) {
+    const rule = html.match(new RegExp(`^\\.${sel}\\{[^}]*\\}`, 'm'))?.[0] ?? '';
+    assert.match(rule, /max-width:100%/, `.${sel} harus dibatasi kontainer (max-width:100%)`);
+    assert.match(rule, /white-space:normal/, `.${sel} label harus boleh wrap (white-space:normal)`);
+    assert.doesNotMatch(rule, /white-space:nowrap/, `.${sel} tidak boleh nowrap lagi`);
   }
 });
 

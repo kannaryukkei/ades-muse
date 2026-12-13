@@ -1,0 +1,14 @@
+{
+  "tool": "qa-trade-dress.mjs",
+  "stage": "trade-dress",
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/proof-camera-rederive-check/site",
+  "status": "NOT_APPLICABLE",
+  "reason": "tidak ada referensi yang dideklarasikan untuk run ini (tidak ada qa/reference-sources.json dan tidak ada referenceSource di qa/fidelity-config.json) — guard tidak berlaku, bukan lolos diam-diam",
+  "violations": [],
+  "warnings": [],
+  "sourcesChecked": [],
+  "limits": [
+    "checker hanya melihat direktori run + wiring repo; tidak melihat riwayat shell operator atau konfigurasi agen di luar repo"
+  ],
+  "generatedAt": "2026-12-13T19:10:26.356Z"
+}

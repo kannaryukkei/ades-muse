@@ -1,0 +1,271 @@
+{
+  "tool": "qa-unslop.mjs",
+  "stage": "D4-unslop",
+  "source": {
+    "repo": "codybarr/unslop",
+    "commit": "4f0e8f8",
+    "license": "MIT"
+  },
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/proof-camera-rederive-check/site",
+  "mode": "no slop",
+  "note": "Unslop has no detector and no automatic score. This is a checklist runner: deterministic sub-checks are measured, judgement calls are MANUAL items for the agent. MANUAL never fails the gate.",
+  "counts": {
+    "pass": 16,
+    "warn": 2,
+    "manual": 9
+  },
+  "passes": [
+    {
+      "id": "U1",
+      "name": "grid & spacing",
+      "counts": {
+        "pass": 1,
+        "warn": 1,
+        "manual": 1
+      },
+      "items": [
+        {
+          "id": "U1-grid",
+          "name": "Spacing on the 4px grid",
+          "status": "pass",
+          "detail": "semua nilai spacing kelipatan 4px"
+        },
+        {
+          "id": "U1-scale",
+          "name": "Space tokens on the 4/8/16/32/48/64 scale",
+          "status": "warn",
+          "detail": "2 nilai di luar skala token: .wrap padding:20px (baris 106); .wrap padding:20px (baris 106)"
+        },
+        {
+          "id": "U1-judgement",
+          "name": "Grid judgement (agent)",
+          "status": "manual",
+          "detail": "agen: apakah ritme jarak terasa konsisten di render, atau ada jarak \"aneh\" yang lolos angka?"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "name": "color",
+      "counts": {
+        "pass": 3,
+        "manual": 1
+      },
+      "items": [
+        {
+          "id": "U2-accent",
+          "name": "One accent color",
+          "status": "pass",
+          "detail": "aksen #2C6196, 4 penempatan (maks 6)"
+        },
+        {
+          "id": "U2-gradient-text",
+          "name": "No gradient on text",
+          "status": "pass",
+          "detail": "tidak ada gradien pada teks"
+        },
+        {
+          "id": "U2-contrast",
+          "name": "Accent >= 4.5:1 on its background",
+          "status": "manual",
+          "detail": "agen: ukur kontras aksen terhadap background tempat ia dipakai (target >= 4.5:1) — tidak bisa diputuskan dari CSS statis"
+        },
+        {
+          "id": "U2-light",
+          "name": "One light element per screen",
+          "status": "pass",
+          "detail": "aksen menutupi 4.8% viewport pertama (R23r render, dalam cap 8%) — di-wire dari qa/hallmark.json"
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "name": "typography",
+      "counts": {
+        "pass": 3,
+        "manual": 1
+      },
+      "items": [
+        {
+          "id": "U3-weight",
+          "name": "Heading weight 400–500 (never 700–900)",
+          "status": "pass",
+          "detail": "semua bobot heading 400–500"
+        },
+        {
+          "id": "U3-tracking",
+          "name": "Tracking: 0 <16px, -0.02em >=40px, -0.03em >=56px",
+          "status": "pass",
+          "detail": "tracking mengikuti aturan ukuran"
+        },
+        {
+          "id": "U3-hero-size",
+          "name": "Hero 56–72 desktop / 36–44 mobile",
+          "status": "pass",
+          "detail": "hero clamp(2.5rem,8vw,3.5rem), clamp(34px, 5.5vw, 54px), clamp(34px, 5.5vw, 54px) (mobile)"
+        },
+        {
+          "id": "U3-scale",
+          "name": "Type scale 1.25 or 1.333",
+          "status": "manual",
+          "detail": "agen: hitung rasio skala tipe dari ukuran heading/body yang ter-render"
+        }
+      ]
+    },
+    {
+      "id": "U4",
+      "name": "radii & shadows",
+      "counts": {
+        "pass": 2,
+        "manual": 1
+      },
+      "items": [
+        {
+          "id": "U4-radius",
+          "name": "Nested radii: control 8–10, card 12–16, panel 14–20",
+          "status": "pass",
+          "detail": "radius kontrol/kartu/panel dalam rentang"
+        },
+        {
+          "id": "U4-nesting",
+          "name": "Inner radius = outer - padding (min 4px)",
+          "status": "manual",
+          "detail": "agen: untuk kartu bersarang, periksa inner = outer - padding (min 4px) di render — tidak bisa diputuskan dari CSS statis"
+        },
+        {
+          "id": "U4-shadow",
+          "name": "Shadow: one offset + blur",
+          "status": "pass",
+          "detail": "semua shadow satu lapis"
+        }
+      ]
+    },
+    {
+      "id": "U5",
+      "name": "motion",
+      "counts": {
+        "pass": 3,
+        "manual": 2
+      },
+      "items": [
+        {
+          "id": "U5-easing",
+          "name": "One easing: cubic-bezier(0.22, 1, 0.36, 1)",
+          "status": "pass",
+          "detail": "satu easing (cubic-bezier(0.22, 1, 0.36, 1)) di seluruh CSS"
+        },
+        {
+          "id": "U5-hover-dur",
+          "name": "Hover 120–180ms",
+          "status": "pass",
+          "detail": "durasi hover dalam 120–180ms"
+        },
+        {
+          "id": "U5-entrance",
+          "name": "Max 1 entrance on load",
+          "status": "pass",
+          "detail": "maks 1 entrance saat load"
+        },
+        {
+          "id": "U5-purpose",
+          "name": "Every motion has a purpose",
+          "status": "manual",
+          "detail": "agen: untuk tiap animasi, sebutkan tujuannya dalam satu kalimat — animasi tanpa tujuan dihapus"
+        },
+        {
+          "id": "U5-stagger",
+          "name": "Stagger 40–60ms, max 6 items",
+          "status": "manual",
+          "detail": "agen: periksa stagger di render (40–60ms, maks 6 item) — tidak terbaca dari CSS statis"
+        }
+      ]
+    },
+    {
+      "id": "U6",
+      "name": "layout",
+      "counts": {
+        "pass": 2,
+        "warn": 1,
+        "manual": 1
+      },
+      "items": [
+        {
+          "id": "U6-hero-actions",
+          "name": "Max 1 primary + 1 secondary action in hero",
+          "status": "pass",
+          "detail": "2 aksi di hero"
+        },
+        {
+          "id": "U6-titled-image",
+          "name": "Max 1 image with a title per screen",
+          "status": "warn",
+          "detail": "9 gambar berjudul di halaman"
+        },
+        {
+          "id": "U6-real-text",
+          "name": "Real text, no lorem",
+          "status": "pass",
+          "detail": "tidak ada lorem ipsum"
+        },
+        {
+          "id": "U6-one-idea",
+          "name": "One idea per screen",
+          "status": "manual",
+          "detail": "agen: tiap layar menyampaikan satu ide, atau ada layar yang mencoba menyampaikan dua hal sekaligus?"
+        }
+      ]
+    },
+    {
+      "id": "U7",
+      "name": "depth",
+      "counts": {
+        "pass": 1
+      },
+      "items": [
+        {
+          "id": "U7-depth",
+          "name": "Max 3 layers of depth",
+          "status": "pass",
+          "detail": "3 lapisan: konten dasar / header fixed/sticky / dialog/lightbox/modal"
+        }
+      ]
+    },
+    {
+      "id": "U8",
+      "name": "direction",
+      "counts": {
+        "manual": 1,
+        "pass": 1
+      },
+      "items": [
+        {
+          "id": "U8-template",
+          "name": "Template test: change the product name — the screen still fits",
+          "status": "manual",
+          "detail": "TIDAK TERCATAT: tulis hasil template test di qa/unslop-signoff.json { templateTest: { done: true, verdict: \"pass\"|\"fail\", note } } — ganti nama produk/klien di kepala; bila layar tetap cocok tanpa terasa salah, direction gagal"
+        },
+        {
+          "id": "U8-direction",
+          "name": "Direction in 5 lines, not a picture of the idea",
+          "status": "pass",
+          "detail": "direction 5 baris tercatat: \"Toko kamera fiktif Surabaya: kamera berg\" / \"H1 dua baris janji yang bisa dicek: 'Kam\" / \"Halaman terang netral sejuk #E9E9E9, sat\" / \"Hero editorial-asymmetric foto etalase i\" / \"Satu momen gerak: hero load-in GSAP 550m\""
+        }
+      ]
+    },
+    {
+      "id": "U9",
+      "name": "process",
+      "counts": {
+        "manual": 1
+      },
+      "items": [
+        {
+          "id": "U9-process",
+          "name": "2+ directions, user picks one, refine, polish",
+          "status": "manual",
+          "detail": "TIDAK TERCATAT: tulis proses arah di qa/unslop-signoff.json { process: { directionsConsidered: >=2, pickedBy: \"user\"|\"operator\", note } } — bila hanya satu arah yang langsung dipoles, catat sebagai proses yang dilewati"
+        }
+      ]
+    }
+  ]
+}

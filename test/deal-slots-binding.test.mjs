@@ -159,8 +159,10 @@ test('build dengan slot Kalimas: CSS memuat nilai slot yang benar', () => {
   assert.ok(css.includes('border-bottom-width:1px'), 'divider hairline');
   assert.ok(css.includes('hr.divider,.services hr.divider,.hours hr.divider{border-top-width:1px}'), 'hr divider hairline');
   assert.ok(css.includes('.cards{gap:var(--slot-card-gap)}'), 'card gap densitas');
-  // Hover color-only: lift dihapus, transisi jadi warna, umpan balik warna brightness.
-  assert.ok(css.includes('.btn,.cta,.ghost,button.submit{transition:background-color .25s ease,color .25s ease,border-color .25s ease,filter .25s ease}'), 'transisi tombol jadi warna-only');
+  // Hover color-only: lift dihapus, transisi DIMATIKAN (Fase 30: transisi
+  // properti warna melanggar M05 motion canon — terbukti judge Lensa
+  // Timur), umpan balik warna brightness seketika.
+  assert.ok(css.includes('.btn,.cta,.ghost,button.submit{transition:none}'), 'transisi tombol mati (M05)');
   assert.ok(css.includes('button.submit:hover{transform:none;filter:brightness(.92)}'), 'hover submit tanpa lift + brightness');
   assert.ok(css.includes('.svc:hover{transform:none}'), 'hover svc tanpa geser');
   assert.ok(css.includes('.figures figure:hover img{transform:none}'), 'hover figure tanpa scale');
@@ -170,8 +172,8 @@ test('build dengan slot Kalimas: CSS memuat nilai slot yang benar', () => {
   assert.ok(css.includes('.showcase-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}'), 'grid lain tetap gutter layout 24px');
   assert.ok(css.includes('.cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}'), 'aturan .cards layout tetap ada — slot menang karena di-emit setelahnya');
   // Hash build berslot (dicatat di sini; bila berubah tanpa perubahan slot, itu regresi).
-  assert.equal(sha256(html), 'e097d1737e0a1411dcf0825ba4b396ca090ac17e0f4a668cf737cbb41077cb5d', 'build Kalimas + slot baseline harus hash e097d173... (86.311 -> 87.598 byte)');
-  assert.equal(html.length, 87598, 'build Kalimas + slot harus 87.598 byte');
+  assert.equal(sha256(html), 'fdb4556a89e719bb25ddba39e096c0fe3d50017426350fd573199679ad1c69a7', 'build Kalimas + slot baseline harus hash fdb4556a... Fase 31 (+tombol max-width:100% label wrap, qa-site overflow 320px)');
+  assert.equal(html.length, 88443, 'build Kalimas + slot harus 88.443 byte');
 });
 
 test('variasi per brief: card radius 12 vs 16 dan tombol pill vs 8px menghasilkan CSS berbeda', () => {
@@ -198,8 +200,8 @@ test('tanpa slot: rebuild v16 + Kalimas byte-identik dengan SEBELUM perubahan', 
   assert.equal(v16.html.length, 70112, 'rebuild v16 harus 70.112 byte');
   assert.ok(!cssOf(v16.html).includes('Deal slots Fase 28'), 'v16 tidak boleh meng-emit CSS slot');
   const kalimas = compileContract(kalimasContract, kalimasContent, CLI_OPTS);
-  assert.equal(sha256(kalimas.html), '0b287fedcebec6634add22868f48326603892c730e21882a93ceb8e707b67089', 'rebuild Kalimas tanpa slot harus sama dengan hash Fase 24');
-  assert.equal(kalimas.html.length, 86311, 'rebuild Kalimas harus 86.311 byte');
+  assert.equal(sha256(kalimas.html), '2b4b846fcfc95afdb02ecc527790acf92cf1fbb9c25c0ae2c447edaf9b46ce3c', 'rebuild Kalimas tanpa slot harus sama dengan hash Fase 31');
+  assert.equal(kalimas.html.length, 87234, 'rebuild Kalimas harus 87.234 byte');
   assert.ok(!cssOf(kalimas.html).includes('--slot-'), 'Kalimas tanpa slot tidak boleh meng-emit var --slot-*');
 });
 
@@ -268,7 +270,7 @@ test('apply-direction: slot direction dicatat utuh di directionApplied.deal + ch
   assert.equal(res.ok, true, `merge berslot harus lolos validator, failures: ${JSON.stringify(res.failures)}`);
   const { html } = compileContract(out, kalimasContent, CLI_OPTS);
   assert.ok(cssOf(html).includes('--slot-card-radius:12px'), 'kontrak hasil apply-direction membangun dengan CSS slot');
-  assert.equal(sha256(html), 'e097d1737e0a1411dcf0825ba4b396ca090ac17e0f4a668cf737cbb41077cb5d', 'merge via apply-direction harus sama dengan build slot langsung');
+  assert.equal(sha256(html), 'fdb4556a89e719bb25ddba39e096c0fe3d50017426350fd573199679ad1c69a7', 'merge via apply-direction harus sama dengan build slot langsung');
 });
 
 test('apply-direction: tanpa slot (deal v1/katalog) tidak ada yang berubah di jalur slot', () => {
@@ -289,7 +291,7 @@ test('apply-direction: tanpa slot (deal v1/katalog) tidak ada yang berubah di ja
   assert.equal('motion' in out.directionApplied.deal, false);
   assert.equal('density' in out.directionApplied.deal, false);
   const { html } = compileContract(out, kalimasContent, CLI_OPTS);
-  assert.equal(sha256(html), '0b287fedcebec6634add22868f48326603892c730e21882a93ceb8e707b67089', 'merge tanpa slot harus byte-identik Kalimas pra-perubahan');
+  assert.equal(sha256(html), '2b4b846fcfc95afdb02ecc527790acf92cf1fbb9c25c0ae2c447edaf9b46ce3c', 'merge tanpa slot harus byte-identik Kalimas Fase 31');
 });
 
 test('apply-direction: slot tidak valid gagal fail-closed dan kontrak input tidak berubah', () => {

@@ -646,6 +646,52 @@ main section:is(${isSel}) .timetable .closed .time{color:var(--c-on-dark)}
 main section:is(${isSel}) .hours hr.divider{border-top-color:var(--paper-25)}
 main section:is(${isSel}) .cta-band .tagline{color:var(--c-on-dark)}
 `;
+  // Fase 30 (judge Lensa Timur ronde 1): tiga celah binding layout deal.
+  // (1) Hero editorial-asymmetric band light: scaffold editorial-ledger
+  // memaksa .hero gelap tanpa syarat, jadi komposisi deal hero-light
+  // tidak pernah terwujud (H1 signal di atas ground gelap 2,7:1) dan
+  // padding section deal (120px) mendorong hero 33px melewati fold
+  // 1440x900 (T01). Framing editorial adalah bentuk fold-locked:
+  // min-height 100svh + konten terpusat, padding clearance header —
+  // gap deal berlaku untuk section konten, bukan geometri hero
+  // (preseden full-bleed-photo 100svh). Mobile tidak disentuh (hero
+  // 390x844 sudah tepat 844).
+  const heroBand = layoutSections(contract, layout).find((x) => x.id === 'hero')?.band;
+  const editorialHeroCss = contract.hero?.framing === 'editorial-asymmetric' && heroBand === 'light' ? `
+/* Layout deal: hero editorial band light (komposisi deal) + fold-locked */
+section.hero.hero-framing-editorial-asymmetric{background:var(--c-bg);color:var(--c-text)}
+section.hero.hero-framing-editorial-asymmetric .hero-sub,section.hero.hero-framing-editorial-asymmetric .hero-facts,section.hero.hero-framing-editorial-asymmetric .hero-facts b,section.hero.hero-framing-editorial-asymmetric .hero-facts strong{color:var(--c-text)}
+section.hero.hero-framing-editorial-asymmetric .hero-evidence{color:var(--c-muted)}
+section.hero.hero-framing-editorial-asymmetric .ghost{border-color:var(--c-text);color:var(--c-text)}
+@media (min-width:641px){
+section.hero.hero-framing-editorial-asymmetric{min-height:100svh;padding-top:72px;padding-bottom:32px;display:flex;align-items:center}
+section.hero.hero-framing-editorial-asymmetric .hero-editorial{width:100%}
+}
+` : '';
+  // (2) Ritme compact (sectionPaddingPx <= 128, tanpa tangga 160):
+  // katalog price-board dan galeri figures dirender padat multi-kolom
+  // di desktop — satu kolom price-board 10 produk = 1686px dan figures
+  // 2 kolom 8 foto = 1686px, keduanya melewati batas section 1320px
+  // (T02). Deal ritme penuh (160) tidak berubah.
+  const compactCss = spacing.sectionPaddingPx <= 128 ? `
+/* Layout deal ritme compact: katalog + galeri padat multi-kolom (desktop) */
+@media (min-width:1025px){
+.services .svc-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:start}
+.services .svc-groups hr.divider{display:none}
+.services .svc-groups .svc-price{font-size:clamp(20px,1.8vw,26px)}
+.figures{grid-template-columns:repeat(4,minmax(0,1fr))}
+.figures figure img{height:200px}
+}
+` : '';
+  // (3) Baris price-board di band gelap: .svc-desc memakai --c-muted
+  // (2,9:1 di atas ground gelap) — turunan on-dark yang sama seperti
+  // ledger-desc. Hanya di-emit bila kontrak punya section price-board.
+  const hasPriceBoard = (contract.sections ?? []).some((s) => s.layoutPattern === 'price-board');
+  const svcDarkCss = hasPriceBoard && darkIds.length > 0 ? `
+main section:is(${isSel}) .svc-name,main section:is(${isSel}) .svc-price{color:var(--c-on-dark)}
+main section:is(${isSel}) .svc-desc{color:var(--c-muted-on-dark)}
+main section:is(${isSel}) .svc{border-bottom-color:var(--c-muted-on-dark)}
+` : '';
   return `
 /* Layout deal (referensi): grid ${grid.columns} kolom / gutter ${grid.gutterPx}px / konten ${grid.contentMaxWidthPx}px; spacing ${spacing.scalePx.join('/')}px */
 :root{
@@ -664,7 +710,7 @@ ${scaleVars}
 .case-studies .cases{grid-template-columns:repeat(${grid.columns},minmax(0,1fr));gap:${grid.gutterPx}px}
 .case-studies .cases>*{grid-column:span 2}
 @media (max-width:640px){.cards{grid-template-columns:1fr}.cards>*{grid-column:auto}.showcase-grid{grid-template-columns:1fr}.showcase-grid>*{grid-column:auto}.refs{grid-template-columns:1fr}.refs>*{grid-column:auto}.case-studies .cases{grid-template-columns:1fr}.case-studies .cases>*{grid-column:auto}}
-${bands}`;
+${bands}${editorialHeroCss}${compactCss}${svcDarkCss}`;
 }
 
 // Fase 16 (M12): semua :hover di-gate ke perangkat ber-pointer halus —
@@ -711,8 +757,12 @@ function hoverGateCss() {
 // - hover color-only -> SEMUA hover berbasis transform dihapus
 //   (.btn/.cta/.ghost/button.submit lift, .svc geser, figure scale;
 //   .hero-demo-load keeps translateX(-50%) centering, hanya lift-nya
-//   yang hilang) dan transisi tombol diganti ke properti warna
-//   (background-color/color/border-color/filter). Pool tidak menyebut
+//   yang hilang) dan transisi tombol DIMATIKAN (transition:none):
+//   perubahan warna hover terjadi seketika. Transisi properti warna
+//   (background-color/color/border-color/filter) melanggar M05
+//   (motion canon: hanya transform/opacity yang boleh dianimasikan) —
+//   terbukti di judge Lensa Timur ronde 1 (Fase 30): slot Fase 28
+//   belum pernah melewati judge sebelum itu. Pool tidak menyebut
 //   warna hover spesifik — umpan balik warnanya adalah
 //   filter:brightness(.92), pergeseran warna generik tanpa token baru
 //   (pilihan rendering compiler, BUKAN derivasi pool — dicatat jujur).
@@ -756,7 +806,7 @@ function dealSlotsCss(contract, slots) {
     rules.push('hr.divider,.services hr.divider,.hours hr.divider{border-top-width:1px}');
   }
   if (m && m.hover === 'color-only') {
-    rules.push('.btn,.cta,.ghost,button.submit{transition:background-color .25s ease,color .25s ease,border-color .25s ease,filter .25s ease}');
+    rules.push('.btn,.cta,.ghost,button.submit{transition:none}');
     rules.push('@media (hover: hover) and (pointer: fine){.btn:hover,.cta:hover,.ghost:hover,button.submit:hover{transform:none;filter:brightness(.92)}.svc:hover{transform:none}.figures figure:hover img{transform:none}.hero-demo-load:hover{transform:translateX(-50%)}}');
   }
   if (d) {
@@ -811,10 +861,14 @@ function roundSpacingToGrid(css) {
 // (hhea/upm) / size-adjust. Satu angka fallback tidak bisa cocok untuk
 // semua bobot variable font (103.27 @400 → 108.79 @700); 400 dipilih
 // karena teks bodi adalah mayoritas kata di halaman.
+// Geist, metode sama, 14 Des 2026 (Fase 30, M14 judge Lensa Timur):
+// wght 400 size-adjust 101.42% / ascent 99.10% / descent 29.09%
+// (rumus terverifikasi ulang persis terhadap Manrope di atas).
 const FONT_FALLBACK_METRICS = {
   'Space Grotesk': { sizeAdjust: '105.15%', ascent: '93.58%', descent: '27.77%' },
   Inter: { sizeAdjust: '106.58%', ascent: '90.89%', descent: '22.63%' },
   Manrope: { sizeAdjust: '103.27%', ascent: '103.23%', descent: '29.05%' },
+  Geist: { sizeAdjust: '101.42%', ascent: '99.10%', descent: '29.09%' },
 };
 function fontFallbackCss(contract) {
   const fams = (contract.type?.families ?? []).filter((f) => FONT_FALLBACK_METRICS[f]);
@@ -1070,12 +1124,19 @@ header.site .cta{flex-shrink:0}
    price-board and hours buttons. This rule MUST precede .cta: the hero CTA
    carries both classes ("cta btn", for the v2.3 button kind), and .cta's
    orange background must win over .btn's ink one. */
-.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
-.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:10px;text-decoration:none;white-space:nowrap;${selective ? 'transition:transform .25s ease' : ''}}
+/* Fase 31: label tombol panjang (uppercase + letter-spacing) dengan
+   white-space:nowrap melebarkan halaman di viewport sempit — dulu
+   ditambal sempit di .faq-cta saja (435px di 390px), lalu hero CTA
+   Lensa Timur "CEK STOK LEWAT WHATSAPP" overflow 320px (qa-site
+   CRITICAL) setelah delta font Geist->Manrope. Perbaikan umum:
+   tombol tidak boleh melebihi kontainernya dan label boleh wrap —
+   tampilan satu baris tidak berubah bila label muat. */
+.btn{display:inline-flex;align-items:center;min-height:48px;background:var(--c-dark);color:var(--c-on-dark);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:10px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;transition:transform .25s ease}
+.cta{display:inline-flex;align-items:center;min-height:48px;background:var(--c-signal);color:var(--c-on-signal);font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 22px;border-radius:10px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;${selective ? 'transition:transform .25s ease' : ''}}
 /* Fase 15C (merge, emilkowalski M05): .cta HANYA menganimasikan transform —
    box-shadow dihapus dari transition DAN dari :hover (angkat cukup dari
    translateY; bayangan yang ikut beranimasi = motion yang tidak perlu). */
-.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 20px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .25s ease}
+.ghost{display:inline-flex;align-items:center;min-height:48px;border:2px solid var(--c-on-dark);color:var(--c-on-dark);font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;padding:12px 20px;border-radius:10px;text-decoration:none;max-width:100%;white-space:normal;text-align:center;transition:transform .25s ease}
 /* Fase 15C (merge, emilkowalski M07): umpan balik tekan — semua tombol
    mengecil 3% saat :active, bukan hanya saat hover. */
 .btn:active,.cta:active,.ghost:active{transform:scale(0.97)}
@@ -2373,7 +2434,14 @@ function galleryScript(contract) {
         children: "a.pswp-link",
         pswpModule: function () { return import("./vendor/photoswipe.esm.min.js"); },
         showHideAnimationType: reduced ? "none" : "zoom",
-        zoom: !reduced
+        zoom: !reduced,
+        // Fase 30 (WDG TOUCH-06/AP-14): alternatif tap/click/keyboard
+        // untuk gesture lightbox dideklarasikan eksplisit — klik
+        // membuka/menutup, panah + Esc menavigasi. Tanpa ini checker
+        // hanya melihat nama "swipe" tanpa alternatif yang terdeklarasi.
+        arrowKeys: true,
+        escKey: true,
+        clickToCloseNonZoomable: true
       });
       lightbox.init();
       window.__adesGallery.ready = true;
@@ -2862,12 +2930,22 @@ function renderPriceBoard(ctx, section) {
 ${items}
       </div>`;
   }).join('\n');
+  // Fase 30 (T10 judge Lensa Timur): tombol penutup price-board adalah
+  // aksi yang BERBEDA dari CTA utama (header + hero sudah memakai CTA
+  // utama 2x di layar pertama; pengulangan ketiga melanggar T10).
+  // Bila content pack mendeklarasikan faqCta (aksi WhatsApp), tombol
+  // katalog memakai aksi itu; tanpa deklarasi, perilaku lama bertahan.
+  const boardCta = content.faqCta?.url
+    ? `<a class="btn" href="${escapeAttr(content.faqCta.url)}"${content.faqCta.url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${escapeHtml(content.faqCta.label ?? 'Tanya lewat WhatsApp')}</a>`
+    : `<a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking')}</a>`;
   return `  <!-- ${section.name.toUpperCase()}: price board -->
   <section class="services" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
 ${sectionHead(ctx, section)}
+      <div class="svc-groups">
 ${groupsHtml || `      ${TODO(`service rows for "${section.name}"`)}`}
-      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking')}</a>
+      </div>
+      ${boardCta}
     </div>
   </section>`;
 }

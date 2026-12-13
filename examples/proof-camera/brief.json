@@ -1,0 +1,209 @@
+{
+ "assets": {
+  "logoAvailable": false,
+  "photos": 10,
+  "photosAvailable": true,
+  "photosNote": "10 foto berlisensi bebas (CC0, Unsplash/Pexels) sebagai ilustrasi — hero + produk kamera/lensa + galeri. BELUM diunduh; path + sumber dicatat di PHOTOS.md saat dilengkapi. Foto ILUSTRASI, bukan foto asli Lensa Timur."
+ },
+ "audience": "Fotografer dan videografer Surabaya — kreator konten, fotografer wedding, mahasiswa yang baru mulai motret, dan penghobi yang mau naik kelas gear",
+ "business": {
+  "address": "Jl. Manyar Kertoarjo No. 45, Surabaya (dekat Galaxy Mall)",
+  "city": "Surabaya",
+  "kind": "Toko kamera & perlengkapan fotografi",
+  "name": "Lensa Timur",
+  "shortName": "Lensa Timur"
+ },
+ "constraints": {
+  "budget": 1500000,
+  "deadline": "Akhir Desember 2026"
+ },
+ "contact": {
+  "email": null,
+  "instagram": "@lensatimur.sby",
+  "whatsapp": "+6281233337788"
+ },
+ "content": {
+  "addressNote": "Jl. Manyar Kertoarjo No. 45, Surabaya (dekat Galaxy Mall).",
+  "credits": "<p>Contoh — ilustrasi, bukan klien nyata. Lensa Timur adalah bisnis fiktif yang dibuat sebagai contoh untuk membuktikan pipeline ADES.</p><p>Semua foto di halaman ini berlisensi bebas dan dipakai sebagai ilustrasi — bukan foto Lensa Timur dan bukan foto staf yang disebutkan. Sumber tiap foto tercatat di PHOTOS.md.</p>",
+  "faq": [
+   {
+    "a": "Ya, semua kamera dan lensa baru bergaransi resmi distributor Indonesia.",
+    "q": "Apakah semua kamera bergaransi resmi?"
+   },
+   {
+    "a": "Bisa, gear lama dinilai di toko dan selisihnya dibayar.",
+    "q": "Apakah bisa tukar tambah?"
+   },
+   {
+    "a": "Bisa, cicilan kartu kredit dan paylater di toko.",
+    "q": "Apakah bisa kredit/cicilan?"
+   },
+   {
+    "a": "Stok berubah cepat — cek dulu lewat WhatsApp sebelum datang.",
+    "q": "Apakah stok di halaman selalu tersedia?"
+   }
+  ],
+  "footerIntro": "Lensa Timur — toko kamera & perlengkapan fotografi di Jl. Manyar Kertoarjo No. 45, Surabaya. Senin–Sabtu 10.00–21.00, Minggu 10.00–18.00. WhatsApp +62 812-3333-7788.",
+  "footerServices": [
+   "Kamera Mirrorless APS-C 24MP — Rp11.499.000",
+   "Kamera Mirrorless Full-Frame 33MP — Rp27.999.000",
+   "Lensa Prime 35mm f/1.8 — Rp3.899.000",
+   "Lensa Zoom 24-70mm f/2.8 — Rp18.499.000",
+   "Tripod Karbon Travel — Rp1.899.000"
+  ],
+  "galleryIntro": "Produk di etalase dan contoh hasil jepretan — foto ilustrasi berlisensi bebas, bukan dokumentasi Lensa Timur.",
+  "h1Lines": [
+   "Kamera bergaransi,",
+   "stok bisa dicek."
+  ],
+  "headlines": {
+   "Cerita": "Kenapa beli gear di sini.",
+   "Galeri": "Di dalam Lensa Timur.",
+   "Jam & Lokasi": "Mampir ke toko.",
+   "Katalog": "Katalog kami, harga di depan.",
+   "Pertanyaan Umum": "Yang sering ditanyakan."
+  },
+  "heroFacts": [
+   "<b>10 produk</b> unggulan, harga di depan",
+   "<b>Garansi resmi</b> distributor Indonesia",
+   "<b>Tukar tambah</b> gear lama di toko"
+  ],
+  "heroSub": "Kamera dan lensa bergaransi resmi Indonesia. Harga di depan, stok bisa dicek lewat WhatsApp sebelum datang ke Jl. Manyar Kertoarjo No. 45, Surabaya.",
+  "metaDescription": "Lensa Timur — toko kamera & perlengkapan fotografi di Surabaya. Kamera dan lensa bergaransi resmi, harga di depan, tukar tambah, konsultasi gratis. Buka setiap hari.",
+  "primaryCtaLabel": "Lihat katalog",
+  "rules": [
+   "<b>Semua foto di halaman ini ilustrasi</b> berlisensi bebas — bukan foto asli Lensa Timur dan bukan foto staf yang disebutkan.",
+   "<b>Tidak ada testimoni pelanggan</b> di halaman ini karena belum ada yang bisa ditampilkan.",
+   "<b>Harga di depan</b> — yang tertera di halaman adalah harga katalog; stok dicek lewat WhatsApp.",
+   "<b>Lensa Timur adalah bisnis contoh</b> — ilustrasi, bukan klien nyata."
+  ],
+  "secondaryCtaLabel": "Jam & lokasi"
+ },
+ "direction": {
+  "aestheticRisk": "Toko kamera mudah jatuh ke klise hitam-pekat ala iklan gear (gelap, neon, spek berteriak). Mitigasi: halaman terang netral sejuk, produk difoto bersih, harga dan garansi jadi bukti — bukan efek.",
+  "colorNotes": "Suka warna netral sejuk: abu, biru baja, hitam arang — halaman sejuk, pelayanan yang hangat; hindari krem, neon, dan warna mencolok",
+  "deriveFromReferences": true,
+  "feeling": "Bersih, presisi, dan padat informasi seperti etalase toko kamera modern — terang, netral sejuk, produk jadi pusat perhatian; pelayanan tetap hangat dan sabar buat pemula yang bingung pilih gear",
+  "hardestConstraint": "Tidak ada foto asli, testimoni, atau portofolio — semua foto ilustrasi berlisensi bebas dan harus diberi keterangan; stok berubah cepat jadi halaman tidak boleh mengklaim ketersediaan.",
+  "loadBearingIdea": "Gear bergaransi resmi dengan harga di depan dan stok yang bisa dicek — pembeli tahu persis apa yang dibayar sebelum datang.",
+  "mustNotDo": "Foto harus diberi keterangan ilustrasi bila bukan foto asli; jangan menulis testimoni pelanggan karena belum ada yang bisa ditampilkan; jangan marquee; jangan klaim stok atau harga yang tidak sesuai katalog",
+  "primaryAction": "Lihat katalog dan harga, cek stok lewat WhatsApp, lalu order atau datang ke toko",
+  "stanceAgainst": "Gear tanpa garansi jelas, harga disembunyikan sampai chat, stok diklaim ada padahal kosong.",
+  "stanceFor": "Garansi resmi, harga di depan, stok bisa dicek, konsultasi sebelum beli.",
+  "thesis": "Kamera dan lensa bergaransi resmi Indonesia, stok bisa dicek sebelum datang, konsultasi gratis sebelum beli, bisa tukar tambah",
+  "visitorJob": "Lihat katalog, bandingkan harga, cek stok lewat WhatsApp, lalu order atau datang ke toko."
+ },
+ "evidence": {
+  "portfolio": "Belum ada foto asli toko — foto produk dan galeri memakai foto berlisensi bebas sebagai ilustrasi",
+  "stats": "Berdiri sejak 2019, 4 staf, garansi resmi distributor Indonesia untuk semua kamera dan lensa baru",
+  "testimonials": []
+ },
+ "features": {
+  "booking": false,
+  "galleryNeeded": true,
+  "needsMap": true,
+  "pinVetoed": false,
+  "sections": [
+   "hero",
+   "katalog",
+   "galeri",
+   "cerita",
+   "faq",
+   "lokasi",
+   "footer"
+  ],
+  "wants3d": false,
+  "wantsMarquee": false,
+  "wantsPin": false
+ },
+ "hours": {
+  "closeHour": 21,
+  "closedDay": "Tidak ada — buka setiap hari",
+  "openDays": "Setiap hari",
+  "openHour": 10,
+  "rows": [
+   {
+    "day": "Senin–Sabtu",
+    "time": "10.00–21.00"
+   },
+   {
+    "day": "Minggu",
+    "time": "10.00–18.00"
+   }
+  ]
+ },
+ "promoNote": "Paket kreator pemula (kamera APS-C + lensa prime + tas) harga bundling di toko; tukar tambah gear lama dinilai di tempat",
+ "services": [
+  {
+   "desc": "Sensor APS-C 24MP, video 4K, cocok buat kreator dan fotografer pemula serius.",
+   "group": "Kamera",
+   "name": "Kamera Mirrorless APS-C 24MP",
+   "priceIdr": 11499000
+  },
+  {
+   "desc": "Sensor full-frame 33MP, IBIS, dua slot kartu — andalan wedding dan komersial.",
+   "group": "Kamera",
+   "name": "Kamera Mirrorless Full-Frame 33MP",
+   "priceIdr": 27999000
+  },
+  {
+   "desc": "Sensor 1 inci, lensa zoom terang, kamera saku buat travel dan street.",
+   "group": "Kamera",
+   "name": "Kamera Saku Premium 1 Inci",
+   "priceIdr": 14299000
+  },
+  {
+   "desc": "Prime terang buat portrait dan low-light, bokeh halus, bodi ringkas.",
+   "group": "Lensa",
+   "name": "Lensa Prime 35mm f/1.8",
+   "priceIdr": 3899000
+  },
+  {
+   "desc": "Zoom standar f/2.8 konstan, satu lensa buat hampir semua kebutuhan.",
+   "group": "Lensa",
+   "name": "Lensa Zoom 24-70mm f/2.8",
+   "priceIdr": 18499000
+  },
+  {
+   "desc": "Tele ringkas buat panggung, olahraga ringan, dan candid jarak jauh.",
+   "group": "Lensa",
+   "name": "Lensa Tele 70-200mm f/4",
+   "priceIdr": 16999000
+  },
+  {
+   "desc": "Karbon ringan 1,1 kg, tinggi maks 160 cm, masuk kabin pesawat.",
+   "group": "Aksesori",
+   "name": "Tripod Karbon Travel",
+   "priceIdr": 1899000
+  },
+  {
+   "desc": "Panel LED bicolor 60W, CRI tinggi, buat video dan live streaming.",
+   "group": "Aksesori",
+   "name": "Lighting LED Panel 60W",
+   "priceIdr": 2499000
+  },
+  {
+   "desc": "Kecepatan tulis tinggi buat burst RAW dan video 4K tanpa jeda.",
+   "group": "Aksesori",
+   "name": "Kartu Memori 128GB UHS-II",
+   "priceIdr": 649000
+  },
+  {
+   "desc": "Selempang anti-air, muat satu bodi dan dua lensa, akses cepat dari samping.",
+   "group": "Aksesori",
+   "name": "Tas Kamera Selempang",
+   "priceIdr": 899000
+  }
+ ],
+ "staff": [
+  {
+   "name": "Rendra",
+   "specialty": "Konsultasi kamera & lensa"
+  },
+  {
+   "name": "Sinta",
+   "specialty": "Lighting & aksesori video"
+  }
+ ],
+ "timezone": "Asia/Jakarta"
+}

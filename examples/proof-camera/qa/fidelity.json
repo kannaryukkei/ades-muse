@@ -1,0 +1,8 @@
+{
+  "tool": "qa-fidelity.mjs",
+  "stage": "fidelity",
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/proof-camera-rederive-check/site",
+  "generatedAt": "2026-12-13T19:10:26.449Z",
+  "status": "NOT_APPLICABLE",
+  "reason": "tidak ada qa/fidelity-config.json — run ini tidak memakai cek fidelity-vs-reference (ambang maupun pembanding tidak dikonfigurasi); tercatat eksplisit, bukan lolos diam-diam"
+}

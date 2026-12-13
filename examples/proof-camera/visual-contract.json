@@ -1,0 +1,3708 @@
+{
+  "schemaVersion": 2.7,
+  "siteKind": "landing",
+  "project": "Lensa Timur — toko kamera & perlengkapan fotografi, Surabaya (contoh fiktif, ADES v2.7)",
+  "brief": "Toko kamera & perlengkapan fotografi, Surabaya. Jl. Manyar Kertoarjo No. 45, Surabaya (dekat Galaxy Mall) Setiap hari –, Tidak ada — buka setiap hari tutup. Services: Kamera Mirrorless APS-C 24MP Rp11.499.000; Kamera Mirrorless Full-Frame 33MP Rp27.999.000; Kamera Saku Premium 1 Inci Rp14.299.000; Lensa Prime 35mm f/1.8 Rp3.899.000; Lensa Zoom 24-70mm f/2.8 Rp18.499.000; Lensa Tele 70-200mm f/4 Rp16.999.000; Tripod Karbon Travel Rp1.899.000; Lighting LED Panel 60W Rp2.499.000; Kartu Memori 128GB UHS-II Rp649.000; Tas Kamera Selempang Rp899.000.",
+  "thesis": "Kamera dan lensa bergaransi resmi Indonesia, stok bisa dicek sebelum datang, konsultasi gratis sebelum beli, bisa tukar tambah",
+  "feeling": "Bersih, presisi, dan padat informasi seperti etalase toko kamera modern — terang, netral sejuk, produk jadi pusat perhatian; pelayanan tetap hangat dan sabar buat pemula yang bingung pilih gear",
+  "visitorJob": "Lihat katalog, bandingkan harga, cek stok lewat WhatsApp, lalu order atau datang ke toko.",
+  "primaryAction": "Lihat katalog dan harga, cek stok lewat WhatsApp, lalu order atau datang ke toko",
+  "mustNotDo": "Foto harus diberi keterangan ilustrasi bila bukan foto asli; jangan menulis testimoni pelanggan karena belum ada yang bisa ditampilkan; jangan marquee; jangan klaim stok atau harga yang tidak sesuai katalog",
+  "hardestConstraint": "Tidak ada foto asli, testimoni, atau portofolio — semua foto ilustrasi berlisensi bebas dan harus diberi keterangan; stok berubah cepat jadi halaman tidak boleh mengklaim ketersediaan.",
+  "palette": {
+    "tokens": [
+      {
+        "name": "ground",
+        "hex": "#211812",
+        "role": "Brand field — warm near-black, tidak pernah hitam murni (apple/starbucks: never pure black); hero scrim, dark bands, footer. Nama ADES dari peran (sintesis, bukan dari referensi); nilai yang sama dipakai sebagai teks near-black di atas canvas (14,35:1)."
+      },
+      {
+        "name": "band",
+        "hex": "#33271F",
+        "role": "Secondary dark field — band gelap selang-seling (apple: color change IS the divider). Nama ADES dari peran (sintesis, bukan dari referensi)."
+      },
+      {
+        "name": "canvas",
+        "hex": "#E9E9E9",
+        "role": "Neutral off-white page floor (starbucks warm cream, digeser ke #E9E9E9 oleh batas binary cream-palette + jarak benchmark: tint R-B=0, delta >=20 dari semua canvas benchmark, probed Fase 28 — tanpa jejak hangat, sesuai brief yang menyukai netral/sejuk); kontras ground/canvas naik, tetap >= 4,5."
+      },
+      {
+        "name": "primary",
+        "hex": "#2C6196",
+        "role": "Satu aksen blue (hue 210) — hue dari apple primary #0066cc (dihitung, bukan disalin), disintesis S55/L38 per starbucks tier rule; putih di atasnya 6,45:1."
+      },
+      {
+        "name": "muted",
+        "hex": "#6E6153",
+        "role": "Secondary text on canvas only (4,94:1 di atas canvas); tidak pernah di atas ground."
+      },
+      {
+        "name": "field",
+        "hex": "#FFFFFF",
+        "role": "Light field — form dan field backgrounds; ground text on field. Nama ADES dari peran (sintesis, bukan dari referensi)."
+      }
+    ],
+    "contrast": [
+      {
+        "text": "ground #211812",
+        "background": "canvas #E9E9E9",
+        "backgroundAsRendered": "#E9E9E9 solid",
+        "ratio": 14.37,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "ground #211812",
+        "background": "field #FFFFFF",
+        "backgroundAsRendered": "#FFFFFF solid",
+        "ratio": 17.44,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "canvas #E9E9E9",
+        "background": "ground #211812",
+        "backgroundAsRendered": "#211812 solid",
+        "ratio": 14.37,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "canvas #E9E9E9",
+        "background": "band #33271F",
+        "backgroundAsRendered": "#33271F solid",
+        "ratio": 11.92,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "canvas #E9E9E9",
+        "background": "primary #2C6196",
+        "backgroundAsRendered": "#2C6196 solid",
+        "ratio": 5.31,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "canvas #E9E9E9",
+        "background": "muted #6E6153",
+        "backgroundAsRendered": "#6E6153 solid",
+        "ratio": 4.95,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "primary #2C6196",
+        "background": "canvas #E9E9E9",
+        "backgroundAsRendered": "#E9E9E9 solid",
+        "ratio": 5.31,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "primary #2C6196",
+        "background": "field #FFFFFF",
+        "backgroundAsRendered": "#FFFFFF solid",
+        "ratio": 6.45,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "muted #6E6153",
+        "background": "canvas #E9E9E9",
+        "backgroundAsRendered": "#E9E9E9 solid",
+        "ratio": 4.95,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "muted #6E6153",
+        "background": "field #FFFFFF",
+        "backgroundAsRendered": "#FFFFFF solid",
+        "ratio": 6,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "field #FFFFFF",
+        "background": "ground #211812",
+        "backgroundAsRendered": "#211812 solid",
+        "ratio": 17.44,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "field #FFFFFF",
+        "background": "band #33271F",
+        "backgroundAsRendered": "#33271F solid",
+        "ratio": 14.48,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "field #FFFFFF",
+        "background": "primary #2C6196",
+        "backgroundAsRendered": "#2C6196 solid",
+        "ratio": 6.45,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "field #FFFFFF",
+        "background": "muted #6E6153",
+        "backgroundAsRendered": "#6E6153 solid",
+        "ratio": 6,
+        "size": "normal",
+        "pass": true
+      }
+    ]
+  },
+  "type": {
+    "families": [
+      "Manrope"
+    ],
+    "scale": {
+      "basePx": 16,
+      "ratio": 1.25,
+      "h1": "clamp(34px, 5.5vw, 54px)",
+      "h2": "clamp(34px, 5.5vw, 54px)",
+      "display": "clamp(34px, 5.5vw, 54px)"
+    },
+    "bodyMinPx": 16,
+    "labelMinPx": 12,
+    "displayWeight": 500,
+    "h2Weight": 400,
+    "label": {
+      "uppercase": true,
+      "letterSpacingEm": 0.12
+    },
+    "fonts": [
+      {
+        "family": "Manrope",
+        "file": "assets/fonts/manrope-latin.woff2",
+        "weightRange": [
+          200,
+          800
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "framing": "editorial-asymmetric",
+    "desktopComposition": "Editorial-asymmetric: kolom copy kiri (H1 dua baris, sub, baris CTA) dan kolom foto offset kanan (foto etalase/kamera ilustrasi) dengan facts row di bawah foto; kanvas terang netral, tanpa scrim, tanpa kicker.",
+    "mobileComposition": "Satu kolom: H1, sub, CTA, lalu foto hero di bawah copy dengan facts row; tidak ada overflow horizontal pada 390px.",
+    "evidence": "Buka setiap hari dari 10.00 WIB di Manyar Kertoarjo 45, Surabaya.",
+    "visualSubject": "Etalase/kamera di toko kamera — foto ilustrasi berlisensi bebas, bukan foto Lensa Timur.",
+    "maxElements": 15,
+    "visualAssetPath": "assets/hero.jpg",
+    "visualAssetType": "licensed photograph",
+    "visualAssetPurpose": "Menunjukkan dunia produknya (kamera/lensa di etalase) di samping janji garansi + harga di depan; ilustrasi berlisensi, diberi keterangan, bukan bukti stok atau foto toko.",
+    "primaryCTA": {
+      "label": "Cek stok",
+      "destination": "https://wa.me/6281233337788",
+      "expectedResult": "Pengunjung membuka WhatsApp toko untuk mengecek stok produk yang diinginkan.",
+      "placement": "Hero, in the CTA row directly under the sub"
+    },
+    "secondaryCTA": {
+      "label": "Lihat katalog",
+      "destination": "#katalog"
+    },
+    "h1Lines": [
+      "Kamera bergaransi,",
+      "stok bisa dicek."
+    ],
+    "highlightedLine": 0,
+    "highlightColor": "#2C6196",
+    "liveStatus": null,
+    "actionColor": "#2C6196",
+    "handoff": {
+      "kind": "none"
+    },
+    "copy": {
+      "kind": "promise",
+      "maxWordsPerLine": 3,
+      "promisesAttested": true,
+      "promiseNote": "H1 'Kamera bergaransi, / stok bisa dicek.' adalah janji yang bisa dicek di halaman ini: garansi resmi dinyatakan di FAQ dan facts row; cek stok diwujudkan tautan WhatsApp dan FAQ stok. Baris terpanjang 3 kata."
+    },
+    "focalPoint": {
+      "loudElement": "h1",
+      "maxLoudElements": 1
+    },
+    "photo": {
+      "photoType": "interior",
+      "evidence": "Foto ilustrasi berlisensi bebas (sumber + lisensi tercatat di PHOTOS.md / imagery kontrak) — bukan foto Lensa Timur dan bukan foto staf yang disebutkan."
+    }
+  },
+  "text": {
+    "maxWordsPerSection": 160
+  },
+  "sections": [
+    {
+      "name": "Hero",
+      "role": "hero",
+      "layoutPattern": "hero",
+      "gapPx": 120,
+      "head": {
+        "style": "none"
+      },
+      "purpose": "State the offer in one glance — kamera bergaransi resmi, harga di depan, stok bisa dicek — di samping foto etalase ilustrasi.",
+      "visualIdea": "Editorial-asymmetric: kolom copy kiri di kanvas terang netral, kolom foto offset kanan, facts row di bawah foto; aksen biru baja hanya pada baris H1 pertama dan CTA primer."
+    },
+    {
+      "name": "Katalog",
+      "role": "price",
+      "layoutPattern": "price-board",
+      "gapPx": 128,
+      "head": {
+        "style": "statement",
+        "title": "Katalog kami, harga di depan."
+      },
+      "sub": "Stok berubah cepat — cek WhatsApp dulu.",
+      "purpose": "Sepuluh produk unggulan berkelompok Kamera/Lensa/Aksesori dengan harga penuh tertera; tidak ada klaim stok.",
+      "visualIdea": "Price board padat di band gelap: grup dengan judul, baris produk nama+deskripsi kiri dan harga kanan; satu tombol katalog di bawah."
+    },
+    {
+      "name": "Galeri",
+      "role": "evidence",
+      "layoutPattern": "gallery",
+      "galleryForm": "lightbox-grid",
+      "gapPx": 120,
+      "head": {
+        "style": "statement",
+        "title": "Di dalam Lensa Timur."
+      },
+      "purpose": "Bukti visual dunia produk: etalase, kamera, lensa, dan suasana toko — foto ilustrasi berlisensi yang bisa diperbesar.",
+      "visualIdea": "Grid foto polos tanpa bingkai perangkat, klik membuka lightbox PhotoSwipe; caption ilustrasi di bawah tiap foto."
+    },
+    {
+      "name": "Cerita",
+      "role": "process",
+      "layoutPattern": "process-ledger",
+      "gapPx": 128,
+      "head": {
+        "style": "statement",
+        "title": "Kenapa beli gear di sini."
+      },
+      "purpose": "Cara beli yang selalu sama: lihat katalog, cek stok lewat WhatsApp, konsultasi dan tukar tambah di toko bersama Rendra atau Sinta.",
+      "visualIdea": "Ledger proses horizontal bernomor di band gelap: 01 lihat katalog, 02 cek stok, 03 konsultasi & tukar tambah — tanpa foto, nomornya dekorasi."
+    },
+    {
+      "name": "FAQ",
+      "role": "objection",
+      "layoutPattern": "faq",
+      "gapPx": 120,
+      "head": {
+        "style": "statement",
+        "title": "Yang sering ditanyakan."
+      },
+      "purpose": "Jawab keberatan nyata: garansi, tukar tambah, cicilan, ketersediaan stok — plus pengungkapan foto ilustrasi dan tanpa testimoni.",
+      "visualIdea": "Accordion native: pertanyaan + jawaban singkat dari fakta brief, tombol WhatsApp sebagai jalan keluar."
+    },
+    {
+      "name": "Jam & Lokasi",
+      "role": "info",
+      "layoutPattern": "timetable",
+      "gapPx": 128,
+      "head": {
+        "style": "statement",
+        "title": "Mampir ke toko."
+      },
+      "purpose": "Jawab 'buka kapan, di mana' dengan tabel jam, alamat, tautan Google Maps, dan kontak WhatsApp.",
+      "visualIdea": "Timetable di band gelap: dua baris jam (Senin–Sabtu, Minggu), alamat besar, tautan Maps, blok kontak WhatsApp."
+    },
+    {
+      "name": "Footer",
+      "role": "footer",
+      "layoutPattern": "single-column",
+      "gapPx": 0,
+      "head": {
+        "style": "none"
+      },
+      "purpose": "Provenance + batasan jujur + kontak. Bukan section dinding.",
+      "visualIdea": "Footer terang: tiga kolom pendek (identitas, kontak, katalog) + baris provenance 'Contoh — ilustrasi, bukan klien nyata' + kredit foto."
+    }
+  ],
+  "spacing": {
+    "minSideGutterPx": 20,
+    "maxLineLengthChars": 68
+  },
+  "imagery": [
+    {
+      "role": "hero",
+      "kind": "photo",
+      "localFile": "assets/hero.jpg",
+      "subject": "Interior toko kamera terang: rak display kamera dan counter",
+      "purpose": "Foto kolom offset hero editorial-asymmetric: dunia produk toko kamera di samping janji garansi + harga di depan; ilustrasi, bukan bukti stok atau foto toko.",
+      "source": "Pexels — Amar Preciado (https://www.pexels.com/photo/32822405/)",
+      "rights": "Pexels License — bebas dipakai termasuk komersial (terverifikasi 14 Des 2026). Foto ilustrasi, BUKAN foto Lensa Timur.",
+      "assetType": "licensed photograph (Pexels)",
+      "crop": "1920x1280 landscape, kolom foto hero editorial-asymmetric (object-fit cover)",
+      "loadEvidence": "File lokal runs/proof-camera-input/contract/assets/hero.jpg, 1920x1280, 374999 byte, diunduh apa adanya dari CDN Pexels (w=1920) 14 Des 2026; biner di-upload user via GitHub web sebelum live."
+    },
+    {
+      "role": "proof",
+      "kind": "photo",
+      "localFile": "assets/produk-kamera-1.jpg",
+      "subject": "Kamera mirrorless Nikon dan lensa terpisah di latar putih",
+      "purpose": "Foto produk ilustrasi di galeri: kelas kamera mirrorless APS-C yang ada di katalog.",
+      "source": "Pexels (https://www.pexels.com/photo/32130078/)",
+      "rights": "Pexels License — bebas dipakai termasuk komersial. Foto ilustrasi, bukan foto produk Lensa Timur; logo merek milik pemiliknya.",
+      "assetType": "licensed photograph (Pexels)",
+      "crop": "1400x1120, grid galeri lightbox (object-fit cover)",
+      "loadEvidence": "File lokal 1400x1120, 79462 byte, CDN Pexels w=1400 apa adanya."
+    },
+    {
+      "role": "proof",
+      "kind": "photo",
+      "localFile": "assets/produk-kamera-2.jpg",
+      "subject": "Kamera mirrorless kompak Sony a7C di kain terang",
+      "purpose": "Foto produk ilustrasi di galeri: kelas kamera full-frame ringkas di katalog.",
+      "source": "Pexels (https://www.pexels.com/photo/32885764/)",
+      "rights": "Pexels License — bebas dipakai termasuk komersial. Foto ilustrasi, bukan foto produk Lensa Timur; logo merek milik pemiliknya.",
+      "assetType": "licensed photograph (Pexels)",
+      "crop": "1400x933 landscape, grid galeri lightbox",
+      "loadEvidence": "File lokal 1400x933, 106492 byte, CDN Pexels w=1400 apa adanya."
+    },
+    {
+      "role": "proof",
+      "kind": "photo",
+      "localFile": "assets/produk-lensa-1.jpg",
+      "subject": "Lensa prime pendek ring merah dipegang tangan, indoor terang",
+      "purpose": "Foto produk ilustrasi di galeri: kelas lensa prime di katalog.",
+      "source": "Pexels (https://www.pexels.com/photo/35001053/)",
+      "rights": "Pexels License — bebas dipakai termasuk komersial. Foto ilustrasi, bukan foto produk Lensa Timur.",
+      "assetType": "licensed photograph (Pexels)",
+      "crop": "1400x933 landscape, grid galeri lightbox",
+      "loadEvidence": "File lokal 1400x933, 105674 byte, CDN Pexels w=1400 apa adanya."
+    },
+    {
+      "role": "proof",
+      "kind": "photo",
+      "localFile": "assets/produk-lensa-2.jpg",
+      "subject": "Lensa zoom Canon dengan hood, close-up di meja kayu",
+      "purpose": "Foto produk ilustrasi di galeri: kelas lensa zoom standar di katalog.",
+      "source": "Pexels (https://www.pexels.com/photo/12629746/)",
+      "rights": "Pexels License — bebas dipakai termasuk komersial. Foto ilustrasi, bukan foto produk Lensa Timur; logo merek milik pemiliknya.",
+      "assetType": "licensed photograph (Pexels)",
+      "crop": "1400x933 landscape, grid galeri lightbox",
+      "loadEvidence": "File lokal 1400x933, 79017 byte, CDN Pexels w=1400 apa adanya."
+    },
+    {
+      "role": "proof",
+      "kind": "photo",
+      "localFile": "assets/gallery-1.jpg",
+      "subject": "Etalase retail deretan kamera mirrorless Sony",
+      "purpose": "Foto galeri ilustrasi: etalase kamera seperti yang dilihat pengunjung di toko.",
+      "source": "Pexels (https://www.pexels.com/photo/14830216/)",
+      "rights": "Pexels License — bebas dipakai termasuk komersial. Foto ilustrasi, bukan etalase Lensa Timur; logo merek milik pemiliknya.",
+      "assetType": "licensed photograph (Pexels)",
+      "crop": "1400x933 landscape, grid galeri lightbox",
+      "loadEvidence": "File lokal 1400x933, 115389 byte, CDN Pexels w=1400 apa adanya."
+    },
+    {
+      "role": "proof",
+      "kind": "photo",
+      "localFile": "assets/gallery-2.jpg",
+      "subject": "Tangan memegang kamera mirrorless di luar ruangan (portrait)",
+      "purpose": "Foto galeri ilustrasi: kamera dipakai memotret di luar ruangan.",
+      "source": "Pexels (https://www.pexels.com/photo/30884389/)",
+      "rights": "Pexels License — bebas dipakai termasuk komersial. Foto ilustrasi, bukan pelanggan Lensa Timur.",
+      "assetType": "licensed photograph (Pexels)",
+      "crop": "1400x2100 portrait, grid galeri lightbox (object-fit cover)",
+      "loadEvidence": "File lokal 1400x2100, 162303 byte, CDN Pexels w=1400 apa adanya."
+    },
+    {
+      "role": "proof",
+      "kind": "photo",
+      "localFile": "assets/gallery-3.jpg",
+      "subject": "Close-up elemen depan lensa kamera dengan pantulan cahaya",
+      "purpose": "Foto galeri ilustrasi: detail optik lensa.",
+      "source": "Pexels (https://www.pexels.com/photo/1236320/)",
+      "rights": "Pexels License — bebas dipakai termasuk komersial. Foto ilustrasi, bukan lensa Lensa Timur.",
+      "assetType": "licensed photograph (Pexels)",
+      "crop": "1400x933 landscape, grid galeri lightbox",
+      "loadEvidence": "File lokal 1400x933, 110098 byte, CDN Pexels w=1400 apa adanya."
+    },
+    {
+      "role": "proof",
+      "kind": "photo",
+      "localFile": "assets/gallery-4.jpg",
+      "subject": "Fotografer bekerja di studio terang dekat jendela dan softbox",
+      "purpose": "Foto galeri ilustrasi: dunia kerja fotografer, audiens utama toko.",
+      "source": "Pexels (https://www.pexels.com/photo/36697538/)",
+      "rights": "Pexels License — bebas dipakai termasuk komersial. Foto ilustrasi, bukan staf atau pelanggan Lensa Timur.",
+      "assetType": "licensed photograph (Pexels)",
+      "crop": "1400x788 landscape, grid galeri lightbox",
+      "loadEvidence": "File lokal 1400x788, 85735 byte, CDN Pexels w=1400 apa adanya."
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Skip link + anchor navigation",
+      "purpose": "Keyboard access to the main content and sections.",
+      "expectedBehaviour": "Skip link \"Lewati ke konten utama\" moves keyboard focus to <main id=\"utama\" tabindex=\"-1\">. Visible double-ring focus indicator on all focusable elements. No trap; tab order follows the visual order.",
+      "reducedMotion": "Anchor jumps are instant (scroll-behavior: auto under reduced motion)."
+    }
+  ],
+  "banList": [
+    "Meniru situs contoh mana pun — termasuk Roda Pagi, Pangkas Senja, dan Arunika (bentuk, urutan, palet, maupun copy)",
+    "Generic AI-default fingerprints: all-caps eyebrow + middle-dot meta line, numbered 01/02/03 markers on non-sequences, fade-and-slide on every section, italic accent word in the headline",
+    "Any invented commercial fact (testimonials, ratings, contact number, extra services, scarcity claims without a source)",
+    "Presenting a licensed photo as a photo of this business — every photo is captioned as illustrative",
+    "Long paragraphs: no section over 160 visible words"
+  ],
+  "antiDefault": {
+    "genericDefault": "Meniru situs contoh atau template generik tanpa keputusan desain sendiri: bentuk, urutan, dan palet yang sama dengan situs yang sudah ada.",
+    "whatChanged": "Halaman terang netral sejuk (kanvas #E9E9E9, aksen biru baja #2C6196, Manrope) dengan hero editorial-asymmetric dan ritme compact [120,128]px — bukan klise toko gear hitam-pekat, bukan bentuk barbershop/kedai kopi pendahulunya. Katalog padat 10 produk harga-di-depan adalah pusat halaman; stok tidak diklaim, dicek lewat WhatsApp."
+  },
+  "aestheticRisk": "Toko kamera mudah jatuh ke klise hitam-pekat ala iklan gear (gelap, neon, spek berteriak). Mitigasi: halaman terang netral sejuk, produk difoto bersih, harga dan garansi jadi bukti — bukan efek.",
+  "signatureElement": "Katalog harga-di-depan sebagai etalase: 10 produk berkelompok (Kamera/Lensa/Aksesori) dengan harga penuh tertera, tanpa \"hubungi kami untuk harga\" — digabung janji stok bisa dicek sebelum datang.",
+  "operatorApproval": {
+    "by": "Operator ADES — board disetujui user 14 Des 2026 ~01:25 WIB (gate ronde 1)",
+    "date": "2026-12-14",
+    "version": "2.7 operator-completed (brief + direction proof-camera-gate-b)"
+  },
+  "motion": {
+    "library": "gsap",
+    "files": [
+      "vendor/gsap.min.js",
+      "vendor/ScrollTrigger.min.js"
+    ],
+    "mode": "selective",
+    "heroLoadInMs": 550,
+    "heroIntro": {
+      "selector": ".hero h1, .hero-sub, .hero-cta, .hero-evidence, .hero-facts",
+      "y": 18,
+      "opacity": 0,
+      "duration": 0.55,
+      "stagger": 0.02,
+      "ease": "power3.out"
+    },
+    "revealCount": 0,
+    "parallaxPct": 0,
+    "parallaxCentred": false,
+    "parallaxOversizePct": 0,
+    "reducedMotion": true,
+    "springEasing": [],
+    "patterns": [],
+    "budget": {
+      "maxPinnedSections": 0,
+      "maxWebGL": 0,
+      "maxHorizontalSections": 0,
+      "maxInteractionsPerSection": 0,
+      "maxSignatureElements": 0
+    },
+    "lenis": {
+      "enabled": false,
+      "disabledOnTouch": true,
+      "disabledOnReducedMotion": true
+    },
+    "webgl": {
+      "library": "none",
+      "fallback": "none"
+    },
+    "cssScrollDriven": false,
+    "vocabulary": [],
+    "interactions": [],
+    "signature": null,
+    "rejected": [
+      "Pinning — no sequential story needs a pinned section.",
+      "WebGL — no 3D scene declared.",
+      "Marquee — brief melarang marquee; harga dan jam dibaca dengan tempo pengunjung.",
+      "Parallax — halaman katalog presisi; foto produk diam agar harga mudah dibandingkan."
+    ],
+    "rationale": "Satu hero load-in GSAP 550ms (kanon motion-policy) + lightbox galeri PhotoSwipe; hover color-only sesuai slot motion deal. Situs katalog yang tenang dan presisi — gerak hanya untuk masuk hero dan memperbesar foto."
+  },
+  "stance": {
+    "sourceTruth": "Pembeli gear tahu persis apa yang dibayar sebelum datang: harga katalog tertera penuh, semua kamera/lensa baru bergaransi resmi distributor Indonesia, dan stok dicek lewat WhatsApp — halaman tidak mengklaim ketersediaan.",
+    "sourceTruthEvidence": "USER-PROVIDED",
+    "for": "Garansi resmi, harga di depan, stok bisa dicek, konsultasi sebelum beli.",
+    "against": "Gear tanpa garansi jelas, harga disembunyikan sampai chat, stok diklaim ada padahal kosong."
+  },
+  "loadBearingIdea": "Gear bergaransi resmi dengan harga di depan dan stok yang bisa dicek — pembeli tahu persis apa yang dibayar sebelum datang.",
+  "majorDecisions": [
+    {
+      "decision": "Katalog sebagai price-board padat berkelompok, bukan kartu produk",
+      "rejectedAlternative": "Kartu produk bergambar per item (card-grid service)",
+      "reasonClass": "timeless",
+      "reason": "Brief padat informasi (10 produk, 3 grup); price board membandingkan harga lebih cepat daripada kartu dan berbeda bentuk dari ledger barbershop pendahulu.",
+      "cost": "Foto produk tidak tampil di katalog; produk hanya terlihat di galeri.",
+      "mitigation": "Galeri lightbox memuat foto produk + etalase dengan caption ilustrasi."
+    },
+    {
+      "decision": "Cerita sebagai process-ledger cara beli, bukan kartu staf",
+      "rejectedAlternative": "Kartu staf Rendra/Sinta dengan foto ilustrasi (card-grid person)",
+      "reasonClass": "original",
+      "reason": "Janji halaman adalah proses yang bisa dicek (katalog, cek stok, konsultasi/tukar tambah); staf disebut di langkah ketiga tanpa foto staf karangan.",
+      "cost": "Wajah manusia tidak tampil sebagai bukti kepercayaan.",
+      "mitigation": "Nama + spesialisasi staf dinyatakan di langkah ketiga dan proof.namedPeople."
+    },
+    {
+      "decision": "Tanpa form, tanpa testimoni, tanpa klaim stok",
+      "rejectedAlternative": "Form order/booking dan testimoni contoh berlabel",
+      "reasonClass": "timeless",
+      "reason": "Brief: order/cek stok via WhatsApp; testimoni belum ada; stok berubah cepat sehingga halaman tidak mengklaim ketersediaan.",
+      "cost": "Konversi bergantung pada WhatsApp, bukan form terstruktur.",
+      "mitigation": "CTA WhatsApp di hero/FAQ/lokasi dan FAQ stok yang eksplisit."
+    },
+    {
+      "decision": "Direction deal pilihan kandidat (biru baja, kanvas netral, Manrope, hero editorial-asymmetric, ritme compact) diterima dari gate; delta tipe Geist->Manrope disetujui user opsi A 14 Des 2026 setelah judge menolak Geist (impeccable-binary overused-font; kandidat Geist Fase 28 tak pernah di-probe, kini dieksklusi seperti Inter)",
+      "rejectedAlternative": "Menyetel ulang deal operator agar lebih mirip situs pendahulu",
+      "reasonClass": "original",
+      "reason": "Board disetujui user di gate ronde 1; deal adalah hasil derivasi pilihan-di-antara-alternatif dengan skor kecocokan brief, jarak 6/15 dari Kalimas.",
+      "cost": "Manrope sama dengan keluarga Kalimas sehingga jarak turun 6->4 (persis ambang 4), dan momen tetap lightbox seperti pendahulu.",
+      "mitigation": "Self-host Manrope latin woff2 OFL + preload via compiler (preseden Kalimas, metrik size-adjust 103.27% terverifikasi); momen lightbox diterima sebagai pilihan skor jujur."
+    }
+  ],
+  "precommitmentPredictions": [
+    {
+      "dimension": "perception",
+      "claim": "A first-time visitor at 1440px can state the offer — Toko kamera & perlengkapan fotografi open daily from 10.00 — within 5 seconds of the hero, without scrolling.",
+      "viewport": "1440px desktop hero, first viewport",
+      "passSignal": "Stranger 5-second test: the visitor names the business kind and the opening time. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
+    },
+    {
+      "dimension": "responsive",
+      "claim": "At 390px the hero re-composes with zero horizontal overflow and the evidence line plus CTA inside the first viewport.",
+      "viewport": "390x844 mobile hero",
+      "passSignal": "qa-site 390px sweep: scrollWidth equals innerWidth and evidence + CTA are above the fold. STATUS: NOT VERIFIED — not run on this draft yet."
+    },
+    {
+      "dimension": "comprehension",
+      "claim": "A visitor can find the Kamera Mirrorless APS-C 24MP price (Rp11.499.000) in the price section without touching any form.",
+      "viewport": "1440px price section",
+      "passSignal": "Stranger task test: the visitor reads the price from the price section. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
+    }
+  ],
+  "external": {
+    "dependencies": [
+      {
+        "kind": "other",
+        "purpose": "Tautan Google Maps ke lokasi Lensa Timur (alamat contoh).",
+        "url": "https://maps.google.com/?q=Jl.+Manyar+Kertoarjo+No.+45+Surabaya",
+        "fallback": {
+          "kind": "degrades-gracefully",
+          "detail": "Bila Maps tidak bisa dimuat, alamat teks tetap tampil di section Jam & Lokasi."
+        }
+      },
+      {
+        "kind": "other",
+        "purpose": "Tautan WhatsApp untuk cek stok dan order (nomor contoh).",
+        "url": "https://wa.me/6281233337788",
+        "fallback": {
+          "kind": "degrades-gracefully",
+          "detail": "Bila WhatsApp tidak bisa dibuka, nomor contoh tetap tampil sebagai teks di footer dan section Jam & Lokasi."
+        }
+      }
+    ]
+  },
+  "proof": {
+    "namedPeople": [
+      {
+        "name": "Rendra",
+        "specialty": "Konsultasi kamera & lensa"
+      },
+      {
+        "name": "Sinta",
+        "specialty": "Lighting & aksesori video"
+      }
+    ],
+    "galleryMin": 4,
+    "faqMin": 4,
+    "processSection": "Cerita"
+  },
+  "rhythm": {
+    "jolt": null
+  },
+  "patterns": [
+    {
+      "pattern": "photoswipe-lightbox-gallery",
+      "source": "data/patterns/photoswipe-lightbox-gallery.json (PhotoSwipe 5.4.4, MIT) — bentuk lightbox-grid dari momen deal"
+    },
+    {
+      "pattern": "faq-accordion-objections",
+      "source": "pola FAQ accordion ADES (keberatan nyata dari brief)"
+    },
+    {
+      "pattern": "dual-hero-cta",
+      "source": "Fase 11: Vercel, Duolingo, Attio, Kit"
+    }
+  ],
+  "colorRoles": {
+    "roles": {
+      "ground": "brand",
+      "band": "background",
+      "canvas": "background",
+      "primary": "signal",
+      "muted": "text",
+      "field": "text"
+    },
+    "signalHex": "#2C6196",
+    "signalMaxElements": 6,
+    "signalPlacements": [
+      "header a.cta",
+      "hero a.cta",
+      "span.status",
+      "h1 .line.hl"
+    ]
+  },
+  "scaffold": "editorial-ledger",
+  "business": {
+    "name": "Lensa Timur",
+    "schemaType": "LocalBusiness"
+  },
+  "moments": [
+    {
+      "id": "lightbox-gallery",
+      "name": "PhotoSwipe lightbox gallery",
+      "source": "reference-deal.mjs"
+    }
+  ],
+  "directionApplied": {
+    "directionSlug": "proof-camera-rederive-check",
+    "directionKind": "place",
+    "deal": {
+      "palette": "ref-derived:lensa-timur",
+      "typePairing": "ref-derived:lensa-timur",
+      "hero": "editorial-asymmetric",
+      "moment": "lightbox-gallery",
+      "layout": {
+        "id": "ref-derived:lensa-timur",
+        "composition": {
+          "rhythm": "alternating-bands",
+          "sections": [
+            {
+              "order": 1,
+              "id": "hero",
+              "kind": "hero",
+              "band": "light",
+              "title": null
+            },
+            {
+              "order": 2,
+              "id": "katalog",
+              "kind": "katalog",
+              "band": "dark",
+              "title": null
+            },
+            {
+              "order": 3,
+              "id": "galeri",
+              "kind": "galeri",
+              "band": "light",
+              "title": "Di dalam Lensa Timur."
+            },
+            {
+              "order": 4,
+              "id": "cerita",
+              "kind": "cerita",
+              "band": "dark",
+              "title": null
+            },
+            {
+              "order": 5,
+              "id": "faq",
+              "kind": "faq",
+              "band": "light",
+              "title": "Yang sering ditanyakan."
+            },
+            {
+              "order": 6,
+              "id": "lokasi",
+              "kind": "lokasi",
+              "band": "dark",
+              "title": "Mampir ke toko."
+            },
+            {
+              "order": 7,
+              "id": "footer",
+              "kind": "footer",
+              "band": "light",
+              "title": null
+            }
+          ]
+        },
+        "grid": {
+          "contentMaxWidthPx": 1280,
+          "columns": 6,
+          "gutterPx": 24
+        },
+        "spacing": {
+          "sectionPaddingPx": 128,
+          "sectionGapsPx": [
+            120,
+            128,
+            120,
+            128,
+            120,
+            128
+          ],
+          "basePx": 8,
+          "scalePx": [
+            8,
+            16,
+            24,
+            48,
+            120,
+            128
+          ]
+        },
+        "source": "reference-deal.mjs (diturunkan dari prinsip + layoutPatterns referensi, bukan katalog)"
+      },
+      "anatomy": {
+        "button": {
+          "radiusPx": 9999,
+          "radius": "pill",
+          "padding": "12px 24px"
+        },
+        "card": {
+          "radiusPx": 12
+        },
+        "input": {
+          "radiusPx": 8
+        },
+        "shadow": "one-tier",
+        "divider": "hairline",
+        "source": "reference-deal.mjs (pool direction-axes.json, sumbu anatomi — Fase 27)"
+      },
+      "motion": {
+        "hover": "color-only",
+        "scrollPacing": "bands",
+        "marquee": "none",
+        "durationMs": null,
+        "source": "reference-deal.mjs (pool direction-axes.json, sumbu motion — Fase 27)"
+      },
+      "density": {
+        "accent": "one-accent-scarce",
+        "rhythm": "tight-inside-generous-between",
+        "cardGapPx": "8-16",
+        "signalBudget": null,
+        "source": "reference-deal.mjs (pool direction-axes.json, sumbu densitas — Fase 27)"
+      },
+      "attempts": 1
+    },
+    "appliedAt": "2026-12-13",
+    "changes": [
+      "palette.tokens: [] -> [ground,band,canvas,primary,muted,field] (contrast dihitung ulang: 14 pasangan lolos, 11 di bawah 3:1 dicatat di directionApplied.droppedContrastPairs)",
+      "type.families: system-ui -> Manrope",
+      "type.scale: H1 clamp(34px, 5.5vw, 54px) / H2 clamp(34px, 5.5vw, 54px) (sistem tipe turunan referensi)",
+      "type.displayWeight: 500 (sistem tipe turunan referensi)",
+      "type.h2Weight: 400 (sistem tipe turunan referensi — H2 lebih ringan dari H1 pada ukuran yang sama)",
+      "hero.framing: (tidak ada) -> editorial-asymmetric",
+      "moments: lightbox-gallery (mengikat renderer galeri, C-18)",
+      "deal.anatomy: (tidak ada) -> {\"button\":{\"radiusPx\":9999,\"radius\":\"pill\",\"padding\":\"12px 24px\"},\"card\":{\"radiusPx\":12},\"input\":{\"radiusPx\":8},\"shadow\":\"one-tier\",\"divider\":\"hairline\",\"source\":\"reference-deal.mjs (pool direction-axes.json, sumbu anatomi — Fase 27)\"} (slot deal anatomi, Fase 28)",
+      "deal.motion: (tidak ada) -> {\"hover\":\"color-only\",\"scrollPacing\":\"bands\",\"marquee\":\"none\",\"durationMs\":null,\"source\":\"reference-deal.mjs (pool direction-axes.json, sumbu motion — Fase 27)\"} (slot deal motion, Fase 28)",
+      "deal.density: (tidak ada) -> {\"accent\":\"one-accent-scarce\",\"rhythm\":\"tight-inside-generous-between\",\"cardGapPx\":\"8-16\",\"signalBudget\":null,\"source\":\"reference-deal.mjs (pool direction-axes.json, sumbu densitas — Fase 27)\"} (slot deal densitas, Fase 28)",
+      "signalPlacements: [header a.cta, hero a.cta, span.status, h1 .line.hl] (diturunkan dari fitur kontrak yang dirender, C-11; anggaran signalMaxElements=6 dari kontrak, tidak diubah)"
+    ],
+    "droppedContrastPairs": [
+      {
+        "text": "ground #211812",
+        "background": "band #33271F",
+        "ratio": 1.2,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "ground #211812",
+        "background": "primary #2C6196",
+        "ratio": 2.71,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "ground #211812",
+        "background": "muted #6E6153",
+        "ratio": 2.91,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "canvas #E9E9E9",
+        "background": "field #FFFFFF",
+        "ratio": 1.21,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "primary #2C6196",
+        "background": "ground #211812",
+        "ratio": 2.71,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "primary #2C6196",
+        "background": "band #33271F",
+        "ratio": 2.25,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "primary #2C6196",
+        "background": "muted #6E6153",
+        "ratio": 1.07,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "muted #6E6153",
+        "background": "ground #211812",
+        "ratio": 2.91,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "muted #6E6153",
+        "background": "band #33271F",
+        "ratio": 2.41,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "muted #6E6153",
+        "background": "primary #2C6196",
+        "ratio": 1.07,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "field #FFFFFF",
+        "background": "canvas #E9E9E9",
+        "ratio": 1.21,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      }
+    ],
+    "referenceLearnings": {
+      "version": 1,
+      "source": {
+        "repo": "VoltAgent/awesome-design-md",
+        "commit": "f263c872e7ca1d41581cfee762df0017ce9018cc",
+        "license": "MIT",
+        "filesRead": 134,
+        "filesUnread": [],
+        "totalLines": null,
+        "totalLinesNote": "115 record tanpa hitungan baris (batas baca-only ekstraksi) — total repo terukur saat clone: 81.344 baris"
+      },
+      "selected": [
+        {
+          "brand": "airbnb",
+          "source": "design-md/airbnb/DESIGN.md",
+          "category": "E-commerce & Retail",
+          "matchScore": 11,
+          "matchReasons": [
+            "kategori \"E-commerce & Retail\" memetakan ke kind \"place\"",
+            "konteks bisnis cocok: travel-marketplace, hospitality",
+            "kata kunci brief (travel, toko) -> konteks: travel-marketplace, hospitality"
+          ],
+          "principles": [
+            "One accent, used scarcely — most pages 90% white + ink with one or two accent moments.",
+            "Let photography carry visual weight so typography can stay modest.",
+            "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows."
+          ],
+          "guardrails": {
+            "do": 0,
+            "dont": 0
+          },
+          "tradeDressRisk": [
+            "Pure white canvas + Rausch #ff385c single accent + pill search bar with circular Rausch orb + Airbnb Cereal modest-weight type + 64px rating display"
+          ]
+        },
+        {
+          "brand": "apple",
+          "source": "design-md/apple/DESIGN.md",
+          "category": "Media & Consumer Tech",
+          "matchScore": 4,
+          "matchReasons": [
+            "konteks bisnis cocok: retail",
+            "kata kunci brief (travel, toko) -> konteks: retail"
+          ],
+          "principles": [
+            "The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows.",
+            "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows.",
+            "UI recedes so the product speaks — no decorative gradients, no shadows on chrome.",
+            "One accent, non-negotiable, with a dark-surface variant — never a second brand color."
+          ],
+          "guardrails": {
+            "do": 8,
+            "dont": 8
+          },
+          "tradeDressRisk": [
+            "Alternating full-bleed white/parchment ↔ near-black tiles + SF Pro 600 negative-tracked headlines + single Action Blue #0066cc pill CTAs + one product-only shadow"
+          ]
+        },
+        {
+          "brand": "hp",
+          "source": "design-md/hp/DESIGN.md",
+          "category": "Media & Consumer Tech",
+          "matchScore": 4,
+          "matchReasons": [
+            "konteks bisnis cocok: retail",
+            "kata kunci brief (travel, toko) -> konteks: retail"
+          ],
+          "principles": [
+            "A deliberate split — sharp interactive elements against softer container surfaces — can itself be the visual signature.",
+            "Depth can be communicated by color contrast between band and card instead of shadows.",
+            "Holding one display weight at every size can feel open and approachable rather than commanding."
+          ],
+          "guardrails": {
+            "do": 8,
+            "dont": 7
+          },
+          "tradeDressRisk": [
+            "Pure white catalog + HP Electric Blue + Forma DJR Micro + angular blue chevron slashes echoing the wordmark + sharp 4px buttons vs 16px cards — this combination is HP's; do not reproduce it whole, especially the chevron motif."
+          ]
+        }
+      ],
+      "principles": [
+        {
+          "principle": "One accent, used scarcely — most pages 90% white + ink with one or two accent moments.",
+          "sources": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Let photography carry visual weight so typography can stay modest.",
+          "sources": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows.",
+          "sources": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows.",
+          "sources": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows.",
+          "sources": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "UI recedes so the product speaks — no decorative gradients, no shadows on chrome.",
+          "sources": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "One accent, non-negotiable, with a dark-surface variant — never a second brand color.",
+          "sources": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "A deliberate split — sharp interactive elements against softer container surfaces — can itself be the visual signature.",
+          "sources": [
+            {
+              "brand": "hp",
+              "source": "design-md/hp/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Depth can be communicated by color contrast between band and card instead of shadows.",
+          "sources": [
+            {
+              "brand": "hp",
+              "source": "design-md/hp/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Holding one display weight at every size can feel open and approachable rather than commanding.",
+          "sources": [
+            {
+              "brand": "hp",
+              "source": "design-md/hp/DESIGN.md"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "CX-006",
+          "dimension": "canvas-black",
+          "positions": "true-black-ok vs near-black-only",
+          "sideA": {
+            "position": "true-black-ok",
+            "brands": [
+              "apple",
+              "hashicorp",
+              "lamborghini",
+              "resend"
+            ],
+            "examples": [
+              {
+                "brand": "apple",
+                "rule": "Keep the global nav surface-black (true black) — it's the only place pure black appears on most pages."
+              },
+              {
+                "brand": "hashicorp",
+                "rule": "Reserve #000000 (canvas) and #15181e (surface-1) as the system's two anchor surfaces. Every band of the page is one or the other."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "near-black-only",
+            "brands": [
+              "airtable",
+              "cal",
+              "cohere",
+              "composio",
+              "framer",
+              "github",
+              "linear.app",
+              "resend",
+              "revolut",
+              "spotify",
+              "squareup",
+              "supabase",
+              "v0",
+              "webflow"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Keep button-primary near-black. The brand's primary CTA is #181d26, not the link blue. Mixing them up turns a confident hero into a confused one."
+              },
+              {
+                "brand": "cal",
+                "rule": "Reserve primary (#111111) for primary CTAs and h1/h2 type. Cal.com's button is near-black, not blue."
+              }
+            ]
+          },
+          "bothSides": [
+            "resend"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-002",
+          "dimension": "cta-radius",
+          "positions": "pill vs small-radius",
+          "sideA": {
+            "position": "pill",
+            "brands": [
+              "airtable",
+              "anthropic",
+              "apple",
+              "arc",
+              "bitbucket",
+              "bugatti",
+              "cal",
+              "character",
+              "circleci",
+              "cohere",
+              "coinbase",
+              "databricks",
+              "deepseek",
+              "dji",
+              "dribbble",
+              "elevenlabs",
+              "figma",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "hashicorp",
+              "huggingface",
+              "jobright",
+              "langchain",
+              "lovable",
+              "mastercard",
+              "mercury",
+              "meta",
+              "midjourney",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mixpanel",
+              "monday",
+              "mydealz",
+              "netlify",
+              "nike",
+              "nintendo-2001",
+              "ollama",
+              "openai",
+              "oura",
+              "palantir",
+              "paypal",
+              "perplexity",
+              "pinterest",
+              "playstation",
+              "posthog",
+              "raycast",
+              "renault",
+              "resend",
+              "retool",
+              "revolut",
+              "sanity",
+              "shopify",
+              "sketch",
+              "slack",
+              "snowflake",
+              "spotify",
+              "squareup",
+              "starbucks",
+              "storybook",
+              "suno",
+              "supabase",
+              "superhuman",
+              "tailwindcss",
+              "theverge",
+              "together.ai",
+              "uber",
+              "v0",
+              "vercel",
+              "vodafone",
+              "voltagent",
+              "webflow",
+              "wise",
+              "x.ai"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Treat the pricing surface as its own dialect: keep pricing-display, pricing-card-title, and button-pricing-pill together."
+              },
+              {
+                "brand": "anthropic",
+                "rule": "Keep navigation as 28px nav-pill items with full radius and mark the current section with nav-pill-active."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "small-radius",
+            "brands": [
+              "1win",
+              "algolia",
+              "anthropic",
+              "chase",
+              "circleci",
+              "composio",
+              "expo",
+              "gemini",
+              "hashicorp",
+              "hp",
+              "huggingface",
+              "intercom",
+              "jenkins",
+              "jobright",
+              "langchain",
+              "linear.app",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mistral.ai",
+              "mydealz",
+              "nerdwallet",
+              "notion",
+              "replit",
+              "runwayml",
+              "suno",
+              "supabase",
+              "superhuman",
+              "vite"
+            ],
+            "examples": [
+              {
+                "brand": "1win",
+                "rule": "Use lg–xl radius on buttons, card radius (16px) on tiles/cards/panels, and full radius on pills and badges."
+              },
+              {
+                "brand": "algolia",
+                "rule": "Keep all buttons and cards at md radius (8px)."
+              }
+            ]
+          },
+          "bothSides": [
+            "anthropic",
+            "circleci",
+            "gemini",
+            "hashicorp",
+            "huggingface",
+            "jobright",
+            "langchain",
+            "minimax",
+            "mintlify",
+            "miro",
+            "mydealz",
+            "suno",
+            "supabase",
+            "superhuman"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-001",
+          "dimension": "cta-radius",
+          "positions": "pill vs square",
+          "sideA": {
+            "position": "pill",
+            "brands": [
+              "airtable",
+              "anthropic",
+              "apple",
+              "arc",
+              "bitbucket",
+              "bugatti",
+              "cal",
+              "character",
+              "circleci",
+              "cohere",
+              "coinbase",
+              "databricks",
+              "deepseek",
+              "dji",
+              "dribbble",
+              "elevenlabs",
+              "figma",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "hashicorp",
+              "huggingface",
+              "jobright",
+              "langchain",
+              "lovable",
+              "mastercard",
+              "mercury",
+              "meta",
+              "midjourney",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mixpanel",
+              "monday",
+              "mydealz",
+              "netlify",
+              "nike",
+              "nintendo-2001",
+              "ollama",
+              "openai",
+              "oura",
+              "palantir",
+              "paypal",
+              "perplexity",
+              "pinterest",
+              "playstation",
+              "posthog",
+              "raycast",
+              "renault",
+              "resend",
+              "retool",
+              "revolut",
+              "sanity",
+              "shopify",
+              "sketch",
+              "slack",
+              "snowflake",
+              "spotify",
+              "squareup",
+              "starbucks",
+              "storybook",
+              "suno",
+              "supabase",
+              "superhuman",
+              "tailwindcss",
+              "theverge",
+              "together.ai",
+              "uber",
+              "v0",
+              "vercel",
+              "vodafone",
+              "voltagent",
+              "webflow",
+              "wise",
+              "x.ai"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Treat the pricing surface as its own dialect: keep pricing-display, pricing-card-title, and button-pricing-pill together."
+              },
+              {
+                "brand": "anthropic",
+                "rule": "Keep navigation as 28px nav-pill items with full radius and mark the current section with nav-pill-active."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "square",
+            "brands": [
+              "airtable",
+              "aljazeera",
+              "bitbucket",
+              "bmw",
+              "character",
+              "circleci",
+              "databricks",
+              "dell-1996",
+              "deloitte",
+              "dji",
+              "ferrari",
+              "gamma",
+              "ghost",
+              "ibm",
+              "intercom",
+              "jenkins",
+              "kraken",
+              "linear.app",
+              "mastercard",
+              "mckinsey",
+              "meta",
+              "mistral.ai",
+              "monday",
+              "netlify",
+              "nike",
+              "notion",
+              "nuxt",
+              "nvidia",
+              "playstation",
+              "replicate",
+              "replit",
+              "retool",
+              "runwayml",
+              "sap",
+              "shopify",
+              "slack",
+              "spotify",
+              "squareup",
+              "storybook",
+              "stripe",
+              "supabase",
+              "superhuman",
+              "threads",
+              "together.ai",
+              "v0",
+              "vercel",
+              "vodafone",
+              "warp",
+              "wired",
+              "ysl"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Don't use rounded pill outside the pricing surface. It's a sub-system signal, not a general radius option."
+              },
+              {
+                "brand": "aljazeera",
+                "rule": "Run photography dense and square in article grids; save md radius (10px) for carousels and thumbs."
+              }
+            ]
+          },
+          "bothSides": [
+            "airtable",
+            "bitbucket",
+            "character",
+            "circleci",
+            "databricks",
+            "dji",
+            "mastercard",
+            "meta",
+            "monday",
+            "netlify",
+            "nike",
+            "playstation",
+            "retool",
+            "shopify",
+            "slack",
+            "spotify",
+            "squareup",
+            "storybook",
+            "supabase",
+            "superhuman",
+            "together.ai",
+            "v0",
+            "vercel",
+            "vodafone"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-005",
+          "dimension": "depth-shadow",
+          "positions": "no-shadow vs heavy-shadow",
+          "sideA": {
+            "position": "no-shadow",
+            "brands": [
+              "1win",
+              "algolia",
+              "aljazeera",
+              "apple",
+              "basecamp",
+              "bitbucket",
+              "bmw",
+              "character",
+              "chase",
+              "circleci",
+              "coinbase",
+              "composio",
+              "cursor",
+              "deepseek",
+              "dji",
+              "docker",
+              "dribbble",
+              "ferrari",
+              "figma",
+              "ghost",
+              "gitbook",
+              "github",
+              "gitlab",
+              "hashicorp",
+              "ibm",
+              "intercom",
+              "jenkins",
+              "lamborghini",
+              "langchain",
+              "mastercard",
+              "mckinsey",
+              "midjourney",
+              "mixpanel",
+              "nerdwallet",
+              "netlify",
+              "nike",
+              "nintendo-2001",
+              "nuxt",
+              "nvidia",
+              "ollama",
+              "openai",
+              "opencode.ai",
+              "oracle",
+              "palantir",
+              "pinterest",
+              "planetscale",
+              "playstation",
+              "posthog",
+              "ramp",
+              "raycast",
+              "renault",
+              "replicate",
+              "replit",
+              "resend",
+              "retool",
+              "revolut",
+              "runwayml",
+              "sanity",
+              "sap",
+              "shopify",
+              "spacex",
+              "spotify",
+              "squareup",
+              "storybook",
+              "suno",
+              "svelte",
+              "tailwindcss",
+              "tesla",
+              "theverge",
+              "threads",
+              "v0",
+              "vite",
+              "x.ai",
+              "ysl"
+            ],
+            "examples": [
+              {
+                "brand": "1win",
+                "rule": "Don't rely on drop shadows for elevation; the surface brightness step is the elevation language."
+              },
+              {
+                "brand": "algolia",
+                "rule": "Don't put shadows on content cards except the highlighted solution-card."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "heavy-shadow",
+            "brands": [
+              "spotify"
+            ],
+            "examples": [
+              {
+                "brand": "spotify",
+                "rule": "Use heavy shadows (0.3–0.5 opacity) for elevated elements on dark backgrounds."
+              }
+            ]
+          },
+          "bothSides": [
+            "spotify"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-003",
+          "dimension": "gradient-use",
+          "positions": "pro-gradient vs anti-gradient",
+          "sideA": {
+            "position": "pro-gradient",
+            "brands": [
+              "openai",
+              "stripe"
+            ],
+            "examples": [
+              {
+                "brand": "openai",
+                "rule": "Let imagery carry color. Story-card photos, hero gradient meshes, and brand-icon illustrations supply every chromatic note."
+              },
+              {
+                "brand": "stripe",
+                "rule": "Apply the gradient mesh to every marketing hero; bare-canvas heroes feel off-brand."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "anti-gradient",
+            "brands": [
+              "1win",
+              "airtable",
+              "aljazeera",
+              "apple",
+              "binance",
+              "bitbucket",
+              "bmw-m",
+              "chase",
+              "cohere",
+              "dell-1996",
+              "dribbble",
+              "elevenlabs",
+              "expo",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "huggingface",
+              "ibm",
+              "lamborghini",
+              "linear.app",
+              "mckinsey",
+              "minimax",
+              "mintlify",
+              "mixpanel",
+              "netlify",
+              "ollama",
+              "opencode.ai",
+              "paypal",
+              "playstation",
+              "prisma",
+              "raycast",
+              "renault",
+              "retool",
+              "runwayml",
+              "sap",
+              "slack",
+              "spacex",
+              "starbucks",
+              "stripe",
+              "suno",
+              "supabase",
+              "tesla",
+              "theverge",
+              "together.ai",
+              "vercel",
+              "ysl"
+            ],
+            "examples": [
+              {
+                "brand": "1win",
+                "rule": "Don't promote game-tile or bonus-banner gradient colors (the purples, reds, violets, ambers) into the UI palette — they are content, not chrome."
+              },
+              {
+                "brand": "airtable",
+                "rule": "Don't add a gradient backdrop to the hero. Airtable's hero is white, full stop."
+              }
+            ]
+          },
+          "bothSides": [
+            "stripe"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        }
+      ],
+      "posture": "Arah dari referensi (airbnb, apple, hp): One accent, used scarcely — most pages 90% white + ink with one or two accent moments.; Let photography carry visual weight so typography can stay modest.; One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows..",
+      "tradeDressNotes": [
+        {
+          "brand": "airbnb",
+          "source": "design-md/airbnb/DESIGN.md",
+          "note": "Pure white canvas + Rausch #ff385c single accent + pill search bar with circular Rausch orb + Airbnb Cereal modest-weight type + 64px rating display"
+        },
+        {
+          "brand": "apple",
+          "source": "design-md/apple/DESIGN.md",
+          "note": "Alternating full-bleed white/parchment ↔ near-black tiles + SF Pro 600 negative-tracked headlines + single Action Blue #0066cc pill CTAs + one product-only shadow"
+        },
+        {
+          "brand": "hp",
+          "source": "design-md/hp/DESIGN.md",
+          "note": "Pure white catalog + HP Electric Blue + Forma DJR Micro + angular blue chevron slashes echoing the wordmark + sharp 4px buttons vs 16px cards — this combination is HP's; do not reproduce it whole, especially the chevron motif."
+        }
+      ]
+    },
+    "referenceDerivedDeal": {
+      "version": 2,
+      "derivation": [
+        {
+          "axis": "canvas",
+          "value": "light-warm-alternating",
+          "rule": "CD-1/2/3: kanvas terang hangat sebagai lantai default + band gelap selang-seling sebagai divider (bukan border/shadow)",
+          "principles": [
+            {
+              "principle": "The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows.",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            },
+            {
+              "principle": "One accent, used scarcely — most pages 90% white + ink with one or two accent moments.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            }
+          ],
+          "notes": "brief colorNotes menyukai netral/sejuk dan menghindari hangat (Suka warna netral sejuk: abu, biru baja, hitam arang — halaman sejuk, pelayanan )",
+          "candidates": [
+            {
+              "id": "canvas-warm-cream",
+              "hex": "#F2E9D9",
+              "provenance": "sintesis PALETTE_SYNTHESIS.canvas (starbucks warm cream + brief \"hangat\")",
+              "briefFit": 2,
+              "corpusCount": 6,
+              "tint": 25,
+              "carriers": [
+                "airbnb",
+                "apple"
+              ],
+              "minBenchmarkDelta": 34,
+              "paperDeltas": [
+                {
+                  "benchmark": "pangkas-senja",
+                  "paperHex": "#FFF6E8",
+                  "delta": 41
+                },
+                {
+                  "benchmark": "arunika",
+                  "paperHex": "#141311",
+                  "delta": 636
+                },
+                {
+                  "benchmark": "roda-pagi",
+                  "paperHex": "#F7F3EC",
+                  "delta": 34
+                },
+                {
+                  "benchmark": "ades-landing-page-v16",
+                  "paperHex": "#F5F5F5",
+                  "delta": 43
+                }
+              ],
+              "contrastGround": 14.478549336682713,
+              "contrastMuted": 4.98400328896758,
+              "scores": null,
+              "total": null,
+              "excluded": "binary cream-palette: tint hangat R-B=25 > 4 (probed 13 Des 2026: #F2E9D9 FAIL) — kandidat DIKELUARKAN"
+            },
+            {
+              "id": "canvas-warm-off-white",
+              "hex": "#E9E9E7",
+              "provenance": "warm cream digeser PL-G1 (binary cream-palette + jarak benchmark) — kehangatan tinggal jejak (tint R-B=2)",
+              "briefFit": 1,
+              "corpusCount": 6,
+              "tint": 2,
+              "carriers": [
+                "airbnb",
+                "apple"
+              ],
+              "minBenchmarkDelta": 29,
+              "paperDeltas": [
+                {
+                  "benchmark": "pangkas-senja",
+                  "paperHex": "#FFF6E8",
+                  "delta": 36
+                },
+                {
+                  "benchmark": "arunika",
+                  "paperHex": "#141311",
+                  "delta": 641
+                },
+                {
+                  "benchmark": "roda-pagi",
+                  "paperHex": "#F7F3EC",
+                  "delta": 29
+                },
+                {
+                  "benchmark": "ades-landing-page-v16",
+                  "paperHex": "#F5F5F5",
+                  "delta": 38
+                }
+              ],
+              "contrastGround": 14.34668826542902,
+              "contrastMuted": 4.938612276544109,
+              "scores": {
+                "briefFit": 1,
+                "refSupport": 2,
+                "corpusSupport": 2,
+                "gateMargin": 0
+              },
+              "total": 9
+            },
+            {
+              "id": "canvas-neutral-off-white",
+              "hex": "#E9E9E9",
+              "provenance": "kanvas netral #E9E9E9 — pendaratan netral pergeseran PL-G1 yang sama dengan #E9E9E7 (lightness sama, tint hangat R-B 2 -> 0); lolos binary (tint 0 <= 4), jarak benchmark, kontras (probed Fase 28)",
+              "briefFit": 2,
+              "corpusCount": 17,
+              "tint": 0,
+              "carriers": [
+                "airbnb",
+                "apple"
+              ],
+              "minBenchmarkDelta": 27,
+              "paperDeltas": [
+                {
+                  "benchmark": "pangkas-senja",
+                  "paperHex": "#FFF6E8",
+                  "delta": 36
+                },
+                {
+                  "benchmark": "arunika",
+                  "paperHex": "#141311",
+                  "delta": 643
+                },
+                {
+                  "benchmark": "roda-pagi",
+                  "paperHex": "#F7F3EC",
+                  "delta": 27
+                },
+                {
+                  "benchmark": "ades-landing-page-v16",
+                  "paperHex": "#F5F5F5",
+                  "delta": 36
+                }
+              ],
+              "contrastGround": 14.365569547735086,
+              "contrastMuted": 4.945111848491897,
+              "scores": {
+                "briefFit": 2,
+                "refSupport": 2,
+                "corpusSupport": 2,
+                "gateMargin": 0
+              },
+              "total": 12
+            },
+            {
+              "id": "canvas-pure-white",
+              "hex": "#FFFFFF",
+              "provenance": "airbnb/apple canvas #ffffff (\"default page floor\")",
+              "briefFit": 0,
+              "corpusCount": 66,
+              "tint": 0,
+              "carriers": [
+                "airbnb",
+                "apple"
+              ],
+              "minBenchmarkDelta": 30,
+              "paperDeltas": [
+                {
+                  "benchmark": "pangkas-senja",
+                  "paperHex": "#FFF6E8",
+                  "delta": 32
+                },
+                {
+                  "benchmark": "arunika",
+                  "paperHex": "#141311",
+                  "delta": 709
+                },
+                {
+                  "benchmark": "roda-pagi",
+                  "paperHex": "#F7F3EC",
+                  "delta": 39
+                },
+                {
+                  "benchmark": "ades-landing-page-v16",
+                  "paperHex": "#F5F5F5",
+                  "delta": 30
+                }
+              ],
+              "contrastGround": 17.44106817290224,
+              "contrastMuted": 6.003801839222719,
+              "scores": {
+                "briefFit": 0,
+                "refSupport": 2,
+                "corpusSupport": 2,
+                "gateMargin": 0
+              },
+              "total": 6
+            }
+          ],
+          "choice": {
+            "winner": "canvas-neutral-off-white",
+            "tieBreak": null,
+            "weights": {
+              "briefFit": 3,
+              "refSupport": 2,
+              "corpusSupport": 1,
+              "gateMargin": 1
+            }
+          }
+        },
+        {
+          "axis": "palette",
+          "value": "ground=#211812, band=#33271F, canvas=#E9E9E9, primary=#2C6196, muted=#6E6153, field=#FFFFFF",
+          "rule": "PL-1/2/3: SATU aksen (prinsip one-accent, >= 2 brand); hue aksen dari keluarga hue primary referensi (dihitung, bukan disalin); ground/band/muted dari tabel HSL tercatat (hangat, bukan hitam murni)",
+          "principles": [
+            {
+              "principle": "One accent, used scarcely — most pages 90% white + ink with one or two accent moments.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "One accent, non-negotiable, with a dark-surface variant — never a second brand color.",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "hue aksen 210 dari apple primary #0066cc (design-md/apple/DESIGN.md); disintesis ke #2C6196 (S55/L38, kalibrasi starbucks tier rule)"
+          ],
+          "candidates": [
+            {
+              "id": "accent-red",
+              "hue": 349,
+              "family": "red",
+              "tier": "selected",
+              "sourceBrand": "airbnb",
+              "via": "primary",
+              "sourceHex": "#ff385c",
+              "carriers": [
+                "airbnb"
+              ],
+              "corpusCount": 21,
+              "hex": "#962C3F",
+              "lightness": 38,
+              "darkened": false,
+              "contrast": 7.6955347970207475,
+              "minBenchmarkDelta": 94,
+              "benchmarkDeltas": [
+                {
+                  "benchmark": "pangkas-senja",
+                  "signalHex": "#B23E0F",
+                  "delta": 94
+                },
+                {
+                  "benchmark": "arunika",
+                  "signalHex": "#E8A33D",
+                  "delta": 203
+                },
+                {
+                  "benchmark": "roda-pagi",
+                  "signalHex": "#FF7A2F",
+                  "delta": 199
+                },
+                {
+                  "benchmark": "ades-landing-page-v16",
+                  "signalHex": "#7FB069",
+                  "delta": 197
+                }
+              ],
+              "scores": {
+                "briefFit": 1,
+                "refSupport": 2,
+                "corpusSupport": 2,
+                "gateMargin": 1
+              },
+              "total": 10
+            },
+            {
+              "id": "accent-blue",
+              "hue": 210,
+              "family": "blue",
+              "tier": "selected",
+              "sourceBrand": "apple",
+              "via": "primary",
+              "sourceHex": "#0066cc",
+              "carriers": [
+                "apple",
+                "hp"
+              ],
+              "corpusCount": 38,
+              "hex": "#2C6196",
+              "lightness": 38,
+              "darkened": false,
+              "contrast": 6.446911148944475,
+              "minBenchmarkDelta": 207,
+              "benchmarkDeltas": [
+                {
+                  "benchmark": "pangkas-senja",
+                  "signalHex": "#B23E0F",
+                  "delta": 304
+                },
+                {
+                  "benchmark": "arunika",
+                  "signalHex": "#E8A33D",
+                  "delta": 343
+                },
+                {
+                  "benchmark": "roda-pagi",
+                  "signalHex": "#FF7A2F",
+                  "delta": 339
+                },
+                {
+                  "benchmark": "ades-landing-page-v16",
+                  "signalHex": "#7FB069",
+                  "delta": 207
+                }
+              ],
+              "scores": {
+                "briefFit": 2,
+                "refSupport": 1,
+                "corpusSupport": 2,
+                "gateMargin": 1
+              },
+              "total": 11
+            },
+            {
+              "id": "accent-green",
+              "hue": 145,
+              "family": "green",
+              "tier": "corpus",
+              "sourceBrand": "1win",
+              "via": "primary",
+              "sourceHex": "#00b24b",
+              "carriers": [],
+              "corpusCount": 11,
+              "hex": "#27864F",
+              "lightness": 34,
+              "darkened": true,
+              "contrast": 4.556096775892556,
+              "minBenchmarkDelta": 156,
+              "benchmarkDeltas": [
+                {
+                  "benchmark": "pangkas-senja",
+                  "signalHex": "#B23E0F",
+                  "delta": 275
+                },
+                {
+                  "benchmark": "arunika",
+                  "signalHex": "#E8A33D",
+                  "delta": 240
+                },
+                {
+                  "benchmark": "roda-pagi",
+                  "signalHex": "#FF7A2F",
+                  "delta": 260
+                },
+                {
+                  "benchmark": "ades-landing-page-v16",
+                  "signalHex": "#7FB069",
+                  "delta": 156
+                }
+              ],
+              "scores": {
+                "briefFit": 0,
+                "refSupport": 0,
+                "corpusSupport": 2,
+                "gateMargin": 0
+              },
+              "total": 2
+            }
+          ],
+          "choice": {
+            "winner": "accent-blue",
+            "tieBreak": null,
+            "weights": {
+              "briefFit": 3,
+              "refSupport": 2,
+              "corpusSupport": 1,
+              "gateMargin": 1
+            }
+          }
+        },
+        {
+          "axis": "palette-gate",
+          "value": "canvas #F2E9D9 (tint R-B=25) -> #E9E9E9 (tint R-B=0)",
+          "rule": "PL-G1-neutral: pendaratan netral pergeseran PL-G1 (probed Fase 28: #E9E9E9 PASS binary + delta 27 dari roda-pagi; tint R-B=0, tanpa jejak hangat) — tint hangat (R-B) <= 4 DAN delta >= 20 dari semua canvas benchmark",
+          "principles": [],
+          "notes": [
+            "Kompromi tercatat: prinsip starbucks warm cream digeser ke netral (bukan jejak hangat) karena brief menyukai netral/sejuk; trade-dress guard tidak kena (bukan hex persis brand mana pun)."
+          ]
+        },
+        {
+          "axis": "palette-verification",
+          "value": "lolos",
+          "rule": "PL-4/5/6: bukan palet katalog mana pun (banding hex); aksen/canvas jauh dari semua benchmark; kontras >= 4,5; trade-dress guard 0 peringatan",
+          "principles": [],
+          "notes": [
+            "pangkas-senja: signal delta 304 / paper delta -",
+            "pangkas-senja: signal delta - / paper delta 36",
+            "arunika: signal delta 343 / paper delta -",
+            "arunika: signal delta - / paper delta 643",
+            "roda-pagi: signal delta 339 / paper delta -",
+            "roda-pagi: signal delta - / paper delta 27",
+            "ades-landing-page-v16: signal delta 207 / paper delta -",
+            "ades-landing-page-v16: signal delta - / paper delta 36"
+          ]
+        },
+        {
+          "axis": "type",
+          "value": "Manrope (satu keluarga); H1 clamp(34px, 5.5vw, 54px) / 500; H2 clamp(34px, 5.5vw, 54px) / 400 — ukuran sama, beda bobot + warna",
+          "rule": "TY-1/2/3: satu keluarga (substitute konsensus referensi — Inter >= 2 brand, dipakai Manrope karena Inter ditandai overused-font oleh binary); hierarki dari bobot + warna pada ukuran yang sama (starbucks); H1 modest (airbnb); bobot heading di-cap 500 oleh gate unslop U3",
+          "principles": [
+            {
+              "principle": "Hierarchy from weight, rules and grid — flat surface, zero elevation.",
+              "brand": "aljazeera",
+              "source": "design-md/aljazeera/DESIGN.md"
+            },
+            {
+              "principle": "Headlines light (400) even at 57px — size alone builds hierarchy; weight 500 marks action only.",
+              "brand": "circleci",
+              "source": "design-md/circleci/DESIGN.md"
+            },
+            {
+              "principle": "Hierarchy can come from weight contrast at modest sizes rather than large type.",
+              "brand": "gemini",
+              "source": "design-md/gemini/DESIGN.md"
+            },
+            {
+              "principle": "Hierarchy can be carried by size alone while weight stays uniformly light.",
+              "brand": "langchain",
+              "source": "design-md/langchain/DESIGN.md"
+            },
+            {
+              "principle": "Hierarchy can come from size and colour alone when weights stay deliberately light.",
+              "brand": "mercury",
+              "source": "design-md/mercury/DESIGN.md"
+            },
+            {
+              "principle": "In information products, hierarchy should come from size and weight, never color — color is reserved for status.",
+              "brand": "mydealz",
+              "source": "design-md/mydealz/DESIGN.md"
+            },
+            {
+              "principle": "Weight contrast can carry hierarchy more than size: adjacent sizes still read as distinct levels when weights are far apart.",
+              "brand": "nerdwallet",
+              "source": "design-md/nerdwallet/DESIGN.md"
+            },
+            {
+              "principle": "One size, one line: when every character is 16px on a 24px line, hierarchy must come from weight, color, and text marks — and that constraint becomes the brand.",
+              "brand": "planetscale",
+              "source": "design-md/planetscale/DESIGN.md"
+            },
+            {
+              "principle": "Weight ladder as hierarchy: five weights of one open-source family (400-800) can carry a whole system without a second typeface or a display variant.",
+              "brand": "posthog",
+              "source": "design-md/posthog/DESIGN.md"
+            },
+            {
+              "principle": "Hierarchy can be carried by weight + color at identical size, not by size steps — H1 and H2 share 24px and differ only in weight and color.",
+              "brand": "starbucks",
+              "source": "design-md/starbucks/DESIGN.md"
+            },
+            {
+              "principle": "Hierarchy can come from weight and grey alone on a fixed size base, without size steps",
+              "brand": "threads",
+              "source": "design-md/threads/DESIGN.md"
+            },
+            {
+              "principle": "Withholding is a luxury signal: one 12px size for everything, hierarchy only from weight and placement",
+              "brand": "ysl",
+              "source": "design-md/ysl/DESIGN.md"
+            },
+            {
+              "principle": "Let photography carry visual weight so typography can stay modest.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "Inter disebut sebagai substitute oleh: airbnb, apple",
+            "Manrope disebut sebagai substitute oleh: 1win, pinterest, renault, starbucks (starbucks: \"substitutes Inter, Manrope, or Nunito Sans\")",
+            "Geist disebut sebagai substitute oleh: 1win, mintlify, monday, opencode.ai, replicate, resend, retool, squareup, supabase, v0, vercel (1win: \"Substitute: Manrope or Geist if Inter unavailable\"; vercel/v0 memakai Geist sebagai keluarga utama) — corpusSupport 2 (11 brand) vs 1 Manrope/Nunito (4 brand); Geist DIEKSKLUSI binary overused-font (Fase 30) walau corpus-nya terbesar",
+            "Inter FAIL binary overused-font (probed 13 Des 2026) dan Geist FAIL (probed 14 Des 2026, judge Lensa Timur); Manrope + Nunito Sans PASS — keluarga terpilih adalah anggota pool substitute yang lolos binary",
+            "displayWeight 700 (airbnb \"Display 28px/700\") di-cap 500 oleh unslop U3; h2Weight = displayWeight - 100 = 400 (langkah bobot dipertahankan)",
+            "briefFit 0 untuk semua kandidat keluarga font (tidak ada brief yang menyebut tipografi) — pemenang diputus refSupport + corpusSupport + urutan kandidat"
+          ],
+          "candidates": [
+            {
+              "id": "type-inter",
+              "family": "Inter",
+              "carriers": [
+                "airbnb",
+                "apple"
+              ],
+              "corpusCount": 63,
+              "scores": null,
+              "total": null,
+              "excluded": "binary overused-font (probed 13 Des 2026: \"Primary font: inter\" FAIL; Manrope PASS) — kandidat DIKELUARKAN, bukan di-skor"
+            },
+            {
+              "id": "type-manrope",
+              "family": "Manrope",
+              "carriers": [
+                "1win",
+                "pinterest",
+                "renault",
+                "starbucks"
+              ],
+              "corpusCount": 4,
+              "scores": {
+                "briefFit": 0,
+                "refSupport": 0,
+                "corpusSupport": 1,
+                "gateMargin": 0
+              },
+              "total": 1
+            },
+            {
+              "id": "type-nunito-sans",
+              "family": "Nunito Sans",
+              "carriers": [
+                "mydealz",
+                "ollama",
+                "starbucks",
+                "storybook"
+              ],
+              "corpusCount": 4,
+              "scores": {
+                "briefFit": 0,
+                "refSupport": 0,
+                "corpusSupport": 1,
+                "gateMargin": 0
+              },
+              "total": 1
+            },
+            {
+              "id": "type-geist",
+              "family": "Geist",
+              "carriers": [
+                "1win",
+                "mintlify",
+                "monday",
+                "opencode.ai",
+                "replicate",
+                "resend",
+                "retool",
+                "squareup",
+                "supabase",
+                "v0",
+                "vercel"
+              ],
+              "corpusCount": 11,
+              "scores": null,
+              "total": null,
+              "excluded": "binary overused-font (probed 14 Des 2026 di judge Lensa Timur: \"Primary font: geist\" FAIL; Manrope + Nunito Sans PASS) — kandidat DIKELUARKAN, bukan di-skor"
+            }
+          ],
+          "choice": {
+            "winner": "type-manrope",
+            "tieBreak": "candidate-order",
+            "weights": {
+              "briefFit": 3,
+              "refSupport": 2,
+              "corpusSupport": 1,
+              "gateMargin": 1
+            }
+          }
+        },
+        {
+          "axis": "hero",
+          "value": "editorial-asymmetric",
+          "rule": "HR-1: foto memimpin, H1 modest (airbnb: photography carries weight, typography modest; apple: UI recedes so the product speaks). Pemenang editorial-asymmetric — kolom copy + kolom foto offset — split/asymmetric dari korpus. BUKAN monument-wordmark (Senja: wordmark raksasa, melanggar H1 modest) atau evidence-strip (v16: hero loud-heavy terukur).",
+          "principles": [
+            {
+              "principle": "Let photography carry visual weight so typography can stay modest.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "UI recedes so the product speaks — no decorative gradients, no shadows on chrome.",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "H1 modest (sama ukuran dengan H2, 500) — bukan wordmark raksasa, bukan display 84-120px",
+            "Komposisi split/asymmetric dari korpus (bukan bentuk Arunika: palet/tipe/copy/foto dari deal)"
+          ],
+          "candidates": [
+            {
+              "id": "full-bleed-photo",
+              "value": "full-bleed-photo",
+              "provenance": "HR-1: foto adalah ground, H1 modest menempel (airbnb/apple + korpus)",
+              "carriers": [
+                "airbnb",
+                "apple"
+              ],
+              "corpusCount": 2,
+              "briefFit": 1,
+              "scores": {
+                "briefFit": 1,
+                "refSupport": 2,
+                "corpusSupport": 1,
+                "gateMargin": 0
+              },
+              "total": 8
+            },
+            {
+              "id": "editorial-asymmetric",
+              "value": "editorial-asymmetric (kolom copy + kolom foto offset)",
+              "provenance": "split 7/5-6/6 (cal/claude/clay/clickhouse) + asymmetric (starbucks/openai/pinterest/mastercard) — komposisi generik, bukan bentuk Arunika",
+              "carriers": [],
+              "corpusCount": 8,
+              "briefFit": 2,
+              "scores": {
+                "briefFit": 2,
+                "refSupport": 0,
+                "corpusSupport": 2,
+                "gateMargin": 0
+              },
+              "total": 8
+            },
+            {
+              "id": "immersive-image",
+              "value": "immersive-image (satu foto dominan 70vh, copy rendah menempel)",
+              "provenance": "HR-1 + pattern hero-photo-human-moment (pilih split atau immersive menurut kekuatan copy + aset)",
+              "carriers": [
+                "airbnb",
+                "apple"
+              ],
+              "corpusCount": 2,
+              "briefFit": 1,
+              "scores": {
+                "briefFit": 1,
+                "refSupport": 2,
+                "corpusSupport": 1,
+                "gateMargin": 0
+              },
+              "total": 8
+            },
+            {
+              "id": "text-led",
+              "value": "text-led (copy memimpin, foto sebagai band di bawah CTA)",
+              "provenance": "scaffold narrative compiler (compile.mjs: text-led hero — foto menjadi band di bawah copy)",
+              "carriers": [],
+              "corpusCount": 0,
+              "briefFit": 2,
+              "scores": {
+                "briefFit": 2,
+                "refSupport": 0,
+                "corpusSupport": 0,
+                "gateMargin": 0
+              },
+              "total": 6
+            },
+            {
+              "id": "monument-wordmark",
+              "value": "monument-wordmark (wordmark raksasa di atas foto)",
+              "provenance": "Senja (benchmark) — signature wordmark",
+              "carriers": [],
+              "corpusCount": 0,
+              "briefFit": 0,
+              "excluded": "signature benchmark Senja (wordmark raksasa) + melanggar H1 modest (HR-1) — kandidat DIKELUARKAN",
+              "scores": null,
+              "total": null
+            },
+            {
+              "id": "evidence-strip",
+              "value": "evidence-strip (H1 janji + strip fakta + pill live)",
+              "provenance": "v16 (benchmark) + pola Roda Pagi — hero loud-heavy terukur (13 elemen keras, 7/10)",
+              "carriers": [],
+              "corpusCount": 0,
+              "briefFit": 0,
+              "excluded": "hero benchmark v16 / pola Roda Pagi (loud-heavy terukur) — kandidat DIKELUARKAN (fail-closed)",
+              "scores": null,
+              "total": null
+            },
+            {
+              "id": "demo-led",
+              "value": "demo-led (demo hidup di hero)",
+              "provenance": "compiler framing demo-led",
+              "carriers": [],
+              "corpusCount": 0,
+              "briefFit": 0,
+              "excluded": "butuh deklarasi hero.demo yang tidak ada di brief — compiler merender kotak TODO di hero bila dipaksakan",
+              "scores": null,
+              "total": null
+            },
+            {
+              "id": "interaction-led",
+              "value": "interaction-led (elemen interaktif di hero)",
+              "provenance": "compiler framing interaction-led",
+              "carriers": [],
+              "corpusCount": 0,
+              "briefFit": 0,
+              "excluded": "butuh deklarasi hero.interaction yang tidak ada di brief — compiler merender kotak TODO di hero bila dipaksakan",
+              "scores": null,
+              "total": null
+            }
+          ],
+          "choice": {
+            "winner": "editorial-asymmetric",
+            "tieBreak": "briefFit",
+            "weights": {
+              "briefFit": 3,
+              "refSupport": 2,
+              "corpusSupport": 1,
+              "gateMargin": 1
+            }
+          }
+        },
+        {
+          "axis": "moment",
+          "value": "lightbox-gallery",
+          "rule": "MO-1: kedalaman datang dari foto, bukan chrome (airbnb: depth from photography; apple: one shadow reserved for product imagery). Pemenang lightbox-gallery — lightbox galeri (PhotoSwipe) — foto dibuka ukuran penuh. BUKAN scroll-progress (v13: chrome, bukan foto) atau scrollytelling-process (Arunika: momen proses, bukan galeri).",
+          "principles": [
+            {
+              "principle": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows.",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "Direalisasikan compiler lewat binding C-18 (momen -> lightbox-grid) + pattern photoswipe-lightbox-gallery + section galeri"
+          ],
+          "candidates": [
+            {
+              "id": "lightbox-gallery",
+              "value": "lightbox-gallery",
+              "provenance": "MO-1: kedalaman dari foto, bukan chrome (airbnb/apple)",
+              "carriers": [
+                "airbnb",
+                "apple"
+              ],
+              "corpusCount": 3,
+              "briefFit": 1,
+              "scores": {
+                "briefFit": 1,
+                "refSupport": 2,
+                "corpusSupport": 1,
+                "gateMargin": 0
+              },
+              "total": 8
+            },
+            {
+              "id": "horizontal-gallery",
+              "value": "horizontal-gallery (galeri horizontal scroll-snap bernomor)",
+              "provenance": "pattern horizontal-scroll-gallery (terverifikasi, render + ukur) + rail horizontal-scroll nike di korpus",
+              "carriers": [],
+              "corpusCount": 1,
+              "briefFit": 2,
+              "scores": {
+                "briefFit": 2,
+                "refSupport": 0,
+                "corpusSupport": 1,
+                "gateMargin": 0
+              },
+              "total": 7
+            },
+            {
+              "id": "feature-gallery",
+              "value": "feature-gallery (satu foto utama lebar penuh + grid pendukung, semua lightbox)",
+              "provenance": "dji \"large photo gallery left\" + meta \"hero gallery ~58%\" (layoutPatterns korpus)",
+              "carriers": [],
+              "corpusCount": 2,
+              "briefFit": 1,
+              "scores": {
+                "briefFit": 1,
+                "refSupport": 0,
+                "corpusSupport": 1,
+                "gateMargin": 0
+              },
+              "total": 4
+            },
+            {
+              "id": "scroll-progress",
+              "value": "scroll-progress (progress bar scroll)",
+              "provenance": "v13 (benchmark) — momen turunan referensi versi sebelumnya",
+              "carriers": [],
+              "corpusCount": 0,
+              "briefFit": 0,
+              "excluded": "momen benchmark v13 + chrome (progress bar), bukan kedalaman-dari-foto (MO-1) + tidak ada binding galeri — kandidat DIKELUARKAN",
+              "scores": null,
+              "total": null
+            },
+            {
+              "id": "scrollytelling-process",
+              "value": "scrollytelling-process (proses sticky scrollytelling)",
+              "provenance": "Arunika (benchmark) — momen proses, bukan galeri",
+              "carriers": [],
+              "corpusCount": 0,
+              "briefFit": 0,
+              "excluded": "momen proses benchmark (Arunika), BUKAN momen galeri — mengikatnya ke galleryForm adalah category error — kandidat DIKELUARKAN",
+              "scores": null,
+              "total": null
+            }
+          ],
+          "choice": {
+            "winner": "lightbox-gallery",
+            "tieBreak": null,
+            "weights": {
+              "briefFit": 3,
+              "refSupport": 2,
+              "corpusSupport": 1,
+              "gateMargin": 1
+            }
+          }
+        },
+        {
+          "axis": "anatomy",
+          "value": "button pill 9999px / 12px 24px; card 12px; input 8px; shadow one-tier; divider hairline",
+          "rule": "AN-1/2/3/4/5: sistem radius + shadow + divider dari nilai pool anatomi (sourced); sub-sumbu dipilih lewat skor kandidat yang sama (briefFit 0 — brief tidak menyebut bentuk komponen; pemenang diputus refSupport + corpusSupport + urutan kandidat)",
+          "principles": [
+            {
+              "principle": "button-primary — bg #0066cc, text #ffffff, SF Pro Text 17px/400, radius 9999px pill, padding 11px 22px; active scale(0.95); focus 2px #0071e3 outline",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            },
+            {
+              "principle": "button-pill-rausch — bg #ff385c, text white, 14px/500, radius 9999px, padding 10px 20px",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "button-primary-pill — bg #fcd535, text black, radius 9999px, padding 14px 32px — top-of-page sign-up moments only, sparingly",
+              "brand": "binance",
+              "source": "design-md/binance/DESIGN.md"
+            },
+            {
+              "principle": "button-primary — bg #1868db, white label 16px/600, radius 9999px, padding 12px 24px",
+              "brand": "loom",
+              "source": "design-md/loom/DESIGN.md"
+            },
+            {
+              "principle": "button-primary — bg #141413, text #faf9f5, body 17px/400, radius 10px, padding 12px 24px, height 36px",
+              "brand": "anthropic",
+              "source": "design-md/anthropic/DESIGN.md"
+            },
+            {
+              "principle": "button-primary — bg #fcd535, text #181a20 black, button 14px/600, radius 6px, padding 12px 24px, height 40px; active #f0b90b; disabled #3a3a1f",
+              "brand": "binance",
+              "source": "design-md/binance/DESIGN.md"
+            },
+            {
+              "principle": "signature-coral-card — bg #aa2d00, text white, radius 12px, padding 48px, h2 display-md + supporting copy + secondary-on-dark CTA",
+              "brand": "airtable",
+              "source": "design-md/airtable/DESIGN.md"
+            },
+            {
+              "principle": "feature-card — bg #f5f5f5, radius 12px, padding 32px; small icon, title-md headline, body-md description",
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md"
+            },
+            {
+              "principle": "code-window-card — bg #181715 with #1f1e1b inner code block, JetBrains Mono 14px, radius 12px, padding 24px — signature visual of Claude Code pages",
+              "brand": "claude",
+              "source": "design-md/claude/DESIGN.md"
+            },
+            {
+              "principle": "text-input — bg #2e3035, text ink, placeholder #53575f, hairline border, radius 8px, padding 8px 12px",
+              "brand": "1win",
+              "source": "design-md/1win/DESIGN.md"
+            },
+            {
+              "principle": "search-input — bg #f5f4ed, radius 8px, padding 0 16px 0 36px, height 30px, width 240px",
+              "brand": "anthropic",
+              "source": "design-md/anthropic/DESIGN.md"
+            },
+            {
+              "principle": "text-input — bg #ffffff, 1px hairline border, radius 8px, padding 10px 14px, height 40px; focus border thickens/shifts to ink",
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md"
+            },
+            {
+              "principle": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows.",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            },
+            {
+              "principle": "text-input — bg #2e3035, text ink, placeholder #53575f, hairline border, radius 8px, padding 8px 12px",
+              "brand": "1win",
+              "source": "design-md/1win/DESIGN.md"
+            },
+            {
+              "principle": "reservation-card — white, radius 14px, 1px hairline border, single shadow tier, padding 24px, sticky right rail",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "store-utility-card — bg #ffffff, 1px hairline border, radius 18px, padding 24px; 1:1 product image, body-strong name, body price, text-link",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "POOL direction-axes.json: button ana-btn-primary-pill; padding ana-btn-primary-pad-12x24; card ana-card-r12; input ana-input-r8; shadow ana-shadow-one-tier; divider ana-hairline-not-shadow — nilai pool anatomi (sourced)",
+            "button: pill 9999px menang atas r8 (lihat candidates)",
+            "card: 12px; input: 8px; shadow: one-tier; divider: hairline",
+            "gap: bentuk harga price-board vs ledger — tidak ada prinsip yang membedakan (pool gap ANA, C-08)",
+            "gap: taksonomi cardKind — bukan keputusan desain referensi (pool gap ANA, U-05)"
+          ],
+          "candidates": [
+            {
+              "subAxis": "button-radius",
+              "winner": "ana-btn-primary-pill",
+              "tieBreak": "candidate-order",
+              "candidates": [
+                {
+                  "id": "ana-btn-primary-pill",
+                  "value": "Button-primary radius pill / 9999px",
+                  "rule": "Tombol utama berbentuk pil penuh: 26 brand memakai radius 9999px pada button-primary. Sinyal aksi utama berbentuk kapsul (apple: \"The full-pill radius IS the brand action signal\"). Berkonflik dengan small-radius/square — lihat CX-001/CX-002.",
+                  "brands": [
+                    "apple",
+                    "airbnb",
+                    "binance",
+                    "loom"
+                  ],
+                  "carriers": [
+                    "apple",
+                    "airbnb"
+                  ],
+                  "corpusCount": 4,
+                  "principles": [
+                    {
+                      "principle": "button-primary — bg #0066cc, text #ffffff, SF Pro Text 17px/400, radius 9999px pill, padding 11px 22px; active scale(0.95); focus 2px #0071e3 outline",
+                      "brand": "apple",
+                      "source": "design-md/apple/DESIGN.md"
+                    },
+                    {
+                      "principle": "button-pill-rausch — bg #ff385c, text white, 14px/500, radius 9999px, padding 10px 20px",
+                      "brand": "airbnb",
+                      "source": "design-md/airbnb/DESIGN.md"
+                    },
+                    {
+                      "principle": "button-primary-pill — bg #fcd535, text black, radius 9999px, padding 14px 32px — top-of-page sign-up moments only, sparingly",
+                      "brand": "binance",
+                      "source": "design-md/binance/DESIGN.md"
+                    },
+                    {
+                      "principle": "button-primary — bg #1868db, white label 16px/600, radius 9999px, padding 12px 24px",
+                      "brand": "loom",
+                      "source": "design-md/loom/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 2,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 5
+                },
+                {
+                  "id": "ana-btn-primary-r8",
+                  "value": "Button-primary radius 8px",
+                  "rule": "Varian tombol utama radius kecil: 20 brand memakai radius 8px (airbnb button-primary 8px; cal, claude, clickhouse, composio, cursor, expo, hashicorp, intercom, ...).",
+                  "brands": [
+                    "airbnb",
+                    "cal",
+                    "claude"
+                  ],
+                  "carriers": [
+                    "airbnb"
+                  ],
+                  "corpusCount": 3,
+                  "principles": [
+                    {
+                      "principle": "button-primary — bg #ff385c, text #ffffff, 16px/500, radius 8px, padding 14px 24px, height 48px",
+                      "brand": "airbnb",
+                      "source": "design-md/airbnb/DESIGN.md"
+                    },
+                    {
+                      "principle": "button-primary — bg #111111, text #ffffff, Inter button 14px/600, radius 8px, padding 12px 20px, height 40px; active #242424",
+                      "brand": "cal",
+                      "source": "design-md/cal/DESIGN.md"
+                    },
+                    {
+                      "principle": "button-primary — bg #cc785c, text #ffffff, button 14px/500, radius 8px, padding 12px 20px, height 40px; active #a9583e",
+                      "brand": "claude",
+                      "source": "design-md/claude/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 2,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 5
+                }
+              ]
+            },
+            {
+              "subAxis": "button-padding",
+              "winner": "ana-btn-primary-pad-12x24",
+              "tieBreak": "candidate-order",
+              "candidates": [
+                {
+                  "id": "ana-btn-primary-pad-12x24",
+                  "value": "Button-primary padding 12px 24px",
+                  "rule": "Dua padding tombol utama yang dominan: 12px 24px (12 brand) dan 8px 16px (11 brand). Keduanya berprovenance; deal memilih satu.",
+                  "brands": [
+                    "anthropic",
+                    "binance"
+                  ],
+                  "carriers": [],
+                  "corpusCount": 2,
+                  "principles": [
+                    {
+                      "principle": "button-primary — bg #141413, text #faf9f5, body 17px/400, radius 10px, padding 12px 24px, height 36px",
+                      "brand": "anthropic",
+                      "source": "design-md/anthropic/DESIGN.md"
+                    },
+                    {
+                      "principle": "button-primary — bg #fcd535, text #181a20 black, button 14px/600, radius 6px, padding 12px 24px, height 40px; active #f0b90b; disabled #3a3a1f",
+                      "brand": "binance",
+                      "source": "design-md/binance/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 0,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 1
+                },
+                {
+                  "id": "ana-btn-primary-pad-8x16",
+                  "value": "Button-primary padding 8px 16px",
+                  "rule": "Dua padding tombol utama yang dominan: 12px 24px (12 brand) dan 8px 16px (11 brand). Keduanya berprovenance; deal memilih satu.",
+                  "brands": [
+                    "ghost",
+                    "sanity"
+                  ],
+                  "carriers": [],
+                  "corpusCount": 2,
+                  "principles": [
+                    {
+                      "principle": "button-primary — bg #15171a, white SemiBold 14px, radius 6px, padding 8px 16px, height 39px, level-1 shadow",
+                      "brand": "ghost",
+                      "source": "design-md/ghost/DESIGN.md"
+                    },
+                    {
+                      "principle": "button-primary-pill — bg #f36458, text #ffffff, 16px waldenburgNormal 400, radius 99999px, padding 8px 16px; hover bg #0052ef",
+                      "brand": "sanity",
+                      "source": "design-md/sanity/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 0,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 1
+                }
+              ]
+            },
+            {
+              "subAxis": "card-radius",
+              "winner": "ana-card-r12",
+              "tieBreak": "candidate-order",
+              "candidates": [
+                {
+                  "id": "ana-card-r12",
+                  "value": "Card radius 12px",
+                  "rule": "Radius kartu paling umum: 30 brand memakai radius 12px pada kartu.",
+                  "brands": [
+                    "airtable",
+                    "cal",
+                    "claude"
+                  ],
+                  "carriers": [],
+                  "corpusCount": 3,
+                  "principles": [
+                    {
+                      "principle": "signature-coral-card — bg #aa2d00, text white, radius 12px, padding 48px, h2 display-md + supporting copy + secondary-on-dark CTA",
+                      "brand": "airtable",
+                      "source": "design-md/airtable/DESIGN.md"
+                    },
+                    {
+                      "principle": "feature-card — bg #f5f5f5, radius 12px, padding 32px; small icon, title-md headline, body-md description",
+                      "brand": "cal",
+                      "source": "design-md/cal/DESIGN.md"
+                    },
+                    {
+                      "principle": "code-window-card — bg #181715 with #1f1e1b inner code block, JetBrains Mono 14px, radius 12px, padding 24px — signature visual of Claude Code pages",
+                      "brand": "claude",
+                      "source": "design-md/claude/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 0,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 1
+                },
+                {
+                  "id": "ana-card-r16",
+                  "value": "Card radius 16px",
+                  "rule": "Varian radius kartu kedua: 19 brand memakai radius 16px.",
+                  "brands": [
+                    "anthropic",
+                    "circleci",
+                    "composio"
+                  ],
+                  "carriers": [],
+                  "corpusCount": 3,
+                  "principles": [
+                    {
+                      "principle": "announcement-card — bg #f5f4ed, radius 16px, padding 32px, 416px wide: dots row, title, description, two spec-rows, button-wide",
+                      "brand": "anthropic",
+                      "source": "design-md/anthropic/DESIGN.md"
+                    },
+                    {
+                      "principle": "hero-gradient-card — bg #1c273a with #0055ff radial glow top-right, H1 display 71px/500 white, radius 16px, padding 40px 0 0 40px, 1312x542px",
+                      "brand": "circleci",
+                      "source": "design-md/circleci/DESIGN.md"
+                    },
+                    {
+                      "principle": "spotlight-glow-card — bg #181818, display-md headline, radial blue glow behind, radius 16px, padding 48px",
+                      "brand": "composio",
+                      "source": "design-md/composio/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 0,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 1
+                },
+                {
+                  "id": "ana-card-r0",
+                  "value": "Card radius 0 (square)",
+                  "rule": "Kartu bersudut tajam: 11 brand memakai radius 0 (bmw, bmw-m, bugatti, character, dell-1996, ferrari, ibm, lamborghini, mckinsey, nike, ...). Berkonflik dengan kartu membulat — per-brand.",
+                  "brands": [
+                    "bmw",
+                    "bugatti",
+                    "ibm"
+                  ],
+                  "carriers": [],
+                  "corpusCount": 3,
+                  "principles": [
+                    {
+                      "principle": "model-card — bg #ffffff, radius 0, padding 24px; model render on #fafafa plate, name title-md 18px/700, tagline body-sm 14px/300, button-text-link LEARN MORE ›",
+                      "brand": "bmw",
+                      "source": "design-md/bmw/DESIGN.md"
+                    },
+                    {
+                      "principle": "model-photo-card — bg #000000 (no card surface), radius 0; 16:9 or 21:9 hero shot, name display-md 32px/2px, specs caption-uppercase, text-link DISCOVER",
+                      "brand": "bugatti",
+                      "source": "design-md/bugatti/DESIGN.md"
+                    },
+                    {
+                      "principle": "feature-card — bg #ffffff, ink text 16px/400, radius 0px, padding 24px, 1px #e0e0e0 border",
+                      "brand": "ibm",
+                      "source": "design-md/ibm/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 0,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 1
+                }
+              ]
+            },
+            {
+              "subAxis": "input-radius",
+              "winner": "ana-input-r8",
+              "tieBreak": "candidate-order",
+              "candidates": [
+                {
+                  "id": "ana-input-r8",
+                  "value": "Input/field radius 8px",
+                  "rule": "Input teks radius 8px: 7 brand (1win, anthropic, binance, cal, circleci, linear.app, shopify).",
+                  "brands": [
+                    "1win",
+                    "anthropic",
+                    "cal"
+                  ],
+                  "carriers": [],
+                  "corpusCount": 3,
+                  "principles": [
+                    {
+                      "principle": "text-input — bg #2e3035, text ink, placeholder #53575f, hairline border, radius 8px, padding 8px 12px",
+                      "brand": "1win",
+                      "source": "design-md/1win/DESIGN.md"
+                    },
+                    {
+                      "principle": "search-input — bg #f5f4ed, radius 8px, padding 0 16px 0 36px, height 30px, width 240px",
+                      "brand": "anthropic",
+                      "source": "design-md/anthropic/DESIGN.md"
+                    },
+                    {
+                      "principle": "text-input — bg #ffffff, 1px hairline border, radius 8px, padding 10px 14px, height 40px; focus border thickens/shifts to ink",
+                      "brand": "cal",
+                      "source": "design-md/cal/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 0,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 1
+                },
+                {
+                  "id": "ana-input-r0",
+                  "value": "Input/field radius 0 (square)",
+                  "rule": "Input bersudut tajam: 6 brand (bmw, bmw-m, chase, ibm, mckinsey, renault). Berkonflik dengan input membulat — per-brand.",
+                  "brands": [
+                    "bmw",
+                    "ibm",
+                    "mckinsey"
+                  ],
+                  "carriers": [],
+                  "corpusCount": 3,
+                  "principles": [
+                    {
+                      "principle": "button-primary — bg #1c69d4, text #ffffff, button 14px/700/0.5px, radius 0, padding 14px 32px, height 48px; active #0653b6",
+                      "brand": "bmw",
+                      "source": "design-md/bmw/DESIGN.md"
+                    },
+                    {
+                      "principle": "text-input — bg #f4f4f4, ink text 16px/400, radius 0px, padding 11px 16px; focus replaces bottom hairline with 2px #0f62fe underline",
+                      "brand": "ibm",
+                      "source": "design-md/ibm/DESIGN.md"
+                    },
+                    {
+                      "principle": "search-input — bg white, 1px #d0d0d0 border, 18px/300, padding 16px, radius 0px",
+                      "brand": "mckinsey",
+                      "source": "design-md/mckinsey/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 0,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 1
+                }
+              ]
+            },
+            {
+              "subAxis": "shadow",
+              "winner": "ana-shadow-one-tier",
+              "tieBreak": null,
+              "candidates": [
+                {
+                  "id": "ana-shadow-one-tier",
+                  "value": "Satu tier shadow maksimum / shadow hanya untuk imagery produk",
+                  "rule": "Prinsip shadow-discipline (support 55): maksimal satu tier shadow; apple membatasi satu shadow itu hanya untuk render produk. Airbnb: satu definisi shadow, 95% permukaan datar.",
+                  "brands": [
+                    "airbnb",
+                    "apple"
+                  ],
+                  "carriers": [
+                    "airbnb",
+                    "apple"
+                  ],
+                  "corpusCount": 2,
+                  "principles": [
+                    {
+                      "principle": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows.",
+                      "brand": "airbnb",
+                      "source": "design-md/airbnb/DESIGN.md"
+                    },
+                    {
+                      "principle": "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows.",
+                      "brand": "apple",
+                      "source": "design-md/apple/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 2,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 5
+                }
+              ]
+            },
+            {
+              "subAxis": "divider",
+              "winner": "ana-hairline-not-shadow",
+              "tieBreak": null,
+              "candidates": [
+                {
+                  "id": "ana-hairline-not-shadow",
+                  "value": "Hairline border sebagai pemisah (bukan shadow)",
+                  "rule": "Kedalaman dari hairline 1px + langkah permukaan, bukan shadow: 82 penyebutan \"hairline\" di spesifikasi komponen; 224 penyebutan \"border\".",
+                  "brands": [
+                    "1win",
+                    "airbnb",
+                    "apple"
+                  ],
+                  "carriers": [
+                    "airbnb",
+                    "apple"
+                  ],
+                  "corpusCount": 3,
+                  "principles": [
+                    {
+                      "principle": "text-input — bg #2e3035, text ink, placeholder #53575f, hairline border, radius 8px, padding 8px 12px",
+                      "brand": "1win",
+                      "source": "design-md/1win/DESIGN.md"
+                    },
+                    {
+                      "principle": "reservation-card — white, radius 14px, 1px hairline border, single shadow tier, padding 24px, sticky right rail",
+                      "brand": "airbnb",
+                      "source": "design-md/airbnb/DESIGN.md"
+                    },
+                    {
+                      "principle": "store-utility-card — bg #ffffff, 1px hairline border, radius 18px, padding 24px; 1:1 product image, body-strong name, body price, text-link",
+                      "brand": "apple",
+                      "source": "design-md/apple/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 2,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 5
+                }
+              ]
+            }
+          ],
+          "choice": {
+            "winner": "button pill 9999px / 12px 24px; card 12px; input 8px; shadow one-tier; divider hairline",
+            "tieBreak": null,
+            "weights": {
+              "briefFit": 3,
+              "refSupport": 2,
+              "corpusSupport": 1,
+              "gateMargin": 1
+            }
+          }
+        },
+        {
+          "axis": "motion",
+          "value": "hover color-only; scroll pacing bands; marquee none; durationMs null (gap)",
+          "rule": "MO-1/2: hover color-only + scroll pacing via band dari nilai pool motion (sourced); marquee none (brief mustNotDo); durasi/easing GAP (hanya 1 brand) — tidak dikarang",
+          "principles": [
+            {
+              "principle": "Don't add hover animations with scale or translate — interactions should be color-only (background/opacity shifts).",
+              "brand": "lamborghini",
+              "source": "design-md/lamborghini/DESIGN.md"
+            },
+            {
+              "principle": "Don't add hover state styling beyond what the system already encodes — primary darkens on press; nothing else changes.",
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md"
+            },
+            {
+              "principle": "Add hover animations with scale/translate transforms — Tesla's interactions are color-only",
+              "brand": "tesla",
+              "source": "design-md/tesla/DESIGN.md"
+            },
+            {
+              "principle": "Page bands with rounded top corners that overlap the previous band make scrolling feel like stacked sheets instead of hard breaks.",
+              "brand": "docker",
+              "source": "design-md/docker/DESIGN.md"
+            },
+            {
+              "principle": "Empty space as structure: long vertical silences of blank cream pace the scroll like chapters.",
+              "brand": "oura",
+              "source": "design-md/oura/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "POOL direction-axes.json: hover mot-hover-color-only; scroll mot-scroll-pacing-bands; marquee marquee-none (nilai pool mot-marquee-trust-only diveto brief) — nilai pool motion (sourced)",
+            "hover color-only (lamborghini+cal+tesla); scroll pacing via band (docker+oura)",
+            "marquee: none (brief mustNotDo: jangan marquee — nilai pool mot-marquee-trust-only tidak dipakai)",
+            "gap: angka durasi/easing motion — satu-satunya angka (tesla 0.33s, mot-transition-033) hanya 1 brand (fallback-corpus), tidak dipakai sebagai nilai sourced",
+            "gap: kanon ADES 550ms (mot-kanon-550) adalah default-flagged internal, BUKAN turunan referensi — tidak dimasukkan ke deal",
+            "gap: pin sebagai pola umum (mot-pin-scroll-media, 1 brand retool, fallback-corpus) — bukan slot deal"
+          ],
+          "candidates": [
+            {
+              "subAxis": "hover",
+              "winner": "mot-hover-color-only",
+              "tieBreak": null,
+              "candidates": [
+                {
+                  "id": "mot-hover-color-only",
+                  "value": "Hover color-only, tanpa scale/translate",
+                  "rule": "Interaksi hover hanya perubahan warna (background/opacity), bukan animasi scale/translate: lamborghini melarang hover scale/translate; cal/claude/clay/clickhouse melarang styling hover di luar yang sudah dikodekan; tesla (dontRule motion) searah — interaksinya color-only.",
+                  "brands": [
+                    "lamborghini",
+                    "cal",
+                    "tesla"
+                  ],
+                  "carriers": [],
+                  "corpusCount": 3,
+                  "principles": [
+                    {
+                      "principle": "Don't add hover animations with scale or translate — interactions should be color-only (background/opacity shifts).",
+                      "brand": "lamborghini",
+                      "source": "design-md/lamborghini/DESIGN.md"
+                    },
+                    {
+                      "principle": "Don't add hover state styling beyond what the system already encodes — primary darkens on press; nothing else changes.",
+                      "brand": "cal",
+                      "source": "design-md/cal/DESIGN.md"
+                    },
+                    {
+                      "principle": "Add hover animations with scale/translate transforms — Tesla's interactions are color-only",
+                      "brand": "tesla",
+                      "source": "design-md/tesla/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 0,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 1
+                }
+              ]
+            },
+            {
+              "subAxis": "scroll-pacing",
+              "winner": "mot-scroll-pacing-bands",
+              "tieBreak": null,
+              "candidates": [
+                {
+                  "id": "mot-scroll-pacing-bands",
+                  "value": "Scroll pacing via band (stacked sheets / chapters)",
+                  "rule": "Scroll diberi pace oleh band, bukan oleh durasi: docker membuat scroll terasa seperti lembar bertumpuk; oura memakai \"long vertical silences\" sebagai bab. Dua brand → sourced sebagai ARAH, bukan angka.",
+                  "brands": [
+                    "docker",
+                    "oura"
+                  ],
+                  "carriers": [],
+                  "corpusCount": 2,
+                  "principles": [
+                    {
+                      "principle": "Page bands with rounded top corners that overlap the previous band make scrolling feel like stacked sheets instead of hard breaks.",
+                      "brand": "docker",
+                      "source": "design-md/docker/DESIGN.md"
+                    },
+                    {
+                      "principle": "Empty space as structure: long vertical silences of blank cream pace the scroll like chapters.",
+                      "brand": "oura",
+                      "source": "design-md/oura/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 0,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 1
+                }
+              ]
+            },
+            {
+              "subAxis": "marquee",
+              "winner": "marquee-none",
+              "tieBreak": null,
+              "candidates": [
+                {
+                  "id": "mot-marquee-trust-only",
+                  "value": "Marquee hanya sebagai pita kepercayaan/logo/slogan",
+                  "rule": "Marquee ADA di korpus (12 hit) tetapi HANYA sebagai pita kepercayaan/logo/slogan: docker trust-marquee (RUN ON TRUST, 204px), figma marquee-strip (logo pelanggan, 36px), nerdwallet marquee-ribbon (slogan uppercase), jobright job-ticker (judul pekerjaan). Bukan pita harga — lihat gap.",
+                  "brands": [
+                    "docker",
+                    "figma",
+                    "nerdwallet",
+                    "jobright"
+                  ],
+                  "carriers": [],
+                  "corpusCount": 4,
+                  "principles": [
+                    {
+                      "principle": "trust-marquee — bg primary strip, square corners, 204px tall, RUN ON TRUST in GT Planar 172.8px/900, repeating",
+                      "brand": "docker",
+                      "source": "design-md/docker/DESIGN.md"
+                    },
+                    {
+                      "principle": "marquee-strip — thin black ribbon under nav scrolling customer logos in white, height 36px",
+                      "brand": "figma",
+                      "source": "design-md/figma/DESIGN.md"
+                    },
+                    {
+                      "principle": "marquee-ribbon — bg #a8ea4c gradient into #008254, text #008254, 14px/700 uppercase slogans, tilted a few degrees, bleeding past both viewport edges",
+                      "brand": "nerdwallet",
+                      "source": "design-md/nerdwallet/DESIGN.md"
+                    },
+                    {
+                      "principle": "job-ticker — full-width black band, white text 14px/500, padding 16px, continuously scrolling job titles with mint marks",
+                      "brand": "jobright",
+                      "source": "design-md/jobright/DESIGN.md"
+                    }
+                  ],
+                  "scores": null,
+                  "total": null,
+                  "excluded": "brief mustNotDo: jangan marquee — nilai pool tidak dipakai (veto brief, bukan gate keras)"
+                },
+                {
+                  "id": "marquee-none",
+                  "value": "Tanpa marquee",
+                  "rule": "Tidak ada marquee di halaman (bukan pola referensi yang dipakai deal ini)",
+                  "brands": [],
+                  "carriers": [],
+                  "corpusCount": 0,
+                  "principles": [],
+                  "scores": {
+                    "briefFit": 2,
+                    "refSupport": 0,
+                    "corpusSupport": 0,
+                    "gateMargin": 0
+                  },
+                  "total": 6
+                }
+              ]
+            }
+          ],
+          "choice": {
+            "winner": "hover color-only; scroll pacing bands; marquee none",
+            "tieBreak": null,
+            "weights": {
+              "briefFit": 3,
+              "refSupport": 2,
+              "corpusSupport": 1,
+              "gateMargin": 1
+            }
+          }
+        },
+        {
+          "axis": "density",
+          "value": "accent one-accent-scarce; rhythm tight-inside-generous-between; card gap 8-16px (dense areas); signalBudget null (gap)",
+          "rule": "DE-1/2/3: accent-discipline + tight-inside-generous-between + card-gap dense dari nilai pool densitas (sourced); angka anggaran signal/kata GAP — tidak dikarang",
+          "principles": [
+            {
+              "principle": "Single accent color: `{colors.primary}` (#ff385c — \"Rausch\") carries every primary CTA, the search orb, the heart save state, and the brand wordmark. Used scarcely — most pages are 90% white + ink with one or two Rausch moments.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "One accent, non-negotiable, with a dark-surface variant — never a second brand color.",
+              "brand": "apple",
+              "source": "data/reference-learnings/principles.json"
+            },
+            {
+              "principle": "One accent, used scarcely on dark for emphasis — scarcity is what makes it powerful.",
+              "brand": "binance",
+              "source": "data/reference-learnings/principles.json"
+            },
+            {
+              "principle": "Keep section breathing room generous (80px or larger). Density inside a section is fine — density between sections is not.",
+              "brand": "openai",
+              "source": "design-md/openai/DESIGN.md"
+            },
+            {
+              "principle": "8px base; sections pad 96-120px vertically and 48px at sides; space generous between sections, tight inside them",
+              "brand": "gitlab",
+              "source": "design-md/gitlab/DESIGN.md"
+            },
+            {
+              "principle": "Whitespace tight inside components, generous between them; mint panels act as breathing room that still carries content",
+              "brand": "nerdwallet",
+              "source": "design-md/nerdwallet/DESIGN.md"
+            },
+            {
+              "principle": "Max width ~1400px (legacy 1200px); gutters 24px desktop, 16px mobile; large gaps + tight interior, never the other way",
+              "brand": "vercel",
+              "source": "design-md/vercel/DESIGN.md"
+            },
+            {
+              "principle": "News density keeps gaps small — 8-16px between cards; newsletter card pads 20px; network sections breathe at 24px+",
+              "brand": "aljazeera",
+              "source": "design-md/aljazeera/DESIGN.md"
+            },
+            {
+              "principle": "Pin grids use 8px gutters — tightest in the system, so imagery effectively touches across columns",
+              "brand": "pinterest",
+              "source": "design-md/pinterest/DESIGN.md"
+            },
+            {
+              "principle": "Cards pad 16px; card rows stack with 8-12px gaps for maximum density; whitespace is rationed",
+              "brand": "mydealz",
+              "source": "design-md/mydealz/DESIGN.md"
+            },
+            {
+              "principle": "Property/city cards only 16px apart — open hero, dense marketplace below",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "POOL direction-axes.json: accent den-one-accent-scarce; rhythm den-tight-inside-generous-between; card gap den-card-gap-8-16 — nilai pool densitas (sourced)",
+            "accent one-accent-scarce (airbnb+apple+binance); rhythm tight-inside-generous-between (openai+gitlab+nerdwallet+vercel); card gap 8-16px di area dense (aljazeera+pinterest+mydealz+airbnb)",
+            "gap: angka anggaran elemen signal (6 atau angka apa pun) — accent-discipline menopang ADANYA anggaran, bukan angkanya (pool gap DEN, C-11/D3)",
+            "gap: anggaran kata per section (F11w 80 kata) — 0 hit di korpus (pool gap DEN, F11w)"
+          ],
+          "candidates": [
+            {
+              "subAxis": "accent",
+              "winner": "den-one-accent-scarce",
+              "tieBreak": null,
+              "candidates": [
+                {
+                  "id": "den-one-accent-scarce",
+                  "value": "One accent, used scarcely (accent-discipline)",
+                  "rule": "Prinsip accent-discipline (support 36; 137 doRules berdimensi accent-discipline): satu aksen, dipakai hemat — sebagian besar halaman 90% putih + ink dengan satu-dua momen aksen. Arah ini yang menopang ADANYA anggaran signal, bukan angkanya.",
+                  "brands": [
+                    "airbnb",
+                    "apple",
+                    "binance"
+                  ],
+                  "carriers": [
+                    "airbnb",
+                    "apple"
+                  ],
+                  "corpusCount": 3,
+                  "principles": [
+                    {
+                      "principle": "Single accent color: `{colors.primary}` (#ff385c — \"Rausch\") carries every primary CTA, the search orb, the heart save state, and the brand wordmark. Used scarcely — most pages are 90% white + ink with one or two Rausch moments.",
+                      "brand": "airbnb",
+                      "source": "design-md/airbnb/DESIGN.md"
+                    },
+                    {
+                      "principle": "One accent, non-negotiable, with a dark-surface variant — never a second brand color.",
+                      "brand": "apple",
+                      "source": "data/reference-learnings/principles.json"
+                    },
+                    {
+                      "principle": "One accent, used scarcely on dark for emphasis — scarcity is what makes it powerful.",
+                      "brand": "binance",
+                      "source": "data/reference-learnings/principles.json"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 2,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 5
+                }
+              ]
+            },
+            {
+              "subAxis": "rhythm",
+              "winner": "den-tight-inside-generous-between",
+              "tieBreak": null,
+              "candidates": [
+                {
+                  "id": "den-tight-inside-generous-between",
+                  "value": "Tight inside, generous between sections",
+                  "rule": "Kepadatan BOLEH di dalam section, TIDAK BOLEH antar-section: openai (breathing room ≥80px antar-section), gitlab (longgar antar-section, rapat di dalam), nerdwallet + vercel (large gaps + tight interior). Ini aturan densitas paling kuat di korpus.",
+                  "brands": [
+                    "openai",
+                    "gitlab",
+                    "nerdwallet",
+                    "vercel"
+                  ],
+                  "carriers": [],
+                  "corpusCount": 4,
+                  "principles": [
+                    {
+                      "principle": "Keep section breathing room generous (80px or larger). Density inside a section is fine — density between sections is not.",
+                      "brand": "openai",
+                      "source": "design-md/openai/DESIGN.md"
+                    },
+                    {
+                      "principle": "8px base; sections pad 96-120px vertically and 48px at sides; space generous between sections, tight inside them",
+                      "brand": "gitlab",
+                      "source": "design-md/gitlab/DESIGN.md"
+                    },
+                    {
+                      "principle": "Whitespace tight inside components, generous between them; mint panels act as breathing room that still carries content",
+                      "brand": "nerdwallet",
+                      "source": "design-md/nerdwallet/DESIGN.md"
+                    },
+                    {
+                      "principle": "Max width ~1400px (legacy 1200px); gutters 24px desktop, 16px mobile; large gaps + tight interior, never the other way",
+                      "brand": "vercel",
+                      "source": "design-md/vercel/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 0,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 1
+                }
+              ]
+            },
+            {
+              "subAxis": "card-gap",
+              "winner": "den-card-gap-8-16",
+              "tieBreak": null,
+              "candidates": [
+                {
+                  "id": "den-card-gap-8-16",
+                  "value": "Card gap padat 8–16px di area marketplace/dense",
+                  "rule": "Area padat memakai gap kartu 8–16px: aljazeera 8–16px, pinterest 8px (gutters paling rapat), mydealz 8–12px (\"whitespace is rationed\"), airbnb 16px (\"open hero, dense marketplace below\"). Lawan dari ritme section yang lapang.",
+                  "brands": [
+                    "aljazeera",
+                    "pinterest",
+                    "mydealz",
+                    "airbnb"
+                  ],
+                  "carriers": [
+                    "airbnb"
+                  ],
+                  "corpusCount": 4,
+                  "principles": [
+                    {
+                      "principle": "News density keeps gaps small — 8-16px between cards; newsletter card pads 20px; network sections breathe at 24px+",
+                      "brand": "aljazeera",
+                      "source": "design-md/aljazeera/DESIGN.md"
+                    },
+                    {
+                      "principle": "Pin grids use 8px gutters — tightest in the system, so imagery effectively touches across columns",
+                      "brand": "pinterest",
+                      "source": "design-md/pinterest/DESIGN.md"
+                    },
+                    {
+                      "principle": "Cards pad 16px; card rows stack with 8-12px gaps for maximum density; whitespace is rationed",
+                      "brand": "mydealz",
+                      "source": "design-md/mydealz/DESIGN.md"
+                    },
+                    {
+                      "principle": "Property/city cards only 16px apart — open hero, dense marketplace below",
+                      "brand": "airbnb",
+                      "source": "design-md/airbnb/DESIGN.md"
+                    }
+                  ],
+                  "scores": {
+                    "briefFit": 0,
+                    "refSupport": 2,
+                    "corpusSupport": 1,
+                    "gateMargin": 0
+                  },
+                  "total": 5
+                }
+              ]
+            }
+          ],
+          "choice": {
+            "winner": "accent one-accent-scarce; rhythm tight-inside-generous-between; card gap 8-16px",
+            "tieBreak": null,
+            "weights": {
+              "briefFit": 3,
+              "refSupport": 2,
+              "corpusSupport": 1,
+              "gateMargin": 1
+            }
+          }
+        },
+        {
+          "axis": "layout-composition",
+          "value": "1.hero(light) > 2.katalog(dark) > 3.galeri(light) > 4.cerita(dark) > 5.faq(light) > 6.lokasi(dark) > 7.footer(light)",
+          "rule": "LY-C1: urutan section = brief.features.sections (kebutuhan brief); band selang-seling terang/gelap mulai terang (hero), hero full-bleed pertama (foto memimpin, HR-1)",
+          "principles": [
+            {
+              "principle": "The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows.",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            },
+            {
+              "principle": "Full-bleed product tiles alternating light/dark, ~one viewport each",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            },
+            {
+              "principle": "Max content ~980px text-heavy, ~1440px product grids, full-bleed tiles",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            },
+            {
+              "principle": "Section rhythm: light hero → dark tile → light utility tile → dark tile → parchment footer",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            },
+            {
+              "principle": "Section rhythm: utility-strip → top nav → white body → cloud-band → ink slab → cloud-band → ink footer",
+              "brand": "hp",
+              "source": "design-md/hp/DESIGN.md"
+            },
+            {
+              "principle": "80px section gap is the universal rhythm constant",
+              "brand": "hp",
+              "source": "design-md/hp/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "Hero band light + full-bleed-photo (airbnb: photography carries weight; apple: full-bleed tiles ~one viewport each)",
+            "Footer band light (parchment) mengikuti ritme apple \"light hero → dark tile → … → parchment footer\""
+          ]
+        },
+        {
+          "axis": "layout-grid",
+          "value": "contentMaxWidth 1280px; columns 6; gutter 24px",
+          "rule": "LY-G1/2/3: lebar konten dari angka homepage satu brand (airbnb); kolom dari angka grid homepage satu brand (airbnb 6-column); gutter dari padding kartu yang disepakati >= 2 brand (bukan satu brand saja)",
+          "principles": [
+            {
+              "principle": "Max content ~1280px homepage, ~1080px listing detail",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "Homepage: pill search bar, property-card grid, 6-column city-link grid",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "reservation-card: white, radius 14px, 1px hairline border, single shadow tier, padding 24px, sticky right rail",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "store-utility-card: bg #ffffff, 1px hairline border, radius 18px, padding 24px; 1:1 product image, body-strong name, body price, text-link",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "kolom 6 didukung pola grid multi-kolom referensi lain: apple 3–5-up",
+            "gutter 24px disepakati airbnb + apple (padding komponen *card* masing-masing)"
+          ],
+          "candidates": [
+            {
+              "id": "grid-1280-6-24",
+              "width": 1280,
+              "columns": 6,
+              "gutterPx": 24,
+              "carriers": [
+                "airbnb"
+              ],
+              "corpusCount": 4,
+              "provenance": "LY-G1/2/3: lebar homepage satu brand + kolom homepage + gutter disepakati >= 2 brand",
+              "scores": {
+                "briefFit": 0,
+                "refSupport": 2,
+                "corpusSupport": 1,
+                "gateMargin": 0
+              },
+              "total": 5
+            },
+            {
+              "id": "grid-1440-12-24",
+              "width": 1440,
+              "columns": 12,
+              "gutterPx": 24,
+              "carriers": [],
+              "corpusCount": 2,
+              "provenance": "pairing bmw: \"Max content ~1440px; single 12-column grid\"",
+              "pairBrand": "bmw",
+              "pairStatement": "Max content ~1440px; single 12-column grid",
+              "pairSource": "design-md/bmw/DESIGN.md",
+              "scores": {
+                "briefFit": 0,
+                "refSupport": 0,
+                "corpusSupport": 1,
+                "gateMargin": 0
+              },
+              "total": 1
+            }
+          ],
+          "choice": {
+            "winner": "grid-1280-6-24",
+            "tieBreak": null,
+            "weights": {
+              "briefFit": 3,
+              "refSupport": 2,
+              "corpusSupport": 1,
+              "gateMargin": 1
+            }
+          }
+        },
+        {
+          "axis": "layout-spacing",
+          "value": "sectionGaps 120/128/120/128/120/128px (siklus tangga 120/128px); peak 128px; scale 8 / 16 / 24 / 48 / 120 / 128px (basis 8pt)",
+          "rule": "LY-S3: tangga section dari nilai LEVEL-SECTION korpus (spacingRhythm 134 record DESIGN.md) — bilangan bulat, kelipatan 8, >= 120px (lantai R59, tetap), disepakati >= 2 brand; penugasan ke section = siklus tangga menurut urutan section (sintesis ADES); puncak tangga = sectionPaddingPx",
+          "principles": [
+            {
+              "principle": "4px base; section 120px between major bands — longer than most marketing sites; empty space frames the cars",
+              "brand": "bugatti",
+              "source": "design-md/bugatti/DESIGN.md"
+            },
+            {
+              "principle": "8px-based scale; 120px gap between page sections and top padding under fixed nav; closing CTA band 200px vertical padding; card padding steady 24px",
+              "brand": "gitbook",
+              "source": "design-md/gitbook/DESIGN.md"
+            },
+            {
+              "principle": "Section rhythm 120px; bento tiles pad 40px, platform/plan cards 24px, quote card 48px; templates band pads 120px above and 112px below",
+              "brand": "replit",
+              "source": "design-md/replit/DESIGN.md"
+            },
+            {
+              "principle": "4/8/12/16/20/24/40px scale, section foot 120px",
+              "brand": "retool",
+              "source": "design-md/retool/DESIGN.md"
+            },
+            {
+              "principle": "Tokens 4/8/12/16/20/24/32/120px; 8px rhythm: plan cards pad 20px, stat/app cards 24px, pills 8px 16px; sections end with 120px bottom padding",
+              "brand": "suno",
+              "source": "design-md/suno/DESIGN.md"
+            },
+            {
+              "principle": "8px rhythm with 2px/4px steps for tight controls; section 128px inside Pro plan band",
+              "brand": "perplexity",
+              "source": "design-md/perplexity/DESIGN.md"
+            },
+            {
+              "principle": "4px-based scale; sections 128px top/bottom with 32px sides; logo strip and company sections 96px",
+              "brand": "prisma",
+              "source": "design-md/prisma/DESIGN.md"
+            },
+            {
+              "principle": "8px base with 4px/12px half-steps; sections separated by 128px; pricing tiers pad 40px x 32px; CTA banner pads 64px",
+              "brand": "ramp",
+              "source": "design-md/ramp/DESIGN.md"
+            },
+            {
+              "principle": "8px base with 4px and 12px steps; tokens 4/8/12/16/24/32/48px; home footer opens with 80px; Harness sections use 160px.",
+              "brand": "deepseek",
+              "source": "design-md/deepseek/DESIGN.md"
+            },
+            {
+              "principle": "8px base (parallel 5px/10px sub-scales); section-sm 72px, section-md 105px (universal rhythm constant), section-lg 160px",
+              "brand": "palantir",
+              "source": "design-md/palantir/DESIGN.md"
+            },
+            {
+              "principle": "4px step; section spacing 96px up to 128px; sections separated by 160px+ of ruled emptiness",
+              "brand": "tailwindcss",
+              "source": "design-md/tailwindcss/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "120px disepakati bugatti + gitbook + replit + retool + suno; 128px disepakati perplexity + prisma + ramp (+ todoist, verifikasi manual — \"space between feature rows ... jumps to 128px+\"); 160px disepakati deepseek + palantir + tailwindcss",
+            "BUKTI TERPILIH TIDAK CUKUP: section airbnb 64px (\"Section padding (vertical): {spacing.section} (64px) for major page bands\"), apple 80px DI DALAM tile (\"Section vertical padding: {spacing.section} (80px) inside a product tile\"), starbucks tanpa nilai section (maks 64px) — semua < 120px, jadi tangga diturunkan lintas-korpus, bukan dari 3 brand terpilih",
+            "tangga 8/16/24/48/120/128px: 8 dan 16 dan 48 adalah kelipatan basis 8pt (sintesis ADES — pola yang sama dengan clamp tipografi); 24px gutter + anak tangga 120/128px adalah angka bereviden",
+            "Tegangan jujur: 96px adalah nilai section paling umum di korpus (36 brand) tapi gagal lantai R59 — lantai adalah gate, bukan selera; bila lantai berubah, 96px kembali masuk arena dan belum tentu LY-S3 menang",
+            "Dikecualikan oleh aturan: 144px v0 (1 brand); 150px arc (1 brand, bukan kelipatan 8); 168.75px langchain + 182.86px basecamp (bukan kelipatan 8); 192px vercel + 200px gitbook (1 brand, khusus hero/CTA); 208px lovable (1 brand, rentang)",
+            "Fase 28: brief memberi sinyal densitas (\"padat\"/\"ringkas\"/\"efisien\" di feeling) — tangga compact [120/128]px (tanpa puncak 160px) menang atas LY-S3 penuh (briefFit 2)"
+          ],
+          "candidates": [
+            {
+              "id": "ritme-ly-s3",
+              "value": "tangga 120/128/160px",
+              "provenance": "LY-S3: nilai level-section korpus, kelipatan 8, >= 120px, disepakati >= 2 brand per anak tangga",
+              "carriers": [],
+              "corpusCount": 11,
+              "briefFit": 0,
+              "scores": {
+                "briefFit": 0,
+                "refSupport": 2,
+                "corpusSupport": 2,
+                "gateMargin": 0
+              },
+              "total": 6
+            },
+            {
+              "id": "ritme-ly-s3-compact",
+              "value": "tangga 120/128px (compact — tanpa puncak 160px)",
+              "provenance": "LY-S3 compact: subset tangga LY-S3 (rit-s3-120/rit-s3-128 — tiap anak tangga disepakati >= 2 brand di tingkat section, sama seperti LY-S3 penuh)",
+              "carriers": [],
+              "corpusCount": 8,
+              "briefFit": 2,
+              "scores": {
+                "briefFit": 2,
+                "refSupport": 0,
+                "corpusSupport": 2,
+                "gateMargin": 0
+              },
+              "total": 8
+            },
+            {
+              "id": "ritme-96",
+              "value": "tier tunggal 96px",
+              "provenance": "rit-section-96: nilai section paling umum di korpus",
+              "carriers": [],
+              "corpusCount": 36,
+              "briefFit": 0,
+              "scores": null,
+              "total": null,
+              "excluded": "R59 (qa-hallmark): gap section 96px < 120px (dan tier tunggal tidak bervariasi) — kandidat DIKELUARKAN"
+            },
+            {
+              "id": "ritme-80",
+              "value": "tier tunggal 80px",
+              "provenance": "rit-section-80: tier section 80px dari 15 brand",
+              "carriers": [],
+              "corpusCount": 15,
+              "briefFit": 0,
+              "scores": null,
+              "total": null,
+              "excluded": "R59 (qa-hallmark): gap section 80px < 120px (dan tier tunggal tidak bervariasi) — kandidat DIKELUARKAN"
+            }
+          ],
+          "choice": {
+            "winner": "ritme-ly-s3-compact",
+            "tieBreak": null,
+            "weights": {
+              "briefFit": 3,
+              "refSupport": 2,
+              "corpusSupport": 1,
+              "gateMargin": 1
+            }
+          }
+        },
+        {
+          "axis": "ly-fallback",
+          "value": "2 sumbu dari korpus",
+          "rule": "LY-FALLBACK: tiap sumbu dicari di referensi terpilih dulu; bila kosong, di seluruh korpus dengan aturan + ambang yang sama (one-accent >= 2, gutter >= 2); fallback dicatat, bukan disembunyikan; korpus kosong tetap THROW",
+          "principles": [],
+          "notes": [
+            "tipografi: LY-FALLBACK lintas-korpus (Manrope tidak disebut referensi terpilih sebagai substitute)",
+            "tipografi: LY-FALLBACK lintas-korpus (prinsip hierarki bobot+warna tidak ada di referensi terpilih)"
+          ]
+        }
+      ]
+    }
+  }
+}

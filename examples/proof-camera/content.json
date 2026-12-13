@@ -1,0 +1,342 @@
+{
+  "_meta": "Content pack v1 — copy for the compiler, generated from brief.json by `ades brief`. Facts only from the brief; nothing invented. If a field is missing here, the compiler renders a visible TODO placeholder.",
+  "business": {
+    "name": "Lensa Timur",
+    "shortName": "Lensa Timur",
+    "kind": "Toko kamera & perlengkapan fotografi",
+    "city": "Surabaya",
+    "address": "Jl. Manyar Kertoarjo No. 45, Surabaya (dekat Galaxy Mall)"
+  },
+  "title": "Lensa Timur — Toko kamera & perlengkapan fotografi, Surabaya",
+  "metaDescription": "Lensa Timur — toko kamera & perlengkapan fotografi di Surabaya. Kamera dan lensa bergaransi resmi, harga di depan, tukar tambah, konsultasi gratis. Buka setiap hari.",
+  "nav": [
+    {
+      "href": "#katalog",
+      "label": "Katalog"
+    },
+    {
+      "href": "#galeri",
+      "label": "Galeri"
+    },
+    {
+      "href": "#cerita",
+      "label": "Cara Beli"
+    },
+    {
+      "href": "#faq",
+      "label": "FAQ"
+    },
+    {
+      "href": "#jam-lokasi",
+      "label": "Jam & Lokasi"
+    }
+  ],
+  "heroSub": "Kamera dan lensa bergaransi resmi Indonesia. Harga di depan, stok dicek lewat WhatsApp.",
+  "heroFacts": [
+    "<b>10 produk</b> harga di depan",
+    "<b>Garansi resmi</b> Indonesia",
+    "<b>Tukar tambah</b> gear lama"
+  ],
+  "heroAlt": "Interior toko kamera terang dengan rak display kamera dan counter — foto ilustrasi berlisensi bebas, bukan foto Lensa Timur.",
+  "heroPhotoCaption": "Foto ilustrasi berlisensi — bukan foto Lensa Timur.",
+  "statusPillInitial": "Memeriksa jam buka…",
+  "headlines": {
+    "Cerita": "Kenapa beli gear di sini.",
+    "Galeri": "Di dalam Lensa Timur.",
+    "Jam & Lokasi": "Mampir ke toko.",
+    "Katalog": "Katalog kami, harga di depan.",
+    "Pertanyaan Umum": "Yang sering ditanyakan."
+  },
+  "services": {
+    "groups": [
+      {
+        "title": "Kamera",
+        "items": [
+          {
+            "name": "Kamera Mirrorless APS-C 24MP",
+            "desc": "APS-C 24MP, video 4K, buat kreator.",
+            "price": "Rp11.499.000",
+            "note": "",
+            "priceSuffix": ""
+          },
+          {
+            "name": "Kamera Mirrorless Full-Frame 33MP",
+            "desc": "Full-frame 33MP, IBIS, 2 slot kartu.",
+            "price": "Rp27.999.000",
+            "note": "",
+            "priceSuffix": ""
+          },
+          {
+            "name": "Kamera Saku Premium 1 Inci",
+            "desc": "Sensor 1 inci, zoom terang, buat travel.",
+            "price": "Rp14.299.000",
+            "note": "",
+            "priceSuffix": ""
+          }
+        ]
+      },
+      {
+        "title": "Lensa",
+        "items": [
+          {
+            "name": "Lensa Prime 35mm f/1.8",
+            "desc": "Prime terang portrait dan low-light.",
+            "price": "Rp3.899.000",
+            "note": "",
+            "priceSuffix": ""
+          },
+          {
+            "name": "Lensa Zoom 24-70mm f/2.8",
+            "desc": "Zoom f/2.8 konstan serbaguna.",
+            "price": "Rp18.499.000",
+            "note": "",
+            "priceSuffix": ""
+          },
+          {
+            "name": "Lensa Tele 70-200mm f/4",
+            "desc": "Tele ringkas panggung dan candid.",
+            "price": "Rp16.999.000",
+            "note": "",
+            "priceSuffix": ""
+          }
+        ]
+      },
+      {
+        "title": "Aksesori",
+        "items": [
+          {
+            "name": "Tripod Karbon Travel",
+            "desc": "Karbon 1,1 kg, tinggi 160 cm.",
+            "price": "Rp1.899.000",
+            "note": "",
+            "priceSuffix": ""
+          },
+          {
+            "name": "Lighting LED Panel 60W",
+            "desc": "Panel LED bicolor 60W, CRI tinggi.",
+            "price": "Rp2.499.000",
+            "note": "",
+            "priceSuffix": ""
+          },
+          {
+            "name": "Kartu Memori 128GB UHS-II",
+            "desc": "Tulis cepat buat burst RAW, 4K.",
+            "price": "Rp649.000",
+            "note": "",
+            "priceSuffix": ""
+          },
+          {
+            "name": "Tas Kamera Selempang",
+            "desc": "Anti-air, 1 bodi, 2 lensa.",
+            "price": "Rp899.000",
+            "note": "",
+            "priceSuffix": ""
+          }
+        ]
+      }
+    ],
+    "flat": [
+      {
+        "name": "Kamera Mirrorless APS-C 24MP",
+        "price": "Rp11.499.000",
+        "priceSuffix": ""
+      },
+      {
+        "name": "Kamera Mirrorless Full-Frame 33MP",
+        "price": "Rp27.999.000",
+        "priceSuffix": ""
+      },
+      {
+        "name": "Kamera Saku Premium 1 Inci",
+        "price": "Rp14.299.000",
+        "priceSuffix": ""
+      },
+      {
+        "name": "Lensa Prime 35mm f/1.8",
+        "price": "Rp3.899.000",
+        "priceSuffix": ""
+      },
+      {
+        "name": "Lensa Zoom 24-70mm f/2.8",
+        "price": "Rp18.499.000",
+        "priceSuffix": ""
+      },
+      {
+        "name": "Lensa Tele 70-200mm f/4",
+        "price": "Rp16.999.000",
+        "priceSuffix": ""
+      },
+      {
+        "name": "Tripod Karbon Travel",
+        "price": "Rp1.899.000",
+        "priceSuffix": ""
+      },
+      {
+        "name": "Lighting LED Panel 60W",
+        "price": "Rp2.499.000",
+        "priceSuffix": ""
+      },
+      {
+        "name": "Kartu Memori 128GB UHS-II",
+        "price": "Rp649.000",
+        "priceSuffix": ""
+      },
+      {
+        "name": "Tas Kamera Selempang",
+        "price": "Rp899.000",
+        "priceSuffix": ""
+      }
+    ]
+  },
+  "steps": {
+    "photoAlt": "",
+    "photoCaption": "Foto ilustrasi berlisensi — bukan foto Lensa Timur.",
+    "items": [
+      {
+        "title": "Lihat katalog, harga di depan",
+        "body": "10 produk, harga penuh tertera."
+      },
+      {
+        "title": "Cek stok lewat WhatsApp",
+        "body": "Stok berubah cepat — chat dulu sebelum datang."
+      },
+      {
+        "title": "Konsultasi & tukar tambah",
+        "body": "Rendra kamera/lensa, Sinta lighting. Gear lama dinilai di tempat."
+      }
+    ]
+  },
+  "gallery": {
+    "intro": "Foto ilustrasi berlisensi bebas.",
+    "title": "Di dalam Lensa Timur.",
+    "lede": "Etalase, kamera, dan lensa dari dekat.",
+    "figures": [
+      "assets/produk-kamera-1.jpg",
+      "assets/produk-kamera-2.jpg",
+      "assets/produk-lensa-1.jpg",
+      "assets/produk-lensa-2.jpg",
+      "assets/gallery-1.jpg",
+      "assets/gallery-2.jpg",
+      "assets/gallery-3.jpg",
+      "assets/gallery-4.jpg"
+    ],
+    "captions": {
+      "assets/produk-kamera-1.jpg": {
+        "alt": "Kamera mirrorless dan lensa di latar putih — foto ilustrasi berlisensi bebas.",
+        "caption": "Ilustrasi (Pexels)."
+      },
+      "assets/produk-kamera-2.jpg": {
+        "alt": "Kamera mirrorless kompak di atas kain terang — foto ilustrasi berlisensi bebas.",
+        "caption": "Ilustrasi (Pexels)."
+      },
+      "assets/produk-lensa-1.jpg": {
+        "alt": "Lensa prime pendek dipegang tangan — foto ilustrasi berlisensi bebas.",
+        "caption": "Ilustrasi (Pexels)."
+      },
+      "assets/produk-lensa-2.jpg": {
+        "alt": "Lensa zoom dengan hood di meja kayu — foto ilustrasi berlisensi bebas.",
+        "caption": "Ilustrasi (Pexels)."
+      },
+      "assets/gallery-1.jpg": {
+        "alt": "Deretan kamera mirrorless di etalase retail — foto ilustrasi berlisensi bebas.",
+        "caption": "Ilustrasi (Pexels)."
+      },
+      "assets/gallery-2.jpg": {
+        "alt": "Tangan memegang kamera mirrorless di luar ruangan — foto ilustrasi berlisensi bebas.",
+        "caption": "Ilustrasi (Pexels)."
+      },
+      "assets/gallery-3.jpg": {
+        "alt": "Close-up elemen depan lensa kamera — foto ilustrasi berlisensi bebas.",
+        "caption": "Ilustrasi (Pexels)."
+      },
+      "assets/gallery-4.jpg": {
+        "alt": "Fotografer bekerja di studio terang — foto ilustrasi berlisensi bebas.",
+        "caption": "Ilustrasi (Pexels)."
+      }
+    }
+  },
+  "faq": [
+    {
+      "q": "Apakah semua kamera bergaransi resmi?",
+      "a": "Ya — garansi resmi distributor Indonesia."
+    },
+    {
+      "q": "Apakah bisa tukar tambah?",
+      "a": "Bisa. Gear lama dinilai di toko, selisihnya dibayar."
+    },
+    {
+      "q": "Apakah bisa kredit/cicilan?",
+      "a": "Bisa — kartu kredit dan paylater di toko."
+    },
+    {
+      "q": "Apakah stok di halaman selalu tersedia?",
+      "a": "Stok berubah cepat. Cek WhatsApp sebelum datang."
+    }
+  ],
+  "hours": {
+    "openHour": 10,
+    "closeHour": 21,
+    "closedDayIndex": 0,
+    "rows": [
+      {
+        "day": "Senin–Sabtu",
+        "time": "10.00–21.00"
+      },
+      {
+        "day": "Minggu",
+        "time": "10.00–18.00"
+      }
+    ],
+    "address": {
+      "label": "Alamat toko",
+      "big": "Jl. Manyar Kertoarjo No. 45, Surabaya (dekat Galaxy Mall)",
+      "note": "Jl. Manyar Kertoarjo No. 45, Surabaya (dekat Galaxy Mall)."
+    },
+    "mapsUrl": "https://maps.google.com/?q=Jl.+Manyar+Kertoarjo+No.+45+Surabaya",
+    "mapsLabel": "Buka di Google Maps"
+  },
+  "form": {
+    "rules": [
+      "<b>Semua foto di halaman ini ilustrasi</b> berlisensi bebas — bukan foto asli Lensa Timur dan bukan foto staf yang disebutkan.",
+      "<b>Tidak ada testimoni pelanggan</b> di halaman ini karena belum ada yang bisa ditampilkan.",
+      "<b>Harga di depan</b> — yang tertera di halaman adalah harga katalog; stok dicek lewat WhatsApp.",
+      "<b>Lensa Timur adalah bisnis contoh</b> — ilustrasi, bukan klien nyata."
+    ]
+  },
+  "footer": {
+    "cols": [
+      {
+        "title": "Lensa Timur",
+        "html": "<p>Toko kamera di Manyar Kertoarjo 45, Surabaya.</p>"
+      },
+      {
+        "title": "Kontak",
+        "items": [
+          "WhatsApp (contoh): 0812-3333-7788",
+          "Instagram: @lensatimur.sby"
+        ]
+      },
+      {
+        "title": "Katalog",
+        "items": [
+          "Kamera mulai Rp11.499.000",
+          "Lensa mulai Rp3.899.000",
+          "Aksesori mulai Rp649.000"
+        ]
+      }
+    ],
+    "credits": "<p>Contoh — ilustrasi, bukan klien nyata. Lensa Timur bisnis fiktif untuk membuktikan pipeline ADES.</p><p>Foto berlisensi bebas sebagai ilustrasi — bukan foto Lensa Timur atau stafnya. Sumber di PHOTOS.md.</p>"
+  },
+  "timezone": "Asia/Jakarta",
+  "faqCta": {
+    "url": "https://wa.me/6281233337788",
+    "label": "Cek stok lewat WhatsApp"
+  },
+  "limits": [
+    "Tidak ada testimoni pelanggan — belum ada yang bisa ditampilkan.",
+    "Semua foto ilustrasi berlisensi bebas (Pexels), bukan foto Lensa Timur dan bukan foto staf yang disebutkan.",
+    "Nomor WhatsApp +62 812-3333-7788 adalah nomor contoh.",
+    "Stok tidak diklaim tersedia — cek lewat WhatsApp sebelum datang.",
+    "Lensa Timur adalah bisnis fiktif — contoh, bukan klien nyata."
+  ]
+}

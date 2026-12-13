@@ -1,0 +1,81 @@
+{
+  "stage": "D1 anti-default veto (frontend-design)",
+  "source": "data/anti-default-veto.json",
+  "verdict": "VETO PASS",
+  "counts": {
+    "pass": 7,
+    "warn": 1
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "name": "cream-serif-terracotta",
+      "status": "pass",
+      "detail": "tidak ada sinyal klaster 1",
+      "signals": [],
+      "pinnedByBrief": true
+    },
+    {
+      "id": "V2",
+      "name": "near-black-plus-one-acid",
+      "status": "pass",
+      "detail": "tidak ada sinyal klaster 2",
+      "signals": [],
+      "pinnedByBrief": true
+    },
+    {
+      "id": "V3",
+      "name": "broadsheet",
+      "status": "pass",
+      "detail": "7 aturan hairline (border 1px solid) — hanya 1 sinyal: kemiripan, bukan vonis (butuh ≥2 untuk warn)",
+      "signals": [
+        "7 aturan hairline (border 1px solid)"
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "saas-card-kit",
+      "status": "pass",
+      "detail": "gradient wash dekoratif di 3 aturan — hanya 1 sinyal: kemiripan, bukan vonis",
+      "signals": [
+        "gradient wash dekoratif di 3 aturan"
+      ],
+      "identicalGroups": []
+    },
+    {
+      "id": "V5",
+      "name": "template-chrome",
+      "status": "warn",
+      "detail": "eyebrow all-caps tracked-out: 11 selector (.brand, .btn, .cta, .ghost, …)",
+      "signals": [
+        "eyebrow all-caps tracked-out: 11 selector (.brand, .btn, .cta, .ghost, …)"
+      ]
+    },
+    {
+      "id": "V6",
+      "name": "numbered-non-sequence",
+      "status": "pass",
+      "detail": "tidak ada numeral kepala section",
+      "signals": [],
+      "sectionHeadNumerals": [],
+      "trueSequenceNumerals": 3
+    },
+    {
+      "id": "V7",
+      "name": "boldness-everywhere",
+      "status": "pass",
+      "detail": "elemen berani: 2 CTA terisi signal",
+      "signals": [
+        "2 CTA terisi signal"
+      ]
+    },
+    {
+      "id": "V8",
+      "name": "scattered-motion",
+      "status": "pass",
+      "detail": "0 reveal — dalam batas satu momen orkestrasi",
+      "revealCount": 0
+    }
+  ],
+  "pinnedPaletteNote": "Palet berasal dari kontrak (brief) — V1/V2 hanya diagnosis (warn), bukan fail: \"the brief's own words always win\"."
+}

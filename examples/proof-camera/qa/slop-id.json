@@ -1,0 +1,95 @@
+{
+  "tool": "qa-slop-id.mjs",
+  "status": "PASS",
+  "counts": {
+    "pass": 7
+  },
+  "score": 0,
+  "words": 413,
+  "thresholds": {
+    "warn": 20,
+    "fail": 30
+  },
+  "categories": [
+    {
+      "id": "ID-high-risk",
+      "name": "Frasa pembuka/penutup generik AI",
+      "weight": 10,
+      "points": 0,
+      "hits": []
+    },
+    {
+      "id": "ID-buzzword",
+      "name": "Kata hype / klaim tanpa bukti",
+      "weight": 5,
+      "points": 0,
+      "hits": []
+    },
+    {
+      "id": "ID-meta",
+      "name": "Meta-commentary (bicara soal halaman itu sendiri)",
+      "weight": 8,
+      "points": 0,
+      "hits": []
+    },
+    {
+      "id": "ID-hedge",
+      "name": "Hedge / pelembut berlebihan",
+      "weight": 3,
+      "points": 0,
+      "hits": []
+    },
+    {
+      "id": "ID-transition",
+      "name": "Transisi berlebihan",
+      "weight": 2,
+      "points": 0,
+      "hits": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "ID-high-risk",
+      "name": "Frasa pembuka/penutup generik AI",
+      "status": "pass",
+      "detail": "tidak ada temuan"
+    },
+    {
+      "id": "ID-buzzword",
+      "name": "Kata hype / klaim tanpa bukti",
+      "status": "pass",
+      "detail": "tidak ada temuan"
+    },
+    {
+      "id": "ID-meta",
+      "name": "Meta-commentary (bicara soal halaman itu sendiri)",
+      "status": "pass",
+      "detail": "tidak ada temuan"
+    },
+    {
+      "id": "ID-hedge",
+      "name": "Hedge / pelembut berlebihan",
+      "status": "pass",
+      "detail": "tidak ada temuan"
+    },
+    {
+      "id": "ID-transition",
+      "name": "Transisi berlebihan",
+      "status": "pass",
+      "detail": "tidak ada temuan"
+    },
+    {
+      "id": "ID-emdash",
+      "name": "Em-dash <= 2 per 100 kata",
+      "status": "pass",
+      "detail": "8 em-dash atas 413 kata (1.94/100 kata)"
+    },
+    {
+      "id": "ID-score",
+      "name": "Skor slop Indonesia < 20 (ambang 20/30/50 cc-polymath)",
+      "status": "pass",
+      "detail": "skor 0 atas 413 kata — bukan slop"
+    }
+  ],
+  "generatedAt": "2026-12-13T19:10:26.167Z"
+}

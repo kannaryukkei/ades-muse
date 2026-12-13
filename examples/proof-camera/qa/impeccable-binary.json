@@ -1,0 +1,24 @@
+{
+  "tool": "qa-impeccable-binary.mjs",
+  "stage": "impeccable-binary",
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/proof-camera-rederive-check/site",
+  "status": "PASS",
+  "counts": {
+    "findings": 1,
+    "rules": 62
+  },
+  "findings": [
+    {
+      "rule": "em-dash-overuse",
+      "name": "Em-dash overuse",
+      "severity": "advisory",
+      "file": "/home/hatch/workspace/proof-barbershop/repo/runs/proof-camera-rederive-check/site/index.html",
+      "line": 0,
+      "snippet": "8 em-dashes in body text"
+    }
+  ],
+  "summary": "impeccable detect: clean (0 findings over /home/hatch/workspace/proof-barbershop/repo/runs/proof-camera-rederive-check/site)",
+  "reason": null,
+  "binary": "cache /home/hatch/.cache/ades/tools/impeccable-linux-x64",
+  "generatedAt": "2026-12-13T19:10:25.046Z"
+}

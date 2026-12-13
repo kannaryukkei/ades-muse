@@ -1,0 +1,418 @@
+{
+  "tool": "qa-hallmark.mjs",
+  "stage": "D3",
+  "source": {
+    "repo": "Nutlope/hallmark",
+    "version": "2.0.0",
+    "commit": "04977e15",
+    "license": "MIT"
+  },
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/proof-camera-rederive-check/site",
+  "verdict": "SHIP",
+  "floor": {
+    "fail": 0,
+    "total": 17
+  },
+  "reflex": {
+    "open": 0,
+    "total": 7,
+    "waived": 0,
+    "rejectedWaivers": []
+  },
+  "critique": {
+    "provided": false,
+    "note": "pre-emit critique (P/H/E/S/R/V) belum diberikan — reviewer wajib menulisnya sebelum build (lihat docs/qa/review-procedure.md)"
+  },
+  "fingerprint": {
+    "current": {
+      "headingPlacement": "left",
+      "bodyComposition": "ledger",
+      "dividerLanguage": "dotted-rule",
+      "buttonVoice": "uppercase-tracked",
+      "imageTreatment": "photo",
+      "revealPattern": "fade-slide"
+    },
+    "comparedAgainst": []
+  },
+  "rendered": {
+    "viewport1440": {
+      "viewportWidth": 1440,
+      "heroBottom": 900,
+      "heroFits1280x800": null,
+      "sections": [
+        {
+          "words": 57,
+          "proseWords": 57,
+          "height": 900,
+          "perWindow": 57,
+          "padTop": 72
+        },
+        {
+          "words": 124,
+          "proseWords": 19,
+          "height": 962.65625,
+          "perWindow": 9.5,
+          "padTop": 128
+        },
+        {
+          "words": 24,
+          "proseWords": 24,
+          "height": 861.265625,
+          "perWindow": 24,
+          "padTop": 120
+        },
+        {
+          "words": 43,
+          "proseWords": 43,
+          "height": 518.375,
+          "perWindow": 43,
+          "padTop": 128
+        },
+        {
+          "words": 25,
+          "proseWords": 25,
+          "height": 737.1875,
+          "perWindow": 25,
+          "padTop": 120
+        },
+        {
+          "words": 33,
+          "proseWords": 29,
+          "height": 646.5625,
+          "perWindow": 29,
+          "padTop": 128
+        }
+      ],
+      "maxWordsPerWindow": 57,
+      "signal": "#2C6196",
+      "accentArea": 61722.44554424286,
+      "accentCount": 4,
+      "accentPct": 4.7625343784138,
+      "medianH2": 40,
+      "photoFracBelowHero": 0.08075360815832686,
+      "overflowX": false
+    },
+    "viewport1280x800": {
+      "heroBottom": 800,
+      "ctaVisible": true,
+      "h1Visible": true
+    }
+  },
+  "counts": {
+    "pass": 26,
+    "manual": 1,
+    "not_verified": 1
+  },
+  "checks": [
+    {
+      "id": "F01",
+      "name": "Colours/fonts through :root tokens",
+      "status": "pass",
+      "detail": "semua warna/font lewat token :root"
+    },
+    {
+      "id": "F02",
+      "name": "No transition:all; no layout-property animation",
+      "status": "pass",
+      "detail": "tidak ada transition:all / animasi properti layout"
+    },
+    {
+      "id": "F03",
+      "name": "No single italic word in a roman heading",
+      "status": "pass",
+      "detail": "tidak ada kata italic tunggal di heading roman"
+    },
+    {
+      "id": "F04",
+      "name": "overflow-x: clip; no 100vw",
+      "status": "pass",
+      "detail": "html/body overflow-x: clip, tanpa 100vw"
+    },
+    {
+      "id": "F05x",
+      "name": "Floor 5: shrinkable image grids + display-head wrap",
+      "status": "pass",
+      "detail": "grid gambar bisa menyusut (minmax(0,1fr) atau min-width:0 item); display head overflow-wrap:break-word + min-width:0"
+    },
+    {
+      "id": "F05",
+      "name": "Instant :focus-visible on interactive elements",
+      "status": "pass",
+      "detail": ":focus-visible dengan outline/box-shadow ditemukan"
+    },
+    {
+      "id": "F06",
+      "name": "No invented proof",
+      "status": "pass",
+      "detail": "tidak ada section bukti (testimoni/studi kasus) di halaman"
+    },
+    {
+      "id": "F07",
+      "name": "No eyebrow / tracked-caps labels",
+      "status": "pass",
+      "detail": "tidak ada eyebrow / label tracked-caps (≤15px, uppercase, tracking >0.03em)"
+    },
+    {
+      "id": "F08",
+      "name": "No middle-dot meta strings",
+      "status": "pass",
+      "detail": "tidak ada string meta gabung middle-dot"
+    },
+    {
+      "id": "F09",
+      "name": "No purple-blue gradient / card-in-card / emoji icon",
+      "status": "pass",
+      "detail": "tidak ada gradien ungu→biru, card-dalam-card, atau emoji sebagai ikon"
+    },
+    {
+      "id": "F10",
+      "name": "Hero fits 1280x800 without scrolling",
+      "status": "pass",
+      "detail": "H1 + CTA hero terlihat penuh di 1280x800 tanpa scroll"
+    },
+    {
+      "id": "F11",
+      "name": "Word budget: <=450 visible words",
+      "status": "pass",
+      "detail": "413 kata terlihat (anggaran 450) (landing: 450)"
+    },
+    {
+      "id": "F12",
+      "name": "Hero: <=2 text blocks before actions",
+      "status": "pass",
+      "detail": "2 blok teks sebelum aksi hero"
+    },
+    {
+      "id": "F13",
+      "name": "Container capped & centred",
+      "status": "pass",
+      "detail": ".wrap: max-width 1240px, centred"
+    },
+    {
+      "id": "F14",
+      "name": "First CSS line is the stamp",
+      "status": "pass",
+      "detail": "stamp: /* ADES · Lensa Timur — toko kamera & perlengkapan fotografi, Surabaya (contoh f"
+    },
+    {
+      "id": "F15",
+      "name": "Reduced-motion fallback; visible without JS",
+      "status": "pass",
+      "detail": "guard prefers-reduced-motion ada; konten tidak disembunyikan CSS"
+    },
+    {
+      "id": "F16",
+      "name": "sloplint --render clean (roll-up: 0 Floor FAIL)",
+      "status": "pass",
+      "detail": "semua Floor gate lolos"
+    },
+    {
+      "id": "R23",
+      "name": "Accent past ~5% of viewport",
+      "status": "manual",
+      "detail": "proxy statis: 5 aturan memakai #2c6196 (cap kontrak: 6; penempatan tercatat: header a.cta, hero a.cta, span.status, h1 .line.hl) — persentase area aksen di viewport hanya bisa diukur dari render; lihat rendered.accentPct"
+    },
+    {
+      "id": "R59",
+      "name": "Section gaps: >=120px and varied",
+      "status": "pass",
+      "detail": "gap section bervariasi (128/120px)"
+    },
+    {
+      "id": "R69",
+      "name": "Same fact in >=4 sections",
+      "status": "pass",
+      "detail": "tidak ada fakta yang berulang di >=4 section"
+    },
+    {
+      "id": "R77",
+      "name": "Every section has mass",
+      "status": "pass",
+      "detail": "6 section punya massa"
+    },
+    {
+      "id": "R78",
+      "name": "Median h2 >=40px at 1440",
+      "status": "pass",
+      "detail": "median h2 54px di 1440"
+    },
+    {
+      "id": "R83",
+      "name": "Photos <=1/3 of page below hero",
+      "status": "not_verified",
+      "detail": "butuh render — fraksi area foto di bawah hero hanya bisa diukur dari render"
+    },
+    {
+      "id": "R32",
+      "name": "Fingerprint vs last 3 builds",
+      "status": "pass",
+      "detail": "belum ada log fingerprint — tidak ada pembanding (jalankan --record untuk mulai mencatat)"
+    },
+    {
+      "id": "F11w",
+      "name": "Words per 900px window <=80 at 1440 (prose only)",
+      "status": "pass",
+      "detail": "jendela terpadat 57 kata prosa/900px"
+    },
+    {
+      "id": "R23r",
+      "name": "Accent render coverage <=8%",
+      "status": "pass",
+      "detail": "aksen menutupi 4.8% viewport pertama (4 elemen)"
+    },
+    {
+      "id": "R78r",
+      "name": "Median h2 >=40px at 1440 (rendered)",
+      "status": "pass",
+      "detail": "median h2 40px"
+    },
+    {
+      "id": "R83r",
+      "name": "Photos <=1/3 of page below hero (rendered)",
+      "status": "pass",
+      "detail": "foto menutupi 8% halaman di bawah hero"
+    }
+  ],
+  "finish": {
+    "provided": true,
+    "answered": 26,
+    "counts": {
+      "pass": 19,
+      "fail": 5,
+      "na": 2
+    },
+    "items": [
+      {
+        "id": "F1",
+        "status": "pass",
+        "note": "0 straight/curly quotes di prose terlihat (probe text node: 0 double, 0 single, 0 curly) — tidak ada kutipan di copy."
+      },
+      {
+        "id": "F2",
+        "status": "pass",
+        "note": "0 elipsis '...' di HTML; 1 karakter '…' yang benar di status pill 'Memeriksa jam buka…'."
+      },
+      {
+        "id": "F3",
+        "status": "fail",
+        "note": "h1,h2{text-wrap:balance} ada di CSS built (1 aturan) — gate melarang balance pada display heads. Compiler-level, sama seperti Kalimas/v15/v16."
+      },
+      {
+        "id": "F4",
+        "status": "pass",
+        "note": "Satu resep filled-primary: signal .cta (header + hero). .btn gelap adalah resep sekunder (tombol katalog, CTA FAQ) — bukan primary kedua."
+      },
+      {
+        "id": "F5",
+        "status": "pass",
+        "note": "border-radius:50% 2x di CSS: tombol tutup lightbox melingkar + titik penanda — bukan ikon dalam koin berwarna; halaman tanpa ikon."
+      },
+      {
+        "id": "F6",
+        "status": "pass",
+        "note": "tabular-nums dipakai (5 aturan) untuk angka display (harga katalog, jam)."
+      },
+      {
+        "id": "F7",
+        "status": "pass",
+        "note": "Pill radius hanya pada tombol (slot anatomi pill 9999px) + status pill — kategori kontrol/badge yang dikecualikan; kartu radius 12px satu resep."
+      },
+      {
+        "id": "F8",
+        "status": "pass",
+        "note": "Tidak ada koreografi scroll: Lenis mati, reveal 0. Gerak ber-JS hanya hero load-in GSAP 550ms + lightbox galeri."
+      },
+      {
+        "id": "F9",
+        "status": "pass",
+        "note": "Tidak ada avatar/hotlink stok berkunci orang (grep avatar/unsplash/randomuser: 0). Semua foto file lokal berlisensi Pexels dengan caption kredit ilustrasi."
+      },
+      {
+        "id": "F10",
+        "status": "pass",
+        "note": "Tidak ada Lottie."
+      },
+      {
+        "id": "F11",
+        "status": "pass",
+        "note": "Tanpa aturan text-decoration-thickness/underline-offset di CSS built; underline hanya default/none."
+      },
+      {
+        "id": "F12",
+        "status": "pass",
+        "note": "Probe 1440: 2 flex row tinggi tak sama, keduanya baris harga price-board dengan align-items:baseline eksplisit (nama/deskripsi sejajar baseline harga) — pilihan alignment disengaja, bukan tanpa alignment."
+      },
+      {
+        "id": "F13",
+        "status": "fail",
+        "note": "Manrope memegang semua peran: display H1 500 / H2 400 + body + nav. Satu wajah, banyak peran — konsekuensi deal satu keluarga (TY-1/2/3), dicatat apa adanya."
+      },
+      {
+        "id": "F14",
+        "status": "na",
+        "note": "Tidak ada form di halaman (order/cek stok via WhatsApp) — tidak ada slot helper-text."
+      },
+      {
+        "id": "F15",
+        "status": "pass",
+        "note": "Section-head: 1 centred vs 4 left-aligned; satu resep container 1280px; satu gaya tombol primer signal .cta; radius per level nesting dari slot anatomi."
+      },
+      {
+        "id": "F16",
+        "status": "fail",
+        "note": "Tidak ada ::selection, caret-color, atau scrollbar-color di CSS built (grep: 0). Compiler-level, sama seperti Kalimas."
+      },
+      {
+        "id": "F17",
+        "status": "pass",
+        "note": "Probe render 1440/1280/390/375: 0 blok teks sliver (<120px, 4+ baris)."
+      },
+      {
+        "id": "F18",
+        "status": "na",
+        "note": "Tidak ada data-slot di halaman."
+      },
+      {
+        "id": "F19",
+        "status": "fail",
+        "note": "5 bobot dipakai berjalan (400/500/600/800/900, computed style probe 1440) — lebih dari tiga; bobot ekstra dari label/harga compiler, sama kelasnya dengan Kalimas."
+      },
+      {
+        "id": "F20",
+        "status": "pass",
+        "note": "Galeri 8 figure: baris [2,2,2,2] di 1440/1280, satu kolom di mobile — tidak ada baris terakhir yatim (figure ke-9 dibuang operator untuk ini)."
+      },
+      {
+        "id": "F21",
+        "status": "pass",
+        "note": "1x h1, 5x h2 (katalog, galeri, cerita, faq, jam-lokasi), 9x h3 (3 grup katalog, 3 langkah, 3 kolom footer), 0x h4 — tanpa loncat level."
+      },
+      {
+        "id": "F22",
+        "status": "pass",
+        "note": "Tidak ada text-align:justify di CSS built."
+      },
+      {
+        "id": "F23",
+        "status": "pass",
+        "note": "lang='id', title 'Lensa Timur — Toko kamera & perlengkapan fotografi, Surabaya', meta description ada."
+      },
+      {
+        "id": "F24",
+        "status": "pass",
+        "note": "Shadow terlebar 0 12px 32px (blur 32, spread 0 — bukan spread negatif); ring 0 0 0 Npx bukan shadow."
+      },
+      {
+        "id": "F25",
+        "status": "pass",
+        "note": "Kata terlihat innerText 367 di 1440 vs 351 di 375 — selisih 16 kata navigasi yang disembunyikan di mobile, di bawah ambang ~40 di luar navigasi."
+      },
+      {
+        "id": "F26",
+        "status": "fail",
+        "note": "Probe widow: 1 paragraf baris terakhir stub di 1280/1440 dan 1-2 di 375/390 (range rects) — belum diperbaiki, dicatat apa adanya."
+      }
+    ]
+  },
+  "finishReview": "ship — 0 Floor FAIL + 0 Reflex terbuka (finish review tetap ditulis reviewer di konteks segar; lihat docs/qa/review-procedure.md)"
+}
