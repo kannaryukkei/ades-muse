@@ -612,7 +612,7 @@ header.site .cta{flex-shrink:0}
 /* sections */
 .section-head{margin-bottom:36px;max-width:60ch}
 .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.section-head h2{font-size:${h2Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0}
+.section-head h2{font-size:${h2Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0}
 .section-head p{margin-top:10px;color:var(--c-muted)}
 .on-dark .section-head p{color:var(--c-on-dark)}
 hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
@@ -963,6 +963,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
      wrap-nya (mobile section padding 56px tidak berlaku karena aturan
      .hero{padding-top:0} di atas untuk photo band). */
   .hero-framing-demo-led{padding-top:56px}
+  /* Fase 22: evidence-strip juga butuh clearance yang sama — hero tanpa
+     foto tidak punya photo band di atas, jadi tanpa ini H1 mobile
+     tertutup header fixed. */
+  .hero-framing-evidence-strip{padding-top:56px}
   /* Fase 18 (v13, ronde 3): framing editorial juga butuh clearance yang
      sama — tanpanya H1 mobile (y=8) tertutup header fixed (57px) dan
      qa-site menemukan 2 MAJOR overlapping text (REAL, terlihat di
@@ -1970,6 +1974,10 @@ function heroNumeralHtml(ctx) {
 function heroSubHtml(ctx) {
   const heroSection = heroSectionOf(ctx.contract);
   const sub = ctx.content.heroSub ?? heroSection.sub ?? '';
+  // Fase 22 (run pilot-e2e-5): no sub declared -> no element at all (an
+  // empty <p class="hero-sub"></p> is a phantom block the F12 probe counts
+  // before the first CTA — the evidence-strip hero drops the sub entirely).
+  if (!sub) return '';
   return `      <p class="hero-sub">${escapeHtml(sub)}</p>`;
 }
 function heroFactsHtml(ctx) {
@@ -2163,11 +2171,76 @@ ${heroCtaHtml(ctx)}
   </section>`;
 }
 
+function heroEvidenceStripHtml(ctx) {
+  // Fase 22: the evidence strip is hero.evidence split on '|' (run
+  // pilot-e2e-5: '·' was replaced — the '·' separator made the strip read
+  // as an "A · B · C" meta string, failing hallmark F08 + anti-default V5;
+  // the pattern wireframe uses '|' — "angka | angka | angka". '·' is still
+  // accepted on split for older contracts). Each fact is escaped; the '|'
+  // separators are kept as aria-hidden spans so the full evidence string
+  // is still present in the hero text (qa-commercial #1 matches the
+  // normalised whole string — normalise() strips both separators alike).
+  // No strip at all when no evidence is declared — never an invented fact.
+  const hero = ctx.contract.hero ?? {};
+  const facts = String(hero.evidence ?? '').split(/[·|]/).map((s) => s.trim()).filter(Boolean);
+  if (facts.length === 0) return '';
+  const items = facts.map((f) => `<span class="hero-evidence-fact">${escapeHtml(f)}</span>`)
+    .join('<span class="hero-evidence-sep" aria-hidden="true">|</span>');
+  return `      <p class="hero-evidence-strip">${items}</p>`;
+}
+function heroLivePillHtml(ctx) {
+  // Fase 22: the live open/closed pill, only when declared — initial
+  // text from content.statusPillInitial, else the declared
+  // hero.liveStatus. It keeps id="statusPill" so the booking script
+  // overwrites it with the computed open/closed state on load, exactly
+  // like the pill in heroFactsHtml.
+  const hero = ctx.contract.hero ?? {};
+  const initial = ctx.content.statusPillInitial ?? hero.liveStatus ?? '';
+  if (!initial) return '';
+  return `      <p class="hero-live"><span class="status" id="statusPill" role="status" aria-live="polite">${escapeHtml(initial)}</span></p>`;
+}
+function renderHeroEvidenceStrip(ctx) {
+  // Fase 22: hero evidence-strip (data/patterns/hero-evidence-strip.json,
+  // Roda Pagi 7/10) — short promise H1, then a strip of 3–4 checkable
+  // facts directly below the H1, and the primary CTA (+ secondary when
+  // declared). The live open/closed pill sits BELOW the CTA (run
+  // pilot-e2e-5, hallmark F12: at most 2 text blocks before the first CTA
+  // — H1 + strip; a sub + pill above the CTA made 4). The sub is rendered
+  // only when declared (heroSubHtml skips an empty sub). NO hero-time
+  // numeral: the pattern's warning is that the time must support the
+  // promise, never be the biggest element in the hero — so
+  // hero.liveStatus appears only as the small live pill's initial text,
+  // never as a large numeral. The photo is optional: with a declared
+  // hero photo it renders as a band below the CTA (text-led pattern);
+  // without one the hero is copy-only and NO placeholder/TODO is
+  // emitted — a missing photo is not missing copy, and a TODO box in
+  // the hero would break the first impression the framing is judged
+  // on. (The validator still requires a visualSubject or
+  // visualAssetPath declaration, and qa-commercial #5 still requires a
+  // real visual in the hero, so a photo-less build fails that QA check
+  // — a known tension, not a compiler failure.)
+  const { pin } = heroMarkers(ctx);
+  const hasPhoto = Boolean(ctx.contract.hero?.visualAssetPath ?? (ctx.contract.imagery ?? []).find((im) => im.role === 'hero')?.localFile);
+  return `  <!-- HERO: evidence-strip — promise H1 + checkable-facts strip + live pill -->
+  <section class="hero hero-framing-evidence-strip" aria-labelledby="hero-title"${pin}>
+    <div class="wrap">
+${heroKickerHtml(ctx)}
+${heroH1Html(ctx)}
+${heroSubHtml(ctx)}
+${heroEvidenceStripHtml(ctx)}
+${heroCtaHtml(ctx)}
+${heroLivePillHtml(ctx)}
+${hasPhoto ? heroPhotoFigure(ctx) : ''}
+    </div>
+  </section>`;
+}
+
 const HERO_FRAMINGS = {
   'demo-led': renderHeroDemoLed,
   'full-bleed-photo': renderHeroFullBleed,
   'immersive-image': renderHeroImmersive,
   'editorial-asymmetric': renderHeroEditorial,
+  'evidence-strip': renderHeroEvidenceStrip,
   'text-led': renderHeroTextLed,
   'interaction-led': renderHeroInteractionLed,
   'monument-wordmark': renderHeroMonumentWordmark,
@@ -3970,6 +4043,25 @@ function cssFase14() {
 .hero-framing-monument-wordmark .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
 .hero-framing-monument-wordmark .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-monument-wordmark .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-20) 0%,var(--ink-50) 100%)}
+/* Fase 22 — hero evidence-strip (Roda Pagi pattern): promise H1, strip
+   of checkable facts directly below the H1, CTA, small live pill below
+   the CTA. No hero-time numeral here by design (pattern warning: the time
+   supports the promise, it must not be the biggest element). The strip is
+   the framing's core, so it stays visible on mobile — unlike the editorial
+   evidence line, which is desktop-only (Fase 18 v13: mobile hero already
+   at 844px and the facts duplicate heroSub). Facts wrap; separators are
+   aria-hidden. Photo (if declared) is a band below the CTA, like text-led.
+   Run pilot-e2e-5 (T01): hero ended 11px past the 1440 fold and 85px past
+   the 390 fold — strip/pill margins tightened and the photo band is 28vh
+   desktop / 20vh on <=640px so the hero ends inside the first viewport. */
+.hero-framing-evidence-strip .hero-evidence-strip{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;font-size:16px;color:var(--c-on-dark);max-width:56ch}
+.hero-framing-evidence-strip .hero-evidence-fact{font-weight:700}
+.hero-framing-evidence-strip .hero-evidence-sep{color:var(--c-muted-on-dark)}
+.hero-framing-evidence-strip .hero-live{margin-top:8px}
+.hero-framing-evidence-strip .hero-photo{position:relative;width:100%;height:28vh;margin:24px 0 0;overflow:hidden}
+.hero-framing-evidence-strip .hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-framing-evidence-strip .hero-photo::after{display:none}
+@media (max-width:640px){.hero-framing-evidence-strip .hero-photo{height:20vh}}
 /* Fase 14 — horizontal-scroll gallery (scroll-snap, numbered captions) */
 .hscroll-gallery{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
 .hscroll-gallery figure{flex:0 0 78vw;max-width:900px;scroll-snap-align:start;margin:0}
@@ -4023,6 +4115,7 @@ function cssFase14() {
 @media (max-width:360px){
   .hero-framing-editorial-asymmetric{padding-top:112px}
   .hero-framing-demo-led{padding-top:112px}
+  .hero-framing-evidence-strip{padding-top:112px}
 }
 /* Fase 14 (v9) — editorial-ledger: full-bleed alternating fields, varied
    heads, demo-led hero, generic ledger. NOTE (12 Des 2026, R4): the
