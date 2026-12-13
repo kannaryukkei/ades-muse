@@ -22,6 +22,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { computeAxisCoverage } from '../scripts/direction.mjs';
+import { findPreviousRoundDirections } from '../scripts/run-pipeline.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const RUNNER = join(ROOT, 'scripts', 'run-pipeline.mjs');
@@ -389,11 +390,12 @@ test('direction: direction tipis yang COCOK dengan kontrak DIHENTIKAN gate kelen
   assert.match(summary, /kelengkapan direction/);
 });
 
-test('direction: Kalimas lolos gate kelengkapan tahap 4 (Fase 25)', { timeout: 60000 }, (t) => {
+test('direction: Kalimas lolos gate kelengkapan tahap 4 (Fase 25, skor Fase 27)', { timeout: 60000 }, (t) => {
   // Proof input Kalimas (brief + kontrak yang sudah dilengkapi operator):
-  // fresh-deal dari brief harus lolos gate tahap 4 (skor 5/8 — komposisi,
-  // grid, ritme, tipografi, imagery sourced; anatomi, motion, densitas
-  // gap) dan berhenti di --stop-after direction (exit 12).
+  // fresh-deal dari brief harus lolos gate tahap 4 (skor 8/8 Fase 27 —
+  // komposisi, grid, ritme, tipografi, anatomi, imagery, densitas
+  // sourced; motion fallback-corpus; 0 gap) dan berhenti di
+  // --stop-after direction (exit 12).
   const { runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
   const brief = join(ROOT, 'runs', 'proof-input', 'brief-confirmed.json');
   const contract = join(ROOT, 'runs', 'proof-input', 'contract', 'visual-contract.json');
@@ -407,8 +409,8 @@ test('direction: Kalimas lolos gate kelengkapan tahap 4 (Fase 25)', { timeout: 6
   const s4 = readStep(runDir, 4, 'direction');
   assert.equal(s4.status, 'PASS');
   assert.equal(s4.output.completenessGate.pass, true);
-  assert.equal(s4.output.completenessGate.score, 5);
-  assert.deepEqual(s4.output.completenessGate.gaps, ['anatomi', 'motion', 'densitas']);
+  assert.equal(s4.output.completenessGate.score, 8);
+  assert.deepEqual(s4.output.completenessGate.gaps, []);
   assert.deepEqual(s4.output.completenessGate.defaults, []);
   assert.equal(s4.output.completenessGate.catalogOptIn, false);
 });
@@ -524,4 +526,166 @@ test('tanpa --local-first perilaku lama tidak berubah (ronde 2 tetap penuh)', { 
   assert.ok(s7.rounds.every((x) => x.kind === 'full'));
   const calls = readFileSync(callsFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   assert.deepEqual(calls.map((c) => c.only), [null, null]);
+});
+
+// ---------------------------------------------------------------------------
+// Fase 27 (Pekerja 2): check jarak direction di akhir tahap 4 (4c).
+//
+// Latar: Kopi Kertajaya menurunkan deal identik Kalimas dan lolos semua
+// gate sampai gate ronde 1 menolak board-nya. Check jarak membandingkan
+// NILAI deal (bukan slug) terhadap baseline Kalimas + file direction
+// ronde sebelumnya; terlalu dekat → step-4 FAIL + ESCALATED (exit 1)
+// sebelum design-preview. Urutan: SETELAH gate kelengkapan — direction
+// tipis gagal di kelengkapan dulu (test Fase 25 di atas tidak berubah).
+
+const KOPI_BRIEF = join(ROOT, 'runs', 'proof-coffee-gate', 'brief.json');
+const KOPI_DIRECTION = join(ROOT, 'runs', 'proof-coffee-gate', 'direction', 'proof-coffee-gate-direction.json');
+
+test('direction: deal terlalu dekat dengan Kalimas DIHENTIKAN check jarak sebelum design-preview (Fase 27)', { timeout: 60000 }, (t) => {
+  // Brief Kopi yang sebenarnya (runs/proof-coffee-gate/brief.json):
+  // fresh-deal-nya terlalu dekat dengan baseline Kalimas (jarak < 4
+  // sumbu — tercatat 0 pada derivasi Fase 26, 2 pada derivasi Fase 27
+  // pekerja 1 yang sedang berjalan; yang diikat di sini adalah
+  // ambangnya, bukan angka persisnya, agar test tidak rapuh terhadap
+  // perbaikan derivasi yang sah).
+  assert.ok(existsSync(KOPI_BRIEF), 'brief Kopi harus ada di runs/proof-coffee-gate/');
+  const { runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
+  const r = runPipeline([
+    '--confirm', KOPI_BRIEF,
+    '--out', runsRoot, '--run-id', 't-distance-kopi', '--stop-after', 'direction',
+  ]);
+  assert.equal(r.status, 1, `harus exit 1 ESCALATED: ${r.stdout}\n${r.stderr}`);
+  const runDir = join(runsRoot, 't-distance-kopi');
+  const s4 = readStep(runDir, 4, 'direction');
+  assert.equal(s4.status, 'FAIL');
+  assert.equal(s4.output.completenessGate.pass, true, 'gate kelengkapan lolos dulu — yang menggagalkan adalah jarak');
+  assert.equal(s4.output.distanceGate.pass, false);
+  assert.equal(s4.output.distanceGate.status, 'fail');
+  assert.equal(s4.output.distanceGate.threshold, 4);
+  assert.ok(s4.output.distanceGate.minDistance < 4, `jarak harus < ambang 4, dapat ${s4.output.distanceGate.minDistance}`);
+  assert.equal(s4.output.distanceGate.newIdentity, 'kopi-kertajaya');
+  assert.match(s4.output.distanceGate.failures.join('; '), /kalimas-baseline/);
+  assert.match(JSON.stringify(s4.process.notes), /Check jarak FAIL/);
+  assert.ok(!existsSync(join(runDir, 'step-5-design-preview.json')), 'tidak boleh lanjut ke design-preview');
+  assert.ok(!existsSync(join(runDir, 'design-preview', 'design-board.html')), 'tidak boleh ada design board');
+  const summary = readFileSync(join(runDir, 'OPERATOR_SUMMARY.md'), 'utf8');
+  assert.match(summary, /ESCALATED/);
+  assert.match(summary, /jarak direction/);
+  assert.match(summary, /distanceGate/);
+});
+
+test('direction: deal yang cukup beda (Pilot) LOLOS check jarak dan lanjut (Fase 27)', { timeout: 60000 }, (t) => {
+  const { runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
+  const r = runPipeline([
+    '--confirm', PILOT_BRIEF, '--contract', PILOT_CONTRACT,
+    '--out', runsRoot, '--run-id', 't-distance-pilot', '--stop-after', 'direction',
+  ]);
+  assert.equal(r.status, 12, `harus exit 12 STOPPED_AT: ${r.stdout}\n${r.stderr}`);
+  const s4 = readStep(join(runsRoot, 't-distance-pilot'), 4, 'direction');
+  assert.equal(s4.status, 'PASS');
+  assert.equal(s4.output.distanceGate.pass, true);
+  assert.equal(s4.output.distanceGate.status, 'pass');
+  assert.ok(s4.output.distanceGate.minDistance >= 4, `jarak Pilot vs Kalimas harus >= 4, dapat ${s4.output.distanceGate.minDistance}`);
+  assert.match(JSON.stringify(s4.process.notes), /Check jarak PASS/);
+});
+
+test('direction: Kalimas sendiri LOLOS check jarak sebagai NOT_APPLICABLE (Fase 27)', { timeout: 60000 }, (t) => {
+  // Proof input Kalimas: fresh-deal-nya ADALAH baseline — satu-satunya
+  // pendahulu adalah dirinya sendiri, jadi check tercatat
+  // NOT_APPLICABLE (lolos dengan alasan), bukan FAIL.
+  const { runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
+  const brief = join(ROOT, 'runs', 'proof-input', 'brief-confirmed.json');
+  const contract = join(ROOT, 'runs', 'proof-input', 'contract', 'visual-contract.json');
+  assert.ok(existsSync(brief) && existsSync(contract), 'proof input Kalimas harus ada di runs/proof-input/');
+  const r = runPipeline([
+    '--confirm', brief, '--contract', contract,
+    '--out', runsRoot, '--run-id', 't-distance-kalimas', '--stop-after', 'direction',
+  ]);
+  assert.equal(r.status, 12, `harus exit 12 STOPPED_AT: ${r.stdout}\n${r.stderr}`);
+  const s4 = readStep(join(runsRoot, 't-distance-kalimas'), 4, 'direction');
+  assert.equal(s4.status, 'PASS');
+  assert.equal(s4.output.distanceGate.pass, true);
+  assert.equal(s4.output.distanceGate.status, 'not_applicable');
+  assert.equal(s4.output.distanceGate.newIdentity, 'pangkas-kalimas');
+  assert.ok(s4.output.distanceGate.predecessors.every((p) => p.skippedAsSelf));
+  assert.match(JSON.stringify(s4.process.notes), /NOT_APPLICABLE/);
+});
+
+test('direction: gate-round 2 membandingkan juga file direction ronde sebelumnya (Fase 27)', { timeout: 60000 }, (t) => {
+  // Run ronde 1 (palsu tapi dari file nyata): direktori run berisi
+  // direction Kopi yang ditolak + brief Kopi. Ronde 2 dengan brief
+  // yang sama harus gagal — bukan hanya vs baseline, tapi juga vs
+  // ronde 1 (deal yang diulang tanpa perubahan).
+  assert.ok(existsSync(KOPI_BRIEF) && existsSync(KOPI_DIRECTION), 'file Kopi harus ada di runs/proof-coffee-gate/');
+  const { runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
+  const prevDir = join(runsRoot, 't-distance-prev');
+  mkdirSync(join(prevDir, 'direction'), { recursive: true });
+  copyFileSync(KOPI_DIRECTION, join(prevDir, 'direction', 't-distance-prev-direction.json'));
+  copyFileSync(KOPI_BRIEF, join(prevDir, 'brief.json'));
+  const r = runPipeline([
+    '--confirm', KOPI_BRIEF,
+    '--out', runsRoot, '--run-id', 't-distance-round2', '--gate-round', '2', '--stop-after', 'direction',
+  ]);
+  assert.equal(r.status, 1, `harus exit 1 ESCALATED: ${r.stdout}\n${r.stderr}`);
+  const s4 = readStep(join(runsRoot, 't-distance-round2'), 4, 'direction');
+  assert.equal(s4.status, 'FAIL');
+  assert.equal(s4.output.distanceGate.pass, false);
+  assert.equal(s4.output.distanceGate.gateRound, 2);
+  const prev = s4.output.distanceGate.predecessors.find((p) => p.label.startsWith('previous:'));
+  assert.ok(prev, 'file ronde sebelumnya harus masuk daftar pendahulu');
+  assert.ok(prev.distance < 4, `jarak vs ronde 1 harus < 4, dapat ${prev.distance}`);
+  assert.match(s4.output.distanceGate.failures.join('; '), /previous:/);
+  assert.ok(s4.output.distanceGate.previousRoundFiles.length >= 1);
+});
+
+test('direction: gate-round 2 tanpa file ronde sebelumnya BUKAN fail-closed — hanya baseline dibandingkan, dicatat di note (Fase 27 integrasi)', { timeout: 60000 }, (t) => {
+  // runsRoot sementara yang kosong: tidak ada run lain yang bisa jadi
+  // ronde sebelumnya. Putusan integrasi Fase 27 (membatalkan aturan
+  // fail-closed pekerja 2): ketidakadaan file bukan bukti kesamaan —
+  // tidak ada invarian bahwa ronde sebelumnya tinggal di --out yang
+  // sama, dan fail-closed membuat batas ronde gate (Fase 23) tidak
+  // pernah tercapai. Yang dibandingkan hanya baseline Kalimas;
+  // ketidakadaan file dicatat transparan di note, bukan lolos diam-diam.
+  // Untuk brief Kopi, hasilnya tetap FAIL — karena jarak vs baseline
+  // hanya 3 (< 4; Fase 28 Pekerja A: hero Kopi kini editorial-asymmetric,
+  // jarak naik 2 -> 3 dari aksen + grid + hero), bukan karena file hilang.
+  const { runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
+  const r = runPipeline([
+    '--confirm', KOPI_BRIEF,
+    '--out', runsRoot, '--run-id', 't-distance-round2-missing', '--gate-round', '2', '--stop-after', 'direction',
+  ]);
+  assert.equal(r.status, 1, `harus exit 1 ESCALATED: ${r.stdout}\n${r.stderr}`);
+  const s4 = readStep(join(runsRoot, 't-distance-round2-missing'), 4, 'direction');
+  assert.equal(s4.status, 'FAIL');
+  assert.equal(s4.output.distanceGate.pass, false);
+  assert.equal(s4.output.distanceGate.minDistance, 3, 'jarak vs baseline saja (tanpa pendahulu ronde); Fase 28: hero Kopi editorial-asymmetric menaikkan jarak 2 -> 3');
+  assert.deepEqual(s4.output.distanceGate.previousRoundFiles, []);
+  assert.match(s4.output.distanceGate.failures.join('; '), /kalimas-baseline/);
+  assert.doesNotMatch(s4.output.distanceGate.failures.join('; '), /tidak ditemukan/);
+  assert.match(s4.output.distanceGate.note ?? '', /tidak ada file direction ronde sebelumnya/);
+});
+
+test('findPreviousRoundDirections: hanya run situs yang sama yang ditemukan; run lain + run sendiri dilewati', (t) => {
+  const { base } = makeWork(t);
+  const runsRoot = join(base, 'runs');
+  mkdirSync(runsRoot, { recursive: true });
+  const writeRun = (id, { slug, paletteId, business, corrupt = false } = {}) => {
+    const dir = join(runsRoot, id);
+    mkdirSync(join(dir, 'direction'), { recursive: true });
+    if (business) writeFileSync(join(dir, 'brief.json'), JSON.stringify({ business: { shortName: business } }));
+    writeFileSync(join(dir, 'direction', `${id}-direction.json`),
+      corrupt ? '{ rusak' : JSON.stringify({ slug, deal: { palette: { id: paletteId, tokens: [] }, hero: { id: 'h' }, moment: { id: 'm' } } }));
+    return dir;
+  };
+  writeRun('round-1', { slug: 'round-1', paletteId: 'ref-derived:kopi-kertajaya', business: 'Kopi Kertajaya' });
+  writeRun('other-site', { slug: 'other-site', paletteId: 'ref-derived:toko-lain', business: 'Toko Lain' });
+  writeRun('corrupt', { slug: 'corrupt', paletteId: 'ref-derived:kopi-kertajaya', business: 'Kopi Kertajaya', corrupt: true });
+  const current = join(runsRoot, 'round-2');
+  mkdirSync(join(current, 'direction'), { recursive: true });
+  writeFileSync(join(current, 'direction', 'round-2-direction.json'), JSON.stringify({ slug: 'round-2', deal: { palette: { id: 'ref-derived:kopi-kertajaya', tokens: [] } } }));
+  const found = findPreviousRoundDirections(runsRoot, current, {
+    slug: 'round-2', dealIdentity: 'kopi-kertajaya', businessName: 'Kopi Kertajaya',
+  });
+  assert.deepEqual(found.map((f) => f.runId), ['round-1'], 'hanya ronde 1 situs yang sama; situs lain, file rusak, dan run sendiri dilewati');
+  assert.deepEqual(findPreviousRoundDirections(join(base, 'tidak-ada'), current, {}), []);
 });

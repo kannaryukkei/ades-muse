@@ -63,14 +63,65 @@
    "toko online" → e-commerce, ecommerce-platform; "jasa keuangan" →
    fintech, financial-services. Deterministik dan tercatat — bukan
    penilaian agen.
-4. **Top 3** (skor turun, lalu nama brand naik). Deterministik.
+4. **Kata kunci bisnis umum → konteks indeks** (`BUSINESS_KEYWORDS`,
+   Fase 27 bagian 3, 13 Des 2026): kata jenis usaha/kata kunci dari brief
+   (Indonesia + Inggris) diterjemahkan ke slug `businessContext` indeks —
+   BUKAN ke nama brand. Contoh: "kopi/coffee/cafe/barista/espresso/latte"
+   → `coffee-retail, food-beverage`; "barbershop/barber/pangkas/cukur/
+   salon" → `coffee-retail, hospitality, retail` (sama dengan sinonim
+   barbershop di atas — paritas Kalimas tercatat, diuji);
+   "resto/restoran/restaurant/kuliner" → `food-beverage, hospitality,
+   retail`; "hotel/penginapan/homestay/villa/wisata/travel" →
+   `hospitality, travel-marketplace`; "toko" → `retail`;
+   "pembayaran" → `payments, fintech`; "bank/perbankan" →
+   `consumer-banking, financial-services`. Aturan peta: kunci = kata
+   bisnis UMUM; target = slug konteks yang ADA di indeks; kata yang sudah
+   menjadi slug ("retail", "payments", "ai") tidak dipetakan — pencocokan
+   langsung menangkapnya. Bila indeks tidak punya konteks sepadan yang
+   jujur (klinik, kursus, laundry — tidak ada brand sejenis di korpus
+   134), kata itu SENGAJA tidak dipetakan: seleksi jatuh ke skor
+   kategori, bukan ke konteks terdekat yang menyesatkan.
+   **Parameter baru `selectReferences` (opsional, perilaku lama
+   dipertahankan):** `brief` (objek brief-confirmed.json — kosakata
+   bisnisnya dibaca via `briefContextText`: `business.kind/name/
+   shortName`, `direction.thesis/feeling/colorNotes/stanceFor/
+   stanceAgainst/loadBearingIdea`, `services[].name/group`, `audience`,
+   `content.h1Lines`) dan `context` (teks mentah tambahan). Tanpa
+   keduanya, seleksi jalan dari `kindText` saja seperti sebelumnya.
+   **Penjaga putaran perluasan:** kedua perluasan (sinonim + kata kunci)
+   diuji terhadap TEKS MENTAH brief, bukan terhadap teks yang sedang
+   ditambah slug — karena word-boundary menganggap "-" sebagai batas,
+   kata kunci "coffee" akan cocok DI DALAM slug "coffee-retail" yang baru
+   ditambahkan dan menaikkan skor starbucks secara palsu (temuan saat
+   verifikasi: Kalimas 7 → 11; sudah diperbaiki, diuji paritas).
+   **Bukti live (indeks 134 brand, kind `place`):**
+
+   | Brief | Sebelum (Fase 26) | Sesudah (Fase 27-3) |
+   |-------|-------------------|---------------------|
+   | Kopi Kertajaya ("Kedai kopi specialty" + brief) | airbnb 3, meta 3, mydealz 3 — starbucks seri 3, kalah abjad | **starbucks 11**, apple 4, hp 4 — mydealz keluar |
+   | Pangkas Kalimas ("Barbershop", ± brief) | airbnb 7, starbucks 7, apple 4 | **tidak berubah**: airbnb 7, starbucks 7, apple 4 |
+   | Hotel ("Hotel melati di Bandung") | — | airbnb 11 (hospitality + travel-marketplace) |
+
+   **Caveat yang tersisa (jujur, bukan ditutupi):** pencocokan konteks
+   memakai word-boundary, dan "-" dihitung sebagai batas — jadi token
+   konteks "retail" cocok sebagai KOMPONEN slug "coffee-retail".
+   Akibatnya apple/hp (konteks `retail`) ikut skor 4 untuk Kopi dan
+   menempati posisi 2–3, padahal bukan peer kedai kopi. Ini perilaku
+   LAMA modul (Kalimas apple 4 juga bergantung padanya via sinonim
+   barbershop — jadi tidak diubah di sini demi paritas Kalimas).
+   Pengetatan (konteks hanya cocok sebagai token utuh, bukan komponen
+   slug) diprediksi mengubah Kopi menjadi starbucks 11, airbnb 3,
+   meta 3 — tanpa mengubah Kalimas — tapi itu perubahan semantik
+   matcher, diserahkan sebagai putusan lanjutan, bukan diselipkan di
+   perbaikan ini.
+5. **Top 3** (skor turun, lalu nama brand naik). Deterministik.
    Contoh live (Pilot 1, kind service, "Jasa pembuatan landing page"):
    framer (4, website-builder), webflow (4, web-builder), arc (3, kategori)
    — sebelum sinonim + bobot, pilihannya adalah arc, basecamp, binance
    (murni urut abjad di antara 31 brand service). Kelemahan yang tersisa:
    brief tanpa kata kunci konteks yang membedakan tetap jatuh ke urut
    abjad di dalam kategori — seleksi sebagus konteks yang dibawa brief.
-4. Prinsip dikumpulkan dari referensi terpilih (`principlesFor`, dedup,
+6. Prinsip dikumpulkan dari referensi terpilih (`principlesFor`, dedup,
    sumber tercatat). Postur satu kalimat (`postureFor`) — template, bukan
    penilaian agen.
 
@@ -126,6 +177,29 @@ frasa posisi itu (phrase-match, polarity-aware). Bukan sensus desain brand.
   dan `plan.avoid` (ditambah guardrail trade-dress per brand terpilih).
   Bila indeks tidak ada, direction tetap jalan dengan
   `referenceLearnings: null` — tanpa fallback karangan.
+- Fase 27 bagian 3 (13 Des 2026): `selectReferences` kini menerima
+  param opsional `brief` + `context` (aturan 4 di atas). **Call-site di
+  `scripts/direction.mjs:459` BELUM diubah** — masih memanggil tanpa
+  brief, sehingga di pipeline saat ini perbaikan bekerja lewat
+  `kindText` saja (terbukti di test: Kopi kindText-only sudah starbucks
+  11). Perubahan satu baris yang dibutuhkan (diterapkan koordinator
+  bersama pekerja 1, bukan di sini):
+
+  ```js
+  // Lama (scripts/direction.mjs:459):
+  const selected = selectReferences({ kind, kindText, index: opts.referenceIndex });
+  // Baru:
+  const selected = selectReferences({ kind, kindText, index: opts.referenceIndex, brief: isContract ? null : input });
+  ```
+
+  Alasan `isContract ? null : input`: untuk brief, `input` adalah objek
+  brief-confirmed.json yang dibaca `briefContextText`; untuk kontrak,
+  `input` tidak punya field brief (`business`/`direction`/`services`)
+  sehingga `briefContextText` mengembalikan '' — `null` eksplisit lebih
+  jujur. Setelah baris ini diterapkan, seleksi Kalimas diprediksi tetap
+  airbnb 7 / starbucks 7 / apple 4 (diuji di
+  `test/reference-learnings.test.mjs` lewat pemanggilan langsung dengan
+  brief asli), dan seleksi Kopi tetap starbucks 11 / apple 4 / hp 4.
 - `scripts/apply-direction.mjs`: `directionApplied.referenceLearnings`
   diteruskan apa adanya ke kontrak (traceability ikut ke build).
 - `scripts/run-pipeline.mjs` langkah 4: step report mencatat referensi

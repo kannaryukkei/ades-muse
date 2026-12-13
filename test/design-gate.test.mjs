@@ -164,11 +164,18 @@ test('gate: ronde > 3 tanpa approval -> eskalasi exit 1 (bukan 13)', { timeout: 
   assert.equal(s6.input.gateRound, 4);
   assert.match(readFileSync(join(runDir, 'OPERATOR_SUMMARY.md'), 'utf8'), /ESCALATED/);
   assert.ok(!existsSync(join(runDir, 'step-7-contract.json')), 'tidak boleh lanjut ke contract setelah eskalasi gate');
-  // Ronde 3 tanpa approval masih berhenti 13 (bukan eskalasi).
+  // Ronde 3 tanpa approval masih berhenti 13 (bukan eskalasi) — diuji
+  // di runsRoot SEGAR, terpisah dari run ronde-4 di atas: bila memakai
+  // runsRoot yang sama, scan ronde-sebelumnya menemukan direction
+  // ronde-4 yang identik (derivasi deterministik, brief sama) dan
+  // check jarak (Fase 27) gagal di tahap 4 — itu perilaku yang benar
+  // untuk direction yang tidak direvisi, bukan yang diuji di sini.
+  // Yang diuji di sini adalah batas ronde gate, bukan interaksi jarak.
+  const { toolDir: toolDir3, runsRoot: runsRoot3 } = makeWork(t);
   const r3 = runPipeline([
     '--confirm', PILOT_BRIEF, '--contract', PILOT_CONTRACT,
-    '--out', runsRoot, '--run-id', 't-gate-round3', '--gate-round', '3',
-  ], { ADES_TOOL_DIR: toolDir });
+    '--out', runsRoot3, '--run-id', 't-gate-round3', '--gate-round', '3',
+  ], { ADES_TOOL_DIR: toolDir3 });
   assert.equal(r3.status, 13, `ronde gate 3 tanpa approval masih exit 13: ${r3.stdout}\n${r3.stderr}`);
 });
 

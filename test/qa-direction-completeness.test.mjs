@@ -6,12 +6,14 @@
  * (scripts/direction.mjs).
  *
  * Acuan klasifikasi Kalimas (mengikat): docs/qa/direction-schema.md +
- * test/fixtures/direction-kalimas-axis-coverage.json (Pekerja A) —
- * 5 sourced (komposisi, grid, ritme, tipografi, imagery) / 3 gap
- * (anatomi, motion, densitas) / 0 fallback-corpus / 0 default-flagged.
- * Deal + derivation Kalimas beku di
- * test/fixtures/kalimas-deal-baseline.json — emisi baru TIDAK BOLEH
- * mengubahnya (byte-identik, diuji di sini).
+ * test/fixtures/direction-kalimas-axis-coverage.json —
+ * Fase 27: 7 sourced (komposisi, grid, ritme, tipografi, anatomi,
+ * imagery, densitas) / 1 fallback-corpus (motion) / 0 gap /
+ * 0 default-flagged. Anatomi + densitas sourced dari nilai pool
+ * (airbnb terpilih membawa bukti); motion fallback-corpus (bukti hanya
+ * dari korpus, durasi/easing tetap gap). Deal + derivation Kalimas beku
+ * di test/fixtures/kalimas-deal-baseline.json (bentuk v2 Fase 27) —
+ * emisi baru TIDAK BOLEH mengubahnya (byte-identik, diuji di sini).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,7 +36,11 @@ const history = JSON.parse(readFileSync(join(REPO, 'data', 'direction-history.js
 const referenceIndex = JSON.parse(readFileSync(join(REPO, 'data', 'reference-learnings', 'index.json'), 'utf8'));
 const referenceBrands = JSON.parse(readFileSync(join(REPO, 'data', 'reference-learnings', 'brands.json'), 'utf8'));
 const benchmarks = loadBenchmarkPalettes(REPO);
-const deriveOpts = () => ({ referenceIndex, referenceContradictions: [], referenceBrands, benchmarkPalettes: benchmarks });
+// Pool tambang Fase 25/26 — CLI direction.mjs selalu memuatnya, jadi
+// deriveOpts() di sini juga memuatnya: tanpa pool, emisi berbentuk v1
+// (tanpa slot anatomi/motion/densitas) dan TIDAK cocok fixture v2.
+const directionAxes = JSON.parse(readFileSync(join(REPO, 'data', 'direction-axes.json'), 'utf8'));
+const deriveOpts = () => ({ referenceIndex, referenceContradictions: [], referenceBrands, benchmarkPalettes: benchmarks, directionAxes });
 // Brief derive-ready (sama dengan DERIVE_BRIEF di test/direction.test.mjs).
 const DERIVE_BRIEF = {
   business: { shortName: 'pangkas-kalimas', name: 'Pangkas Kalimas', kind: 'Barbershop', city: 'Surabaya' },
@@ -78,11 +84,11 @@ function runChecker(directionPath, dir) {
 
 // ------------------------------------------------------------------ Kalimas
 
-test('Kalimas: deal + derivation byte-identik baseline; axisCoverage 5 sourced / 3 gap (klasifikasi persis golden)', (t) => {
+test('Kalimas: deal + derivation byte-identik baseline v2; axisCoverage 7 sourced / 1 fallback-corpus / 0 gap (klasifikasi persis golden)', (t) => {
   const dir = makeWork(t);
   const d = kalimasDirection();
-  assert.deepEqual(d.deal, KALIMAS_BASELINE.deal, 'emisi Fase 25 TIDAK BOLEH mengubah deal Kalimas');
-  assert.deepEqual(d.referenceDerivedDeal.derivation, KALIMAS_BASELINE.derivation, 'emisi Fase 25 TIDAK BOLEH mengubah derivation Kalimas');
+  assert.deepEqual(d.deal, KALIMAS_BASELINE.deal, 'emisi Fase 27 TIDAK BOLEH mengubah deal Kalimas');
+  assert.deepEqual(d.referenceDerivedDeal.derivation, KALIMAS_BASELINE.derivation, 'emisi Fase 27 TIDAK BOLEH mengubah derivation Kalimas');
   const coverage = d.axisCoverage;
   assert.deepEqual(Object.keys(coverage).sort(), [...AXES].sort(), 'kedelapan sumbu wajib ada');
   for (const axis of AXES) {
@@ -91,24 +97,26 @@ test('Kalimas: deal + derivation byte-identik baseline; axisCoverage 5 sourced /
   }
   const counts = {};
   for (const axis of AXES) counts[coverage[axis].status] = (counts[coverage[axis].status] ?? 0) + 1;
-  assert.equal(counts.sourced, 5);
-  assert.equal(counts.gap, 3);
-  assert.equal(counts['fallback-corpus'] ?? 0, 0);
+  assert.equal(counts.sourced, 7);
+  assert.equal(counts.gap ?? 0, 0);
+  assert.equal(counts['fallback-corpus'] ?? 0, 1);
   assert.equal(counts['default-flagged'] ?? 0, 0);
   // Ritme LY-S3 = sourced (bukan fallback-corpus), lintas-korpus dicatat.
   assert.ok(coverage.ritme.notes.some((n) => n.includes('LINTAS-KORPUS BY DESIGN')));
   assert.ok(coverage.ritme.value.includes('[120, 128, 160, 120, 128, 160, 120, 128]'));
   assert.equal(coverage.ritme.sources.length, 11, 'ritme: 11 prinsip tangga LY-S3 (5×120 + 3×128 + 3×160)');
-  // Moment → imagery saja; motion tetap gap.
+  // Moment → imagery saja; motion fallback-corpus (bukti hanya dari
+  // korpus; durasi/easing tetap gap di dalam nilai motion).
   assert.equal(coverage.imagery.status, 'sourced');
-  assert.equal(coverage.motion.status, 'gap');
-  // Checker CLI: PASS, skor 5.
+  assert.equal(coverage.motion.status, 'fallback-corpus');
+  assert.ok(coverage.motion.value.includes('durationMs null (gap)'));
+  // Checker CLI: PASS, skor 8.
   const p = writeDirection(dir, d);
   const { r, report } = runChecker(p, dir);
   assert.equal(r.status, 0, `checker Kalimas harus exit 0: ${r.stdout}\n${r.stderr}`);
   assert.equal(report.pass, true);
-  assert.equal(report.score, 5);
-  assert.deepEqual(report.gaps, ['anatomi', 'motion', 'densitas']);
+  assert.equal(report.score, 8);
+  assert.deepEqual(report.gaps, []);
   assert.deepEqual(report.defaults, []);
   assert.equal(report.catalogOptIn, false);
   assert.deepEqual(report.failures, []);
@@ -202,8 +210,18 @@ test('core default-flagged (tipografi dari default ADES, tanpa katalog opt-in) �
   assert.deepEqual(report.defaults, ['tipografi']);
 });
 
-test('non-core gap PASS dengan gap tercatat (Kalimas: anatomi/motion/densitas gap ber-reason)', (t) => {
+test('non-core gap PASS dengan gap tercatat (sintetis: slot + entri anatomi/motion/densitas dihapus dari Kalimas)', (t) => {
+  // Kalimas live (Fase 27, pool dimuat) tidak lagi punya gap non-inti —
+  // skenario ini dibangun sintetis agar perilaku gate atas gap non-inti
+  // tetap teruji: hapus entri derivasi + slot deal ketiga sumbu, lalu
+  // hitung ulang coverage (status ditentukan derivasi, bukan slot).
   const d = kalimasDirection();
+  d.referenceDerivedDeal.derivation = d.referenceDerivedDeal.derivation.filter(
+    (e) => !['anatomy', 'motion', 'density'].includes(e.axis));
+  delete d.deal.anatomy;
+  delete d.deal.motion;
+  delete d.deal.density;
+  d.axisCoverage = computeAxisCoverage(d);
   const result = evaluateDirectionCompleteness(d);
   assert.equal(result.pass, true);
   assert.deepEqual(result.gaps, ['anatomi', 'motion', 'densitas']);
@@ -223,7 +241,7 @@ test('axisCoverage hilang → FAIL', (t) => {
   assert.equal(report.pass, false);
   assert.match(report.failures.join('; '), /axisCoverage tidak ada/);
   // Laporan tetap menampilkan hasil hitungan dari derivation (berguna).
-  assert.equal(report.score, 5, 'skor hitungan tetap dilaporkan walau record-nya gagal');
+  assert.equal(report.score, 8, 'skor hitungan tetap dilaporkan walau record-nya gagal');
 });
 
 test('sumbu hilang dari axisCoverage → FAIL, menyebut sumbunya', (t) => {

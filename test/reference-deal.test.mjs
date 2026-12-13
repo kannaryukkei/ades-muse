@@ -26,6 +26,9 @@ const brands = readJson('data/reference-learnings/brands.json');
 const catalogs = readJson('data/direction-catalogs.json');
 const history = readJson('data/direction-history.json');
 const benchmarks = loadBenchmarkPalettes(REPO);
+// Fase 27: pool tambang (dipakai test byte-identik DENGAN pool —
+// deal Kalimas dengan pool harus sama dengan baseline v2).
+const pool = readJson('data/direction-axes.json');
 
 const BRIEF = {
   business: { shortName: 'pangkas-kalimas', name: 'Pangkas Kalimas', kind: 'Barbershop', city: 'Surabaya' },
@@ -426,7 +429,19 @@ test('LY-FALLBACK: deal Kalimas byte-identik dengan baseline (fallback tidak mem
   // Referensi terpilih Kalimas membawa semua bukti — tidak ada fallback
   // yang boleh memicu, jadi deal + derivation harus sama persis.
   // Baseline dibekukan di test/fixtures/kalimas-deal-baseline.json
-  // (DITULIS dari dealDirection pra-LY-FALLBACK; nilai kuncinya —
+  // (BENTUK v2 sejak Fase 27: 13 sumbu derivasi — 10 lama + anatomy/
+  // motion/density; bentuk pra-Fase-27 disimpan di
+  // kalimas-deal-baseline-v1.json agar klaim byte-identik sumbu lama
+  // tetap bisa diverifikasi — lihat docs/qa/deal-shape-v2.md dan
+  // test/direction-choice.test.mjs 're-freeze').
+  // DIBEKUKAN ULANG Fase 28 (Pekerja A, hero/momen): kandidat hero/momen
+  // kini id framing/form compiler nyata + gate per kandidat, jadi entri
+  // derivasi hero + moment berubah (kandidat/skor/rule/notes) —
+  // DEAL-nya TIDAK berubah (hero full-bleed-photo, momen
+  // lightbox-gallery, palet/grid/spacing sama persis; diverifikasi
+  // deepEqual sebelum re-freeze) dan 11 sumbu derivasi lain sama
+  // persis. Lihat docs/qa/hero-moment-forms.md.
+  // DITULIS dari dealDirection pra-LY-FALLBACK; nilai kuncinya —
   // palet, grid, gaps, sumbu derivasi — diverifikasi cocok dengan yang
   // tercatat sebelum perubahan, jadi fixture ini bukan lingkaran yang
   // ditulis ulang oleh kode yang diuji). /tmp TIDAK dipakai: ephemeral.
@@ -434,7 +449,7 @@ test('LY-FALLBACK: deal Kalimas byte-identik dengan baseline (fallback tidak mem
   const baseline = readJson('test/fixtures/kalimas-deal-baseline.json');
   const out = dealDirection({
     input: kalimasBrief, catalogs, history,
-    opts: { referenceIndex: index, referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks },
+    opts: { referenceIndex: index, referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks, directionAxes: pool },
   });
   // Invarian eksplisit (nilai tercatat pra-LY-FALLBACK) — test tidak
   // hanya membandingkan dengan fixture, tapi dengan nilai yang dicatat.
@@ -442,8 +457,8 @@ test('LY-FALLBACK: deal Kalimas byte-identik dengan baseline (fallback tidak mem
   assert.deepEqual(tokens, { ground: '#211812', band: '#33271F', canvas: '#E9E9E7', primary: '#962C3F', muted: '#6E6153', field: '#FFFFFF' });
   assert.deepEqual(out.deal.layout.grid, { contentMaxWidthPx: 1280, columns: 6, gutterPx: 24 });
   assert.deepEqual(out.deal.layout.spacing.sectionGapsPx, [120, 128, 160, 120, 128, 160, 120, 128]);
-  assert.deepEqual((out.referenceDerivedDeal?.derivation ?? []).map((d) => d.axis), ['canvas', 'palette', 'palette-gate', 'palette-verification', 'type', 'hero', 'moment', 'layout-composition', 'layout-grid', 'layout-spacing']);
-  assert.deepEqual(out.deal, baseline.deal, 'deal Kalimas harus byte-identik dengan baseline pra-LY-FALLBACK');
+  assert.deepEqual((out.referenceDerivedDeal?.derivation ?? []).map((d) => d.axis), ['canvas', 'palette', 'palette-gate', 'palette-verification', 'type', 'hero', 'moment', 'anatomy', 'motion', 'density', 'layout-composition', 'layout-grid', 'layout-spacing']);
+  assert.deepEqual(out.deal, baseline.deal, 'deal Kalimas harus byte-identik dengan baseline v2 (Fase 27)');
   assert.deepEqual(out.referenceDerivedDeal?.derivation, baseline.derivation, 'derivation Kalimas harus byte-identik (tidak ada entri ly-fallback baru)');
 });
 

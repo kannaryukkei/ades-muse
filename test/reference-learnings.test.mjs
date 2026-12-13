@@ -4,12 +4,15 @@ import { readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { selectReferences, principlesFor, conflictsFor, postureFor, tradeDressGuard } from '../scripts/reference-learnings.mjs';
-import { dealDirection } from '../scripts/direction.mjs';
+import { dealDirection, mapKind } from '../scripts/direction.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..');
 const catalogs = JSON.parse(readFileSync(join(REPO, 'data', 'direction-catalogs.json'), 'utf8'));
 const history = JSON.parse(readFileSync(join(REPO, 'data', 'direction-history.json'), 'utf8'));
+const liveIndex = JSON.parse(readFileSync(join(REPO, 'data', 'reference-learnings', 'index.json'), 'utf8'));
+const kopiBrief = JSON.parse(readFileSync(join(REPO, 'runs', 'proof-coffee-input', 'brief-confirmed.json'), 'utf8'));
+const kalimasBrief = JSON.parse(readFileSync(join(REPO, 'runs', 'proof-input', 'brief-confirmed.json'), 'utf8'));
 
 // Fixture indeks kecil (bukan data live 134 brand): cukup untuk menguji
 // mekanisme seleksi, konflik, dan trade-dress guard secara deterministik.
@@ -153,4 +156,63 @@ test('dealDirection dengan indeks tipis (fixture 3 brand): THROW — referensi t
     /canvas|prinsip/i,
     'dealDirection atas referensi tipis tanpa bukti canvas harus THROW',
   );
+});
+
+// --- Fase 27 bagian 3: seleksi membaca konteks bisnis dari brief ---
+// Bukti utama: Kopi Kertajaya. Sebelum perbaikan, kindText "Kedai kopi
+// specialty" hanya cocok kategori (+3) dengan SEMUA brand E-commerce &
+// Retail — starbucks seri 3 dan kalah urut abjad dari airbnb/meta/mydealz.
+// Sesudah perbaikan, kata kunci "kopi" (business.kind, nama, thesis,
+// layanan, audiens — dibaca dari brief ASLI, bukan karangan) memetakan
+// ke konteks indeks coffee-retail + food-beverage, dan starbucks menang
+// telak 11 — lewat skor atas konteks, BUKAN lewat nama brand.
+
+test('F27-3 Kopi Kertajaya (brief asli): starbucks terpilih PERTAMA, mydealz TIDAK terpilih', () => {
+  const kindText = kopiBrief.business.kind; // "Kedai kopi specialty" (field brief asli)
+  assert.equal(mapKind(kindText, catalogs).kind, 'place');
+  const out = selectReferences({ kind: 'place', kindText, index: liveIndex, brief: kopiBrief });
+  assert.deepEqual(out.map((s) => s.brand), ['starbucks', 'apple', 'hp']);
+  assert.deepEqual(out.map((s) => s.matchScore), [11, 4, 4]);
+  assert.ok(!out.some((s) => s.brand === 'mydealz'), 'mydealz (situs deal) tidak boleh terpilih untuk kedai kopi');
+  assert.ok(out[0].matchReasons.some((r) => r.includes('coffee-retail')), 'alasan starbucks harus menyebut konteks coffee-retail');
+  assert.ok(out[0].matchReasons.some((r) => r.includes('kopi')), 'alasan starbucks harus menelusur ke kata kunci brief "kopi"');
+});
+
+test('F27-3 Kopi kindText saja (tanpa brief): starbucks tetap pertama — perbaikan jalan sebelum call-site diubah', () => {
+  const out = selectReferences({ kind: 'place', kindText: 'Kedai kopi specialty', index: liveIndex });
+  assert.deepEqual(out.map((s) => s.brand), ['starbucks', 'apple', 'hp']);
+  assert.deepEqual(out.map((s) => s.matchScore), [11, 4, 4]);
+  assert.ok(!out.some((s) => s.brand === 'mydealz'));
+});
+
+test('F27-3 Kalimas TIDAK BERUBAH: kindText saja maupun +brief tetap airbnb/starbucks/apple 7/7/4', () => {
+  const kindOnly = selectReferences({ kind: 'place', kindText: 'Barbershop', index: liveIndex });
+  assert.deepEqual(kindOnly.map((s) => s.brand), ['airbnb', 'starbucks', 'apple']);
+  assert.deepEqual(kindOnly.map((s) => s.matchScore), [7, 7, 4]);
+  const withBrief = selectReferences({ kind: 'place', kindText: kalimasBrief.business.kind, index: liveIndex, brief: kalimasBrief });
+  assert.deepEqual(withBrief.map((s) => s.brand), ['airbnb', 'starbucks', 'apple']);
+  assert.deepEqual(withBrief.map((s) => s.matchScore), [7, 7, 4]);
+});
+
+test('F27-3 peta kata kunci umum, bukan hardcode kopi: hotel -> airbnb pertama; resto -> konteks food-beverage/hospitality', () => {
+  const hotel = selectReferences({ kind: 'place', kindText: 'Hotel melati di Bandung', index: liveIndex });
+  assert.equal(hotel[0].brand, 'airbnb');
+  assert.equal(hotel[0].matchScore, 11);
+  assert.ok(hotel[0].matchReasons.some((r) => r.includes('hospitality')));
+  const resto = selectReferences({ kind: 'place', kindText: 'Restoran keluarga', index: liveIndex });
+  assert.deepEqual(resto.map((s) => s.brand), ['airbnb', 'starbucks', 'apple']);
+  assert.deepEqual(resto.map((s) => s.matchScore), [7, 7, 4]);
+  assert.ok(!resto.some((s) => s.brand === 'mydealz'));
+});
+
+test('F27-3 param context (teks mentah) ikut dibaca; brief tak berbentuk objek -> perilaku lama', () => {
+  const viaContext = selectReferences({ kind: 'place', kindText: 'Kedai', index: liveIndex, context: 'kedai kopi' });
+  assert.equal(viaContext[0].brand, 'starbucks');
+  assert.equal(viaContext[0].matchScore, 11);
+  // brief null / string / {} tidak boleh throw dan tidak boleh mengubah
+  // seleksi fixture yang sudah ada.
+  for (const brief of [null, 'bukan-objek', {}]) {
+    const out = selectReferences({ kind: 'service', kindText: 'Jasa pembuatan landing page', index: fixtureIndex, brief });
+    assert.deepEqual(out.map((s) => s.brand), ['notion', 'stripe']);
+  }
 });

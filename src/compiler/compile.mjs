@@ -398,6 +398,126 @@ export function layoutDeal(contract) {
   return { composition, grid, spacing };
 }
 
+// Fase 28 (Pekerja C) — binding slot deal anatomi/motion/density ke
+// compiler. Slot hidup di `contract.directionApplied.deal` (satu rumah
+// dengan `layout`, ditulis apply-direction.mjs dari `direction.deal`)
+// dan dibaca DI SINI sebagai satu enforcement point, cermin layoutDeal().
+// Tanpa slot (deal v1/katalog) -> null: jalur legacy tidak berubah,
+// jalur deal tidak meng-emit CSS slot apa pun (byte-identik).
+// Slot yang hadir tapi cacat -> THROW (fail-closed), bukan fallback
+// diam-diam. Validasi ini adalah MIRROR dari aturan derivasi Fase 27
+// (scripts/reference-deal.mjs deriveDealSlots): nilai yang boleh lolos
+// HANYA yang bisa diturunkan pool — enum di luar daftar, radius bukan
+// bilangan, 9999 di luar tombol, kunci tak dikenal, atau slot
+// setengah-setengah semuanya gagal.
+export const DEAL_SLOT_SHADOWS = ['one-tier'];
+export const DEAL_SLOT_DIVIDERS = ['hairline'];
+export const DEAL_SLOT_HOVERS = ['color-only'];
+export const DEAL_SLOT_SCROLL_PACINGS = ['bands'];
+export const DEAL_SLOT_MARQUEES = ['none', 'trust-only'];
+export const DEAL_SLOT_ACCENTS = ['one-accent-scarce'];
+export const DEAL_SLOT_RHYTHMS = ['tight-inside-generous-between'];
+
+/**
+ * Validasi + normalisasi slot deal ({ anatomy, motion, density }).
+ * @returns {{ anatomy?, motion?, density? } | null} — null bila deal
+ *   tidak membawa slot sama sekali (deal v1). Hanya slot yang hadir
+ *   yang dikembalikan; slot yang tidak hadir tidak dirender.
+ * @throws bila slot hadir tapi tidak valid (fail-closed).
+ */
+export function validateDealSlots(deal) {
+  if (deal === null || deal === undefined) return null;
+  if (typeof deal !== 'object' || Array.isArray(deal)) {
+    throw new Error('ades: deal slot tidak valid — deal bukan object (fail-closed)');
+  }
+  const { anatomy, motion, density } = deal;
+  if (anatomy === undefined && motion === undefined && density === undefined) return null;
+  const fail = (m) => { throw new Error(`ades: deal slot tidak valid — ${m} (fail-closed)`); };
+  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const noUnknown = (obj, known, where) => {
+    for (const k of Object.keys(obj)) {
+      if (!known.includes(k)) fail(`${where}: kunci tak dikenal "${k}" (dikenal: ${known.join(', ')})`);
+    }
+  };
+  const radiusPx = (v, where, { pill = false } = {}) => {
+    if (!Number.isInteger(v)) fail(`${where} harus bilangan bulat (dapat ${JSON.stringify(v)})`);
+    if (pill && v === 9999) return v;
+    if (v < 0 || v > 64) fail(`${where} harus 0..64${pill ? ' atau 9999 (pill)' : ''} (dapat ${v})`);
+    return v;
+  };
+  const out = {};
+  if (anatomy !== undefined) {
+    if (!isObj(anatomy)) fail('deal.anatomy bukan object');
+    noUnknown(anatomy, ['button', 'card', 'input', 'shadow', 'divider', 'source'], 'deal.anatomy');
+    for (const k of ['button', 'card', 'input', 'shadow', 'divider']) {
+      if (anatomy[k] === undefined) fail(`deal.anatomy.${k} hilang — slot anatomi harus lengkap (button/card/input/shadow/divider)`);
+    }
+    if (!isObj(anatomy.button)) fail('deal.anatomy.button bukan object');
+    noUnknown(anatomy.button, ['radiusPx', 'radius', 'padding'], 'deal.anatomy.button');
+    const btnR = radiusPx(anatomy.button.radiusPx, 'deal.anatomy.button.radiusPx', { pill: true });
+    const expectRadius = btnR === 9999 ? 'pill' : `${btnR}px`;
+    if (anatomy.button.radius !== expectRadius) {
+      fail(`deal.anatomy.button.radius harus "${expectRadius}" untuk radiusPx ${btnR} (dapat ${JSON.stringify(anatomy.button.radius)})`);
+    }
+    const pad = anatomy.button.padding;
+    const padM = typeof pad === 'string' ? /^(\d+)px (\d+)px$/.exec(pad) : null;
+    if (!padM || Number(padM[1]) > 64 || Number(padM[2]) > 64) {
+      fail(`deal.anatomy.button.padding harus "<n>px <m>px" dengan tiap nilai 0..64 (dapat ${JSON.stringify(pad)})`);
+    }
+    if (!isObj(anatomy.card)) fail('deal.anatomy.card bukan object');
+    noUnknown(anatomy.card, ['radiusPx'], 'deal.anatomy.card');
+    // 9999 (pill) hanya untuk tombol — kartu/input pill bukan nilai
+    // derivasi (pool hanya r0/r8/r12/r16) dan gagal di sini.
+    radiusPx(anatomy.card.radiusPx, 'deal.anatomy.card.radiusPx');
+    if (!isObj(anatomy.input)) fail('deal.anatomy.input bukan object');
+    noUnknown(anatomy.input, ['radiusPx'], 'deal.anatomy.input');
+    radiusPx(anatomy.input.radiusPx, 'deal.anatomy.input.radiusPx');
+    if (!DEAL_SLOT_SHADOWS.includes(anatomy.shadow)) fail(`deal.anatomy.shadow harus ${DEAL_SLOT_SHADOWS.join('|')} (dapat ${JSON.stringify(anatomy.shadow)})`);
+    if (!DEAL_SLOT_DIVIDERS.includes(anatomy.divider)) fail(`deal.anatomy.divider harus ${DEAL_SLOT_DIVIDERS.join('|')} (dapat ${JSON.stringify(anatomy.divider)})`);
+    if (anatomy.source !== undefined && typeof anatomy.source !== 'string') fail('deal.anatomy.source harus string');
+    out.anatomy = JSON.parse(JSON.stringify(anatomy));
+  }
+  if (motion !== undefined) {
+    if (!isObj(motion)) fail('deal.motion bukan object');
+    noUnknown(motion, ['hover', 'scrollPacing', 'marquee', 'durationMs', 'source'], 'deal.motion');
+    for (const k of ['hover', 'scrollPacing', 'marquee', 'durationMs']) {
+      if (motion[k] === undefined) fail(`deal.motion.${k} hilang — slot motion harus lengkap (hover/scrollPacing/marquee/durationMs, null bila gap)`);
+    }
+    if (!DEAL_SLOT_HOVERS.includes(motion.hover)) fail(`deal.motion.hover harus ${DEAL_SLOT_HOVERS.join('|')} (dapat ${JSON.stringify(motion.hover)})`);
+    if (!DEAL_SLOT_SCROLL_PACINGS.includes(motion.scrollPacing)) fail(`deal.motion.scrollPacing harus ${DEAL_SLOT_SCROLL_PACINGS.join('|')} (dapat ${JSON.stringify(motion.scrollPacing)})`);
+    if (!DEAL_SLOT_MARQUEES.includes(motion.marquee)) fail(`deal.motion.marquee harus ${DEAL_SLOT_MARQUEES.join('|')} (dapat ${JSON.stringify(motion.marquee)})`);
+    if (motion.durationMs !== null && (!Number.isInteger(motion.durationMs) || motion.durationMs < 0 || motion.durationMs > 2000)) {
+      fail(`deal.motion.durationMs harus null (gap) atau bilangan bulat 0..2000 (dapat ${JSON.stringify(motion.durationMs)})`);
+    }
+    if (motion.source !== undefined && typeof motion.source !== 'string') fail('deal.motion.source harus string');
+    out.motion = JSON.parse(JSON.stringify(motion));
+  }
+  if (density !== undefined) {
+    if (!isObj(density)) fail('deal.density bukan object');
+    noUnknown(density, ['accent', 'rhythm', 'cardGapPx', 'signalBudget', 'source'], 'deal.density');
+    for (const k of ['accent', 'rhythm', 'cardGapPx', 'signalBudget']) {
+      if (density[k] === undefined) fail(`deal.density.${k} hilang — slot densitas harus lengkap (accent/rhythm/cardGapPx/signalBudget, null bila gap)`);
+    }
+    if (!DEAL_SLOT_ACCENTS.includes(density.accent)) fail(`deal.density.accent harus ${DEAL_SLOT_ACCENTS.join('|')} (dapat ${JSON.stringify(density.accent)})`);
+    if (!DEAL_SLOT_RHYTHMS.includes(density.rhythm)) fail(`deal.density.rhythm harus ${DEAL_SLOT_RHYTHMS.join('|')} (dapat ${JSON.stringify(density.rhythm)})`);
+    const gapM = typeof density.cardGapPx === 'string' ? /^(\d+)-(\d+)$/.exec(density.cardGapPx) : null;
+    if (!gapM || Number(gapM[1]) >= Number(gapM[2]) || Number(gapM[1]) > 64 || Number(gapM[2]) > 64) {
+      fail(`deal.density.cardGapPx harus rentang "<lo>-<hi>" dengan 0 <= lo < hi <= 64 (dapat ${JSON.stringify(density.cardGapPx)})`);
+    }
+    if (density.signalBudget !== null && (!Number.isInteger(density.signalBudget) || density.signalBudget <= 0)) {
+      fail(`deal.density.signalBudget harus null (gap) atau bilangan bulat > 0 (dapat ${JSON.stringify(density.signalBudget)})`);
+    }
+    if (density.source !== undefined && typeof density.source !== 'string') fail('deal.density.source harus string');
+    out.density = JSON.parse(JSON.stringify(density));
+  }
+  return out;
+}
+
+/** Slot deal kontrak (dari directionApplied.deal) — null bila tidak ada. */
+export function dealSlots(contract) {
+  return validateDealSlots(contract?.directionApplied?.deal ?? null);
+}
+
 // Section kontrak yang dirender sebagai <section> (footer dirender sebagai
 // <footer>, bukan <section> — tidak ada aturan section untuknya).
 function isFooterSection(s) {
@@ -551,6 +671,101 @@ ${bands}`;
 // hover di layar sentuh tidak ada artinya dan memicu state lengket.
 function hoverGateCss() {
   return `\n/* Fase 16 (M12): hover hanya di perangkat hover-capable */\n@media (hover: hover) and (pointer: fine){\nnav.main a:hover{opacity:.75;text-decoration:underline}\n.btn:hover{transform:translateY(-2px)}\n.cta:hover{transform:translateY(-2px)}\n.ghost:hover{transform:translateY(-2px)}\n.svc:hover{transform:translateX(4px)}\n.figures figure:hover img{transform:scale(1.02)}\n.faq summary:hover{opacity:.75}\n.hero-demo-load:hover{transform:translateX(-50%) translateY(-2px)}\nbutton.submit:hover{transform:translateY(-2px)}\n}\n`;
+}
+
+// Fase 28 (Pekerja C) — CSS slot deal (anatomi/motion/densitas).
+// Di-emit SETELAH layoutCss + hoverGateCss agar menang atas nilai
+// scaffold pada spesifisitas yang sama. Tanpa slot -> '' (tidak ada
+// byte yang berubah di jalur legacy/deal-v1). Slot HANYA me-render
+// nilai yang sudah dipilih derivasi (validateDealSlots sudah
+// memvalidasi) — compiler tidak memilih lagi.
+//
+// Nilai dirender lewat var --slot-* di :root + var() di aturan, bukan
+// literal: (1) nilai deal verbatim (padding 12px 24px, gap 12px) tidak
+// boleh ditulis ulang grid sweep U1/X21 (roundSpacingToGrid melewati
+// nilai var() + custom property); (2) satu tempat untuk melihat nilai
+// slot di CSS hasil build.
+//
+// Peta slot -> CSS (lihat docs/qa/deal-slots-binding.md):
+// - button radius+padding -> .btn/.cta/.ghost/button.submit.
+//   Padding mobile .hero-cta .cta (8px 18px, spesifisitas lebih tinggi)
+//   tetap berlaku — slot mengatur default, bukan compact mobile.
+// - card radius -> .card/.ref-card/.showcase-card. Foto di dalam kartu
+//   (.card .card-photo, 12px) TIDAK diubah — slot hanya menyebut radius
+//   kartu, bukan radius imagery.
+// - input radius -> .field select/.field input (compiler tidak punya
+//   aturan textarea — tidak ada yang diubah di sana).
+// - shadow one-tier -> SATU tier bayangan, hanya untuk imagery produk
+//   (.card .card-photo memakai --slot-shadow, nilai yang sama dengan
+//   satu-satunya elevation shadow compiler yang sudah ada,
+//   .mockup-phone 0 12px 32px — pool menyatakan JUMLAH tier (satu),
+//   bukan angka px, jadi tidak ada px yang dikarang dari klaim brand);
+//   kartu/chrome tidak membawa elevation (.card/.ref-card/
+//   .showcase-card/.eye-toggle box-shadow:none). Ring seleksi/fokus
+//   (.card.featured, :focus-visible, .opt-card checked) BUKAN tier
+//   elevasi — mereka outline, dan bertahan karena spesifisitasnya lebih
+//   tinggi dari aturan .card di sini.
+// - divider hairline -> semua pembatas baris jadi 1px
+//   (border-bottom-width / border-top-width hr.divider); warna dan
+//   gaya garis tidak diubah.
+// - hover color-only -> SEMUA hover berbasis transform dihapus
+//   (.btn/.cta/.ghost/button.submit lift, .svc geser, figure scale;
+//   .hero-demo-load keeps translateX(-50%) centering, hanya lift-nya
+//   yang hilang) dan transisi tombol diganti ke properti warna
+//   (background-color/color/border-color/filter). Pool tidak menyebut
+//   warna hover spesifik — umpan balik warnanya adalah
+//   filter:brightness(.92), pergeseran warna generik tanpa token baru
+//   (pilihan rendering compiler, BUKAN derivasi pool — dicatat jujur).
+// - density cardGapPx '8-16' (rentang, bukan satu px) -> 12px, titik
+//   tengah rentang (deterministik, dicatat) pada grid kartu (.cards).
+//   Grid lain (.showcase-grid/.refs/.cases) tetap memakai gutter layout
+//   deal: card-gap densitas (khusus kartu) menang atas gutter layout
+//   (umum) HANYA di .cards — preseden eksplisit, bukan diam-diam.
+// - motion scrollPacing 'bands', density rhythm
+//   'tight-inside-generous-between', density accent 'one-accent-scarce'
+//   TIDAK meng-emit CSS baru: maknanya SUDAH dirender binding lain —
+//   band selang-seling layout (LY-C1) + spacing LY-S3 untuk pacing/
+//   ritme, anggaran signal C-11 untuk accent-discipline. durationMs
+//   null / signalBudget null adalah gap yang dideklarasikan — tidak ada
+//   yang di-emit. Marquee 'none' = tidak ada CSS marquee dari slot
+//   (marquee hanya muncul bila kontrak mendeklarasikan handoff marquee
+//   — kontradiksi itu BELUM di-fail-closed, lihat doc).
+function dealSlotsCss(contract, slots) {
+  if (!slots) return '';
+  const a = slots.anatomy ?? null;
+  const m = slots.motion ?? null;
+  const d = slots.density ?? null;
+  if (!a && !m && !d) return '';
+  const vars = [];
+  const rules = [];
+  if (a) {
+    const btnRadius = a.button.radiusPx === 9999 ? '9999px' : `${a.button.radiusPx}px`;
+    vars.push(`  --slot-btn-radius:${btnRadius};`);
+    vars.push(`  --slot-btn-padding:${a.button.padding};`);
+    vars.push(`  --slot-card-radius:${a.card.radiusPx}px;`);
+    vars.push(`  --slot-input-radius:${a.input.radiusPx}px;`);
+    // Satu tier shadow (lihat komentar di atas — nilai = elevation
+    // shadow tunggal compiler yang sudah ada, bukan karangan pool).
+    vars.push('  --slot-shadow:0 12px 32px var(--ink-28);');
+    rules.push('.btn,.cta,.ghost,button.submit{border-radius:var(--slot-btn-radius);padding:var(--slot-btn-padding)}');
+    rules.push('.card,.ref-card,.showcase-card{border-radius:var(--slot-card-radius);box-shadow:none}');
+    rules.push('.card .card-photo{box-shadow:var(--slot-shadow)}');
+    rules.push('.eye-toggle{box-shadow:none}');
+    rules.push('.field select,.field input{border-radius:var(--slot-input-radius)}');
+    rules.push('.svc,.step,.process-list .pstep,.process-steps .pstep,.faq details,.timetable .row,.ledger-row,.ledger-item,.summary .sum-row{border-bottom-width:1px}');
+    rules.push('hr.divider,.services hr.divider,.hours hr.divider{border-top-width:1px}');
+  }
+  if (m && m.hover === 'color-only') {
+    rules.push('.btn,.cta,.ghost,button.submit{transition:background-color .25s ease,color .25s ease,border-color .25s ease,filter .25s ease}');
+    rules.push('@media (hover: hover) and (pointer: fine){.btn:hover,.cta:hover,.ghost:hover,button.submit:hover{transform:none;filter:brightness(.92)}.svc:hover{transform:none}.figures figure:hover img{transform:none}.hero-demo-load:hover{transform:translateX(-50%)}}');
+  }
+  if (d) {
+    const gapM = /^(\d+)-(\d+)$/.exec(d.cardGapPx);
+    const cardGap = Math.floor((Number(gapM[1]) + Number(gapM[2])) / 2);
+    vars.push(`  --slot-card-gap:${cardGap}px;`);
+    rules.push('.cards{gap:var(--slot-card-gap)}');
+  }
+  return `\n/* Deal slots Fase 28 (anatomy/motion/density, dari directionApplied.deal — nilai dipilih derivasi, compiler hanya me-render) */\n:root{\n${vars.join('\n')}\n}\n${rules.join('\n')}\n`;
 }
 
 // Fase 16 (U1/X21): grid sweep — semua nilai spacing (padding, margin,
@@ -732,6 +947,10 @@ function cssFor(contract, options = {}) {
   // options.layout dipakai bila compileContract sudah menghitungnya
   // (untuk warning gapPx yang digantikan); bila tidak ada, hitung di sini.
   const layout = options.layout !== undefined ? options.layout : layoutDeal(contract);
+  // Fase 28 (Pekerja C): slot deal divalidasi di sini (dealSlots THROW
+  // bila cacat, cermin layoutDeal di atas) — cssFor hanya dipanggil dari
+  // jalur deal compileContract, yang sudah menghitungnya (options.slots).
+  const slots = options.slots !== undefined ? options.slots : dealSlots(contract);
   // Fase 24 (C-12): chrome (header/footer) mengikuti band deal
   // per-section (hero/footer) — BUKAN selalu gelap.
   // color-scheme adalah setelan PAGE-level, jadi mengikuti tema
@@ -1334,7 +1553,8 @@ footer .credits a{color:${ftrOn};text-decoration:underline}
     + cssFase14(heroGap)
     + layoutSpacingCss(contract, layout)
     + layoutCss(contract, layout)
-    + hoverGateCss();
+    + hoverGateCss()
+    + dealSlotsCss(contract, slots);
   // Fase 16 (U1/X21): grid sweep atas seluruh CSS hasil build.
   return roundSpacingToGrid(css);
 }
@@ -2574,6 +2794,11 @@ const HERO_FRAMINGS = {
   'interaction-led': renderHeroInteractionLed,
   'monument-wordmark': renderHeroMonumentWordmark,
 };
+// Fase 28: daftar id framing untuk guard derivasi —
+// scripts/reference-deal.mjs memegang CERMIN daftar ini (bukan impor,
+// modul itu murni); test/hero-moment-forms.test.mjs menegaskan
+// keduanya sama. Bila menambah framing di sini, tambah juga di cermin.
+export const HERO_FRAMING_IDS = Object.keys(HERO_FRAMINGS);
 function renderHero(ctx) {
   const framing = ctx.contract.hero?.framing;
   if (typeof framing !== 'string' || framing.length === 0) {
@@ -2615,7 +2840,9 @@ export const HANDOFF_RENDERERS = new Map([
 // scripts/apply-direction.mjs memakainya saat menulis ulang galleryForm
 // section ke bentuk terikat momen (sebelum build). Jangan duplikasi
 // peta ini di tempat lain — dua peta akan drift dan saling bertentangan.
-export const MOMENT_GALLERY_FORMS = { 'lightbox-gallery': 'lightbox-grid', 'horizontal-gallery': 'horizontal-scroll' };
+// Fase 28: feature-gallery -> feature-grid (galeri feature-led: satu
+// foto utama lebar penuh + grid pendukung, semua lightbox).
+export const MOMENT_GALLERY_FORMS = { 'lightbox-gallery': 'lightbox-grid', 'horizontal-gallery': 'horizontal-scroll', 'feature-gallery': 'feature-grid' };
 export function registerHandoffRenderer(kind, fn) {
   if (typeof kind === 'string' && typeof fn === 'function') HANDOFF_RENDERERS.set(kind, fn);
 }
@@ -3307,10 +3534,62 @@ ${figuresHtml || `        ${TODO(`gallery figures for "${section.name}"`)}`}
   </section>`;
 }
 
+/** Feature-led gallery (Fase 28, momen 'feature-gallery'): satu foto
+ * utama + grid pendukung, semua lightbox. Bentuk ini: figure pertama
+ * merentang penuh (grid-column:1/-1 inline — TANPA CSS baru, supaya
+ * area CSS/scaffold tidak tersentuh; bila suatu saat ada class
+ * .figures-feature, ganti inline style dengan class itu) + figure
+ * pendukung dalam grid .figures yang sama, semuanya
+ * <a class="pswp-link"> dengan data-pswp-width/height dari crop
+ * kontrak. Mengikat galleryScript() yang sudah ada (selector
+ * ".workshop .figures" + children "a.pswp-link") dan pola
+ * 'photoswipe-lightbox-gallery' di contract.patterns — sama seperti
+ * lightbox-grid, hanya komposisinya yang beda (lead + grid, bukan
+ * grid rata). Provenance: dji "large photo gallery left" + meta
+ * "hero gallery ~58%" (layoutPatterns korpus,
+ * data/reference-learnings/brands.json). */
+function renderGalleryFeatureGrid(ctx, section) {
+  const { contract, content } = ctx;
+  const gallery = content.gallery ?? {};
+  const figureOrder = Array.isArray(gallery.figures) ? gallery.figures : null;
+  let figures = (contract.imagery ?? []).filter((im) => im.role === 'proof' || im.role === 'supporting');
+  if (figureOrder) {
+    figures = [...figures]
+      .filter((im) => figureOrder.includes(im.localFile))
+      .sort((a, b) => figureOrder.indexOf(a.localFile) - figureOrder.indexOf(b.localFile));
+  }
+  const captions = gallery.captions ?? {};
+  const figuresHtml = figures.map((im, i) => {
+    const dims = cropDims(im);
+    const alt = captions[im.localFile]?.alt ?? im.subject ?? '';
+    const caption = captions[im.localFile]?.caption ?? `Foto: ${im.subject ?? ''}`;
+    const lead = i === 0 ? ' style="grid-column:1/-1"' : '';
+    return `        <figure${lead}${ctx.rvAttr()}>
+          <a class="pswp-link" href="${escapeAttr(im.localFile)}" data-pswp-width="${dims.width}" data-pswp-height="${dims.height}" aria-label="Buka ukuran penuh: ${escapeAttr(alt)}">
+            <img src="${escapeAttr(im.localFile)}" alt="${escapeAttr(alt)}" width="${dims.width}" height="${dims.height}" loading="lazy">
+          </a>
+          <figcaption>${escapeHtml(caption)}</figcaption>
+        </figure>`;
+  }).join('\n');
+  const intro = gallery.intro ?? section.sub;
+  return `  <!-- ${section.name.toUpperCase()}: feature-grid gallery — lead photo + supporting grid, PhotoSwipe lightbox -->
+  <section class="workshop" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section, { skipSub: true })}
+      <hr class="divider" aria-hidden="true">
+      <p>${escapeHtml(intro)}</p>
+      <div class="figures">
+${figuresHtml || `        ${TODO(`gallery figures for "${section.name}"`)}`}
+      </div>
+    </div>
+  </section>`;
+}
+
 export const GALLERY_FORMS = new Map([
   ['mockup-grid', renderGalleryMockupGrid],
   ['lightbox-grid', renderGalleryLightboxGrid],
   ['horizontal-scroll', renderHorizontalScrollGallery],
+  ['feature-grid', renderGalleryFeatureGrid],
 ]);
 export function registerGalleryForm(form, fn) {
   if (typeof form === 'string' && typeof fn === 'function') GALLERY_FORMS.set(form, fn);
@@ -4589,6 +4868,11 @@ export function compileContract(contract, content = {}, options = {}) {
       }
     }
   }
+  // Fase 28 (Pekerja C): slot deal divalidasi di sini (throw bila cacat)
+  // supaya build gagal SEBELUM ada file yang ditulis, cermin layout di
+  // atas; slot diteruskan ke cssFor via options (tanpa slot -> null,
+  // tidak ada CSS slot yang di-emit).
+  const slots = dealSlots(contract);
   const theme = themeFor(contract);
   const revealBudget = { remaining: motion.revealCount ?? 0, used: 0 };
   const sections = contract.sections ?? [];
@@ -4598,7 +4882,8 @@ export function compileContract(contract, content = {}, options = {}) {
   // membuat build GAGAL — momen yang "menang" di gate tapi tidak
   // terlihat di halaman adalah hutang binding yang sudah diketahui
   // (MO-1: lightbox-gallery -> lightbox-grid; horizontal-gallery ->
-  // horizontal-scroll). Bentuk galeri yang terikat momen menjadi default
+  // horizontal-scroll; Fase 28: feature-gallery -> feature-grid).
+  // Bentuk galeri yang terikat momen menjadi default
   // section gallery yang tidak mendeklarasikan galleryForm (via
   // ctx.momentGalleryForm di renderGallery). Peta ini dipakai juga oleh
   // scripts/apply-direction.mjs, yang menulis ulang galleryForm section
@@ -4606,7 +4891,7 @@ export function compileContract(contract, content = {}, options = {}) {
   const moments = (contract.moments ?? []).map((m) => (typeof m === 'string' ? m : m?.id)).filter((id) => typeof id === 'string' && id.length > 0);
   const momentForms = [...new Set(moments.map((id) => {
     const form = MOMENT_GALLERY_FORMS[id];
-    if (!form) throw new Error(`ades: contract.moments "${id}" tidak ada renderer — momen yang di-deal harus punya binding renderer (lightbox-gallery -> lightbox-grid, horizontal-gallery -> horizontal-scroll); momen tanpa renderer membuat build gagal (Fase 24 C-18, fail-closed).`);
+    if (!form) throw new Error(`ades: contract.moments "${id}" tidak ada renderer — momen yang di-deal harus punya binding renderer (lightbox-gallery -> lightbox-grid, horizontal-gallery -> horizontal-scroll, feature-gallery -> feature-grid); momen tanpa renderer membuat build gagal (Fase 24 C-18, fail-closed).`);
     return form;
   }))];
   if (momentForms.length > 1) {
@@ -4819,7 +5104,7 @@ ${fontPreloadLinks(contract)}
 ${externalDepsHead(contract)}
 ${cssVendorLinks(requiredResult)}
 <style>
-${cssFor(contract, { ...options, layout })}
+${cssFor(contract, { ...options, layout, slots })}
 </style>
 </head>
 <body class="scaffold-${scaffold}">

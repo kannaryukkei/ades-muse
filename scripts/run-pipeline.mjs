@@ -105,10 +105,11 @@
  *   agar bisa di-push ke Pages dan dinilai operator di HP.
  */
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { directionMatchesContract, evaluateDirectionCompleteness } from './direction.mjs';
+import { dealIdentity, evaluateDirectionDistance, MIN_DIFFERENT_AXES } from './qa-direction-distance.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '..');
@@ -144,6 +145,12 @@ Berhenti setelah parse bila belum ada --confirm (exit 10, AWAITING_CONFIRMATION)
 Berhenti di gate desain bila belum ada --design-approved (exit 13, AWAITING_DESIGN_APPROVAL).
 Akhir tahap 4 (direction) ada gate kelengkapan direction (Fase 25): sumbu inti
 wajib sourced/fallback-corpus; gagal → ESCALATED (exit 1) sebelum design-preview.
+Setelah gate kelengkapan lolos, ada check jarak direction (Fase 27):
+direction baru wajib berbeda >= 4 sumbu bernilai dari deal sebelumnya
+(baseline Kalimas + file direction ronde sebelumnya bila --gate-round > 1);
+terlalu dekat → ESCALATED (exit 1). File ronde sebelumnya dicari di
+direktori runs yang sama; bila tidak ditemukan, tunjuk dengan
+--prev-direction <file> (boleh diulang).
 Laporan per tahap: <out>/<id>/step-N-<nama>.json + OPERATOR_SUMMARY.md.
 Exit: 0 PASS · 1 FAIL/ESCALATED · 2 usage · 10 menunggu konfirmasi · 11 BLOCKED · 12 STOPPED_AT · 13 menunggu persetujuan desain.`;
 }
@@ -165,6 +172,7 @@ function parseArgs(argv) {
     else if (a === '--local-first') opts.localFirst = true;
     else if (a === '--design-approved') opts.designApproved = true;
     else if (a === '--gate-round') opts.gateRound = Number(argv[++i]);
+    else if (a === '--prev-direction') (opts.prevDirection ??= []).push(argv[++i]);
     else if (a === '--live-preview') opts.livePreview = true;
     else if (a === '--help' || a === '-h') opts.help = true;
     else { console.error(`run-pipeline: argumen tidak dikenal: ${a}\n${usage()}`); process.exit(2); }
@@ -295,6 +303,78 @@ function clarificationQuestions(brief) {
   if (!Array.isArray(brief?.imagery) || brief.imagery.length === 0) q.push('Foto belum ada — foto apa yang boleh dipakai untuk hero? (Tanpa foto, hero jadi placeholder TODO.)');
   if (!brief?.contact && !brief?.business?.phone && !brief?.business?.whatsapp) q.push('Kontak klien belum ada — nomor/kanal apa untuk tombol hubungi & penawaran?');
   return q;
+}
+
+/** Slug longgar untuk mencocokkan nama bisnis antar run (huruf kecil, non-alnum -> '-'). */
+export function slugifyLoose(s) {
+  return String(s ?? '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Cari file direction ronde-ronde sebelumnya untuk situs yang sama di
+ * direktori runs yang sama (Fase 27, Pekerja 2). Dipakai check jarak
+ * tahap 4 bila --gate-round > 1: ronde baru harus BERBEDA dari ronde
+ * yang ditolak operator, bukan mengulang deal yang sama.
+ *
+ * Pencocokan (salah satu cukup): slug direction sama, identitas deal
+ * sama (dealIdentity — sufiks ref-derived:<nama> / slug / palette.id),
+ * atau nama bisnis di brief run itu sama (brief.json di run dir).
+ * Run saat ini (currentRunDir) tidak pernah ikut. File yang tidak bisa
+ * dibaca dilewati diam-diam (bukan crash) — ketidakhadiran file
+ * ditangani fail-closed oleh pemanggil.
+ * Mengembalikan [{file, runId, mtimeMs}] terurut terbaru dulu.
+ */
+export function findPreviousRoundDirections(runsRoot, currentRunDir, match = {}) {
+  const found = [];
+  let entries = [];
+  try {
+    entries = readdirSync(runsRoot, { withFileTypes: true });
+  } catch {
+    return found;
+  }
+  const currentResolved = resolve(currentRunDir);
+  const matchBusiness = match.businessName ? slugifyLoose(match.businessName) : null;
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    const dir = join(runsRoot, entry.name);
+    if (resolve(dir) === currentResolved) continue;
+    let dirFiles = [];
+    try {
+      dirFiles = readdirSync(join(dir, 'direction')).filter((f) => f.endsWith('-direction.json'));
+    } catch {
+      continue;
+    }
+    let briefBusiness = null;
+    try {
+      const b = readJson(join(dir, 'brief.json'));
+      briefBusiness = slugifyLoose(b?.business?.shortName ?? b?.business?.name ?? '');
+    } catch {
+      briefBusiness = null;
+    }
+    for (const file of dirFiles) {
+      const filePath = join(dir, 'direction', file);
+      let record = null;
+      try {
+        record = readJson(filePath);
+      } catch {
+        continue;
+      }
+      const sameSlug = match.slug && record?.slug && record.slug === match.slug;
+      const identity = dealIdentity(record);
+      const sameIdentity = match.dealIdentity && identity && identity === match.dealIdentity;
+      const sameBusiness = matchBusiness && briefBusiness && briefBusiness === matchBusiness;
+      if (!sameSlug && !sameIdentity && !sameBusiness) continue;
+      let mtimeMs = 0;
+      try {
+        mtimeMs = statSync(filePath).mtimeMs;
+      } catch {
+        mtimeMs = 0;
+      }
+      found.push({ file: filePath, runId: entry.name, mtimeMs });
+    }
+  }
+  found.sort((a, b) => b.mtimeMs - a.mtimeMs);
+  return found;
 }
 
 export function runPipeline(opts) {
@@ -663,6 +743,108 @@ export function runPipeline(opts) {
   if (!completenessGate.pass) {
     return finish('ESCALATED', 1, `gate kelengkapan direction gagal — ${completenessGate.failures.join('; ')} (lihat step-4-direction.json; perbaiki brief/referensi agar derivation mengisi sumbu itu, atau lengkapi direction; jangan longgarkan gate)`);
   }
+  // ---------- 4c. check jarak direction (Fase 27, Pekerja 2) ----------
+  // Dijalankan SETELAH gate kelengkapan lolos — dengan sengaja sesudah,
+  // bukan sebelum. Alasan urutan: (1) direction tipis gagal di gate
+  // kelengkapan apa pun jaraknya — kegagalan bukti dilaporkan dulu,
+  // dan jarak atas nilai yang tidak ada (slot kosong) tidak bermakna;
+  // (2) jarak adalah soal kebaruan terhadap pendahulu, bukan soal
+  // kecukupan bukti — dua pertanyaan yang berbeda, dua gate yang
+  // berbeda, masing-masing dengan pesannya sendiri. FAIL → run
+  // BERHENTI exit 1 (ESCALATED) sebelum design-preview, sama seperti
+  // gate kelengkapan. Pendahulu: baseline Kalimas (selalu — kecuali
+  // direction ini ADALAH Kalimas, dikenali dari identitas deal, lalu
+  // dilewati sebagai NOT_APPLICABLE) + file direction ronde
+  // sebelumnya bila --gate-round > 1 (dicari di runsRoot yang sama
+  // + --prev-direction eksplisit; file ronde sebelumnya TIDAK PERNAH
+  // dilewati atas dasar identitas — ronde baru yang mengulang deal
+  // yang ditolak operator harus gagal). Bila gate-round > 1 tapi
+  // tidak ada file ronde sebelumnya yang ditemukan, BUKAN fail-closed
+  // (putusan integrasi Fase 27, membatalkan aturan fail-closed
+  // pekerja 2): tidak ada invarian bahwa ronde sebelumnya tinggal
+  // di --out yang sama (operator bebas pilih --out; test memakai dir
+  // sementara) — ketidakadaan file bukan bukti kesamaan, dan
+  // fail-closed di sini membuat batas ronde gate (Fase 23: ronde > 3
+  // eskalasi di tahap 6) tidak pernah tercapai, karena setiap
+  // --gate-round > 1 di dir baru gagal dulu di tahap 4. Yang
+  // dibandingkan hanya baseline Kalimas (fixture ter-commit, selalu
+  // ada); ketidakadaan file dicatat transparan di note distanceGate,
+  // bukan lolos diam-diam.
+  const distanceGateRound = Number.isInteger(opts.gateRound) && opts.gateRound >= 1 ? opts.gateRound : 1;
+  let distanceGate = null;
+  const distancePredecessors = [];
+  const distanceLoadFailures = [];
+  const baselinePath = join(REPO_ROOT, 'test', 'fixtures', 'kalimas-deal-baseline.json');
+  try {
+    distancePredecessors.push({ label: 'kalimas-baseline', record: readJson(baselinePath), skipIfSameIdentity: true });
+  } catch (e) {
+    distanceLoadFailures.push(`baseline Kalimas tidak bisa dibaca (${baselinePath}): ${e.message} — jarak tidak bisa diverifikasi (fail-closed)`);
+  }
+  let previousRoundFiles = [];
+  let previousRoundNote = null;
+  if (distanceGateRound > 1) {
+    const explicit = (opts.prevDirection ?? []).map((f) => resolve(f));
+    const scanned = findPreviousRoundDirections(runsRoot, runDir, {
+      slug: direction?.slug ?? null,
+      dealIdentity: dealIdentity(direction),
+      businessName: brief?.business?.shortName ?? brief?.business?.name ?? null,
+    }).map((f) => f.file);
+    previousRoundFiles = [...new Set([...explicit, ...scanned])];
+    if (previousRoundFiles.length === 0) {
+      previousRoundNote = `--gate-round ${distanceGateRound} tapi tidak ada file direction ronde sebelumnya di ${runsRoot} — hanya baseline Kalimas yang dibandingkan; bila ronde sebelumnya ada di tempat lain, tunjuk dengan --prev-direction <file>`;
+    }
+  }
+  if (!distanceGate) {
+    for (const f of previousRoundFiles) {
+      try {
+        distancePredecessors.push({ label: `previous:${f}`, record: readJson(f), skipIfSameIdentity: false });
+      } catch (e) {
+        distanceLoadFailures.push(`file direction ronde sebelumnya tidak bisa dibaca (${f}): ${e.message} — jarak tidak bisa diverifikasi (fail-closed)`);
+      }
+    }
+    distanceGate = distanceLoadFailures.length > 0
+      ? {
+          pass: false, status: 'fail', threshold: MIN_DIFFERENT_AXES, minDistance: null,
+          comparableAxes: 0,
+          predecessors: distancePredecessors.map((p) => ({ label: p.label, identity: dealIdentity(p.record), skippedAsSelf: false, error: null, distance: null, comparable: 0, axes: [] })),
+          newIdentity: dealIdentity(direction), failures: distanceLoadFailures,
+        }
+      : evaluateDirectionDistance(direction, distancePredecessors, { threshold: MIN_DIFFERENT_AXES });
+    if (previousRoundNote) {
+      distanceGate = { ...distanceGate, note: [distanceGate.note, previousRoundNote].filter(Boolean).join(' ') };
+    }
+  }
+  // Hasil check dicatat di step-4-direction.json (bukan file baru).
+  step4Report.output.distanceGate = {
+    pass: distanceGate.pass,
+    status: distanceGate.status,
+    threshold: distanceGate.threshold,
+    minDistance: distanceGate.minDistance,
+    comparableAxes: distanceGate.comparableAxes,
+    predecessors: distanceGate.predecessors,
+    failures: distanceGate.failures,
+    newIdentity: distanceGate.newIdentity,
+    ...(distanceGate.note ? { note: distanceGate.note } : {}),
+    gateRound: distanceGateRound,
+    previousRoundFiles,
+  };
+  step4Report.process.rules.push('run-pipeline §4 (Fase 27): check jarak direction — direction baru wajib berbeda >= 4 sumbu bernilai (palet per peran, tipe display/text, hero, momen, grid, spacing; + anatomi/motion/densitas bila ada di kedua deal) dari SETIAP pendahulu (baseline Kalimas + file direction ronde sebelumnya bila gate-round > 1); yang membandingkan adalah NILAI deal, bukan slug — ganti nama saja tidak lolos');
+  step4Report.process.notes.push(
+    distanceGate.status === 'not_applicable'
+      ? `Check jarak NOT_APPLICABLE — ${distanceGate.note ?? 'tidak ada pendahulu yang bisa dibandingkan (deal pertama)'}.`
+      : distanceGate.pass
+        ? `Check jarak PASS (jarak minimum ${distanceGate.minDistance}/${distanceGate.comparableAxes} sumbu berbeda, ambang ${distanceGate.threshold}; ronde gate ${distanceGateRound}; file ronde sebelumnya: ${previousRoundFiles.length ? previousRoundFiles.join(', ') : 'tidak ada'}.`
+        : `Check jarak FAIL: ${distanceGate.failures.join('; ')}`,
+  );
+  if (!distanceGate.pass) {
+    step4Report.status = 'FAIL';
+    const s4d = steps.find((x) => x.n === 4);
+    if (s4d) s4d.status = 'FAIL';
+  }
+  writeFileSync(join(runDir, 'step-4-direction.json'), `${JSON.stringify(step4Report, null, 2)}\n`);
+  if (!distanceGate.pass) {
+    return finish('ESCALATED', 1, `check jarak direction gagal — ${distanceGate.failures.join('; ')} (lihat step-4-direction.json field distanceGate; jangan longgarkan ambang)`);
+  }
   if (checkStop('direction')) return finish('STOPPED_AT', 12, 'berhenti di --stop-after direction');
 
   // ---------- 5. design-preview (Fase 23 Tugas B) ----------
@@ -957,7 +1139,9 @@ export function runPipeline(opts) {
         : status === 'BLOCKED'
           ? [`1. Atasi blocker: ${failure}.`, '2. Jalankan lagi dari awal.']
           : status === 'ESCALATED' || status === 'FAIL'
-            ? ((failure ?? '').includes('kelengkapan direction')
+            ? ((failure ?? '').includes('jarak direction')
+              ? ['1. Baca `step-4-direction.json` (field distanceGate) — pendahulu mana yang terlalu dekat + tabel per sumbu (apa yang sama, apa yang beda).', '2. Ubah arah agar >= 4 sumbu bernilai BERBEDA (aksen, hero, momen, tipe, grid, ritme) — ganti nama/slug saja tidak cukup, karena check membandingkan NILAI deal. Bila ini ronde gate > 1, ronde baru harus berbeda dari ronde yang ditolak, bukan mengulangnya.', '3. Jalankan lagi dengan `--gate-round <n+1>`. Jangan longgarkan ambang.']
+            : (failure ?? '').includes('kelengkapan direction')
               ? ['1. Baca `step-4-direction.json` (field completenessGate) — sumbu inti mana yang kosong dan kenapa.', '2. Perbaiki brief/referensi agar derivation mengisi sumbu itu, atau lengkapi direction; jangan longgarkan gate.', '3. Jalankan lagi dari awal.']
               : [`1. Baca laporan judge: \`site/qa/orchestration.json\` dan \`step-9-judge.json\`.`, '2. Putuskan: perbaiki brief/kontrak/direction, atau hentikan. Runner tidak memilih sendiri.'])
             : status === 'STOPPED_AT'

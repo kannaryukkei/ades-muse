@@ -59,6 +59,128 @@ export const CONTEXT_SYNONYMS = {
 };
 
 /**
+ * Kata kunci bisnis umum (Indonesia + Inggris) -> konteks bisnis indeks.
+ * Fase 27 bagian 3: seleksi HARUS membaca konteks bisnis dari brief,
+ * bukan hanya kategori kasar. Kegagalan yang diperbaiki: brief Kopi
+ * Kertajaya ("Kedai kopi specialty") hanya cocok kategori "E-commerce &
+ * Retail" (+3) dengan SEMUA brand kategori itu — starbucks (coffee-retail)
+ * ikut seri skor 3 dan kalah urut abjad dari airbnb/meta/mydealz — karena
+ * tidak ada kata brief yang cocok dengan slug konteks indeks
+ * ("coffee-retail" tidak muncul di teks "kedai kopi specialty").
+ *
+ * Aturan peta ini (agar bukan hardcode satu bisnis):
+ * - Kunci = kata bisnis UMUM (jenis usaha / kata kunci), BUKAN nama brand.
+ * - Target = nilai `businessContext` yang ADA di indeks (slug konteks,
+ *   bukan brand). Satu kata boleh memetakan ke beberapa konteks terdekat.
+ * - Target harus konteks BERSAMA yang bisa dimiliki banyak brand secara
+ *   prinsip (mis. "coffee-retail"), bukan slug yang dirancang untuk satu
+ *   brand. Brand mana yang akhirnya cocok ditentukan SKOR atas indeks,
+ *   bukan oleh peta ini — peta hanya menerjemahkan kosakata brief ke
+ *   kosakata indeks. "kopi -> coffee-retail" TIDAK sama dengan
+ *   "kopi -> starbucks": bila indeks kelak berisi brand coffee-retail
+ *   lain, brand itu ikut bersaing dengan skor yang sama.
+ * - Kata yang SUDAH menjadi slug konteks (mis. "retail", "payments",
+ *   "ai") tidak perlu dipetakan — pencocokan konteks langsung
+ *   menangkapnya. Peta ini hanya untuk kata yang TIDAK ada di indeks.
+ * - Bila indeks tidak punya konteks sepadan yang jujur (mis. klinik,
+ *   kursus, laundry — tidak ada brand sejenis di korpus 134), kata itu
+ *   SENGAJA tidak dipetakan: seleksi jatuh ke skor kategori, bukan ke
+ *   konteks terdekat yang menyesatkan. Kekosongan dicatat, bukan diisi.
+ * - Pencocokan memakai WORD BOUNDARY atas teks yang sudah dinormalisasi
+ *   (huruf kecil, aksen dilucuti: "café" -> "cafe"), sama seperti
+ *   pencocokan konteks di bawah. "barber" tidak cocok di dalam
+ *   "barbershop"; "bank" tidak cocok di dalam "banking".
+ */
+export const BUSINESS_KEYWORDS = {
+  // Kedai kopi / kafe (walk-in, menu/harga, pelanggan berulang).
+  kopi: ['coffee-retail', 'food-beverage'],
+  coffee: ['coffee-retail', 'food-beverage'],
+  cafe: ['coffee-retail', 'food-beverage'],
+  barista: ['coffee-retail', 'food-beverage'],
+  espresso: ['coffee-retail', 'food-beverage'],
+  latte: ['coffee-retail', 'food-beverage'],
+  // Layanan lokal walk-in (barbershop/salon): konteks terdekat yang
+  // terukur di indeks — SAMA dengan CONTEXT_SYNONYMS di atas, agar
+  // seleksi Kalimas tidak berubah (paritas tercatat, diuji).
+  barbershop: ['coffee-retail', 'hospitality', 'retail'],
+  barber: ['coffee-retail', 'hospitality', 'retail'],
+  pangkas: ['coffee-retail', 'hospitality', 'retail'],
+  cukur: ['coffee-retail', 'hospitality', 'retail'],
+  salon: ['coffee-retail', 'hospitality', 'retail'],
+  // Makan di tempat.
+  resto: ['food-beverage', 'hospitality', 'retail'],
+  restoran: ['food-beverage', 'hospitality', 'retail'],
+  restaurant: ['food-beverage', 'hospitality', 'retail'],
+  kuliner: ['food-beverage', 'hospitality', 'retail'],
+  bakery: ['food-beverage'],
+  roti: ['food-beverage'],
+  kue: ['food-beverage'],
+  // Penginapan / wisata.
+  hotel: ['hospitality', 'travel-marketplace'],
+  penginapan: ['hospitality', 'travel-marketplace'],
+  homestay: ['hospitality', 'travel-marketplace'],
+  villa: ['hospitality', 'travel-marketplace'],
+  wisata: ['hospitality', 'travel-marketplace'],
+  travel: ['hospitality', 'travel-marketplace'],
+  // Toko / mode.
+  toko: ['retail'],
+  butik: ['retail', 'luxury-fashion'],
+  boutique: ['retail', 'luxury-fashion'],
+  fashion: ['retail', 'luxury-fashion'],
+  // Otomotif.
+  bengkel: ['automotive'],
+  mobil: ['automotive'],
+  motor: ['automotive'],
+  otomotif: ['automotive'],
+  // Keuangan.
+  pembayaran: ['payments', 'fintech'],
+  bank: ['consumer-banking', 'financial-services'],
+  perbankan: ['consumer-banking', 'financial-services'],
+  keuangan: ['fintech', 'financial-services'],
+  // Antar / logistik.
+  kurir: ['delivery', 'mobility'],
+  logistik: ['delivery', 'mobility'],
+  // Media / musik.
+  berita: ['news-media', 'editorial'],
+  musik: ['music-streaming', 'music-creation'],
+  music: ['music-streaming', 'music-creation'],
+};
+
+/**
+ * Turunkan teks konteks dari objek brief (bentuk brief-confirmed.json).
+ * Hanya field kosakata bisnis yang dibaca — BUKAN seluruh brief:
+ * business.kind/name/shortName, direction.thesis/feeling/colorNotes/
+ * stanceFor/stanceAgainst/loadBearingIdea, services[].name/group,
+ * audience, content.h1Lines. Field lain (harga, jam, kontak, FAQ,
+ * sections, foto) tidak membawa kosakata jenis usaha dan sengaja tidak
+ * dibaca — agar kata generik di sana tidak menggeser seleksi.
+ * Brief yang tidak berbentuk objek / tanpa field itu -> '' (bukan throw):
+ * seleksi tetap jalan dari kindText saja (perilaku lama).
+ */
+export function briefContextText(brief) {
+  if (!brief || typeof brief !== 'object') return '';
+  const parts = [];
+  const business = brief.business ?? {};
+  parts.push(business.kind ?? '', business.name ?? '', business.shortName ?? '');
+  const direction = brief.direction ?? {};
+  parts.push(
+    direction.thesis ?? '',
+    direction.feeling ?? '',
+    direction.colorNotes ?? '',
+    direction.stanceFor ?? '',
+    direction.stanceAgainst ?? '',
+    direction.loadBearingIdea ?? '',
+  );
+  for (const s of brief.services ?? []) {
+    if (s && typeof s === 'object') parts.push(s.name ?? '', s.group ?? '');
+  }
+  parts.push(brief.audience ?? '');
+  const h1 = brief.content?.h1Lines ?? [];
+  if (Array.isArray(h1)) parts.push(...h1);
+  return parts.filter((p) => typeof p === 'string' && p.trim()).join(' ');
+}
+
+/**
  * Pilih referensi yang cocok dengan brief.
  * @param {object} args
  * @param {string} args.kind — ADES kind dari direction.mjs mapKind
@@ -66,16 +188,53 @@ export const CONTEXT_SYNONYMS = {
  * @param {string} args.kindText — teks kind brief mentah (untuk pencocokan kata kunci).
  * @param {object} args.index — data/reference-learnings/index.json (parsed).
  * @param {number} [args.limit=3] — jumlah referensi yang dipilih.
+ * @param {object} [args.brief=null] — objek brief (brief-confirmed.json);
+ *   kosakata bisnisnya dibaca via briefContextText. Opsional: tanpa ini
+ *   seleksi jalan dari kindText saja (perilaku lama dipertahankan).
+ * @param {string} [args.context=null] — teks konteks tambahan mentah
+ *   (mis. dirangkai pemanggil dari field brief lain). Opsional.
  * @returns {Array<{brand, source, category, matchScore, matchReasons, principles, guardrails, tradeDressRisk}>}
  *   Deterministik: skor turun, lalu nama brand naik.
  */
-export function selectReferences({ kind, kindText = '', index, limit = 3 }) {
+export function selectReferences({ kind, kindText = '', index, limit = 3, brief = null, context = null }) {
   const brands = index?.brands ?? {};
   const categoryToKinds = index?.categoryToKinds ?? {};
-  let text = String(kindText ?? '').toLowerCase();
+  const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Teks konteks = kindText + kosakata brief + konteks tambahan mentah.
+  // Dinormalisasi (huruf kecil, aksen dilucuti) agar "café" cocok dengan
+  // kata kunci "cafe" dan pencocokan word-boundary konsisten.
+  let text = [String(kindText ?? ''), briefContextText(brief), String(context ?? '')]
+    .join(' ')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+  // PENTING: kedua perluasan di bawah menguji terhadap TEKS MENTAH
+  // (rawText), BUKAN terhadap teks yang sedang ditambah slug. Slug
+  // konteks memakai tanda hubung ("coffee-retail"), dan word-boundary
+  // menganggap "-" sebagai batas — jadi kata kunci "coffee" akan cocok
+  // DI DALAM slug "coffee-retail" yang baru saja ditambahkan, lalu
+  // menambahkan "food-beverage" dan menaikkan skor starbucks secara
+  // palsu (temuan saat verifikasi: Kalimas 7 -> 11). Menguji terhadap
+  // rawText menutup putaran itu: hanya kata yang benar-benar ada di
+  // brief yang boleh memicu perluasan.
+  const rawText = text;
   // Perluas frasa umum lewat sinonim tercatat (lihat CONTEXT_SYNONYMS).
   for (const [phrase, targets] of Object.entries(CONTEXT_SYNONYMS)) {
-    if (text.includes(phrase)) text += ` ${targets.join(' ')}`;
+    if (rawText.includes(phrase)) text += ` ${targets.join(' ')}`;
+  }
+  // Perluas kata kunci bisnis umum ke slug konteks indeks (lihat
+  // BUSINESS_KEYWORDS). Mekanisme skornya SATU dengan pencocokan konteks
+  // di bawah: slug yang ditambahkan di sini dinilai +4 per hit seperti
+  // slug yang tertulis langsung di brief. Kata kunci yang cocok + slug
+  // yang dihasilkannya dicatat, agar alasan skor bisa diaudit per brand.
+  const keywordWords = [];
+  const keywordSlugs = new Set();
+  for (const [word, targets] of Object.entries(BUSINESS_KEYWORDS)) {
+    if (new RegExp(`\\b${escapeRe(word)}\\b`).test(rawText)) {
+      keywordWords.push(word);
+      for (const t of targets) keywordSlugs.add(t);
+      text += ` ${targets.join(' ')}`;
+    }
   }
   const scored = [];
   for (const [brand, info] of Object.entries(brands)) {
@@ -100,11 +259,18 @@ export function selectReferences({ kind, kindText = '', index, limit = 3 }) {
     // adalah substring "retail"). Aturan yang sama sudah dipakai mapKind
     // di direction.mjs; di sini disamakan.
     const ctx = (info.businessContext ?? []).map((c) => String(c).toLowerCase());
-    const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const hits = ctx.filter((c) => c && new RegExp(`\\b${escapeRe(c)}\\b`).test(text));
     if (hits.length > 0) {
       score += 4 * hits.length;
       reasons.push(`konteks bisnis cocok: ${hits.join(', ')}`);
+      // Jejak kata kunci: hanya slug yang BERASAL dari perluasan kata
+      // kunci yang dicatat di sini (bukan slug yang tertulis langsung di
+      // brief) — agar operator bisa melihat kata brief mana yang
+      // menggerakkan skor brand ini.
+      const keywordHits = hits.filter((h) => keywordSlugs.has(h));
+      if (keywordHits.length > 0) {
+        reasons.push(`kata kunci brief (${keywordWords.join(', ')}) -> konteks: ${keywordHits.join(', ')}`);
+      }
     }
     if (score === 0) continue;
     scored.push({

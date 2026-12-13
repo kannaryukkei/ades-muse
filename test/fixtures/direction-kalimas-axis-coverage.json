@@ -1,1 +1,424 @@
-{"_meta":{"derivation":"test/fixtures/kalimas-deal-baseline.json","direction":"runs/de-roda-pagi-proof-3/direction/de-roda-pagi-proof-3-direction.json","note":"axisCoverage contoh untuk direction Kalimas (runs/de-roda-pagi-proof-3/direction/de-roda-pagi-proof-3-direction.json), dibangun dari derivation-nya (test/fixtures/kalimas-deal-baseline.json — deal + derivation byte-identik dengan direction runs/). Klasifikasi mengikat Fase 25: 5 sourced / 3 gap / 0 fallback-corpus / 0 default-flagged. Dipakai test/direction-schema.test.mjs sebagai golden; Pekerja C (emisi di direction.mjs) memakai ini sebagai contoh bentuk yang harus dihasilkan."},"anatomi":{"notes":["reason: tidak ada prinsip referensi yang membedakan bentuk komponen (price-board vs ledger, sistem radius per-deal, preselect form) — bentuk komponen belum diturunkan; lihat axis-map §2 ANA (11 kekosongan, terbanyak kedua)","Bentuk harga mengikuti ledger internal Fase 14 (provenance internal, bukan turunan referensi) — dinyatakan apa adanya, bukan diklaim dari referensi"],"rule":null,"sources":[],"status":"gap","value":null},"densitas":{"notes":["reason: tidak ada angka densitas dari referensi — accent-discipline (airbnb 'One accent, used scarcely') adalah arah, bukan angka; anggaran aksen (signalPlacements/signalMaxElements) wajib dideklarasikan di kontrak, bukan diturunkan dari referensi (axis-map §2 DEN)"],"rule":null,"sources":[],"status":"gap","value":null},"grid":{"notes":["kolom 6 didukung pola grid multi-kolom referensi lain: starbucks 3–5-up; apple 3–5-up","gutter 24px disepakati airbnb + apple (padding komponen *card* masing-masing)"],"rule":"LY-G1/2/3: lebar konten dari angka homepage satu brand (airbnb); kolom dari angka grid homepage satu brand (airbnb 6-column); gutter dari padding kartu yang disepakati ≥2 brand","sources":[{"brand":"airbnb","principle":"Max content ~1280px homepage, ~1080px listing detail","source":"design-md/airbnb/DESIGN.md"},{"brand":"airbnb","principle":"Homepage: pill search bar, property-card grid, 6-column city-link grid","source":"design-md/airbnb/DESIGN.md"},{"brand":"airbnb","principle":"reservation-card: white, radius 14px, 1px hairline border, single shadow tier, padding 24px, sticky right rail","source":"design-md/airbnb/DESIGN.md"},{"brand":"apple","principle":"store-utility-card: bg #ffffff, 1px hairline border, radius 18px, padding 24px; 1:1 product image, body-strong name, body price, text-link","source":"design-md/apple/DESIGN.md"}],"status":"sourced","value":"contentMaxWidthPx 1280; columns 6; gutterPx 24"},"imagery":{"notes":["H1 modest (sama ukuran dengan H2, 500) — bukan wordmark raksasa, bukan display 84–120px","Moment direalisasikan compiler lewat pattern photoswipe-lightbox-gallery + section galeri"],"rule":"HR-1 + MO-1: foto adalah ground, H1 modest menempel di atasnya; kedalaman datang dari foto, bukan chrome — momennya lightbox galeri, bukan horizontal-gallery (v16) atau scroll-progress (v13)","sources":[{"brand":"airbnb","principle":"Let photography carry visual weight so typography can stay modest.","source":"design-md/airbnb/DESIGN.md"},{"brand":"apple","principle":"UI recedes so the product speaks — no decorative gradients, no shadows on chrome.","source":"design-md/apple/DESIGN.md"},{"brand":"airbnb","principle":"One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows.","source":"design-md/airbnb/DESIGN.md"},{"brand":"apple","principle":"Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows.","source":"design-md/apple/DESIGN.md"}],"status":"sourced","value":"hero full-bleed-photo (foto manusia memimpin, H1 modest menempel); moment lightbox-gallery (PhotoSwipe)"},"komposisi":{"notes":["Palet disintesis dari prinsip (hue aksen 349 dari airbnb Rausch #ff385c → #962C3F); canvas #E9E9E7 lolos gate PL-G1 (tint R-B=2, delta ≥20 dari semua canvas benchmark)","Footer band light (parchment) mengikuti ritme apple"],"rule":"CD-1/2/3 + PL-1/2/3 + PL-G1 + PL-4/5/6 + LY-C1: kanvas terang hangat sebagai lantai default + band gelap selang-seling sebagai divider (bukan border/shadow); satu aksen; komposisi = urutan section brief dengan band selang-seling","sources":[{"brand":"apple","principle":"The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows.","source":"design-md/apple/DESIGN.md"},{"brand":"airbnb","principle":"One accent, used scarcely — most pages 90% white + ink with one or two accent moments.","source":"design-md/airbnb/DESIGN.md"},{"brand":"starbucks","principle":"Color-block page rhythm: cream hero → white content → dark-green #1e3932 feature band → cream utility zone → dark-green footer with gold/white text","source":"design-md/starbucks/DESIGN.md"}],"status":"sourced","value":"Kanvas terang hangat #E9E9E7 + band gelap selang-seling (ground #211812 / band #33271F); satu aksen oxblood #962C3F; komposisi 9 section band selang-seling mulai terang (hero full-bleed-photo)"},"motion":{"notes":["reason: tidak ada bukti koreografi motion dari referensi terpilih — moment (lightbox-gallery) dicatat di imagery saja, bukan motion (keputusan Fase 25); motion tetap gap kecuali ada bukti koreografi","Tidak ada prinsip brand untuk smooth-scroll/WebGL/scrub-parallax sebagai pengganti (axis-map §2 MOT, 8 kekosongan) — lenis/ogl di build adalah runtime generik, bukan arah desain"],"rule":null,"sources":[],"status":"gap","value":null},"ritme":{"notes":["LINTAS-KORPUS BY DESIGN: bukti referensi terpilih tidak cukup (airbnb 64px; apple 80px DI DALAM tile, bukan antar-section; starbucks tanpa nilai section) — tangga diturunkan dari korpus penuh 134 brand, tetap berstatus sourced karena tiap anak tangga disepakati ≥2 brand, bukan fallback","120px disepakati bugatti + gitbook + replit + retool + suno; 128px disepakati perplexity + prisma + ramp; 160px disepakati deepseek + palantir + tailwindcss"],"rule":"LY-S3: tangga section dari nilai LEVEL-SECTION korpus (spacingRhythm 134 record DESIGN.md) — bilangan bulat, kelipatan 8, ≥120px (lantai R59, tetap), disepakati ≥2 brand; penugasan ke section = siklus tangga menurut urutan section (sintesis ADES); puncak tangga = sectionPaddingPx","sources":[{"brand":"bugatti","principle":"4px base; section 120px between major bands — longer than most marketing sites; empty space frames the cars","source":"design-md/bugatti/DESIGN.md"},{"brand":"gitbook","principle":"8px-based scale; 120px gap between page sections and top padding under fixed nav; closing CTA band 200px vertical padding; card padding steady 24px","source":"design-md/gitbook/DESIGN.md"},{"brand":"replit","principle":"Section rhythm 120px; bento tiles pad 40px, platform/plan cards 24px, quote card 48px; templates band pads 120px above and 112px below","source":"design-md/replit/DESIGN.md"},{"brand":"retool","principle":"4/8/12/16/20/24/40px scale, section foot 120px","source":"design-md/retool/DESIGN.md"},{"brand":"suno","principle":"Tokens 4/8/12/16/20/24/32/120px; 8px rhythm: plan cards pad 20px, stat/app cards 24px, pills 8px 16px; sections end with 120px bottom padding","source":"design-md/suno/DESIGN.md"},{"brand":"perplexity","principle":"8px rhythm with 2px/4px steps for tight controls; section 128px inside Pro plan band","source":"design-md/perplexity/DESIGN.md"},{"brand":"prisma","principle":"4px-based scale; sections 128px top/bottom with 32px sides; logo strip and company sections 96px","source":"design-md/prisma/DESIGN.md"},{"brand":"ramp","principle":"8px base with 4px/12px half-steps; sections separated by 128px; pricing tiers pad 40px x 32px; CTA banner pads 64px","source":"design-md/ramp/DESIGN.md"},{"brand":"deepseek","principle":"8px base with 4px and 12px steps; tokens 4/8/12/16/24/32/48px; home footer opens with 80px; Harness sections use 160px.","source":"design-md/deepseek/DESIGN.md"},{"brand":"palantir","principle":"8px base (parallel 5px/10px sub-scales); section-sm 72px, section-md 105px (universal rhythm constant), section-lg 160px","source":"design-md/palantir/DESIGN.md"},{"brand":"tailwindcss","principle":"4px step; section spacing 96px up to 128px; sections separated by 160px+ of ruled emptiness","source":"design-md/tailwindcss/DESIGN.md"}],"status":"sourced","value":"sectionGapsPx [120, 128, 160, 120, 128, 160, 120, 128] (siklus tangga LY-S3 [120, 128, 160]px); sectionPaddingPx 160; scalePx [8, 16, 24, 48, 120, 128, 160] (basis 8pt)"},"tipografi":{"notes":["Inter disebut sebagai substitute oleh: airbnb, starbucks, apple; Manrope disebut sebagai substitute oleh: starbucks","displayWeight 700 (airbnb 'Display 28px/700') di-cap 500 oleh unslop U3; h2Weight = displayWeight − 100 = 400"],"rule":"TY-1/2/3: satu keluarga (substitute konsensus referensi — Inter ≥2 brand, dipakai Manrope karena Inter FAIL binary overused-font); hierarki dari bobot + warna pada ukuran yang sama (starbucks); H1 modest (airbnb); bobot heading di-cap 500 oleh gate unslop U3","sources":[{"brand":"starbucks","principle":"Hierarchy can be carried by weight + color at identical size, not by size steps — H1 and H2 share 24px and differ only in weight and color.","source":"design-md/starbucks/DESIGN.md"},{"brand":"airbnb","principle":"Let photography carry visual weight so typography can stay modest.","source":"design-md/airbnb/DESIGN.md"}],"status":"sourced","value":"Manrope (satu keluarga); H1 clamp(34px, 5.5vw, 54px) / 500; H2 clamp(34px, 5.5vw, 54px) / 400 — ukuran sama, beda bobot + warna"}}
+{
+  "_meta": {
+    "derivation": "test/fixtures/kalimas-deal-baseline.json",
+    "direction": "emisi dealDirection + pool (data/direction-axes.json) atas brief Kalimas (examples/proof-barbershop/brief.json)",
+    "note": "axisCoverage contoh untuk direction Kalimas, dibangun dari derivation-nya (test/fixtures/kalimas-deal-baseline.json — deal + derivation byte-identik dengan emisi). Klasifikasi mengikat Fase 27: 7 sourced / 1 fallback-corpus (motion) / 0 gap / 0 default-flagged. Anatomi + densitas sourced dari nilai pool (airbnb terpilih membawa bukti); motion fallback-corpus (bukti hanya dari korpus, durasi/easing tetap gap)."
+  },
+  "anatomi": {
+    "status": "sourced",
+    "value": "button pill 9999px / 12px 24px; card 12px; input 8px; shadow one-tier; divider hairline",
+    "rule": "AN-1/2/3/4/5: sistem radius + shadow + divider dari nilai pool anatomi (sourced); sub-sumbu dipilih lewat skor kandidat yang sama (briefFit 0 — brief tidak menyebut bentuk komponen; pemenang diputus refSupport + corpusSupport + urutan kandidat)",
+    "sources": [
+      {
+        "brand": "apple",
+        "source": "design-md/apple/DESIGN.md",
+        "principle": "button-primary — bg #0066cc, text #ffffff, SF Pro Text 17px/400, radius 9999px pill, padding 11px 22px; active scale(0.95); focus 2px #0071e3 outline"
+      },
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "button-pill-rausch — bg #ff385c, text white, 14px/500, radius 9999px, padding 10px 20px"
+      },
+      {
+        "brand": "binance",
+        "source": "design-md/binance/DESIGN.md",
+        "principle": "button-primary-pill — bg #fcd535, text black, radius 9999px, padding 14px 32px — top-of-page sign-up moments only, sparingly"
+      },
+      {
+        "brand": "loom",
+        "source": "design-md/loom/DESIGN.md",
+        "principle": "button-primary — bg #1868db, white label 16px/600, radius 9999px, padding 12px 24px"
+      },
+      {
+        "brand": "anthropic",
+        "source": "design-md/anthropic/DESIGN.md",
+        "principle": "button-primary — bg #141413, text #faf9f5, body 17px/400, radius 10px, padding 12px 24px, height 36px"
+      },
+      {
+        "brand": "binance",
+        "source": "design-md/binance/DESIGN.md",
+        "principle": "button-primary — bg #fcd535, text #181a20 black, button 14px/600, radius 6px, padding 12px 24px, height 40px; active #f0b90b; disabled #3a3a1f"
+      },
+      {
+        "brand": "airtable",
+        "source": "design-md/airtable/DESIGN.md",
+        "principle": "signature-coral-card — bg #aa2d00, text white, radius 12px, padding 48px, h2 display-md + supporting copy + secondary-on-dark CTA"
+      },
+      {
+        "brand": "cal",
+        "source": "design-md/cal/DESIGN.md",
+        "principle": "feature-card — bg #f5f5f5, radius 12px, padding 32px; small icon, title-md headline, body-md description"
+      },
+      {
+        "brand": "claude",
+        "source": "design-md/claude/DESIGN.md",
+        "principle": "code-window-card — bg #181715 with #1f1e1b inner code block, JetBrains Mono 14px, radius 12px, padding 24px — signature visual of Claude Code pages"
+      },
+      {
+        "brand": "1win",
+        "source": "design-md/1win/DESIGN.md",
+        "principle": "text-input — bg #2e3035, text ink, placeholder #53575f, hairline border, radius 8px, padding 8px 12px"
+      },
+      {
+        "brand": "anthropic",
+        "source": "design-md/anthropic/DESIGN.md",
+        "principle": "search-input — bg #f5f4ed, radius 8px, padding 0 16px 0 36px, height 30px, width 240px"
+      },
+      {
+        "brand": "cal",
+        "source": "design-md/cal/DESIGN.md",
+        "principle": "text-input — bg #ffffff, 1px hairline border, radius 8px, padding 10px 14px, height 40px; focus border thickens/shifts to ink"
+      },
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows."
+      },
+      {
+        "brand": "apple",
+        "source": "design-md/apple/DESIGN.md",
+        "principle": "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows."
+      },
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "reservation-card — white, radius 14px, 1px hairline border, single shadow tier, padding 24px, sticky right rail"
+      },
+      {
+        "brand": "apple",
+        "source": "design-md/apple/DESIGN.md",
+        "principle": "store-utility-card — bg #ffffff, 1px hairline border, radius 18px, padding 24px; 1:1 product image, body-strong name, body price, text-link"
+      }
+    ],
+    "notes": [
+      "derivasi: anatomy",
+      "POOL direction-axes.json: button ana-btn-primary-pill; padding ana-btn-primary-pad-12x24; card ana-card-r12; input ana-input-r8; shadow ana-shadow-one-tier; divider ana-hairline-not-shadow — nilai pool anatomi (sourced)",
+      "button: pill 9999px menang atas r8 (lihat candidates)",
+      "card: 12px; input: 8px; shadow: one-tier; divider: hairline",
+      "gap: bentuk harga price-board vs ledger — tidak ada prinsip yang membedakan (pool gap ANA, C-08)",
+      "gap: taksonomi cardKind — bukan keputusan desain referensi (pool gap ANA, U-05)"
+    ]
+  },
+  "densitas": {
+    "status": "sourced",
+    "value": "accent one-accent-scarce; rhythm tight-inside-generous-between; card gap 8-16px; signalBudget null (gap)",
+    "rule": "DE-1/2/3: accent-discipline + tight-inside-generous-between + card-gap dense dari nilai pool densitas (sourced); angka anggaran signal/kata GAP — tidak dikarang",
+    "sources": [
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "Single accent color: `{colors.primary}` (#ff385c — \"Rausch\") carries every primary CTA, the search orb, the heart save state, and the brand wordmark. Used scarcely — most pages are 90% white + ink with one or two Rausch moments."
+      },
+      {
+        "brand": "apple",
+        "source": "data/reference-learnings/principles.json",
+        "principle": "One accent, non-negotiable, with a dark-surface variant — never a second brand color."
+      },
+      {
+        "brand": "binance",
+        "source": "data/reference-learnings/principles.json",
+        "principle": "One accent, used scarcely on dark for emphasis — scarcity is what makes it powerful."
+      },
+      {
+        "brand": "openai",
+        "source": "design-md/openai/DESIGN.md",
+        "principle": "Keep section breathing room generous (80px or larger). Density inside a section is fine — density between sections is not."
+      },
+      {
+        "brand": "gitlab",
+        "source": "design-md/gitlab/DESIGN.md",
+        "principle": "8px base; sections pad 96-120px vertically and 48px at sides; space generous between sections, tight inside them"
+      },
+      {
+        "brand": "nerdwallet",
+        "source": "design-md/nerdwallet/DESIGN.md",
+        "principle": "Whitespace tight inside components, generous between them; mint panels act as breathing room that still carries content"
+      },
+      {
+        "brand": "vercel",
+        "source": "design-md/vercel/DESIGN.md",
+        "principle": "Max width ~1400px (legacy 1200px); gutters 24px desktop, 16px mobile; large gaps + tight interior, never the other way"
+      },
+      {
+        "brand": "aljazeera",
+        "source": "design-md/aljazeera/DESIGN.md",
+        "principle": "News density keeps gaps small — 8-16px between cards; newsletter card pads 20px; network sections breathe at 24px+"
+      },
+      {
+        "brand": "pinterest",
+        "source": "design-md/pinterest/DESIGN.md",
+        "principle": "Pin grids use 8px gutters — tightest in the system, so imagery effectively touches across columns"
+      },
+      {
+        "brand": "mydealz",
+        "source": "design-md/mydealz/DESIGN.md",
+        "principle": "Cards pad 16px; card rows stack with 8-12px gaps for maximum density; whitespace is rationed"
+      },
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "Property/city cards only 16px apart — open hero, dense marketplace below"
+      }
+    ],
+    "notes": [
+      "derivasi: density",
+      "POOL direction-axes.json: accent den-one-accent-scarce; rhythm den-tight-inside-generous-between; card gap den-card-gap-8-16 — nilai pool densitas (sourced)",
+      "accent one-accent-scarce (airbnb+apple+binance); rhythm tight-inside-generous-between (openai+gitlab+nerdwallet+vercel); card gap 8-16px di area dense (aljazeera+pinterest+mydealz+airbnb)",
+      "gap: angka anggaran elemen signal (6 atau angka apa pun) — accent-discipline menopang ADANYA anggaran, bukan angkanya (pool gap DEN, C-11/D3)",
+      "gap: anggaran kata per section (F11w 80 kata) — 0 hit di korpus (pool gap DEN, F11w)"
+    ]
+  },
+  "grid": {
+    "status": "sourced",
+    "value": "contentMaxWidthPx 1280; columns 6; gutterPx 24",
+    "rule": "LY-G1/2/3: lebar konten dari angka homepage satu brand (airbnb); kolom dari angka grid homepage satu brand (airbnb 6-column); gutter dari padding kartu yang disepakati >= 2 brand (bukan satu brand saja)",
+    "sources": [
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "Max content ~1280px homepage, ~1080px listing detail"
+      },
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "Homepage: pill search bar, property-card grid, 6-column city-link grid"
+      },
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "reservation-card: white, radius 14px, 1px hairline border, single shadow tier, padding 24px, sticky right rail"
+      },
+      {
+        "brand": "apple",
+        "source": "design-md/apple/DESIGN.md",
+        "principle": "store-utility-card: bg #ffffff, 1px hairline border, radius 18px, padding 24px; 1:1 product image, body-strong name, body price, text-link"
+      }
+    ],
+    "notes": [
+      "derivasi: layout-grid",
+      "kolom 6 didukung pola grid multi-kolom referensi lain: starbucks 3–5-up; apple 3–5-up",
+      "gutter 24px disepakati airbnb + apple (padding komponen *card* masing-masing)"
+    ]
+  },
+  "imagery": {
+    "status": "sourced",
+    "value": "hero full-bleed-photo; moment lightbox-gallery",
+    "rule": "HR-1 + MO-1: foto adalah ground, H1 modest menempel di atasnya (airbnb: photography carries weight, typography modest; apple: UI recedes so the product speaks). BUKAN monument-wordmark (Senja), editorial-asymmetric (Arunika), evidence-strip (v16).; kedalaman datang dari foto, bukan chrome (airbnb: depth from photography; apple: one shadow reserved for product imagery) — momennya adalah lightbox galeri (PhotoSwipe), BUKAN horizontal-gallery (v16) atau scroll-progress (v13).",
+    "sources": [
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "Let photography carry visual weight so typography can stay modest."
+      },
+      {
+        "brand": "apple",
+        "source": "design-md/apple/DESIGN.md",
+        "principle": "UI recedes so the product speaks — no decorative gradients, no shadows on chrome."
+      },
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows."
+      },
+      {
+        "brand": "apple",
+        "source": "design-md/apple/DESIGN.md",
+        "principle": "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows."
+      }
+    ],
+    "notes": [
+      "derivasi: hero, moment",
+      "H1 modest (sama ukuran dengan H2, 500) — bukan wordmark raksasa, bukan display 84-120px",
+      "Direalisasikan compiler lewat pattern photoswipe-lightbox-gallery + section galeri; contract.moments hanya mencatatnya (hutang binding yang sudah diketahui)"
+    ]
+  },
+  "komposisi": {
+    "status": "sourced",
+    "value": "kanvas #E9E9E7; band selang-seling (ground #211812 / band #33271F); aksen #962C3F; komposisi 9 section (ritme alternating-bands); hero full-bleed-photo",
+    "rule": "CD-1/2/3 + PL-1/2/3 + PL-G1 + PL-4/5/6 + LY-C1: kanvas terang hangat sebagai lantai default + band gelap selang-seling sebagai divider (bukan border/shadow); SATU aksen (prinsip one-accent, >= 2 brand); hue aksen dari keluarga hue primary referensi (dihitung, bukan disalin); ground/band/muted dari tabel HSL tercatat (hangat, bukan hitam murni); canvas paling terang yang lolos impeccable-binary cream-palette (probed 13 Des 2026: #F2E9D9 FAIL, #F0EEE9 FAIL, #EFEEEB PASS tapi delta 14 dari roda-pagi < 20, #E9E9E7 PASS + delta 24/29/36/31) — tint hangat (R-B) <= 4 DAN delta >= 20 dari semua canvas benchmark; bukan palet katalog mana pun (banding hex); aksen/canvas jauh dari semua benchmark; kontras >= 4,5; trade-dress guard 0 peringatan; urutan section = brief.features.sections (kebutuhan brief); band selang-seling terang/gelap mulai terang (hero), hero full-bleed pertama (foto memimpin, HR-1)",
+    "sources": [
+      {
+        "brand": "apple",
+        "source": "design-md/apple/DESIGN.md",
+        "principle": "The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows."
+      },
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "One accent, used scarcely — most pages 90% white + ink with one or two accent moments."
+      },
+      {
+        "brand": "apple",
+        "source": "design-md/apple/DESIGN.md",
+        "principle": "One accent, non-negotiable, with a dark-surface variant — never a second brand color."
+      },
+      {
+        "brand": "starbucks",
+        "source": "design-md/starbucks/DESIGN.md",
+        "principle": "Color-block page rhythm: cream hero → white content → dark-green #1e3932 feature band → cream utility zone → dark-green footer with gold/white text"
+      },
+      {
+        "brand": "apple",
+        "source": "design-md/apple/DESIGN.md",
+        "principle": "Full-bleed product tiles alternating light/dark, ~one viewport each"
+      },
+      {
+        "brand": "apple",
+        "source": "design-md/apple/DESIGN.md",
+        "principle": "Max content ~980px text-heavy, ~1440px product grids, full-bleed tiles"
+      },
+      {
+        "brand": "apple",
+        "source": "design-md/apple/DESIGN.md",
+        "principle": "Section rhythm: light hero → dark tile → light utility tile → dark tile → parchment footer"
+      }
+    ],
+    "notes": [
+      "derivasi: canvas, palette, palette-gate, palette-verification, layout-composition",
+      "brief colorNotes meminta \"hangat\" (Suka warna hangat (kayu, kulit, krem); hindari warna neon dan hijau terang)",
+      "hue aksen 349 dari airbnb primary #ff385c (design-md/airbnb/DESIGN.md); disintesis ke #962C3F (S55/L38, kalibrasi starbucks tier rule)",
+      "Kompromi tercatat: prinsip starbucks warm cream dipertahankan sebagai jejak (off-white hangat), bukan pernyataan krem; trade-dress guard tidak kena (bukan hex persis brand mana pun).",
+      "verifikasi palet lolos: bukan palet katalog mana pun (banding hex); aksen/kanvas jauh dari semua benchmark; kontras ≥4,5; trade-dress guard 0 peringatan",
+      "Hero band light + full-bleed-photo (airbnb: photography carries weight; apple: full-bleed tiles ~one viewport each)",
+      "Footer band light (parchment) mengikuti ritme apple \"light hero → dark tile → … → parchment footer\""
+    ]
+  },
+  "motion": {
+    "status": "fallback-corpus",
+    "value": "hover color-only; scroll pacing bands; marquee none; durationMs null (gap)",
+    "rule": "MO-1/2: hover color-only + scroll pacing via band dari nilai pool motion (sourced); marquee none (brief mustNotDo); durasi/easing GAP (hanya 1 brand) — tidak dikarang",
+    "sources": [
+      {
+        "brand": "lamborghini",
+        "source": "design-md/lamborghini/DESIGN.md",
+        "principle": "Don't add hover animations with scale or translate — interactions should be color-only (background/opacity shifts)."
+      },
+      {
+        "brand": "cal",
+        "source": "design-md/cal/DESIGN.md",
+        "principle": "Don't add hover state styling beyond what the system already encodes — primary darkens on press; nothing else changes."
+      },
+      {
+        "brand": "tesla",
+        "source": "design-md/tesla/DESIGN.md",
+        "principle": "Add hover animations with scale/translate transforms — Tesla's interactions are color-only"
+      },
+      {
+        "brand": "docker",
+        "source": "design-md/docker/DESIGN.md",
+        "principle": "Page bands with rounded top corners that overlap the previous band make scrolling feel like stacked sheets instead of hard breaks."
+      },
+      {
+        "brand": "oura",
+        "source": "design-md/oura/DESIGN.md",
+        "principle": "Empty space as structure: long vertical silences of blank cream pace the scroll like chapters."
+      }
+    ],
+    "notes": [
+      "derivasi: motion",
+      "POOL direction-axes.json: hover mot-hover-color-only; scroll mot-scroll-pacing-bands; marquee marquee-none (nilai pool mot-marquee-trust-only diveto brief) — nilai pool motion (sourced)",
+      "hover color-only (lamborghini+cal+tesla); scroll pacing via band (docker+oura)",
+      "marquee: none (brief mustNotDo: jangan marquee — nilai pool mot-marquee-trust-only tidak dipakai)",
+      "gap: angka durasi/easing motion — satu-satunya angka (tesla 0.33s, mot-transition-033) hanya 1 brand (fallback-corpus), tidak dipakai sebagai nilai sourced",
+      "gap: kanon ADES 550ms (mot-kanon-550) adalah default-flagged internal, BUKAN turunan referensi — tidak dimasukkan ke deal",
+      "gap: pin sebagai pola umum (mot-pin-scroll-media, 1 brand retool, fallback-corpus) — bukan slot deal",
+      "bukti hanya dari korpus (referensi terpilih tidak membawa bukti sumbu ini) — LY-FALLBACK, aturan + ambang sama, fallback dicatat bukan disembunyikan"
+    ]
+  },
+  "ritme": {
+    "status": "sourced",
+    "value": "sectionGapsPx [120, 128, 160, 120, 128, 160, 120, 128] (siklus tangga LY-S3 [120, 128, 160]px); sectionPaddingPx 160; scalePx [8, 16, 24, 48, 120, 128, 160] (basis 8pt)",
+    "rule": "LY-S3: tangga section dari nilai LEVEL-SECTION korpus (spacingRhythm 134 record DESIGN.md) — bilangan bulat, kelipatan 8, >= 120px (lantai R59, tetap), disepakati >= 2 brand; penugasan ke section = siklus tangga menurut urutan section (sintesis ADES); puncak tangga = sectionPaddingPx",
+    "sources": [
+      {
+        "brand": "bugatti",
+        "source": "design-md/bugatti/DESIGN.md",
+        "principle": "4px base; section 120px between major bands — longer than most marketing sites; empty space frames the cars"
+      },
+      {
+        "brand": "gitbook",
+        "source": "design-md/gitbook/DESIGN.md",
+        "principle": "8px-based scale; 120px gap between page sections and top padding under fixed nav; closing CTA band 200px vertical padding; card padding steady 24px"
+      },
+      {
+        "brand": "replit",
+        "source": "design-md/replit/DESIGN.md",
+        "principle": "Section rhythm 120px; bento tiles pad 40px, platform/plan cards 24px, quote card 48px; templates band pads 120px above and 112px below"
+      },
+      {
+        "brand": "retool",
+        "source": "design-md/retool/DESIGN.md",
+        "principle": "4/8/12/16/20/24/40px scale, section foot 120px"
+      },
+      {
+        "brand": "suno",
+        "source": "design-md/suno/DESIGN.md",
+        "principle": "Tokens 4/8/12/16/20/24/32/120px; 8px rhythm: plan cards pad 20px, stat/app cards 24px, pills 8px 16px; sections end with 120px bottom padding"
+      },
+      {
+        "brand": "perplexity",
+        "source": "design-md/perplexity/DESIGN.md",
+        "principle": "8px rhythm with 2px/4px steps for tight controls; section 128px inside Pro plan band"
+      },
+      {
+        "brand": "prisma",
+        "source": "design-md/prisma/DESIGN.md",
+        "principle": "4px-based scale; sections 128px top/bottom with 32px sides; logo strip and company sections 96px"
+      },
+      {
+        "brand": "ramp",
+        "source": "design-md/ramp/DESIGN.md",
+        "principle": "8px base with 4px/12px half-steps; sections separated by 128px; pricing tiers pad 40px x 32px; CTA banner pads 64px"
+      },
+      {
+        "brand": "deepseek",
+        "source": "design-md/deepseek/DESIGN.md",
+        "principle": "8px base with 4px and 12px steps; tokens 4/8/12/16/24/32/48px; home footer opens with 80px; Harness sections use 160px."
+      },
+      {
+        "brand": "palantir",
+        "source": "design-md/palantir/DESIGN.md",
+        "principle": "8px base (parallel 5px/10px sub-scales); section-sm 72px, section-md 105px (universal rhythm constant), section-lg 160px"
+      },
+      {
+        "brand": "tailwindcss",
+        "source": "design-md/tailwindcss/DESIGN.md",
+        "principle": "4px step; section spacing 96px up to 128px; sections separated by 160px+ of ruled emptiness"
+      }
+    ],
+    "notes": [
+      "LINTAS-KORPUS BY DESIGN: bukti referensi terpilih tidak cukup — nilai diturunkan dari korpus penuh dengan aturan + ambang yang sama, tetap berstatus sourced karena tiap nilai disepakati ≥2 brand, bukan fallback",
+      "derivasi: layout-spacing",
+      "120px disepakati bugatti + gitbook + replit + retool + suno; 128px disepakati perplexity + prisma + ramp (+ todoist, verifikasi manual — \"space between feature rows ... jumps to 128px+\"); 160px disepakati deepseek + palantir + tailwindcss",
+      "BUKTI TERPILIH TIDAK CUKUP: section airbnb 64px (\"Section padding (vertical): {spacing.section} (64px) for major page bands\"), apple 80px DI DALAM tile (\"Section vertical padding: {spacing.section} (80px) inside a product tile\"), starbucks tanpa nilai section (maks 64px) — semua < 120px, jadi tangga diturunkan lintas-korpus, bukan dari 3 brand terpilih",
+      "tangga 8/16/24/48/120/128/160px: 8 dan 16 dan 48 adalah kelipatan basis 8pt (sintesis ADES — pola yang sama dengan clamp tipografi); 24px gutter + anak tangga 120/128/160px adalah angka bereviden",
+      "Tegangan jujur: 96px adalah nilai section paling umum di korpus (36 brand) tapi gagal lantai R59 — lantai adalah gate, bukan selera; bila lantai berubah, 96px kembali masuk arena dan belum tentu LY-S3 menang",
+      "Dikecualikan oleh aturan: 144px v0 (1 brand); 150px arc (1 brand, bukan kelipatan 8); 168.75px langchain + 182.86px basecamp (bukan kelipatan 8); 192px vercel + 200px gitbook (1 brand, khusus hero/CTA); 208px lovable (1 brand, rentang)"
+    ]
+  },
+  "tipografi": {
+    "status": "sourced",
+    "value": "Manrope (satu keluarga); H1 clamp(34px, 5.5vw, 54px) / 500; H2 clamp(34px, 5.5vw, 54px) / 400 — ukuran sama, beda bobot + warna",
+    "rule": "TY-1/2/3: satu keluarga (substitute konsensus referensi — Inter >= 2 brand, dipakai Manrope karena Inter ditandai overused-font oleh binary); hierarki dari bobot + warna pada ukuran yang sama (starbucks); H1 modest (airbnb); bobot heading di-cap 500 oleh gate unslop U3",
+    "sources": [
+      {
+        "brand": "starbucks",
+        "source": "design-md/starbucks/DESIGN.md",
+        "principle": "Hierarchy can be carried by weight + color at identical size, not by size steps — H1 and H2 share 24px and differ only in weight and color."
+      },
+      {
+        "brand": "airbnb",
+        "source": "design-md/airbnb/DESIGN.md",
+        "principle": "Let photography carry visual weight so typography can stay modest."
+      }
+    ],
+    "notes": [
+      "derivasi: type",
+      "Inter disebut sebagai substitute oleh: airbnb, starbucks, apple",
+      "Manrope disebut sebagai substitute oleh: starbucks (starbucks: \"substitutes Inter, Manrope, or Nunito Sans\")",
+      "Inter FAIL binary overused-font (probed 13 Des 2026), Manrope PASS — keluarga diganti, render tidak berubah (tanpa file webfont)",
+      "displayWeight 700 (airbnb \"Display 28px/700\") di-cap 500 oleh unslop U3; h2Weight = displayWeight - 100 = 400 (langkah bobot dipertahankan)",
+      "briefFit 0 untuk semua kandidat keluarga font (tidak ada brief yang menyebut tipografi) — pemenang diputus refSupport + corpusSupport + urutan kandidat"
+    ]
+  }
+}

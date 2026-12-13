@@ -456,7 +456,7 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
   // — tidak ada fallback karangan.
   let referenceLearnings = null;
   if (opts.referenceIndex) {
-    const selected = selectReferences({ kind, kindText, index: opts.referenceIndex });
+    const selected = selectReferences({ kind, kindText, index: opts.referenceIndex, brief: isContract ? null : input });
     const principles = principlesFor(selected);
     const conflicts = conflictsFor(selected, opts.referenceContradictions ?? []);
     const posture = postureFor(selected, principles);
@@ -575,6 +575,9 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       benchmarks: opts.benchmarkPalettes ?? [],
       catalogPalettes: catalogs.palettes ?? [],
       referenceIndex: opts.referenceIndex ?? null,
+      // Fase 26: pool tambang sebagai tier bukti ketiga (lihat
+      // docs/qa/direction-wiring.md). Tanpa pool (null) perilaku lama.
+      directionAxes: opts.directionAxes ?? null,
     });
     referenceDerivedDeal = { version: REFERENCE_DEAL_VERSION, derivation: derived.derivation };
     palettePoolNote = 'deal turunan referensi (scripts/reference-deal.mjs) — palet disintesis dari prinsip, bukan dari katalog';
@@ -583,6 +586,13 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       typePairing: pinned.type ?? derived.deal.typePairing,
       hero: pinned.hero ?? derived.deal.hero,
       moment: pinned.moment ?? derived.deal.moment,
+      // Fase 27 Bagian 4: slot deal baru hanya bila pool dimuat
+      // (derived.deal membawa anatomy/motion/density); tanpa pool kunci
+      // tidak ada — bentuk deal v1 dipertahankan persis. Jalur katalog
+      // tidak membawa slot (deriveLayout tidak menurunkan slot).
+      ...(derived.deal.anatomy ? { anatomy: derived.deal.anatomy } : {}),
+      ...(derived.deal.motion ? { motion: derived.deal.motion } : {}),
+      ...(derived.deal.density ? { density: derived.deal.density } : {}),
       // Sistem tipe turunan hanya berlaku bila tipenya tidak dipatok —
       // tipe yang dipatok membawa families-nya sendiri.
       ...(pinned.type ? {} : { typeSystem: derived.deal.typeSystem }),
@@ -615,6 +625,9 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       brief: layoutBrief,
       brandsData: opts.referenceBrands ?? null,
       referenceIndex: opts.referenceIndex ?? null,
+      // Fase 26: pool tambang sebagai tier bukti ketiga (lihat
+      // docs/qa/direction-wiring.md). Tanpa pool (null) perilaku lama.
+      directionAxes: opts.directionAxes ?? null,
     });
     referenceDerivedDeal = { version: REFERENCE_DEAL_VERSION, derivation: layoutDerivation, catalogOptIn: true };
     palettePoolNote = 'deal katalog OPT-IN eksplisit (brief.direction.useCatalogDeal / CLI --use-catalog-deal) — palet/tipe/hero/momen dari katalog, layout diturunkan dari referensi (deriveLayout)';
@@ -713,6 +726,14 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       typePairing: dealt.typePairing,
       hero: dealt.hero,
       moment: dealt.moment,
+      // Fase 27 Bagian 4: slot deal baru — hanya bila deal turunan
+      // referensi membawanya (pool dimuat; dealt.anatomy/motion/density
+      // dari deriveDeal). Jalur katalog tidak membawa slot (kunci tidak
+      // ada, bentuk deal v1). historyTuple tidak memakai slot (tupleOf
+      // hanya palet/hero/momen) — jarak antardeal adalah tugas worker 2.
+      ...(dealt.anatomy ? { anatomy: dealt.anatomy } : {}),
+      ...(dealt.motion ? { motion: dealt.motion } : {}),
+      ...(dealt.density ? { density: dealt.density } : {}),
       // Fase 24 (C-14): layout selalu ada (deal tanpa layout THROW di atas).
       layout: dealt.layout,
       historyComparedAgainst: sameKind.length,
@@ -949,6 +970,12 @@ const DERIVATION_TO_AXIS = {
   type: 'tipografi',
   hero: 'imagery',
   moment: 'imagery',
+  // Fase 27 Bagian 4: slot deal baru (anatomy/motion/density) memetakan
+  // ke sumbu non-inti. Tanpa pool, entri ini tidak ada (deal bentuk v1)
+  // dan sumbu-sumbu itu tetap gap seperti sebelumnya.
+  anatomy: 'anatomi',
+  motion: 'motion',
+  density: 'densitas',
   'layout-composition': 'komposisi',
   'layout-grid': 'grid',
   'layout-spacing': 'ritme',
@@ -1074,6 +1101,21 @@ function dealValueForAxis(axis, direction) {
     const h = deal.hero?.id;
     const m = deal.moment?.id;
     return (h || m) ? `hero ${h ?? '?'}; moment ${m ?? '?'}` : null;
+  }
+  // Fase 27 Bagian 4: ringkasan slot deal baru. Tanpa slot di deal
+  // (pool tidak dimuat / jalur katalog) kembalikan null — valueFor()
+  // lalu jatuh ke nilai entri derivasi, atau null bila tidak ada entri.
+  if (axis === 'anatomi') {
+    const a = deal.anatomy;
+    return a ? `button ${a.button?.radius ?? '?'} ${a.button?.radiusPx ?? '?'}px / ${a.button?.padding ?? '?'}; card ${a.card?.radiusPx ?? '?'}px; input ${a.input?.radiusPx ?? '?'}px; shadow ${a.shadow ?? '?'}; divider ${a.divider ?? '?'}` : null;
+  }
+  if (axis === 'motion') {
+    const m = deal.motion;
+    return m ? `hover ${m.hover ?? '?'}; scroll pacing ${m.scrollPacing ?? '?'}; marquee ${m.marquee ?? '?'}; durationMs ${m.durationMs ?? 'null (gap)'}` : null;
+  }
+  if (axis === 'densitas') {
+    const d = deal.density;
+    return d ? `accent ${d.accent ?? '?'}; rhythm ${d.rhythm ?? '?'}; card gap ${d.cardGapPx ?? '?'}px; signalBudget ${d.signalBudget ?? 'null (gap)'}` : null;
   }
   return null;
 }
@@ -1316,7 +1358,9 @@ export function computeAxisCoverage(direction) {
  *
  * @returns {{ pass, score, axes, gaps, defaults, catalogOptIn, failures,
  *   catalogExemptions, computedFrom }} — score = jumlah dari 8 sumbu yang
- *   sourced atau fallback-corpus (Kalimas: 5).
+ *   sourced atau fallback-corpus (Kalimas: 8 sejak Fase 27 — dulu 5;
+ *   anatomi + densitas sourced, motion fallback-corpus; lihat
+ *   docs/qa/deal-shape-v2.md — skor TIDAK boleh berubah diam-diam).
  */
 export function evaluateDirectionCompleteness(direction, { requireRecorded = true } = {}) {
   const failures = [];
@@ -1512,6 +1556,18 @@ function main(argv) {
   const refBrandsPath = join(REPO, 'data', 'reference-learnings', 'brands.json');
   if (existsSync(refBrandsPath)) opts.referenceBrands = loadJson(refBrandsPath);
   opts.benchmarkPalettes = loadBenchmarkPalettes();
+  // Fase 26: pool tambang (data/direction-axes.json) sebagai tier bukti
+  // ketiga derivasi deal (lihat docs/qa/direction-wiring.md). File rusak
+  // -> jalan tanpa pool (perilaku lama) dengan peringatan; file tidak ada
+  // -> jalan tanpa pool, diam-diam (pool opsional, bukan wajib).
+  const axesPath = join(REPO, 'data', 'direction-axes.json');
+  if (existsSync(axesPath)) {
+    try {
+      opts.directionAxes = loadJson(axesPath);
+    } catch (e) {
+      console.error(`PERINGATAN: data/direction-axes.json tidak bisa dibaca (${e.message}) — derivasi jalan tanpa tier pool (perilaku lama)`);
+    }
+  }
   // Fase 24 (D15): deal turunan referensi adalah DEFAULT. Katalog hanya
   // bila brief/operator memintanya eksplisit
   // (brief.direction.useCatalogDeal === true, atau CLI --use-catalog-deal).

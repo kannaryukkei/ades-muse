@@ -42,6 +42,13 @@
  *   script gagal dan tidak ada yang ditulis. Compiler memakai layout
  *   ini saat build (wrap, grid, spacing, band). Tanpa layout (deal
  *   katalog), gapPx tidak disentuh.
+ * - slot deal anatomi/motion/density (Fase 28): bila direction membawa
+ *   direction.deal.anatomy/motion/density, slot dicatat utuh di
+ *   directionApplied.deal (satu rumah dengan layout) setelah divalidasi
+ *   dengan aturan compiler yang sama (validateDealSlots — satu
+ *   enforcement point, bukan dua peta). Tanpa slot (deal v1/katalog),
+ *   tidak ada yang berubah di jalur ini. Slot yang tidak valid membuat
+ *   script GAGAL sebelum ada yang ditulis (cermin aturan compiler).
  * - anggaran signal (Fase 24 C-11): bila kontrak BELUM mendeklarasikan
  *   colorRoles.signalPlacements, daftarnya diturunkan dari fitur yang
  *   dirender kontrak ini (header/hero CTA, submit, status, closed-day
@@ -68,7 +75,7 @@ import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contrastRatio } from '../src/compiler/contrast.mjs';
-import { MOMENT_GALLERY_FORMS } from '../src/compiler/compile.mjs';
+import { MOMENT_GALLERY_FORMS, validateDealSlots } from '../src/compiler/compile.mjs';
 import { validateContract } from '../src/compiler/validate-contract.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -252,7 +259,7 @@ export function applyDirection(contract, direction, { sectionsOrder = null, cont
     changes.push(`moments: ${out.moments.map((m) => m.id).join(', ')} (mengikat renderer galeri, C-18)`);
     const boundForms = [...new Set(out.moments.map((m) => {
       const form = MOMENT_GALLERY_FORMS[m.id];
-      if (!form) throw new Error(`ades: contract.moments "${m.id}" tidak ada renderer — momen yang di-deal harus punya binding renderer (lightbox-gallery -> lightbox-grid, horizontal-gallery -> horizontal-scroll); momen tanpa renderer membuat apply-direction gagal (Fase 24 C-18, fail-closed).`);
+      if (!form) throw new Error(`ades: contract.moments "${m.id}" tidak ada renderer — momen yang di-deal harus punya binding renderer (lightbox-gallery -> lightbox-grid, horizontal-gallery -> horizontal-scroll, feature-gallery -> feature-grid); momen tanpa renderer membuat apply-direction gagal (Fase 24 C-18, fail-closed).`);
       return form;
     }))];
     if (boundForms.length > 1) {
@@ -328,6 +335,24 @@ export function applyDirection(contract, direction, { sectionsOrder = null, cont
     // yang bisa dibangun salah.
   }
 
+  // Slot deal Fase 27/28 (anatomi/motion/density): bila direction
+  // membawa slot, slot dicatat utuh di directionApplied.deal (satu
+  // rumah dengan layout, di bawah) dan divalidasi dengan ATURAN YANG
+  // SAMA dengan compiler (validateDealSlots — satu enforcement point,
+  // bukan dua peta). Tanpa slot (deal v1/katalog), tidak ada yang
+  // berubah di jalur ini. Slot yang tidak valid -> throw SEBELUM ada
+  // yang ditulis (cermin aturan compiler, bukan pelonggaran).
+  let mergedSlots = null;
+  const dealSlotsRaw = direction?.deal ?? null;
+  if (dealSlotsRaw && (dealSlotsRaw.anatomy !== undefined || dealSlotsRaw.motion !== undefined || dealSlotsRaw.density !== undefined)) {
+    mergedSlots = validateDealSlots(dealSlotsRaw);
+    const prevDeal = contract.directionApplied?.deal ?? {};
+    const fmtSlot = (s) => (s === undefined ? '(tidak ada)' : JSON.stringify(s));
+    if (mergedSlots.anatomy) changes.push(`deal.anatomy: ${fmtSlot(prevDeal.anatomy)} -> ${JSON.stringify(mergedSlots.anatomy)} (slot deal anatomi, Fase 28)`);
+    if (mergedSlots.motion) changes.push(`deal.motion: ${fmtSlot(prevDeal.motion)} -> ${JSON.stringify(mergedSlots.motion)} (slot deal motion, Fase 28)`);
+    if (mergedSlots.density) changes.push(`deal.density: ${fmtSlot(prevDeal.density)} -> ${JSON.stringify(mergedSlots.density)} (slot deal densitas, Fase 28)`);
+  }
+
   // Anggaran signal (Fase 24 C-11): bila kontrak BELUM mendeklarasikan
   // colorRoles.signalPlacements, daftarnya DITURUNKAN dari fitur yang
   // dirender kontrak ini — BUKAN dari daftar Roda, BUKAN dikarang.
@@ -382,6 +407,12 @@ export function applyDirection(contract, direction, { sectionsOrder = null, cont
       // kedua sisi membawanya; direction tanpa layout (deal katalog)
       // tidak dibandingkan.
       layout: direction.deal.layout ?? null,
+      // Fase 28: slot deal (anatomy/motion/density) yang sudah
+      // divalidasi di atas — kunci TIDAK ADA bila direction tidak
+      // membawa slot (deal v1), bukan null.
+      ...(mergedSlots?.anatomy ? { anatomy: mergedSlots.anatomy } : {}),
+      ...(mergedSlots?.motion ? { motion: mergedSlots.motion } : {}),
+      ...(mergedSlots?.density ? { density: mergedSlots.density } : {}),
       attempts: direction.deal.attempts ?? null,
     } : null,
     appliedAt: new Date().toISOString().slice(0, 10),

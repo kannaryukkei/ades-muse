@@ -201,22 +201,22 @@ test('skema hanya memakai keyword yang didukung validator subset ini', () => {
   assert.deepEqual(unsupported, [], `keyword skema di luar dukungan validator: ${unsupported.join(', ')}`);
 });
 
-test('fixture axisCoverage Kalimas: 8 sumbu, 5 sourced / 3 gap / 0 fallback / 0 default', () => {
+test('fixture axisCoverage Kalimas: 8 sumbu, 7 sourced / 1 fallback-corpus / 0 gap / 0 default (Fase 27)', () => {
   assert.deepEqual(Object.keys(KALIMAS_COVERAGE).sort(), [...AXES].sort());
   const counts = {};
   for (const axis of AXES) counts[KALIMAS_COVERAGE[axis].status] = (counts[KALIMAS_COVERAGE[axis].status] ?? 0) + 1;
-  assert.equal(counts.sourced, 5);
-  assert.equal(counts.gap, 3);
-  assert.equal(counts['fallback-corpus'] ?? 0, 0);
+  assert.equal(counts.sourced, 7);
+  assert.equal(counts.gap ?? 0, 0);
+  assert.equal(counts['fallback-corpus'] ?? 0, 1);
   assert.equal(counts['default-flagged'] ?? 0, 0);
   assert.equal(KALIMAS_COVERAGE.komposisi.status, 'sourced');
   assert.equal(KALIMAS_COVERAGE.grid.status, 'sourced');
   assert.equal(KALIMAS_COVERAGE.ritme.status, 'sourced');
   assert.equal(KALIMAS_COVERAGE.tipografi.status, 'sourced');
-  assert.equal(KALIMAS_COVERAGE.anatomi.status, 'gap');
+  assert.equal(KALIMAS_COVERAGE.anatomi.status, 'sourced');
   assert.equal(KALIMAS_COVERAGE.imagery.status, 'sourced');
-  assert.equal(KALIMAS_COVERAGE.motion.status, 'gap');
-  assert.equal(KALIMAS_COVERAGE.densitas.status, 'gap');
+  assert.equal(KALIMAS_COVERAGE.motion.status, 'fallback-corpus');
+  assert.equal(KALIMAS_COVERAGE.densitas.status, 'sourced');
 });
 
 test('fixture axisCoverage Kalimas terikat ke derivation-nya (bukan teks bebas)', () => {
@@ -292,6 +292,12 @@ test('fallback-corpus tanpa sources → gagal', () => {
 
 test('gap tanpa reason → gagal', () => {
   const d = kalimasWithCoverage();
+  // Motion fixture kini fallback-corpus (Fase 27) — jadikan gap dulu
+  // (bentuk gap lengkap kecuali reason), baru uji pelanggaran reason.
+  d.axisCoverage.motion.status = 'gap';
+  d.axisCoverage.motion.value = null;
+  d.axisCoverage.motion.rule = null;
+  d.axisCoverage.motion.sources = [];
   d.axisCoverage.motion.notes = ['tidak ada bukti koreografi'];
   const errors = validateDirection(d);
   assert.ok(errors.some((e) => e.includes('motion.notes') && e.includes('contains')), `error harus menyebut motion.notes tanpa reason: ${errors.join(' | ')}`);
@@ -299,14 +305,25 @@ test('gap tanpa reason → gagal', () => {
 
 test('gap dengan value non-null → gagal', () => {
   const d = kalimasWithCoverage();
+  // Motion fixture kini fallback-corpus (Fase 27) — jadikan gap dulu.
+  d.axisCoverage.motion.status = 'gap';
   d.axisCoverage.motion.value = 'lenis smooth scroll';
+  d.axisCoverage.motion.rule = null;
+  d.axisCoverage.motion.sources = [];
+  d.axisCoverage.motion.notes = ['reason: tidak ada bukti koreografi'];
   const errors = validateDirection(d);
   assert.ok(errors.some((e) => e.includes('motion.value')), `error harus menyebut motion.value: ${errors.join(' | ')}`);
 });
 
 test('gap dengan sources non-empty → gagal', () => {
   const d = kalimasWithCoverage();
+  // Densitas fixture kini sourced (Fase 27) — jadikan gap dulu (bentuk
+  // gap lengkap kecuali sources), baru uji pelanggaran sources.
+  d.axisCoverage.densitas.status = 'gap';
+  d.axisCoverage.densitas.value = null;
+  d.axisCoverage.densitas.rule = null;
   d.axisCoverage.densitas.sources = [{ brand: 'airbnb', source: 'design-md/airbnb/DESIGN.md', principle: 'One accent, used scarcely.' }];
+  d.axisCoverage.densitas.notes = ['reason: tidak ada bukti densitas'];
   const errors = validateDirection(d);
   assert.ok(errors.some((e) => e.includes('densitas.sources') && e.includes('maxItems')), `error harus menyebut densitas.sources: ${errors.join(' | ')}`);
 });
