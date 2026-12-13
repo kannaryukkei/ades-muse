@@ -1,6 +1,6 @@
 {
   "tool": "qa-skill-rules.mjs (Fase 19, lapis skill)",
-  "siteDir": "/home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site",
+  "siteDir": "/home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site",
   "gatePass": true,
   "counts": {
     "manual": 102,

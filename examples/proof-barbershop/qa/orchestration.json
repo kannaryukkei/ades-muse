@@ -1,8 +1,9 @@
 {
   "tool": "orchestrate.mjs",
-  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site",
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site",
   "round": 1,
   "verdict": "PASS",
+  "browserPool": "browser pool http://127.0.0.1:34803",
   "review": {
     "verdict": "PASS",
     "results": [
@@ -17,7 +18,7 @@
           "warn": 1
         },
         "detail": "",
-        "stdout": "GATE: PASS 0 (round 1 of max 3)\n  WARN T02: 5 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/taste-pregate.json"
+        "stdout": "GATE: PASS 0 (round 1 of max 3)\n  WARN T02: 5 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa/taste-pregate.json"
       },
       {
         "stage": "hallmark",
@@ -30,7 +31,7 @@
           "not_verified": 1
         },
         "detail": "",
-        "stdout": "HALLMARK SHIP — Floor 0 FAIL / 17 · Reflex terbuka 0 · waivers dipakai 0 · ditolak 0 · Finish 26/26 dijawab\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/hallmark.json"
+        "stdout": "HALLMARK SHIP — Floor 0 FAIL / 17 · Reflex terbuka 0 · waivers dipakai 0 · ditolak 0 · Finish 26/26 dijawab\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa/hallmark.json"
       },
       {
         "stage": "impeccable",
@@ -42,7 +43,7 @@
           "warn": 1
         },
         "detail": "",
-        "stdout": "IMPECCABLE PASS — 0 fail, 1 warn, 0 manual\n  WARN IMP-10: 12× em-dash di copy terlihat (batas ADES-ADAPT 40; repo Inggris memakai ambang lebih rendah)\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/impeccable.json"
+        "stdout": "IMPECCABLE PASS — 0 fail, 1 warn, 0 manual\n  WARN IMP-10: 12× em-dash di copy terlihat (batas ADES-ADAPT 40; repo Inggris memakai ambang lebih rendah)\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa/impeccable.json"
       },
       {
         "stage": "impeccable-binary",
@@ -54,7 +55,7 @@
           "rules": 62
         },
         "detail": "",
-        "stdout": "IMPECCABLE-BINARY PASS — impeccable detect: clean (0 findings over /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site)\n  advisory  em-dash-overuse — /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/index.html — 12 em-dashes in body text\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/impeccable-binary.json"
+        "stdout": "IMPECCABLE-BINARY PASS — impeccable detect: clean (0 findings over /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site)\n  advisory  em-dash-overuse — /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/index.html — 12 em-dashes in body text\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa/impeccable-binary.json"
       },
       {
         "stage": "unslop",
@@ -67,7 +68,7 @@
           "manual": 8
         },
         "detail": "",
-        "stdout": "  U5 motion: PASS 3 · FAIL 0 · MANUAL 2\n  U6 layout: PASS 2 · FAIL 0 · MANUAL 1 · WARN 1\n  U7 depth: PASS 1 · FAIL 0 · MANUAL 0\n  U8 direction: PASS 2 · FAIL 0 · MANUAL 0\n  U9 process: PASS 0 · FAIL 0 · MANUAL 1\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/unslop.json"
+        "stdout": "  U5 motion: PASS 3 · FAIL 0 · MANUAL 2\n  U6 layout: PASS 2 · FAIL 0 · MANUAL 1 · WARN 1\n  U7 depth: PASS 1 · FAIL 0 · MANUAL 0\n  U8 direction: PASS 2 · FAIL 0 · MANUAL 0\n  U9 process: PASS 0 · FAIL 0 · MANUAL 1\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa/unslop.json"
       },
       {
         "stage": "ux-rules",
@@ -80,7 +81,7 @@
           "not_verified": 1
         },
         "detail": "",
-        "stdout": "UX-RULES PASS — {\"pass\":26,\"warn\":4,\"not_verified\":1} -> /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/ux-rules.json\n  WARN X02 color-accessible-pairs: .eye-toggle[aria-pressed=\"true\"]: #962C3F on #211812 = 2.27:1 < 4.5:1\n  WARN X17 image-optimization: 8 gambar, tidak ada WebP/AVIF/srcset — lazy OK, format belum optimal\n  WARN X28 breakpoint-consistency: breakpoint: 360, 640, 641, 860, 861px — tidak mencakup 375 dan/atau 1440; verifikasi manual apakah base styles cukup untuk 375 dan 1440 tidak pecah\n  WARN X30 duration-timing: 4 durasi berbeda: 150ms, 250ms, 300ms, 500ms — aturan pro-max: satu durasi untuk semua (D6 M09 yang berwenang atas motion)"
+        "stdout": "UX-RULES PASS — {\"pass\":26,\"warn\":4,\"not_verified\":1} -> /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa/ux-rules.json\n  WARN X02 color-accessible-pairs: .eye-toggle[aria-pressed=\"true\"]: #962C3F on #211812 = 2.27:1 < 4.5:1\n  WARN X17 image-optimization: 8 gambar, tidak ada WebP/AVIF/srcset — lazy OK, format belum optimal\n  WARN X28 breakpoint-consistency: breakpoint: 360, 640, 641, 860, 861px — tidak mencakup 375 dan/atau 1440; verifikasi manual apakah base styles cukup untuk 375 dan 1440 tidak pecah\n  WARN X30 duration-timing: 4 durasi berbeda: 150ms, 250ms, 300ms, 500ms — aturan pro-max: satu durasi untuk semua (D6 M09 yang berwenang atas motion)"
       },
       {
         "stage": "anti-default",
@@ -109,7 +110,7 @@
           "minorFail": 0
         },
         "detail": "",
-        "stdout": "index.html - [AP-11] format tanggal/angka hardcoded terdeteksi — periksa manual apakah harus Intl.* (MANUAL)\n\nWDG 68/104 pass · 0 hard fail · 0 minor fail · 14 manual · 21 n/a (69 automated of 104)\nVerdict: PASS\n\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/wdg.json"
+        "stdout": "index.html - [AP-11] format tanggal/angka hardcoded terdeteksi — periksa manual apakah harus Intl.* (MANUAL)\n\nWDG 68/104 pass · 0 hard fail · 0 minor fail · 14 manual · 21 n/a (69 automated of 104)\nVerdict: PASS\n\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa/wdg.json"
       },
       {
         "stage": "motion",
@@ -123,7 +124,7 @@
           "na": 2
         },
         "detail": "",
-        "stdout": "MOTION PASS — 0 fail, 0 warn, 5 manual, 1 deviation, 2 na\n  DEVIATION M13: DEVIATION (bukan FAIL): reduced-motion mematikan animasi total (CSS transition:none + guard JS early-return) — emilkowalski minta varian lebih lembut (opacity-only), tapi mematikan\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/motion.json"
+        "stdout": "MOTION PASS — 0 fail, 0 warn, 5 manual, 1 deviation, 2 na\n  DEVIATION M13: DEVIATION (bukan FAIL): reduced-motion mematikan animasi total (CSS transition:none + guard JS early-return) — emilkowalski minta varian lebih lembut (opacity-only), tapi mematikan\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa/motion.json"
       },
       {
         "stage": "skill-rules",
@@ -159,7 +160,7 @@
         "exitCode": 0,
         "counts": null,
         "detail": "tidak ada referensi yang dideklarasikan untuk run ini (tidak ada qa/reference-sources.json dan tidak ada referenceSource di qa/fidelity-config.json) — guard tidak berlaku, bukan lolos diam-diam",
-        "stdout": "TRADE-DRESS NOT_APPLICABLE — tidak ada referensi yang dideklarasikan untuk run ini (tidak ada qa/reference-sources.json dan tidak ada referenceSource di qa/fidelity-config.json) — guard tidak berlaku, bukan lolos diam-diam\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/trade-dress.json"
+        "stdout": "TRADE-DRESS NOT_APPLICABLE — tidak ada referensi yang dideklarasikan untuk run ini (tidak ada qa/reference-sources.json dan tidak ada referenceSource di qa/fidelity-config.json) — guard tidak berlaku, bukan lolos diam-diam\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa/trade-dress.json"
       },
       {
         "stage": "fidelity",
@@ -168,7 +169,7 @@
         "exitCode": 0,
         "counts": null,
         "detail": "tidak ada qa/fidelity-config.json — run ini tidak memakai cek fidelity-vs-reference (ambang maupun pembanding tidak dikonfigurasi); tercatat eksplisit, bukan lolos diam-diam",
-        "stdout": "FIDELITY NOT_APPLICABLE — tidak ada qa/fidelity-config.json — run ini tidak memakai cek fidelity-vs-reference (ambang maupun pembanding tidak dikonfigurasi); tercatat eksplisit, bukan lolos diam-diam\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/fidelity.json"
+        "stdout": "FIDELITY NOT_APPLICABLE — tidak ada qa/fidelity-config.json — run ini tidak memakai cek fidelity-vs-reference (ambang maupun pembanding tidak dikonfigurasi); tercatat eksplisit, bukan lolos diam-diam\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa/fidelity.json"
       }
     ]
   },
@@ -187,7 +188,7 @@
       "axeViolations": 0,
       "verdict": "PASS"
     },
-    "stdout": "\nQA PASS — 0 CRITICAL, 0 MAJOR, 1 MINOR\nEvidence: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/qa.json + screenshots in /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa\nNOT tested: screen reader, real-device rendering. (Reduced-motion is tested only for the Lenis gate.)",
+    "stdout": "\nQA PASS — 0 CRITICAL, 0 MAJOR, 1 MINOR\nEvidence: /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa/qa.json + screenshots in /home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site/qa\nNOT tested: screen reader, real-device rendering. (Reduced-motion is tested only for the Lenis gate.)",
     "stderr": ""
   },
   "commercial": {
@@ -204,6 +205,106 @@
       "typePairing": "ref-derived:pangkas-kalimas",
       "hero": "full-bleed-photo",
       "moment": "lightbox-gallery",
+      "layout": {
+        "id": "ref-derived:pangkas-kalimas",
+        "composition": {
+          "rhythm": "alternating-bands",
+          "sections": [
+            {
+              "order": 1,
+              "id": "hero",
+              "kind": "hero",
+              "band": "light",
+              "title": null
+            },
+            {
+              "order": 2,
+              "id": "harga",
+              "kind": "harga",
+              "band": "dark",
+              "title": "Harga di depan, tanpa kejutan."
+            },
+            {
+              "order": 3,
+              "id": "barber",
+              "kind": "barber",
+              "band": "light",
+              "title": "Pilih barbermu, potonganmu konsisten."
+            },
+            {
+              "order": 4,
+              "id": "galeri",
+              "kind": "galeri",
+              "band": "dark",
+              "title": "Di dalam Pangkas Kalimas."
+            },
+            {
+              "order": 5,
+              "id": "cara-booking",
+              "kind": "cara-booking",
+              "band": "light",
+              "title": "Tiga langkah, kursi beres."
+            },
+            {
+              "order": 6,
+              "id": "faq",
+              "kind": "faq",
+              "band": "dark",
+              "title": "Yang sering ditanyakan."
+            },
+            {
+              "order": 7,
+              "id": "lokasi",
+              "kind": "lokasi",
+              "band": "light",
+              "title": "Mampir kapan saja."
+            },
+            {
+              "order": 8,
+              "id": "booking",
+              "kind": "booking",
+              "band": "dark",
+              "title": "Booking kursi kamu."
+            },
+            {
+              "order": 9,
+              "id": "footer",
+              "kind": "footer",
+              "band": "light",
+              "title": null
+            }
+          ]
+        },
+        "grid": {
+          "contentMaxWidthPx": 1280,
+          "columns": 6,
+          "gutterPx": 24
+        },
+        "spacing": {
+          "sectionPaddingPx": 160,
+          "sectionGapsPx": [
+            120,
+            128,
+            160,
+            120,
+            128,
+            160,
+            120,
+            128
+          ],
+          "basePx": 8,
+          "scalePx": [
+            8,
+            16,
+            24,
+            48,
+            120,
+            128,
+            160
+          ]
+        },
+        "source": "reference-deal.mjs (diturunkan dari prinsip + layoutPatterns referensi, bukan katalog)"
+      },
       "attempts": 1
     },
     "designDecisions": 19,

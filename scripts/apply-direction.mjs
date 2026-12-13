@@ -31,6 +31,14 @@
  *   itself does not deal an order — section order comes from the
  *   brief's section roles / Fase 11 proof-first logic. The file must
  *   list every existing section exactly once; anything else fails.
+ * - layout (deal turunan referensi): bila direction membawa
+ *   direction.deal.layout, gapPx tiap section ditulis ulang dari
+ *   layout.spacing.sectionGapsPx (tangga LY-S3, satu nilai per section
+ *   non-footer — binding hutang Fase 23) — komposisi diverifikasi
+ *   cocok dengan section kontrak via layoutDeal(); bila tidak cocok,
+ *   script gagal dan tidak ada yang ditulis. Compiler memakai layout
+ *   ini saat build (wrap, grid, spacing, band). Tanpa layout (deal
+ *   katalog), gapPx tidak disentuh.
  * - directionApplied: an audit block recording what changed, from
  *   which direction file, and the previous values (so the change is
  *   reversible by hand).
@@ -242,6 +250,52 @@ export function applyDirection(contract, direction, { sectionsOrder = null } = {
     changes.push(`sections order: ${sectionsOrder.join(' > ')}`);
   }
 
+  // Layout deal (binding hutang Fase 23): bila direction membawa layout
+  // turunan referensi, gapPx tiap section DITULIS ULANG dari
+  // layout.spacing.sectionGapsPx — SATU nilai per section non-footer,
+  // urutan = urutan kontrak (tangga LY-S3: 120/128/160px, bervariasi).
+  // gapPx lama berasal dari ritme scaffold, bukan dari deal yang
+  // disetujui di gate. Di sini HANYA bentuk spacing yang divalidasi
+  // (sectionPaddingPx + sectionGapsPx bilangan bulat kelipatan 8; gaps
+  // yang lebih pendek dari section kontrak = throw, yang lebih panjang
+  // diserahkan ke compiler); validasi LENGKAP layout (komposisi cocok
+  // grid, tangga spacing) adalah tugas compiler (layoutDeal, saat
+  // build) — satu enforcement point, tempat layout dikonsumsi. Bila
+  // komposisi tidak cocok, build GAGAL (fail-closed) sebelum ada file
+  // yang ditulis; apply-direction tidak pernah menulis kontrak yang
+  // bisa dibangun salah. Section gapPx 0 (footer) dibiarkan 0. Bila
+  // direction tidak membawa layout (deal katalog), gapPx tidak
+  // disentuh — perilaku lama.
+  const dealLayout = direction?.deal?.layout ?? null;
+  if (dealLayout) {
+    const pad = dealLayout?.spacing?.sectionPaddingPx;
+    if (!Number.isInteger(pad) || pad <= 0 || pad % 8 !== 0) {
+      throw new Error('ades: layout deal tidak valid — layout.spacing.sectionPaddingPx harus bilangan bulat kelipatan 8 > 0 (fail-closed)');
+    }
+    const gaps = dealLayout?.spacing?.sectionGapsPx;
+    if (!Array.isArray(gaps) || gaps.some((g) => !Number.isInteger(g) || g <= 0 || g % 8 !== 0)) {
+      throw new Error('ades: layout deal tidak valid — layout.spacing.sectionGapsPx harus array bilangan bulat kelipatan 8 > 0, satu per section non-footer (fail-closed)');
+    }
+    let i = 0;
+    for (const s of (out.sections ?? [])) {
+      if (!Number.isInteger(s?.gapPx) || s.gapPx <= 0) continue;
+      const gap = gaps[i++];
+      if (gap === undefined) {
+        throw new Error('ades: layout deal tidak valid — sectionGapsPx lebih pendek dari jumlah section non-footer kontrak (fail-closed)');
+      }
+      if (s.gapPx !== gap) {
+        changes.push(`sections "${s.name}" gapPx: ${s.gapPx} -> ${gap} (layout deal spacing, referensi)`);
+        s.gapPx = gap;
+      }
+    }
+    // sectionGapsPx yang LEBIH PANJANG dari section kontrak tidak
+    // di-throw di sini: kecocokan komposisi (deal vs kontrak) adalah
+    // tugas compiler (layoutDeal, saat build) — satu enforcement point.
+    // Kontrak yang komposisinya tidak cocok gagal DI BUILD, bukan
+    // dibangun salah; apply-direction tidak pernah menulis kontrak
+    // yang bisa dibangun salah.
+  }
+
   out.directionApplied = {
     directionSlug: direction.slug ?? null,
     directionKind: direction.kind ?? null,
@@ -250,12 +304,12 @@ export function applyDirection(contract, direction, { sectionsOrder = null } = {
       typePairing: direction.deal.typePairing?.id ?? null,
       hero: direction.deal.hero?.id ?? null,
       moment: direction.deal.moment?.id ?? null,
-      // Fase 23 (Tugas B): layout yang di-deal, bila ada — audit only.
-      // Compiler belum memakai layout ini (hutang yang sama dengan
-      // moments: direkam di kontrak, belum ada renderer binding).
-      // directionMatchesContract membandingkan sumbu ini bila kedua
-      // sisi membawanya; direction tanpa layout (deal katalog) tidak
-      // dibandingkan.
+      // Fase 23 (Tugas B) + binding layout deal: layout yang di-deal,
+      // bila ada — compiler MEMAKAI layout ini saat build (wrap, grid,
+      // spacing, band) dan gapPx sudah ditulis ulang dari spacing deal
+      // di atas. directionMatchesContract membandingkan sumbu ini bila
+      // kedua sisi membawanya; direction tanpa layout (deal katalog)
+      // tidak dibandingkan.
       layout: direction.deal.layout ?? null,
       attempts: direction.deal.attempts ?? null,
     } : null,

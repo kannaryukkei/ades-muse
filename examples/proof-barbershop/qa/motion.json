@@ -6,7 +6,7 @@
     "skill": "motion",
     "runtime": "gsap (executor, unchanged)"
   },
-  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site",
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site",
   "note": "Canonical tokens: data/motion-policy.json. Fase 18: compile.mjs reads that file at build time (checkMotionPolicy, warning-level); this script is the hard gate (M15).",
   "counts": {
     "manual": 5,

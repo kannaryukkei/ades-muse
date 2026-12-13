@@ -7,7 +7,7 @@
     "commit": "952435f6",
     "license": "MIT"
   },
-  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site",
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site",
   "gate": "GATE: PASS 0 (round 1 of max 3)",
   "gatePass": true,
   "round": 1,
@@ -175,7 +175,7 @@
       "id": "T23-390",
       "name": "tap-size: interactive targets >= 44px (390)",
       "status": "pass",
-      "detail": "target terkecil 350×44px (\"Apakah bisa walk-in?\") di 390px"
+      "detail": "target terkecil 335×44px (\"Apakah bisa walk-in?\") di 390px"
     },
     {
       "id": "T24-390x844",

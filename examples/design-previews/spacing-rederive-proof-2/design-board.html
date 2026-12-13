@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design board — spacing-rederive-proof-2</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px 16px 64px; background: #FFFFFF; color: #211812; line-height: 1.5; }
+  main { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 40px 0 8px; border-top: 2px solid #211812; padding-top: 12px; }
+  .badge { display: inline-block; background: #962C3F; color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .caption { font-size: 13px; color: #6E6153; }
+  .caption.light { color: #E9E9E7; opacity: .8; }
+  .missing { background: #FFF3CD; border: 1px solid #D9A400; padding: 12px; font-size: 14px; }
+  .band { padding: 16px; margin: 0 0 4px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .band-order { font-weight: 700; }
+  .band-id { font-weight: 700; }
+  .band-kind { margin-left: auto; font-size: 13px; opacity: .85; }
+  .grid-demo { display: grid; margin: 0 auto; border: 1px dashed #6E6153; padding: 8px; }
+  .grid-col { height: 72px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .gap-row { margin: 0 0 8px; }
+  .gap-bar { height: 14px; }
+  .gap-space { border-left: 2px dashed #962C3F; border-right: 2px dashed #962C3F; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #6E6153; }
+  .hero-mock { padding: 32px 20px; margin: 8px 0; }
+  .hero-framing { font-size: 13px; opacity: .85; margin: 0 0 16px; }
+  .hero-h1 { margin: 0 0 8px; line-height: 1.15; }
+  .hero-sub { margin: 0 0 20px; }
+  .cta-mock { display: inline-block; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; margin-right: 8px; }
+  .type-h1, .type-h2 { margin: 8px 0; line-height: 1.2; }
+  .type-body { margin: 8px 0; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .swatch { border: 1px solid #6E6153; padding: 32px 12px 8px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; font-weight: 600; }
+  .sw-role { font-weight: 400; font-size: 12px; opacity: .8; }
+  pre { background: #E9E9E7; padding: 12px; overflow: auto; font-size: 12px; }
+  footer { margin-top: 48px; font-size: 13px; color: #6E6153; border-top: 1px solid #6E6153; padding-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+<p class="badge">DESIGN BOARD — BUKAN SITUS JADI</p>
+<h1>Design board — spacing-rederive-proof-2</h1>
+<p>Kind: place · deal: ref-derived:pangkas-kalimas · hero full-bleed-photo · momen lightbox-gallery</p>
+<p>Board ini menunjukkan <strong>tulang</strong> desain yang di-deal — komposisi, grid, ritme, hero, tipe, palet — tanpa konten lengkap dan tanpa semua elemen. Nilai di bawah dibaca dari <code>spacing-rederive-proof-2-direction.json</code>; ubah direction, board berubah. Yang belum diputuskan direction dicatat sebagai belum diputuskan, bukan dikarang.</p>
+
+<h2>1 · Komposisi section</h2>
+<p class="caption">Urutan dari brief (kebutuhan), band selang-seling terang/gelap (apple/starbucks). Band digambar dengan padding 16px agar board ringkas — gap section sebenarnya bervariasi (120/128/160/120/128/160/120/128px), ditunjukkan sebagai jarak nyata di §3.</p>
+
+      <div class="band" style="background:#E9E9E7;color:#211812;border:1px solid #6E6153;">
+        <span class="band-order">1.</span>
+        <span class="band-id">hero</span>
+        
+        <span class="band-kind">jenis: hero · band light</span>
+      </div>
+
+      <div class="band" style="background:#211812;color:#E9E9E7;border:1px solid #6E6153;">
+        <span class="band-order">2.</span>
+        <span class="band-id">harga</span>
+        <span class="band-title">— Harga di depan, tanpa kejutan.</span>
+        <span class="band-kind">jenis: harga · band dark</span>
+      </div>
+
+      <div class="band" style="background:#E9E9E7;color:#211812;border:1px solid #6E6153;">
+        <span class="band-order">3.</span>
+        <span class="band-id">barber</span>
+        <span class="band-title">— Pilih barbermu, potonganmu konsisten.</span>
+        <span class="band-kind">jenis: barber · band light</span>
+      </div>
+
+      <div class="band" style="background:#211812;color:#E9E9E7;border:1px solid #6E6153;">
+        <span class="band-order">4.</span>
+        <span class="band-id">galeri</span>
+        <span class="band-title">— Di dalam Pangkas Kalimas.</span>
+        <span class="band-kind">jenis: galeri · band dark</span>
+      </div>
+
+      <div class="band" style="background:#E9E9E7;color:#211812;border:1px solid #6E6153;">
+        <span class="band-order">5.</span>
+        <span class="band-id">cara-booking</span>
+        <span class="band-title">— Tiga langkah, kursi beres.</span>
+        <span class="band-kind">jenis: cara-booking · band light</span>
+      </div>
+
+      <div class="band" style="background:#211812;color:#E9E9E7;border:1px solid #6E6153;">
+        <span class="band-order">6.</span>
+        <span class="band-id">faq</span>
+        <span class="band-title">— Yang sering ditanyakan.</span>
+        <span class="band-kind">jenis: faq · band dark</span>
+      </div>
+
+      <div class="band" style="background:#E9E9E7;color:#211812;border:1px solid #6E6153;">
+        <span class="band-order">7.</span>
+        <span class="band-id">lokasi</span>
+        <span class="band-title">— Mampir kapan saja.</span>
+        <span class="band-kind">jenis: lokasi · band light</span>
+      </div>
+
+      <div class="band" style="background:#211812;color:#E9E9E7;border:1px solid #6E6153;">
+        <span class="band-order">8.</span>
+        <span class="band-id">booking</span>
+        <span class="band-title">— Booking kursi kamu.</span>
+        <span class="band-kind">jenis: booking · band dark</span>
+      </div>
+
+      <div class="band" style="background:#E9E9E7;color:#211812;border:1px solid #6E6153;">
+        <span class="band-order">9.</span>
+        <span class="band-id">footer</span>
+        
+        <span class="band-kind">jenis: footer · band light</span>
+      </div>
+
+<h2>2 · Grid</h2>
+<div class="grid-demo" style="max-width:1280px;grid-template-columns:repeat(6,1fr);gap:24px;">
+        <div class="grid-col" style="background:#962C3F;color:#FFFFFF;">kol 1</div>
+<div class="grid-col" style="background:#962C3F;color:#FFFFFF;">kol 2</div>
+<div class="grid-col" style="background:#962C3F;color:#FFFFFF;">kol 3</div>
+<div class="grid-col" style="background:#962C3F;color:#FFFFFF;">kol 4</div>
+<div class="grid-col" style="background:#962C3F;color:#FFFFFF;">kol 5</div>
+<div class="grid-col" style="background:#962C3F;color:#FFFFFF;">kol 6</div>
+      </div>
+      <p class="caption">Lebar konten 1280px · 6 kolom · gutter 24px — kolom di atas adalah kolom nyata (lebar 1fr, jarak 24px), bukan gambar. Pada layar lebih sempit dari 1280px, grid menyusut proporsional.</p>
+
+<h2>3 · Ritme spacing</h2>
+<p class="caption">Tangga spacing (basis 8pt): 8px · 16px · 24px · 48px · 120px · 128px · 160px. Tiap jarak di bawah adalah jarak NYATA sebesar nilai itu — ukur dengan penggaris layar bila ragu.</p>
+      
+      <div class="gap-row">
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+        <div class="gap-space" style="height:8px;" title="8px"><span>8px</span></div>
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+      </div>
+
+      <div class="gap-row">
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+        <div class="gap-space" style="height:16px;" title="16px"><span>16px</span></div>
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+      </div>
+
+      <div class="gap-row">
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+        <div class="gap-space" style="height:24px;" title="24px"><span>24px</span></div>
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+      </div>
+
+      <div class="gap-row">
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+        <div class="gap-space" style="height:48px;" title="48px"><span>48px</span></div>
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+      </div>
+
+      <div class="gap-row">
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+        <div class="gap-space" style="height:120px;" title="120px"><span>120px</span></div>
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+      </div>
+
+      <div class="gap-row">
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+        <div class="gap-space" style="height:128px;" title="128px"><span>128px</span></div>
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+      </div>
+
+      <div class="gap-row">
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+        <div class="gap-space" style="height:160px;" title="160px"><span>160px</span></div>
+        <div class="gap-bar" style="background:#E9E9E7;border:1px solid #6E6153;"></div>
+      </div>
+      <p class="caption">Gap per section (padding atas + bawah tiap section, bervariasi — bukan satu nilai seragam): hero 120px · harga 128px · barber 160px · galeri 120px · cara-booking 128px · faq 160px · lokasi 120px · booking 128px. Semua ≥120px dan tidak seragam (R59). Nilai tangga 120/128/160px bereviden dari referensi (LY-S3); 8, 16, 48px adalah kelipatan basis 8pt pengisi tangga (sintesis ADES — lihat provenance).</p>
+
+<h2>4 · Hero</h2>
+
+    <div class="hero-mock" style="background:#211812;color:#E9E9E7;">
+      <p class="hero-framing">framing: <strong>full-bleed-photo</strong> · tinggi ≈ 1 viewport · H1 menempel di atas foto (foto = ground)</p>
+      <p class="hero-h1" style="font-size:clamp(34px, 5.5vw, 54px);font-weight:500;">Judul utama (H1)</p>
+      <p class="hero-sub" style="font-size:16px;">Sub satu kalimat — ukuran body 16px.</p>
+      <p><span class="cta-mock" style="background:#962C3F;color:#FFFFFF;">CTA primer</span>
+      <span class="cta-mock ghost" style="border:1px solid #E9E9E7;color:#E9E9E7;">CTA sekunder</span></p>
+      <p class="caption light">Posisi CTA: di bawah H1, di atas foto — konvensi wireframe direction (HERO_PLANS), BUKAN turunan referensi. Label + destinasi CTA berasal dari kontrak, bukan board ini.</p>
+    </div>
+<p class="caption">Konsep layout (direction): Hero foto full-bleed: satu foto manusia/produk memenuhi layar, teks menempel di atasnya.</p>
+<pre>+----------------------------+
+|                            |
+|   FOTO FULL-BLEED          |
+|   H1 menempel di foto      |
+|                            |
++----------------------------+</pre>
+
+<h2>5 · Skala tipografi</h2>
+
+    <p class="type-h1" style="font-size:clamp(34px, 5.5vw, 54px);font-weight:500;">H1 — Judul utama (clamp(34px, 5.5vw, 54px) / 500)</p>
+    <p class="type-h2" style="font-size:clamp(34px, 5.5vw, 54px);font-weight:400;">H2 — Kepala section (clamp(34px, 5.5vw, 54px) / 400)</p>
+    <p class="type-body" style="font-size:16px;">Body — kalimat isi pada 16px. Keluarga: Manrope. H1 dan H2 berbagi ukuran, berbeda bobot + warna (starbucks).</p>
+
+<h2>6 · Palet</h2>
+<div class="swatches">
+      <div class="swatch" style="background:#211812;color:#FFFFFF;">
+        <span>ink</span><span>#211812</span><span class="sw-role">brand</span>
+      </div>
+
+      <div class="swatch" style="background:#33271F;color:#FFFFFF;">
+        <span>slate</span><span>#33271F</span><span class="sw-role">background</span>
+      </div>
+
+      <div class="swatch" style="background:#E9E9E7;color:#211812;">
+        <span>paper</span><span>#E9E9E7</span><span class="sw-role">background</span>
+      </div>
+
+      <div class="swatch" style="background:#962C3F;color:#FFFFFF;">
+        <span>signal</span><span>#962C3F</span><span class="sw-role">signal</span>
+      </div>
+
+      <div class="swatch" style="background:#6E6153;color:#FFFFFF;">
+        <span>steel</span><span>#6E6153</span><span class="sw-role">text</span>
+      </div>
+
+      <div class="swatch" style="background:#FFFFFF;color:#211812;">
+        <span>white</span><span>#FFFFFF</span><span class="sw-role">text</span>
+      </div></div>
+
+<h2>7 · Provenance layout (dari mana tiap nilai datang)</h2>
+<ul>
+      <li><strong>layout-composition</strong> — 1.hero(light) &gt; 2.harga(dark) &gt; 3.barber(light) &gt; 4.galeri(dark) &gt; 5.cara-booking(light) &gt; 6.faq(dark) &gt; 7.lokasi(light) &gt; 8.booking(dark) &gt; 9.footer(light)<br><em>LY-C1: urutan section = brief.features.sections (kebutuhan brief); band selang-seling terang/gelap mulai terang (hero), hero full-bleed pertama (foto memimpin, HR-1)</em>
+        <ul><li>The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows. — apple (design-md/apple/DESIGN.md)</li>
+<li>Color-block page rhythm: cream hero → white content → dark-green #1e3932 feature band → cream utility zone → dark-green footer with gold/white text — starbucks (design-md/starbucks/DESIGN.md)</li>
+<li>Full-bleed product tiles alternating light/dark, ~one viewport each — apple (design-md/apple/DESIGN.md)</li>
+<li>Max content ~980px text-heavy, ~1440px product grids, full-bleed tiles — apple (design-md/apple/DESIGN.md)</li>
+<li>Section rhythm: light hero → dark tile → light utility tile → dark tile → parchment footer — apple (design-md/apple/DESIGN.md)</li></ul>
+      </li>
+
+      <li><strong>layout-grid</strong> — contentMaxWidth 1280px; columns 6; gutter 24px<br><em>LY-G1/2/3: lebar konten dari angka homepage satu brand (airbnb); kolom dari angka grid homepage satu brand (airbnb 6-column); gutter dari padding kartu yang disepakati &gt;= 2 brand (bukan satu brand saja)</em>
+        <ul><li>Max content ~1280px homepage, ~1080px listing detail — airbnb (design-md/airbnb/DESIGN.md)</li>
+<li>Homepage: pill search bar, property-card grid, 6-column city-link grid — airbnb (design-md/airbnb/DESIGN.md)</li>
+<li>reservation-card: white, radius 14px, 1px hairline border, single shadow tier, padding 24px, sticky right rail — airbnb (design-md/airbnb/DESIGN.md)</li>
+<li>store-utility-card: bg #ffffff, 1px hairline border, radius 18px, padding 24px; 1:1 product image, body-strong name, body price, text-link — apple (design-md/apple/DESIGN.md)</li></ul>
+      </li>
+
+      <li><strong>layout-spacing</strong> — sectionGaps 120/128/160/120/128/160/120/128px (siklus tangga 120/128/160px); peak 160px; scale 8 / 16 / 24 / 48 / 120 / 128 / 160px (basis 8pt)<br><em>LY-S3: tangga section dari nilai LEVEL-SECTION korpus (spacingRhythm 134 record DESIGN.md) — bilangan bulat, kelipatan 8, &gt;= 120px (lantai R59, tetap), disepakati &gt;= 2 brand; penugasan ke section = siklus tangga menurut urutan section (sintesis ADES); puncak tangga = sectionPaddingPx</em>
+        <ul><li>4px base; section 120px between major bands — longer than most marketing sites; empty space frames the cars — bugatti (design-md/bugatti/DESIGN.md)</li>
+<li>8px-based scale; 120px gap between page sections and top padding under fixed nav; closing CTA band 200px vertical padding; card padding steady 24px — gitbook (design-md/gitbook/DESIGN.md)</li>
+<li>Section rhythm 120px; bento tiles pad 40px, platform/plan cards 24px, quote card 48px; templates band pads 120px above and 112px below — replit (design-md/replit/DESIGN.md)</li>
+<li>4/8/12/16/20/24/40px scale, section foot 120px — retool (design-md/retool/DESIGN.md)</li>
+<li>Tokens 4/8/12/16/20/24/32/120px; 8px rhythm: plan cards pad 20px, stat/app cards 24px, pills 8px 16px; sections end with 120px bottom padding — suno (design-md/suno/DESIGN.md)</li>
+<li>8px rhythm with 2px/4px steps for tight controls; section 128px inside Pro plan band — perplexity (design-md/perplexity/DESIGN.md)</li>
+<li>4px-based scale; sections 128px top/bottom with 32px sides; logo strip and company sections 96px — prisma (design-md/prisma/DESIGN.md)</li>
+<li>8px base with 4px/12px half-steps; sections separated by 128px; pricing tiers pad 40px x 32px; CTA banner pads 64px — ramp (design-md/ramp/DESIGN.md)</li>
+<li>8px base with 4px and 12px steps; tokens 4/8/12/16/24/32/48px; home footer opens with 80px; Harness sections use 160px. — deepseek (design-md/deepseek/DESIGN.md)</li>
+<li>8px base (parallel 5px/10px sub-scales); section-sm 72px, section-md 105px (universal rhythm constant), section-lg 160px — palantir (design-md/palantir/DESIGN.md)</li>
+<li>4px step; section spacing 96px up to 128px; sections separated by 160px+ of ruled emptiness — tailwindcss (design-md/tailwindcss/DESIGN.md)</li></ul>
+      </li></ul>
+
+<footer>
+<p>Digenerate dari direction.json oleh scripts/design-preview.mjs (Fase 23 Tugas B). Postur referensi: Arah dari referensi (airbnb, starbucks, apple): One accent, used scarcely — most pages 90% white + ink with one or two accent moments.; Let photography carry visual weight so typography can stay modest.; One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows..</p>
+<p>Board ini veto go/no-go di gate operator — bukan penyetir arah. Arah tetap dari referensi; gate hanya memutuskan layak dibangun atau tidak.</p>
+</footer>
+</main>
+</body>
+</html>

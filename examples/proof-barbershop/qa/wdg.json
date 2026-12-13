@@ -8,10 +8,10 @@
     "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234",
     "licenseNote": "Upstream claims MIT in one README line; no LICENSE file ships in the repo (audit §6). Rules are paraphrased into ADES checks, not copied verbatim."
   },
-  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site",
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site",
   "total": 104,
   "diagnostics": {
-    "cssRules": 439,
+    "cssRules": 453,
     "deadCssRules": 126,
     "deadCssSelectors": [
       ".todo",
@@ -302,7 +302,7 @@
       "name": "autocomplete=\"off\" on non-auth fields",
       "status": "warn",
       "detail": "22 field non-auth tanpa autocomplete=\"off\" (catatan: bertentangan sebagian dengan FORM-01 — upstream tidak menyelesaikannya)",
-      "line": 1010,
+      "line": 1034,
       "category": "Forms",
       "gate": "hard",
       "rule": "autocomplete=\"off\" on non-auth fields",

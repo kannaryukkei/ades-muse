@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { selectReferences, principlesFor } from '../scripts/reference-learnings.mjs';
-import { deriveDeal, hslToHex, REFERENCE_DEAL_VERSION } from '../scripts/reference-deal.mjs';
+import { deriveDeal, hslToHex, REFERENCE_DEAL_VERSION, sectionSpacingByValue } from '../scripts/reference-deal.mjs';
 import { dealDirection, loadBenchmarkPalettes } from '../scripts/direction.mjs';
 import { applyDirection } from '../scripts/apply-direction.mjs';
 import { compileContract } from '../src/compiler/compile.mjs';
@@ -205,9 +205,20 @@ test('deriveDeal: layout diturunkan dari referensi (komposisi + grid + spacing)'
   assert.equal(deal.layout.grid.contentMaxWidthPx, 1280);
   assert.equal(deal.layout.grid.columns, 6);
   assert.equal(deal.layout.grid.gutterPx, 24);
-  // Spacing: padding section apple (80px) + tangga 8pt.
-  assert.equal(deal.layout.spacing.sectionPaddingPx, 80);
-  assert.deepEqual(deal.layout.spacing.scalePx, [8, 16, 24, 48, 80]);
+  // Spacing LY-S3: tangga section-level korpus [120, 128, 160]px —
+  // puncak 160px; gap per section = siklus tangga menurut urutan.
+  assert.equal(deal.layout.spacing.sectionPaddingPx, 160);
+  assert.deepEqual(deal.layout.spacing.scalePx, [8, 16, 24, 48, 120, 128, 160]);
+  assert.deepEqual(deal.layout.spacing.sectionGapsPx, [120, 128, 160, 120, 128, 160, 120, 128]);
+  const spacingDeriv = derivation.find((d) => d.axis === 'layout-spacing');
+  assert.ok(spacingDeriv.rule.startsWith('LY-S3'), 'spacing harus diturunkan aturan LY-S3 (bukan LY-S1/2 tile)');
+  for (const [value, brands] of [[120, ['bugatti', 'gitbook', 'replit', 'retool', 'suno']], [128, ['perplexity', 'prisma', 'ramp']], [160, ['deepseek', 'palantir', 'tailwindcss']]]) {
+    for (const b of brands) {
+      assert.ok(spacingDeriv.principles.some((p) => p.brand === b), `tangga ${value}px harus mengutip ${b}`);
+    }
+  }
+  assert.ok(!spacingDeriv.principles.some((p) => /product-tile/i.test(p.principle)), 'derivasi spacing TIDAK boleh mengutip komponen product-tile (category error lama)');
+  assert.ok(spacingDeriv.notes.some((n) => n.includes('TIDAK CUKUP')), 'derivasi spacing harus mencatat bukti terpilih (airbnb/apple/starbucks) tidak cukup');
   // Tiap nilai layout mencatat rule + prinsip + brand + sumber DESIGN.md.
   for (const axis of ['layout-composition', 'layout-grid', 'layout-spacing']) {
     const d = derivation.find((x) => x.axis === axis);
@@ -245,6 +256,31 @@ test('deriveDeal: layout fail closed bila referensi tanpa pola layout', () => {
   );
 });
 
+test('sectionSpacingByValue: tangga LY-S3 dari korpus nyata (120/128/160), tanpa positif-palsu', () => {
+  const m = sectionSpacingByValue(brands);
+  const brandsOf = (v) => (m.get(v) ?? []).map((c) => c.brand).sort();
+  assert.deepEqual(brandsOf(120), ['bugatti', 'gitbook', 'replit', 'retool', 'suno']);
+  assert.deepEqual(brandsOf(128), ['perplexity', 'prisma', 'ramp']);
+  assert.deepEqual(brandsOf(160), ['deepseek', 'palantir', 'tailwindcss']);
+  assert.deepEqual(brandsOf(144), ['v0'], '144 hanya v0 (1 brand) — dikecualikan aturan >= 2 brand');
+  assert.ok(!m.has(200), '200px gitbook (closing CTA band) bukan nilai section — tidak boleh tertangkap');
+  assert.ok(!m.has(361), '361px vite (tinggi sel headline) bukan nilai section — tidak boleh tertangkap');
+  assert.ok(!m.has(208), '208px lovable (rentang 80-208, 1 brand) bukan anak tangga — tidak boleh tertangkap');
+  for (const v of [120, 128, 160]) {
+    for (const c of m.get(v)) assert.ok(/DESIGN\.md$/.test(c.source ?? ''), `${c.brand} harus mencatat sumber DESIGN.md`);
+  }
+});
+
+test('deriveDeal: layout-spacing fail closed bila korpus tanpa kesepakatan section', () => {
+  const sel = selectedBarbershop();
+  const noSpacing = { brands: brands.brands.map((b) => ({ ...b, spacingRhythm: [] })) };
+  assert.throws(
+    () => deriveDeal({ selected: sel, principles: principlesFor(sel), brief: BRIEF, brandsData: noSpacing, benchmarks, catalogPalettes: catalogs.palettes }),
+    /ritme spacing/i,
+    'tanpa nilai section-level yang disepakati, spacing harus THROW — bukan jatuh ke padding tile/kartu',
+  );
+});
+
 test('dealDirection opt-in: deal.layout + plan.layout tercatat; tanpa opt-in tidak ada', () => {
   const out = dealDirection({
     input: BRIEF, catalogs, history,
@@ -259,7 +295,8 @@ test('dealDirection opt-in: deal.layout + plan.layout tercatat; tanpa opt-in tid
   assert.equal(out.deal.layout.grid.contentMaxWidthPx, 1280);
   assert.equal(out.deal.layout.grid.columns, 6);
   assert.equal(out.plan.layout.grid.gutterPx, 24);
-  assert.equal(out.plan.layout.spacing.sectionPaddingPx, 80);
+  assert.equal(out.plan.layout.spacing.sectionPaddingPx, 160);
+  assert.deepEqual(out.plan.layout.spacing.sectionGapsPx, [120, 128, 160, 120, 128, 160, 120, 128]);
   assert.equal(out.plan.layout.composition.sections.length, 9);
   const plain = dealDirection({
     input: BRIEF, catalogs, history,

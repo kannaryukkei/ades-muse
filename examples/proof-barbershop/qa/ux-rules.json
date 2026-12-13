@@ -1,8 +1,8 @@
 {
   "tool": "qa-ux-rules.mjs (Fase 15C D2 — ui-ux-pro-max-skill)",
   "source": "data/ux-rules.json: 240 aturan dari quick-reference.md (komit 24355cfc); 38 entri terimplementasi sebagai X01–X31",
-  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site",
-  "generatedAt": "2026-12-13T02:51:11.880Z",
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site",
+  "generatedAt": "2026-12-13T10:28:43.775Z",
   "counts": {
     "pass": 26,
     "warn": 4,
@@ -198,7 +198,7 @@
       "id": "X14",
       "name": "horizontal-scroll",
       "status": "pass",
-      "detail": "scrollWidth 390px ≤ viewport 390px di 390px",
+      "detail": "scrollWidth 375px ≤ viewport 390px di 390px",
       "rules": [
         {
           "ruleId": "horizontal-scroll",

@@ -14,9 +14,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contrastRatio } from '../src/compiler/contrast.mjs';
 import { validateContract } from '../src/compiler/validate-contract.mjs';
-import { compileContract } from '../src/compiler/compile.mjs';
+import { compileContract, layoutDeal } from '../src/compiler/compile.mjs';
 import { briefToContract } from '../src/compiler/brief-to-contract.mjs';
 import { sectionId } from '../src/compiler/util.mjs';
+import { applyDirection } from '../scripts/apply-direction.mjs';
+import { directionMatchesContract, DIRECTION_VERSION } from '../scripts/direction.mjs';
+import { createHash } from 'node:crypto';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GOLDEN_CONTRACT = join(ROOT, 'examples', 'roda-pagi', 'visual-contract.json');
@@ -38,9 +41,64 @@ const arunikaContent = JSON.parse(readFileSync(ARUNIKA_CONTENT, 'utf8'));
 
 const PILOT_CONTRACT = join(ROOT, 'examples', 'ades-landing-page', 'visual-contract.json');
 const PILOT_CONTENT = join(ROOT, 'examples', 'ades-landing-page', 'content.json');
+const KALIMAS_CONTRACT = join(ROOT, 'examples', 'proof-barbershop', 'visual-contract.json');
+const KALIMAS_CONTENT = join(ROOT, 'examples', 'proof-barbershop', 'content.json');
 
 const pilotContract = JSON.parse(readFileSync(PILOT_CONTRACT, 'utf8'));
 const pilotContent = JSON.parse(readFileSync(PILOT_CONTENT, 'utf8'));
+const kalimasContract = JSON.parse(readFileSync(KALIMAS_CONTRACT, 'utf8'));
+const kalimasContent = JSON.parse(readFileSync(KALIMAS_CONTENT, 'utf8'));
+
+// Binding layout deal (hutang Fase 23): layout yang disetujui di gate
+// untuk Pangkas Kalimas — disalin dari direction yang disetujui
+// (runs/proof-b-approved/direction, 13 Des 2026), spacing DITURUNKAN
+// ULANG 13 Des 2026 (LY-S3): tangga section-level korpus [120, 128,
+// 160]px, gap per section = siklus tangga menurut urutan section.
+// Nilai-nilai ini adalah fixtures, bukan derivasi ulang: komposisi 9
+// section band selang-seling, grid 1280px / 6 kolom / gutter 24px,
+// spacing puncak 160px + tangga [8,16,24,48,120,128,160]px basis 8pt.
+const KALIMAS_LAYOUT = {
+  id: 'ref-derived:pangkas-kalimas',
+  composition: {
+    rhythm: 'alternating-bands',
+    sections: [
+      { order: 1, id: 'hero', kind: 'hero', band: 'light', title: null },
+      { order: 2, id: 'harga', kind: 'harga', band: 'dark', title: 'Harga di depan, tanpa kejutan.' },
+      { order: 3, id: 'barber', kind: 'barber', band: 'light', title: 'Pilih barbermu, potonganmu konsisten.' },
+      { order: 4, id: 'galeri', kind: 'galeri', band: 'dark', title: 'Di dalam Pangkas Kalimas.' },
+      { order: 5, id: 'cara-booking', kind: 'cara-booking', band: 'light', title: 'Tiga langkah, kursi beres.' },
+      { order: 6, id: 'faq', kind: 'faq', band: 'dark', title: 'Yang sering ditanyakan.' },
+      { order: 7, id: 'lokasi', kind: 'lokasi', band: 'light', title: 'Mampir kapan saja.' },
+      { order: 8, id: 'booking', kind: 'booking', band: 'dark', title: 'Booking kursi kamu.' },
+      { order: 9, id: 'footer', kind: 'footer', band: 'light', title: null },
+    ],
+  },
+  grid: { contentMaxWidthPx: 1280, columns: 6, gutterPx: 24 },
+  spacing: { sectionPaddingPx: 160, sectionGapsPx: [120, 128, 160, 120, 128, 160, 120, 128], basePx: 8, scalePx: [8, 16, 24, 48, 120, 128, 160] },
+  source: 'reference-deal.mjs (diturunkan dari prinsip + layoutPatterns referensi, bukan katalog)',
+};
+
+// Kontrak Kalimas yang membawa layout deal (seperti hasil apply-direction
+// di jalur pipeline): directionApplied.deal.layout + gapPx sudah ditulis
+// ulang dari sectionGapsPx deal.
+const KALIMAS_GAPS = [120, 128, 160, 120, 128, 160, 120, 128, 0];
+function kalimasWithLayout() {
+  const c = JSON.parse(JSON.stringify(kalimasContract));
+  c.directionApplied = {
+    directionSlug: 'proof-b-approved',
+    directionKind: 'reference-derived',
+    deal: { layout: JSON.parse(JSON.stringify(KALIMAS_LAYOUT)) },
+    appliedAt: '2026-12-13',
+    changes: [],
+  };
+  for (const [i, s] of c.sections.entries()) {
+    if (Number.isInteger(s.gapPx) && s.gapPx > 0) s.gapPx = KALIMAS_GAPS[i];
+  }
+  return c;
+}
+
+const CLI_OPTS = { resourcesDir: join(ROOT, 'data', 'resources'), patternsDir: join(ROOT, 'data', 'patterns') };
+const sha256 = (s) => createHash('sha256').update(s).digest('hex');
 
 // Fase 14 (C-01/C-20): the rebuild requires an explicit scaffold and
 // declared form steps before a contract compiles — the example contracts
@@ -978,4 +1036,164 @@ test('proof-barbershop: galleryForm lightbox-grid renders plain photo figures wi
   assert.ok(html.includes('__adesGallery'), 'declaring the photoswipe pattern must emit the lazy lightbox script');
   assert.ok(html.includes('photoswipe-lightbox.esm.min.js'), 'lightbox script must dynamic-import the vendored PhotoSwipe ESM');
   assert.ok(!report.placeholders.some((p) => p.includes('gallery figures')), 'gallery with figures must not render a TODO');
+});
+
+// ------------------------------------------- Binding layout deal ---
+
+test('layoutDeal: kontrak tanpa layout (deal katalog / Pilot 1) -> null, jalur legacy', () => {
+  assert.equal(layoutDeal(pilotContract), null);
+  assert.equal(layoutDeal(kalimasContract), null);
+  assert.equal(layoutDeal({ sections: [] }), null);
+});
+
+test('layoutDeal: layout Kalimas yang disetujui lolos validasi dan dikembalikan utuh', () => {
+  const c = kalimasWithLayout();
+  const layout = layoutDeal(c);
+  assert.equal(layout.grid.contentMaxWidthPx, 1280);
+  assert.equal(layout.grid.columns, 6);
+  assert.equal(layout.grid.gutterPx, 24);
+  assert.equal(layout.spacing.sectionPaddingPx, 160);
+  assert.deepEqual(layout.spacing.scalePx, [8, 16, 24, 48, 120, 128, 160]);
+  assert.deepEqual(layout.spacing.sectionGapsPx, [120, 128, 160, 120, 128, 160, 120, 128]);
+  assert.equal(layout.composition.sections.length, 9);
+});
+
+test('layoutDeal: layout cacat gagal fail-closed (bukan fallback diam-diam)', () => {
+  const bad = (mut) => {
+    const c = kalimasWithLayout();
+    mut(c.directionApplied.deal.layout);
+    assert.throws(() => layoutDeal(c), /layout deal tidak valid/);
+  };
+  bad((l) => { l.grid.columns = 1; });
+  bad((l) => { l.grid.columns = 13; });
+  bad((l) => { l.grid.gutterPx = 20; });
+  bad((l) => { l.spacing.sectionPaddingPx = 90; });
+  bad((l) => { l.spacing.scalePx = [8, 16, 24, 48, 72]; });
+  bad((l) => { l.spacing.scalePx = [8, 16, 16, 48, 80]; });
+  bad((l) => { l.spacing.sectionGapsPx = [120, 128, 160, 120, 128, 160, 120]; });
+  bad((l) => { l.spacing.sectionGapsPx = [120, 128, 160, 120, 128, 160, 120, 130]; });
+  bad((l) => { l.spacing.sectionGapsPx = [120, 128, 120, 120, 128, 120, 120, 128]; });
+  bad((l) => { delete l.spacing.sectionGapsPx; });
+  bad((l) => { l.composition.sections = l.composition.sections.slice(0, 8); });
+  bad((l) => { l.composition.sections[3].order = 5; });
+  bad((l) => { l.composition.sections[1].band = 'grey'; });
+  bad((l) => { l.composition.sections[1].id = ''; });
+  assert.throws(() => layoutDeal({ directionApplied: { deal: { layout: 'bukan-object' } }, sections: [] }), /layout deal tidak valid/);
+});
+
+test('layout deal: build Kalimas memantulkan layout yang disetujui (wrap, grid, spacing, band)', () => {
+  const { html, report } = compileContract(kalimasWithLayout(), kalimasContent, CLI_OPTS);
+  // Wrap + grid dari deal (bukan scaffold 1240 / auto-fit).
+  assert.match(html, /\.wrap\{max-width:1280px\}/, 'wrap harus 1280px dari deal');
+  assert.match(html, /\.cards\{grid-template-columns:repeat\(6,minmax\(0,1fr\)\);gap:24px\}/, 'grid kartu harus 6 kolom gutter 24px');
+  assert.match(html, /--layout-sp-1:8px/, 'tangga spacing harus di-emit sebagai var');
+  assert.match(html, /--layout-sp-7:160px/, 'puncak tangga = padding section 160px');
+  // Spacing LY-S3: gap per section dari sectionGapsPx deal (siklus
+  // tangga 120/128/160) — hero lewat kelas .hero (tanpa id di HTML),
+  // sisanya lewat section#id. Tidak boleh ada sisa gapPx lama 144px
+  // (bukan anak tangga).
+  assert.ok(html.includes('section.hero{padding:120px 0}'), 'hero harus padding 120px dari deal (selektor .hero, tanpa id)');
+  for (const [id, gap] of [['layanan-harga', 128], ['barber', 160], ['galeri', 120], ['cara-booking', 128], ['faq', 160], ['jam-lokasi', 120], ['booking', 128]]) {
+    assert.ok(html.includes(`section#${id}{padding:${gap}px 0}`), `section #${id} harus padding ${gap}px dari deal`);
+  }
+  assert.ok(!/padding:144px/.test(html), 'tidak boleh ada sisa gapPx lama 144px');
+  assert.ok(!html.includes('section#hero{padding:'), 'aturan section#hero tidak boleh di-emit (hero tanpa id — pakai section.hero)');
+  assert.ok(!html.includes('Fase 16: gap per-section'), 'gapCss legacy tidak boleh di-emit bila layout ada');
+  // Band: gelap PERSIS harga/galeri/faq/booking (deal), bukan nth-of-type.
+  assert.match(html, /main section:is\(#layanan-harga,#galeri,#faq,#booking\)\{background:var\(--c-dark\)/, 'band gelap harus eksplisit dari komposisi deal');
+  assert.ok(!html.includes('nth-of-type(odd)'), 'blok nth-of-type scaffold harus di-skip bila layout ada (satu implementasi band)');
+  assert.match(html, /main section:is\(#layanan-harga,#galeri,#faq,#booking\) \.faq details p/, 'faq gelap: teks details harus muted-on-dark');
+  // Hours band light: surface gelap .hours dibatalkan.
+  assert.match(html, /section#jam-lokasi\.hours\{background:var\(--c-bg\)/, 'jam-lokasi band light harus membatalkan surface gelap .hours');
+  // Hero full-bleed-photo: field-nya foto, underlay gelap scaffold tetap
+  // (band hero tidak di-override flat — lihat laporan binding).
+  assert.match(html, /\.scaffold-editorial-ledger \.hero\{background:var\(--c-dark\)/, 'underlay hero tetap gelap (fallback foto)');
+  assert.ok(report.warnings.length === 0 || !report.warnings.some((w) => w.includes('gapPx')), 'kontrak yang gapPx-nya sudah ditulis ulang dari deal tidak boleh memunculkan warning gapPx');
+});
+
+test('layout deal: build dari kontrak gapPx lama (tanpa apply-direction ulang) tetap memakai deal + warning', () => {
+  const c = kalimasWithLayout();
+  // Kembalikan gapPx lama seperti kontrak proof-b-approved (layout ada,
+  // gapPx belum ditulis ulang): compiler memakai deal, bukan gapPx.
+  const oldGaps = [120, 160, 144, 144, 160, 128, 144, 160, 0];
+  c.sections.forEach((s, i) => { s.gapPx = oldGaps[i]; });
+  const { html, report } = compileContract(c, kalimasContent, CLI_OPTS);
+  assert.match(html, /section#layanan-harga\{padding:128px 0\}/, 'deal menang atas gapPx lama (128, bukan 160)');
+  assert.ok(!/padding:144px/.test(html), 'tidak boleh ada sisa gapPx lama 144px di output');
+  assert.ok(report.warnings.some((w) => w.includes('gapPx 160 digantikan')), `warning gapPx yang digantikan harus tercatat, dapat: ${report.warnings.join(' | ')}`);
+});
+
+test('apply-direction: layout deal menulis ulang gapPx dari spacing deal', () => {
+  const direction = {
+    slug: 'test-layout',
+    kind: 'reference-derived',
+    version: DIRECTION_VERSION,
+    contractOverrides: {},
+    deal: { layout: JSON.parse(JSON.stringify(KALIMAS_LAYOUT)) },
+  };
+  const { contract: out } = applyDirection(kalimasContract, direction);
+  assert.deepEqual(out.sections.map((s) => s.gapPx), [120, 128, 160, 120, 128, 160, 120, 128, 0], 'gapPx ditulis ulang dari sectionGapsPx deal (siklus tangga); footer 0 tetap 0');
+  assert.deepEqual(out.directionApplied.deal.layout, KALIMAS_LAYOUT, 'layout tercatat utuh di directionApplied');
+  assert.ok(out.directionApplied.changes.some((x) => x.includes('gapPx: 160 -> 128')), 'perubahan gapPx tercatat di changes');
+  // Tanpa layout (deal katalog): gapPx tidak disentuh.
+  const { contract: out2 } = applyDirection(kalimasContract, { slug: 'test-catalog', kind: 'catalog', version: DIRECTION_VERSION, contractOverrides: {}, deal: {} });
+  assert.deepEqual(out2.sections.map((s) => s.gapPx), [120, 160, 144, 144, 160, 128, 144, 160, 0]);
+  assert.equal(out2.directionApplied.deal.layout, null);
+});
+
+test('layout deal: komposisi layout yang tidak cocok dengan section kontrak gagal fail-closed DI BUILD', () => {
+  // Enforcement point adalah compiler (layoutDeal, saat build), bukan
+  // apply-direction (yang hanya mengonsumsi spacing deal — lihat
+  // komentar di scripts/apply-direction.mjs). Build dengan layout 8
+  // section untuk kontrak 9 section harus GAGAL, bukan membangun salah.
+  const short = JSON.parse(JSON.stringify(KALIMAS_LAYOUT));
+  short.composition.sections = short.composition.sections.slice(0, 8);
+  const c = kalimasWithLayout();
+  c.directionApplied.deal.layout = short;
+  assert.throws(() => compileContract(c, kalimasContent, CLI_OPTS), /layout deal tidak valid.*8 section tapi kontrak punya 9/);
+});
+
+test('directionMatchesContract: sumbu layout tetap dibandingkan sesudah binding', () => {
+  const direction = {
+    version: DIRECTION_VERSION,
+    deal: { layout: JSON.parse(JSON.stringify(KALIMAS_LAYOUT)) },
+  };
+  const bound = kalimasWithLayout();
+  const ok = directionMatchesContract(direction, bound);
+  assert.ok(!ok.mismatches.some((m) => m.startsWith('layout')), `layout yang sama tidak boleh mismatch, dapat: ${ok.mismatches.join(' | ')}`);
+  const changed = JSON.parse(JSON.stringify(KALIMAS_LAYOUT));
+  changed.grid.columns = 8;
+  const bad = directionMatchesContract({ version: DIRECTION_VERSION, deal: { layout: changed } }, bound);
+  assert.ok(bad.mismatches.some((m) => m.startsWith('layout tidak cocok')), 'layout yang berbeda harus mismatch');
+  const missing = directionMatchesContract(direction, kalimasContract);
+  assert.ok(missing.mismatches.some((m) => m.startsWith('layout tidak bisa diverifikasi')), 'kontrak tanpa layout tercatat harus mismatch pada sumbu layout');
+});
+
+test('layout deal: rebuild tanpa layout byte-identik dengan pra-binding (tidak ada regresi)', () => {
+  // Hash pra-perubahan (13 Des 2026, head 6b60894e, CLI build --validate):
+  // v16 bfa4abd7... (file live a2f025f7... berbeda karena compiler
+  // berevolusi sejak v16 dibangun — acuan yang benar adalah rebuild
+  // pra-perubahan, bukan file live); Kalimas bcd9a1e0... (= file live).
+  // Hash DIPERBARUI 13 Des 2026 sesudah perbaikan kontras form.booking
+  // (color:var(--c-on-field) — lihat test di bawah): SATU-SATUNYA
+  // perbedaan output vs hash lama adalah aturan itu, dibuktikan dengan
+  // reverse-apply patch perbaikan (hash lama kembali persis). v16 baru
+  // 0ed4a1d3..., Kalimas baru beaae2cd....
+  const v16 = compileContract(pilotContract, pilotContent, CLI_OPTS);
+  assert.equal(sha256(v16.html), '0ed4a1d33933b8f7243cfae416994de0a84607f0100631665ef7ebb82387d6f3', 'rebuild v16 tanpa layout harus byte-identik');
+  const kalimas = compileContract(kalimasContract, kalimasContent, CLI_OPTS);
+  assert.equal(sha256(kalimas.html), 'beaae2cda61ec3017f53cb81fc4b2f0a4569707b238566638e5fa7353c333497', 'rebuild Kalimas tanpa layout harus byte-identik dengan live');
+});
+
+test('form booking: teks di dalam field putih selalu gelap — tidak mewarisi warna band gelap (qa-site 5 MAJOR, spacing-rederive-proof)', () => {
+  // form.booking berlatar --c-field (putih) tapi dulu tidak menetapkan
+  // color — legend/label mewarisi warna section. Bila section booking
+  // band-nya gelap (layout deal), legend jadi putih di atas putih
+  // (kontras 1:1, 5 MAJOR qa-site). Field selalu putih di semua tema,
+  // jadi teksnya harus gelap sendiri — berlaku di SEMUA build, dengan
+  // atau tanpa layout.
+  for (const [nama, kontrak] of [['dengan layout', kalimasWithLayout()], ['tanpa layout (legacy)', kalimasContract]]) {
+    const { html } = compileContract(kontrak, kalimasContent, CLI_OPTS);
+    assert.match(html, /form\.booking\{background:var\(--c-field\);color:var\(--c-on-field\);/, `${nama}: form.booking harus menetapkan color:var(--c-on-field)`);
+  }
 });

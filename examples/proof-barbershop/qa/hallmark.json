@@ -7,7 +7,7 @@
     "commit": "04977e15",
     "license": "MIT"
   },
-  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site",
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/spacing-rederive-proof-2/site",
   "verdict": "SHIP",
   "floor": {
     "fail": 0,
@@ -41,69 +41,69 @@
       "heroFits1280x800": null,
       "sections": [
         {
-          "words": 62,
-          "proseWords": 64,
+          "words": 63,
+          "proseWords": 65,
           "height": 900,
-          "perWindow": 64,
-          "padTop": 88
+          "perWindow": 65,
+          "padTop": 120
         },
         {
           "words": 89,
           "proseWords": 19,
-          "height": 897.953125,
+          "height": 833.953125,
           "perWindow": 19,
-          "padTop": 160
+          "padTop": 128
         },
         {
           "words": 91,
           "proseWords": 91,
-          "height": 982.328125,
+          "height": 1014.328125,
           "perWindow": 45.5,
-          "padTop": 144
+          "padTop": 160
         },
         {
           "words": 55,
           "proseWords": 55,
-          "height": 1070.265625,
+          "height": 1022.265625,
           "perWindow": 27.5,
-          "padTop": 144
+          "padTop": 120
         },
         {
           "words": 47,
           "proseWords": 47,
-          "height": 631.96875,
+          "height": 567.96875,
           "perWindow": 47,
-          "padTop": 160
+          "padTop": 128
         },
         {
           "words": 22,
           "proseWords": 22,
-          "height": 762.78125,
+          "height": 826.78125,
           "perWindow": 22,
-          "padTop": 128
+          "padTop": 160
         },
         {
           "words": 50,
           "proseWords": 44,
-          "height": 623.140625,
+          "height": 575.140625,
           "perWindow": 44,
-          "padTop": 144
+          "padTop": 120
         },
         {
           "words": 198,
           "proseWords": 47,
-          "height": 1482.703125,
+          "height": 1378.421875,
           "perWindow": 23.5,
-          "padTop": 160
+          "padTop": 128
         }
       ],
-      "maxWordsPerWindow": 64,
+      "maxWordsPerWindow": 65,
       "signal": "#962C3F",
-      "accentArea": 41360.236572265625,
+      "accentArea": 45984.94482421875,
       "accentCount": 3,
-      "accentPct": 3.1913762787241993,
+      "accentPct": 3.548221051251447,
       "medianH2": 40,
-      "photoFracBelowHero": 0.08864165212332752,
+      "photoFracBelowHero": 0.09599704785745218,
       "overflowX": false
     },
     "viewport1280x800": {
@@ -224,13 +224,13 @@
       "id": "R23",
       "name": "Accent past ~5% of viewport",
       "status": "manual",
-      "detail": "proxy statis: 14 aturan memakai #962c3f (cap kontrak: 6; penempatan tercatat: header a.cta, hero a.cta, button.submit, span.status, h1 .line.hl) — persentase area aksen di viewport hanya bisa diukur dari render; lihat rendered.accentPct"
+      "detail": "proxy statis: 15 aturan memakai #962c3f (cap kontrak: 6; penempatan tercatat: header a.cta, hero a.cta, button.submit, span.status, h1 .line.hl) — persentase area aksen di viewport hanya bisa diukur dari render; lihat rendered.accentPct"
     },
     {
       "id": "R59",
       "name": "Section gaps: >=120px and varied",
       "status": "pass",
-      "detail": "gap section bervariasi (160/144/128px)"
+      "detail": "gap section bervariasi (128/160/120px)"
     },
     {
       "id": "R69",
@@ -266,13 +266,13 @@
       "id": "F11w",
       "name": "Words per 900px window <=80 at 1440 (prose only)",
       "status": "pass",
-      "detail": "jendela terpadat 64 kata prosa/900px"
+      "detail": "jendela terpadat 65 kata prosa/900px"
     },
     {
       "id": "R23r",
       "name": "Accent render coverage <=8%",
       "status": "pass",
-      "detail": "aksen menutupi 3.2% viewport pertama (3 elemen)"
+      "detail": "aksen menutupi 3.5% viewport pertama (3 elemen)"
     },
     {
       "id": "R78r",
@@ -284,7 +284,7 @@
       "id": "R83r",
       "name": "Photos <=1/3 of page below hero (rendered)",
       "status": "pass",
-      "detail": "foto menutupi 9% halaman di bawah hero"
+      "detail": "foto menutupi 10% halaman di bawah hero"
     }
   ],
   "finish": {

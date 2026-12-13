@@ -73,10 +73,13 @@ test('preview merefleksikan direction: komposisi, grid, spacing, hero, tipe, pal
   assert.ok(html.includes('max-width:1280px'), 'lebar konten 1280px harus tertulis + dipakai');
   assert.equal((html.match(/class="grid-col"/g) ?? []).length, 6, 'harus ada tepat 6 div kolom nyata');
   // Spacing: jarak NYATA per nilai skala.
-  for (const v of [8, 16, 24, 48, 80]) {
+  for (const v of [8, 16, 24, 48, 120, 128, 160]) {
     assert.ok(html.includes(`height:${v}px`), `ritme spacing harus menunjukkan jarak nyata ${v}px`);
   }
-  assert.ok(html.includes('80px'), 'padding section 80px harus tertulis');
+  assert.ok(html.includes('hero 120px'), 'gap per section hero 120px harus tertulis');
+  assert.ok(html.includes('barber 160px'), 'gap per section barber 160px harus tertulis');
+  assert.ok(html.includes('Gap per section'), 'board harus menunjukkan gap per section (bukan satu nilai seragam)');
+  assert.ok(!html.includes('Padding section: 80px'), 'nilai tile lama 80px tidak boleh tertinggal');
   // Hero + tipe + palet.
   assert.ok(html.includes('full-bleed-photo'), 'framing hero harus tertulis');
   assert.ok(html.includes('clamp(34px, 5.5vw, 54px)'), 'skala H1/H2 harus dirender pada ukuran clamp-nya');

@@ -101,6 +101,53 @@ function matchingPrinciples(principles, re) {
     .filter((p) => p.text && re.test(p.text));
 }
 
+/**
+ * Nilai spacing LEVEL-SECTION dari korpus referensi (LY-S3).
+ *
+ * Membaca `spacingRhythm` tiap brand di brandsData (kalimat ritme yang
+ * diekstrak Fase 22 dari DESIGN.md) dan mengembalikan Map nilai-px ->
+ * [{ brand, statement, source }] — SATU kutipan per brand per nilai.
+ * Sebuah angka dihitung sebagai nilai section bila:
+ * - kata "section(s)" mendahului angka itu dalam <= 20 karakter
+ *   non-digit ("section 120px between major bands", "sections
+ *   separated by 128px", "section-lg 160px"), ATAU
+ * - angka itu diikuti kata-gap ("gap"/"between"/"padding"/"spacing"/
+ *   "apart") lalu kata "section(s)" dalam <= 30 karakter tanpa digit
+ *   di antaranya ("120px gap between page sections").
+ * "section" sebagai akhiran kata majemuk ("within-section") TIDAK
+ * dihitung (lookbehind mengecualikan kata yang diawali huruf/-).
+ * Pola ini diuji atas 134 record: ia menangkap 120 (5 brand), 128
+ * (3 brand), 160 (3 brand), 144 (v0, 1 brand) — dan TIDAK menangkap
+ * positif-palsu yang pernah muncul di pola longgar: 200px gitbook
+ * (closing CTA band, bukan section), 361px vite (tinggi sel headline),
+ * 208px lovable (rentang 80-208, 1 brand). Angka yang ditangkap masih
+ * harus lolos filter LY-S3 di deriveDeal (bulat, kelipatan 8, >= 120,
+ * disepakati >= 2 brand) — helper ini hanya mengumpulkan, bukan menilai.
+ */
+export function sectionSpacingByValue(brandsData) {
+  const after = /(?<![\w-])sections?\b[^0-9]{0,20}?(\d+(?:\.\d+)?)px/gi;
+  const before = /(\d+(?:\.\d+)?)px (gap|between|padding|spacing|apart)[^.]{0,30}?(?<![\w-])sections?\b/gi;
+  const byValue = new Map();
+  for (const rec of brandsData?.brands ?? []) {
+    const seen = new Set();
+    for (const s of rec?.spacingRhythm ?? []) {
+      for (const re of [after, before]) {
+        re.lastIndex = 0;
+        let m;
+        while ((m = re.exec(s)) !== null) {
+          const v = Number(m[1]);
+          if (!seen.has(v)) {
+            seen.add(v);
+            if (!byValue.has(v)) byValue.set(v, []);
+            byValue.get(v).push({ brand: rec.brand, statement: s, source: rec.source ?? null });
+          }
+        }
+      }
+    }
+  }
+  return byValue;
+}
+
 /** Cari role palet brand di brandsData (brands.json) berdasarkan nama role. */
 function brandPaletteRole(brandsData, brand, roleName) {
   const rec = (brandsData?.brands ?? []).find((b) => b.brand === brand);
@@ -133,7 +180,7 @@ function brandNamesSubstitute(brandsData, brand, family) {
  *   deal: { palette, typePairing, hero, moment, typeSystem, layout }
  *   layout: { composition: { rhythm, sections: [{ order, id, kind, band, title }] },
  *     grid: { contentMaxWidthPx, columns, gutterPx },
- *     spacing: { sectionPaddingPx, basePx, scalePx } }
+ *     spacing: { sectionPaddingPx, sectionGapsPx, basePx, scalePx } }
  *   derivation: [{ axis, value, rule, principles: [{ principle, brand, source }] , notes }]
  *   Sumbu layout: layout-composition, layout-grid, layout-spacing.
  * @throws bila bukti yang dibutuhkan tidak ada (fail closed — jangan pakai katalog).
@@ -370,11 +417,12 @@ export function deriveDeal({ selected, principles, brief, brandsData, benchmarks
   // - Grid: lebar konten + kolom dari layoutPatterns airbnb (homepage);
   //   gutter dari padding kartu yang DISEPAKATI >= 2 brand (24px di
   //   airbnb reservation-card DAN apple store-utility-card).
-  // - Spacing: padding section dari komponen tile apple (80px vertical);
-  //   tangga [8,16,24,48,80] di atas basis 8pt — 24 dan 80 bereviden,
-  //   8/16/48 adalah kelipatan 8pt yang mengisi tangga (sintesis ADES,
-  //   dicatat sebagai sintesis, bukan angka brand — pola yang sama
-  //   dengan clamp tipografi di atas).
+  // - Spacing: TANGGA section dari bukti level-section korpus (LY-S3):
+  //   [120, 128, 160]px — nilai section-level kelipatan 8 >= 120px yang
+  //   disepakati >= 2 brand (120: 5 brand, 128: 3+1, 160: 3 brand);
+  //   penugasan ke section = siklus tangga menurut urutan (sintesis
+  //   ADES). Nilai lama 80px dari padding DI DALAM tile apple DIBUANG
+  //   sebagai category error (lihat blok LY-S3) — bukan dikalibrasi.
   // Yang TIDAK disalin: identitas layout satu brand utuh (mis. detail
   // listing airbnb 64/32 + sticky reservation rail, atau split hero
   // starbucks 40/60) — hanya SATU angka per sumbu yang diambil dari
@@ -505,31 +553,66 @@ export function deriveDeal({ selected, principles, brief, brandsData, benchmarks
     ],
   });
 
-  // Spacing: padding section dari komponen tile; tangga 8pt.
-  let sectionPaddingPx = null;
-  let sectionPaddingCite = null;
-  for (const ref of selected) {
-    for (const c of componentsOf(ref.brand)) {
-      if (!/tile/i.test(c.name ?? '')) continue;
-      const m = /padding (\d+)px/i.exec(c.spec ?? '');
-      if (m) {
-        sectionPaddingPx = Number(m[1]);
-        sectionPaddingCite = { principle: `${c.name}: ${c.spec}`, brand: ref.brand, source: brandSource(ref.brand) };
-        break;
-      }
-    }
-    if (sectionPaddingPx !== null) break;
+  // Spacing: TANGGA section dari bukti LEVEL-SECTION korpus (LY-S3).
+  // KOREKSI CATEGORY ERROR (13 Des 2026): nilai lama (80px) diambil dari
+  // komponen bernama *tile* apple — padding DI DALAM product-tile
+  // (DESIGN.md apple L378: "80px inside a product tile; tiles stack
+  // edge-to-edge with 0 gap"). Padding di dalam tile BUKAN padding
+  // antar-section; menurunkan ritme section darinya adalah category
+  // error derivasi, dan 80px seragam itu gagal R59 (semua gap sama +
+  // < 120px) serta F11w (91 kata/900px) di proof end-to-end. Nilai lama
+  // DIBUANG, bukan dikalibrasi — gate R59/F11w TIDAK disentuh.
+  // Bukti baru: nilai section-level dari spacingRhythm 134 record
+  // DESIGN.md (sectionSpacingByValue). Anak tangga = nilai yang
+  // memenuhi SEMUA: bilangan bulat, kelipatan 8 (grid 8pt compiler),
+  // >= 120px (lantai R59 — tetap, bukan kalibrasi), disepakati >= 2
+  // brand (standar yang sama dengan gutter LY-G). Hasil: [120, 128,
+  // 160] — 120: bugatti/gitbook/replit/retool/suno (5); 128:
+  // perplexity/prisma/ramp (3; + todoist manual ke-4); 160:
+  // deepseek/palantir/tailwindcss (3).
+  // Bukti 3 referensi TERPILIH tidak cukup untuk lantai ini: section
+  // airbnb 64px, apple 80px DI DALAM tile, starbucks tanpa nilai
+  // section (maks 64px, "Section padding leans generous (40–64px)") —
+  // semua < 120px. Karena itu tangga ini diturunkan dari kesepakatan
+  // LINTAS-KORPUS, bukan dari 3 brand terpilih; alasan + buktinya
+  // dicatat di notes (bukan disembunyikan).
+  // Pola VARIASI antar-section (bukan satu nilai seragam) disepakati
+  // lintas brand: prisma 128 vs 96 (logo strip/company), v0 80 vs 144
+  // (home vs marketing titles), arc 116/150/100 (per peran section),
+  // palantir 72/105/160 (sm/md/lg), vercel 64–96 + hero 192. Karena
+  // bukti per-peran bertentangan antar brand (tiap peran mengklaim
+  // langkah terbesar di brand lain), penugasan nilai ke section
+  // memakai SIKLUS tangga menurut urutan section — SINTESIS ADES yang
+  // dicatat, bukan klaim evidensi per-peran.
+  // Dikecualikan oleh aturan (dicatat, bukan dihapus diam-diam): 144px
+  // v0 (1 brand); 150px arc section-lg (1 brand + bukan kelipatan 8);
+  // 168.75px langchain + 182.86px basecamp (bukan kelipatan 8); 192px
+  // vercel + 200px gitbook (1 brand, khusus hero/closing-CTA); 208px
+  // lovable (1 brand, rentang 80–208).
+  const sectionValues = sectionSpacingByValue(brandsData);
+  const ladder = [...sectionValues.keys()]
+    .filter((v) => Number.isInteger(v) && v % 8 === 0 && v >= 120)
+    .filter((v) => (sectionValues.get(v) ?? []).length >= 2)
+    .sort((a, b) => a - b);
+  if (ladder.length === 0) {
+    throw new Error('reference-deal: tidak ada nilai section-level kelipatan 8 >= 120px yang disepakati >= 2 brand di korpus referensi — tidak bisa menurunkan ritme spacing (jangan pakai padding komponen tile/kartu)');
   }
-  if (sectionPaddingPx === null) {
-    throw new Error('reference-deal: tidak ada komponen tile dengan padding section di referensi terpilih — tidak bisa menurunkan ritme spacing');
-  }
-  const spacingScalePx = [8, 16, gutterPx, 48, sectionPaddingPx].sort((a, b) => a - b);
+  const sectionPaddingPx = ladder[ladder.length - 1];
+  const nonFooterSections = sections.filter((s) => s.kind !== 'footer');
+  const sectionGapsPx = nonFooterSections.map((_, i) => ladder[i % ladder.length]);
+  const spacingScalePx = [...new Set([8, 16, gutterPx, 48, ...ladder])].sort((a, b) => a - b);
+  const ladderCites = ladder.flatMap((v) => (sectionValues.get(v) ?? []).map((c) => ({ principle: c.statement, brand: c.brand, source: c.source })));
   derivation.push({
     axis: 'layout-spacing',
-    value: `sectionPadding ${sectionPaddingPx}px; scale ${spacingScalePx.join(' / ')}px (basis 8pt)`,
-    rule: 'LY-S1/2: padding section dari komponen tile satu brand (apple product-tile, 80px vertical); tangga spacing di atas basis 8pt — 24px (gutter, 2 brand) dan 80px (section, apple) bereviden, 8/16/48px kelipatan 8pt pengisi tangga (sintesis ADES, bukan angka brand)',
-    principles: [sectionPaddingCite],
-    notes: [`tangga ${spacingScalePx.join('/')}px: 8 dan 16 dan 48 adalah kelipatan basis 8pt (sintesis ADES — pola yang sama dengan clamp tipografi); ${gutterPx}px gutter + ${sectionPaddingPx}px section padding adalah angka bereviden`],
+    value: `sectionGaps ${sectionGapsPx.join('/')}px (siklus tangga ${ladder.join('/')}px); peak ${sectionPaddingPx}px; scale ${spacingScalePx.join(' / ')}px (basis 8pt)`,
+    rule: 'LY-S3: tangga section dari nilai LEVEL-SECTION korpus (spacingRhythm 134 record DESIGN.md) — bilangan bulat, kelipatan 8, >= 120px (lantai R59, tetap), disepakati >= 2 brand; penugasan ke section = siklus tangga menurut urutan section (sintesis ADES); puncak tangga = sectionPaddingPx',
+    principles: ladderCites,
+    notes: [
+      `120px disepakati ${(sectionValues.get(120) ?? []).map((c) => c.brand).join(' + ')}; 128px disepakati ${(sectionValues.get(128) ?? []).map((c) => c.brand).join(' + ')} (+ todoist, verifikasi manual — "space between feature rows ... jumps to 128px+"); 160px disepakati ${(sectionValues.get(160) ?? []).map((c) => c.brand).join(' + ')}`,
+      'BUKTI TERPILIH TIDAK CUKUP: section airbnb 64px ("Section padding (vertical): {spacing.section} (64px) for major page bands"), apple 80px DI DALAM tile ("Section vertical padding: {spacing.section} (80px) inside a product tile"), starbucks tanpa nilai section (maks 64px) — semua < 120px, jadi tangga diturunkan lintas-korpus, bukan dari 3 brand terpilih',
+      `tangga ${spacingScalePx.join('/')}px: 8 dan 16 dan 48 adalah kelipatan basis 8pt (sintesis ADES — pola yang sama dengan clamp tipografi); ${gutterPx}px gutter + anak tangga ${ladder.join('/')}px adalah angka bereviden`,
+      'Dikecualikan oleh aturan: 144px v0 (1 brand); 150px arc (1 brand, bukan kelipatan 8); 168.75px langchain + 182.86px basecamp (bukan kelipatan 8); 192px vercel + 200px gitbook (1 brand, khusus hero/CTA); 208px lovable (1 brand, rentang)',
+    ],
   });
 
   const slug = String(brief?.business?.shortName ?? brief?.business?.name ?? 'site')
@@ -544,7 +627,7 @@ export function deriveDeal({ selected, principles, brief, brandsData, benchmarks
       id: `ref-derived:${slug}`,
       composition: { rhythm: 'alternating-bands', sections },
       grid: { contentMaxWidthPx, columns, gutterPx },
-      spacing: { sectionPaddingPx, basePx: 8, scalePx: spacingScalePx },
+      spacing: { sectionPaddingPx, sectionGapsPx, basePx: 8, scalePx: spacingScalePx },
       source: 'reference-deal.mjs (diturunkan dari prinsip + layoutPatterns referensi, bukan katalog)',
     },
   };

@@ -603,7 +603,7 @@
       "visualIdea": "Foto full-bleed sebagai ground; H1 dua baris + numeral jam + sub + facts row + CTA di atas scrim gelap."
     },
     {
-      "gapPx": 160,
+      "gapPx": 128,
       "head": {
         "style": "statement",
         "title": "Harga di depan, tanpa kejutan."
@@ -616,7 +616,7 @@
       "sub": "Bayar di tempat — tunai atau QRIS, setelah layanan selesai."
     },
     {
-      "gapPx": 144,
+      "gapPx": 160,
       "head": {
         "style": "statement",
         "title": "Pilih barbermu, potonganmu konsisten."
@@ -629,7 +629,7 @@
     },
     {
       "galleryForm": "lightbox-grid",
-      "gapPx": 144,
+      "gapPx": 120,
       "head": {
         "style": "statement",
         "title": "Di dalam Pangkas Kalimas."
@@ -641,7 +641,7 @@
       "visualIdea": "Grid 2 kolom foto polos (tanpa bingkai perangkat — foto bukan screenshot), klik membuka lightbox PhotoSwipe ukuran penuh; caption di bawah tiap foto."
     },
     {
-      "gapPx": 160,
+      "gapPx": 128,
       "head": {
         "style": "statement",
         "title": "3 langkah, kursi beres."
@@ -653,7 +653,7 @@
       "visualIdea": "Ledger proses horizontal bernomor: 01 pilih, 02 isi, 03 kirim — tanpa foto, nomornya dekorasi."
     },
     {
-      "gapPx": 128,
+      "gapPx": 160,
       "head": {
         "style": "statement",
         "title": "Yang sering ditanyakan."
@@ -665,7 +665,7 @@
       "visualIdea": "Accordion native: pertanyaan + jawaban singkat yang hanya memakai fakta di halaman ini, plus tombol 'Tanya lewat WhatsApp' sebagai jalan keluar."
     },
     {
-      "gapPx": 144,
+      "gapPx": 120,
       "head": {
         "style": "none"
       },
@@ -677,7 +677,7 @@
     },
     {
       "anchor": "booking",
-      "gapPx": 160,
+      "gapPx": 128,
       "head": {
         "style": "statement",
         "title": "Booking kursi kamu."
@@ -759,13 +759,113 @@
     }
   ],
   "directionApplied": {
-    "directionSlug": "run-2026-12-13-02-51-05-yo9v",
+    "directionSlug": "spacing-rederive-proof-2",
     "directionKind": "place",
     "deal": {
       "palette": "ref-derived:pangkas-kalimas",
       "typePairing": "ref-derived:pangkas-kalimas",
       "hero": "full-bleed-photo",
       "moment": "lightbox-gallery",
+      "layout": {
+        "id": "ref-derived:pangkas-kalimas",
+        "composition": {
+          "rhythm": "alternating-bands",
+          "sections": [
+            {
+              "order": 1,
+              "id": "hero",
+              "kind": "hero",
+              "band": "light",
+              "title": null
+            },
+            {
+              "order": 2,
+              "id": "harga",
+              "kind": "harga",
+              "band": "dark",
+              "title": "Harga di depan, tanpa kejutan."
+            },
+            {
+              "order": 3,
+              "id": "barber",
+              "kind": "barber",
+              "band": "light",
+              "title": "Pilih barbermu, potonganmu konsisten."
+            },
+            {
+              "order": 4,
+              "id": "galeri",
+              "kind": "galeri",
+              "band": "dark",
+              "title": "Di dalam Pangkas Kalimas."
+            },
+            {
+              "order": 5,
+              "id": "cara-booking",
+              "kind": "cara-booking",
+              "band": "light",
+              "title": "Tiga langkah, kursi beres."
+            },
+            {
+              "order": 6,
+              "id": "faq",
+              "kind": "faq",
+              "band": "dark",
+              "title": "Yang sering ditanyakan."
+            },
+            {
+              "order": 7,
+              "id": "lokasi",
+              "kind": "lokasi",
+              "band": "light",
+              "title": "Mampir kapan saja."
+            },
+            {
+              "order": 8,
+              "id": "booking",
+              "kind": "booking",
+              "band": "dark",
+              "title": "Booking kursi kamu."
+            },
+            {
+              "order": 9,
+              "id": "footer",
+              "kind": "footer",
+              "band": "light",
+              "title": null
+            }
+          ]
+        },
+        "grid": {
+          "contentMaxWidthPx": 1280,
+          "columns": 6,
+          "gutterPx": 24
+        },
+        "spacing": {
+          "sectionPaddingPx": 160,
+          "sectionGapsPx": [
+            120,
+            128,
+            160,
+            120,
+            128,
+            160,
+            120,
+            128
+          ],
+          "basePx": 8,
+          "scalePx": [
+            8,
+            16,
+            24,
+            48,
+            120,
+            128,
+            160
+          ]
+        },
+        "source": "reference-deal.mjs (diturunkan dari prinsip + layoutPatterns referensi, bukan katalog)"
+      },
       "attempts": 1
     },
     "appliedAt": "2026-12-13",
@@ -777,7 +877,14 @@
       "type.displayWeight: 500 (sistem tipe turunan referensi)",
       "type.h2Weight: 400 (sistem tipe turunan referensi — H2 lebih ringan dari H1 pada ukuran yang sama)",
       "hero.framing: full-bleed-photo -> full-bleed-photo",
-      "moments: lightbox-gallery (direkam di kontrak; belum ada renderer binding)"
+      "moments: lightbox-gallery (direkam di kontrak; belum ada renderer binding)",
+      "sections \"Layanan & Harga\" gapPx: 160 -> 128 (layout deal spacing, referensi)",
+      "sections \"Barber\" gapPx: 144 -> 160 (layout deal spacing, referensi)",
+      "sections \"Galeri\" gapPx: 144 -> 120 (layout deal spacing, referensi)",
+      "sections \"Cara Booking\" gapPx: 160 -> 128 (layout deal spacing, referensi)",
+      "sections \"FAQ\" gapPx: 128 -> 160 (layout deal spacing, referensi)",
+      "sections \"Jam & Lokasi\" gapPx: 144 -> 120 (layout deal spacing, referensi)",
+      "sections \"Booking\" gapPx: 160 -> 128 (layout deal spacing, referensi)"
     ],
     "droppedContrastPairs": [
       {
@@ -1761,6 +1868,141 @@
           ],
           "notes": [
             "Direalisasikan compiler lewat pattern photoswipe-lightbox-gallery + section galeri; contract.moments hanya mencatatnya (hutang binding yang sudah diketahui)"
+          ]
+        },
+        {
+          "axis": "layout-composition",
+          "value": "1.hero(light) > 2.harga(dark) > 3.barber(light) > 4.galeri(dark) > 5.cara-booking(light) > 6.faq(dark) > 7.lokasi(light) > 8.booking(dark) > 9.footer(light)",
+          "rule": "LY-C1: urutan section = brief.features.sections (kebutuhan brief); band selang-seling terang/gelap mulai terang (hero), hero full-bleed pertama (foto memimpin, HR-1)",
+          "principles": [
+            {
+              "principle": "The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows.",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            },
+            {
+              "principle": "Color-block page rhythm: cream hero → white content → dark-green #1e3932 feature band → cream utility zone → dark-green footer with gold/white text",
+              "brand": "starbucks",
+              "source": "design-md/starbucks/DESIGN.md"
+            },
+            {
+              "principle": "Full-bleed product tiles alternating light/dark, ~one viewport each",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            },
+            {
+              "principle": "Max content ~980px text-heavy, ~1440px product grids, full-bleed tiles",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            },
+            {
+              "principle": "Section rhythm: light hero → dark tile → light utility tile → dark tile → parchment footer",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "Hero band light + full-bleed-photo (airbnb: photography carries weight; apple: full-bleed tiles ~one viewport each)",
+            "Footer band light (parchment) mengikuti ritme apple \"light hero → dark tile → … → parchment footer\""
+          ]
+        },
+        {
+          "axis": "layout-grid",
+          "value": "contentMaxWidth 1280px; columns 6; gutter 24px",
+          "rule": "LY-G1/2/3: lebar konten dari angka homepage satu brand (airbnb); kolom dari angka grid homepage satu brand (airbnb 6-column); gutter dari padding kartu yang disepakati >= 2 brand (bukan satu brand saja)",
+          "principles": [
+            {
+              "principle": "Max content ~1280px homepage, ~1080px listing detail",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "Homepage: pill search bar, property-card grid, 6-column city-link grid",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "reservation-card: white, radius 14px, 1px hairline border, single shadow tier, padding 24px, sticky right rail",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "store-utility-card: bg #ffffff, 1px hairline border, radius 18px, padding 24px; 1:1 product image, body-strong name, body price, text-link",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "kolom 6 didukung pola grid multi-kolom referensi lain: starbucks 3–5-up; apple 3–5-up",
+            "gutter 24px disepakati airbnb + apple (padding komponen *card* masing-masing)"
+          ]
+        },
+        {
+          "axis": "layout-spacing",
+          "value": "sectionGaps 120/128/160/120/128/160/120/128px (siklus tangga 120/128/160px); peak 160px; scale 8 / 16 / 24 / 48 / 120 / 128 / 160px (basis 8pt)",
+          "rule": "LY-S3: tangga section dari nilai LEVEL-SECTION korpus (spacingRhythm 134 record DESIGN.md) — bilangan bulat, kelipatan 8, >= 120px (lantai R59, tetap), disepakati >= 2 brand; penugasan ke section = siklus tangga menurut urutan section (sintesis ADES); puncak tangga = sectionPaddingPx",
+          "principles": [
+            {
+              "principle": "4px base; section 120px between major bands — longer than most marketing sites; empty space frames the cars",
+              "brand": "bugatti",
+              "source": "design-md/bugatti/DESIGN.md"
+            },
+            {
+              "principle": "8px-based scale; 120px gap between page sections and top padding under fixed nav; closing CTA band 200px vertical padding; card padding steady 24px",
+              "brand": "gitbook",
+              "source": "design-md/gitbook/DESIGN.md"
+            },
+            {
+              "principle": "Section rhythm 120px; bento tiles pad 40px, platform/plan cards 24px, quote card 48px; templates band pads 120px above and 112px below",
+              "brand": "replit",
+              "source": "design-md/replit/DESIGN.md"
+            },
+            {
+              "principle": "4/8/12/16/20/24/40px scale, section foot 120px",
+              "brand": "retool",
+              "source": "design-md/retool/DESIGN.md"
+            },
+            {
+              "principle": "Tokens 4/8/12/16/20/24/32/120px; 8px rhythm: plan cards pad 20px, stat/app cards 24px, pills 8px 16px; sections end with 120px bottom padding",
+              "brand": "suno",
+              "source": "design-md/suno/DESIGN.md"
+            },
+            {
+              "principle": "8px rhythm with 2px/4px steps for tight controls; section 128px inside Pro plan band",
+              "brand": "perplexity",
+              "source": "design-md/perplexity/DESIGN.md"
+            },
+            {
+              "principle": "4px-based scale; sections 128px top/bottom with 32px sides; logo strip and company sections 96px",
+              "brand": "prisma",
+              "source": "design-md/prisma/DESIGN.md"
+            },
+            {
+              "principle": "8px base with 4px/12px half-steps; sections separated by 128px; pricing tiers pad 40px x 32px; CTA banner pads 64px",
+              "brand": "ramp",
+              "source": "design-md/ramp/DESIGN.md"
+            },
+            {
+              "principle": "8px base with 4px and 12px steps; tokens 4/8/12/16/24/32/48px; home footer opens with 80px; Harness sections use 160px.",
+              "brand": "deepseek",
+              "source": "design-md/deepseek/DESIGN.md"
+            },
+            {
+              "principle": "8px base (parallel 5px/10px sub-scales); section-sm 72px, section-md 105px (universal rhythm constant), section-lg 160px",
+              "brand": "palantir",
+              "source": "design-md/palantir/DESIGN.md"
+            },
+            {
+              "principle": "4px step; section spacing 96px up to 128px; sections separated by 160px+ of ruled emptiness",
+              "brand": "tailwindcss",
+              "source": "design-md/tailwindcss/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "120px disepakati bugatti + gitbook + replit + retool + suno; 128px disepakati perplexity + prisma + ramp (+ todoist, verifikasi manual — \"space between feature rows ... jumps to 128px+\"); 160px disepakati deepseek + palantir + tailwindcss",
+            "BUKTI TERPILIH TIDAK CUKUP: section airbnb 64px (\"Section padding (vertical): {spacing.section} (64px) for major page bands\"), apple 80px DI DALAM tile (\"Section vertical padding: {spacing.section} (80px) inside a product tile\"), starbucks tanpa nilai section (maks 64px) — semua < 120px, jadi tangga diturunkan lintas-korpus, bukan dari 3 brand terpilih",
+            "tangga 8/16/24/48/120/128/160px: 8 dan 16 dan 48 adalah kelipatan basis 8pt (sintesis ADES — pola yang sama dengan clamp tipografi); 24px gutter + anak tangga 120/128/160px adalah angka bereviden",
+            "Dikecualikan oleh aturan: 144px v0 (1 brand); 150px arc (1 brand, bukan kelipatan 8); 168.75px langchain + 182.86px basecamp (bukan kelipatan 8); 192px vercel + 200px gitbook (1 brand, khusus hero/CTA); 208px lovable (1 brand, rentang)"
           ]
         }
       ]

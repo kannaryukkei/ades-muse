@@ -61,7 +61,7 @@
         {
           "tag": "span",
           "cls": "status",
-          "text": "Buka 10.00 hari ini",
+          "text": "Buka sekarang — tutup 22.00",
           "via": "bg",
           "inHero": true,
           "signal": true,
@@ -142,7 +142,7 @@
           "maxHorizontalSections": 0
         }
       },
-      "maxScroll": 6876,
+      "maxScroll": 6644,
       "scrollError": null
     }
   },

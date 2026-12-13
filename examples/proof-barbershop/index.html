@@ -108,32 +108,6 @@ section{padding:88px 0}
 .scaffold-editorial-ledger .hero h1{font-size:clamp(2.5rem,8vw,3.5rem);max-width:24ch}
 .scaffold-editorial-ledger .hero .wrap{padding-top:0;padding-bottom:32px}
 .scaffold-editorial-ledger .section-head h2{font-size:clamp(1.75rem,4vw,2.5rem)}
-.scaffold-editorial-ledger main section:nth-of-type(odd){background:var(--c-dark);color:var(--c-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-name,.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-price,.scaffold-editorial-ledger main section:nth-of-type(odd) h2,.scaffold-editorial-ledger main section:nth-of-type(odd) h3{color:var(--c-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-desc,.scaffold-editorial-ledger main section:nth-of-type(odd) .section-head p{color:var(--c-muted-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-dots{border-bottom-color:var(--c-muted-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-row{border-bottom-color:var(--c-muted-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-item{border-bottom-color:var(--c-muted-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .big-statement{color:var(--c-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .example-note,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep p,.scaffold-editorial-ledger main section:nth-of-type(odd) .hscroll-gallery figcaption{color:var(--c-muted-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num{color:var(--c-on-dark)}
-/* Fase 17 — card interiors on a dark field (phase-shift fix): a card
-   keeps a LIGHT field inside a dark section, so its text must stay
-   dark. The odd-section override above paints every h3 near-white and
-   the section color inherits near-white into cards; measured 1.12:1
-   (invisible) in the first v12 qa-site run. These rules restore
-   --c-text for exactly the elements that sit on a light card and carry
-   no explicit muted color of their own. Muted elements (.showcase-kind,
-   .showcase-detail, .case-kind, .case-timeline) keep --c-muted, which
-   already passes on the light card. The mockup-grid figcaption sits
-   directly on the dark field (not on a card) and takes --c-muted-on-dark. */
-.scaffold-editorial-ledger main section:nth-of-type(odd) .showcase-card h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .showcase-card .showcase-fact,.scaffold-editorial-ledger main section:nth-of-type(odd) .case h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .case .case-result,.scaffold-editorial-ledger main section:nth-of-type(odd) .case .case-quote,.scaffold-editorial-ledger main section:nth-of-type(odd) .case p:not(.case-kind):not(.case-timeline){color:var(--c-text)}
-/* proof-barbershop (13 Des 2026): kelas bug yang sama untuk kartu barber
-   (.card): kartu menyimpan field TERANG di dalam section gelap, tapi
-   override odd-section mengecat h3 + teks kartu menjadi near-white
-   (1,12:1 — bug v12 yang sama). Pulihkan --c-text untuk isi kartu. */
-.scaffold-editorial-ledger main section:nth-of-type(odd) .card h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .card p{color:var(--c-text)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .figures figcaption{color:var(--c-muted-on-dark)}
 /* header — fixed (Fase 16): strip dihapus, header menempel di atas
    halaman; clearance datang dari padding section (gap ≥120px desktop,
    56px mobile), bukan dari header in-flow. */
@@ -445,7 +419,15 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .mini-hours{margin-top:24px;border-top:2px solid var(--c-text);padding-top:16px;font-size:15px}
 .mini-hours .row{display:flex;justify-content:space-between;padding:8px 0}
 .mini-hours .closed{color:var(--c-text);font-weight:800}
-form.booking{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:32px}
+/* Form booking: field SELALU putih (--c-field) di semua tema, jadi teks di
+   dalamnya HARUS gelap sendiri (color:var(--c-on-field)) — jangan mewarisi
+   warna section. Tanpa ini, bila section booking band-nya gelap (layout
+   deal: booking dark), legend/label di dalam form mewarisi putih di atas
+   field putih = kontras 1:1, tidak terlihat (qa-site 5 MAJOR di run
+   spacing-rederive-proof: "1 | Pilih layanan" dst.). Di section terang
+   tidak ada perubahan visual (warna warisan memang sudah gelap). Aturan
+   yang sama sudah dipakai .quote/.case (color:var(--c-on-field)). */
+form.booking{background:var(--c-field);color:var(--c-on-field);border:2px solid var(--c-text);border-radius:4px;padding:32px}
 .field{margin-bottom:24px}
 .field label{display:block;font-weight:800;font-size:15px;margin-bottom:8px}
 .field select,.field input{width:100%;min-height:48px;font:inherit;padding:8px 16px;border:2px solid var(--c-text);border-radius:8px;background:var(--c-field);color:var(--c-text)}
@@ -730,17 +712,59 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
    halaman baru dimuat (sebelum scroll) — overlap 11px di 390px. */
 .ledger .btn{margin-top:32px}
 
-/* Fase 16: gap per-section (kontrak gapPx) — desktop/tablet */
+/* Layout deal: gap section 120/128/160/120/128/160/120/128px dari deal.layout.spacing.sectionGapsPx (referensi, LY-S3), BUKAN gapPx kontrak */
 @media (min-width:641px){
-section#hero{padding:120px 0}
-section#layanan-harga{padding:160px 0}
-section#barber{padding:144px 0}
-section#galeri{padding:144px 0}
-section#cara-booking{padding:160px 0}
-section#faq{padding:128px 0}
-section#jam-lokasi{padding:144px 0}
-section#booking{padding:160px 0}
+section.hero{padding:120px 0}
+section#layanan-harga{padding:128px 0}
+section#barber{padding:160px 0}
+section#galeri{padding:120px 0}
+section#cara-booking{padding:128px 0}
+section#faq{padding:160px 0}
+section#jam-lokasi{padding:120px 0}
+section#booking{padding:128px 0}
 }
+
+/* Layout deal (referensi): grid 6 kolom / gutter 24px / konten 1280px; spacing 8/16/24/48/120/128/160px */
+:root{
+  --layout-max:1280px;
+  --layout-cols:6;
+  --layout-gutter:24px;
+  --layout-sp-1:8px;
+  --layout-sp-2:16px;
+  --layout-sp-3:24px;
+  --layout-sp-4:48px;
+  --layout-sp-5:120px;
+  --layout-sp-6:128px;
+  --layout-sp-7:160px;
+}
+.wrap{max-width:1280px}
+.cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.cards>*{grid-column:span 2}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.cards>*{grid-column:auto}}
+
+/* Layout deal: band gelap eksplisit dari komposisi (bukan nth-of-type scaffold) */
+main section:is(#layanan-harga,#galeri,#faq,#booking){background:var(--c-dark);color:var(--c-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) h2,main section:is(#layanan-harga,#galeri,#faq,#booking) h3{color:var(--c-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .section-head p{color:var(--c-muted-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .ledger-name,main section:is(#layanan-harga,#galeri,#faq,#booking) .ledger-price{color:var(--c-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .ledger-desc{color:var(--c-muted-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .ledger-dots,main section:is(#layanan-harga,#galeri,#faq,#booking) .ledger-row,main section:is(#layanan-harga,#galeri,#faq,#booking) .ledger-item{border-bottom-color:var(--c-muted-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .big-statement{color:var(--c-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .example-note,main section:is(#layanan-harga,#galeri,#faq,#booking) .pstep-num,main section:is(#layanan-harga,#galeri,#faq,#booking) .pstep p,main section:is(#layanan-harga,#galeri,#faq,#booking) .hscroll-gallery figcaption{color:var(--c-muted-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .pstep-num{color:var(--c-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .showcase-card h3,main section:is(#layanan-harga,#galeri,#faq,#booking) .showcase-card .showcase-fact,main section:is(#layanan-harga,#galeri,#faq,#booking) .case h3,main section:is(#layanan-harga,#galeri,#faq,#booking) .case .case-result,main section:is(#layanan-harga,#galeri,#faq,#booking) .case .case-quote,main section:is(#layanan-harga,#galeri,#faq,#booking) .case p:not(.case-kind):not(.case-timeline){color:var(--c-text)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .card h3,main section:is(#layanan-harga,#galeri,#faq,#booking) .card p{color:var(--c-text)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .figures figcaption{color:var(--c-muted-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .faq details p,main section:is(#layanan-harga,#galeri,#faq,#booking) .faq .lede{color:var(--c-muted-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .faq{border-top-color:var(--c-muted-on-dark)}
+main section:is(#layanan-harga,#galeri,#faq,#booking) .faq details{border-bottom-color:var(--c-muted-on-dark)}
+
+/* Layout deal: section jam-lokasi band light — surface gelap .hours dibatalkan */
+section#jam-lokasi.hours{background:var(--c-bg);color:var(--c-text)}
+section#jam-lokasi.hours .timetable .row{border-bottom-color:var(--ink-20)}
+section#jam-lokasi.hours hr.divider{border-top-color:var(--ink-20)}
+section#jam-lokasi.hours .timetable .closed .day{color:var(--c-signal)}
+section#jam-lokasi.hours .timetable .closed .time{color:var(--c-muted)}
 
 /* Fase 16 (M12): hover hanya di perangkat hover-capable */
 @media (hover: hover) and (pointer: fine){

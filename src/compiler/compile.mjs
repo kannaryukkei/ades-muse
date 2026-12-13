@@ -332,6 +332,80 @@ export function scaffoldFor(contract) {
   return s;
 }
 
+// ---------------------------------------------------------------------------
+// Layout deal (hutang Fase 23): directionApplied.deal.layout adalah
+// SATU-SATUNYA sumber layout turunan referensi. Bila ada, compiler WAJIB
+// memakainya (wrap, grid, spacing, band); bila tidak ada (null / deal
+// katalog), perilaku lama persis seperti sebelumnya — tidak ada perubahan
+// output untuk situs katalog/Pilot 1.
+// Fail-closed: layout yang bentuknya tidak lengkap/valid membuat build
+// GAGAL (throw), bukan fallback diam-diam ke perilaku lama. Pemetaan
+// komposisi -> section kontrak BERDASARKAN POSISI (composition[i] adalah
+// sections[i]); id komposisi ('harga', 'lokasi') TIDAK sama dengan id HTML
+// sectionId() ('layanan-harga', 'jam-lokasi') — karena itu pemetaan tidak
+// pernah memakai id komposisi. Urutan komposisi yang tidak cocok dengan
+// urutan kontrak = build gagal: yang disetujui di gate harus sama dengan
+// yang dibangun.
+export function layoutDeal(contract) {
+  const raw = contract?.directionApplied?.deal?.layout ?? null;
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('ades: directionApplied.deal.layout bukan object — layout deal tidak valid (fail-closed)');
+  }
+  const fail = (m) => { throw new Error(`ades: layout deal tidak valid — ${m} (fail-closed)`); };
+  const { composition, grid, spacing } = raw;
+  const sections = composition?.sections;
+  if (!Array.isArray(sections) || sections.length === 0) fail('layout.composition.sections kosong — tidak bisa mengikat komposisi ke build');
+  const contractSections = contract?.sections ?? [];
+  if (sections.length !== contractSections.length) fail(`layout.composition punya ${sections.length} section tapi kontrak punya ${contractSections.length} — layout deal diturunkan untuk section yang berbeda`);
+  sections.forEach((s, i) => {
+    if (s?.order !== i + 1) fail(`layout.composition[${i}].order harus ${i + 1} (urutan komposisi = urutan kontrak)`);
+    if (typeof s?.id !== 'string' || s.id.length === 0) fail(`layout.composition[${i}].id hilang`);
+    if (s?.band !== 'light' && s?.band !== 'dark') fail(`layout.composition[${i}].band harus 'light'|'dark'`);
+  });
+  const int8 = (v, name) => {
+    if (!Number.isInteger(v) || v <= 0 || v % 8 !== 0) fail(`${name} harus bilangan bulat kelipatan 8 > 0 (dapat ${JSON.stringify(v)})`);
+    return v;
+  };
+  if (!Number.isInteger(grid?.contentMaxWidthPx) || grid.contentMaxWidthPx <= 0) fail('layout.grid.contentMaxWidthPx harus bilangan bulat > 0');
+  if (!Number.isInteger(grid?.columns) || grid.columns < 2 || grid.columns > 12) fail('layout.grid.columns harus bilangan bulat 2..12');
+  int8(grid?.gutterPx, 'layout.grid.gutterPx');
+  int8(spacing?.sectionPaddingPx, 'layout.spacing.sectionPaddingPx');
+  const scalePx = spacing?.scalePx;
+  if (!Array.isArray(scalePx) || scalePx.length === 0 || scalePx.some((v) => !Number.isInteger(v) || v <= 0 || v % 8 !== 0)) fail('layout.spacing.scalePx harus array bilangan bulat kelipatan 8 > 0');
+  if (scalePx.some((v, i) => i > 0 && v <= scalePx[i - 1])) fail('layout.spacing.scalePx harus menaik (tangga spacing)');
+  if (scalePx[scalePx.length - 1] !== spacing.sectionPaddingPx) fail('layout.spacing.scalePx elemen terakhir harus = sectionPaddingPx (puncak tangga = padding section)');
+  // LY-S3 (turunkan-ulang spacing, 13 Des 2026): gap per section dari
+  // tangga section-level korpus — SATU nilai per section non-footer,
+  // urutan = urutan kontrak (posisi, seperti komposisi). Puncak tangga
+  // (nilai terbesar) harus = sectionPaddingPx; nilai di bawah puncak
+  // adalah anak tangga yang lebih kecil, bukan pelanggaran.
+  const gaps = spacing?.sectionGapsPx;
+  const nonFooterCount = contractSections.filter((s) => !isFooterSection(s)).length;
+  if (!Array.isArray(gaps) || gaps.length !== nonFooterCount) fail(`layout.spacing.sectionGapsPx harus array ${nonFooterCount} nilai (satu per section non-footer, urutan = urutan kontrak)`);
+  gaps.forEach((g) => int8(g, 'layout.spacing.sectionGapsPx'));
+  if (Math.max(...gaps) !== spacing.sectionPaddingPx) fail('layout.spacing.sectionGapsPx nilai terbesar harus = sectionPaddingPx (puncak tangga = gap terbesar)');
+  return { composition, grid, spacing };
+}
+
+// Section kontrak yang dirender sebagai <section> (footer dirender sebagai
+// <footer>, bukan <section> — tidak ada aturan section untuknya).
+function isFooterSection(s) {
+  return s?.layoutPattern === 'single-column' && /footer/i.test(s?.name ?? '');
+}
+
+// id HTML + band per section kontrak, dari komposisi layout (posisi).
+// Hanya section yang dirender sebagai <section>.
+function layoutSections(contract, layout) {
+  return (contract.sections ?? [])
+    .map((s, i) => ({
+      section: s,
+      id: sectionId(s),
+      band: layout.composition.sections[i]?.band ?? null,
+    }))
+    .filter((x) => x.band !== null && !isFooterSection(x.section));
+}
+
 // ---------------------------------------------------------------- CSS ---
 
 // Fase 16 — per-section gap (R59): contract section.gapPx (px, kelipatan 8,
@@ -345,6 +419,104 @@ function gapCss(contract) {
     .map((s) => `section#${sectionId(s)}{padding:${s.gapPx}px 0}`);
   if (rules.length === 0) return '';
   return `\n/* Fase 16: gap per-section (kontrak gapPx) — desktop/tablet */\n@media (min-width:641px){\n${rules.join('\n')}\n}\n`;
+}
+
+// Binding layout deal (hutang Fase 23): spacing deal menggantikan gapCss.
+// Gap per section = sectionGapsPx deal (tangga LY-S3: 120/128/160px,
+// bervariasi, semua >= 120px) — SATU nilai per section non-footer,
+// urutan = urutan kontrak. gapPx kontrak berasal dari ritme scaffold
+// lama, bukan dari deal yang disetujui di gate — karena itu gapPx yang
+// digantikan dicatat sebagai komentar di CSS (audit) + warning build di
+// compileContract. Footer (gapPx 0) tidak punya aturan section.
+// Hero tidak punya id di HTML (kecuali framing demo-led) — aturannya
+// memakai kelas .hero supaya gap hero selalu mengenai section hero;
+// R59-render mengukur paddingTop hasil render semua section, termasuk
+// hero, jadi hero WAJIB punya aturan gap (bukan aturan dasar 88px).
+// Binding ini TIDAK melonggarkan R59 — R59 tetap yang menilai; bila deal
+// dan gate bertabrakan, judge yang bicara.
+function layoutSpacingCss(contract, layout) {
+  const gaps = layout.spacing.sectionGapsPx;
+  const sections = layoutSections(contract, layout);
+  const rules = sections.map((x, i) => {
+    const sel = x.id === 'hero' ? 'section.hero' : `section#${x.id}`;
+    return `${sel}{padding:${gaps[i]}px 0}`;
+  });
+  if (rules.length === 0) return '';
+  let j = 0;
+  const superseded = [];
+  for (const s of (contract.sections ?? [])) {
+    if (isFooterSection(s)) continue;
+    const gap = gaps[j++];
+    if (Number.isInteger(s?.gapPx) && s.gapPx > 0 && s.gapPx !== gap) superseded.push(`${sectionId(s)}:${s.gapPx}->${gap}`);
+  }
+  return `\n/* Layout deal: gap section ${gaps.join('/')}px dari deal.layout.spacing.sectionGapsPx (referensi, LY-S3), BUKAN gapPx kontrak${superseded.length > 0 ? ` — gapPx digantikan: ${superseded.join(', ')}` : ''} */\n@media (min-width:641px){\n${rules.join('\n')}\n}\n`;
+}
+
+// Binding layout deal (hutang Fase 23): wrap + grid + tangga spacing +
+// band eksplisit. Di-emit SETELAH cssScaffold agar menang atas nilai
+// scaffold pada spesifisitas yang sama. Tanpa layout -> ''.
+// Grid: hanya .cards yang diikat (satu-satunya grid di build Kalimas);
+// .showcase-grid/.refs/.cases belum punya pemetaan deal — dicatat sebagai
+// celah (lihat laporan binding), bukan dikarang.
+// Band: aturan latar + turunan meniru daftar blok nth-of-type scaffold
+// editorial-ledger (ledger, big-statement, pstep, showcase, case, card,
+// figures) + faq (yang tidak ada di blok scaffold). Blok nth-of-type
+// scaffold DI-SKIP bila layout ada (cssScaffold, param ketiga) supaya
+// hanya ada SATU implementasi band — tidak ada duplikasi/konflik.
+// Mobile: padding section tetap 56px dasar (deal tidak menetapkan padding
+// mobile) — dicatat sebagai batasan.
+function layoutCss(contract, layout) {
+  if (!layout) return '';
+  const { grid, spacing } = layout;
+  const darkIds = layoutSections(contract, layout)
+    .filter((x) => x.band === 'dark').map((x) => x.id);
+  const isSel = darkIds.map((id) => `#${id}`).join(',');
+  const scaleVars = spacing.scalePx.map((v, i) => `  --layout-sp-${i + 1}:${v}px;`).join('\n');
+  const bands = darkIds.length === 0 ? '' : `
+/* Layout deal: band gelap eksplisit dari komposisi (bukan nth-of-type scaffold) */
+main section:is(${isSel}){background:var(--c-dark);color:var(--c-on-dark)}
+main section:is(${isSel}) h2,main section:is(${isSel}) h3{color:var(--c-on-dark)}
+main section:is(${isSel}) .section-head p{color:var(--c-muted-on-dark)}
+main section:is(${isSel}) .ledger-name,main section:is(${isSel}) .ledger-price{color:var(--c-on-dark)}
+main section:is(${isSel}) .ledger-desc{color:var(--c-muted-on-dark)}
+main section:is(${isSel}) .ledger-dots,main section:is(${isSel}) .ledger-row,main section:is(${isSel}) .ledger-item{border-bottom-color:var(--c-muted-on-dark)}
+main section:is(${isSel}) .big-statement{color:var(--c-on-dark)}
+main section:is(${isSel}) .example-note,main section:is(${isSel}) .pstep-num,main section:is(${isSel}) .pstep p,main section:is(${isSel}) .hscroll-gallery figcaption{color:var(--c-muted-on-dark)}
+main section:is(${isSel}) .pstep-num{color:var(--c-on-dark)}
+main section:is(${isSel}) .showcase-card h3,main section:is(${isSel}) .showcase-card .showcase-fact,main section:is(${isSel}) .case h3,main section:is(${isSel}) .case .case-result,main section:is(${isSel}) .case .case-quote,main section:is(${isSel}) .case p:not(.case-kind):not(.case-timeline){color:var(--c-text)}
+main section:is(${isSel}) .card h3,main section:is(${isSel}) .card p{color:var(--c-text)}
+main section:is(${isSel}) .figures figcaption{color:var(--c-muted-on-dark)}
+main section:is(${isSel}) .faq details p,main section:is(${isSel}) .faq .lede{color:var(--c-muted-on-dark)}
+main section:is(${isSel}) .faq{border-top-color:var(--c-muted-on-dark)}
+main section:is(${isSel}) .faq details{border-bottom-color:var(--c-muted-on-dark)}
+`;
+  // Hours-light override: section pola timetable/hours yang band-nya light
+  // menurut deal tidak boleh memakai surface gelap renderer-nya (.hours)
+  // beserta border/timetable gelap-nya.
+  const hoursLight = layoutSections(contract, layout)
+    .filter((x) => x.band === 'light' && x.section.layoutPattern === 'timetable')
+    .map((x) => x.id);
+  const hoursCss = hoursLight.length === 0 ? '' : `
+/* Layout deal: section jam-lokasi band light — surface gelap .hours dibatalkan */
+${hoursLight.map((id) => `section#${id}.hours{background:var(--c-bg);color:var(--c-text)}`).join('\n')}
+${hoursLight.map((id) => `section#${id}.hours .timetable .row{border-bottom-color:var(--ink-20)}`).join('\n')}
+${hoursLight.map((id) => `section#${id}.hours hr.divider{border-top-color:var(--ink-20)}`).join('\n')}
+${hoursLight.map((id) => `section#${id}.hours .timetable .closed .day{color:var(--c-signal)}`).join('\n')}
+${hoursLight.map((id) => `section#${id}.hours .timetable .closed .time{color:var(--c-muted)}`).join('\n')}
+`;
+  return `
+/* Layout deal (referensi): grid ${grid.columns} kolom / gutter ${grid.gutterPx}px / konten ${grid.contentMaxWidthPx}px; spacing ${spacing.scalePx.join('/')}px */
+:root{
+  --layout-max:${grid.contentMaxWidthPx}px;
+  --layout-cols:${grid.columns};
+  --layout-gutter:${grid.gutterPx}px;
+${scaleVars}
+}
+.wrap{max-width:${grid.contentMaxWidthPx}px}
+.cards{grid-template-columns:repeat(${grid.columns},minmax(0,1fr));gap:${grid.gutterPx}px}
+.cards>*{grid-column:span 2}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.cards>*{grid-column:auto}}
+${bands}${hoursCss}`;
 }
 
 // Fase 16 (M12): semua :hover di-gate ke perangkat ber-pointer halus —
@@ -525,6 +697,12 @@ function cssFor(contract, options = {}) {
   const wordmarkStroke = typeof wmDecl.stroke === 'string' ? wmDecl.stroke : (hlFill ? `rgba(${hlFill},.9)` : hlHex);
 
   const scaffold = scaffoldFor(contract);
+  // Binding layout deal (hutang Fase 23): layoutDeal memvalidasi deal
+  // (throw bila cacat — fail-closed) dan mengembalikan null untuk deal
+  // katalog / kontrak tanpa layout (jalur legacy, output tidak berubah).
+  // options.layout dipakai bila compileContract sudah menghitungnya
+  // (untuk warning gapPx yang digantikan); bila tidak ada, hitung di sini.
+  const layout = options.layout !== undefined ? options.layout : layoutDeal(contract);
   const framing = contract.hero?.framing;
   // Fase 15C (merge, F01): semua warna/font di luar :root HARUS lewat token.
   // Token turunan di bawah ini menampung setiap literal warna yang dulu
@@ -603,7 +781,7 @@ img{display:block;max-width:100%;height:auto}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100}
 .skip-link:focus{left:8px}
 `
-    + cssScaffold(scaffold, { gutter, theme })
+    + cssScaffold(scaffold, { gutter, theme }, layout)
     + `/* header — fixed (Fase 16): strip dihapus, header menempel di atas
    halaman; clearance datang dari padding section (gap ≥120px desktop,
    56px mobile), bukan dari header in-flow. */
@@ -915,7 +1093,15 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .mini-hours{margin-top:24px;border-top:2px solid var(--c-text);padding-top:16px;font-size:15px}
 .mini-hours .row{display:flex;justify-content:space-between;padding:6px 0}
 .mini-hours .closed{color:var(--c-text);font-weight:800}
-form.booking{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:28px}
+/* Form booking: field SELALU putih (--c-field) di semua tema, jadi teks di
+   dalamnya HARUS gelap sendiri (color:var(--c-on-field)) — jangan mewarisi
+   warna section. Tanpa ini, bila section booking band-nya gelap (layout
+   deal: booking dark), legend/label di dalam form mewarisi putih di atas
+   field putih = kontras 1:1, tidak terlihat (qa-site 5 MAJOR di run
+   spacing-rederive-proof: "1 | Pilih layanan" dst.). Di section terang
+   tidak ada perubahan visual (warna warisan memang sudah gelap). Aturan
+   yang sama sudah dipakai .quote/.case (color:var(--c-on-field)). */
+form.booking{background:var(--c-field);color:var(--c-on-field);border:2px solid var(--c-text);border-radius:4px;padding:28px}
 .field{margin-bottom:20px}
 .field label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
 .field select,.field input{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:2px solid var(--c-text);border-radius:8px;background:var(--c-field);color:var(--c-text)}
@@ -1076,7 +1262,8 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 .hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:${displaySize};font-weight:${displayWeight};line-height:1.36;letter-spacing:.01em;color:var(--wordmark-stroke);-webkit-text-fill-color:var(--wordmark-fill);-webkit-text-stroke:2.5px var(--wordmark-stroke);will-change:transform}
 ` : '')
     + cssFase14()
-    + gapCss(contract)
+    + (layout ? layoutSpacingCss(contract, layout) : gapCss(contract))
+    + layoutCss(contract, layout)
     + hoverGateCss();
   // Fase 16 (U1/X21): grid sweep atas seluruh CSS hasil build.
   return roundSpacingToGrid(css);
@@ -1092,8 +1279,14 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
  * hero (30% photo); narrative is the text-led hero (photo band below).
  * The marquee band is NOT here — it travels with the marquee handoff
  * (cssFor emits it only when handoff.kind is 'marquee').
+ * Binding layout deal (hutang Fase 23): param ketiga `layout` (dari
+ * layoutDeal, null bila deal katalog). Bila ada, blok nth-of-type di bawah
+ * DI-SKIP — band gelap eksplisit datang dari layoutCss (satu implementasi
+ * band, bukan dua yang bisa drift dan berlawanan: nth-of-type menggelapkan
+ * hero/barber/cara-booking/jam-lokasi, deal menggelapkan harga/galeri/faq/
+ * booking). Tanpa layout, blok ini tetap seperti semula.
  */
-function cssScaffold(scaffold, v) {
+function cssScaffold(scaffold, v, layout = null) {
   const wrap = `.wrap{max-width:1120px;margin:0 auto;padding:0 max(${v.gutter}px, env(safe-area-inset-right)) 0 max(${v.gutter}px, env(safe-area-inset-left))}\n`;
   const rhythm = `section{padding:72px 0}\n`;
   const grad90 = `background:linear-gradient(90deg,var(--c-dark) 0%,var(--grad-dark-55) 22%,var(--grad-dark-0) 55%)`;
@@ -1126,7 +1319,7 @@ function cssScaffold(scaffold, v) {
 .scaffold-editorial-ledger .hero h1{font-size:clamp(2.5rem,8vw,3.5rem);max-width:24ch}
 .scaffold-editorial-ledger .hero .wrap{padding-top:0;padding-bottom:32px}
 .scaffold-editorial-ledger .section-head h2{font-size:clamp(1.75rem,4vw,2.5rem)}
-.scaffold-editorial-ledger main section:nth-of-type(odd){background:var(--c-dark);color:var(--c-on-dark)}
+` + (layout ? '' : `.scaffold-editorial-ledger main section:nth-of-type(odd){background:var(--c-dark);color:var(--c-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-name,.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-price,.scaffold-editorial-ledger main section:nth-of-type(odd) h2,.scaffold-editorial-ledger main section:nth-of-type(odd) h3{color:var(--c-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-desc,.scaffold-editorial-ledger main section:nth-of-type(odd) .section-head p{color:var(--c-muted-on-dark)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-dots{border-bottom-color:var(--c-muted-on-dark)}
@@ -1152,7 +1345,7 @@ function cssScaffold(scaffold, v) {
    (1,12:1 — bug v12 yang sama). Pulihkan --c-text untuk isi kartu. */
 .scaffold-editorial-ledger main section:nth-of-type(odd) .card h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .card p{color:var(--c-text)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .figures figcaption{color:var(--c-muted-on-dark)}
-`;
+`);
   }
   if (scaffold === 'narrative') {
     return wrap + rhythm + `
@@ -4278,6 +4471,24 @@ export function compileContract(contract, content = {}, options = {}) {
   // Fase 14 (C-01): scaffoldFor THROWS on a missing/unknown scaffold —
   // there is no silent default and no warning-only fallback.
   const scaffold = scaffoldFor(contract);
+  // Binding layout deal (hutang Fase 23): validasi deal di sini (throw
+  // bila cacat) supaya build gagal SEBELUM ada file yang ditulis; layout
+  // diteruskan ke cssFor via options. gapPx yang digantikan oleh spacing
+  // deal dicatat sebagai warning (bukan error — deal yang menang, dan
+  // apply-direction sudah menulis ulang gapPx di jalur pipeline; warning
+  // ini menangkap kontrak yang dibangun langsung tanpa apply-direction).
+  const layout = layoutDeal(contract);
+  if (layout) {
+    const gaps = layout.spacing.sectionGapsPx;
+    let j = 0;
+    for (const s of (contract.sections ?? [])) {
+      if (isFooterSection(s)) continue;
+      const gap = gaps[j++];
+      if (Number.isInteger(s?.gapPx) && s.gapPx > 0 && s.gapPx !== gap) {
+        warnings.push(`layout deal: section "${s.name}" gapPx ${s.gapPx} digantikan oleh deal.layout.spacing.sectionGapsPx ${gap} (terapkan ulang direction agar kontrak jujur)`);
+      }
+    }
+  }
   // Fase 15C (merge, WDG DARK-02): theme-color meta memakai warna gelap
   // tema agar bilah browser/ponsel selaras dengan chrome halaman.
   const theme = themeFor(contract);
@@ -4473,7 +4684,7 @@ ${fontPreloadLinks(contract)}
 ${externalDepsHead(contract)}
 ${cssVendorLinks(requiredResult)}
 <style>
-${cssFor(contract, options)}
+${cssFor(contract, { ...options, layout })}
 </style>
 </head>
 <body class="scaffold-${scaffold}">

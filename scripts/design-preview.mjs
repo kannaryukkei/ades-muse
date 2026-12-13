@@ -137,6 +137,19 @@ export function buildDesignPreview(direction, outDir, opts = {}) {
       <p class="caption">Lebar konten ${grid.contentMaxWidthPx}px · ${grid.columns} kolom · gutter ${grid.gutterPx}px — kolom di atas adalah kolom nyata (lebar 1fr, jarak ${grid.gutterPx}px), bukan gambar. Pada layar lebih sempit dari ${grid.contentMaxWidthPx}px, grid menyusut proporsional.</p>`
     : `<p class="missing">Grid tidak di-deal (lihat catatan komposisi di atas).</p>`;
 
+  // LY-S3: gap per section dari sectionGapsPx deal (tangga section
+  // level korpus, bervariasi) — dipetakan ke section komposisi
+  // non-footer menurut urutan. Direction lama tanpa sectionGapsPx
+  // menampilkan catatan (bukan karangan); compiler yang fail-closed
+  // di build.
+  const gapEntries = (() => {
+    if (!spacing || !Array.isArray(spacing.sectionGapsPx)) return null;
+    let j = 0;
+    return sections.filter((s) => s.kind !== 'footer')
+      .map((s) => ({ id: s.id, gap: spacing.sectionGapsPx[j++] ?? null }))
+      .filter((e) => Number.isInteger(e.gap));
+  })();
+  const ladderValues = gapEntries ? [...new Set(gapEntries.map((e) => e.gap))].sort((a, b) => a - b) : [];
   const spacingHtml = spacing
     ? `<p class="caption">Tangga spacing (basis ${spacing.basePx}pt): ${spacing.scalePx.map((v) => `${v}px`).join(' · ')}. Tiap jarak di bawah adalah jarak NYATA sebesar nilai itu — ukur dengan penggaris layar bila ragu.</p>
       ${spacing.scalePx.map((v) => `
@@ -145,7 +158,9 @@ export function buildDesignPreview(direction, outDir, opts = {}) {
         <div class="gap-space" style="height:${v}px;" title="${v}px"><span>${v}px</span></div>
         <div class="gap-bar" style="background:${paper};border:1px solid ${steel};"></div>
       </div>`).join('\n')}
-      <p class="caption">Padding section: ${spacing.sectionPaddingPx}px (atas + bawah tiap section). Nilai ${spacing.sectionPaddingPx}px dan ${grid?.gutterPx ?? '?'}px bereviden dari referensi; ${spacing.scalePx.filter((v) => v !== spacing.sectionPaddingPx && v !== grid?.gutterPx).join(', ')}px adalah kelipatan basis ${spacing.basePx}pt pengisi tangga (sintesis ADES — lihat provenance).</p>`
+      ${gapEntries
+        ? `<p class="caption">Gap per section (padding atas + bawah tiap section, bervariasi — bukan satu nilai seragam): ${gapEntries.map((e) => `${e.id} ${e.gap}px`).join(' · ')}. Semua ≥120px dan tidak seragam (R59). Nilai tangga ${ladderValues.join('/')}px bereviden dari referensi (LY-S3); ${spacing.scalePx.filter((v) => !ladderValues.includes(v) && v !== grid?.gutterPx).join(', ')}px adalah kelipatan basis ${spacing.basePx}pt pengisi tangga (sintesis ADES — lihat provenance).</p>`
+        : `<p class="caption">Padding section (puncak tangga): ${spacing.sectionPaddingPx}px. Gap per section tidak di-deal (direction lama tanpa sectionGapsPx — jalankan direction ulang).</p>`}`
     : `<p class="missing">Ritme spacing tidak di-deal (lihat catatan komposisi di atas).</p>`;
 
   const heroHtml = `
@@ -224,7 +239,7 @@ export function buildDesignPreview(direction, outDir, opts = {}) {
 <p>Board ini menunjukkan <strong>tulang</strong> desain yang di-deal — komposisi, grid, ritme, hero, tipe, palet — tanpa konten lengkap dan tanpa semua elemen. Nilai di bawah dibaca dari <code>${esc(slug)}-direction.json</code>; ubah direction, board berubah. Yang belum diputuskan direction dicatat sebagai belum diputuskan, bukan dikarang.</p>
 
 <h2>1 · Komposisi section</h2>
-<p class="caption">Urutan dari brief (kebutuhan), band selang-seling terang/gelap (apple/starbucks). Band digambar dengan padding 16px agar board ringkas — padding section sebenarnya ${spacing ? `${spacing.sectionPaddingPx}px` : '(tidak di-deal)'}, ditunjukkan sebagai jarak nyata di §3.</p>
+<p class="caption">Urutan dari brief (kebutuhan), band selang-seling terang/gelap (apple/starbucks). Band digambar dengan padding 16px agar board ringkas — gap section sebenarnya ${spacing ? (gapEntries ? `bervariasi (${gapEntries.map((e) => e.gap).join('/') }px)` : `${spacing.sectionPaddingPx}px (puncak tangga)`) : '(tidak di-deal)'}, ditunjukkan sebagai jarak nyata di §3.</p>
 ${compositionHtml}
 
 <h2>2 · Grid</h2>
