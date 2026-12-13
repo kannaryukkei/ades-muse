@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dealDirection, mapKind, hashSeed, uniquenessReview } from '../scripts/direction.mjs';
+import { dealDirection, directionMatchesContract, mapKind, hashSeed, uniquenessReview } from '../scripts/direction.mjs';
 import { applyDirection, recomputeContrast } from '../scripts/apply-direction.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -101,4 +101,93 @@ test('applyDirection: palet + hero + momen masuk ke kontrak', () => {
 
 test('applyDirection menolak direction tanpa contractOverrides', () => {
   assert.throws(() => applyDirection(cleanContract, {}), /contractOverrides/);
+});
+
+// Fase 22 (Pekerja C) — reuse gate: directionMatchesContract.
+// Fixture beku dari jebakan nyata: kontrak v15 (system-ui, paper
+// #F5F5F5) vs direction-v13.json (Fraunces/Inter, paper #F6F4EE).
+// Nilai disalin dari file live 13 Des 2026; test ini memakai fixture
+// inline (bukan file live) agar tidak goyah saat kontrak live berubah.
+const V15_TOKENS = [
+  { name: 'ink', hex: '#1F2420' },
+  { name: 'slate', hex: '#2A332D' },
+  { name: 'paper', hex: '#F5F5F5' },
+  { name: 'orange', hex: '#7FB069' },
+  { name: 'steel', hex: '#5A655E' },
+  { name: 'white', hex: '#FFFFFF' },
+];
+const v15Contract = {
+  palette: { tokens: V15_TOKENS },
+  type: { families: ['system-ui'] },
+  hero: { framing: 'editorial-asymmetric' },
+  moments: [{ id: 'scroll-progress' }],
+  directionApplied: {
+    directionSlug: 'pilot-e2e-3',
+    deal: { palette: 'pinned:pilot-e2e-3', typePairing: 'system-ui', hero: 'editorial-asymmetric', moment: 'scroll-progress' },
+  },
+};
+const v13Direction = {
+  version: 1,
+  slug: 'ades-landing-page',
+  kind: 'service',
+  deal: {
+    palette: {
+      id: 'pinned:ades-landing-page',
+      tokens: V15_TOKENS.map((t) => (t.name === 'paper' ? { ...t, hex: '#F6F4EE' } : t)),
+    },
+    typePairing: { id: 'fraunces-inter', display: 'Fraunces', text: 'Inter' },
+    hero: { id: 'editorial-asymmetric' },
+    moment: { id: 'scroll-progress' },
+  },
+  historyTuple: 'registry-proof|editorial-asymmetric|scroll-progress',
+  paletteIdForHistory: 'registry-proof',
+};
+const matchingDirection = {
+  version: 1,
+  slug: 'ades-landing-page',
+  kind: 'service',
+  deal: {
+    palette: { id: 'pinned:ades-landing-page', tokens: V15_TOKENS },
+    typePairing: { id: 'system-ui', display: 'system-ui', text: 'system-ui' },
+    hero: { id: 'editorial-asymmetric' },
+    moment: { id: 'scroll-progress' },
+  },
+  historyTuple: 'pinned:ades-landing-page|editorial-asymmetric|scroll-progress',
+  paletteIdForHistory: 'pinned:ades-landing-page',
+};
+
+test('directionMatchesContract: direction v13 basi DITOLAK untuk kontrak v15 (REGRESI Fase 22)', () => {
+  const { match, mismatches } = directionMatchesContract(v13Direction, v15Contract);
+  assert.equal(match, false);
+  assert.match(mismatches.join('; '), /paper kontrak #F5F5F5 vs direction #F6F4EE/);
+  assert.match(mismatches.join('; '), /type tidak cocok: kontrak system-ui vs direction Fraunces \+ Inter/);
+});
+
+test('directionMatchesContract: direction yang cocok DIIZINKAN — palet dibandingkan dari isi token, bukan id pinned:<slug>', () => {
+  // Id palet fixture ('pinned:ades-landing-page') BERBEDA dengan
+  // directionApplied.palette ('pinned:pilot-e2e-3') — slug berbeda —
+  // tapi tokennya identik, jadi harus cocok. Perbandingan id saja
+  // akan menolak reuse yang sah ini.
+  const { match, mismatches } = directionMatchesContract(matchingDirection, v15Contract);
+  assert.equal(match, true, `harus cocok, dapat: ${mismatches.join('; ')}`);
+  assert.deepEqual(mismatches, []);
+});
+
+test('directionMatchesContract: version berbeda DITOLAK', () => {
+  const { match, mismatches } = directionMatchesContract({ ...matchingDirection, version: 99 }, v15Contract);
+  assert.equal(match, false);
+  assert.match(mismatches.join('; '), /version direction 99/);
+});
+
+test('directionMatchesContract: kontrak tanpa directionApplied DITOLAK', () => {
+  const { match, mismatches } = directionMatchesContract(matchingDirection, { palette: { tokens: V15_TOKENS } });
+  assert.equal(match, false);
+  assert.match(mismatches.join('; '), /tidak membawa directionApplied/);
+});
+
+test('directionMatchesContract: hero yang diedit operator setelah directionApplied DITOLAK', () => {
+  const edited = { ...v15Contract, hero: { framing: 'demo-led' } };
+  const { match, mismatches } = directionMatchesContract(matchingDirection, edited);
+  assert.equal(match, false);
+  assert.match(mismatches.join('; '), /hero\.framing kontrak saat ini demo-led/);
 });
