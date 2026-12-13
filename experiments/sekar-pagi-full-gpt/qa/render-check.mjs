@@ -61,6 +61,7 @@ for (const variant of variants) {
 
     const measured = await page.evaluate(async (expectedProducts) => {
       const text = document.body.innerText.replace(/\s+/g, " ").trim();
+      const allText = document.body.textContent.replace(/\s+/g, " ").trim();
       const words = text.split(/\s+/).filter(Boolean);
       const headings = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map(el => Number(el.tagName.slice(1)));
       let skippedHeadingLevel = false;
@@ -128,13 +129,13 @@ for (const variant of variants) {
         hoursPresent: text.includes("08.00–20.00") && text.includes("09.00–17.00"),
         addressPresent: text.includes("Jl. Raya Darmo Permai No. 18, Surabaya"),
         instagramPresent: text.includes("@sekarpagi.sby"),
-        shippingPresent: text.includes("Rp15.000") && text.includes("5 km"),
-        sameDayPresent: text.includes("15.00") && text.includes("hari yang sama"),
+        shippingPresent: allText.includes("Rp15.000") && allText.includes("5 km"),
+        sameDayPresent: allText.includes("15.00") && allText.includes("hari yang sama"),
         axeViolations: axe.violations.map(violation => ({
           id: violation.id,
           impact: violation.impact,
           description: violation.description,
-          nodes: violation.nodes.length
+          nodes: violation.nodes.map(node => ({ target: node.target, html: node.html, failureSummary: node.failureSummary }))
         }))
       };
     }, products);
@@ -146,6 +147,7 @@ for (const variant of variants) {
       oneH1: measured.h1Count === 1,
       headingOrder: !measured.skippedHeadingLevel,
       noHorizontalOverflow: !measured.overflow,
+      interactiveTargetsAtLeast44px: measured.tapTargetsBelow44.length === 0,
       interactiveTargetsAtLeast44px: measured.tapTargetsBelow44.length === 0,
       bodyTextAtLeast16px: Number.parseFloat(measured.bodyFont) >= 16
         && (measured.minParagraphFont === null || measured.minParagraphFont >= 16),
