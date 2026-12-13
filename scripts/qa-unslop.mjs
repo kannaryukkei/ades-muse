@@ -265,6 +265,21 @@ export function brightElementsInHero(site) {
   return { count: found.length, found };
 }
 
+// Fase 22 (run pilot-e2e-5, checker correction): the rendered size of a
+// clamp() is NOT the concatenation of its digits — the old
+// Number(fontSize.replace(/[^0-9.]/g, '')) read "clamp(28px, 4vw, 40px)"
+// as 28440px and demanded -0.03em tracking for a 40px heading (whose rule
+// is -0.02em), while a rem clamp ("clamp(1.5rem, 6vw, 2.5rem)") parsed as
+// NaN and was silently skipped. Take the largest px-equivalent (rem x16;
+// vw/% ignored — they are the fluid middle, bounded by the min/max) so
+// the check enforces the rule at the size the text actually reaches.
+function trackingSizePx(fontSize) {
+  if (!fontSize) return null;
+  const vals = [...String(fontSize).matchAll(/(\d+(?:\.\d+)?)(px|rem)/g)]
+    .map((m) => Number(m[1]) * (m[2] === 'rem' ? 16 : 1));
+  return vals.length ? Math.max(...vals) : null;
+}
+
 function passU3(site) {
   const items = [];
   const weights = headingWeights(site);
@@ -278,7 +293,7 @@ function passU3(site) {
     : check('U3-weight', 'Heading weight 400–500 (never 700–900)', 'pass', 'semua bobot heading 400–500'));
   const spacing = letterSpacing(site);
   const badSpacing = spacing.filter((s) => {
-    const size = s.fontSize ? Number(s.fontSize.replace(/[^0-9.]/g, '')) : null;
+    const size = trackingSizePx(s.fontSize);
     const val = Number(s.spacing.replace(/em|px/g, ''));
     if (Number.isNaN(val)) return false;
     if (size !== null && size < 16) return val !== 0;
