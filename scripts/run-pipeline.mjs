@@ -71,6 +71,7 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { directionMatchesContract } from './direction.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '..');
@@ -440,44 +441,95 @@ export function runPipeline(opts) {
   const directionScript = join(REPO_ROOT, 'scripts', 'direction.mjs');
   let directionPath = null;
   let direction = null;
-  // Reuse deal yang sudah ada (re-run situs yang sudah di-deal): bila
-  // --contract diberikan dan kontrak itu membawa directionApplied + ada
-  // file direction di direktori kontrak, pakai lagi file itu. Re-deal
-  // DITOLAK oleh direction.mjs bila tuple sudah ada di histori — dan
-  // re-run TIDAK BOLEH me-re-deal situs yang sudah ada (temuan proof run
-  // Pilot 1, Fase 21: pin ke tuple histori gagal setelah 50 percobaan).
-  // Guard: pin yang diberikan operator harus cocok dengan deal yang
-  // dipakai lagi; bila tidak cocok, jatuh ke deal normal di bawah.
+  // Reuse deal yang sudah ada (re-run situs yang sudah di-deal) — Fase 22
+  // (Pekerja C) REUSE GATE. File direction HANYA dipakai ulang bila
+  // COCOK dengan kontrak yang sedang dibangun (directionMatchesContract
+  // di scripts/direction.mjs: keempat sumbu deal — palet [isi token,
+  // bukan id "pinned:<slug>"], type [families], hero, momen — sama
+  // dengan contract.directionApplied + isi kontrak saat ini, dan versi
+  // record sama). Bila kontrak TIDAK membawa directionApplied, reuse
+  // TIDAK PERNAH dicoba — fresh-deal. Bila tidak ada kandidat yang
+  // cocok, JANGAN menimpa kontrak dengan arah basi: fresh-deal di bawah
+  // (bukan eskalasi — file basi adalah keadaan rutin setelah kontrak
+  // direvisi; penolakan dicatat di notes step-4 agar operator melihat
+  // alasannya). Pin operator MENANG atas reuse: pin yang tidak cocok
+  // dengan file kandidat menolak kandidat itu — fresh-deal di bawah
+  // menerapkan pin tersebut.
+  // Jebakan yang ditutup (Fase 22 leg B, terbukti): --contract menunjuk
+  // kontrak live v15 (system-ui, paper #F5F5F5) sementara di direktori
+  // yang sama ada direction-v13.json (Fraunces/Inter, paper #F6F4EE);
+  // kode lama mengurutkan direction-v* lebih dulu dan memakai
+  // candidates[0] bila pin cocok — pin yang tidak diberikan dianggap
+  // cocok — sehingga arah basi menimpa kontrak v15 dan judge gagal
+  // (cream-palette + overused-font).
+  const reuseNotes = [];
   if (opts.contract) {
+    let contractJson = null;
     try {
-      const contractJson = readJson(resolve(opts.contract));
-      if (contractJson?.directionApplied?.deal) {
-        const cDir = dirname(resolve(opts.contract));
-        const candidates = existsSync(cDir)
-          ? readdirSync(cDir).filter((f) => /direction/i.test(f) && f.endsWith('.json') && !/history|catalogs/i.test(f))
-          : [];
-        candidates.sort((a, b) => (b.startsWith('direction-v') ? 1 : 0) - (a.startsWith('direction-v') ? 1 : 0));
-        if (candidates.length > 0) {
-          const reuse = readJson(join(cDir, candidates[0]));
-          const pinOk = (!opts.pinHero || opts.pinHero === reuse.deal?.hero?.id)
-            && (!opts.pinType || opts.pinType === reuse.deal?.typePairing?.id)
-            && (!opts.pinMoment || opts.pinMoment === reuse.deal?.moment?.id)
-            && (!opts.pinPalette || opts.pinPalette === reuse.deal?.palette?.id || opts.pinPalette === reuse.paletteIdForHistory);
-          if (pinOk) {
-            const slug = reuse.slug ?? contractJson.directionApplied?.directionSlug ?? 'site';
-            directionPath = join(directionDir, `${slug}-direction.json`);
-            copyFileSync(join(cDir, candidates[0]), directionPath);
-            direction = reuse;
-          }
+      contractJson = readJson(resolve(opts.contract));
+    } catch {
+      reuseNotes.push('Kontrak --contract tidak bisa dibaca sebagai JSON — reuse tidak dicoba; fresh-deal.');
+    }
+    if (contractJson?.directionApplied?.deal) {
+      const cDir = dirname(resolve(opts.contract));
+      const candidates = existsSync(cDir)
+        ? readdirSync(cDir).filter((f) => /direction/i.test(f) && f.endsWith('.json') && !/history|catalogs/i.test(f))
+        : [];
+      // Utamakan file yang dirujuk contract.directionApplied
+      // (directionSlug), lalu direction-v*, lalu sisanya — TAPI tiap
+      // kandidat tetap harus lolos gate cocok + pin; urutan hanya
+      // menentukan siapa dicoba dulu, bukan siapa dipakai.
+      const refSlug = contractJson.directionApplied?.directionSlug;
+      candidates.sort((a, b) => {
+        const score = (f) => (refSlug && f === `${refSlug}-direction.json` ? 2 : f.startsWith('direction-v') ? 1 : 0);
+        return score(b) - score(a);
+      });
+      const rejections = [];
+      for (const file of candidates) {
+        let reuse;
+        try {
+          reuse = readJson(join(cDir, file));
+        } catch {
+          rejections.push(`${file}: file direction tidak bisa dibaca sebagai JSON`);
+          continue;
         }
+        // Pin operator menang atas reuse: satu pin yang tidak cocok
+        // dengan file ini menolak file ini (bukan reuse lalu pin
+        // diabaikan, bukan reuse ditolak diam-diam).
+        const pinMismatches = [];
+        if (opts.pinHero && opts.pinHero !== reuse.deal?.hero?.id) pinMismatches.push(`pin --pin-hero ${opts.pinHero} != deal hero ${reuse.deal?.hero?.id ?? '?'}`);
+        if (opts.pinType && opts.pinType !== reuse.deal?.typePairing?.id) pinMismatches.push(`pin --pin-type ${opts.pinType} != deal typePairing ${reuse.deal?.typePairing?.id ?? '?'}`);
+        if (opts.pinMoment && opts.pinMoment !== reuse.deal?.moment?.id) pinMismatches.push(`pin --pin-moment ${opts.pinMoment} != deal moment ${reuse.deal?.moment?.id ?? '?'}`);
+        if (opts.pinPalette && opts.pinPalette !== reuse.deal?.palette?.id && opts.pinPalette !== reuse.paletteIdForHistory) pinMismatches.push(`pin --pin-palette ${opts.pinPalette} != deal palette ${reuse.deal?.palette?.id ?? '?'} (paletteIdForHistory ${reuse.paletteIdForHistory ?? '?'})`);
+        if (pinMismatches.length > 0) {
+          rejections.push(`${file}: pin operator menolak reuse — ${pinMismatches.join('; ')}`);
+          continue;
+        }
+        const { match, mismatches } = directionMatchesContract(reuse, contractJson);
+        if (!match) {
+          rejections.push(`${file}: tidak cocok dengan kontrak — ${mismatches.join('; ')}`);
+          continue;
+        }
+        const slug = reuse.slug ?? contractJson.directionApplied?.directionSlug ?? 'site';
+        directionPath = join(directionDir, `${slug}-direction.json`);
+        copyFileSync(join(cDir, file), directionPath);
+        direction = reuse;
+        break;
       }
-    } catch { /* reuse gagal -> jatuh ke deal normal di bawah */ }
+      if (!direction) {
+        reuseNotes.push(rejections.length > 0
+          ? `Reuse DITOLAK — tidak ada file direction yang cocok dengan kontrak (fresh-deal di bawah): ${rejections.join(' | ')}`
+          : 'Reuse DITOLAK — tidak ada file direction di direktori kontrak; fresh-deal di bawah.');
+      }
+    } else if (contractJson) {
+      reuseNotes.push('Kontrak tidak membawa directionApplied.deal — tidak ada arah yang bisa dipakai ulang; fresh-deal.');
+    }
   }
   if (directionPath) {
     stepReport(4, 'direction', 'PASS',
       { brief: briefPath, catalogs: 'data/direction-catalogs.json', seed, pins: { palette: opts.pinPalette ?? null, hero: opts.pinHero ?? null, type: opts.pinType ?? null, moment: opts.pinMoment ?? null }, reuseFrom: directionPath, historyTuple: direction.historyTuple ?? null },
       { direction: directionPath, deal: direction.deal ?? null, kind: direction.kind ?? null, referenceLearnings: direction.referenceLearnings ? { brands: direction.referenceLearnings.selected.map((s) => s.brand), posture: direction.referenceLearnings.posture, conflicts: direction.referenceLearnings.conflicts.map((c) => c.id) } : null },
-      { commands: [`salin file direction yang sudah ada -> ${directionPath}`], rules: ['scripts/direction.mjs: deal pertama berlaku; re-deal tuple yang sudah ada di histori DITOLAK', 'run-pipeline §4: re-run situs yang sudah di-deal memakai lagi file direction-nya — bukan re-deal, bukan karangan'], decisions: [{ decision: `Reuse deal ${direction.historyTuple ?? ''} (sudah di histori; re-deal dilarang)`, source: { repo: 'ades-muse', rule: 'run-pipeline.mjs §4 + data/direction-history.json' } }], notes: ['History TIDAK diubah (tanpa --record): satu run tidak boleh mengotori history deal bersama.'] },
+      { commands: [`salin file direction yang sudah ada -> ${directionPath}`], rules: ['scripts/direction.mjs: deal pertama berlaku; re-deal tuple yang sudah ada di histori DITOLAK', 'run-pipeline §4: re-run situs yang sudah di-deal memakai lagi file direction-nya — bukan re-deal, bukan karangan', 'run-pipeline §4 (Fase 22 Pekerja C): reuse HANYA bila file direction cocok dengan contract.directionApplied + isi kontrak (palet/type/hero/momen + versi, dicek directionMatchesContract) dan pin operator cocok — file basi tidak pernah menimpa kontrak'], decisions: [{ decision: `Reuse deal ${direction.historyTuple ?? ''} (sudah di histori; re-deal dilarang; cocok dengan kontrak + pin)`, source: { repo: 'ades-muse', rule: 'run-pipeline.mjs §4 + data/direction-history.json' } }], notes: ['History TIDAK diubah (tanpa --record): satu run tidak boleh mengotori history deal bersama.'] },
       { startedAt: t4 });
   } else {
     const directionArgs = [directionScript, briefPath, '--out', directionDir, '--seed', String(seed)];
@@ -504,7 +556,7 @@ export function runPipeline(opts) {
     stepReport(4, 'direction', 'PASS',
       { brief: briefPath, catalogs: 'data/direction-catalogs.json', referenceLearningsIndex: 'data/reference-learnings/index.json', seed, pins: { palette: opts.pinPalette ?? null, hero: opts.pinHero ?? null, type: opts.pinType ?? null, moment: opts.pinMoment ?? null } },
       { direction: directionPath, deal: direction.deal ?? null, kind: direction.kind ?? null, referenceLearnings: direction.referenceLearnings ? { brands: direction.referenceLearnings.selected.map((s) => s.brand), posture: direction.referenceLearnings.posture, conflicts: direction.referenceLearnings.conflicts.map((c) => c.id) } : null },
-      { commands: [rDir.command], rules: ['scripts/direction.mjs (taste-skill: deal, never choose by taste; frontend-design: two-pass plan)', 'Brief menang atas deal pada axis yang di-pin brief (D1)', 'Fase 22 (gelas kosong): guardrail + postur arah dari pembelajaran referensi (data/reference-learnings/), BUKAN dari verdict user dan BUKAN dari default Roda Pagi — deal (palet/hero/momen) tidak berubah karena record ini'], decisions: [{ decision: `Deal dipakai: palet ${direction.deal?.palette?.id ?? '?'}, hero ${direction.deal?.hero?.id ?? '?'}, moment ${direction.deal?.moment?.id ?? '?'}`, source: { repo: 'ades-muse', rule: 'scripts/direction.mjs + data/direction-catalogs.json' } }, ...(direction.referenceLearnings?.selected ?? []).map((s) => ({ decision: `Referensi arah: ${s.brand} (${s.source}) — ${s.matchReasons.join('; ')}`, source: { repo: 'VoltAgent/awesome-design-md', rule: s.source } }))], notes: ['History TIDAK diubah (tanpa --record): satu run tidak boleh mengotori history deal bersama.', ...(direction.referenceLearnings ? [`Postur referensi: ${direction.referenceLearnings.posture}`] : ['Pembelajaran referensi TIDAK tersedia (index.json tidak ditemukan) — direction jalan tanpa record referensi.'])] },
+      { commands: [rDir.command], rules: ['scripts/direction.mjs (taste-skill: deal, never choose by taste; frontend-design: two-pass plan)', 'Brief menang atas deal pada axis yang di-pin brief (D1)', 'Fase 22 (gelas kosong): guardrail + postur arah dari pembelajaran referensi (data/reference-learnings/), BUKAN dari verdict user dan BUKAN dari default Roda Pagi — deal (palet/hero/momen) tidak berubah karena record ini'], decisions: [{ decision: `Deal dipakai: palet ${direction.deal?.palette?.id ?? '?'}, hero ${direction.deal?.hero?.id ?? '?'}, moment ${direction.deal?.moment?.id ?? '?'}`, source: { repo: 'ades-muse', rule: 'scripts/direction.mjs + data/direction-catalogs.json' } }, ...(direction.referenceLearnings?.selected ?? []).map((s) => ({ decision: `Referensi arah: ${s.brand} (${s.source}) — ${s.matchReasons.join('; ')}`, source: { repo: 'VoltAgent/awesome-design-md', rule: s.source } }))], notes: ['History TIDAK diubah (tanpa --record): satu run tidak boleh mengotori history deal bersama.', ...reuseNotes, ...(direction.referenceLearnings ? [`Postur referensi: ${direction.referenceLearnings.posture}`] : ['Pembelajaran referensi TIDAK tersedia (index.json tidak ditemukan) — direction jalan tanpa record referensi.'])] },
       { startedAt: t4 });
   }
   if (checkStop('direction')) return finish('STOPPED_AT', 12, 'berhenti di --stop-after direction');
