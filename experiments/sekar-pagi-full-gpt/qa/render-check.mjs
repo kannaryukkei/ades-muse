@@ -191,6 +191,7 @@ for (const variant of variants) {
       photoDialogOpens: interactionChecks.photoDialogOpens !== false,
       photoDialogCloses: interactionChecks.photoDialogCloses !== false,
       faqDeepLinkOpens: interactionChecks.faqDeepLinkOpens !== false,
+      screenshotStartsAtTop: interactionChecks.screenshotStartsAtTop === true,
       visibleCopyAtMost450Words: measured.words <= 450,
       oneH1: measured.h1Count === 1,
       headingOrder: !measured.skippedHeadingLevel,
