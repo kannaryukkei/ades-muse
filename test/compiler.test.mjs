@@ -801,3 +801,61 @@ test('Fase 11 regression: Roda Pagi, Senja, Arunika and Pilot 1 v6 all compile; 
     assert.ok(report.warnings.every((w) => typeof w === 'string'), `${label}: all warnings must be strings`);
   }
 });
+
+// Fase 22: hero framing 'evidence-strip' (data/patterns/hero-evidence-strip.json,
+// Roda Pagi 7/10) — closes the catalog-vs-compiler gap noted in
+// docs/workflow.md §9: the framing was in data/direction-catalogs.json
+// but renderHero threw for it (Fase 14 C-03 allowlist).
+function evidenceStripCompilable(contract) {
+  const c = compilable(contract, RODA_STEPS);
+  c.hero.framing = 'evidence-strip';
+  return c;
+}
+
+test('Fase 22: hero framing evidence-strip renders promise H1 + evidence strip + CTA, no loud time numeral', () => {
+  const { html, report } = compileContract(evidenceStripCompilable(goldenContract), goldenContent);
+  assert.match(html, /hero-framing-evidence-strip/);
+  assert.match(html, /Sepeda kembali/);
+  assert.match(html, /jalan hari ini\./);
+  // The strip: hero.evidence split on '·' into checkable facts, directly
+  // below the sub and above the CTA.
+  assert.match(html, /class="hero-evidence-strip"/);
+  assert.match(html, /6 kursi tunggu/);
+  assert.match(html, /Kopi Rp15\.000/);
+  // The live pill is declared (hero.liveStatus) and keeps the statusPill
+  // id the booking script updates with the computed open/closed state.
+  assert.match(html, /id="statusPill"/);
+  // Primary CTA (+ secondary when declared).
+  assert.match(html, /Booking servis/);
+  assert.match(html, /Lihat layanan &amp; harga|Lihat layanan & harga/);
+  // Pattern warning: the time must support the promise, never be the
+  // biggest element — no hero-time numeral in this framing.
+  assert.doesNotMatch(html, /class="hero-time"/);
+  assert.equal(report.placeholders.length, 0, `unexpected TODO placeholders: ${report.placeholders.join('; ')}`);
+  assert.doesNotMatch(html, /TODO:/);
+});
+
+test('Fase 22: unknown hero framing still throws (Fase 14 C-03 regression)', () => {
+  const c = evidenceStripCompilable(goldenContract);
+  c.hero.framing = 'not-a-framing';
+  assert.throws(() => compileContract(c, goldenContent), /tidak dikenal/);
+  const c2 = compilable(goldenContract, RODA_STEPS);
+  delete c2.hero.framing;
+  assert.throws(() => compileContract(c2, goldenContent), /tidak dideklarasikan/);
+  // And the newly registered framing itself no longer throws.
+  assert.doesNotThrow(() => compileContract(evidenceStripCompilable(goldenContract), goldenContent));
+});
+
+test('Fase 22: evidence-strip without a hero photo renders clean, no TODO placeholder', () => {
+  const c = evidenceStripCompilable(goldenContract);
+  delete c.hero.visualAssetPath;
+  c.imagery = (c.imagery ?? []).filter((im) => im.role !== 'hero');
+  const { html, report } = compileContract(c, goldenContent);
+  assert.match(html, /hero-framing-evidence-strip/);
+  assert.match(html, /Sepeda kembali/);
+  assert.match(html, /class="hero-evidence-strip"/);
+  assert.match(html, /Booking servis/);
+  assert.doesNotMatch(html, /<figure class="hero-photo"/);
+  assert.doesNotMatch(html, /TODO:/);
+  assert.equal(report.placeholders.length, 0, `unexpected TODO placeholders: ${report.placeholders.join('; ')}`);
+});
