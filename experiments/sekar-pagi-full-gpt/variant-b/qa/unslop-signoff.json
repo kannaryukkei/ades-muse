@@ -1,0 +1,19 @@
+{
+  "templateTest": {
+    "done": true,
+    "verdict": "pass",
+    "note": "Uji substitusi: ganti Sekar Pagi menjadi toko sepatu. Foto kios bunga, buket, dan proof-note foto rangkaian menjadi salah konteks; arah Atelier Botani spesifik pada florist."
+  },
+  "direction5Lines": [
+    "Studio bunga yang mengutamakan ketelitian rangkaian.",
+    "Nuansa editorial, tenang, dan seperti catatan atelier.",
+    "Hero kios bunga dengan proof-note foto sebelum berangkat.",
+    "Katalog editorial berupa baris produk dan pembesaran foto.",
+    "Plum, rose-linen, wine, Cormorant Garamond, dan Manrope."
+  ],
+  "process": {
+    "directionsConsidered": 3,
+    "pickedBy": "operator",
+    "note": "Dibuat sebagai challenger editorial terhadap A dan C. Owner belum memilih atau menyetujui arah final."
+  }
+}
