@@ -1,6 +1,6 @@
 # Sekar Pagi — Full-GPT design boost
 
-**Status:** three HTML variants and a scoped verification workflow are committed to the experiment branch. Final render and QA status is determined by the GitHub Actions evidence artifact.
+**Status:** three HTML variants and a scoped verification workflow are committed to the experiment branch. **Render belum terverifikasi** sampai workflow selesai dan screenshot artifact diperiksa secara visual. Final QA status is determined by the GitHub Actions evidence artifact.
 
 ## Champion diagnosis
 
