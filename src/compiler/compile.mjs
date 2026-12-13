@@ -86,6 +86,7 @@ import { fileURLToPath } from 'node:url';
 import { escapeAttr, escapeHtml, sectionId, wordCount } from './util.mjs';
 import { contrastRatio, parseHex, relativeLuminance } from './contrast.mjs';
 import { siteKindOf, sectionWordCap } from './site-kind.mjs';
+import { compileContract as compileContractLegacy } from './compile-legacy.mjs';
 
 // ---------------------------------------------------------------------------
 // Fase 15C (merge): the motion policy is the compiler's source of truth for
@@ -208,7 +209,15 @@ function themeFor(contract) {
   const tokens = contract.palette?.tokens ?? [];
   const roles = contract.colorRoles?.roles ?? {};
   const byRole = (role) => tokens.filter((t) => roles[t.name] === role);
-  const brand = byRole('brand')[0] ?? tokens[0] ?? { name: 'brand', hex: '#1E2A2E' };
+  const brand = byRole('brand')[0];
+  // Fase 24 (C-05): tidak ada fallback warna brand. Bila kontrak tidak
+  // mendeklarasikan token role `brand`, build GAGAL — seluruh tema
+  // (bg gelap, --c-dark, theme-color) dulu dibangun di atas ink Roda
+  // #1E2A2E bila token brand hilang; warna itu tidak boleh kembali
+  // sebagai default diam-diam.
+  if (!brand) {
+    throw new Error('ades: tidak ada token role "brand" di kontrak (colorRoles.roles) — tema butuh token brand yang dideklarasikan; tanpa itu build gagal (Fase 24 C-05, fail-closed).');
+  }
   const bgRole = byRole('background');
   // Fase 14 (C-05): no hardcoded token NAMES anywhere below. The page
   // background is the background-role token (or the brand token when none
@@ -336,8 +345,9 @@ export function scaffoldFor(contract) {
 // Layout deal (hutang Fase 23): directionApplied.deal.layout adalah
 // SATU-SATUNYA sumber layout turunan referensi. Bila ada, compiler WAJIB
 // memakainya (wrap, grid, spacing, band); bila tidak ada (null / deal
-// katalog), perilaku lama persis seperti sebelumnya — tidak ada perubahan
-// output untuk situs katalog/Pilot 1.
+// katalog), STRANGLER Fase 24 mendispatch ke renderer legacy
+// (compile-legacy.mjs = HEAD verbatim) — tidak ada perubahan output
+// untuk situs katalog/Pilot 1.
 // Fail-closed: layout yang bentuknya tidak lengkap/valid membuat build
 // GAGAL (throw), bukan fallback diam-diam ke perilaku lama. Pemetaan
 // komposisi -> section kontrak BERDASARKAN POSISI (composition[i] adalah
@@ -406,20 +416,30 @@ function layoutSections(contract, layout) {
     .filter((x) => x.band !== null && !isFooterSection(x.section));
 }
 
+// Band deal untuk satu section kontrak (posisi = urutan kontrak).
+function bandOfSection(contract, layout, section) {
+  const i = (contract.sections ?? []).indexOf(section);
+  return i < 0 ? null : layout.composition.sections[i]?.band ?? null;
+}
+
+// Gap deal (LY-S3) untuk satu section kontrak — posisi di antara section
+// non-footer, seperti layoutSpacingCss. Dipakai geometri hero (C-09:
+// padding hero = gap section hero dari deal, bukan angka compiler).
+function gapForSection(contract, layout, section) {
+  const entries = layoutSections(contract, layout);
+  const i = entries.findIndex((x) => x.section === section);
+  return i < 0 ? layout.spacing.sectionPaddingPx : layout.spacing.sectionGapsPx[i];
+}
+
 // ---------------------------------------------------------------- CSS ---
 
-// Fase 16 — per-section gap (R59): contract section.gapPx (px, kelipatan 8,
-// >= 120) di-emit sebagai aturan per-section di atas 640px; di bawah itu
-// padding dasar 56px berlaku. Aturan per-section mengalahkan aturan dasar
-// section (spesifisitas) — R59 mengukur paddingTop hasil render per
-// section, bukan aturan dasar.
-function gapCss(contract) {
-  const rules = (contract.sections ?? [])
-    .filter((s) => Number.isInteger(s?.gapPx) && s.gapPx > 0)
-    .map((s) => `section#${sectionId(s)}{padding:${s.gapPx}px 0}`);
-  if (rules.length === 0) return '';
-  return `\n/* Fase 16: gap per-section (kontrak gapPx) — desktop/tablet */\n@media (min-width:641px){\n${rules.join('\n')}\n}\n`;
-}
+// Fase 24 (C-03): gapCss legacy DIHAPUS. Dulu gapPx kontrak (dari ritme
+// scaffold lama, bukan dari deal) menimpa section yang mendeklarasikannya,
+// sementara section tanpa gapPx jatuh ke ritme dasar 72/88px — di bawah
+// lantai R59 (120px). Ritme section sekarang HANYA dari
+// layoutSpacingCss() di bawah (sectionGapsPx deal, tangga LY-S3);
+// tanpa deal tidak ada ritme sama sekali karena layoutDeal() throw
+// (C-14) — bukan 72/88px.
 
 // Binding layout deal (hutang Fase 23): spacing deal menggantikan gapCss.
 // Gap per section = sectionGapsPx deal (tangga LY-S3: 120/128/160px,
@@ -452,21 +472,30 @@ function layoutSpacingCss(contract, layout) {
   return `\n/* Layout deal: gap section ${gaps.join('/')}px dari deal.layout.spacing.sectionGapsPx (referensi, LY-S3), BUKAN gapPx kontrak${superseded.length > 0 ? ` — gapPx digantikan: ${superseded.join(', ')}` : ''} */\n@media (min-width:641px){\n${rules.join('\n')}\n}\n`;
 }
 
-// Binding layout deal (hutang Fase 23): wrap + grid + tangga spacing +
-// band eksplisit. Di-emit SETELAH cssScaffold agar menang atas nilai
-// scaffold pada spesifisitas yang sama. Tanpa layout -> ''.
-// Grid: hanya .cards yang diikat (satu-satunya grid di build Kalimas);
-// .showcase-grid/.refs/.cases belum punya pemetaan deal — dicatat sebagai
-// celah (lihat laporan binding), bukan dikarang.
+// Binding layout deal (hutang Fase 23 — ditegakkan Fase 24): wrap +
+// grid + tangga spacing + band eksplisit. Di-emit SETELAH cssScaffold
+// agar menang atas nilai scaffold pada spesifisitas yang sama. Layout
+// selalu ada di sini (layoutDeal throw bila tidak ada, C-14).
+// Grid (Fase 24 C-15): SEMUA grid diikat ke deal.layout.grid — .cards,
+// .showcase-grid, .refs, .case-studies .cases — dengan konvensi yang
+// sama (anak grid span 2 kolom, seperti .cards). Pemetaan per-grid
+// (tiap grid mungkin butuh kolom berbeda) BELUM ADA di deal — itu celah
+// yang dicatat, bukan dikarang: satu grid deal dipakai semua grid.
 // Band: aturan latar + turunan meniru daftar blok nth-of-type scaffold
-// editorial-ledger (ledger, big-statement, pstep, showcase, case, card,
-// figures) + faq (yang tidak ada di blok scaffold). Blok nth-of-type
-// scaffold DI-SKIP bila layout ada (cssScaffold, param ketiga) supaya
-// hanya ada SATU implementasi band — tidak ada duplikasi/konflik.
-// Mobile: padding section tetap 56px dasar (deal tidak menetapkan padding
-// mobile) — dicatat sebagai batasan.
+// editorial-ledger yang sudah dihapus (ledger, big-statement, pstep,
+// showcase, case, card, figures) + faq. Blok nth-of-type scaffold
+// DIHAPUS Fase 24 (C-02): hanya ada SATU implementasi band, dari deal.
+// Terang/gelap komponen (Fase 24 C-07/C-12): `.steps`, `.hours` dan
+// `.cta-band` tidak lagi membawa latar gelap sendiri — warna turunannya
+// (step-num, steps-rule, baris timetable, divider hours, tagline
+// cta-band, closed-day) punya nilai default sisi TERANG dan override
+// sisi GELAP di blok band ini, jadi terang/gelap HANYA dari komposisi
+// deal. Workaround `hoursLight` DIHAPUS sebagai konsekuensinya.
+// Mobile: deal tidak menetapkan padding section mobile (LY-S3 hanya
+// bukti desktop) — compiler TIDAK meng-emit padding section mobile
+// (kekosongan bukti, Fase 24 C-04); sumbu itu harus diturunkan deal.
 function layoutCss(contract, layout) {
-  if (!layout) return '';
+  if (!layout) throw new Error('ades: layoutCss dipanggil tanpa layout deal — layout wajib ada (Fase 24 C-14, fail-closed).');
   const { grid, spacing } = layout;
   const darkIds = layoutSections(contract, layout)
     .filter((x) => x.band === 'dark').map((x) => x.id);
@@ -489,20 +518,13 @@ main section:is(${isSel}) .figures figcaption{color:var(--c-muted-on-dark)}
 main section:is(${isSel}) .faq details p,main section:is(${isSel}) .faq .lede{color:var(--c-muted-on-dark)}
 main section:is(${isSel}) .faq{border-top-color:var(--c-muted-on-dark)}
 main section:is(${isSel}) .faq details{border-bottom-color:var(--c-muted-on-dark)}
-`;
-  // Hours-light override: section pola timetable/hours yang band-nya light
-  // menurut deal tidak boleh memakai surface gelap renderer-nya (.hours)
-  // beserta border/timetable gelap-nya.
-  const hoursLight = layoutSections(contract, layout)
-    .filter((x) => x.band === 'light' && x.section.layoutPattern === 'timetable')
-    .map((x) => x.id);
-  const hoursCss = hoursLight.length === 0 ? '' : `
-/* Layout deal: section jam-lokasi band light — surface gelap .hours dibatalkan */
-${hoursLight.map((id) => `section#${id}.hours{background:var(--c-bg);color:var(--c-text)}`).join('\n')}
-${hoursLight.map((id) => `section#${id}.hours .timetable .row{border-bottom-color:var(--ink-20)}`).join('\n')}
-${hoursLight.map((id) => `section#${id}.hours hr.divider{border-top-color:var(--ink-20)}`).join('\n')}
-${hoursLight.map((id) => `section#${id}.hours .timetable .closed .day{color:var(--c-signal)}`).join('\n')}
-${hoursLight.map((id) => `section#${id}.hours .timetable .closed .time{color:var(--c-muted)}`).join('\n')}
+main section:is(${isSel}) .step-num,main section:is(${isSel}) .step p{color:var(--c-on-dark)}
+main section:is(${isSel}) .steps-rule{background:var(--c-on-dark)}
+main section:is(${isSel}) .timetable .row{border-bottom-color:var(--paper-25)}
+main section:is(${isSel}) .timetable .closed .day{color:var(--c-signal-on-surface)}
+main section:is(${isSel}) .timetable .closed .time{color:var(--c-on-dark)}
+main section:is(${isSel}) .hours hr.divider{border-top-color:var(--paper-25)}
+main section:is(${isSel}) .cta-band .tagline{color:var(--c-on-dark)}
 `;
   return `
 /* Layout deal (referensi): grid ${grid.columns} kolom / gutter ${grid.gutterPx}px / konten ${grid.contentMaxWidthPx}px; spacing ${spacing.scalePx.join('/')}px */
@@ -515,8 +537,14 @@ ${scaleVars}
 .wrap{max-width:${grid.contentMaxWidthPx}px}
 .cards{grid-template-columns:repeat(${grid.columns},minmax(0,1fr));gap:${grid.gutterPx}px}
 .cards>*{grid-column:span 2}
-@media (max-width:640px){.cards{grid-template-columns:1fr}.cards>*{grid-column:auto}}
-${bands}${hoursCss}`;
+.showcase-grid{grid-template-columns:repeat(${grid.columns},minmax(0,1fr));gap:${grid.gutterPx}px}
+.showcase-grid>*{grid-column:span 2}
+.refs{grid-template-columns:repeat(${grid.columns},minmax(0,1fr));gap:${grid.gutterPx}px}
+.refs>*{grid-column:span 2}
+.case-studies .cases{grid-template-columns:repeat(${grid.columns},minmax(0,1fr));gap:${grid.gutterPx}px}
+.case-studies .cases>*{grid-column:span 2}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.cards>*{grid-column:auto}.showcase-grid{grid-template-columns:1fr}.showcase-grid>*{grid-column:auto}.refs{grid-template-columns:1fr}.refs>*{grid-column:auto}.case-studies .cases{grid-template-columns:1fr}.case-studies .cases>*{grid-column:auto}}
+${bands}`;
 }
 
 // Fase 16 (M12): semua :hover di-gate ke perangkat ber-pointer halus —
@@ -697,12 +725,35 @@ function cssFor(contract, options = {}) {
   const wordmarkStroke = typeof wmDecl.stroke === 'string' ? wmDecl.stroke : (hlFill ? `rgba(${hlFill},.9)` : hlHex);
 
   const scaffold = scaffoldFor(contract);
-  // Binding layout deal (hutang Fase 23): layoutDeal memvalidasi deal
-  // (throw bila cacat — fail-closed) dan mengembalikan null untuk deal
-  // katalog / kontrak tanpa layout (jalur legacy, output tidak berubah).
+  // Binding layout deal (hutang Fase 23 — ditegakkan Fase 24, C-14):
+  // layoutDeal memvalidasi deal dan THROW bila cacat (fail-closed).
+  // cssFor hanya dipanggil dari jalur deal compileContract (dispatch di
+  // atas sudah memastikan layout ada), jadi di sini layout tidak null.
   // options.layout dipakai bila compileContract sudah menghitungnya
   // (untuk warning gapPx yang digantikan); bila tidak ada, hitung di sini.
   const layout = options.layout !== undefined ? options.layout : layoutDeal(contract);
+  // Fase 24 (C-12): chrome (header/footer) mengikuti band deal
+  // per-section (hero/footer) — BUKAN selalu gelap.
+  // color-scheme adalah setelan PAGE-level, jadi mengikuti tema
+  // keseluruhan halaman menurut deal, bukan hanya hero: dark bila ADA
+  // SATU SAJA section band gelap (form/kontrol native muncul di
+  // section gelap — mis. form booking Kalimas di band gelap), light
+  // hanya bila halaman seluruhnya terang. Ini yang ditegakkan gate
+  // WDG DARK-01 (halaman dark-themed wajib color-scheme:dark):
+  // aturan hero-saja (C-12 awal) gagal untuk halaman selang-seling
+  // dengan hero terang — buktinya pipeline de-roda-pagi-proof ronde
+  // 1–3: DARK-01 fail, satu-satunya stage gagal. Aturan ini konservatif
+  // (hanya bisa over-declare dark, tidak pernah under-declare saat ada
+  // permukaan gelap) dan tidak menyentuh gate-nya.
+  const darkBandCount = (layout?.composition?.sections ?? []).filter((s) => s.band === 'dark').length;
+  const pageDark = darkBandCount >= 1;
+  const heroSection = (contract.sections ?? []).find((s) => s.layoutPattern === 'hero') ?? null;
+  const heroDark = heroSection ? bandOfSection(contract, layout, heroSection) === 'dark' : false;
+  const heroGap = heroSection ? gapForSection(contract, layout, heroSection) : layout.spacing.sectionPaddingPx;
+  const footerSection = (contract.sections ?? []).find((s) => isFooterSection(s)) ?? null;
+  const footerDark = footerSection ? bandOfSection(contract, layout, footerSection) === 'dark' : false;
+  const hdrOn = heroDark ? 'var(--c-on-dark)' : 'var(--c-text)';
+  const ftrOn = footerDark ? 'var(--c-on-dark)' : 'var(--c-text)';
   const framing = contract.hero?.framing;
   // Fase 15C (merge, F01): semua warna/font di luar :root HARUS lewat token.
   // Token turunan di bawah ini menampung setiap literal warna yang dulu
@@ -747,11 +798,12 @@ ${rootExtra}
   --c-on-signal:${theme.onSignal};
   --c-wa:${theme.wa};
   --c-on-wa:${theme.onWa};
-  /* Fase 15C (merge, WDG DARK-01): chrome compiler (hero/header/footer/
-     steps/cta-band) selalu memakai var(--c-dark) di semua build, jadi
-     halaman mendeklarasikan color-scheme:dark — scrollbar & kontrol form
-     mengikuti tema gelap, bukan terang. */
-  color-scheme:dark;
+  /* Fase 15C (merge, WDG DARK-01) — DIHAPUS Fase 24 (C-12): chrome
+     tidak lagi selalu gelap. color-scheme mengikuti tema keseluruhan
+     halaman menurut deal (pageDark: ada section band gelap -> dark;
+     halaman seluruhnya terang -> light) — lihat perhitungan pageDark
+     di atas. theme-color tetap mengikuti band hero. */
+  color-scheme:${pageDark ? 'dark' : 'light'};
 }
 ${fontFaceCss(contract)}${fontFallbackCss(contract)}*{box-sizing:border-box}
 html{scroll-behavior:${selective && !lenisOn ? 'smooth' : 'auto'};scroll-padding-top:76px}
@@ -781,16 +833,18 @@ img{display:block;max-width:100%;height:auto}
 .skip-link{position:absolute;left:-9999px;top:0;background:var(--c-dark);color:var(--c-on-dark);font-weight:800;padding:12px 16px;z-index:100}
 .skip-link:focus{left:8px}
 `
-    + cssScaffold(scaffold, { gutter, theme }, layout)
+    + cssScaffold(scaffold, { gutter, theme })
     + `/* header — fixed (Fase 16): strip dihapus, header menempel di atas
-   halaman; clearance datang dari padding section (gap ≥120px desktop,
-   56px mobile), bukan dari header in-flow. */
-header.site{background:var(--c-dark);color:var(--c-on-dark);position:fixed;top:0;left:0;right:0;z-index:20}
+   halaman; clearance datang dari padding section (gap ≥120px desktop),
+   bukan dari header in-flow.
+   Fase 24 (C-12): header mengikuti band hero yang di-deal (LY-C1) —
+   hero gelap -> chrome gelap, hero terang -> chrome terang. */
+header.site{background:${heroDark ? 'var(--c-dark)' : 'var(--c-bg)'};color:${hdrOn};position:fixed;top:0;left:0;right:0;z-index:20}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px;min-height:56px}
 .brand{font-weight:900;font-size:20px;letter-spacing:${labelLsCss}em;text-decoration:none;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
-.brand b{color:var(--c-on-dark)}
+.brand b{color:${hdrOn}}
 nav.main{margin-left:auto;display:flex;gap:4px}
-nav.main a{color:var(--c-on-dark);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center;transition:opacity .15s ease}
+nav.main a{color:${hdrOn};text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center;transition:opacity .15s ease}
 header.site .cta{flex-shrink:0}
 /* In-page button (ink pill, NOT signal orange — the signal budget is spent
    on the six structural placements, so section CTAs use ink). Shared by the
@@ -815,16 +869,13 @@ header.site .cta{flex-shrink:0}
 .hero h1 .hl{color:var(--c-signal-on-dark)}
 .hero h1 .lead{color:${tokenVar(contract, contract.hero?.highlightColor)}}
 .hero h1 br{display:none}
-/* Annotated hero photo (Pangkas Senja): expert dots + labels over the
+/* Annotated hero photo: expert dots + labels over the
    photo, toggled by the round eye button; off until the visitor opens it. */
 .eye-toggle{position:absolute;top:16px;left:16px;z-index:3;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-signal);border:1px solid var(--c-signal);color:var(--c-on-signal);cursor:pointer;box-shadow:0 4px 16px var(--ink-35)}
 .eye-toggle[aria-pressed="true"]{background:var(--c-dark);color:var(--c-signal);border-color:var(--c-signal)}
 .hero-anno{position:absolute;inset:0;z-index:2;pointer-events:none}
 .anno-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c-signal);border:2px solid var(--c-on-dark);box-shadow:0 0 0 4px var(--ink-25)}
 .anno-label{position:absolute;transform:translate(14px,-50%);font-size:12px;font-weight:800;letter-spacing:0;color:var(--c-on-dark);text-shadow:0 1px 6px var(--ink-60);white-space:nowrap}
-.hero-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-top:12px}
-.hero-time .big{font-size:clamp(24px,4.5vw,30px);font-weight:700;letter-spacing:-.03em;color:var(--c-on-dark);line-height:.9}
-.hero-time .unit{font-size:clamp(18px,2.6vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;color:var(--c-on-dark)}
 .hero-sub{max-width:56ch;color:var(--c-on-dark);font-size:17px;margin-top:12px}
 .hero-facts{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--c-on-dark);font-size:15px;align-items:center}
 .hero-facts b{color:var(--c-on-dark)}
@@ -857,18 +908,21 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .svc-note{font-size:13px;color:var(--c-muted);margin-top:4px}
 .svc-note b{color:var(--c-text)}
 
-/* steps — photo-led */
-.steps{background:var(--c-dark);color:var(--c-on-dark)}
+/* steps — photo-led.
+   Fase 24 (C-07): section steps TIDAK lagi membawa latar gelap sendiri —
+   terang/gelap HANYA dari komposisi deal (layoutCss). Nilai default di
+   bawah adalah sisi TERANG (teks --c-text); sisi GELAP di-override blok
+   band layoutCss. */
 .steps-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:stretch}
 .steps-photo{margin:0;border-radius:4px;overflow:hidden}
 .steps-photo img{width:100%;height:100%;object-fit:cover;min-height:320px}
 .steps-photo figcaption{background:var(--c-surface);color:var(--c-on-dark);font-size:13px;padding:10px 14px}
 .step{padding:22px 0;border-bottom:2px solid var(--c-surface)}
 .step:first-child{padding-top:0}
-.step-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--c-on-dark);line-height:1}
+.step-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--c-text);line-height:1}
 .step h3{font-size:20px;font-weight:800;margin:8px 0 4px;text-transform:none}
-.step p{color:var(--c-on-dark);font-size:16px;max-width:52ch}
-.steps-rule{height:4px;background:var(--c-on-dark);border:0;margin:0}
+.step p{color:var(--c-text);font-size:16px;max-width:52ch}
+.steps-rule{height:4px;background:var(--c-text);border:0;margin:0}
 
 /* process — photo-less numbered steps (Fase 6B) */
 .process{background:var(--c-bg)}
@@ -878,7 +932,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .pstep-num{font-size:clamp(34px,4vw,48px);font-weight:900;color:var(--c-text);line-height:1;font-variant-numeric:tabular-nums}
 .pstep h3{font-size:20px;font-weight:800;margin:8px 0 4px}
 .pstep p{color:var(--c-muted);font-size:16px;max-width:52ch}
-/* sticky scrollytelling process (Arunika): big number + rail pinned left,
+/* sticky scrollytelling process: big number + rail pinned left,
    steps scroll past on the right; static single column under 861px. */
 .process-sticky{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:start}
 .process-pin{position:sticky;top:88px}
@@ -892,13 +946,14 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .process-steps .pstep:first-child{padding-top:0}
 
 /* card grids (Fase 6B): service cards, barber cards, rule cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.cards{display:grid} /* kolom + gap diikat deal di layoutCss (Fase 24 C-15) */
 /* Fase 18 (hallmark Floor 5, F17): grid items must be shrinkable —
    min-width:0 on the items is the guard that lets long content shrink
-   instead of blowing the track out. The literal minmax(0,1fr) track
-   form is NOT used: with min 0, auto-fit fits one track per item and
-   3 cards squeeze into 3 narrow columns at 390px. Track minima
-   (240/280px) still govern column count, so layout is unchanged. */
+   instead of blowing the track out.
+   Fase 24 (C-15): kolom TIDAK LAGI auto-fit + track minimum legacy —
+   jumlah kolom + gutter datang dari deal.layout.grid (repeat(N,
+   minmax(0,1fr)), anak span 2, mobile 1fr). Komentar lama soal track
+   minima yang mengatur jumlah kolom sudah tidak berlaku. */
 .cards>*,.case-studies .cases>*,.refs>*,.showcase-grid>*,.figures>*{min-width:0}
 .card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
 .card.featured{border-color:var(--c-signal);box-shadow:0 0 0 2px var(--c-signal)}
@@ -988,7 +1043,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .example-note{margin-top:12px;font-size:16px;color:var(--c-muted)}
 
 /* case studies (Fase 13) */
-.case-studies .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.case-studies .cases{display:grid} /* kolom + gap diikat deal di layoutCss (Fase 24 C-15) */
 .case{background:var(--c-field);border:2px solid var(--c-text);border-radius:4px;padding:24px}
 .case h3{font-size:19px;font-weight:800}
 .case-kind{font-size:13px;letter-spacing:0;color:var(--c-muted);margin-top:6px}
@@ -997,14 +1052,17 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .case .case-timeline{font-size:16px;color:var(--c-muted)}
 .case .case-quote{margin:10px 0 0;font-size:18px;font-style:italic;line-height:1.45}
 
-/* cta band (Fase 6B) */
-.cta-band{background:var(--c-dark);color:var(--c-on-dark);text-align:center}
+/* cta band (Fase 6B) — Fase 24 (C-12): band TIDAK lagi selalu gelap;
+   latar + warna teks HANYA dari komposisi deal (layoutCss). Tagline
+   mewarisi warna section (terang -> --c-text, gelap -> --c-on-dark
+   via override band). */
+.cta-band{text-align:center}
 .cta-band .section-head{margin-left:auto;margin-right:auto;text-align:center}
-.cta-band .tagline{margin-top:16px;color:var(--c-on-dark);font-size:16px}
+.cta-band .tagline{margin-top:16px;font-size:16px}
 .cta-band .cta-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
 /* reference grid (Fase 6B): the "Dibangun Dengan" wall */
-.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.refs{display:grid} /* kolom + gap diikat deal di layoutCss (Fase 24 C-15) */
 .ref-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:20px}
 .ref-card h3{font-size:17px;font-weight:800}
 .ref-card .ref-component{font-size:16px;color:var(--c-muted);margin-top:6px}
@@ -1014,7 +1072,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .ref-card .ref-icon svg{display:block}
 
 /* showcase (Fase 17): the proof room — live sites, no images */
-.showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.showcase-grid{display:grid} /* kolom + gap diikat deal di layoutCss (Fase 24 C-15) */
 .showcase-card{background:var(--c-field);border:2px solid var(--c-text);border-radius:16px;padding:24px}
 .showcase-card.featured{grid-column:1/-1;padding:32px}
 .showcase-card h3{font-size:20px;font-weight:800}
@@ -1059,24 +1117,28 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
    label wrap to two lines instead of widening the page. */
 .faq-cta .btn{white-space:normal;text-align:center;line-height:1.35}
 
-/* hours */
-.hours{background:var(--c-surface);color:var(--c-on-dark);padding:56px 0}
+/* hours — Fase 24 (C-07): section jam-lokasi TIDAK lagi membawa latar
+   gelap bawaan (.hours) — terang/gelap HANYA dari komposisi deal
+   (layoutCss). Nilai default di bawah adalah sisi TERANG (border
+   --ink-20, closed-day --c-signal, closed-time --c-muted); sisi GELAP
+   di-override blok band layoutCss. Padding section mobile 56px DIHAPUS
+   (Fase 24 C-04, kekosongan bukti). */
 .hours-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
 .timetable{width:100%}
-.timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid var(--paper-25)}
+.timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid var(--ink-20)}
 .timetable .day{font-weight:800;text-transform:uppercase}
 .timetable .time{margin-left:auto;font-size:clamp(20px,3vw,28px);font-weight:900;font-variant-numeric:tabular-nums}
-.timetable .closed .day{color:var(--c-signal-on-surface)}
-.timetable .closed .time{color:var(--c-on-dark);text-decoration:line-through}
+.timetable .closed .day{color:var(--c-signal)}
+.timetable .closed .time{color:var(--c-muted);text-decoration:line-through}
 .address{font-size:18px}
 .address a{display:inline-block;min-height:24px}
 .address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.3;margin:8px 0 12px}
 .maps-link,.contact-block{margin-top:16px;font-size:16px}
 .maps-link a,.contact-block a{display:inline-block;min-height:24px}
 .contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:0}
-/* Hairline paper rule closing the dark hours band (same 2px / 25% paper
-   weight as the timetable row separators). */
-.hours hr.divider{border:0;border-top:2px solid var(--paper-25);margin:36px 0 0;height:0}
+/* Hairline rule closing the hours band — sisi TERANG default; sisi
+   gelap di-override blok band layoutCss (Fase 24 C-07). */
+.hours hr.divider{border:0;border-top:2px solid var(--ink-20);margin:36px 0 0;height:0}
 .hours .btn{margin-top:24px}
 
 /* form */
@@ -1162,15 +1224,18 @@ button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .summary-dark .sum-note{color:var(--c-muted-on-dark)}
 
 /* footer */
-footer{background:var(--c-dark);color:var(--c-on-dark);padding:56px 0 32px}
+/* Fase 24 (C-12): footer mengikuti band footer yang di-deal (LY-C1) —
+   footer gelap -> chrome gelap, footer terang ("parchment footer") ->
+   chrome terang. */
+footer{background:${footerDark ? 'var(--c-dark)' : 'var(--c-bg)'};color:${ftrOn};padding:56px 0 32px}
 footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
-footer h3{font-size:16px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-on-dark);margin-bottom:12px}
-footer p,footer li{font-size:16px;color:var(--c-on-dark)}
+footer h3{font-size:16px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:${ftrOn};margin-bottom:12px}
+footer p,footer li{font-size:16px;color:${ftrOn}}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin-bottom:6px}
-footer .credits{margin-top:40px;padding-top:20px;border-top:1px solid var(--c-surface);font-size:13px;color:var(--c-on-dark)}
+footer .credits{margin-top:40px;padding-top:20px;border-top:1px solid var(--c-surface);font-size:13px;color:${ftrOn}}
 footer .credits .built-with{margin-top:12px}
-footer .credits a{color:var(--c-on-dark);text-decoration:underline}
+footer .credits a{color:${ftrOn};text-decoration:underline}
 
 /* responsive */
 @media (max-width:860px){
@@ -1187,7 +1252,10 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   header.site .wrap{gap:12px}
   header.site .cta{padding:12px 14px;font-size:13px}
   .brand{font-size:18px}
-  section{padding:56px 0}
+  /* Fase 24 (C-04): padding section mobile 56px DIHAPUS — tidak ada
+     nilai padding section mobile yang bereviden (LY-S3 hanya bukti
+     desktop); compiler tidak menetapkan angka baru. Sumbu padding
+     mobile adalah kekosongan deal yang harus diturunkan. */
   /* Fase 6C: the generic section padding (56px top) is dead space above the
      mobile photo band — the photo must sit directly under the header, or the
      hero CTA falls below the 844px fold (Pilot 1 v1: CTA top 894px). */
@@ -1211,10 +1279,13 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
      tidak punya aturan clearance di atas — di <=640px .hero{padding-top:0}
      membuat kicker + H1 mulai di y=0, di bawah header fixed. Header di
      <=~500px membungkus jadi 2 baris (112px: wordmark 44 + gap 12 + CTA 52)
-     karena label CTA "Booking via WhatsApp" panjang — 56px tidak cukup,
-     120px membersihkan 112px + celah 8px. Hero tetap 100svh (T01): konten
-     + padding di 390x844 ≈ 535px < 844px. */
-  .hero-framing-full-bleed-photo{padding-top:120px}
+     karena label CTA "Booking via WhatsApp" panjang — 56px tidak cukup.
+     Fase 24 (C-09): clearance mobile BUKAN lagi angka tetap compiler
+     120px — melainkan gap section hero dari deal (LY-S3); untuk Kalimas
+     nilainya tetap 120px, tapi kini diturunkan dari deal, bukan dari
+     lebar label CTA. Hero tetap 100svh (T01): konten + padding di
+     390x844 ≈ 535px < 844px. */
+  .hero-framing-full-bleed-photo{padding-top:${heroGap}px}
   /* Foto 148px di <=640px — lihat override SETELAH blok media 860px di
      bawah (aturan 204px di sana lebih akhir di stylesheet, jadi override
      harus sesudahnya untuk menang cascade). */
@@ -1227,7 +1298,6 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
   .hero-photo::after{background:linear-gradient(180deg,var(--grad-dark-0) 60%,var(--c-dark) 100%)}
   .hero .wrap{padding-top:20px;padding-bottom:20px}
   .hero h1{margin-top:8px}
-  .hero-time{margin-top:8px}
   .hero-sub{margin-top:6px}
   .hero-facts{margin-top:8px;font-size:16px;gap:8px 16px}
   .hero-cta{margin-top:16px;gap:10px}
@@ -1261,8 +1331,8 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
    wordmark; the text H1 is visually hidden. Size from type.scale.display. */
 .hero-wordmark{width:100vw;margin:12px 0 0 calc(-50vw + 50%);text-align:center;font-size:${displaySize};font-weight:${displayWeight};line-height:1.36;letter-spacing:.01em;color:var(--wordmark-stroke);-webkit-text-fill-color:var(--wordmark-fill);-webkit-text-stroke:2.5px var(--wordmark-stroke);will-change:transform}
 ` : '')
-    + cssFase14()
-    + (layout ? layoutSpacingCss(contract, layout) : gapCss(contract))
+    + cssFase14(heroGap)
+    + layoutSpacingCss(contract, layout)
     + layoutCss(contract, layout)
     + hoverGateCss();
   // Fase 16 (U1/X21): grid sweep atas seluruh CSS hasil build.
@@ -1273,28 +1343,30 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
 
 /**
  * Fase 14 (C-02): stylesheet per scaffold. Each scaffold declares its own
- * container width, section rhythm and hero geometry; the base carries none
- * of it. Monument keeps the historic values (wrap 1120px, section 72px,
- * hero photo 42% right with the dark gradient); proof-first is the compact
- * hero (30% photo); narrative is the text-led hero (photo band below).
+ * container width and hero geometry; the base carries none of it.
+ * Monument keeps the historic values (wrap 1120px, hero photo 42% right
+ * with the dark gradient); proof-first is the compact hero (30% photo);
+ * narrative is the text-led hero (photo band below).
  * The marquee band is NOT here — it travels with the marquee handoff
  * (cssFor emits it only when handoff.kind is 'marquee').
- * Binding layout deal (hutang Fase 23): param ketiga `layout` (dari
- * layoutDeal, null bila deal katalog). Bila ada, blok nth-of-type di bawah
- * DI-SKIP — band gelap eksplisit datang dari layoutCss (satu implementasi
- * band, bukan dua yang bisa drift dan berlawanan: nth-of-type menggelapkan
- * hero/barber/cara-booking/jam-lokasi, deal menggelapkan harga/galeri/faq/
- * booking). Tanpa layout, blok ini tetap seperti semula.
+ * Fase 24 (C-02/C-03): ritme dasar section 72px/88px DIHAPUS — ritme
+ * section HANYA dari layoutSpacingCss (sectionGapsPx deal, tangga LY-S3);
+ * blok band gelap `nth-of-type(odd)` DIHAPUS — band HANYA dari layoutCss
+ * (deal.layout.composition, LY-C1). Tanpa layout deal tidak ada build
+ * sama sekali (layoutDeal throw, C-14), jadi tidak ada lagi jalur yang
+ * memakai nilai-nilai ini sebagai fallback.
+ * (C-01 — geometri scaffold monument wrap 1120px / foto hero 42% —
+ * bukan item Fase 2 area compiler ini; wrap selalu di-override layoutCss
+ * bila layout ada, dan hero 42% adalah geometri scaffold monument.)
  */
-function cssScaffold(scaffold, v, layout = null) {
+function cssScaffold(scaffold, v) {
   const wrap = `.wrap{max-width:1120px;margin:0 auto;padding:0 max(${v.gutter}px, env(safe-area-inset-right)) 0 max(${v.gutter}px, env(safe-area-inset-left))}\n`;
-  const rhythm = `section{padding:72px 0}\n`;
   const grad90 = `background:linear-gradient(90deg,var(--c-dark) 0%,var(--grad-dark-55) 22%,var(--grad-dark-0) 55%)`;
   const grad180 = `background:linear-gradient(180deg,var(--grad-dark-0) 55%,var(--c-dark) 100%)`;
   const cap = `.hero-photo figcaption{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;max-width:calc(100% - 24px);text-align:right}`;
   const badge = `.hero-badge{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--c-dark);color:var(--c-on-dark);font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;max-width:calc(100% - 24px)}`;
   if (scaffold === 'proof-first') {
-    return wrap + rhythm + `
+    return wrap + `
 .scaffold-proof-first .hero-photo{position:absolute;top:0;right:0;bottom:0;width:30%;margin:0;overflow:hidden}
 .scaffold-proof-first .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .scaffold-proof-first .hero-photo::after{content:"";position:absolute;inset:0;${grad90}}
@@ -1308,47 +1380,20 @@ function cssScaffold(scaffold, v, layout = null) {
   }
   if (scaffold === 'editorial-ledger') {
     // Fase 14 (v9): full-bleed alternating fields, ledger sections, varied
-    // heads. The wrap is fluid/wide (1240px), not the uniform 1120px;
-    // the dark/paper alternation lives in THIS branch (P7b, scoped
-    // .scaffold-editorial-ledger) — never in shared cssFase14 (R4: global
-    // nth-of-type broke Senja/Arunika contrast). The hero has no photo
-    // rules — demo-led uses an iframe frame.
-    return `.wrap{max-width:1240px;margin:0 auto;padding:0 max(${v.gutter}px, env(safe-area-inset-right)) 0 max(${v.gutter}px, env(safe-area-inset-left))}\n` +
-      `section{padding:88px 0}\n` + `
+    // heads. The wrap is fluid/wide (1240px), not the uniform 1120px.
+    // Fase 24 (C-02): the dark/paper alternation NO LONGER lives here —
+    // the nth-of-type block is DELETED; band comes only from layoutCss
+    // (deal.layout.composition). The hero has no photo rules — demo-led
+    // uses an iframe frame.
+    return `.wrap{max-width:1240px;margin:0 auto;padding:0 max(${v.gutter}px, env(safe-area-inset-right)) 0 max(${v.gutter}px, env(safe-area-inset-left))}\n` + `
 .scaffold-editorial-ledger .hero{background:var(--c-dark);color:var(--c-on-dark)}
 .scaffold-editorial-ledger .hero h1{font-size:clamp(2.5rem,8vw,3.5rem);max-width:24ch}
 .scaffold-editorial-ledger .hero .wrap{padding-top:0;padding-bottom:32px}
 .scaffold-editorial-ledger .section-head h2{font-size:clamp(1.75rem,4vw,2.5rem)}
-` + (layout ? '' : `.scaffold-editorial-ledger main section:nth-of-type(odd){background:var(--c-dark);color:var(--c-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-name,.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-price,.scaffold-editorial-ledger main section:nth-of-type(odd) h2,.scaffold-editorial-ledger main section:nth-of-type(odd) h3{color:var(--c-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-desc,.scaffold-editorial-ledger main section:nth-of-type(odd) .section-head p{color:var(--c-muted-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-dots{border-bottom-color:var(--c-muted-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-row{border-bottom-color:var(--c-muted-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .ledger-item{border-bottom-color:var(--c-muted-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .big-statement{color:var(--c-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .example-note,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num,.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep p,.scaffold-editorial-ledger main section:nth-of-type(odd) .hscroll-gallery figcaption{color:var(--c-muted-on-dark)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .pstep-num{color:var(--c-on-dark)}
-/* Fase 17 — card interiors on a dark field (phase-shift fix): a card
-   keeps a LIGHT field inside a dark section, so its text must stay
-   dark. The odd-section override above paints every h3 near-white and
-   the section color inherits near-white into cards; measured 1.12:1
-   (invisible) in the first v12 qa-site run. These rules restore
-   --c-text for exactly the elements that sit on a light card and carry
-   no explicit muted color of their own. Muted elements (.showcase-kind,
-   .showcase-detail, .case-kind, .case-timeline) keep --c-muted, which
-   already passes on the light card. The mockup-grid figcaption sits
-   directly on the dark field (not on a card) and takes --c-muted-on-dark. */
-.scaffold-editorial-ledger main section:nth-of-type(odd) .showcase-card h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .showcase-card .showcase-fact,.scaffold-editorial-ledger main section:nth-of-type(odd) .case h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .case .case-result,.scaffold-editorial-ledger main section:nth-of-type(odd) .case .case-quote,.scaffold-editorial-ledger main section:nth-of-type(odd) .case p:not(.case-kind):not(.case-timeline){color:var(--c-text)}
-/* proof-barbershop (13 Des 2026): kelas bug yang sama untuk kartu barber
-   (.card): kartu menyimpan field TERANG di dalam section gelap, tapi
-   override odd-section mengecat h3 + teks kartu menjadi near-white
-   (1,12:1 — bug v12 yang sama). Pulihkan --c-text untuk isi kartu. */
-.scaffold-editorial-ledger main section:nth-of-type(odd) .card h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .card p{color:var(--c-text)}
-.scaffold-editorial-ledger main section:nth-of-type(odd) .figures figcaption{color:var(--c-muted-on-dark)}
-`);
+`;
   }
   if (scaffold === 'narrative') {
-    return wrap + rhythm + `
+    return wrap + `
 .scaffold-narrative .hero{display:flex;flex-direction:column}
 .scaffold-narrative .hero .wrap{order:1;position:relative;z-index:2;padding-top:40px;padding-bottom:32px}
 .scaffold-narrative .hero h1{max-width:24ch}
@@ -1361,7 +1406,7 @@ function cssScaffold(scaffold, v, layout = null) {
 `;
   }
   // monument
-  return wrap + rhythm + `
+  return wrap + `
 .hero-photo{position:absolute;top:0;right:0;bottom:0;width:42%;margin:0;overflow:hidden}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-dark) 0%,var(--grad-dark-55) 22%,var(--grad-dark-0) 55%)}
@@ -1381,17 +1426,45 @@ function cssScaffold(scaffold, v, layout = null) {
  * fails the build in renderForm, and this script emits only the status
  * pill when there is no form to drive. */
 function bookingScript(content, contract) {
-  const hours = content.hours ?? {};
-  const closedDayIndex = Number.isInteger(hours.closedDayIndex) ? hours.closedDayIndex : 0;
+  // Fase 24 (C-06): jam buka WAJIB dideklarasikan di content pack
+  // (content.hours: openHour + closeHour + closedDayIndex) — tidak ada
+  // lagi default tutup Minggu / 08.00–17.00 / "buka Senin 08.00" dari
+  // Roda. Bila jam tidak dideklarasikan, build GAGAL (fail-closed).
+  // Pengecualian: pillText literal membebaskan pill dari jam, dan jam
+  // juga tidak dibutuhkan bila halaman tidak punya section form
+  // (validasi tanggal butuh closedDayIndex). Timezone tetap default
+  // 'Asia/Jakarta' bila tidak dideklarasikan — itu locale deployment,
+  // bukan nilai Roda (semua content pack mendeklarasikannya).
+  const hours = content.hours ?? null;
+  const pillText = typeof hours?.pillText === 'string' && hours.pillText.length > 0 ? hours.pillText : null;
+  const hasFormSection = (contract.sections ?? []).some((s) => s.layoutPattern === 'form');
+  const hoursNeeded = !pillText || hasFormSection;
+  if (hoursNeeded) {
+    const fail = (m) => { throw new Error(`ades: content.hours tidak lengkap — ${m}. Jam buka wajib dideklarasikan di content pack (openHour + closeHour + closedDayIndex); tanpa itu build gagal, bukan default 08.00–17.00 / tutup Minggu (Fase 24 C-06, fail-closed).`); };
+    if (!hours || typeof hours !== 'object') fail('content.hours hilang');
+    if (!Number.isInteger(hours.openHour) || hours.openHour < 0 || hours.openHour > 23) fail(`openHour harus bilangan bulat 0..23 (dapat ${JSON.stringify(hours.openHour)})`);
+    if (!Number.isInteger(hours.closeHour) || hours.closeHour < 1 || hours.closeHour > 24) fail(`closeHour harus bilangan bulat 1..24 (dapat ${JSON.stringify(hours.closeHour)})`);
+    if (!Number.isInteger(hours.closedDayIndex) || hours.closedDayIndex < -1 || hours.closedDayIndex > 6) fail(`closedDayIndex harus bilangan bulat -1..6 (-1 = tidak ada hari tutup; 0 = Minggu) (dapat ${JSON.stringify(hours.closedDayIndex)})`);
+  }
+  const closedDayIndex = hours?.closedDayIndex ?? -1;
+  const openHour = hours?.openHour ?? 0;
+  const closeHour = hours?.closeHour ?? 24;
   const timezone = content.timezone ?? 'Asia/Jakarta';
-  const closedDayName = (hours.rows ?? []).find((r) => r.closed)?.day ?? 'Minggu';
-  const weekdayShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][closedDayIndex] ?? 'Sun';
+  // Nama hari Indonesia (JS getDay: 0 = Minggu) — dipakai teks pill +
+  // pesan validasi tanggal; tidak ada lagi "Senin"/"Minggu" hardcode.
+  const ID_DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  const EN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const closedDayName = (hours?.rows ?? []).find((r) => r.closed)?.day ?? (closedDayIndex >= 0 ? ID_DAYS[closedDayIndex] : null);
+  // Hari buka kembali = sehari sesudah hari tutup; cabang "kemarin
+  // tutup" (mis. Sabtu bila tutup Minggu) memakai sehari SEBELUM tutup.
+  const reopenDayName = closedDayIndex >= 0 ? ID_DAYS[(closedDayIndex + 1) % 7] : null;
+  const dayBeforeClosedShort = closedDayIndex >= 0 ? EN_DAYS[(closedDayIndex + 6) % 7] : null;
+  const openHH = String(openHour).padStart(2, '0');
   // closedDayIndex -1: no closed day at all. openHour 0 with closeHour >= 24
   // is a 24-hour service.
-  const pillText = typeof hours.pillText === 'string' && hours.pillText.length > 0 ? hours.pillText : null;
   const neverClosed = closedDayIndex === -1;
-  const alwaysOpen = neverClosed && (hours.openHour ?? 8) === 0 && (hours.closeHour ?? 17) >= 24;
-  const closedCheck = neverClosed ? 'false' : closedDayIndex === 0 ? 'n.day === "Sun"' : `n.day === "${weekdayShort}"`;
+  const alwaysOpen = neverClosed && openHour === 0 && closeHour >= 24;
+  const closedCheck = neverClosed ? 'false' : `n.day === "${EN_DAYS[closedDayIndex]}"`;
   const pillBlock = pillText ? `
   // ---- status pill: literal text from the content pack (no hours) ----
   var pill = document.getElementById("statusPill");
@@ -1410,12 +1483,12 @@ function bookingScript(content, contract) {
     var n = nowLocal();
     var text;
     if (${alwaysOpen}) text = "Buka sekarang";
-    else if (${closedCheck}) text = "Tutup hari ini — buka Senin 08.00";
-    else if (n.hour < ${hours.openHour ?? 8}) text = "Buka ${String(hours.openHour ?? 8).padStart(2, '0')}.00 hari ini";
-    else if (n.hour < ${hours.closeHour ?? 17}) text = "Buka sekarang — tutup ${hours.closeHour ?? 17}.00";
-    else if (n.day === "Sat" && ${closedDayIndex} !== -1) text = "Tutup — buka Senin 08.00";
-    else if (${closedDayIndex} === -1) text = "Tutup — buka besok ${String(hours.openHour ?? 8).padStart(2, '0')}.00";
-    else text = "Tutup — buka besok 08.00";
+    else if (${closedCheck}) text = "Tutup hari ini — buka ${reopenDayName} ${openHH}.00";
+    else if (n.hour < ${openHour}) text = "Buka ${openHH}.00 hari ini";
+    else if (n.hour < ${closeHour}) text = "Buka sekarang — tutup ${closeHour}.00";
+    else if (n.day === "${dayBeforeClosedShort}" && ${closedDayIndex} !== -1) text = "Tutup — buka ${reopenDayName} ${openHH}.00";
+    else if (${closedDayIndex} === -1) text = "Tutup — buka besok ${openHH}.00";
+    else text = "Tutup — buka besok ${openHH}.00";
     pill.textContent = text;
   }
   setPill();
@@ -1633,9 +1706,16 @@ function motionScript(contract, vendorTags = []) {
   const loadInMs = m.heroLoadInMs ?? MOTION_POLICY.gsapTokens.heroLoadInMs;
   const rv = MOTION_POLICY.gsapTokens.reveal;
   // Fase 14 (C-12): the hero intro is declared per contract
-  // (motion.heroIntro: { selector?, y?, opacity?, duration?, stagger?, ease? }).
+  // (motion.heroIntro: { selector, y?, opacity?, duration?, stagger?, ease? }).
   // Without a declaration there is NO hero load-in animation.
+  // Fase 24 (C-17): selector WAJIB dideklarasikan — tidak ada lagi
+  // default Roda ('.hero .kicker, .hero h1, .hero-time, ...'); kelas
+  // .hero-time sendiri DIHAPUS (numeral waktu hero). heroIntro tanpa
+  // selector membuat build GAGAL.
   const heroIntro = m.heroIntro ?? null;
+  if (heroIntro && typeof heroIntro.selector !== 'string') {
+    throw new Error('ades: motion.heroIntro dideklarasikan tanpa motion.heroIntro.selector — selector wajib dideklarasikan, tidak ada default (Fase 24 C-17, fail-closed).');
+  }
   const parallaxPct = m.parallaxPct ?? 0;
   const oversizePct = m.parallaxOversizePct ?? 0;
   const duration = MOTION_POLICY.gsapTokens.heroLoadInMs / 1000;
@@ -1675,7 +1755,7 @@ function motionScript(contract, vendorTags = []) {
 
 ${heroIntro ? `
   /* Hero load-in (declared: motion.heroIntro). */
-  gsap.from(${JSON.stringify(heroIntro.selector ?? '.hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta')},
+  gsap.from(${JSON.stringify(heroIntro.selector)},
     { y: ${heroIntro.y ?? 18}, opacity: ${heroIntro.opacity ?? 0}, duration: ${heroIntro.duration ?? duration}, stagger: ${typeof heroIntro.stagger === 'number' ? heroIntro.stagger.toFixed(2) : stagger.toFixed(2)}, ease: '${heroIntro.ease ?? MOTION_POLICY.gsapTokens.heroLoadInEase}', clearProps: 'all' });` : `
   /* Fase 14 (C-12): motion.heroIntro tidak dideklarasikan — tidak ada animasi load-in hero. */`}
 ${parallaxBlock}
@@ -2215,15 +2295,12 @@ function heroKickerHtml(ctx) {
   if (!kicker) return '';
   return `      <p class="kicker">${escapeHtml(kicker)}</p>`;
 }
-function heroNumeralHtml(ctx) {
-  const hero = ctx.contract.hero ?? {};
-  if (!hero.liveStatus) return '';
-  const [big, ...unitParts] = String(hero.liveStatus).split(/\s+/);
-  const unit = unitParts.join(' ');
-  return `      <div class="hero-time" aria-label="${escapeAttr(hero.liveStatus)}">
-        <span class="big">${escapeHtml(big)}</span><span class="unit">${escapeHtml(unit)}</span>
-      </div>`;
-}
+// Fase 24 (C-17): heroNumeralHtml DIHAPUS. Numeral waktu hero
+// (.hero-time, angka besar + unit dari hero.liveStatus) adalah komposisi
+// hero Roda — jam buka sebagai elemen dominan. Status buka kini HANYA
+// sebagai pill kecil (heroFactsHtml / heroLivePillHtml, seperti
+// evidence-strip): waktu mendukung janji, bukan menjadi elemen terbesar
+// hero (HR-1: tipografi modest, foto memimpin).
 function heroSubHtml(ctx) {
   const heroSection = heroSectionOf(ctx.contract);
   const sub = ctx.content.heroSub ?? heroSection.sub ?? '';
@@ -2267,7 +2344,6 @@ ${heroPhotoFigure(ctx)}
     <div class="wrap">
 ${heroKickerHtml(ctx)}
 ${heroH1Html(ctx)}
-${heroNumeralHtml(ctx)}
 ${heroSubHtml(ctx)}
 ${heroFactsHtml(ctx)}
 ${heroCtaHtml(ctx)}
@@ -2313,7 +2389,6 @@ ${evidenceHtml}
       </div>
       <div>
 ${heroPhotoFigure(ctx)}
-${heroNumeralHtml(ctx)}
 ${heroFactsHtml(ctx)}
       </div>
     </div>
@@ -2418,7 +2493,6 @@ ${heroPhotoFigure(ctx)}
 ${heroKickerHtml(ctx)}
 ${heroH1Html(ctx)}
       <p class="hero-wordmark" aria-hidden="true"${scaleAttr}>${escapeHtml(text.toUpperCase())}</p>
-${heroNumeralHtml(ctx)}
 ${heroSubHtml(ctx)}
 ${heroFactsHtml(ctx)}
 ${heroCtaHtml(ctx)}
@@ -2455,8 +2529,8 @@ function heroLivePillHtml(ctx) {
   return `      <p class="hero-live"><span class="status" id="statusPill" role="status" aria-live="polite">${escapeHtml(initial)}</span></p>`;
 }
 function renderHeroEvidenceStrip(ctx) {
-  // Fase 22: hero evidence-strip (data/patterns/hero-evidence-strip.json,
-  // Roda Pagi 7/10) — short promise H1, then a strip of 3–4 checkable
+  // Fase 22: hero evidence-strip (data/patterns/hero-evidence-strip.json)
+  // — short promise H1, then a strip of 3–4 checkable
   // facts directly below the H1, and the primary CTA (+ secondary when
   // declared). The live open/closed pill sits BELOW the CTA (run
   // pilot-e2e-5, hallmark F12: at most 2 text blocks before the first CTA
@@ -2536,6 +2610,12 @@ export const HANDOFF_RENDERERS = new Map([
   ['static-proof', () => ''],
   ['marquee', renderMarquee],
 ]);
+// Fase 24 (C-18): momen yang di-deal -> bentuk galeri yang dirender.
+// SATU-SATUNYA sumber peta ini: compileContract memakainya saat build,
+// scripts/apply-direction.mjs memakainya saat menulis ulang galleryForm
+// section ke bentuk terikat momen (sebelum build). Jangan duplikasi
+// peta ini di tempat lain — dua peta akan drift dan saling bertentangan.
+export const MOMENT_GALLERY_FORMS = { 'lightbox-gallery': 'lightbox-grid', 'horizontal-gallery': 'horizontal-scroll' };
 export function registerHandoffRenderer(kind, fn) {
   if (typeof kind === 'string' && typeof fn === 'function') HANDOFF_RENDERERS.set(kind, fn);
 }
@@ -2560,7 +2640,7 @@ ${items}
     <div class="wrap">
 ${sectionHead(ctx, section)}
 ${groupsHtml || `      ${TODO(`service rows for "${section.name}"`)}`}
-      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
+      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking')}</a>
     </div>
   </section>`;
 }
@@ -2577,7 +2657,7 @@ function renderSteps(ctx, section) {
             <p>${escapeHtml(st.body)}</p>
           </div>`).join('\n');
   return `  <!-- ${section.name.toUpperCase()}: photo-led steps -->
-  <section class="steps on-dark" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+  <section class="steps" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
 ${sectionHead(ctx, section)}
       <div class="steps-grid">
@@ -2885,7 +2965,7 @@ function renderCtaBand(ctx, section) {
   const secondaryLabel = band.secondaryLabel ?? null;
   const secondaryHref = band.secondaryHref ?? null;
   return `  <!-- ${section.name.toUpperCase()}: closing CTA band -->
-  <section class="cta-band on-dark" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+  <section class="cta-band" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
 ${sectionHead(ctx, section)}
       ${band.tagline ? `<p class="tagline">${escapeHtml(band.tagline)}</p>` : ''}
@@ -3130,8 +3210,11 @@ ${figuresHtml || `        ${TODO(`gallery figures for "${section.name}"`)}`}
 // (PhotoSwipe + device mockups) stays one choice; 'horizontal-scroll' is
 // the scroll-snap form. The legacy FAQ inside the gallery is DELETED —
 // FAQ only comes from a 'faq' section.
+// Fase 24 (C-18): bila momen yang di-deal mengikat satu bentuk galeri
+// (ctx.momentGalleryForm), bentuk itu menjadi default section gallery
+// yang tidak mendeklarasikan galleryForm — momen mengikat build.
 function renderGallery(ctx, section) {
-  const form = section.galleryForm ?? 'mockup-grid';
+  const form = section.galleryForm ?? ctx.momentGalleryForm ?? 'mockup-grid';
   const fn = GALLERY_FORMS.get(form);
   if (!fn) {
     throw new Error(`ades: galleryForm "${form}" (section "${section.name}") tidak ada renderer — pilih salah satu dari: ${[...GALLERY_FORMS.keys()].join(', ')} (Fase 14 C-19).`);
@@ -3275,7 +3358,7 @@ function renderTimetable(ctx, section) {
       ? `<a href="${escapeAttr(contact.href)}" target="_blank" rel="noopener">${escapeHtml(contact.value ?? '')}</a>`
       : escapeHtml(contact.value ?? '')}${contact.note ? `<br>${escapeHtml(contact.note)}` : ''}</div>` : '';
   return `  <!-- ${section.name.toUpperCase()} -->
-  <section class="hours on-dark" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+  <section class="hours" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
     <div class="wrap">
 ${sectionHead(ctx, section, { center: true })}
       <div class="hours-grid">
@@ -3291,7 +3374,7 @@ ${rowsHtml || `          ${TODO(`timetable rows for "${section.name}"`)}`}
         </div>
       </div>
       <hr class="divider" aria-hidden="true">
-      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
+      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking')}</a>
     </div>
   </section>`;
 }
@@ -3325,7 +3408,7 @@ function renderForm(ctx, section) {
   const miniHours = (form.miniHours ?? []).map((r) => r.closed
     ? `            <div class="row"><span>${escapeHtml(r.label)}</span><span class="closed">${escapeHtml(r.value)}</span></div>`
     : `            <div class="row"><span>${escapeHtml(r.label)}</span><span><b>${escapeHtml(r.value)}</b></span></div>`).join('\n');
-  const submitLabel = form.submitLabel ?? contract.hero?.primaryCTA?.label ?? 'Booking servis';
+  const submitLabel = form.submitLabel ?? contract.hero?.primaryCTA?.label ?? 'Booking';
   const barbers = content.barbers ?? [];
   const hasServiceStep = steps.some((s) => s.kind === 'service');
   const waNumber = typeof booking.waNumber === 'string' && booking.waNumber.replace(/[^0-9]/g, '');
@@ -3442,7 +3525,7 @@ ${sectionHead(ctx, section)}
           </div>
 ${stepFieldHtml}
           <button class="submit${waNumber ? ' wa' : ''}" type="submit">${escapeHtml(submitLabel)}</button>
-          ${waNumber ? `<p class="demo-note">Tombol di atas membuka WhatsApp ke nomor ${escapeHtml(booking.waDisplay ?? booking.demoNumber ?? '')} dengan pesan yang sudah terisi. Bayar di tempat — tunai atau QRIS.</p>` : `<p class="demo-note">Form demo — tidak ada data yang dikirim atau disimpan.</p>`}
+          ${waNumber ? `<p class="demo-note">Tombol di atas membuka WhatsApp ke nomor ${escapeHtml(booking.waDisplay ?? booking.demoNumber ?? '')} dengan pesan yang sudah terisi.${typeof booking.paymentNote === 'string' && booking.paymentNote.length > 0 ? ` ${escapeHtml(booking.paymentNote)}` : ''}</p>` : `<p class="demo-note">Form demo — tidak ada data yang dikirim atau disimpan.</p>`}
         </form>${asideHtml}
       </div>
     </div>
@@ -3678,7 +3761,7 @@ ${rows}
     <div class="wrap">
 ${sectionHead(ctx, section)}
 ${groupsHtml || `      ${TODO(`price ledger rows for "${section.name}"`)}`}
-      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
+      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking')}</a>
     </div>
   </section>`;
 }
@@ -3722,7 +3805,7 @@ function renderHoursStatement(ctx, section) {
 ${sectionHead(ctx, section)}
       ${statement ? `<p class="big-statement">${escapeHtml(statement)}</p>` : TODO(`hours statement for "${section.name}"`)}
       <p class="address">${escapeHtml(address.big ?? content.business?.address ?? '')}</p>
-      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking servis')}</a>
+      <a class="btn" href="${ctx.orderHref}">${escapeHtml(contract.hero?.primaryCTA?.label ?? 'Booking')}</a>
     </div>
   </section>`;
 }
@@ -4189,7 +4272,8 @@ function checkRFocus(heroHtml, contract, warnings) {
   const dominants = [];
   if (/hero-wordmark/.test(heroHtml)) dominants.push('wordmark');
   if (/hero-photo/.test(heroHtml) && /<img/.test(heroHtml)) dominants.push('foto');
-  if (/hero-time/.test(heroHtml)) dominants.push('numeral');
+  // Fase 24 (C-17): 'numeral' (hero-time) dihapus — numeral waktu hero
+  // tidak lagi dirender, jadi tidak bisa menjadi elemen dominan.
   if (/hero-cta/.test(heroHtml)) dominants.push('cta');
   if (dominants.length >= 3 && n > 12) {
     warnings.push(`R-FOCUS (L2): ${dominants.join(', ')} bersaing sebagai elemen dominan hero (${n} elemen) — satu hal harus mendominasi kesan pertama`);
@@ -4321,13 +4405,18 @@ export function registerLayoutRenderer(pattern, fn) {
 // framings, ledger forms, horizontal-scroll gallery, hours statement.
 // These come AFTER the scaffold + shared CSS, so a framing's geometry
 // wins over the scaffold's hero-photo rules where they conflict.
-function cssFase14() {
+function cssFase14(heroGapPx) {
   return `
 /* Fase 14 — hero framings */
+/* Fase 24 (C-09): geometri hero full-bleed-photo dari deal — padding
+   .wrap = gap section hero (LY-S3, ${heroGapPx}px), bukan angka tetap
+   compiler 120px. Scrim gradien (ink-25 -> ink-55) DIHAPUS: tidak ada
+   prinsip referensi yang memberi besaran scrim — sumbu scrim adalah
+   kekosongan deal yang harus diturunkan, bukan dipertahankan sebagai
+   angka compiler. */
 .hero-framing-full-bleed-photo .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
 .hero-framing-full-bleed-photo .hero-photo img{width:100%;height:100%;object-fit:cover}
-.hero-framing-full-bleed-photo .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-25) 0%,var(--ink-55) 100%)}
-.hero-framing-full-bleed-photo .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:120px}
+.hero-framing-full-bleed-photo .wrap{position:relative;z-index:2;padding-top:${heroGapPx}px;padding-bottom:${heroGapPx}px}
 .hero-framing-immersive-image .hero-photo{position:relative;width:100%;height:70vh;margin:0;overflow:hidden}
 .hero-framing-immersive-image .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-immersive-image .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-0) 55%,var(--ink-55) 100%)}
@@ -4347,7 +4436,7 @@ function cssFase14() {
 .hero-framing-monument-wordmark .hero-photo{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
 .hero-framing-monument-wordmark .hero-photo img{width:100%;height:100%;object-fit:cover}
 .hero-framing-monument-wordmark .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink-20) 0%,var(--ink-50) 100%)}
-/* Fase 22 — hero evidence-strip (Roda Pagi pattern): promise H1, strip
+/* Fase 22 — hero evidence-strip: promise H1, strip
    of checkable facts directly below the H1, CTA, small live pill below
    the CTA. No hero-time numeral here by design (pattern warning: the time
    supports the promise, it must not be the biggest element). The strip is
@@ -4400,7 +4489,7 @@ function cssFase14() {
      148px (lihat clearance header di blok media 640px) — 204px hanya
      berlaku 641–860px. */
   .hero-framing-editorial-asymmetric .hero-photo{height:204px}
-  .hero-framing-full-bleed-photo .wrap{padding-top:72px;padding-bottom:72px}
+  .hero-framing-full-bleed-photo .wrap{padding-top:${heroGapPx}px;padding-bottom:${heroGapPx}px}
   .hscroll-gallery figure{flex-basis:86vw}
   .hscroll-gallery img{height:52vh}
 }
@@ -4424,7 +4513,7 @@ function cssFase14() {
 /* Fase 14 (v9) — editorial-ledger: full-bleed alternating fields, varied
    heads, demo-led hero, generic ledger. NOTE (12 Des 2026, R4): the
    odd-section dark-field rules used to live HERE in cssFase14 (shared) and
-   painted EVERY site's odd sections dark — Senja/Arunika contrast FAILs
+   painted EVERY site's odd sections dark — contrast FAILs
    (muted text on dark). They now live in the editorial-ledger branch of
    cssScaffold() (P7b), scoped .scaffold-editorial-ledger. What stays here
    is component CSS only: renderers that fire only when declared. */
@@ -4465,6 +4554,17 @@ function cssFase14() {
 // ------------------------------------------------------------- main entry ---
 
 export function compileContract(contract, content = {}, options = {}) {
+  // STRANGLER (Fase 24, putusan scope 13 Des ~20:45): dispatch dulu.
+  // Kontrak TANPA layout deal (katalog / Pilot 1 / v16) dibangun
+  // SELURUHNYA oleh renderer legacy (compile-legacy.mjs = HEAD verbatim)
+  // — output byte-identik dengan HEAD, bukan jalur yang ditambal.
+  // Kontrak DENGAN layout deal (malformed -> layoutDeal throw,
+  // fail-closed) dibangun oleh renderer deal di bawah ini. Tidak ada
+  // jalur ketiga. layoutDeal() mengembalikan null bila tidak ada deal.
+  const dealLayout = layoutDeal(contract);
+  if (dealLayout === null) {
+    return compileContractLegacy(contract, content, options);
+  }
   const warnings = [];
   const placeholders = [];
   const motion = contract.motion ?? {};
@@ -4489,11 +4589,42 @@ export function compileContract(contract, content = {}, options = {}) {
       }
     }
   }
-  // Fase 15C (merge, WDG DARK-02): theme-color meta memakai warna gelap
-  // tema agar bilah browser/ponsel selaras dengan chrome halaman.
   const theme = themeFor(contract);
   const revealBudget = { remaining: motion.revealCount ?? 0, used: 0 };
   const sections = contract.sections ?? [];
+  // Fase 24 (C-18): binding contract.moments -> renderer. Momen yang
+  // di-deal WAJIB punya renderer; momen tanpa renderer (atau momen yang
+  // bertentangan dengan bentuk galeri yang dideklarasikan section)
+  // membuat build GAGAL — momen yang "menang" di gate tapi tidak
+  // terlihat di halaman adalah hutang binding yang sudah diketahui
+  // (MO-1: lightbox-gallery -> lightbox-grid; horizontal-gallery ->
+  // horizontal-scroll). Bentuk galeri yang terikat momen menjadi default
+  // section gallery yang tidak mendeklarasikan galleryForm (via
+  // ctx.momentGalleryForm di renderGallery). Peta ini dipakai juga oleh
+  // scripts/apply-direction.mjs, yang menulis ulang galleryForm section
+  // ke bentuk terikat momen SEBELUM build (satu sumber, bukan dua peta).
+  const moments = (contract.moments ?? []).map((m) => (typeof m === 'string' ? m : m?.id)).filter((id) => typeof id === 'string' && id.length > 0);
+  const momentForms = [...new Set(moments.map((id) => {
+    const form = MOMENT_GALLERY_FORMS[id];
+    if (!form) throw new Error(`ades: contract.moments "${id}" tidak ada renderer — momen yang di-deal harus punya binding renderer (lightbox-gallery -> lightbox-grid, horizontal-gallery -> horizontal-scroll); momen tanpa renderer membuat build gagal (Fase 24 C-18, fail-closed).`);
+    return form;
+  }))];
+  if (momentForms.length > 1) {
+    throw new Error(`ades: contract.moments mengikat dua bentuk galeri berbeda (${momentForms.join(' + ')}) — satu halaman hanya punya satu bentuk galeri (Fase 24 C-18, fail-closed).`);
+  }
+  const momentGalleryForm = momentForms[0] ?? null;
+  if (momentGalleryForm && !sections.some((s) => s.layoutPattern === 'gallery')) {
+    throw new Error(`ades: contract.moments "${moments[0]}" mengikat galeri ${momentGalleryForm} tapi kontrak tidak punya section gallery — momen tanpa galeri tidak bisa dirender (Fase 24 C-18, fail-closed).`);
+  }
+  for (const s of sections) {
+    if (s.layoutPattern === 'gallery' && momentGalleryForm && s.galleryForm && s.galleryForm !== momentGalleryForm) {
+      throw new Error(`ades: section "${s.name}" galleryForm "${s.galleryForm}" bertentangan dengan momen "${moments[0]}" (mengikat ${momentGalleryForm}) — samakan deklarasi galeri dengan momen yang di-deal (Fase 24 C-18, fail-closed).`);
+    }
+  }
+  // Fase 24 (C-12): theme-color meta dari band hero yang di-deal
+  // (LY-C1): hero gelap -> warna gelap tema, hero terang -> warna bg.
+  const heroBand = layout.composition.sections[(contract.sections ?? []).findIndex((s) => s.layoutPattern === 'hero')]?.band ?? 'light';
+  const themeColor = heroBand === 'dark' ? theme.dark : theme.bg;
   // Fase 9B learnings — build-time warnings (never errors; see the
   // helpers above for the evidence behind each one). Simulation of
   // these checks over the 4 example contracts is in
@@ -4540,6 +4671,7 @@ export function compileContract(contract, content = {}, options = {}) {
     placeholders,
     formId,
     orderHref,
+    momentGalleryForm,
     onDark: false,
     sectionName: '',
     rv() {
@@ -4590,8 +4722,11 @@ export function compileContract(contract, content = {}, options = {}) {
   const wordCounts = {};
   let footerHtml = '';
   let prevLayout = '';
-  for (const section of sections) {
-    ctx.onDark = ['steps', 'timetable'].includes(section.layoutPattern);
+  for (const [sectionIdx, section] of sections.entries()) {
+    // Fase 24 (C-07): terang/gelap HANYA dari komposisi deal — bukan
+    // dari nama pola ('steps'/'timetable' dulu selalu gelap). Kicker
+    // sectionHead + .on-dark mengikuti band deal section ini.
+    ctx.onDark = layout.composition.sections[sectionIdx]?.band === 'dark';
     ctx.sectionName = section.name ?? '';
     // Fase 13: the section directly after the hero is the static-proof
     // handoff (qa-commercial check 11 looks for [data-static-handoff]
@@ -4649,23 +4784,23 @@ export function compileContract(contract, content = {}, options = {}) {
     warnings.push(`.reveal count mismatch: declared ${motion.revealCount}, emitted ${revealBudget.used}`);
   }
 
-  // Fase 14 (C-13): signal placements are read from the contract
-  // (colorRoles.signalPlacements). Without a declaration the list is
-  // derived from what the renderer actually emits, with a warning.
+  // Fase 24 (C-11): anggaran signal WAJIB dideklarasikan
+  // (colorRoles.signalPlacements + colorRoles.signalMaxElements).
+  // Eskalasi warning Fase 14 C-13 menjadi fail-closed: tanpa deklarasi,
+  // build GAGAL — compiler tidak lagi mengarang daftar placement Roda
+  // (header/hero CTA, submit, status, closed-day, h1.hl) atau default
+  // angka 6. Angka anggaran adalah keputusan per-deal (prinsip
+  // accent-discipline menopang ADANYA anggaran, bukan angkanya).
   const declaredPlacements = contract.colorRoles?.signalPlacements;
-  let signalEmitted;
-  if (Array.isArray(declaredPlacements) && declaredPlacements.length > 0) {
-    signalEmitted = [...declaredPlacements];
-  } else {
-    warnings.push('colorRoles.signalPlacements tidak dideklarasikan — daftar placement signal diturunkan dari render (Fase 14 C-13)');
-    signalEmitted = ['header a.cta', 'hero a.cta'];
-    if (formSection) signalEmitted.push('button.submit');
-    signalEmitted.push('span.status');
-    if ((content.hours?.rows ?? []).some((r) => r.closed)) signalEmitted.push('.timetable .closed .day');
-    const heroTones = (contract.hero?.h1Lines ?? []).map((l, i) => h1LineTone(contract.hero, i, l));
-    if (heroTones.includes('action') || heroTones.includes('highlight')) signalEmitted.push('h1 .line.hl');
+  const declaredMax = contract.colorRoles?.signalMaxElements;
+  if (!Array.isArray(declaredPlacements) || declaredPlacements.length === 0) {
+    throw new Error('ades: colorRoles.signalPlacements tidak dideklarasikan — anggaran signal wajib di-deal (daftar placement eksplisit); tanpa itu build gagal (Fase 24 C-11, fail-closed).');
   }
-  const signalMax = contract.colorRoles?.signalMaxElements ?? 6;
+  if (!Number.isInteger(declaredMax) || declaredMax <= 0) {
+    throw new Error(`ades: colorRoles.signalMaxElements tidak dideklarasikan — anggaran signal wajib di-deal (bilangan bulat > 0, dapat ${JSON.stringify(declaredMax)}); tanpa itu build gagal (Fase 24 C-11, fail-closed).`);
+  }
+  const signalEmitted = [...declaredPlacements];
+  const signalMax = declaredMax;
   if (signalEmitted.length > signalMax) {
     warnings.push(`signal elements emitted (${signalEmitted.length}) exceed colorRoles.signalMaxElements=${signalMax}`);
   }
@@ -4675,7 +4810,7 @@ export function compileContract(contract, content = {}, options = {}) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="${theme.dark}">
+<meta name="theme-color" content="${themeColor}">
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeAttr(metaDescription)}">
 <meta name="site-kind" content="${escapeAttr(siteKindOf(contract))}">

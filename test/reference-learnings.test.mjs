@@ -127,25 +127,30 @@ test('tradeDressGuard: >=2 hex distintif dari satu brand -> warn; 1 hex -> diam'
   assert.equal(bw.length, 0);
 });
 
-test('dealDirection: deal SAMA dengan dan tanpa indeks referensi (reference learnings tidak mengubah deal)', () => {
+test('dealDirection tanpa indeks referensi: THROW fail-closed (bukan katalog diam-diam)', () => {
+  // Sejak Fase 24 D15, deal turunan referensi adalah jalur DEFAULT — jadi
+  // tanpa pembelajaran referensi tidak ada deal sama sekali. Premis lama
+  // ("deal SAMA dengan dan tanpa indeks") SUDAH MATI by design: indeks
+  // yang hilang bukan lagi "tidak mengubah deal", melainkan kegagalan
+  // fail-closed — jangan pakai katalog diam-diam.
   const brief = { business: { shortName: 'toko-kopi', name: 'Toko Kopi', kind: 'Jasa pembuatan landing page untuk usaha kecil' } };
-  const without = dealDirection({ input: brief, catalogs, history, opts: { seed: 7 } });
-  const withRef = dealDirection({ input: brief, catalogs, history, opts: { seed: 7, referenceIndex: fixtureIndex, referenceContradictions: fixtureContradictions } });
-  assert.deepEqual(withRef.deal, without.deal);
-  assert.equal(withRef.historyTuple, without.historyTuple);
-  assert.equal(without.referenceLearnings, null);
-  assert.ok(withRef.referenceLearnings);
-  assert.deepEqual(withRef.referenceLearnings.selected.map((s) => s.brand), ['notion', 'stripe']);
-  assert.ok(withRef.plan.referencePosture.includes('stripe'));
-  assert.ok(withRef.plan.avoid.some((a) => a.includes('trade dress stripe')));
-  assert.ok(withRef.referenceLearnings.conflicts.some((c) => c.id === 'CX-001'));
-  assert.ok(withRef.referenceLearnings.selected.every((s) => s.source.endsWith('DESIGN.md')));
+  assert.throws(
+    () => dealDirection({ input: brief, catalogs, history, opts: { seed: 7 } }),
+    /tidak tersedia|tidak ditemukan/,
+    'dealDirection tanpa indeks referensi harus THROW (bukan jatuh ke katalog)',
+  );
 });
 
-test('dealDirection tanpa indeks: referenceLearnings null, plan tetap valid', () => {
+test('dealDirection dengan indeks tipis (fixture 3 brand): THROW — referensi tanpa bukti tidak bisa menurunkan deal', () => {
+  // Fixture notion/stripe/dell-1996 cukup untuk seleksi/konflik/trade-dress,
+  // tapi TIDAK membawa bukti canvas/one-accent/tipe/hero/momen — deriveDeal
+  // fail-closed (korpus-prinsip fixture pun tidak membawa buktinya).
+  // Ini membuktikan LY-FALLBACK bukan jalan pintas: korpus yang tipis
+  // tetap THROW, bukan mengarang deal.
   const brief = { business: { shortName: 'toko-kopi', name: 'Toko Kopi', kind: 'Jasa pembuatan landing page untuk usaha kecil' } };
-  const out = dealDirection({ input: brief, catalogs, history, opts: { seed: 7 } });
-  assert.equal(out.referenceLearnings, null);
-  assert.equal(out.plan.referencePosture, null);
-  assert.ok(Array.isArray(out.plan.avoid));
+  assert.throws(
+    () => dealDirection({ input: brief, catalogs, history, opts: { seed: 7, referenceIndex: fixtureIndex, referenceContradictions: fixtureContradictions } }),
+    /canvas|prinsip/i,
+    'dealDirection atas referensi tipis tanpa bukti canvas harus THROW',
+  );
 });

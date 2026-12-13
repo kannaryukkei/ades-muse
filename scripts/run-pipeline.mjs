@@ -702,7 +702,7 @@ export function runPipeline(opts) {
       return finish('FAIL', 1, 'contract gagal');
     }
   }
-  const rApply = runCmd(process.execPath, [join(REPO_ROOT, 'scripts', 'apply-direction.mjs'), draftContract, directionPath, '--out', draftContract]);
+  const rApply = runCmd(process.execPath, [join(REPO_ROOT, 'scripts', 'apply-direction.mjs'), draftContract, directionPath, '--out', draftContract, '--content', contentPath]);
   commands5.push(rApply.command);
   applyNote = rApply.stdout.slice(-300) || rApply.stderr.slice(-300);
   contractOk = rApply.exitCode === 0 && existsSync(draftContract);

@@ -1,209 +1,214 @@
 {
   "$schema": "ades-dtcg",
-  "version": 1,
-  "source": {
-    "contract": "ADES — landing page ADES (Pilot 1 dogfooding) v13, Visual Contract v2.7 — Fase 18: layar pertama baru dari D1 seed 7 (H1 baru, palet hijau-aram, Fraunces, hero editorial-asymmetric)",
-    "generator": "scripts/tokens.mjs (Fase 15C D2)",
-    "upstream": "ui-ux-pro-max-skill design_system.py: arsitektur 3 lapis + DTCG + kontras dihitung (MIT, v2.15.0, 24355cfc)",
-    "lightThemeDerivation": "ADES: remap peran pada primitif yang sama (background = token paling terang, text = token paling gelap). BUKAN _derive_light_palette pro-max — algoritma persisnya tidak diekstrak audit; bila pro-max diverifikasi, ganti derivasi ini dan catat.",
-    "radius": "TIDAK ADA: tidak ada kontrak yang mendeklarasikan radius — script ini tidak mengarang skala radius."
-  },
   "color": {
-    "primitive": {
-      "ink": {
-        "$value": "#1F2420",
-        "$type": "color",
-        "$description": "Brand field — deep green-charcoal the visitor remembers; hero scrim, dark bands, footer. Dark green-charcoal, not black, not Roda Pagi slate."
-      },
-      "slate": {
-        "$value": "#2A332D",
-        "$type": "color",
-        "$description": "Secondary dark field — hours band, form side column."
-      },
-      "paper": {
-        "$value": "#F6F4EE",
-        "$type": "color",
-        "$description": "Light field — services and form bands; text on dark fields."
-      },
-      "orange": {
-        "$value": "#7FB069",
-        "$type": "color",
-        "$description": "Leaf-green action accent — CTA + submit background (ink text on it), H1 second line. Green = chat WhatsApp. Never paper text on green; never green as small text on paper."
-      },
-      "steel": {
-        "$value": "#5A655E",
-        "$type": "color",
-        "$description": "Secondary text on paper only (notes, captions). Never on ink."
-      },
-      "white": {
-        "$value": "#FFFFFF",
-        "$type": "color",
-        "$description": "Light field — booking form and field backgrounds; ink text on white. Also the H1 lead line text on ink."
-      }
-    },
-    "semantic": {
-      "brand": {
-        "$value": "{color.primitive.ink}",
-        "$type": "color"
-      },
-      "signal": {
-        "$value": "{color.primitive.orange}",
-        "$type": "color"
-      },
-      "background": {
-        "$value": "{color.primitive.paper}",
-        "$type": "color"
-      },
-      "surface": {
-        "$value": "{color.primitive.slate}",
-        "$type": "color"
-      },
-      "text": {
-        "$value": "{color.primitive.ink}",
-        "$type": "color"
-      },
-      "muted": {
-        "$value": "{color.primitive.steel}",
-        "$type": "color"
-      },
-      "on-signal": {
-        "$value": "{color.primitive.ink}",
-        "$type": "color"
-      },
-      "on-dark": {
-        "$value": "{color.primitive.white}",
-        "$type": "color"
-      },
-      "field": {
-        "$value": "{color.primitive.white}",
-        "$type": "color"
-      }
-    },
     "component": {
+      "body-text": {
+        "$type": "color",
+        "$value": "{color.semantic.text}"
+      },
       "button-primary-bg": {
-        "$value": "{color.semantic.signal}",
-        "$type": "color"
+        "$type": "color",
+        "$value": "{color.semantic.signal}"
       },
       "button-primary-text": {
-        "$value": "{color.semantic.on-signal}",
-        "$type": "color"
+        "$type": "color",
+        "$value": "{color.semantic.on-signal}"
       },
       "button-secondary-bg": {
-        "$value": "{color.semantic.background}",
-        "$type": "color"
+        "$type": "color",
+        "$value": "{color.semantic.background}"
       },
       "button-secondary-text": {
-        "$value": "{color.semantic.text}",
-        "$type": "color"
-      },
-      "link": {
-        "$value": "{color.semantic.signal}",
-        "$type": "color"
-      },
-      "heading": {
-        "$value": "{color.semantic.text}",
-        "$type": "color"
-      },
-      "body-text": {
-        "$value": "{color.semantic.text}",
-        "$type": "color"
+        "$type": "color",
+        "$value": "{color.semantic.text}"
       },
       "caption": {
-        "$value": "{color.semantic.muted}",
-        "$type": "color"
-      },
-      "header": {
-        "$value": "{color.semantic.brand}",
-        "$type": "color"
-      },
-      "hero": {
-        "$value": "{color.semantic.brand}",
-        "$type": "color"
+        "$type": "color",
+        "$value": "{color.semantic.muted}"
       },
       "card": {
-        "$value": "{color.semantic.surface}",
-        "$type": "color"
-      },
-      "input": {
-        "$value": "{color.semantic.field}",
-        "$type": "color"
+        "$type": "color",
+        "$value": "{color.semantic.surface}"
       },
       "focus-ring": {
-        "$value": "{color.semantic.text}",
-        "$type": "color"
+        "$type": "color",
+        "$value": "{color.semantic.text}"
+      },
+      "header": {
+        "$type": "color",
+        "$value": "{color.semantic.brand}"
+      },
+      "heading": {
+        "$type": "color",
+        "$value": "{color.semantic.text}"
+      },
+      "hero": {
+        "$type": "color",
+        "$value": "{color.semantic.brand}"
+      },
+      "input": {
+        "$type": "color",
+        "$value": "{color.semantic.field}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.semantic.signal}"
       }
     },
     "light": {
       "background": {
-        "$value": "{color.primitive.white}",
-        "$type": "color"
-      },
-      "surface": {
-        "$value": "{color.primitive.paper}",
-        "$type": "color"
-      },
-      "text": {
-        "$value": "{color.primitive.ink}",
-        "$type": "color"
-      },
-      "muted": {
-        "$value": "{color.primitive.steel}",
-        "$type": "color"
-      },
-      "signal": {
-        "$value": "{color.primitive.orange}",
-        "$type": "color"
+        "$type": "color",
+        "$value": "{color.primitive.field}"
       },
       "brand": {
-        "$value": "{color.primitive.ink}",
-        "$type": "color"
+        "$type": "color",
+        "$value": "{color.primitive.ground}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.primitive.muted}"
       },
       "on-signal": {
-        "$value": "{color.primitive.ink}",
-        "$type": "color"
+        "$type": "color",
+        "$value": "{color.primitive.ground}"
+      },
+      "signal": {
+        "$type": "color",
+        "$value": "{color.primitive.primary}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.primitive.canvas}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.primitive.ground}"
+      }
+    },
+    "primitive": {
+      "band": {
+        "$description": "Secondary dark field — hours band, form side column. Nama ADES dari peran (sintesis, bukan dari referensi).",
+        "$type": "color",
+        "$value": "#2A332D"
+      },
+      "canvas": {
+        "$description": "Light field — services and form bands; text on dark fields. Warm off-white (starbucks warm cream digeser oleh batas binary cream-palette + jarak benchmark — kehangatan tinggal jejak).",
+        "$type": "color",
+        "$value": "#E9E9E7"
+      },
+      "field": {
+        "$description": "Light field — booking form and field backgrounds; ground text on field. Also the H1 lead line text on ground. Nama ADES dari peran (sintesis, bukan dari referensi).",
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "ground": {
+        "$description": "Brand field — deep green-charcoal the visitor remembers; hero scrim, dark bands, footer. Dark green-charcoal, not black. Nama ADES dari peran (sintesis, bukan dari referensi); nilai yang sama dipakai sebagai teks near-black di atas canvas.",
+        "$type": "color",
+        "$value": "#1F2420"
+      },
+      "muted": {
+        "$description": "Secondary text on canvas only (notes, captions). Never on ground.",
+        "$type": "color",
+        "$value": "#5A655E"
+      },
+      "primary": {
+        "$description": "Leaf-green action accent — CTA + submit background (ground text on it), H1 second line. Green = chat WhatsApp. Never canvas text on green; never green as small text on canvas. Nama dari peran (airbnb/apple primary: satu aksen); nilai hijau boleh tetap karena kontras lolos.",
+        "$type": "color",
+        "$value": "#7FB069"
+      }
+    },
+    "semantic": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.primitive.canvas}"
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{color.primitive.ground}"
+      },
+      "field": {
+        "$type": "color",
+        "$value": "{color.primitive.field}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.primitive.muted}"
+      },
+      "on-dark": {
+        "$type": "color",
+        "$value": "{color.primitive.field}"
+      },
+      "on-signal": {
+        "$type": "color",
+        "$value": "{color.primitive.ground}"
+      },
+      "signal": {
+        "$type": "color",
+        "$value": "{color.primitive.primary}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.primitive.band}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.primitive.ground}"
       }
     }
   },
   "font": {
-    "display": {
-      "$value": "Fraunces",
-      "$type": "fontFamily"
-    },
-    "text": {
-      "$value": "Inter",
-      "$type": "fontFamily"
-    },
     "basePx": {
-      "$value": "17px",
-      "$type": "dimension"
-    },
-    "h1": {
-      "$value": "clamp(2rem, 9vw, 3.5rem)",
-      "$type": "dimension"
-    },
-    "h2": {
-      "$value": "clamp(1.5rem, 6vw, 2.5rem)",
-      "$type": "dimension"
+      "$type": "dimension",
+      "$value": "17px"
     },
     "bodyMinPx": {
-      "$value": "17px",
-      "$type": "dimension"
+      "$type": "dimension",
+      "$value": "17px"
     },
-    "labelMinPx": {
-      "$value": "12px",
-      "$type": "dimension"
+    "display": {
+      "$type": "fontFamily",
+      "$value": "Fraunces"
+    },
+    "h1": {
+      "$type": "dimension",
+      "$value": "clamp(2rem, 9vw, 3.5rem)"
+    },
+    "h2": {
+      "$type": "dimension",
+      "$value": "clamp(1.5rem, 6vw, 2.5rem)"
     },
     "labelLetterSpacingEm": {
-      "$value": "0.12",
-      "$type": "number"
+      "$type": "number",
+      "$value": "0.12"
+    },
+    "labelMinPx": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "text": {
+      "$type": "fontFamily",
+      "$value": "Inter"
     }
+  },
+  "source": {
+    "contract": "ADES — landing page ADES (Pilot 1 dogfooding) v13, Visual Contract v2.7 — Fase 18: layar pertama baru dari D1 seed 7 (H1 baru, palet hijau-aram, Fraunces, hero editorial-asymmetric)",
+    "generator": "scripts/tokens.mjs (Fase 15C D2)",
+    "lightThemeDerivation": "ADES: remap peran pada primitif yang sama (background = token paling terang, text = token paling gelap). BUKAN _derive_light_palette pro-max — algoritma persisnya tidak diekstrak audit; bila pro-max diverifikasi, ganti derivasi ini dan catat.",
+    "radius": "TIDAK ADA: tidak ada kontrak yang mendeklarasikan radius — script ini tidak mengarang skala radius.",
+    "tokenVocabulary": "Fase 24 de-Roda-Pagi (A1/A2/A3): kosakata nama token Roda Pagi (ink/slate/paper/orange/steel/white) diganti — canvas (airbnb/apple), primary (airbnb/apple), muted (airbnb) terbukti referensi; ground/band/field sintesis ADES dari peran (bukan dari referensi); nama ink dipensiunkan (di airbnb/apple ink = teks near-black, bukan field; satu nilai near-black tidak bisa jadi dua token karena hex harus unik). Canvas #E9E9E7 (A2) adalah paper paling terang yang lolos binary cream-palette + jarak benchmark (probed 13 Des 2026). Nilai lain (basePx 17, labelMinPx 12, letterSpacingEm 0.12) TIDAK diganti — A4 BELUM DIPUTUSKAN.",
+    "upstream": "ui-ux-pro-max-skill design_system.py: arsitektur 3 lapis + DTCG + kontras dihitung (MIT, v2.15.0, 24355cfc)"
   },
   "spacing": {
     "base": {
-      "$value": "4",
-      "$type": "dimension"
+      "$type": "dimension",
+      "$value": "4"
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "24px"
     },
     "scale": {
+      "$type": "dimension",
       "$value": [
         "4px",
         "8px",
@@ -212,12 +217,8 @@
         "32px",
         "48px",
         "64px"
-      ],
-      "$type": "dimension"
-    },
-    "gutter": {
-      "$value": "24px",
-      "$type": "dimension"
+      ]
     }
-  }
+  },
+  "version": 1
 }

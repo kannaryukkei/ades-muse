@@ -588,9 +588,15 @@ function validateV2_2(c) {
   const REQUIRED_V22 = ['thesis', 'feeling', 'visitorJob', 'primaryAction', 'mustNotDo',
     'hardestConstraint', 'palette', 'type', 'hero', 'sections', 'spacing',
     'imagery', 'interactions', 'banList', 'antiDefault', 'aestheticRisk',
-    'signatureElement', 'operatorApproval', 'text', 'motion',
+    'operatorApproval', 'text', 'motion',
     'schemaVersion', 'project', 'brief',
     'stance', 'loadBearingIdea', 'majorDecisions', 'precommitmentPredictions', 'external'];
+  // Fase 24 (D1): `signatureElement` is OPTIONAL now — removed from
+  // REQUIRED_V22 (the hard "field present" check). Its authority ("one
+  // thing the visitor remembers") moved to `moment` (deal) /
+  // `motion.signature` (declaration). It stays a KNOWN top-level field
+  // (no "unknown field" warning when present) and a missing/short value
+  // is still a warning below (Fase 14 prose demotion pattern), never a fail.
 
   // The site sits beside the contract (index.html + motion files + images).
   // pageSrc is read once: the anchor checks (H8/H9) and the reduced-motion
@@ -653,15 +659,21 @@ function validateV2_2(c) {
   // license-verified status. A contract without resources is unaffected.
   // Fase 12: `scaffold` is a second OPTIONAL v2.7 top-level field
   // (monument | proof-first | narrative); validateV2_7 owns its value
-  // check. Absent = monument, the historic shape.
+  // check. Fase 24 (D10): there is NO silent default — the old comment
+  // "Absent = monument, the historic shape" was stale: since Fase 14
+  // (C-01) a missing/unknown scaffold FAILS the build loudly in
+  // scaffoldFor(), it never silently renders monument. This validator
+  // stays silent on absence (the loud failure lives at compile time).
   const V23_TOP_LEVEL = ['proof', 'rhythm'];
   const V24_TOP_LEVEL = ['patterns', 'colorRoles'];
   const V27_TOP_LEVEL = ['resources', 'scaffold', 'siteKind'];
+  // Fase 24 (D1): `signatureElement` is a known OPTIONAL top-level field.
+  const V22_OPTIONAL_TOP_LEVEL = ['signatureElement'];
   // Fase 14 (QA_MAP §2a): DELETE the "no unexpected top-level field" hard
   // gate — an unknown field is an extension, not a defect. Unknown fields
   // are now a warning ("field baru, belum dikenali validator").
   for (const k of Object.keys(c)) {
-    if (!(REQUIRED_V22.includes(k) || V23_TOP_LEVEL.includes(k) || V24_TOP_LEVEL.includes(k) || V27_TOP_LEVEL.includes(k))) {
+    if (!(REQUIRED_V22.includes(k) || V22_OPTIONAL_TOP_LEVEL.includes(k) || V23_TOP_LEVEL.includes(k) || V24_TOP_LEVEL.includes(k) || V27_TOP_LEVEL.includes(k))) {
       warn(`unknown top-level field (extension, not a failure): ${k}`, 'field baru, belum dikenali validator');
     }
   }
@@ -1876,8 +1888,12 @@ function validateV2_7(c) {
 
   // --- scaffold (Fase 12, v2.7): optional page shape ---
   // The compiler renders three genuinely different shapes; the value
-  // must name one of them. Absent = "monument" (the historic shape, so
-  // every pre-Fase-12 contract is unaffected).
+  // must name one of them. Fase 24 (D10): there is NO silent default —
+  // the old comment "Absent = 'monument' (the historic shape, so every
+  // pre-Fase-12 contract is unaffected)" was stale: since Fase 14 (C-01)
+  // a missing/unknown scaffold FAILS the build loudly in scaffoldFor(),
+  // never silently renders monument. This validator stays silent on
+  // absence (the loud failure lives at compile time).
   // Fase 14 (QA_MAP §2f): DELETE the scaffold closed enum (2149) — the
   // scaffold is declared freely; the compiler must support an open
   // registry of shapes (compiler spec §6, other worker).

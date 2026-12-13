@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 2.1,
+  "project": "Kebun Daun — ADES-Muse v2.1 synthetic fixture (neutral test data, no real business)",
+  "brief": "Fictional plant nursery & garden shop, Yogyakarta. Jl. Prawirotaman No. 27. Tue-Sun 09.00-18.00, closed Monday. Services: Repotting Rp45.000; Perawatan tanaman Rp60.000; Tanam ulang + media Rp85.000 (+pot); Konsultasi taman Rp120.000; Antar tanaman Rp25.000; Cuci daun & poles pot Rp30.000. Same-day if booked before 10.00, else next working day. Drop-off only. 6 waiting seats, herbal tea Rp15.000. Synthetic fixture data only — the imagery files are placeholders, not photos of a real nursery (see imagery).",
+  "thesis": "Kebun yang kelihatan — the nursery is the proof: a real photo of real plants, real prices, real hours. No promises, just the work. The photo does the talking; the text stays short and gets out of the way.",
+  "feeling": "Sejuk, rapi, bisa dipegang — a nursery that does not talk much.",
+  "visitorJob": "See services and prices, check hours and location, and book a visit.",
+  "primaryAction": "Book a visit (demo form).",
+  "mustNotDo": "Never present the placeholder images as photos of Kebun Daun; never invent testimonials, ratings, a WhatsApp number, or extra services; never hide that this is a demo.",
+  "hardestConstraint": "Make a fictional nursery feel like a real place using only placeholder images — honestly captioned — while keeping the hero uncrowded and the text short.",
+  "palette": {
+    "tokens": [
+      {
+        "name": "ink",
+        "hex": "#1F2A22",
+        "role": "Dominant field — hero scrim, dark bands, footer. Deep leaf green, not black, not brown."
+      },
+      {
+        "name": "slate",
+        "hex": "#2E4034",
+        "role": "Secondary dark field — hours band, form side column."
+      },
+      {
+        "name": "paper",
+        "hex": "#F5F1E6",
+        "role": "Light field — services and form bands; text on dark fields."
+      },
+      {
+        "name": "leaf",
+        "hex": "#8FBF7A",
+        "role": "Leaf-green accent — CTA background (ink text on it), prices on dark. Never paper text on leaf (1.88:1)."
+      },
+      {
+        "name": "sage",
+        "hex": "#5A6B58",
+        "role": "Secondary text on paper only (notes, captions). Never on ink (2.6:1)."
+      },
+      {
+        "name": "white",
+        "hex": "#FFFFFF",
+        "role": "Hero headline text on the photo scrim."
+      }
+    ],
+    "contrast": [
+      {
+        "text": "paper #F5F1E6",
+        "background": "ink #1F2A22",
+        "backgroundAsRendered": "#1F2A22 solid (hero scrim darkest stop)",
+        "ratio": 13.17,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "ink #1F2A22",
+        "backgroundAsRendered": "#1F2A22 solid (hero scrim darkest stop)",
+        "ratio": 14.87,
+        "size": "large (hero headline)",
+        "pass": true
+      },
+      {
+        "text": "leaf #8FBF7A",
+        "background": "ink #1F2A22",
+        "backgroundAsRendered": "#1F2A22 solid",
+        "ratio": 7.01,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "paper #F5F1E6",
+        "background": "slate #2E4034",
+        "backgroundAsRendered": "#2E4034 solid",
+        "ratio": 9.8,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "ink #1F2A22",
+        "background": "paper #F5F1E6",
+        "backgroundAsRendered": "#F5F1E6 solid",
+        "ratio": 13.17,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "sage #5A6B58",
+        "background": "paper #F5F1E6",
+        "backgroundAsRendered": "#F5F1E6 solid",
+        "ratio": 5.06,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "ink #1F2A22",
+        "background": "leaf #8FBF7A",
+        "backgroundAsRendered": "#8FBF7A solid (CTA button)",
+        "ratio": 7.01,
+        "size": "normal",
+        "pass": true
+      }
+    ],
+    "contrastNote": "All ratios computed from the hex values with the WCAG relative-luminance formula (script, not estimated). Leaf #8FBF7A was chosen over a deeper green so normal-size leaf text on ink passes (7.01:1) and ink text on a leaf CTA passes (7.01:1). Sage is paper-only; leaf is never used as small text on paper."
+  },
+  "type": {
+    "families": [
+      "system-ui"
+    ],
+    "scale": {
+      "basePx": 17,
+      "ratio": 1.25,
+      "h1": "clamp(40px, 7vw, 84px)",
+      "h2": "clamp(28px, 4vw, 40px)",
+      "display": "clamp(56px, 10vw, 120px)"
+    },
+    "bodyMinPx": 17,
+    "labelMinPx": 12
+  },
+  "hero": {
+    "framing": "full-bleed-photo",
+    "desktopComposition": "Full-bleed photo field: the nursery photo covers the right 62% of the hero edge to edge; a dark ink panel overlaps the photo's left edge by design (editorial-asymmetric overlap, not a clean 50/50 split). H1 breaks across the seam (\"Tanaman kembali / sehat hari ini.\"). No giant time numeral — the photo is the anchor. Evidence line, one CTA row (Booking kunjungan + Lihat layanan & harga), price anchor \"Perawatan dari Rp25.000\". The photo IS the hero; the type sits on its edge.",
+    "mobileComposition": "Independent composition: photo as a top band (18vh, full-bleed, no text over it); ink panel below with H1, evidence line, and CTA stacked. The evidence line and CTA must sit inside the first viewport at 390x844. Gutter 20px at 390px.",
+    "evidence": "Selasa–Minggu 09.00–18.00, Senin tutup · 6 kursi tunggu · Teh herbal Rp15.000",
+    "visualSubject": "Placeholder image of a plant nursery (fixture stub, not a real photo) — the plants are the proof, not an illustration. Honestly captioned in the footer.",
+    "maxElements": 7,
+    "visualAssetPath": "assets/nursery-hero.jpg",
+    "visualAssetType": "placeholder image",
+    "visualAssetPurpose": "The hero's proof: the nursery photo IS the hero — a full-bleed field on the right 62%, with the H1 breaking across the photo/panel seam. The photo does the talking; the text stays short.",
+    "primaryCTA": {
+      "label": "Booking kunjungan",
+      "destination": "#pesan",
+      "expectedResult": "Jumps to the booking form (#pesan); the visitor picks a service and sees its live price before committing.",
+      "placement": "Hero, in the CTA row directly under the evidence line"
+    },
+    "secondaryCTA": {
+      "label": "Lihat layanan & harga",
+      "destination": "#layanan"
+    }
+  },
+  "text": {
+    "maxWordsPerSection": 160
+  },
+  "sections": [
+    {
+      "name": "Hero",
+      "purpose": "State the offer in one glance: this is a nursery, it opens at 09.00, booking starts here.",
+      "visualIdea": "Photo-field hero with an overlapping ink panel: the nursery photo is the hero, the H1 breaks across the photo/panel seam. No giant time numeral — the photo is the anchor."
+    },
+    {
+      "name": "Layanan & Harga",
+      "purpose": "Every price scannable at a glance; the visitor's first job is price.",
+      "visualIdea": "Price board on a paper band — full-width rows under a 2px ink rule: service name in bold left, one short line, price as a large bold ink numeral right. Leaf rule separates the two groups (perawatan / tanam & antar). \"Plus harga pot/media\" as a small sage note under the row, never hidden."
+    },
+    {
+      "name": "Cara Booking",
+      "purpose": "Explain the same-day rule (before 10.00) and drop-off in three steps, without a card grid.",
+      "visualIdea": "Photo-led steps: the potting-tools photo is the section's left column (tall, full-height); the three steps run down the right as a numbered rule-strip (01–03) joined by one continuous leaf rule. On mobile the photo becomes a top band and the steps stack."
+    },
+    {
+      "name": "Di Dalam Kebun",
+      "purpose": "Show the place: two different corners of a nursery, honestly captioned.",
+      "visualIdea": "Two captioned figures, no repeat: the greenhouse photo (greenhouse.jpg) and the pots-shelf photo (pots.jpg) side by side on paper, with short captions (\"Foto: …\") and one honest line in the section intro (placeholder images, used as illustration, not photos of Kebun Daun). No facts strip — the seats/tea/drop-off facts already appear in the hero and step 03."
+    },
+    {
+      "name": "Jam & Lokasi",
+      "purpose": "Answer \"are you open now, where are you\" with the same directness as the hero; the closed Monday is visible, not footnoted.",
+      "visualIdea": "Timetable on slate: days in paper, hours as large tabular numerals; the Monday row reads \"SENIN — TUTUP\" in leaf with the hours struck through. Address as a large address block, not a card."
+    },
+    {
+      "name": "Booking (form)",
+      "purpose": "The primary conversion action: book one service for a day, with the Monday rule enforced.",
+      "visualIdea": "Editorial two-column form on a paper band: left column is the rules in plain language (demo-only, no data sent, before 10.00 for same-day, drop-off only, pay at the shop) plus a compact hours timetable; right column is the booking — service select with a live price, name, date, and an ink submit button. Errors appear as a visible list above the form, never silently."
+    },
+    {
+      "name": "Footer",
+      "purpose": "Close with the photo credits and the demo-only status, plainly stated.",
+      "visualIdea": "Dark ink footer; three short columns (identity, hours, short services) in paper; the photo credits and demo disclaimer in full."
+    }
+  ],
+  "spacing": {
+    "minSideGutterPx": 20,
+    "maxLineLengthChars": 68
+  },
+  "imagery": [
+    {
+      "source": "Synthetic fixture placeholder — no real photo; the file is a stub.",
+      "rights": "Fixture-only placeholder; not a real photo.",
+      "kind": "photo",
+      "crop": "Placeholder stub, used full-bleed right (desktop) / top band (mobile)",
+      "localFile": "assets/nursery-hero.jpg",
+      "loadEvidence": "Fixture placeholder; the validator checks size > 0 on disk.",
+      "role": "hero",
+      "assetType": "placeholder image (synthetic fixture)",
+      "subject": "Plant nursery interior — potted plants on shelves, a wall of green behind them",
+      "purpose": "The hero image: the nursery itself is the offer."
+    },
+    {
+      "source": "Synthetic fixture placeholder — no real photo; the file is a stub.",
+      "rights": "Fixture-only placeholder; not a real photo.",
+      "kind": "photo",
+      "crop": "Placeholder stub, left column of Cara Booking",
+      "localFile": "assets/potting-tools.jpg",
+      "loadEvidence": "Fixture placeholder; the validator checks size > 0 on disk.",
+      "role": "offer",
+      "assetType": "placeholder image (synthetic fixture)",
+      "subject": "Potting tools — trowels, shears and a watering can arranged on a bench",
+      "purpose": "Carries the Cara Booking section as its left column, so the steps are photo-led instead of a card grid."
+    },
+    {
+      "source": "Synthetic fixture placeholder — no real photo; the file is a stub.",
+      "rights": "Fixture-only placeholder; not a real photo.",
+      "kind": "photo",
+      "crop": "Placeholder stub, small captioned figure in Di Dalam Kebun",
+      "localFile": "assets/pots.jpg",
+      "loadEvidence": "Fixture placeholder; the validator checks size > 0 on disk.",
+      "role": "proof",
+      "assetType": "placeholder image (synthetic fixture)",
+      "subject": "Pots shelf — terracotta pots, soil bags and plant food on a shelf",
+      "purpose": "Second corner of the nursery in Di Dalam Kebun; proves the place is real."
+    },
+    {
+      "source": "Synthetic fixture placeholder — no real photo; the file is a stub.",
+      "rights": "Fixture-only placeholder; not a real photo.",
+      "kind": "photo",
+      "crop": "Placeholder stub, first figure in Di Dalam Kebun",
+      "localFile": "assets/greenhouse.jpg",
+      "loadEvidence": "Fixture placeholder; the validator checks size > 0 on disk.",
+      "role": "supporting",
+      "assetType": "placeholder image (synthetic fixture)",
+      "subject": "Greenhouse — young plants on benches under a glass roof",
+      "purpose": "First corner of the nursery in Di Dalam Kebun; paired with pots.jpg so no photo repeats."
+    }
+  ],
+  "interactions": [
+    {
+      "name": "Booking form",
+      "purpose": "Primary conversion: book one service for a day and show its price before the visitor commits.",
+      "expectedBehaviour": "Service select (6 services, prices as briefed) shows a live price. Name and date are required. A Monday date is rejected with a visible message (\"Kami tutup hari Senin — pilih hari lain\") and the hero's open/closed pill must agree with the form's decision. A same-day booking after 10.00 is confirmed for the NEXT working day, stated plainly in the confirmation. Empty submit shows a visible error panel listing every missing field. Valid submit shows a demo-only confirmation with service, price, date and day-note, stating plainly that no data is sent or stored. No invented facts: hours exactly 09.00–18.00, Monday closed.",
+      "reducedMotion": "No motion in the form. Focus moves to the error panel on failed submit; focus moves to the confirmation on success."
+    },
+    {
+      "name": "Skip link + anchor navigation",
+      "purpose": "Keyboard access to the main content and sections.",
+      "expectedBehaviour": "Skip link \"Lewati ke konten utama\" moves keyboard focus to <main id=\"utama\" tabindex=\"-1\">. Visible 3px leaf focus outline on all focusable elements. No trap; tab order follows the visual order.",
+      "reducedMotion": "Anchor jumps are instant (scroll-behavior: auto under reduced motion)."
+    }
+  ],
+  "banList": [
+    "Cream-paper dominant page field",
+    "Georgia or any serif display type",
+    "Symmetric 50/50 two-column hero (text left / photo card right)",
+    "Card grids for services, steps, or hours",
+    "Dotted-leader price ledger",
+    "Terracotta / rust as the dominant accent",
+    "Generic AI-default fingerprints: all-caps eyebrow + middle-dot meta line, numbered 01/02/03 markers on non-sequences, fade-and-slide on every section, italic accent word in the headline",
+    "Any invented commercial fact (testimonials, ratings, WhatsApp number, extra services, scarcity claims without a source)",
+    "Presenting a placeholder image as a photo of Kebun Daun — every image is captioned as a placeholder",
+    "Long paragraphs: no section over 160 visible words"
+  ],
+  "antiDefault": {
+    "genericDefault": "Cream paper page, Georgia serif headline with an italic accent word, two-column hero with text on the left and a small plant photo in a rounded card on the right, services in a card grid with icons, rust/terracotta accents, numbered 01–04 steps.",
+    "whatChanged": "Dark leaf green is the dominant field (paper is only a secondary band); display type is system-ui 800/900 uppercase with no serif anywhere; the hero is a full-bleed photo field with an overlapping ink panel, not a 50/50 split; the services are a price board with giant numerals, not cards; the accent is leaf green on dark ink, not rust on cream; the images are labelled placeholders, not claimed photos."
+  },
+  "aestheticRisk": "A photo-led hero for a fictional business — the images are placeholders, not photos of this shop. Justified because the owner's verdicts prove imagery is mandatory and a fictional business has no photos of its own; mitigated by honest captioning (\"Gambar placeholder — bukan foto Kebun Daun\") and by never claiming the images show this shop. If the owner finds the placeholders misleading, the fix is stronger captioning, not removing the images.",
+  "signatureElement": "Foto nursery full-bleed — the nursery photo as the site's face, full-bleed with the headline breaking across the photo/panel seam and no giant time numeral. The photo is the one thing no other build in this series has.",
+  "operatorApproval": {
+    "by": "Muse — v2.1 migration of the synthetic fixture contract (2026-12-02); same site, no visual change",
+    "date": "2026-12-02",
+    "version": "2.1 (migration of the v1.2 synthetic fixture contract; same site, no visual change)"
+  },
+  "motion": {
+    "library": "gsap",
+    "files": [
+      "vendor/gsap.min.js",
+      "vendor/ScrollTrigger.min.js"
+    ],
+    "heroLoadInMs": 900,
+    "revealCount": 21,
+    "parallaxPct": 6,
+    "parallaxCentred": true,
+    "parallaxOversizePct": 18,
+    "reducedMotion": true
+  },
+  "stance": {
+    "sourceTruth": "A nursery is judged by the plants you can see — real photos, real prices, real hours — not by promises.",
+    "sourceTruthEvidence": "INFERRED",
+    "for": "Showing the real plants, real prices and real hours, with nothing invented and nothing hidden.",
+    "against": "Generic promises, invented testimonials and ratings, and stock-photo polish that makes every nursery look the same."
+  },
+  "loadBearingIdea": "The nursery photo IS the hero — full-bleed, with the headline breaking across the photo/panel seam. Remove the photo and the site collapses into another text-led template with a price list.",
+  "majorDecisions": [
+    {
+      "decision": "Hero is a full-bleed nursery photo (right 62%) with an overlapping ink panel, not a 50/50 text/photo split.",
+      "rejectedAlternative": "Two-column hero: headline left, plant photo in a rounded card right (the AI default).",
+      "reasonClass": "original",
+      "reason": "The photo is the one thing no other build in this series has; it is the proof the thesis promises.",
+      "cost": "The whole first impression depends on one placeholder image that is not of this (fictional) shop.",
+      "mitigation": "Honest captioning in the footer and section intro; the ink panel carries the text so the hero still reads if the photo fails to load."
+    },
+    {
+      "decision": "Services are a price board with giant numerals on a paper band, not service cards.",
+      "rejectedAlternative": "Card grid with icons, one card per service.",
+      "reasonClass": "original",
+      "reason": "The visitor's first job is price; a board makes every price scannable in one glance.",
+      "cost": "Less room per service — no space for a paragraph of description.",
+      "mitigation": "One short line per service; 'plus harga pot/media' as a small sage note under the row, never hidden."
+    },
+    {
+      "decision": "Deep leaf green is the dominant field with leaf green as the accent; no cream paper, no serif, no rust.",
+      "rejectedAlternative": "Cream paper page, Georgia serif headline, rust/terracotta accents.",
+      "reasonClass": "trend",
+      "reason": "The default is what every AI build does; a nursery that 'does not talk much' reads as dark, direct and calm.",
+      "cost": "Dark fields age fast and demand perfect contrast; leaf on dark is easy to get wrong.",
+      "mitigation": "All contrast pairs pre-computed from hex (7 pairs); leaf is never small text on paper, sage is paper-only."
+    },
+    {
+      "decision": "GSAP + ScrollTrigger motion with centred parallax (drift -3% to +3%), 21 scroll reveals, 900ms hero load-in.",
+      "rejectedAlternative": "Static page, or CSS-only fade-and-slide on every section.",
+      "reasonClass": "trend",
+      "reason": "Motion is the deciding gap for a first impression — a static site does not feel alive.",
+      "cost": "Motion can break layout: a parallax scale can ship a bright strip defect at 1920px if the oversize is wrong.",
+      "mitigation": "Parallax rules in the motion budget (centred drift, oversize >= drift, 1200ms load-in cap) plus a prefers-reduced-motion guard; reveal count checked against the render."
+    }
+  ],
+  "precommitmentPredictions": [
+    {
+      "dimension": "perception",
+      "claim": "A first-time visitor at 1440px can state the offer — a plant nursery that opens at 09.00 — within 5 seconds of the hero, without scrolling.",
+      "viewport": "1440px desktop hero, first viewport",
+      "passSignal": "Stranger 5-second test: the visitor names 'nursery tanaman' and 'buka 09.00'. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
+    },
+    {
+      "dimension": "responsive",
+      "claim": "At 390px the hero re-composes (photo top band, ink panel below) with zero horizontal overflow and the evidence line plus CTA inside the first viewport.",
+      "viewport": "390x844 mobile hero",
+      "passSignal": "qa-site 390px sweep: scrollWidth equals innerWidth and evidence + CTA are above the fold. STATUS: VERIFIED — 0 overflow at 320-1920 in the v1.2 QA run; evidence + CTA placement confirmed in the 390px render."
+    },
+    {
+      "dimension": "comprehension",
+      "claim": "A visitor can find the Repotting price (Rp45.000) in the price board without touching the form.",
+      "viewport": "1440px Layanan & Harga section",
+      "passSignal": "Stranger task test: the visitor reads 'Repotting Rp45.000' from the price board. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested."
+    }
+  ]
+}

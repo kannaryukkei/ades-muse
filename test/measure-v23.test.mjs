@@ -16,8 +16,9 @@
  * (same helpers, same qa.json shape); only the verdict is gone.
  *
  * The fixture is COPIED into a temp dir before each run (fs.mkdtemp) —
- * qa output is never written into the repo fixture. The Roda Pagi
- * inactive-path test likewise copies examples/roda-pagi to temp first.
+ * qa output is never written into the repo fixture. The synthetic-site
+ * inactive-path test likewise copies test/fixtures/synthetic-site to temp
+ * first.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -262,21 +263,27 @@ test('integration: BROKEN variant now PASSES both scripts — its defects were f
   assert.ok(commercial.checks.every((c) => c.ok === true));
 });
 
-test('integration: without --v23 the v2.3 gates are NOT_APPLICABLE (Roda Pagi, v2.2 contract)', { timeout: 180000 }, () => {
-  assert.ok(existsSync(join(repoRoot, 'examples', 'roda-pagi', 'index.html')), 'roda-pagi fixture missing');
-  const dir = copyToTemp(join(repoRoot, 'examples', 'roda-pagi'));
-  const site = runScript('qa-site.mjs', dir, ['--closed-day', 'minggu']);
-  assert.equal(site.status, 0, `qa-site on Roda Pagi (no --v23) failed:\n${site.stdout}\n${site.stderr}`);
+test('integration: without --v23 the v2.3 gates are NOT_APPLICABLE (synthetic site, v2.2 contract)', { timeout: 180000 }, () => {
+  // The synthetic fixture site (test/fixtures/synthetic-site, v2.2
+  // contract for the fictional nursery 'Kebun Daun', closed Monday) plays
+  // the role the Roda Pagi example used to play: a pre-v2.3 site the v2.3
+  // gates must ignore. It passes qa-site and qa-commercial outright (the
+  // form, images, gutters and touch targets are all real), so a failure
+  // here means the gates fired, not the site.
+  assert.ok(existsSync(join(repoRoot, 'test', 'fixtures', 'synthetic-site', 'index.html')), 'synthetic-site fixture missing');
+  const dir = copyToTemp(join(repoRoot, 'test', 'fixtures', 'synthetic-site'));
+  const site = runScript('qa-site.mjs', dir, ['--closed-day', 'senin']);
+  assert.equal(site.status, 0, `qa-site on synthetic site (no --v23) failed:\n${site.stdout}\n${site.stderr}`);
   assert.match(site.stdout, /v2\.3 gates: NOT_APPLICABLE/);
   const qa = JSON.parse(readFileSync(join(dir, 'qa', 'qa.json'), 'utf8'));
   assert.equal(qa.v23.active, false);
   assert.equal(qa.v23.sections.length, 0);
 
   const comm = runScript('qa-commercial.mjs', dir, []);
-  assert.equal(comm.status, 0, `qa-commercial on Roda Pagi (no --v23) failed:\n${comm.stdout}\n${comm.stderr}`);
+  assert.equal(comm.status, 0, `qa-commercial on synthetic site (no --v23) failed:\n${comm.stdout}\n${comm.stderr}`);
   assert.match(comm.stdout, /v2\.3 gates: NOT_APPLICABLE/);
   const commercial = JSON.parse(readFileSync(join(dir, 'qa', 'commercial.json'), 'utf8'));
-  // Roda's contract carries schemaVersion as the JSON number 2.2, and
+  // The synthetic contract carries schemaVersion as the JSON number 2.2, and
   // qa-commercial stamps the contract's version verbatim when the v2.3
   // gates are inactive (pre-existing behaviour).
   assert.equal(commercial.schemaVersion, 2.2);

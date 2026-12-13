@@ -7,83 +7,92 @@
     "id": "fixture-clean",
     "tokens": [
       {
-        "name": "ink",
-        "hex": "#1A1512",
+        "name": "ground",
+        "hex": "#211812",
         "role": "brand",
-        "roleText": "brand"
+        "roleText": "Brand field — warm near-black, tidak pernah hitam murni (apple/starbucks: never pure black); hero scrim, dark bands, footer. Nama ADES dari peran (sintesis, bukan dari referensi); nilai yang sama dipakai sebagai teks near-black di atas canvas (14,35:1)."
       },
       {
-        "name": "paper",
-        "hex": "#F7F2E8",
+        "name": "band",
+        "hex": "#33271F",
         "role": "background",
-        "roleText": "background"
+        "roleText": "Secondary dark field — band gelap selang-seling (apple: color change IS the divider). Nama ADES dari peran (sintesis, bukan dari referensi)."
       },
       {
-        "name": "orange",
-        "hex": "#F4600C",
+        "name": "canvas",
+        "hex": "#E9E9E7",
+        "role": "background",
+        "roleText": "Warm off-white page floor (starbucks warm cream, digeser ke #E9E9E7 oleh batas binary cream-palette + jarak benchmark: tint R-B<=4, delta >=20 dari semua canvas benchmark, probed 13 Des 2026 — kehangatan tinggal jejak); kontras ground/canvas naik, tetap >= 4,5."
+      },
+      {
+        "name": "primary",
+        "hex": "#962C3F",
         "role": "signal",
-        "roleText": "signal"
+        "roleText": "Satu aksen oxblood — hue dari keluarga aksen airbnb (Rausch, dihitung dari hex-nya), dikalibrasi lebih gelap/redup per starbucks tier rule; putih di atasnya 7,70:1."
       },
       {
-        "name": "steel",
-        "hex": "#6B5D4F",
+        "name": "muted",
+        "hex": "#6E6153",
         "role": "text",
-        "roleText": "text"
+        "roleText": "Secondary text on canvas only (4,94:1 di atas canvas); tidak pernah di atas ground."
       },
       {
-        "name": "white",
+        "name": "field",
         "hex": "#FFFFFF",
-        "role": "background",
-        "roleText": "field"
+        "role": "text",
+        "roleText": "Light field — form dan field backgrounds; ground text on field. Nama ADES dari peran (sintesis, bukan dari referensi)."
       }
     ],
     "contrast": [
       {
-        "text": "ink #1A1512",
-        "background": "paper #F7F2E8",
-        "ratio": 16.23,
+        "text": "ground #211812",
+        "background": "canvas #E9E9E7",
+        "ratio": 14.35,
         "size": "normal"
       },
       {
-        "text": "steel #6B5D4F",
-        "background": "paper #F7F2E8",
-        "ratio": 5.7,
+        "text": "muted #6E6153",
+        "background": "canvas #E9E9E7",
+        "ratio": 4.94,
         "size": "normal"
       },
       {
-        "text": "white #FFFFFF",
-        "background": "ink #1A1512",
-        "ratio": 18.1,
+        "text": "field #FFFFFF",
+        "background": "ground #211812",
+        "ratio": 17.44,
         "size": "normal"
       },
       {
-        "text": "ink #1A1512",
-        "background": "orange #F4600C",
-        "ratio": 5.63,
+        "text": "field #FFFFFF",
+        "background": "primary #962C3F",
+        "ratio": 7.7,
         "size": "large"
       }
     ]
   },
   "colorRoles": {
     "roles": {
-      "ink": "brand",
-      "paper": "background",
-      "orange": "signal",
-      "steel": "text",
-      "white": "background"
+      "ground": "brand",
+      "band": "background",
+      "canvas": "background",
+      "primary": "signal",
+      "muted": "text",
+      "field": "text"
     },
-    "signalHex": "#F4600C"
+    "signalHex": "#962C3F",
+    "signalMaxElements": 6
   },
   "type": {
     "families": [
-      "Space Grotesk",
-      "Inter"
+      "Manrope",
+      "Manrope"
     ],
     "scale": {
-      "basePx": 17,
+      "basePx": 16,
       "ratio": 1.25,
-      "h1": "clamp(2rem, 9vw, 3.5rem)",
-      "h2": "clamp(1.5rem, 6vw, 2.5rem)"
+      "h1": "clamp(34px, 5.5vw, 54px)",
+      "h2": "clamp(34px, 5.5vw, 54px)",
+      "display": "clamp(34px, 5.5vw, 54px)"
     },
     "bodyMinPx": 16,
     "labelMinPx": 12,
@@ -92,7 +101,7 @@
     }
   },
   "spacing": {
-    "minSideGutterPx": 20,
+    "minSideGutterPx": 24,
     "maxLineLengthChars": 72
   },
   "hero": {

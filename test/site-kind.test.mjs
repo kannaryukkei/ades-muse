@@ -26,8 +26,15 @@ import { readQa } from './fixtures/d1d2/stage.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..');
-const RODA_CONTRACT = JSON.parse(readFileSync(join(REPO, 'examples', 'roda-pagi', 'visual-contract.json'), 'utf8'));
-const RODA_CONTENT = JSON.parse(readFileSync(join(REPO, 'examples', 'roda-pagi', 'content.json'), 'utf8'));
+// Basis kalibrasi (F-13): kasus landing = kontrak sintetis netral v2.2
+// (nurseri fiktif 'Kebun Daun', test/fixtures/synthetic-site); kasus
+// fungsional = kontrak Pangkas Kalimas (examples/proof-barbershop), yang
+// sudah siteKind functional + scaffold editorial-ledger + form 5 langkah
+// + type.fonts Manrope self-host. Tidak ada lagi basis Roda Pagi di sini.
+const SYNTHETIC_CONTRACT = JSON.parse(readFileSync(join(REPO, 'test', 'fixtures', 'synthetic-site', 'visual-contract.json'), 'utf8'));
+const SYNTHETIC_CONTENT = JSON.parse(readFileSync(join(REPO, 'test', 'fixtures', 'synthetic-site', 'content.json'), 'utf8'));
+const KALIMAS_CONTRACT = JSON.parse(readFileSync(join(REPO, 'examples', 'proof-barbershop', 'visual-contract.json'), 'utf8'));
+const KALIMAS_CONTENT = JSON.parse(readFileSync(join(REPO, 'examples', 'proof-barbershop', 'content.json'), 'utf8'));
 
 const FORM_STEPS = [
   { label: 'Pilih layanan', kind: 'service' },
@@ -246,12 +253,13 @@ test('M14: Manrope dengan @font-face src url() + preload + size-adjust lolos', (
 // ---------------------------------------------------------------------------
 
 test('compiler: type.fonts meng-emit @font-face self-host + preload + meta site-kind', () => {
-  const c = JSON.parse(JSON.stringify(RODA_CONTRACT));
+  // Kasus fungsional: kontrak Kalimas (siteKind functional, scaffold
+  // editorial-ledger, form 5 langkah) + type.fonts Manrope self-host.
+  const c = JSON.parse(JSON.stringify(KALIMAS_CONTRACT));
   c.siteKind = 'functional';
-  c.scaffold = 'monument';
   c.form = { steps: FORM_STEPS.slice(0, 3) };
   c.type = { ...c.type, families: ['Manrope'], fonts: [{ family: 'Manrope', file: 'assets/fonts/manrope-latin.woff2', weightRange: [200, 800] }] };
-  const { html, report } = compileContract(c, RODA_CONTENT);
+  const { html, report } = compileContract(c, KALIMAS_CONTENT);
   assert.match(html, /<meta name="site-kind" content="functional">/);
   assert.match(html, /@font-face\{font-family:'Manrope';src:url\(assets\/fonts\/manrope-latin\.woff2\) format\('woff2'\);font-weight:200 800;font-style:normal;font-display:swap\}/);
   assert.match(html, /<link rel="preload" as="font" type="font\/woff2" crossorigin href="assets\/fonts\/manrope-latin\.woff2">/);
@@ -259,10 +267,26 @@ test('compiler: type.fonts meng-emit @font-face self-host + preload + meta site-
 });
 
 test('compiler: tanpa type.fonts tidak ada @font-face Manrope dan meta site-kind = landing', () => {
-  const c = JSON.parse(JSON.stringify(RODA_CONTRACT));
+  // Kasus landing: kontrak sintetis netral v2.2 (tanpa siteKind -> landing,
+  // tanpa type.fonts, families system-ui) + konten sintetis yang sama.
+  // Seperti di scaffold.test.mjs, fixture v2.2 ini mendahului compiler
+  // v2.7, jadi test menyuntikkan field bentuk-v2.7 yang kini diwajibkan
+  // compileContract — layout deal (Kalimas, dipangkas ke 7 section),
+  // colorRoles dari token paletnya sendiri, dan satu layoutPattern per
+  // section — tanpa mengubah fixture.
+  const c = JSON.parse(JSON.stringify(SYNTHETIC_CONTRACT));
+  const kalimas = JSON.parse(JSON.stringify(KALIMAS_CONTRACT));
+  const deal = JSON.parse(JSON.stringify(kalimas.directionApplied.deal));
+  deal.layout.composition.sections = deal.layout.composition.sections.slice(0, c.sections.length);
+  deal.layout.spacing.sectionGapsPx = deal.layout.spacing.sectionGapsPx.slice(0, c.sections.length - 1);
+  c.directionApplied = { deal };
+  c.colorRoles = { roles: { ink: 'brand', slate: 'background', paper: 'background', leaf: 'signal', sage: 'text', white: 'text' }, signalHex: '#8FBF7A', signalMaxElements: 6, signalPlacements: ['header a.cta', 'hero a.cta', 'button.submit', 'span.status', 'h1 .line.hl'] };
+  const PATTERN_BY_SECTION = { Hero: 'hero', 'Layanan & Harga': 'price-board', 'Cara Booking': 'steps', 'Di Dalam Kebun': 'gallery', 'Jam & Lokasi': 'timetable', 'Booking (form)': 'form', Footer: 'single-column' };
+  c.sections.forEach((s) => { s.layoutPattern = PATTERN_BY_SECTION[s.name]; });
   c.scaffold = 'monument';
   c.form = { steps: FORM_STEPS.slice(0, 3) };
-  const { html } = compileContract(c, RODA_CONTENT);
+  delete c.type.fonts;
+  const { html } = compileContract(c, SYNTHETIC_CONTENT);
   assert.match(html, /<meta name="site-kind" content="landing">/);
   assert.doesNotMatch(html, /@font-face\{font-family:'Manrope'/);
   assert.doesNotMatch(html, /rel="preload" as="font"/);

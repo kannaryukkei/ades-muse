@@ -3,11 +3,12 @@
 // scripts/qa-site.mjs.
 //
 // The gates are OPT-IN (--rendered-audit), following the v2.3–v2.6
-// precedent: the canonical proof build (Roda Pagi) and the v23–v26
-// fixtures still carry 13–14px label/disclaimer copy, so an always-on
-// gate would fail them. The fixtures below are five small sites under
-// test/fixtures/rendered-audit ("Bengkel Roda", a bike workshop), all
-// built to isolate the new gates:
+// precedent: the v23–v26 fixtures still carry 12px kicker labels,
+// 12px badges and 13.6px gallery captions, and the always-on flip
+// (scripts/qa-site.mjs default) has not been re-proven against them —
+// see replace-fixtures.md, F-16. The fixtures below are five small
+// sites under test/fixtures/rendered-audit (a fictional bike
+// workshop), all built to isolate the new gates:
 //
 //   clean          — passes with the flag: 1 H1, 6 sections, body >=
 //                    16px, nav >= 14px, metadata >= 11px, disclosures

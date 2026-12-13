@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { selectReferences, principlesFor } from '../scripts/reference-learnings.mjs';
-import { deriveDeal, hslToHex, REFERENCE_DEAL_VERSION, sectionSpacingByValue } from '../scripts/reference-deal.mjs';
+import { deriveDeal, deriveLayout, hslToHex, REFERENCE_DEAL_VERSION, sectionSpacingByValue } from '../scripts/reference-deal.mjs';
 import { dealDirection, loadBenchmarkPalettes } from '../scripts/direction.mjs';
 import { applyDirection } from '../scripts/apply-direction.mjs';
 import { compileContract } from '../src/compiler/compile.mjs';
@@ -65,12 +65,14 @@ test('deriveDeal: palet disintesis (bukan katalog, bukan benchmark), satu aksen'
   });
   assert.equal(deal.palette.id, 'ref-derived:pangkas-kalimas');
   const byName = Object.fromEntries(deal.palette.tokens.map((t) => [t.name, t.hex]));
-  assert.equal(byName.ink, '#211812');
-  assert.equal(byName.slate, '#33271F');
-  assert.equal(byName.paper, '#E9E9E7');
-  assert.equal(byName.signal, '#962C3F');
-  assert.equal(byName.steel, '#6E6153');
-  assert.equal(byName.white, '#FFFFFF');
+  // Fase 24 (A1/A2/A3): kosakata token baru — canvas/primary/muted
+  // terbukti referensi; ground/band/field sintesis ADES dari peran.
+  assert.equal(byName.ground, '#211812');
+  assert.equal(byName.band, '#33271F');
+  assert.equal(byName.canvas, '#E9E9E7');
+  assert.equal(byName.primary, '#962C3F');
+  assert.equal(byName.muted, '#6E6153');
+  assert.equal(byName.field, '#FFFFFF');
   assert.equal(deal.palette.tokens.filter((t) => t.role === 'signal').length, 1);
   assert.deepEqual(derivation.map((d) => d.axis), ['canvas', 'palette', 'palette-gate', 'palette-verification', 'type', 'hero', 'moment', 'layout-composition', 'layout-grid', 'layout-spacing']);
   for (const d of derivation) assert.ok(d.principles.length > 0 || d.axis === 'palette-verification' || d.axis === 'palette-gate', `${d.axis} harus mengutip prinsip (kecuali entri gate/verifikasi)`);
@@ -113,11 +115,11 @@ test('deriveDeal: fail closed bila prinsip one-accent tidak didukung >= 2 brand'
   );
 });
 
-test('dealDirection opt-in: referenceDerivedDeal ada, deal BUKAN dari katalog', () => {
+test('dealDirection default: referenceDerivedDeal ada, deal BUKAN dari katalog', () => {
+  // Fase 24 (D15): deriveDeal adalah DEFAULT — tidak perlu opt-in lagi.
   const out = dealDirection({
     input: BRIEF, catalogs, history,
     opts: {
-      deriveFromReferences: true,
       referenceIndex: index,
       referenceContradictions: [],
       referenceBrands: brands,
@@ -137,22 +139,46 @@ test('dealDirection opt-in: referenceDerivedDeal ada, deal BUKAN dari katalog', 
   assert.ok(out.referenceLearnings.selected.map((s) => s.brand).join(',').includes('airbnb'));
 });
 
-test('dealDirection tanpa opt-in: perilaku katalog lama tidak berubah', () => {
+test('dealDirection opt-in katalog: palet dari katalog, layout tetap dari referensi (C-14)', () => {
+  // Fase 24 (D15): katalog hanya via opt-in eksplisit. Deal katalog pun
+  // WAJIB membawa layout (C-14) — diturunkan via sumbu layout
+  // reference-deal, bukan dari katalog.
   const out = dealDirection({
     input: BRIEF, catalogs, history,
-    opts: { referenceIndex: index, referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks },
+    opts: {
+      useCatalogDeal: true, referenceIndex: index, referenceContradictions: [],
+      referenceBrands: brands, benchmarkPalettes: benchmarks, seed: 7,
+    },
   });
-  assert.equal(out.referenceDerivedDeal, null);
-  assert.ok(catalogs.palettes.some((p) => p.id === out.deal.palette.id), 'tanpa opt-in, palet harus dari katalog');
+  assert.ok(out.referenceDerivedDeal, 'record harus membawa referenceDerivedDeal (dengan catalogOptIn: true)');
+  assert.equal(out.referenceDerivedDeal.catalogOptIn, true);
+  assert.ok(catalogs.palettes.some((p) => p.id === out.deal.palette.id), 'opt-in katalog: palet harus dari katalog');
+  assert.ok(out.deal.layout, 'deal katalog opt-in WAJIB membawa layout (C-14)');
+  assert.equal(out.deal.layout.grid.contentMaxWidthPx, 1280);
+  assert.equal(out.deal.layout.grid.gutterPx, 24);
+  assert.ok(out.plan.layout, 'plan.layout katalog opt-in bukan null');
   assert.equal(out.contractOverrides.type.displayWeight, undefined);
   assert.equal(out.contractOverrides.type.h2Weight, undefined);
+});
+
+test('dealDirection default tanpa indeks referensi: fail-closed (bukan jatuh ke katalog)', () => {
+  // Fase 24 (D15): derive adalah default, dan derive butuh indeks
+  // referensi — tanpa indeks tidak ada fallback katalog diam-diam.
+  assert.throws(
+    () => dealDirection({
+      input: BRIEF, catalogs, history,
+      opts: { referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks },
+    }),
+    /reference/i,
+    'tanpa indeks referensi, jalur default harus THROW — bukan katalog',
+  );
 });
 
 test('apply-direction: sistem tipe turunan referensi diterapkan ke kontrak', () => {
   const out = dealDirection({
     input: BRIEF, catalogs, history,
     opts: {
-      deriveFromReferences: true, referenceIndex: index,
+      referenceIndex: index,
       referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks,
     },
   });
@@ -174,18 +200,36 @@ test('hslToHex: sintesis palet deterministik', () => {
 });
 
 test('compiler: h2Weight dipakai di CSS, default = displayWeight', () => {
-  const goldenContract = JSON.parse(readFileSync(join(REPO, 'examples', 'roda-pagi', 'visual-contract.json'), 'utf8'));
-  const goldenContent = JSON.parse(readFileSync(join(REPO, 'examples', 'roda-pagi', 'content.json'), 'utf8'));
-  const withH2 = JSON.parse(JSON.stringify(goldenContract));
-  withH2.scaffold = 'monument';
-  withH2.form = { steps: [{ label: 'Pilih layanan', kind: 'service' }, { label: 'Tanggal', kind: 'date' }, { label: 'Jam', kind: 'time' }] };
-  withH2.type = { ...withH2.type, h2Weight: 500, displayWeight: 700 };
-  const { html } = compileContract(withH2, goldenContent);
+  // Fase 24 (F-14): input BUKAN lagi kontrak golden Roda Pagi — kontrak
+  // sintetis netral, dibangun dari fixture turunan referensi
+  // (test/fixtures/d1d2/clean-contract.json) + field minimal yang
+  // dibutuhkan compiler Fase 24 (scaffold, form steps, signalPlacements,
+  // content.hours, directionApplied.deal.layout). Tidak ada satu pun
+  // nilai/identitas Roda Pagi di input ini.
+  const base = JSON.parse(readFileSync(join(REPO, 'test', 'fixtures', 'd1d2', 'clean-contract.json'), 'utf8'));
+  const layout = {
+    composition: { sections: [{ order: 1, id: 'hero', band: 'light' }, { order: 2, id: 'proof', band: 'dark' }] },
+    grid: { contentMaxWidthPx: 1280, columns: 6, gutterPx: 24 },
+    spacing: { sectionPaddingPx: 160, scalePx: [8, 16, 24, 48, 120, 128, 160], sectionGapsPx: [128, 160] },
+  };
+  const content = { hours: { openHour: 10, closeHour: 22, closedDayIndex: -1 } };
+  const synthetic = (h2Weight) => ({
+    ...base,
+    scaffold: 'monument',
+    hero: { framing: 'full-bleed-photo', copy: { kind: 'mood', promisesAttested: false } },
+    form: { steps: [{ label: 'Pilih layanan', kind: 'service' }, { label: 'Tanggal', kind: 'date' }, { label: 'Jam', kind: 'time' }] },
+    type: { ...base.type, displayWeight: 700, ...(h2Weight === undefined ? {} : { h2Weight }) },
+    colorRoles: { ...base.colorRoles, signalPlacements: ['hero-cta'], signalMaxElements: 6 },
+    sections: [
+      { id: 'hero', name: 'Hero', layoutPattern: 'hero' },
+      { id: 'proof', name: 'Bukti', layoutPattern: 'proof-strip' },
+    ],
+    directionApplied: { deal: { layout } },
+  });
+  const { html } = compileContract(synthetic(500), content);
   assert.match(html, /\.section-head h2\{[^}]*font-weight:500/);
   assert.match(html, /\.hero h1\{[^}]*font-weight:700/);
-  const noH2 = JSON.parse(JSON.stringify(withH2));
-  delete noH2.type.h2Weight;
-  const { html: html2 } = compileContract(noH2, goldenContent);
+  const { html: html2 } = compileContract(synthetic(undefined), content);
   assert.match(html2, /\.section-head h2\{[^}]*font-weight:700/);
 });
 
@@ -281,11 +325,12 @@ test('deriveDeal: layout-spacing fail closed bila korpus tanpa kesepakatan secti
   );
 });
 
-test('dealDirection opt-in: deal.layout + plan.layout tercatat; tanpa opt-in tidak ada', () => {
+test('dealDirection default: deal.layout + plan.layout tercatat; katalog opt-in pun membawa layout', () => {
+  // Fase 24 (D15 + C-14): derive adalah default dan SELALU membawa
+  // layout; plan.layout tidak pernah null lagi.
   const out = dealDirection({
     input: BRIEF, catalogs, history,
     opts: {
-      deriveFromReferences: true,
       referenceIndex: index,
       referenceContradictions: [],
       referenceBrands: brands,
@@ -298,10 +343,148 @@ test('dealDirection opt-in: deal.layout + plan.layout tercatat; tanpa opt-in tid
   assert.equal(out.plan.layout.spacing.sectionPaddingPx, 160);
   assert.deepEqual(out.plan.layout.spacing.sectionGapsPx, [120, 128, 160, 120, 128, 160, 120, 128]);
   assert.equal(out.plan.layout.composition.sections.length, 9);
-  const plain = dealDirection({
+  const catalog = dealDirection({
     input: BRIEF, catalogs, history,
+    opts: { useCatalogDeal: true, referenceIndex: index, referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks, seed: 7 },
+  });
+  assert.ok(catalog.deal.layout, 'deal katalog opt-in WAJIB membawa layout (C-14, bukan null)');
+  assert.ok(catalog.plan.layout, 'plan.layout katalog opt-in bukan null');
+  assert.equal(catalog.plan.layout.grid.gutterPx, 24);
+});
+
+test('deriveLayout: berdiri sendiri, dipakai jalur katalog opt-in (C-14)', () => {
+  const sel = selectedBarbershop();
+  const { layout, derivation } = deriveLayout({
+    selected: sel, principles: principlesFor(sel), brief: BRIEF, brandsData: brands,
+  });
+  assert.equal(layout.grid.contentMaxWidthPx, 1280);
+  assert.equal(layout.grid.columns, 6);
+  assert.equal(layout.grid.gutterPx, 24);
+  assert.equal(layout.spacing.sectionPaddingPx, 160);
+  assert.deepEqual(layout.composition.sections.map((s) => s.id), BRIEF.features.sections);
+  assert.deepEqual(derivation.map((d) => d.axis), ['layout-composition', 'layout-grid', 'layout-spacing']);
+  // Sama persis dengan layout yang dibawa deriveDeal (satu sumber).
+  const { deal } = deriveDeal({
+    selected: sel, principles: principlesFor(sel), brief: BRIEF,
+    brandsData: brands, benchmarks, catalogPalettes: catalogs.palettes,
+  });
+  assert.deepEqual(layout, deal.layout);
+});
+
+test('deriveDeal: palet katalog dengan nama berbeda tapi hex sama tetap DITOLAK (perbandingan hex)', () => {
+  // Fase 24 (A1): sesudah rename, perbandingan nama menjadi vakum —
+  // kesamaan katalog dicek dari HEX, bukan nama. Entri katalog yang
+  // hex-nya sama dengan palet turunan (walau namanya beda semua) harus
+  // tetap ditolak — kalau tidak, rename akan membuka lubang: palet
+  // katalog bisa lolos sebagai "turunan" hanya dengan ganti nama.
+  const sel = selectedBarbershop();
+  const base = {
+    selected: sel, principles: principlesFor(sel), brief: BRIEF,
+    brandsData: brands, benchmarks, catalogPalettes: catalogs.palettes,
+  };
+  const { deal } = deriveDeal(base);
+  const renamedCopy = {
+    id: 'katalog-rename',
+    tokens: deal.palette.tokens.map((t, i) => ({ name: `renamed-${i}`, hex: t.hex, role: t.role, roleText: t.roleText })),
+  };
+  assert.throws(
+    () => deriveDeal({ ...base, catalogPalettes: [renamedCopy] }),
+    /katalog/i,
+    'palet turunan yang hex-nya sama dengan katalog (walau namanya beda) harus THROW',
+  );
+  // Kontrol: entri katalog yang hex-nya BEDA tidak boleh memicu throw.
+  const different = {
+    id: 'katalog-lain',
+    tokens: deal.palette.tokens.map((t) => ({ ...t, hex: '#010203' })),
+  };
+  assert.doesNotThrow(() => deriveDeal({ ...base, catalogPalettes: [different] }));
+});
+
+test('LY-FALLBACK: PILOT_BRIEF (service-kind) lolos direction via korpus, provenance dicatat', () => {
+  // S4 teratasi: referensi service (framer/webflow/arc) tanpa bukti grid —
+  // grid + ritme + sebagian sumbu palet/tipe dicari lintas-korpus dengan
+  // aturan + ambang yang sama, dan fallbacknya DICATAT (bukan disembunyikan).
+  const pilotBrief = readJson('examples/ades-landing-page/brief.json');
+  const out = dealDirection({
+    input: pilotBrief, catalogs, history,
     opts: { referenceIndex: index, referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks },
   });
-  assert.equal(plain.deal.layout, undefined, 'deal katalog tidak membawa layout');
-  assert.equal(plain.plan.layout, null, 'plan katalog mencatat layout null, bukan karangan');
+  assert.ok(out.deal.layout, 'PILOT_BRIEF harus membawa layout');
+  assert.deepEqual(out.deal.layout.grid, { contentMaxWidthPx: 1280, columns: 6, gutterPx: 24 }, 'grid fallback = grid Kalimas (aturan sama, bukan default baru)');
+  assert.equal(out.deal.layout.spacing.sectionGapsPx.length, 12, '12 gap untuk 12 section non-footer (13 section - footer)');
+  assert.ok(out.deal.layout.spacing.sectionGapsPx.every((g) => [120, 128, 160].includes(g)), 'gap harus siklus tangga LY-S3');
+  const fb = (out.referenceDerivedDeal?.derivation ?? []).find((d) => d.axis === 'ly-fallback');
+  assert.ok(fb, 'fallback lintas-korpus harus dicatat sebagai entri ly-fallback');
+  assert.ok(fb.notes.length >= 1, 'harus ada minimal satu catatan fallback');
+  assert.ok(fb.notes.some((n) => n.startsWith('grid:')) || fb.notes.some((n) => n.includes('grid')), 'catatan harus menyebut grid');
+  // Hue turunan dari framer accent-blue (kromatik) — bukan hue 0 dari #ffffff.
+  const palette = (out.referenceDerivedDeal?.derivation ?? []).find((d) => d.axis === 'palette');
+  assert.ok(palette?.value.includes('primary=#2C6C96'), `hue aksen pilot harus #2C6C96 (framer accent-blue, hue 204), dapat ${palette?.value}`);
+});
+
+test('LY-FALLBACK: deal Kalimas byte-identik dengan baseline (fallback tidak memicu)', () => {
+  // Referensi terpilih Kalimas membawa semua bukti — tidak ada fallback
+  // yang boleh memicu, jadi deal + derivation harus sama persis.
+  // Baseline dibekukan di test/fixtures/kalimas-deal-baseline.json
+  // (DITULIS dari dealDirection pra-LY-FALLBACK; nilai kuncinya —
+  // palet, grid, gaps, sumbu derivasi — diverifikasi cocok dengan yang
+  // tercatat sebelum perubahan, jadi fixture ini bukan lingkaran yang
+  // ditulis ulang oleh kode yang diuji). /tmp TIDAK dipakai: ephemeral.
+  const kalimasBrief = readJson('runs/proof-input/brief-confirmed.json');
+  const baseline = readJson('test/fixtures/kalimas-deal-baseline.json');
+  const out = dealDirection({
+    input: kalimasBrief, catalogs, history,
+    opts: { referenceIndex: index, referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks },
+  });
+  // Invarian eksplisit (nilai tercatat pra-LY-FALLBACK) — test tidak
+  // hanya membandingkan dengan fixture, tapi dengan nilai yang dicatat.
+  const tokens = Object.fromEntries(out.deal.palette.tokens.map((t) => [t.name, t.hex]));
+  assert.deepEqual(tokens, { ground: '#211812', band: '#33271F', canvas: '#E9E9E7', primary: '#962C3F', muted: '#6E6153', field: '#FFFFFF' });
+  assert.deepEqual(out.deal.layout.grid, { contentMaxWidthPx: 1280, columns: 6, gutterPx: 24 });
+  assert.deepEqual(out.deal.layout.spacing.sectionGapsPx, [120, 128, 160, 120, 128, 160, 120, 128]);
+  assert.deepEqual((out.referenceDerivedDeal?.derivation ?? []).map((d) => d.axis), ['canvas', 'palette', 'palette-gate', 'palette-verification', 'type', 'hero', 'moment', 'layout-composition', 'layout-grid', 'layout-spacing']);
+  assert.deepEqual(out.deal, baseline.deal, 'deal Kalimas harus byte-identik dengan baseline pra-LY-FALLBACK');
+  assert.deepEqual(out.referenceDerivedDeal?.derivation, baseline.derivation, 'derivation Kalimas harus byte-identik (tidak ada entri ly-fallback baru)');
+});
+
+test('LY-FALLBACK: tanpa korpus tetap THROW (fail-closed, bukan katalog diam-diam)', () => {
+  // Batas fail-closed LY-FALLBACK: korpus (brandsData untuk grid/ritme,
+  // referenceIndex untuk prinsip) adalah SATU-SATUNYA pool fallback.
+  // Tanpa pool itu, sumbu tanpa bukti di referensi terpilih tetap THROW.
+  const sel = selectedBarbershop();
+  assert.throws(
+    () => deriveLayout({ selected: sel, principles: principlesFor(sel), brief: BRIEF, brandsData: null }),
+    /max content|layoutPattern/i,
+    'deriveLayout tanpa brandsData (tidak ada pool korpus) harus THROW',
+  );
+  const thin = [{ brand: 'todoist', source: 'design-md/todoist/DESIGN.md' }];
+  assert.throws(
+    () => deriveDeal({ selected: thin, principles: principlesFor(thin), brief: BRIEF, brandsData: brands }),
+    /canvas/i,
+    'deriveDeal fixture tipis tanpa referenceIndex harus THROW (tidak ada prinsip canvas di terpilih maupun korpus-prinsip)',
+  );
+  assert.throws(
+    () => dealDirection({ input: BRIEF, catalogs, history, opts: { referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks } }),
+    /tidak tersedia|tidak ditemukan/i,
+    'dealDirection tanpa indeks referensi harus THROW (bukan jatuh ke katalog)',
+  );
+});
+
+test('LY-FALLBACK: fixture tipis tanpa pool korpus tetap THROW; dengan korpus lolos (tercatat)', () => {
+  // Tanpa brandsData tidak ada pool korpus untuk grid/ritme — fixture yang
+  // referensi terpilihnya tanpa pola layout tetap THROW (fail-closed).
+  // Dengan korpus, LY-FALLBACK MENYELAMATKAN fixture tipis (itu gunanya)
+  // — tapi fallbacknya harus tercatat di derivation.
+  const thinSelected = [{ brand: 'todoist', source: 'design-md/todoist/DESIGN.md' }];
+  const thinPrinciples = principlesFor(thinSelected);
+  assert.throws(
+    () => deriveLayout({ selected: thinSelected, principles: thinPrinciples, brief: BRIEF, brandsData: null }),
+    /tidak ada|tidak bisa/i,
+    'deriveLayout atas referensi tanpa pola layout, tanpa brandsData, harus THROW (tidak ada pool korpus untuk fallback)',
+  );
+  const rescued = deriveLayout({ selected: thinSelected, principles: thinPrinciples, brief: BRIEF, brandsData: brands, referenceIndex: index });
+  assert.deepEqual(rescued.layout.grid, { contentMaxWidthPx: 1280, columns: 6, gutterPx: 24 }, 'grid fallback korpus = grid Kalimas');
+  const fb = rescued.derivation.find((d) => d.axis === 'ly-fallback');
+  assert.ok(fb, 'fallback lintas-korpus harus dicatat di derivation');
+  assert.ok(fb.notes.some((n) => n.includes('grid')), 'catatan fallback harus menyebut grid');
 });

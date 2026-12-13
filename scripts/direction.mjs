@@ -9,11 +9,20 @@
  *
  * What this stage does — and what it is NOT:
  * - It DEALS the direction (taste-skill: "Deal, never choose by taste"):
- *   palette + type pairing + hero framing + dealt moment are drawn from
- *   data/direction-catalogs.json with a SEEDED PRNG, checked against
- *   data/direction-history.json so the tuple (palette, hero, moment)
- *   differs from every earlier page of the same kind ("pages differ").
- *   First deal stands; re-deal only on a history clash.
+ *   palette + type pairing + hero framing + dealt moment + layout are
+ *   DERIVED from the reference learnings (scripts/reference-deal.mjs,
+ *   fail-closed, deterministic) — the DEFAULT path since Fase 24 (D15).
+ *   The seeded-PRNG catalog deal (data/direction-catalogs.json) is an
+ *   EXPLICIT OPT-IN only (brief.direction.useCatalogDeal === true, or
+ *   CLI --use-catalog-deal): every catalog entry is a face that has
+ *   already been used (ades-v9, roda-pagi, pangkas-senja, arunika,
+ *   registry-proof), so the catalog must never again be the silent
+ *   default. The catalog stays as the history/distance benchmark
+ *   (deriveDeal proves the synthesised palette differs from every
+ *   catalog palette, by hex) — not as a deal source.
+ *   First deal stands; re-deal only on a history clash (catalog path).
+ *   A reference-derived deal that clashes with history FAILS loudly —
+ *   a deterministic deal cannot be re-dealt (the operator decides).
  * - It WRITES the two-pass plan (frontend-design): token system (4–6
  *   named hex), typefaces + roles, layout concept in one sentence +
  *   ASCII wireframe, alignment, uniqueness principle, and the
@@ -44,7 +53,9 @@
  * every entry is sourced from a contract/brief/pattern already in this
  * repo. The MECHANISM is taste-skill's; the CONTENT is not a copy of
  * taste-skill's palettes.json/type.json (audit: ANTRE — adapt, don't
- * copy verbatim).
+ * copy verbatim). Since Fase 24 (D15) the catalog is an OPT-IN-ONLY
+ * deal source (see above) and the history/distance benchmark for the
+ * reference-derived deal — never the silent default.
  *
  * Usage:
  *   node scripts/direction.mjs <brief.json|visual-contract.json>
@@ -52,16 +63,20 @@
  *     [--catalogs data/direction-catalogs.json]
  *     [--out <dir>] [--record] [--kind <kind>] [--seed <n>]
  *     [--pin-palette <id>] [--pin-hero <id>] [--pin-type <id>] [--pin-moment <id>]
+ *     [--use-catalog-deal]
  *   Writes <out>/<slug>-direction.json. Exit 0 on a deal, 1 when no
  *   deal is possible (catalog exhausted for this kind) or the input is
  *   invalid, 2 on usage error.
  *   --record appends the deal to the history file (one entry per build).
+ *   --use-catalog-deal (or brief.direction.useCatalogDeal === true) is
+ *   the ONLY way to deal from the catalog; without it the deal is
+ *   derived from the references (fail-closed when the evidence is missing).
  */
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { selectReferences, principlesFor, conflictsFor, postureFor } from './reference-learnings.mjs';
-import { deriveDeal, REFERENCE_DEAL_VERSION } from './reference-deal.mjs';
+import { deriveDeal, deriveLayout, REFERENCE_DEAL_VERSION } from './reference-deal.mjs';
 
 // Fase 22: pembelajaran referensi (VoltAgent/awesome-design-md, 134 brand)
 // menentukan ARAH (guardrail + postur) dari brief — BUKAN verdict user
@@ -252,18 +267,35 @@ export function uniquenessReview(dealt, veto) {
   const hexes = Object.fromEntries(
     (dealt.palette.tokens ?? []).map((t) => [t.name, t.hex]),
   );
-  const brandHex = hexes.ink ?? hexes.bg ?? null;
+  // Brand/field hex dicari dari ROLE (Fase 24 A1/C4: nama token baru
+  // ground/band/canvas/primary/muted/field; nama lama ink/paper/slate
+  // hanya fallback untuk palet lama yang masih bernama begitu).
+  const tokens = dealt.palette.tokens ?? [];
+  const roleOf = (t) => String(t.role ?? '');
+  const brandTok = tokens.find((t) => roleOf(t) === 'brand')
+    ?? tokens.find((t) => t.name === 'ground') ?? tokens.find((t) => t.name === 'ink') ?? tokens.find((t) => t.name === 'bg') ?? null;
+  const brandHex = brandTok?.hex ?? hexes.ground ?? hexes.ink ?? hexes.bg ?? null;
   // Signal token: short role "signal" (brief.json) OR prose role/roleText
   // containing "signal"/"accent" (visual-contract.json) OR a token named
-  // orange/amber/signal/wa. Contract tokens carry prose roles, so a
+  // orange/amber/signal/primary/wa. Contract tokens carry prose roles, so a
   // role === 'signal' test alone would silently find nothing (found live
   // 12 Des: V2 did not fire on the v9 palette for exactly this reason).
-  const tokens = dealt.palette.tokens ?? [];
   const signalToken = tokens.find((t) => t.role === 'signal')
     ?? tokens.find((t) => /signal|accent/i.test(`${t.role ?? ''} ${t.roleText ?? ''}`))
-    ?? tokens.find((t) => ['orange', 'amber', 'signal', 'wa'].includes(String(t.name).toLowerCase()));
+    ?? tokens.find((t) => ['orange', 'amber', 'signal', 'primary', 'wa'].includes(String(t.name).toLowerCase()));
   // V1: field near #F4F1EA + terracotta accent near #D97757.
-  const fieldHex = hexes.paper ?? hexes.bg ?? null;
+  // Luminansi (dipakai di sini sebelum definisi `lum` di bawah — helper
+  // lokal agar urutan tidak bergantung pada definisi yang lebih jauh).
+  const lumOf = (hex) => {
+    if (!hex) return null;
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  };
+  const fieldTok = tokens.filter((t) => roleOf(t) === 'background')
+    .sort((a, b) => (lumOf(b.hex) ?? 0) - (lumOf(a.hex) ?? 0))[0]
+    ?? tokens.find((t) => t.name === 'canvas') ?? tokens.find((t) => t.name === 'paper') ?? null;
+  const fieldHex = fieldTok?.hex ?? hexes.canvas ?? hexes.paper ?? hexes.bg ?? null;
   const delta = (a, b) => {
     if (!a || !b) return Infinity;
     const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -416,9 +448,12 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
 
   // Fase 22 — reference learnings: arah (guardrail + postur) dari brand
   // yang cocok dengan brief. Deterministik, murni fungsi kind + kindText +
-  // indeks. TIDAK mengubah deal (tuple palet/hero/momen) dan TIDAK
-  // memakai verdict user. Bila indeks tidak diteruskan (opts), record
-  // null dan direction tetap valid — tidak ada fallback karangan.
+  // indeks. Fase 24 (D15): sejak derivasi menjadi jalur DEFAULT,
+  // selected + principles di sini JUGA menjadi bahan deal (deriveDeal) —
+  // bukan lagi sekadar guardrail. TIDAK memakai verdict user. Bila
+  // indeks tidak diteruskan (opts), record null dan deal GAGAL fail-closed
+  // (kecuali jalur katalog opt-in yang juga butuh layout dari referensi)
+  // — tidak ada fallback karangan.
   let referenceLearnings = null;
   if (opts.referenceIndex) {
     const selected = selectReferences({ kind, kindText, index: opts.referenceIndex });
@@ -485,8 +520,12 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
   // the history check compares catalog ids, not "pinned:<slug>".
   // Otherwise a pinned palette would never clash with history and the
   // "pages differ" check would be vacuous on that axis.
+  // Fase 24 (A1/C4): perbandingan dilakukan atas HEX saja (bukan
+  // nama=hex) — setelah rename, nama token deal (ground/band/canvas/…)
+  // berbeda dari nama katalog (ink/slate/paper/…); banding nama akan
+  // selalu lolos walau hex-nya sama persis.
   const paletteIdForTuple = (pal) => {
-    const sig = (toks) => (toks ?? []).map((t) => `${t.name}=${String(t.hex).toUpperCase()}`).sort().join(';');
+    const sig = (toks) => (toks ?? []).map((t) => String(t.hex).toUpperCase()).sort().join(';');
     const target = sig(pal.tokens);
     const match = (catalogs.palettes ?? []).find((p) => sig(p.tokens) === target);
     return match ? match.id : pal.id;
@@ -502,21 +541,31 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
     ? `palet difilter trade "${kind}" (${palettesForKind.length} entri)`
     : `tidak ada palet ber-trade "${kind}" — deal dari seluruh katalog (${(catalogs.palettes ?? []).length} entri)`;
 
-  // Proof experiment (13 Des 2026): deal DITURUNKAN dari referensi bila
-  // brief memintanya (brief.direction.deriveFromReferences === true).
-  // Opt-in eksplisit per brief — perilaku default (deal katalog dengan
-  // PRNG ber-seed) TIDAK berubah untuk run lain. deriveDeal THROW bila
-  // bukti kurang (fail closed) — tidak pernah jatuh ke katalog diam-diam.
-  // Deal turunan deterministik: bila tuple-nya berbenturan dengan histori,
-  // FAIL dengan pesan yang jelas (operator memutuskan) — tidak di-re-deal
-  // ke katalog, karena itu akan mengembalikan otoritas ke katalog.
+  // Fase 24 (D15): deal DITURUNKAN dari referensi adalah JALUR DEFAULT.
+  // Deal katalog (PRNG ber-seed atas data/direction-catalogs.json) hanya
+  // bila brief/operator memintanya EKSPLISIT
+  // (brief.direction.useCatalogDeal === true, atau CLI --use-catalog-deal).
+  // deriveDeal THROW bila bukti kurang (fail closed) — tidak pernah jatuh
+  // ke katalog diam-diam. Deal turunan deterministik: bila tuple-nya
+  // berbenturan dengan histori, FAIL dengan pesan yang jelas (operator
+  // memutuskan) — tidak di-re-deal ke katalog, karena itu akan
+  // mengembalikan otoritas ke katalog.
+  // Axis yang dipatok brief/kontrak TIDAK di-deal ulang (prinsip D1:
+  // "brief menang"): palet/tipe/hero/momen yang dipatok menimpa hasil
+  // derivasi pada sumbu itu; layout selalu dari derivasi (tidak ada
+  // sumbu layout yang bisa dipatok).
+  // Fase 24 (C-14): deal TANPA layout THROW di sini (fail-closed) —
+  // plan.layout tidak lagi boleh null. Jalur katalog opt-in pun WAJIB
+  // membawa layout, diturunkan via deriveLayout() (sumbu layout
+  // reference-deal), bukan dari katalog — katalog tidak membawa layout.
   let referenceDerivedDeal = null;
   let dealt = null;
   let clash = null;
   let attempt = 0;
-  if (opts.deriveFromReferences) {
+  const useCatalogDeal = opts.useCatalogDeal === true;
+  if (!useCatalogDeal) {
     if (!referenceLearnings) {
-      throw new Error('deriveFromReferences diminta tapi pembelajaran referensi tidak tersedia (data/reference-learnings/index.json tidak ditemukan)');
+      throw new Error('deal turunan referensi adalah jalur default, tapi pembelajaran referensi tidak tersedia (data/reference-learnings/index.json tidak ditemukan) — tidak bisa menurunkan deal; jangan pakai katalog diam-diam (opt-in eksplisit: brief.direction.useCatalogDeal=true atau CLI --use-catalog-deal)');
     }
     const derived = deriveDeal({
       selected: referenceLearnings.selected,
@@ -525,18 +574,18 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       brandsData: opts.referenceBrands ?? null,
       benchmarks: opts.benchmarkPalettes ?? [],
       catalogPalettes: catalogs.palettes ?? [],
+      referenceIndex: opts.referenceIndex ?? null,
     });
     referenceDerivedDeal = { version: REFERENCE_DEAL_VERSION, derivation: derived.derivation };
     palettePoolNote = 'deal turunan referensi (scripts/reference-deal.mjs) — palet disintesis dari prinsip, bukan dari katalog';
     const candidate = {
-      palette: derived.deal.palette,
-      typePairing: derived.deal.typePairing,
-      hero: derived.deal.hero,
-      moment: derived.deal.moment,
-      typeSystem: derived.deal.typeSystem,
-      // Fase 23 (Tugas B): deal turunan referensi membawa layout
-      // (komposisi section + grid + ritme spacing, diturunkan
-      // reference-deal.mjs dari prinsip/layoutPatterns referensi).
+      palette: pinned.palette ?? derived.deal.palette,
+      typePairing: pinned.type ?? derived.deal.typePairing,
+      hero: pinned.hero ?? derived.deal.hero,
+      moment: pinned.moment ?? derived.deal.moment,
+      // Sistem tipe turunan hanya berlaku bila tipenya tidak dipatok —
+      // tipe yang dipatok membawa families-nya sendiri.
+      ...(pinned.type ? {} : { typeSystem: derived.deal.typeSystem }),
       layout: derived.deal.layout,
     };
     if (usedTuples.has(tupleOf(candidate))) {
@@ -546,6 +595,29 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
     }
     dealt = { ...candidate, seed: 0, attempts: 1 };
   } else {
+    // OPT-IN EKSPLISIT: deal katalog (PRNG ber-seed). Layout tetap wajib
+    // dan tetap diturunkan dari referensi (deriveLayout) — katalog tidak
+    // membawa layout; bila bukti layout tidak ada, deriveLayout THROW
+    // (fail-closed) dan deal katalog gagal — bukan jalan tanpa layout.
+    // Daftar section untuk komposisi: brief.features.sections; bila
+    // inputnya KONTRAK (bukan brief), pakai section kontrak yang
+    // dideklarasikan (id/name) — itu deklarasi, bukan karangan. Brief
+    // tanpa section tetap THROW (fail-closed).
+    if (!referenceLearnings) {
+      throw new Error('deal katalog (opt-in eksplisit) tetap wajib membawa layout turunan referensi (Fase 24 C-14), tapi pembelajaran referensi tidak tersedia (data/reference-learnings/index.json tidak ditemukan) — tidak bisa menurunkan layout; tanpa layout tidak ada deal');
+    }
+    const layoutSections = input.features?.sections
+      ?? (input.sections ?? []).map((s) => s?.id ?? s?.name).filter((x) => typeof x === 'string' && x.length > 0);
+    const layoutBrief = { ...input, features: { ...(input.features ?? {}), sections: layoutSections } };
+    const { layout: catalogLayout, derivation: layoutDerivation } = deriveLayout({
+      selected: referenceLearnings.selected,
+      principles: referenceLearnings.principles,
+      brief: layoutBrief,
+      brandsData: opts.referenceBrands ?? null,
+      referenceIndex: opts.referenceIndex ?? null,
+    });
+    referenceDerivedDeal = { version: REFERENCE_DEAL_VERSION, derivation: layoutDerivation, catalogOptIn: true };
+    palettePoolNote = 'deal katalog OPT-IN eksplisit (brief.direction.useCatalogDeal / CLI --use-catalog-deal) — palet/tipe/hero/momen dari katalog, layout diturunkan dari referensi (deriveLayout)';
     for (attempt = 0; attempt < MAX_DEAL_ATTEMPTS; attempt++) {
       const seed = hashSeed(`${slug}|${kind}|${attempt}${opts.seed ?? ''}`);
       const rand = mulberry32(seed);
@@ -557,7 +629,7 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       if (!palette || !typePairing || !hero || !moment) {
         throw new Error('katalog tidak lengkap: palet/pairing/hero/momen ada yang kosong');
       }
-      const candidate = { palette, typePairing, hero, moment };
+      const candidate = { palette, typePairing, hero, moment, layout: catalogLayout };
       if (usedTuples.has(tupleOf(candidate))) {
         clash = tupleOf(candidate);
         continue; // re-deal with the next seed — first deal stands unless it clashes with history
@@ -573,6 +645,11 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       `(histori ${sameKind.length} entri, tuple terakhir berbenturan: ${clash}). ` +
       `Tambah entri katalog atau hapus entri histori yang sudah tidak berlaku — jangan matikan pengecekan histori.`,
     );
+  }
+  // Fase 24 (C-14, sisi direction): deal tanpa layout tidak boleh lolos
+  // ke plan — THROW dengan pesan jelas, bukan plan.layout: null.
+  if (!dealt.layout) {
+    throw new Error('deal tanpa layout — direction gagal fail-closed (Fase 24 C-14): setiap deal wajib membawa layout turunan referensi (komposisi + grid + spacing); plan.layout: null tidak lagi ada');
   }
 
   const heroPlan = HERO_PLANS[dealt.hero.id] ?? GENERIC_PLAN;
@@ -590,14 +667,14 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
     boldElement: dealt.moment.name,
     // Fase 22: postur dari pembelajaran referensi (bukan verdict user).
     referencePosture: referenceLearnings?.posture ?? null,
-    // Fase 23 (Tugas B): layout yang di-deal, bila ada — komposisi,
-    // grid, dan ritme spacing yang dibaca design-preview.mjs. Deal
-    // katalog tidak membawa layout (null eksplisit, bukan karangan).
-    layout: dealt.layout ? {
+    // Fase 23 (Tugas B) + Fase 24 (C-14): layout SELALU ada — deal tanpa
+    // layout sudah THROW di atas, jadi plan.layout tidak pernah null lagi.
+    // Komposisi, grid, dan ritme spacing dibaca design-preview.mjs.
+    layout: {
       composition: dealt.layout.composition,
       grid: dealt.layout.grid,
       spacing: dealt.layout.spacing,
-    } : null,
+    },
     avoid: [
       'klaster anti-default V1–V5 (lihat data/anti-default-veto.json)',
       'numeral 01/02/03 pada kepala section yang bukan urutan (V6)',
@@ -621,9 +698,11 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
     // Fase 22: arah dari pembelajaran referensi — bisa dilacak ke brand +
     // file DESIGN.md sumbernya (selected[].source). Deal TIDAK berubah
     // karena record ini; guardrail-nya hidup di plan.avoid + plan.referencePosture.
-    // Proof experiment (13 Des 2026): bila brief meminta deal turunan
-    // referensi, record ini BERISI deal-nya (referenceDerivedDeal) dan
-    // deal di bawah ADALAH deal turunan itu — bukan deal katalog.
+    // Fase 24 (D15): jalur default adalah deal turunan referensi — record
+    // ini BERISI deal-nya (referenceDerivedDeal) dan deal di bawah ADALAH
+    // deal turunan itu. Pada jalur katalog opt-in, record ini hanya berisi
+    // derivasi LAYOUT (catalogOptIn: true); palet/tipe/hero/momen-nya dari
+    // katalog atas permintaan eksplisit operator.
     referenceLearnings,
     referenceDerivedDeal,
     deal: {
@@ -634,10 +713,8 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       typePairing: dealt.typePairing,
       hero: dealt.hero,
       moment: dealt.moment,
-      // Fase 23 (Tugas B): layout hanya ada bila deal-nya turunan
-      // referensi — deal katalog tidak membawa layout (perilaku lama
-      // tidak berubah; preview mencatat ketiadaan ini, bukan mengarang).
-      ...(dealt.layout ? { layout: dealt.layout } : {}),
+      // Fase 24 (C-14): layout selalu ada (deal tanpa layout THROW di atas).
+      layout: dealt.layout,
       historyComparedAgainst: sameKind.length,
       historyClashOnFirstDeal: dealt.attempts > 1,
     },
@@ -722,12 +799,15 @@ export function directionMatchesContract(direction, contract) {
     .sort().join(';');
   const candTokens = deal.palette?.tokens ?? [];
   const contractTokens = contract?.palette?.tokens ?? [];
-  const paperHex = (tokens) => (tokens ?? []).find((t) => String(t?.name ?? '').toLowerCase() === 'paper')?.hex ?? null;
+  // Token lantai halaman: `canvas` (kosakata Fase 24 A1/C4), fallback
+  // `paper` untuk kontrak/direction lama yang masih bernama begitu.
+  const floorHex = (tokens) => (tokens ?? []).find((t) => ['canvas', 'paper'].includes(String(t?.name ?? '').toLowerCase()))?.hex ?? null;
+  const floorName = (tokens) => (tokens ?? []).find((t) => ['canvas', 'paper'].includes(String(t?.name ?? '').toLowerCase()))?.name ?? 'canvas';
   if (candTokens.length > 0 && contractTokens.length > 0) {
     if (tokenSig(candTokens) !== tokenSig(contractTokens)) {
-      const cp = paperHex(contractTokens); const dp = paperHex(candTokens);
+      const cp = floorHex(contractTokens); const dp = floorHex(candTokens);
       mismatches.push(cp && dp && cp.toUpperCase() !== dp.toUpperCase()
-        ? `palet tidak cocok: paper kontrak ${cp} vs direction ${dp}`
+        ? `${floorName(contractTokens)} kontrak ${cp} vs direction ${dp}`
         : 'palet tidak cocok: token direction berbeda dari token kontrak');
     }
   } else {
@@ -846,8 +926,9 @@ function main(argv) {
     else if (a === '--pin-hero') opts.pinHero = args[++i];
     else if (a === '--pin-type') opts.pinType = args[++i];
     else if (a === '--pin-moment') opts.pinMoment = args[++i];
+    else if (a === '--use-catalog-deal') opts.useCatalogDeal = true;
     else if (a === '--help' || a === '-h') {
-      console.log('Usage: node scripts/direction.mjs <brief.json|visual-contract.json> [--history <file>] [--catalogs <file>] [--out <dir>] [--record] [--kind <kind>] [--seed <n>] [--pin-palette <id>] [--pin-hero <id>] [--pin-type <id>] [--pin-moment <id>]');
+      console.log('Usage: node scripts/direction.mjs <brief.json|visual-contract.json> [--history <file>] [--catalogs <file>] [--out <dir>] [--record] [--kind <kind>] [--seed <n>] [--pin-palette <id>] [--pin-hero <id>] [--pin-type <id>] [--pin-moment <id>] [--use-catalog-deal]');
       process.exit(0);
     } else if (a.startsWith('--')) {
       console.error(`unknown flag ${a}`);
@@ -897,12 +978,18 @@ function main(argv) {
   const refBrandsPath = join(REPO, 'data', 'reference-learnings', 'brands.json');
   if (existsSync(refBrandsPath)) opts.referenceBrands = loadJson(refBrandsPath);
   opts.benchmarkPalettes = loadBenchmarkPalettes();
-  // Opt-in deal turunan referensi: HANYA bila brief memintanya
-  // (brief.direction.deriveFromReferences === true). Kontrak tidak
-  // membawa flag ini — deal kontrak tetap dari katalog/pin.
+  // Fase 24 (D15): deal turunan referensi adalah DEFAULT. Katalog hanya
+  // bila brief/operator memintanya eksplisit
+  // (brief.direction.useCatalogDeal === true, atau CLI --use-catalog-deal).
+  // Flag lama brief.direction.deriveFromReferences === true tetap diterima
+  // (tidak lagi mengubah apa pun — derivasi sudah default; dipertahankan
+  // agar brief lama tidak gagal parse).
+  // Kontrak tidak membawa flag ini — deal kontrak default-nya derivasi
+  // (dengan axis yang dipatok kontrak menimpa hasil derivasi).
+  opts.useCatalogDeal = opts.useCatalogDeal === true || input?.direction?.useCatalogDeal === true;
   opts.deriveFromReferences = input?.direction?.deriveFromReferences === true;
-  if (opts.deriveFromReferences && opts.benchmarkPalettes.length === 0) {
-    console.error('DIRECTION FAIL: deriveFromReferences diminta tapi tidak satu pun palet benchmark bisa dimuat — verifikasi "bukan benchmark" akan vakum.');
+  if (!opts.useCatalogDeal && opts.benchmarkPalettes.length === 0) {
+    console.error('DIRECTION FAIL: deal turunan referensi (jalur default) diminta tapi tidak satu pun palet benchmark bisa dimuat — verifikasi "bukan benchmark" akan vakum.');
     process.exit(1);
   }
   opts.inputPath = inputPath;

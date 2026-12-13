@@ -88,11 +88,16 @@ export function buildDesignPreview(direction, outDir, opts = {}) {
   }
   const slug = direction.slug ?? 'site';
   const tokens = deal.palette?.tokens ?? [];
-  const paper = tokenHex(tokens, 'paper') ?? '#F5F5F5';
-  const ink = tokenHex(tokens, 'ink') ?? '#222222';
-  const signal = tokenHex(tokens, 'signal') ?? '#962C3F';
-  const steel = tokenHex(tokens, 'steel') ?? '#666666';
-  const white = tokenHex(tokens, 'white') ?? '#FFFFFF';
+  // Kosakata token Fase 24 (ground/band/canvas/primary/muted/field)
+  // dipetakan ke peran board; nama lama (paper/ink/signal/steel/white)
+  // tetap didukung untuk direction lawas. Tanpa keduanya, board memakai
+  // netral generik — BUKAN hex Kalimas (#962C3F) atau Roda sebagai
+  // fallback diam-diam.
+  const paper = tokenHex(tokens, 'paper') ?? tokenHex(tokens, 'canvas') ?? '#F5F5F5';
+  const ink = tokenHex(tokens, 'ink') ?? tokenHex(tokens, 'ground') ?? '#222222';
+  const signal = tokenHex(tokens, 'signal') ?? tokenHex(tokens, 'primary') ?? ink;
+  const steel = tokenHex(tokens, 'steel') ?? tokenHex(tokens, 'muted') ?? '#666666';
+  const white = tokenHex(tokens, 'white') ?? tokenHex(tokens, 'field') ?? '#FFFFFF';
   // Sistem tipe: deal.typeSystem BUKAN bagian dari direction.deal
   // (direction.mjs hanya menyalinnya ke contractOverrides.type) —
   // baca dari kedua tempat; bila tidak ada di keduanya, skala memang
@@ -128,7 +133,7 @@ export function buildDesignPreview(direction, outDir, opts = {}) {
         ${s.title ? `<span class="band-title">— ${esc(s.title)}</span>` : ''}
         <span class="band-kind">jenis: ${esc(s.kind)} · band ${esc(s.band)}</span>
       </div>`).join('\n')
-    : `<p class="missing">Layout tidak di-deal: direction ini berasal dari katalog (deal katalog tidak membawa layout). Board tidak mengarang komposisi — jalankan direction dengan deal turunan referensi (brief.direction.deriveFromReferences) untuk melihat tulang layout.</p>`;
+    : `<p class="missing">Layout tidak di-deal: direction lawas ini tidak membawa layout. Board tidak mengarang komposisi — jalankan direction ulang (deal turunan referensi adalah jalur default dan selalu membawa layout).</p>`;
 
   const gridHtml = grid
     ? `<div class="grid-demo" style="max-width:${grid.contentMaxWidthPx}px;grid-template-columns:repeat(${grid.columns},1fr);gap:${grid.gutterPx}px;">

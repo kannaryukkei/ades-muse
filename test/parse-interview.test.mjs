@@ -202,10 +202,10 @@ Q7: tidak ada
 Q12: Paket Starter — Landing page satu halaman — Rp1.500.000
 Q13: tidak ada
 Q14: tidak ada
-Q21: Ya — galeri screenshot Roda Pagi
+Q21: Ya — galeri foto contoh
 Q23: tidak
 Q24: Ya — satu adegan 3D three.js yang berputar
-Q27: Ada — 1 foto hero dan 3 screenshot Roda Pagi
+Q27: Ada — 1 foto hero dan 3 foto contoh
 Q31: 7–14 hari kerja
 Q32: Buka 24 jam, Senin–Minggu, konsultasi via WhatsApp, tanpa hari tutup
 `;
@@ -223,7 +223,7 @@ Q32: Buka 24 jam, Senin–Minggu, konsultasi via WhatsApp, tanpa hari tutup
   // "Paket/promo: tidak ada" bukan layanan — hanya Paket Starter yang tersisa.
   assert.equal(b.services.length, 1);
   assert.equal(b.services[0].priceIdr, 1500000);
-  // 1 foto + 3 screenshot = 4.
+  // 1 foto + 3 foto contoh = 4.
   assert.equal(b.assets.photos, 4);
   // "24 jam" bukan rentang jam; fragmen nomor telepon ("12-4602") dan
   // durasi deadline ("7–14 hari kerja") tidak boleh dibaca sebagai jam buka.

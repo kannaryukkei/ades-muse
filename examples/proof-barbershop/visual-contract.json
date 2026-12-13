@@ -347,7 +347,7 @@
     },
     "heroLoadInMs": 550,
     "heroIntro": {
-      "selector": ".hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta",
+      "selector": ".hero .kicker, .hero h1, .hero-sub, .hero-facts, .hero-cta",
       "y": 18,
       "opacity": 0,
       "duration": 0.55,

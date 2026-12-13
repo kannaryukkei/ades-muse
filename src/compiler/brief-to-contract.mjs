@@ -274,6 +274,19 @@ export function briefToContract(brief) {
   if (!heroFraming) warnings.push('TODO: hero framing belum dipilih — brief tidak mendeklarasikan heroFraming; build gagal sampai framing dipilih (Fase 14 B-03)');
   if (!Array.isArray(brief.decisions)) warnings.push('TODO: major decisions belum ditulis — brief tidak mendeklarasikan decisions; draft tidak boleh memutuskan bentuk atas nama operator');
 
+  // Fase 24 (C-10): skala tipografi draft TIDAK BOLEH nilai Roda
+  // (H1 84px, display 120px, bobot 900). Bila brief mendeklarasikan
+  // sistem tipe (brief.type — dari deal turunan referensi TY-1/2/3:
+  // H1 = H2 = clamp(34px, 5.5vw, 54px), displayWeight 500, h2Weight
+  // 400), pakai itu; bila tidak, skala KOSONG + TODO — draft gagal
+  // build sampai operator memilih sistem tipe (pola B-01). Bobot
+  // default 500/400 adalah cap deal TY (bukan 900 Roda): tanpanya,
+  // fallback compiler (displayWeight 900) akan mengembalikan bobot
+  // Roda lewat pintu belakang.
+  const declaredType = brief.type ?? {};
+  if (!declaredType.scale || typeof declaredType.scale !== 'object') {
+    warnings.push('TODO: sistem tipe belum dipilih — brief tidak mendeklarasikan type.scale (deal TY-1/2/3); build gagal sampai sistem tipe dipilih (Fase 24 C-10)');
+  }
   const contract = {
     schemaVersion: 2.7,
     siteKind,
@@ -287,10 +300,11 @@ export function briefToContract(brief) {
     hardestConstraint: direction.hardestConstraint ?? todo('hardest constraint'),
     palette,
     type: {
-      families: ['system-ui'],
-      scale: { basePx: 17, ratio: 1.25, h1: 'clamp(40px, 7vw, 84px)', h2: 'clamp(28px, 4vw, 40px)', display: 'clamp(56px, 10vw, 120px)' },
-      bodyMinPx: 17, labelMinPx: 12, displayWeight: 900,
-      label: { uppercase: true, letterSpacingEm: 0.12 },
+      families: declaredType.families ?? ['system-ui'],
+      scale: (declaredType.scale && typeof declaredType.scale === 'object') ? declaredType.scale : {},
+      bodyMinPx: declaredType.bodyMinPx ?? 16, labelMinPx: declaredType.labelMinPx ?? 12,
+      displayWeight: declaredType.displayWeight ?? 500, h2Weight: declaredType.h2Weight ?? 400,
+      label: declaredType.label ?? { uppercase: true, letterSpacingEm: 0.12 },
     },
     hero: {
       // B-03: hero draft = empty fields + the framing chosen from
@@ -433,7 +447,12 @@ export function briefToContract(brief) {
     colorRoles: {
       roles: Object.fromEntries(paletteTokens.map((t) => [t.name, t.role])),
       signalHex: signalToken?.hex ?? null,
-      signalMaxElements: 6,
+      // Fase 24 (C-11): anggaran signal TIDAK punya default 6 di draft.
+      // Bila brief mendeklarasikan signalMaxElements (+ signalPlacements
+      // di brief.colorRoles), pakai itu; bila tidak, kunci dihilangkan +
+      // TODO — draft gagal build sampai operator mendeal anggaran signal.
+      ...(Number.isInteger(brief.colorRoles?.signalMaxElements) ? { signalMaxElements: brief.colorRoles.signalMaxElements } : {}),
+      ...(Array.isArray(brief.colorRoles?.signalPlacements) && brief.colorRoles.signalPlacements.length > 0 ? { signalPlacements: brief.colorRoles.signalPlacements } : {}),
     },
   };
 
@@ -505,6 +524,8 @@ export function briefToContract(brief) {
   // B-08 TODOs for content the brief did not supply.
   if (!Array.isArray(content.nav)) warnings.push('TODO: nav belum dipilih — brief tidak mendeklarasikan content.nav; nav kosong sampai operator memilih link (Fase 14 B-08)');
   if (!Array.isArray(content.footerCols)) warnings.push('TODO: footer belum dipilih — brief tidak mendeklarasikan content.footerCols; footer kosong sampai operator memilih kolom (Fase 14 B-08)');
+  // Fase 24 (C-11): anggaran signal belum di-deal di draft.
+  if (!Number.isInteger(brief.colorRoles?.signalMaxElements) || !Array.isArray(brief.colorRoles?.signalPlacements)) warnings.push('TODO: anggaran signal belum dipilih — brief tidak mendeklarasikan colorRoles.signalPlacements + signalMaxElements; build gagal sampai anggaran signal di-deal (Fase 24 C-11)');
 
   // Fase 7A (Fase 14 B-05): brief needs -> patterns + resources (never a CDN URL here).
   applyIntentResources(brief, contract, contentPack, warnings);

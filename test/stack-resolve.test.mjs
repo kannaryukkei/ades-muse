@@ -48,23 +48,33 @@ test('stack: tabel keputusan valid — 25 inti + 20 modul kondisional + 28 repo 
   }
 });
 
-test('stack: brief Pilot 1 -> manifest yang benar (inti 25 nyala, 15 kondisional nyala, 5 mati, total 40)', () => {
+test('stack: brief Pilot 1 -> manifest yang benar (inti 25 nyala, 10 kondisional nyala, 10 mati, total 35)', () => {
+  // Ekspektasi dihitung dari brief Pilot 1 KINI (examples/ades-landing-page/brief.json),
+  // bukan dari brief era Roda Pagi/v9. deriveFeatures atas brief kini:
+  // has3d=false, hasMotion=false, hasGallery=false (1 imagery, role hero),
+  // hasMarquee=false, hasProofImagery=false, wantsPin=false, pinVetoed=false;
+  // yang true hanya isLongPage, hasPricing, hasPalette, hasFaq, hasForm,
+  // hasServices, isMetaBuild (+ hasInteractive, hasSteps). Hasilnya 10 ON.
   const m = resolveStack(PILOT1, TABLE);
   assert.equal(m.counts.core, 25);
   assert.equal(m.core.length, 25);
-  assert.equal(m.counts.modulesOn, 15);
-  assert.equal(m.counts.modulesOff, 5);
+  assert.equal(m.counts.modulesOn, 10);
+  assert.equal(m.counts.modulesOff, 10);
   assert.equal(m.counts.excluded, 28);
-  assert.equal(m.counts.totalOn, 40);
-  // Nyala: galeri -> photoswipe; 3D di signatureElement -> threejs + gsap;
-  // marquee ada -> magic-ui; harga ada -> hyperui + gstack; palette ada -> penpot.
-  for (const name of ['photoswipe', 'threejs', 'gsap', 'magic-ui', 'hyperui', 'flowbite', 'radix-primitives', 'lenis', 'penpot', 'storybook', 'onlook', 'gstack', 'emilkowalski-skills', 'skill-creator', 'find-skills']) {
+  assert.equal(m.counts.totalOn, 35);
+  // Nyala: FAQ/form -> radix-primitives; harga ada -> hyperui + gstack;
+  // halaman panjang -> lenis + emilkowalski-skills; palette ada -> penpot;
+  // interaktif -> onlook; meta build (ADES) -> skill-creator + find-skills;
+  // ada layanan -> storybook.
+  for (const name of ['radix-primitives', 'hyperui', 'emilkowalski-skills', 'lenis', 'onlook', 'gstack', 'penpot', 'skill-creator', 'find-skills', 'storybook']) {
     assert.equal(moduleOn(m, name), true, `${name} harus nyala untuk Pilot 1`);
   }
-  // Mati: pin di-veto eksplisit ("scroll tidak boleh ditahan pin") -> scrolltrigger mati;
-  // tanpa referensi brand -> awesome-design-md mati; tanpa referensi -> firecrawl + screenshot-to-code mati;
-  // sumber bukan PDF -> pdf mati.
-  for (const name of ['scrolltrigger', 'awesome-design-md', 'firecrawl', 'screenshot-to-code', 'pdf']) {
+  // Mati: tanpa galeri -> photoswipe mati; tanpa 3D/gerak -> threejs + gsap mati;
+  // tanpa marquee -> magic-ui mati; tanpa imagery proof -> flowbite mati;
+  // tanpa pin yang diminta -> scrolltrigger mati; tanpa referensi brand ->
+  // awesome-design-md mati; tanpa referensi -> firecrawl + screenshot-to-code
+  // mati; sumber bukan PDF -> pdf mati.
+  for (const name of ['photoswipe', 'threejs', 'gsap', 'magic-ui', 'flowbite', 'scrolltrigger', 'awesome-design-md', 'firecrawl', 'screenshot-to-code', 'pdf']) {
     assert.equal(moduleOn(m, name), false, `${name} harus mati untuk Pilot 1`);
   }
   // Tiap baris modul membawa alasan + aturan.

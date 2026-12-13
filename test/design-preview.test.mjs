@@ -3,9 +3,12 @@
  *
  * Membuktikan board MEREFLEKSIKAN direction (bukan hardcode): ubah
  * direction -> board berubah. Dan board jujur soal yang tidak di-deal
- * (deal katalog tanpa layout -> "tidak di-deal", bukan karangan).
- * Node stdlib only (node:test, node:assert). Membaca data referensi
- * ASLI (bukan fixture karangan) untuk jalur bahagia.
+ * (direction lawas tanpa layout -> "tidak di-deal", bukan karangan).
+ * Sejak Fase 24 D15 + C-14, deal katalog opt-in pun SELALU membawa
+ * layout (diturunkan dari referensi) — "tidak di-deal" hanya tersisa
+ * untuk direction lawas tanpa layout. Node stdlib only (node:test,
+ * node:assert). Membaca data referensi ASLI (bukan fixture karangan)
+ * untuk jalur bahagia.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -111,7 +114,7 @@ test('preview BERUBAH bila direction berubah (bukan hardcode)', (t) => {
     grid: mutated.deal.layout.grid,
     spacing: mutated.deal.layout.spacing,
   };
-  mutated.deal.palette.tokens.find((tok) => tok.name === 'signal').hex = '#123456';
+  mutated.deal.palette.tokens.find((tok) => tok.name === 'primary').hex = '#123456';
   const outB = join(dir, 'b');
   const resB = buildDesignPreview(mutated, outB);
   assert.equal(resB.sectionCount, 2);
@@ -127,19 +130,35 @@ test('preview BERUBAH bila direction berubah (bukan hardcode)', (t) => {
   assert.ok(!htmlB.includes('>harga<'), 'section yang dihapus dari direction tidak boleh muncul');
 });
 
-test('preview deal katalog: layout "tidak di-deal", bukan karangan', (t) => {
+test('preview deal katalog opt-in: layout SELALU dibawa (dari referensi); direction lawas tanpa layout tetap "tidak di-deal"', (t) => {
   const dir = tmp(t);
+  // Sejak Fase 24 D15 + C-14: katalog hanya via opt-in eksplisit, dan
+  // layout SELALU diturunkan dari referensi (deriveLayout) — tidak ada
+  // lagi deal katalog tanpa layout. Board katalog opt-in harus
+  // menunjukkan grid turunan referensi (bukan mengarang, bukan kosong).
   const direction = dealDirection({
     input: BRIEF, catalogs, history,
-    opts: { referenceIndex: index, referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks },
+    opts: { useCatalogDeal: true, seed: 11, referenceIndex: index, referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks },
   });
-  assert.equal(direction.plan.layout, null);
+  assert.ok(direction.plan.layout, 'deal katalog opt-in harus membawa layout (C-14)');
+  assert.deepEqual(direction.plan.layout.grid, { contentMaxWidthPx: 1280, columns: 6, gutterPx: 24 }, 'grid katalog opt-in = grid turunan referensi');
   const res = buildDesignPreview(direction, join(dir, 'preview'));
-  assert.equal(res.hasLayout, false);
+  assert.equal(res.hasLayout, true);
   const html = readFileSync(res.htmlPath, 'utf8');
-  assert.ok(html.includes('Layout tidak di-deal'), 'board harus mencatat layout tidak di-deal');
-  assert.ok(html.includes('full-bleed-photo') || html.includes('hero'), 'board katalog tetap menunjukkan hero/palet yang di-deal');
-  assert.ok(!html.includes('max-width:1280px'), 'board katalog tidak boleh mengarang angka grid referensi');
+  assert.ok(!html.includes('Layout tidak di-deal'), 'board katalog opt-in tidak boleh mengklaim layout tidak di-deal');
+  assert.ok(html.includes('max-width:1280px'), 'board katalog opt-in menunjukkan grid turunan referensi');
+  assert.ok(html.includes('repeat(6,1fr)'), 'board katalog opt-in menunjukkan kolom turunan referensi');
+  // Cabang kejujuran tetap ada untuk direction LAWAS tanpa layout
+  // (bukan dari dealDirection — yang kini selalu membawa layout):
+  // board mencatat "tidak di-deal", bukan mengarang komposisi.
+  const legacy = JSON.parse(JSON.stringify(direction));
+  legacy.deal.layout = null;
+  legacy.plan.layout = null;
+  const resLegacy = buildDesignPreview(legacy, join(dir, 'legacy'));
+  assert.equal(resLegacy.hasLayout, false);
+  const htmlLegacy = readFileSync(resLegacy.htmlPath, 'utf8');
+  assert.ok(htmlLegacy.includes('Layout tidak di-deal'), 'board direction lawas harus mencatat layout tidak di-deal');
+  assert.ok(!htmlLegacy.includes('max-width:1280px'), 'board direction lawas tidak boleh mengarang angka grid referensi');
 });
 
 test('deriveDeal langsung: preview dari deal mentah tetap merefleksikan layout', (t) => {

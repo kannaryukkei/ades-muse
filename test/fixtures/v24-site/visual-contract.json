@@ -291,11 +291,11 @@
       "minColumnBalance": 0.45
     },
     {
-      "name": "Di Dalam Bengkel",
+      "name": "Di Dalam Kursi",
       "purpose": "Show the room so the visitor trusts the chair.",
       "visualIdea": "Gallery grid: four interior angles in a 4-column grid.",
       "layoutPattern": "gallery",
-      "kicker": "Di Dalam Bengkel",
+      "kicker": "Di Dalam Kursi",
       "sub": "Empat sudut ruangan.",
       "maxEmptyFieldRatio": 0.5,
       "minComponents": 3,
@@ -388,7 +388,7 @@
   "rhythm": {
     "jolt": {
       "kind": "gallery",
-      "section": "Di Dalam Bengkel"
+      "section": "Di Dalam Kursi"
     }
   },
   "patterns": [

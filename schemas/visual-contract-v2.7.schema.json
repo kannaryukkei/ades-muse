@@ -320,16 +320,10 @@
         },
         "handoff": {
           "additionalProperties": false,
-          "description": "Required handoff choice: none, static proof strip, marquee or ticker. An animated handoff is not required.",
+          "description": "Handoff choice (Fase 24 D5): none, static proof strip, marquee, ticker, atau lainnya — dideklarasikan bebas. An animated handoff is not required.",
           "properties": {
             "kind": {
-              "description": "Handoff kind: marquee or ticker. (v2.3)",
-              "enum": [
-                "none",
-                "static-proof",
-                "marquee",
-                "ticker"
-              ],
+              "description": "Handoff kind, dideklarasikan BEBAS (Fase 24 D5, sinkron Fase 14 QA_MAP §2f: validator sudah menghapus closed enum handoff — video-loop, fade, marquee, ticker, ... semuanya deklarasi bebas). (dulu v2.3)",
               "type": "string"
             }
           },
@@ -1413,20 +1407,18 @@
     },
     "proof": {
       "additionalProperties": false,
-      "description": "REQUIRED (v2.3): honest proof from the brief — named people, captioned gallery, FAQ as anticipated objections (not facts), a process section. Fills the proof vacuum without inventing anything. (v2.3, teardown §5)",
+      "description": "OPTIONAL (Fase 24 D2, sinkron Fase 14 QA_MAP §2b): honest proof from the brief — named people, captioned gallery, FAQ as anticipated objections (not facts), a process section — bila dideklarasikan. Paket proof 4/4 (galleryMin >= 4, faqMin >= 4, processSection, namedPeople >= 1) BUKAN syarat: validator Fase 14 sudah menghapus gate-gate itu; skema ini tertinggal dan kini disinkronkan. Proof dinilai dari render/commercial QA, bukan dari hitungan.",
       "properties": {
         "faqMin": {
-          "description": "Minimum number of FAQ entries (>= 4). FAQ answers real objections; it is not a fact claim. (v2.3, teardown §5)",
-          "minimum": 4,
+          "description": "Deklarasi opsional: minimum number of FAQ entries, bila dideklarasikan (bukan syarat; Fase 14 menghapus minimum 4). FAQ answers real objections; it is not a fact claim. (v2.3, teardown §5)",
           "type": "integer"
         },
         "galleryMin": {
-          "description": "Minimum number of captioned gallery images (>= 4). (v2.3, teardown §5)",
-          "minimum": 4,
+          "description": "Deklarasi opsional: minimum number of captioned gallery images, bila dideklarasikan (bukan syarat; Fase 14 menghapus minimum 4). (v2.3, teardown §5)",
           "type": "integer"
         },
         "namedPeople": {
-          "description": "Named people (e.g. barbers) with their specialty. At least one. (v2.3, teardown §5) v2.7 brief-driven exception (validator-enforced, see proof.namedPeopleForbiddenByBrief / proof.namedPeopleOmissionReason): an empty array is allowed ONLY when the brief explicitly forbids staff identities; the omission must be labelled with a reason of >= 20 characters. Never invent a name.",
+          "description": "Named people (e.g. barbers) with their specialty, bila dideklarasikan (bukan syarat; Fase 14 menghapus minimum 1). v2.7 brief-driven exception (validator-enforced, see proof.namedPeopleForbiddenByBrief / proof.namedPeopleOmissionReason): an empty array is allowed ONLY when the brief explicitly forbids staff identities; the omission must be labelled with a reason of >= 20 characters. Never invent a name.",
           "items": {
             "additionalProperties": false,
             "properties": {
@@ -1447,7 +1439,6 @@
             ],
             "type": "object"
           },
-          "minItems": 1,
           "type": "array"
         },
         "namedPeopleForbiddenByBrief": {
@@ -1460,17 +1451,12 @@
           "type": "string"
         },
         "processSection": {
-          "description": "The process section, by name. Must equal one sections[].name (validator-enforced). (v2.3, teardown §5)",
+          "description": "Deklarasi opsional: the process section, by name, bila dideklarasikan (bukan syarat; Fase 14 menghapus kewajiban process-as-closer). Must equal one sections[].name (validator-enforced). (v2.3, teardown §5)",
           "minLength": 1,
           "type": "string"
         }
       },
-      "required": [
-        "namedPeople",
-        "galleryMin",
-        "faqMin",
-        "processSection"
-      ],
+      "required": [],
       "type": "object"
     },
     "resources": {
@@ -1499,19 +1485,14 @@
     },
     "rhythm": {
       "additionalProperties": false,
-      "description": "REQUIRED (v2.3): the mid-page jolt — one element that breaks the field rhythm (marquee, dark slab, or gallery), landing in the middle third of the sections. (v2.3, teardown §2)",
+      "description": "OPTIONAL (Fase 24 D5, sinkron Fase 14 QA_MAP §2b): ritme halaman. Jolt tengah-halaman (marquee, dark slab, atau gallery) adalah satu strategi drama, bukan syarat — validator Fase 14 sudah menghapus blok rhythm.jolt + middle-third rule; drama halaman diturunkan dari ritme band selang-seling, bukan dari jolt. (dulu v2.3, teardown §2)",
       "properties": {
         "jolt": {
           "additionalProperties": false,
-          "description": "The jolt: its kind and the section it lives in. (v2.3, teardown §2)",
+          "description": "OPTIONAL (Fase 24 D5): the jolt — satu elemen yang memecah ritme field — bila dideklarasikan. Jolt tengah-halaman adalah SATU strategi drama, bukan syarat; halaman tanpa jolt sah. (dulu v2.3, teardown §2)",
           "properties": {
             "kind": {
-              "description": "Jolt kind: marquee, dark-slab, or gallery. (v2.3)",
-              "enum": [
-                "marquee",
-                "dark-slab",
-                "gallery"
-              ],
+              "description": "OPTIONAL (Fase 24 D5, sinkron Fase 14 QA_MAP §2b): jolt kind, dideklarasikan BEBAS (marquee/dark-slab/gallery adalah tiga strategi drama, bukan enum tertutup; validator Fase 14 sudah menghapus blok jolt + middle-third rule). (dulu v2.3, teardown §2)",
               "type": "string"
             },
             "section": {
@@ -1527,9 +1508,7 @@
           "type": "object"
         }
       },
-      "required": [
-        "jolt"
-      ],
+      "required": [],
       "type": "object"
     },
     "schemaVersion": {
@@ -1542,30 +1521,12 @@
         "additionalProperties": false,
         "properties": {
           "kicker": {
-            "description": "REQUIRED (v2.3): the section kicker (uppercase label line, tracking >= .12em per type.label). \"No kicker\" is a FAIL, not a probe gap. (v2.3, teardown §2/§3)",
+            "description": "OPTIONAL (Fase 24 D4, sinkron Fase 14 QA_MAP §2b): the section kicker (uppercase label line). \"No kicker\" BUKAN lagi FAIL — validator Fase 14 sudah menghapus kewajiban kicker+sub. (dulu v2.3, teardown §2/§3)",
             "minLength": 3,
             "type": "string"
           },
           "layoutPattern": {
-            "description": "REQUIRED (v2.3): the section's declared layout pattern. No two adjacent sections may share a pattern (validator-enforced). (v2.3, teardown §2)",
-            "enum": [
-              "price-board",
-              "card-grid",
-              "option-widget",
-              "steps",
-              "gallery",
-              "timetable",
-              "form",
-              "testimonials",
-              "faq",
-              "cta-band",
-              "marquee",
-              "reference-grid",
-              "editorial-split",
-              "single-column",
-              "process",
-              "hero"
-            ],
+            "description": "OPTIONAL (Fase 24 D4, sinkron Fase 14 QA_MAP §2b): the section's declared layout pattern, dideklarasikan BEBAS (tanpa enum tertutup — daftar pola pengganti tidak boleh dikarang; tidak ada kosakata bentuk-section dari referensi). Komposisi diturunkan dari brief.features.sections + ritme band, bukan dari daftar pola. (dulu v2.3, teardown §2)",
             "type": "string"
           },
           "maxEmptyFieldRatio": {
@@ -1608,8 +1569,6 @@
           "name",
           "visualIdea",
           "purpose",
-          "layoutPattern",
-          "kicker",
           "sub",
           "maxEmptyFieldRatio",
           "minComponents",
@@ -1621,7 +1580,7 @@
       "type": "array"
     },
     "signatureElement": {
-      "description": "One memorable signature element. (v2.2)",
+      "description": "OPTIONAL (Fase 24 D1): one memorable signature element, bila dideklarasikan. Otoritas 'satu hal yang diingat' PINDAH ke moment (deal turunan referensi) / motion.signature (deklarasi) — field prosa bebas ini bukan lagi syarat; kontrak tanpa signatureElement sah.",
       "minLength": 5,
       "type": "string"
     },
@@ -1851,7 +1810,7 @@
     },
     "colorRoles": {
       "additionalProperties": false,
-      "description": "REQUIRED (v2.4): every palette colour's role + the cap on signal-colour usage — the green fix. roles maps every palette token NAME to exactly one role: brand (the brand voice, e.g. terracotta/amber), signal (the one action/live colour, e.g. WhatsApp green), background (a field colour), or text (a text colour). At most 2 tokens may be signal. signalHex is the signal colour as rendered (must equal the hex of a token whose role is \"signal\"); signalMaxElements is the declared budget for how many visible elements may carry that colour (background or text), 1-6 — the SYSTEM CAP is 6 (see the calibration in this schema's top description: Arunika 4, rematch 8, R2 9). qa-commercial --v24 counts signal-coloured elements from computed styles and fails the render over the declared budget. KNOWN LIMIT: the cap counts the ONE declared signalHex only — a second signal colour's uses are not counted; the critic checks the render for a second loud colour. (v2.4)",
+      "description": "REQUIRED (v2.4): every palette colour's role. roles maps every palette token NAME to exactly one role: brand (the brand voice), signal (the one action/live colour), background (a field colour), or text (a text colour). signalHex is the signal colour as rendered (must equal the hex of a token whose role is \"signal\"). Fase 24 D3 (sinkron Fase 14 QA_MAP §2c): signalMaxElements DIHAPUS — cap 1-6 dikalibrasi dari tiga situs, bukan dari persepsi; validator Fase 14 sudah menghapusnya, skema kini disinkronkan. Anggaran pemakaian aksen diatur prinsip accent-discipline (satu aksen, dipakai hemat), bukan angka. (v2.4)",
       "properties": {
         "roles": {
           "additionalProperties": {
@@ -1870,18 +1829,11 @@
           "description": "The signal colour as rendered, e.g. \"#25D366\". Must equal the hex of a palette token whose role is \"signal\" (validator-enforced). (v2.4)",
           "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$",
           "type": "string"
-        },
-        "signalMaxElements": {
-          "description": "Declared budget: maximum visible elements carrying the signal colour, 1-6. The system cap is 6 — a contract declaring more fails. (v2.4)",
-          "maximum": 6,
-          "minimum": 1,
-          "type": "integer"
         }
       },
       "required": [
         "roles",
-        "signalHex",
-        "signalMaxElements"
+        "signalHex"
       ],
       "type": "object"
     },
@@ -1911,7 +1863,6 @@
     "banList",
     "antiDefault",
     "aestheticRisk",
-    "signatureElement",
     "operatorApproval",
     "text",
     "motion",

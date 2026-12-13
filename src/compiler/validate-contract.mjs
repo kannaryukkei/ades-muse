@@ -38,12 +38,20 @@ import { isHex, sectionId } from './util.mjs';
 // list (and as an export) for that warning.
 // Fase 12: `scaffold` joins it — an OPTIONAL top-level field naming which
 // of the three page shapes the compiler renders ("monument" |
-// "proof-first" | "narrative"). Absent = "monument" (the historic shape).
-// It is optional, never required: Roda Pagi / Senja / Arunika contracts
+// "proof-first" | "narrative"). It is optional, never required: Roda Pagi / Senja / Arunika contracts
 // without it still validate exactly as before. Fase 14 (QA_MAP §2f): the
 // scaffold value itself is declared freely now — the three names above are
 // the shapes the compiler knows, not a closed enum.
-export const OPTIONAL_TOP_LEVEL = ['resources', 'scaffold', 'form', 'siteKind']; // 'form': C-20 form steps (compiler reads contract.form.steps); 'scaffold': C-01 (declared freely, not an enum gate); 'siteKind': kalibrasi gate per jenis situs (docs/qa/site-kind-calibration.md) — 'landing' | 'functional', tanpa deklarasi = landing
+// Fase 24 (D10): there is NO silent default scaffold. The comment that
+// used to say "Absent = 'monument' (the historic shape)" was stale: since
+// Fase 14 (C-01) a missing/unknown scaffold FAILS the build loudly in
+// scaffoldFor() (src/compiler/compile.mjs) — it never silently renders
+// the monument shape. This validator stays silent on absence (the loud
+// failure lives at compile time, asserted by test/scaffold.test.mjs).
+// Fase 24 (D1): `signatureElement` moved from REQUIRED_TOP_LEVEL to
+// OPTIONAL_TOP_LEVEL — it is an optional field now (authority moved to
+// `moment` / `motion.signature`); a contract without it is valid.
+export const OPTIONAL_TOP_LEVEL = ['resources', 'scaffold', 'form', 'siteKind', 'signatureElement']; // 'form': C-20 form steps (compiler reads contract.form.steps); 'scaffold': C-01 (declared freely, not an enum gate); 'siteKind': kalibrasi gate per jenis situs (docs/qa/site-kind-calibration.md) — 'landing' | 'functional', tanpa deklarasi = landing; 'signatureElement': Fase 24 D1 (opsional, otoritas ke moment/motion.signature)
 
 export const SCAFFOLDS = ['monument', 'proof-first', 'narrative', 'editorial-ledger']; // informational only (Fase 14 §2f: scaffold is declared freely, not an enum gate)
 
@@ -52,7 +60,7 @@ export const REQUIRED_TOP_LEVEL = [
   'feeling', 'hardestConstraint', 'hero', 'imagery', 'interactions',
   'loadBearingIdea', 'majorDecisions', 'motion', 'mustNotDo', 'operatorApproval',
   'palette', 'patterns', 'precommitmentPredictions', 'primaryAction', 'project',
-  'proof', 'rhythm', 'schemaVersion', 'sections', 'signatureElement', 'spacing',
+  'proof', 'rhythm', 'schemaVersion', 'sections', 'spacing',
   'stance', 'text', 'thesis', 'type', 'visitorJob',
 ];
 
@@ -249,16 +257,14 @@ export function validateContract(c, opts = {}) {
       proof.namedPeopleForbiddenByBrief === true && hasMin(proof.namedPeopleOmissionReason, 20),
       'namedPeople is empty: needs namedPeopleForbiddenByBrief=true + omission reason >= 20 chars');
   }
-  // Fase 14 (v9, V3): jolt adalah strategi drama OPSIONAL — halaman tanpa
-  // jolt sah (repo validator: "a page without a jolt is legitimate"; L8
-  // dihapus sebagai hard rule). Hanya jolt yang dideklarasikan yang dicek.
-  const jolt = isObj(c.rhythm?.jolt) ? c.rhythm.jolt : {};
-  const joltIdx = sections.findIndex((s) => s?.name === jolt.section);
-  const noJolt = !jolt.kind && !jolt.section;
-  check('rhythm.jolt.section is a section in the middle third',
-    noJolt || (['marquee', 'dark-slab', 'gallery'].includes(jolt.kind) && joltIdx >= Math.floor(sections.length / 3)
-    && joltIdx <= Math.ceil((2 * sections.length) / 3) - 1),
-    `jolt=${jolt.kind} @ "${jolt.section}" (index ${joltIdx} of ${sections.length})`);
+  // Fase 24 (D5): DELETE the jolt check (samakan dengan repo validator
+  // Fase 14 QA_MAP §2b) — the whole v2.3 rhythm block (rhythm.jolt object
+  // + kind marquee/dark-slab/gallery + section + the middle-third rule)
+  // is gone. A mid-page jolt is one drama strategy, not a requirement;
+  // a page without a jolt is legitimate, and a declared jolt of any kind
+  // is a free declaration. The compiler validator used to be the only
+  // one still enforcing the closed kind enum + middle-third rule — the
+  // two validators contradicted each other; Fase 14 wins.
 
   // --- type / text / spacing ---
   const type = isObj(c.type) ? c.type : {};

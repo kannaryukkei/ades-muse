@@ -192,7 +192,7 @@ test('trade-dress: Deep mode declared -> FAIL', () => {
 
 test('trade-dress: recorded owned reference + clean build -> PASS', () => {
   const site = tmpSite();
-  writeManifest(site, [{ id: 'roda-pagi', url: 'https://kannaryukkei.github.io/ades-muse/examples/roda-pagi/', owner: 'operator', permission: 'milik operator', deepMode: false }]);
+  writeManifest(site, [{ id: 'contoh-sintetis', url: 'https://example.invalid/', owner: 'operator', permission: 'milik operator', deepMode: false }]);
   const { report, exitCode } = checkTradeDress(site, { outDir: join(site, 'qa') });
   assert.equal(report.status, 'PASS', JSON.stringify(report.violations));
   assert.equal(exitCode, 0);
@@ -200,7 +200,7 @@ test('trade-dress: recorded owned reference + clean build -> PASS', () => {
 
 test('trade-dress: MCP invocation in a run file -> FAIL', () => {
   const site = tmpSite();
-  writeManifest(site, [{ id: 'roda-pagi', url: 'https://example.invalid/', owner: 'operator', permission: 'milik operator' }]);
+  writeManifest(site, [{ id: 'contoh-sintetis', url: 'https://example.invalid/', owner: 'operator', permission: 'milik operator' }]);
   writeFileSync(join(site, 'qa', 'run-log.txt'), 'ran: craft-anything-cli mcp --project foo.cany\n');
   const { report } = checkTradeDress(site, { outDir: join(site, 'qa') });
   assert.equal(report.status, 'FAIL');
@@ -209,7 +209,7 @@ test('trade-dress: MCP invocation in a run file -> FAIL', () => {
 
 test('trade-dress: rebuild invocation in a run file -> FAIL', () => {
   const site = tmpSite();
-  writeManifest(site, [{ id: 'roda-pagi', url: 'https://example.invalid/', owner: 'operator', permission: 'milik operator' }]);
+  writeManifest(site, [{ id: 'contoh-sintetis', url: 'https://example.invalid/', owner: 'operator', permission: 'milik operator' }]);
   writeFileSync(join(site, 'qa', 'run-log.txt'), 'ran: craft-anything-cli rebuild https://example.invalid "buat yang sama"\n');
   const { report } = checkTradeDress(site, { outDir: join(site, 'qa') });
   assert.equal(report.status, 'FAIL');
@@ -218,8 +218,8 @@ test('trade-dress: rebuild invocation in a run file -> FAIL', () => {
 
 test('trade-dress: forbidden reference text copied into the build -> FAIL', () => {
   const site = tmpSite();
-  writeManifest(site, [{ id: 'roda-pagi', url: 'https://example.invalid/', owner: 'operator', permission: 'milik operator', forbiddenText: ['Bengkel Sepeda Paling Cepat Se-Bandung'] }]);
-  writeFileSync(join(site, 'index.html'), '<!doctype html><html><body><h1>Bengkel Sepeda Paling Cepat Se-Bandung</h1></body></html>\n');
+  writeManifest(site, [{ id: 'contoh-sintetis', url: 'https://example.invalid/', owner: 'operator', permission: 'milik operator', forbiddenText: ['Contoh Tercepat Se-Kota Fiktif'] }]);
+  writeFileSync(join(site, 'index.html'), '<!doctype html><html><body><h1>Contoh Tercepat Se-Kota Fiktif</h1></body></html>\n');
   const { report } = checkTradeDress(site, { outDir: join(site, 'qa') });
   assert.equal(report.status, 'FAIL');
   assert.ok(report.violations.some((v) => v.rule === 'copied-text'), JSON.stringify(report.violations));
@@ -227,8 +227,8 @@ test('trade-dress: forbidden reference text copied into the build -> FAIL', () =
 
 test('trade-dress: forbidden reference asset in the build -> FAIL', () => {
   const site = tmpSite();
-  writeManifest(site, [{ id: 'roda-pagi', url: 'https://example.invalid/', owner: 'operator', permission: 'milik operator', forbiddenAssets: ['logo-roda.png'] }]);
-  writeFileSync(join(site, 'logo-roda.png'), 'fake-png-bytes');
+  writeManifest(site, [{ id: 'contoh-sintetis', url: 'https://example.invalid/', owner: 'operator', permission: 'milik operator', forbiddenAssets: ['logo-contoh.png'] }]);
+  writeFileSync(join(site, 'logo-contoh.png'), 'fake-png-bytes');
   const { report } = checkTradeDress(site, { outDir: join(site, 'qa') });
   assert.equal(report.status, 'FAIL');
   assert.ok(report.violations.some((v) => v.rule === 'copied-asset'));

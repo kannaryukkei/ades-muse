@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- Synthetic neutral fixture site for the v1.2 / v2.1 / v2.2 contract
+     validators (test/qa-creative-contract.test.mjs runSiteContract) and
+     for the measure-v23 inactive-path test (v2.3 gates NOT_APPLICABLE
+     without --v23). NOT a real build and NOT a real business: a minimal
+     but working page for the fictional plant nursery 'Kebun Daun' that
+     carries exactly what the validators and qa-site cross-check:
+     - a prefers-reduced-motion guard string,
+     - the CTA anchor targets #pesan (primary) and #layanan (secondary),
+     - the two vendored motion files the contracts declare in motion.files
+       (vendor/gsap.min.js + vendor/ScrollTrigger.min.js),
+     - the four placeholder images the contracts declare in imagery
+       (assets/*.jpg — real JPEGs generated for the fixture, labelled
+       placeholders, not photos of a real nursery),
+     - no external URLs (the v2.2 contract declares external.dependencies: []),
+     - a working demo booking form: live price total, Monday rejected with
+       a visible message, empty submit shows a visible error list, valid
+       submit shows a demo-only confirmation (no data sent).
+     The hero evidence line below is the contract's hero.evidence verbatim,
+     so the commercial hero-evidence check can find it. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kebun Daun — Nurseri Tanaman, Yogyakarta (synthetic fixture)</title>
+<meta name="description" content="Kebun Daun — nurseri tanaman fiktif di Yogyakarta. Repotting, perawatan tanaman, konsultasi taman. Buka Selasa–Minggu 09.00–18.00, Senin tutup.">
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  body { font-family: system-ui, sans-serif; margin: 0; font-size: 17px; line-height: 1.5; }
+  header, main, footer { padding-left: 20px; padding-right: 20px; }
+  header nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  header nav a, main a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; }
+  section { padding-top: 24px; padding-bottom: 24px; }
+  img { max-width: 100%; height: auto; display: block; }
+  label { display: block; margin: 12px 0; }
+  select, input, button { min-height: 44px; font-size: 16px; box-sizing: border-box; }
+  select, input { width: 100%; padding: 8px 12px; }
+  button { padding: 8px 20px; }
+  .error-panel, .confirm-panel { border: 2px solid currentColor; padding: 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="#">Kebun Daun</a><a href="#layanan">Layanan</a><a href="#pesan">Booking kunjungan</a></nav></header>
+<main id="utama">
+  <section class="hero">
+    <h1>Tanaman kembali sehat hari ini.</h1>
+    <p>Selasa–Minggu 09.00–18.00, Senin tutup · 6 kursi tunggu · Teh herbal Rp15.000</p>
+    <p><span class="status" id="statusPill" role="status">Memeriksa jam buka…</span></p>
+    <p><a href="#pesan">Booking kunjungan</a> <a href="#layanan">Lihat layanan &amp; harga</a></p>
+    <p>Perawatan dari Rp25.000</p>
+    <img src="assets/nursery-hero.jpg" alt="Nurseri tanaman: pot tanaman di rak, dinding hijau di belakangnya" width="1280" height="853">
+  </section>
+  <section id="layanan">
+    <h2>Layanan &amp; Harga</h2>
+    <ul>
+      <li>Repotting — Rp45.000</li>
+      <li>Perawatan tanaman — Rp60.000</li>
+      <li>Tanam ulang + media — Rp85.000 (plus harga pot)</li>
+      <li>Konsultasi taman — Rp120.000</li>
+      <li>Antar tanaman — Rp25.000</li>
+      <li>Cuci daun &amp; poles pot — Rp30.000</li>
+    </ul>
+  </section>
+  <section id="cara-booking">
+    <h2>Cara Booking</h2>
+    <ol><li>Pilih layanan &amp; tanggal</li><li>Pesan sebelum 10.00 untuk hari yang sama</li><li>Drop-off di kebun, ambil saat selesai</li></ol>
+    <img src="assets/potting-tools.jpg" alt="Meja repotting: sekop, gunting, dan pot tersusun rapi" width="1280" height="853">
+  </section>
+  <section id="di-dalam-kebun">
+    <h2>Di Dalam Kebun</h2>
+    <figure><img src="assets/greenhouse.jpg" alt="Rumah kaca: tanaman muda di meja panjang" width="1280" height="853"><figcaption>Gambar: rumah kaca.</figcaption></figure>
+    <figure><img src="assets/pots.jpg" alt="Rak pot: pot terakota, karung media, dan pupuk berjejer di rak" width="1280" height="853"><figcaption>Gambar: rak pot.</figcaption></figure>
+  </section>
+  <section id="jam-lokasi">
+    <h2>Jam &amp; Lokasi</h2>
+    <p>Selasa–Minggu 09.00–18.00, Senin tutup. Jl. Prawirotaman No. 27, Yogyakarta.</p>
+  </section>
+  <section id="pesan">
+    <h2>Booking (form)</h2>
+    <form class="booking" id="bookingForm" novalidate>
+      <div class="error-panel" id="errorPanel" tabindex="-1" hidden>
+        <h3>Belum bisa diproses</h3>
+        <ul id="errorList"></ul>
+      </div>
+      <div class="confirm-panel" id="konfirmasi" tabindex="-1" hidden>
+        <h3>Booking tercatat (demo)</h3>
+        <p id="confirmText"></p>
+      </div>
+      <label>Layanan
+        <select id="serviceSelect" name="layanan">
+          <option value="" data-price="0">Pilih layanan</option>
+          <option value="Repotting" data-price="45000">Repotting — Rp45.000</option>
+          <option value="Perawatan tanaman" data-price="60000">Perawatan tanaman — Rp60.000</option>
+          <option value="Tanam ulang + media" data-price="85000">Tanam ulang + media — Rp85.000</option>
+          <option value="Konsultasi taman" data-price="120000">Konsultasi taman — Rp120.000</option>
+          <option value="Antar tanaman" data-price="25000">Antar tanaman — Rp25.000</option>
+          <option value="Cuci daun &amp; poles pot" data-price="30000">Cuci daun &amp; poles pot — Rp30.000</option>
+        </select>
+      </label>
+      <label>Nama <input id="nameInput" name="nama" type="text" autocomplete="name" placeholder="Nama Anda"></label>
+      <label>Tanggal <input id="dateInput" name="tanggal" type="date"></label>
+      <p>Total bayar di tempat: <strong id="sum-total"><span id="hargaLive">Rp0</span></strong></p>
+      <p>Demo saja — tidak ada data yang dikirim atau disimpan. Pesan sebelum 10.00 untuk hari yang sama; Senin tutup.</p>
+      <button type="submit">Booking kunjungan</button>
+    </form>
+  </section>
+</main>
+<footer><p>Gambar placeholder — bukan foto Kebun Daun. Demo, bukan situs nyata.</p></footer>
+<script>
+(function () {
+  function rp(n) { return 'Rp' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function jakartaNow() { return new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' })); }
+  function fmtDate(d) {
+    var days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    return days[d.getDay()] + ', ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+  function nextWorkingDay(from) {
+    var d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    do { d.setDate(d.getDate() + 1); } while (d.getDay() === 1);
+    return d;
+  }
+  var pill = document.getElementById('statusPill');
+  if (pill) {
+    var now = jakartaNow();
+    pill.textContent = now.getDay() === 1 ? 'Tutup hari ini (Senin)' : 'Buka hari ini · 09.00–18.00';
+  }
+  var form = document.getElementById('bookingForm');
+  if (!form) return;
+  var serviceSelect = document.getElementById('serviceSelect');
+  var nameInput = document.getElementById('nameInput');
+  var dateInput = document.getElementById('dateInput');
+  var total = document.getElementById('hargaLive');
+  var errorPanel = document.getElementById('errorPanel');
+  var errorList = document.getElementById('errorList');
+  var confirmPanel = document.getElementById('konfirmasi');
+  var confirmText = document.getElementById('confirmText');
+  function servicePrice() {
+    var opt = serviceSelect.options[serviceSelect.selectedIndex];
+    return opt ? Number(opt.getAttribute('data-price') || 0) : 0;
+  }
+  function updateTotal() { total.textContent = rp(servicePrice()); }
+  serviceSelect.addEventListener('change', updateTotal);
+  updateTotal();
+  function showErrors(msgs) {
+    errorList.innerHTML = '';
+    msgs.forEach(function (m) {
+      var li = document.createElement('li');
+      li.textContent = m;
+      errorList.appendChild(li);
+    });
+    confirmPanel.hidden = true;
+    errorPanel.hidden = false;
+    errorPanel.focus();
+  }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var msgs = [];
+    var svc = serviceSelect.value;
+    var name = (nameInput.value || '').trim();
+    var dateVal = dateInput.value || '';
+    if (!svc) msgs.push('Layanan belum diisi.');
+    if (!name) msgs.push('Nama belum diisi.');
+    if (!dateVal) msgs.push('Tanggal belum diisi.');
+    var dateObj = null;
+    if (dateVal) {
+      dateObj = new Date(dateVal + 'T12:00:00');
+      if (isNaN(dateObj.getTime())) msgs.push('Tanggal tidak valid.');
+      else if (dateObj.getDay() === 1) msgs.push('Kami tutup hari Senin — pilih hari lain.');
+    }
+    if (msgs.length) { showErrors(msgs); return; }
+    var today = jakartaNow();
+    var todayStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+    var note = '';
+    if (dateVal === todayStr && today.getHours() >= 10) {
+      note = 'Dijadwalkan ' + fmtDate(nextWorkingDay(today)) + ' (hari kerja berikutnya).';
+    } else if (dateVal === todayStr) {
+      note = 'Dijadwalkan hari ini.';
+    } else {
+      note = 'Dijadwalkan pada tanggal tersebut.';
+    }
+    confirmText.textContent = 'Layanan: ' + svc + ' · Nama: ' + name + ' · Tanggal: ' + fmtDate(dateObj) +
+      ' — total ' + rp(servicePrice()) + ' ' + note + ' Demo saja — tidak ada data yang dikirim atau disimpan.';
+    errorPanel.hidden = true;
+    confirmPanel.hidden = false;
+    confirmPanel.focus();
+  });
+})();
+</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+</body>
+</html>

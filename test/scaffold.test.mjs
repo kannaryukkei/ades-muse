@@ -37,7 +37,7 @@ function v6Shaped() {
   c.hero = { ...(c.hero ?? {}) };
   c.hero.desktopComposition = 'H1 teks TERLIHAT (bukan wordmark monument): dua baris Space Grotesk di panel ink — baris 1 putih, baris 2 hijau sebagai action; foto workspace di kanan 42% dengan scrub parallax 6%, Lenis smooth scroll menggerakkan semuanya. TANPA pin — hero tidak ditahan saat scroll. Panel ink membawa numeral 24 jam, evidence line, dan satu baris CTA.';
   c.hero.mobileComposition = 'Independent composition: foto sebagai top band (18vh, full-bleed, tanpa teks di atasnya); H1 dua baris di bawah foto; numeral 24 jam, evidence line, dan CTA menumpuk di panel ink — evidence line dan CTA HARUS masuk viewport pertama 390x844. Gutter 20px di 390px.';
-  c.signatureElement = 'Bukti langsung: strip 4 angka yang bisa dicek tepat di bawah hero + H1 dua baris yang terbaca (baris terakhir hijau, skala fluid Open Props) + harga Rp1.500.000 di depan (hero facts + marquee + proof strip) + satu adegan 3D three.js yang berputar + section "Dibangun Dengan" empat belas pemain berikon Lucide + galeri Roda Pagi yang live dan bisa diklik sampai ukuran penuh + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.';
+  c.signatureElement = 'Bukti langsung: strip 4 angka yang bisa dicek tepat di bawah hero + H1 dua baris yang terbaca (baris terakhir hijau, skala fluid Open Props) + harga Rp1.500.000 di depan (hero facts + proof strip) + skor QA, ditampilkan sebagai angka yang bisa dicek, bukan klaim.';
   // Fase 14 (I-01): applyScaffold orders by ROLE, so the fixture's
   // sections carry their roles (the live Pilot contract has none yet —
   // that annotation is the coordinator's job; the test annotates its own
@@ -205,20 +205,44 @@ test('scaffold: an unknown value fails the build loudly, never silently', () => 
   assert.throws(() => compileContract(c, CONTENT, {}), /tidak dikenal/);
 });
 
-test('scaffold: Roda Pagi / Senja / Arunika fail loudly without a scaffold field (Fase 14 C-01)', () => {
+test('scaffold: contoh sintetis / Senja / Arunika fail loudly without a scaffold field (Fase 14 C-01)', () => {
   // Fase 14 (v9 migration): the example contracts on disk NOW declare a
   // scaffold, so the no-scaffold case is built by deleting the field from
   // a clone — the build must still fail loudly, never silently default to
   // monument. With the scaffold declared (plus the form steps C-20
   // requires) the same contracts compile with no scaffold warnings.
+  // The synthetic entry is the neutral v2.2 fixture (test/fixtures/
+  // synthetic-site): it predates the v2.7 compiler, so the test injects
+  // the v2.7-shaped fields compileContract now requires — a layout deal
+  // trimmed to its 7 sections (Kalimas layout, 6 gaps = one per
+  // non-footer section), colorRoles mapped from its own palette tokens,
+  // and one layoutPattern per section — without touching the fixture.
   const STEPS_BY_EXAMPLE = {
-    'roda-pagi': [{ label: 'Pilih layanan', kind: 'service' }, { label: 'Tanggal', kind: 'date' }, { label: 'Jam', kind: 'time' }],
+    'contoh-sintetis': [{ label: 'Pilih layanan', kind: 'service' }, { label: 'Tanggal', kind: 'date' }, { label: 'Jam', kind: 'time' }],
     'pangkas-senja': [{ label: 'Pilih barber', kind: 'person', anyLabel: 'Siapa saja' }, { label: 'Tanggal', kind: 'date' }, { label: 'Pilih jam', kind: 'time' }],
     arunika: [{ label: 'Pilih layanan', kind: 'service' }, { label: 'Pilih barber', kind: 'person', anyLabel: 'Siapa saja' }, { label: 'Tanggal', kind: 'date' }, { label: 'Pilih jam', kind: 'time' }],
   };
-  for (const name of ['roda-pagi', 'pangkas-senja', 'arunika']) {
+  const loadExample = (name) => {
+    if (name === 'contoh-sintetis') {
+      const dir = join(ROOT, 'test', 'fixtures', 'synthetic-site');
+      const c = JSON.parse(readFileSync(join(dir, 'visual-contract.json'), 'utf8'));
+      const content = JSON.parse(readFileSync(join(dir, 'content.json'), 'utf8'));
+      const kalimas = JSON.parse(readFileSync(join(ROOT, 'examples', 'proof-barbershop', 'visual-contract.json'), 'utf8'));
+      const deal = JSON.parse(JSON.stringify(kalimas.directionApplied.deal));
+      deal.layout.composition.sections = deal.layout.composition.sections.slice(0, c.sections.length);
+      deal.layout.spacing.sectionGapsPx = deal.layout.spacing.sectionGapsPx.slice(0, c.sections.length - 1);
+      c.directionApplied = { deal };
+      c.colorRoles = { roles: { ink: 'brand', slate: 'background', paper: 'background', leaf: 'signal', sage: 'text', white: 'text' }, signalHex: '#8FBF7A', signalMaxElements: 6, signalPlacements: ['header a.cta', 'hero a.cta', 'button.submit', 'span.status', 'h1 .line.hl'] };
+      const PATTERN_BY_SECTION = { Hero: 'hero', 'Layanan & Harga': 'price-board', 'Cara Booking': 'steps', 'Di Dalam Kebun': 'gallery', 'Jam & Lokasi': 'timetable', 'Booking (form)': 'form', Footer: 'single-column' };
+      c.sections.forEach((s) => { s.layoutPattern = PATTERN_BY_SECTION[s.name]; });
+      return { contract: c, content };
+    }
     const c = JSON.parse(readFileSync(join(ROOT, 'examples', name, 'visual-contract.json'), 'utf8'));
     const content = JSON.parse(readFileSync(join(ROOT, 'examples', name, 'content.json'), 'utf8'));
+    return { contract: c, content };
+  };
+  for (const name of ['contoh-sintetis', 'pangkas-senja', 'arunika']) {
+    const { contract: c, content } = loadExample(name);
     const noScaffold = clone(c);
     delete noScaffold.scaffold;
     assert.throws(() => compileContract(noScaffold, content, {}), /tidak dideklarasikan/, `${name}: no scaffold field must fail the build`);

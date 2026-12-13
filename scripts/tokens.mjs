@@ -123,10 +123,11 @@ export function buildTokens(contract) {
 
   // --- Semantic resolution ----------------------------------------------
   // Text on a background is chosen by CONTRAST, not by role name alone:
-  // the v9 design's primary body text is ink (a brand-role token, 16.23:1
-  // on paper), while steel (the text-role token) is the secondary text.
-  // Picking "text" from text-role tokens only would make muted = white
-  // (1.12:1 on paper) and fail the build — found live 12 Des.
+  // the fixture design's primary body text is ground (a brand-role token,
+  // 14.35:1 on canvas), while muted (the text-role token) is the
+  // secondary text. Picking "text" from text-role tokens only would make
+  // muted = field (1.12:1 on canvas) and fail the build — found live
+  // 12 Des (dulu: white 1.12:1 on paper).
   const pickTextOn = (bgHex, exclude = []) => {
     const cands = withRoles.filter((t) => !exclude.includes(t.name) && t.hex.toUpperCase() !== bgHex.toUpperCase());
     let best = null;
@@ -147,8 +148,8 @@ export function buildTokens(contract) {
   const surface = backgrounds.find((t) => t.name !== background.name) ?? brand;
   const textToken = pickTextOn(background.hex, [background.name]);
   // Muted prefers a TEXT-role token that passes on the background
-  // (steel on paper, 5.70:1) — picking best-contrast overall would
-  // return a dark field token (slate, 14.14:1) as "muted", which is
+  // (muted on canvas, 4.94:1) — picking best-contrast overall would
+  // return a dark field token (band, 11.91:1) as "muted", which is
   // wrong: muted is secondary TEXT, not a field.
   const pickMutedOn = (bgHex, textName) => {
     const textRole = withRoles.filter((t) => t.shortRole === 'text' && t.name !== textName);
@@ -169,7 +170,9 @@ export function buildTokens(contract) {
     else onSignal = bestContrast(signal.hex, withRoles) ? byName(bestContrast(signal.hex, withRoles).name) : null;
   }
   const onDark = lightest[0];
-  const field = byName('white') ?? lightest.find((t) => t.shortRole === 'background') ?? lightest[0];
+  // Field: token bernama `field` (kosakata Fase 24 A1/C4 — dulu `white`);
+  // fallback `white` untuk kontrak lama yang masih bernama begitu.
+  const field = byName('field') ?? byName('white') ?? lightest.find((t) => t.shortRole === 'background') ?? lightest[0];
 
   const ref = (name) => `{color.primitive.${name}}`;
   const semantic = {
@@ -222,9 +225,29 @@ export function buildTokens(contract) {
 
   const type = contract.type ?? {};
   const scale = type.scale ?? {};
+  // Fase 24 (A6): HAPUS default diam-diam generator token. Kontrak tanpa
+  // deklarasi type HARUS gagal dengan pesan jelas (fail-closed) — dulu
+  // kontrak seperti itu diam-diam memakai sistem tipe Roda Pagi
+  // (families ['system-ui'], basePx 17, labelMinPx 12, letterSpacingEm
+  // 0.12, h1 clamp v13). Nilai-nilai itu tidak diganti (A4: BELUM
+  // DIPUTUSKAN — tidak ada angka referensi); yang dihapus adalah
+  // PEMAKAIANNYA sebagai fallback diam-diam. Kontrak yang mendeklarasikan
+  // type lengkap (seperti semua kontrak contoh + fixture) tidak berubah.
+  const requireType = (ok, what) => {
+    if (!ok) throw new Error(`kontrak tidak mendeklarasikan type.${what} — token tidak bisa dibangun dari ketiadaan (Fase 24 A6, fail-closed: deklarasikan ${what} di kontrak, jangan andalkan default)`);
+  };
+  requireType(Array.isArray(type.families) && type.families.length >= 1 && type.families.every((f) => typeof f === 'string' && f.length > 0), 'families');
+  requireType(typeof scale.basePx === 'number' && scale.basePx > 0, 'scale.basePx');
+  requireType(typeof scale.h1 === 'string' && scale.h1.length > 0, 'scale.h1');
+  requireType(typeof scale.h2 === 'string' && scale.h2.length > 0, 'scale.h2');
+  requireType(typeof type.bodyMinPx === 'number' && type.bodyMinPx > 0, 'bodyMinPx');
+  requireType(typeof type.labelMinPx === 'number' && type.labelMinPx > 0, 'labelMinPx');
+  requireType(typeof type.label?.letterSpacingEm === 'number', 'label.letterSpacingEm');
   const spacing = {
     base: { $value: '4', $type: 'dimension' },
     scale: { $value: [4, 8, 16, 24, 32, 48, 64].map((n) => `${n}px`), $type: 'dimension' },
+    // A7 (BELUM DIPUTUSKAN — bukti tidak ditemukan): fallback 20
+    // dipertahankan apa adanya; jangan ganti diam-diam tanpa provenance.
     gutter: { $value: `${contract.spacing?.minSideGutterPx ?? 20}px`, $type: 'dimension' },
   };
 
@@ -240,14 +263,14 @@ export function buildTokens(contract) {
     },
     color: { primitive, semantic, component, light },
     font: {
-      display: { $value: String((type.families ?? ['system-ui'])[0]), $type: 'fontFamily' },
-      text: { $value: String((type.families ?? ['system-ui'])[1] ?? (type.families ?? ['system-ui'])[0]), $type: 'fontFamily' },
-      basePx: { $value: `${scale.basePx ?? 17}px`, $type: 'dimension' },
-      h1: { $value: String(scale.h1 ?? 'clamp(2rem, 9vw, 3.5rem)'), $type: 'dimension' },
-      h2: { $value: String(scale.h2 ?? 'clamp(1.5rem, 6vw, 2.5rem)'), $type: 'dimension' },
-      bodyMinPx: { $value: `${type.bodyMinPx ?? 16}px`, $type: 'dimension' },
-      labelMinPx: { $value: `${type.labelMinPx ?? 12}px`, $type: 'dimension' },
-      labelLetterSpacingEm: { $value: String(type.label?.letterSpacingEm ?? 0.12), $type: 'number' },
+      display: { $value: String(type.families[0]), $type: 'fontFamily' },
+      text: { $value: String(type.families[1] ?? type.families[0]), $type: 'fontFamily' },
+      basePx: { $value: `${scale.basePx}px`, $type: 'dimension' },
+      h1: { $value: String(scale.h1), $type: 'dimension' },
+      h2: { $value: String(scale.h2), $type: 'dimension' },
+      bodyMinPx: { $value: `${type.bodyMinPx}px`, $type: 'dimension' },
+      labelMinPx: { $value: `${type.labelMinPx}px`, $type: 'dimension' },
+      labelLetterSpacingEm: { $value: String(type.label.letterSpacingEm), $type: 'number' },
     },
     spacing,
   };

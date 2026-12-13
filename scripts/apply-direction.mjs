@@ -22,10 +22,13 @@
  *   it exactly equals the old signal hex (a stale pointer to the old
  *   accent); otherwise it is left alone and reported.
  * - moments: contract.moments is set to the dealt moment
- *   [{id, name, source}]. NOTE — honest debt: no compiler renderer
- *   consumes contract.moments yet (see docs/qa/direction-procedure.md
- *   § "Hutang"). The moment IS in the contract; wiring a renderer
- *   binding for it is a compiler change, not a direction change.
+ *   [{id, name, source}]. Fase 24 (C-18): momen yang di-deal MENGIKAT
+ *   bentuk galeri — section gallery yang mendeklarasikan galleryForm
+ *   berbeda DITULIS ULANG ke bentuk terikat momen (dicatat di changes);
+ *   section tanpa galleryForm dibiarkan (compiler memakai bentuk
+ *   terikat momen sebagai default). Momen tanpa renderer, atau dua
+ *   momen yang mengikat bentuk berbeda, membuat script GAGAL sebelum
+ *   ada yang ditulis (cermin aturan compiler C-18, bukan pelonggaran).
  * - sections order: ONLY when the operator supplies --sections-order
  *   <file> (array of section names, in the new order). The direction
  *   itself does not deal an order — section order comes from the
@@ -39,6 +42,14 @@
  *   script gagal dan tidak ada yang ditulis. Compiler memakai layout
  *   ini saat build (wrap, grid, spacing, band). Tanpa layout (deal
  *   katalog), gapPx tidak disentuh.
+ * - anggaran signal (Fase 24 C-11): bila kontrak BELUM mendeklarasikan
+ *   colorRoles.signalPlacements, daftarnya diturunkan dari fitur yang
+ *   dirender kontrak ini (header/hero CTA, submit, status, closed-day
+ *   bila content pack punya baris tutup, H1 highlight) — dicatat di
+ *   changes. Anggaran (signalMaxElements) tidak pernah diturunkan;
+ *   bila tidak ada, script gagal. Daftar yang sudah ada tidak ditimpa.
+ *   --content <content.json> opsional: hanya untuk mendeteksi baris
+ *   jam tutup (closed-day); tanpa content, penempatan itu dilewati.
  * - directionApplied: an audit block recording what changed, from
  *   which direction file, and the previous values (so the change is
  *   reversible by hand).
@@ -49,7 +60,7 @@
  *
  * Usage:
  *   node scripts/apply-direction.mjs <contract.json> <direction.json>
- *     [--out <contract.json>] [--sections-order <order.json>]
+ *     [--out <contract.json>] [--sections-order <order.json>] [--content <content.json>]
  *   Exit 0 on success, 1 on an invalid merge or a failed validation,
  *   2 on usage error.
  */
@@ -57,6 +68,7 @@ import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contrastRatio } from '../src/compiler/contrast.mjs';
+import { MOMENT_GALLERY_FORMS } from '../src/compiler/compile.mjs';
 import { validateContract } from '../src/compiler/validate-contract.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -152,7 +164,7 @@ export function recomputeContrast(tokens) {
  * Merge direction overrides into a contract object (pure — does not
  * write). Returns { contract, changes[] }. Throws on an invalid merge.
  */
-export function applyDirection(contract, direction, { sectionsOrder = null } = {}) {
+export function applyDirection(contract, direction, { sectionsOrder = null, content = null } = {}) {
   if (typeof contract !== 'object' || contract === null) {
     throw new Error('kontrak bukan objek');
   }
@@ -230,11 +242,31 @@ export function applyDirection(contract, direction, { sectionsOrder = null } = {
     changes.push(`hero.framing: ${old} -> ${overrides.hero.framing}`);
   }
 
-  // Dealt moment — recorded in the contract; no renderer consumes it
-  // yet (see the header debt note).
+  // Dealt moment — recorded in the contract, dan mengikat bentuk
+  // galeri (Fase 24 C-18). Tanpa rekonsiliasi ini, kontrak yang momennya
+  // lightbox-gallery tapi galleryForm-nya horizontal-scroll akan gagal
+  // DI BUILD (compiler C-18) — apply-direction tidak pernah menulis
+  // kontrak yang bisa dibangun salah (prinsip yang sama dengan gapPx).
   if (Array.isArray(overrides.moments) && overrides.moments.length > 0) {
     out.moments = overrides.moments.map((m) => ({ id: m.id, name: m.name ?? m.id, source: m.source ?? '' }));
-    changes.push(`moments: ${out.moments.map((m) => m.id).join(', ')} (direkam di kontrak; belum ada renderer binding)`);
+    changes.push(`moments: ${out.moments.map((m) => m.id).join(', ')} (mengikat renderer galeri, C-18)`);
+    const boundForms = [...new Set(out.moments.map((m) => {
+      const form = MOMENT_GALLERY_FORMS[m.id];
+      if (!form) throw new Error(`ades: contract.moments "${m.id}" tidak ada renderer — momen yang di-deal harus punya binding renderer (lightbox-gallery -> lightbox-grid, horizontal-gallery -> horizontal-scroll); momen tanpa renderer membuat apply-direction gagal (Fase 24 C-18, fail-closed).`);
+      return form;
+    }))];
+    if (boundForms.length > 1) {
+      throw new Error(`ades: contract.moments mengikat dua bentuk galeri berbeda (${boundForms.join(' + ')}) — satu halaman hanya punya satu bentuk galeri (Fase 24 C-18, fail-closed).`);
+    }
+    const boundForm = boundForms[0] ?? null;
+    if (boundForm) {
+      for (const s of (out.sections ?? [])) {
+        if (s.layoutPattern === 'gallery' && s.galleryForm && s.galleryForm !== boundForm) {
+          changes.push(`galleryForm section "${s.name}": ${s.galleryForm} -> ${boundForm} (mengikuti momen ${out.moments.map((m) => m.id).join(', ')}, C-18)`);
+          s.galleryForm = boundForm;
+        }
+      }
+    }
   }
 
   // Section order — operator-supplied only, never dealt.
@@ -296,6 +328,45 @@ export function applyDirection(contract, direction, { sectionsOrder = null } = {
     // yang bisa dibangun salah.
   }
 
+  // Anggaran signal (Fase 24 C-11): bila kontrak BELUM mendeklarasikan
+  // colorRoles.signalPlacements, daftarnya DITURUNKAN dari fitur yang
+  // dirender kontrak ini — BUKAN dari daftar Roda, BUKAN dikarang.
+  // Inventarisnya sama dengan yang dulu dipakai compiler Fase 14 C-13
+  // (daftar dari emisi render): header + hero CTA bila primaryCTA ada;
+  // button.submit bila ada section form; span.status (pill status
+  // selalu dirender); .timetable .closed .day bila ada section
+  // timetable DAN content pack punya baris jam yang tutup; h1 .line.hl
+  // bila ada baris H1 bertone highlight/action (highlightedLine,
+  // default baris 0 — sama seperti h1LineTone compiler). Daftar yang
+  // sudah dideklarasikan (mis. Kalimas) TIDAK PERNAH ditimpa.
+  // Anggaran (signalMaxElements) TIDAK diturunkan — itu keputusan
+  // per-deal; bila tidak ada, script GAGAL (fail-closed). Daftar kosong
+  // pun gagal: compiler akan menolaknya juga.
+  const existingPlacements = out.colorRoles?.signalPlacements;
+  if (!Array.isArray(existingPlacements) || existingPlacements.length === 0) {
+    const derived = [];
+    const hasPrimaryCta = typeof out.hero?.primaryCTA?.label === 'string' && out.hero.primaryCTA.label.length > 0;
+    if (hasPrimaryCta) derived.push('header a.cta', 'hero a.cta');
+    if ((out.sections ?? []).some((s) => s.layoutPattern === 'form')) derived.push('button.submit');
+    derived.push('span.status');
+    const hasTimetable = (out.sections ?? []).some((s) => s.layoutPattern === 'timetable');
+    const hasClosedRow = Array.isArray(content?.hours?.rows) && content.hours.rows.some((r) => r.closed);
+    if (hasTimetable && hasClosedRow) derived.push('.timetable .closed .day');
+    const h1Lines = out.hero?.h1Lines ?? [];
+    const tones = h1Lines.map((l, i) => (l && typeof l === 'object' && typeof l.tone === 'string' ? l.tone : (i === (out.hero?.highlightedLine ?? 0) ? 'highlight' : 'plain')));
+    if (tones.includes('action') || tones.includes('highlight')) derived.push('h1 .line.hl');
+    const max = out.colorRoles?.signalMaxElements;
+    if (!Number.isInteger(max) || max <= 0) {
+      throw new Error('ades: colorRoles.signalMaxElements tidak dideklarasikan — anggaran signal wajib di-deal (bilangan bulat > 0); tanpa itu apply-direction gagal, bukan mengarang angka (Fase 24 C-11, fail-closed).');
+    }
+    if (derived.length === 0) {
+      throw new Error('ades: tidak ada penempatan signal yang bisa diturunkan dari kontrak ini (tanpa primaryCTA / form / status / H1 highlight) — anggaran signal tidak bisa dideklarasikan; lengkapi kontrak dulu (Fase 24 C-11, fail-closed).');
+    }
+    out.colorRoles = out.colorRoles ?? {};
+    out.colorRoles.signalPlacements = derived;
+    changes.push(`signalPlacements: [${derived.join(', ')}] (diturunkan dari fitur kontrak yang dirender, C-11; anggaran signalMaxElements=${max} dari kontrak, tidak diubah${derived.length > max ? ` — PERINGATAN: ${derived.length} penempatan > anggaran ${max}, compiler + QA U2 akan warn` : ''})`);
+  }
+
   out.directionApplied = {
     directionSlug: direction.slug ?? null,
     directionKind: direction.kind ?? null,
@@ -334,8 +405,9 @@ function main(argv) {
     const a = args[i];
     if (a === '--out') opts.out = args[++i];
     else if (a === '--sections-order') opts.sectionsOrder = args[++i];
+    else if (a === '--content') opts.content = args[++i];
     else if (a === '--help' || a === '-h') {
-      console.log('Usage: node scripts/apply-direction.mjs <contract.json> <direction.json> [--out <contract.json>] [--sections-order <order.json>]');
+      console.log('Usage: node scripts/apply-direction.mjs <contract.json> <direction.json> [--out <contract.json>] [--sections-order <order.json>] [--content <content.json>]');
       process.exit(0);
     } else if (a.startsWith('--')) {
       console.error(`unknown flag ${a}`);
@@ -364,9 +436,21 @@ function main(argv) {
     }
     sectionsOrder = JSON.parse(readFileSync(p, 'utf8'));
   }
+  // --content opsional: dipakai HANYA untuk menurunkan signalPlacements
+  // (baris jam tutup -> '.timetable .closed .day'); tanpa content,
+  // penempatan itu tidak bisa diverifikasi dan tidak dicatat.
+  let content = null;
+  if (opts.content) {
+    const p = resolve(opts.content);
+    if (!existsSync(p)) {
+      console.error(`file tidak ditemukan: ${p}`);
+      process.exit(1);
+    }
+    content = JSON.parse(readFileSync(p, 'utf8'));
+  }
   let merged;
   try {
-    merged = applyDirection(contract, direction, { sectionsOrder });
+    merged = applyDirection(contract, direction, { sectionsOrder, content });
   } catch (e) {
     console.error(`APPLY-DIRECTION FAIL: ${e.message}`);
     process.exit(1);
