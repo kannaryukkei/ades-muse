@@ -1,0 +1,19 @@
+{
+  "templateTest": {
+    "done": true,
+    "verdict": "pass",
+    "note": "Uji substitusi: ganti Sekar Pagi menjadi konsultan pajak. Bahasa momen, rangkaian bunga, foto florist, dan kategori pengiriman bunga tidak cocok; Jalur Kirim tetap florist-specific."
+  },
+  "direction5Lines": [
+    "Florist lokal dengan kebutuhan pesan dan kirim hari ini.",
+    "Ritme cepat, terang, dan berorientasi tindakan.",
+    "Hero kontras diikuti rute Pesan, Lihat foto, Berangkat.",
+    "Filter momen menyaring katalog; CTA WA menetap di ponsel.",
+    "Kobalt, navy, kuning terang, Newsreader, dan Archivo."
+  ],
+  "process": {
+    "directionsConsidered": 3,
+    "pickedBy": "operator",
+    "note": "Dibuat sebagai challenger konversi terhadap A dan B. Owner belum memilih atau menyetujui arah final."
+  }
+}
