@@ -1,0 +1,19 @@
+{
+  "templateTest": {
+    "done": true,
+    "verdict": "pass",
+    "note": "Uji substitusi: ganti Sekar Pagi menjadi toko sepatu. Foto florist, tiket batas order bunga, dan katalog rangkaian menjadi tidak cocok; arah Pasar Pagi tetap spesifik pada florist."
+  },
+  "direction5Lines": [
+    "Florist Surabaya yang merangkai bunga pada pagi hari.",
+    "Kesan pasar bunga yang hangat, lugas, dan terbuka.",
+    "Hero florist bekerja dengan tiket cutoff order sebagai signature.",
+    "Katalog grid berfilter kategori menjaga pilihan cepat dan harga terbaca.",
+    "Warna kertas, hijau daun, merah bunga, dan kuning marigold."
+  ],
+  "process": {
+    "directionsConsidered": 3,
+    "pickedBy": "operator",
+    "note": "Tiga arah independen dibuat dan dibandingkan. Operator merekomendasikan A untuk review pertama; owner belum memilih atau menyetujui arah final."
+  }
+}
