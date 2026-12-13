@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sekar Pagi — Florist Surabaya, pilih momennya</title>
+<meta name="description" content="Florist di Darmo Permai, Surabaya. Bunga segar dirangkai pagi ini, sampai hari ini juga. Pilih momennya, order lewat WhatsApp, harga jelas di katalog.">
+<meta name="theme-color" content="#FBF5EA">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+
+:root{
+  --cream:#FBF5EA;
+  --cream-2:#F4EAD8;
+  --paper:#FFFCF6;
+  --ink:#1E2A20;
+  --muted:#58614F;
+  --green:#2A4632;
+  --green-deep:#1B3122;
+  --terra:#AD4429;
+  --gold:#D9B27C;
+  --sage:#DDE4D4;
+  --line:rgba(30,42,32,.15);
+  --r:16px;
+  --maxw:1180px;
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:1.0625rem;
+  line-height:1.62;
+  color:var(--ink);
+  background:var(--cream);
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.04;letter-spacing:-.025em;margin:0;text-wrap:balance}
+p{margin:0 0 1rem}
+h1 em,h2 em{font-style:italic;color:var(--terra)}
+
+.wrap{width:min(100% - 2.5rem, var(--maxw));margin-inline:auto}
+.sec{padding:clamp(3.25rem,8vw,5.5rem) 0}
+.sec--tint{background:var(--cream-2)}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+.skip{
+  position:fixed;left:-9999px;top:0;z-index:100;
+  background:var(--green-deep);color:#fff;font-weight:600;
+  padding:.85rem 1.1rem;border-radius:0 0 10px 0;text-decoration:none;
+}
+.skip:focus{left:0}
+
+/* paper grain */
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- topbar ---------- */
+.topbar{background:var(--green-deep);color:#F6EEE1}
+.topbar .wrap{display:flex;justify-content:center;align-items:center;gap:.55rem;padding:.55rem 0;text-align:center}
+.topbar p{margin:0;font-size:1rem;letter-spacing:.01em}
+.topbar__dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(251,245,234,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.brand__mark{width:34px;height:34px;flex:none}
+.brand__name{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.35rem;font-weight:600;letter-spacing:-.03em;line-height:1}
+.brand__tag{display:none;font-size:1rem;color:var(--muted);letter-spacing:.01em;line-height:1.2;margin-top:.32rem}
+.nav{display:none;gap:1.6rem;align-items:center}
+.nav a{text-decoration:none;font-size:1rem;font-weight:500;color:var(--muted);padding:.5rem 0;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--ink);border-bottom-color:var(--terra)}
+.head-cta{margin-left:auto}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  min-height:52px;padding:.85rem 1.3rem;border-radius:999px;
+  font-family:inherit;font-size:1rem;font-weight:600;letter-spacing:.005em;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.btn svg{flex:none}
+.btn--wa{background:var(--green);color:#FBF5EA;box-shadow:0 14px 26px -18px rgba(27,49,34,.9)}
+.btn--wa:hover{background:var(--green-deep);transform:translateY(-1px)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:rgba(30,42,32,.3)}
+.btn--ghost:hover{border-color:var(--ink);background:rgba(255,255,255,.6)}
+.btn--light{background:var(--cream);color:var(--green-deep)}
+.btn--light:hover{background:#fff}
+.btn--sm{min-height:48px;padding:.6rem 1.05rem;font-size:1rem}
+.btn__full{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:clamp(1.75rem,5vw,3rem) 0 clamp(2.5rem,7vw,4.5rem)}
+.hero__glow{
+  position:absolute;left:-10%;right:-10%;top:-32%;height:88%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(55% 55% at 18% 24%, rgba(241,220,207,.95), rgba(241,220,207,0) 72%),
+    radial-gradient(46% 46% at 88% 4%, rgba(221,228,212,.95), rgba(221,228,212,0) 72%);
+  animation:drift 24s ease-in-out infinite alternate;
+}
+@keyframes drift{
+  from{transform:translate3d(-1%,0,0) scale(1)}
+  to{transform:translate3d(2%,-2%,0) scale(1.04)}
+}
+.hero .wrap{position:relative;z-index:1}
+.hero__grid{display:grid;gap:2.25rem}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-size:1rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--terra);margin:0 0 1rem;
+}
+.eyebrow::before{content:"";width:18px;height:1px;background:currentColor;flex:none}
+.eyebrow--light{color:var(--gold)}
+
+h1{font-size:clamp(2.4rem,8.6vw,4.6rem);line-height:.98;letter-spacing:-.034em}
+.hero__lede{
+  font-size:1.125rem;line-height:1.58;color:var(--muted);
+  max-width:40ch;margin:1.1rem 0 1.6rem;
+}
+.hero__actions{display:grid;grid-template-columns:1fr;gap:.6rem}
+
+/* moment grid — signature move */
+.moment-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:.7rem;
+  padding:.15rem;
+}
+.moment{
+  position:relative;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  gap:.7rem;
+  min-height:132px;
+  padding:1rem 1rem 1.05rem;
+  border-radius:14px;
+  border:1px solid rgba(30,42,32,.1);
+  background:var(--m-bg,linear-gradient(135deg,#F1DCCF,#FBF5EA));
+  color:var(--m-ink,#1E2A20);
+  font-family:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.moment:hover{transform:translateY(-3px);box-shadow:0 22px 42px -30px rgba(30,42,32,.6)}
+.moment.is-active{
+  border-color:var(--terra);
+  box-shadow:0 0 0 2px var(--terra),0 20px 40px -28px rgba(173,68,41,.55);
+  transform:translateY(-2px);
+}
+.moment:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.moment__num{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:.95rem;letter-spacing:.08em;opacity:.7;line-height:1;
+}
+.moment__name{
+  font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;
+  font-size:1.4rem;line-height:1.02;letter-spacing:-.02em;
+}
+.moment__mood{
+  font-size:1rem;line-height:1.32;opacity:.82;letter-spacing:.005em;
+}
+
+.moment[data-moment="wisuda"]{--m-bg:linear-gradient(140deg,#DDE4D4,#EEF3E6);--m-ink:#2A4632}
+.moment[data-moment="ulangtahun"]{--m-bg:linear-gradient(140deg,#F4E3D3,#FBF5EA);--m-ink:#8A4426}
+.moment[data-moment="minta-maaf"]{--m-bg:linear-gradient(140deg,#E6D2D7,#F2E2E5);--m-ink:#69394A}
+.moment[data-moment="duka"]{--m-bg:linear-gradient(140deg,#D9DFDA,#EDF0E9);--m-ink:#37473C}
+.moment[data-moment="pembukaan"]{--m-bg:linear-gradient(140deg,#EED8B2,#F7ECD3);--m-ink:#795322}
+.moment[data-moment="sayang"]{--m-bg:linear-gradient(140deg,#ECC4B4,#F6DED4);--m-ink:#8A382C}
+
+/* ---------- steps ---------- */
+.steps{background:var(--green-deep);color:#F6EEE1;padding:clamp(2.75rem,6.5vw,4rem) 0}
+.steps__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.9rem}
+.steps__head h2{font-size:clamp(1.65rem,4.8vw,2.35rem);color:#FBF5EA;max-width:20ch}
+.steps__link{
+  display:inline-flex;align-items:center;gap:.4rem;min-height:44px;
+  font-size:1rem;font-weight:600;color:#FBF5EA;text-decoration:none;
+  border-bottom:1px solid rgba(217,178,124,.65);padding-bottom:.2rem;
+}
+.steps__link:hover{color:var(--gold)}
+.steps__grid{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem}
+.step{border-top:1px solid rgba(246,238,225,.22);padding-top:1rem}
+.step__num{font-family:"Fraunces",Georgia,serif;font-size:1.05rem;font-weight:600;letter-spacing:.08em;color:var(--gold)}
+.step h3{font-size:1.3rem;color:#FBF5EA;margin:.35rem 0 .3rem}
+.step p{margin:0;font-size:1.0625rem;line-height:1.5;color:rgba(246,238,225,.85)}
+
+/* ---------- section head ---------- */
+.sec-head{margin-bottom:clamp(1.8rem,4vw,2.6rem)}
+.sec-head h2{font-size:clamp(1.75rem,5.2vw,2.65rem);max-width:24ch}
+.sec-head__note{margin:1rem 0 0;color:var(--muted);max-width:52ch;font-size:1.0625rem}
+.note-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  margin-left:.35rem;padding:.2rem 0;min-height:44px;
+  background:none;border:0;border-bottom:1px solid var(--terra);
+  font-family:inherit;font-size:1rem;font-weight:600;color:var(--terra);
+  cursor:pointer;
+}
+.note-btn:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ---------- katalog ---------- */
+.products{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:1fr;gap:1rem;
+}
+.product{
+  display:flex;flex-direction:column;
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;
+  transition:opacity .35s ease,filter .35s ease,transform .35s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.product__media{
+  position:relative;aspect-ratio:4/3;overflow:hidden;
+  background:linear-gradient(140deg,var(--sage),#F1DCCF);
+}
+.product__media img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.product:hover .product__media img{transform:scale(1.05)}
+.product__body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.product__name{font-size:1.0625rem;line-height:1.25;letter-spacing:-.015em;margin:0}
+.product__desc{font-size:1rem;line-height:1.45;color:var(--muted);margin:0;flex:1}
+.product__foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.55rem}
+.product__price{
+  font-family:"Fraunces",Georgia,serif;font-size:1.125rem;font-weight:600;
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.product__cta{
+  display:inline-flex;align-items:center;gap:.3rem;min-height:44px;
+  font-size:1rem;font-weight:600;color:var(--green);text-decoration:none;white-space:nowrap;
+}
+.product__cta:hover{color:var(--terra)}
+.product__cta svg{transition:transform .18s ease}
+.product__cta:hover svg{transform:translateX(3px)}
+
+.product.is-dim{opacity:.3;filter:grayscale(.55);transform:scale(.985)}
+.product.is-match{border-color:var(--terra);box-shadow:0 22px 44px -34px rgba(173,68,41,.55)}
+
+.menu-foot{
+  margin-top:1.4rem;display:flex;gap:.7rem;align-items:flex-start;
+  background:rgba(221,228,212,.5);border:1px solid rgba(42,70,50,.14);
+  border-radius:14px;padding:1rem 1.1rem;font-size:1.0625rem;line-height:1.5;color:var(--ink);
+}
+.menu-foot svg{flex:none;margin-top:.2rem;color:var(--green)}
+
+/* ---------- galeri ---------- */
+.gal{display:grid;grid-template-columns:1fr;gap:.7rem;list-style:none;margin:0;padding:0}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:12px;background:var(--sage)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{
+  position:absolute;left:.8rem;bottom:.8rem;
+  background:rgba(251,245,234,.94);color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;
+  padding:.35rem .75rem;font-size:1rem;font-weight:600;line-height:1.3;
+}
+
+/* ---------- cerita ---------- */
+.story__grid{display:grid;gap:2rem}
+.story__media{position:relative}
+.story__media img{width:100%;border-radius:14px;aspect-ratio:4/3.4;object-fit:cover;background:var(--sage)}
+.story__badge{
+  position:absolute;top:-12px;right:0;width:108px;height:108px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--line);
+  display:grid;place-content:center;text-align:center;transform:rotate(-8deg);
+  font-family:"Fraunces",Georgia,serif;line-height:1.1;
+  box-shadow:0 16px 30px -24px rgba(27,49,34,.8);
+}
+.story__badge span{display:block;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:"Instrument Sans",sans-serif;font-weight:600}
+.story__badge strong{display:block;font-size:1.45rem;font-weight:600;letter-spacing:-.02em}
+.story__body h2{font-size:clamp(1.75rem,5.2vw,2.6rem);margin-bottom:1.1rem;max-width:20ch}
+.story__body p{color:var(--muted);max-width:56ch;font-size:1.0625rem}
+.story__body p:last-of-type{margin-bottom:1.6rem}
+.story__stats{list-style:none;padding:0;margin:0;display:grid;gap:.85rem}
+.story__stats li{display:flex;gap:.85rem;align-items:baseline;border-top:1px solid var(--line);padding-top:.85rem;font-size:1rem;line-height:1.45}
+.story__stats b{font-family:"Fraunces",Georgia,serif;font-size:1.0625rem;font-weight:600;min-width:4.5rem;flex:none;color:var(--green)}
+
+/* ---------- faq ---------- */
+.faq__grid{display:grid;gap:1.5rem}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  min-height:56px;padding:1rem 0;
+  font-family:"Fraunces",Georgia,serif;font-size:1.125rem;font-weight:600;line-height:1.3;letter-spacing:-.01em;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";width:11px;height:11px;flex:none;margin-right:.35rem;
+  border-right:2px solid var(--terra);border-bottom:2px solid var(--terra);
+  transform:rotate(45deg) translateY(-2px);transition:transform .25s ease;
+}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.faq details p{margin:0 0 1.2rem;color:var(--muted);max-width:60ch;font-size:1.0625rem}
+
+/* ---------- kunjungi ---------- */
+.visit__grid{display:grid;gap:1rem}
+.card{
+  background:rgba(255,252,246,.82);border:1px solid var(--line);border-radius:var(--r);
+  padding:1.35rem 1.25rem;
+}
+.card h3{font-size:1.2rem;margin-bottom:.85rem}
+.card p{font-size:1.0625rem;line-height:1.55;color:var(--muted);margin-bottom:.9rem}
+.card p:last-child{margin-bottom:0}
+.card a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+.card a:hover{color:var(--terra)}
+.hours{list-style:none;padding:0;margin:0 0 .9rem}
+.hours li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dotted rgba(30,42,32,.28);font-size:1rem}
+.hours li:last-child{border-bottom:0}
+.hours span{color:var(--muted)}
+.hours b{font-weight:600;white-space:nowrap}
+.link-arrow{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-weight:600;font-size:1rem;text-decoration:none;color:var(--green)}
+.link-arrow:hover{color:var(--terra)}
+
+/* ---------- cta band ---------- */
+.cta-band{background:var(--green-deep);color:#F6EEE1;padding:clamp(3rem,7vw,4.5rem) 0}
+.cta-band__inner{display:grid;gap:1.75rem}
+.cta-band h2{font-size:clamp(1.9rem,5.6vw,2.9rem);color:#FBF5EA;margin-bottom:.75rem;max-width:18ch}
+.cta-band p{color:rgba(246,238,225,.85);margin:0;max-width:46ch;font-size:1.0625rem}
+.cta-band .btn{justify-self:start}
+
+/* ---------- footer ---------- */
+.site-foot{padding:2.5rem 0 2rem;border-top:1px solid var(--line)}
+.foot__note{
+  display:inline-flex;align-items:center;gap:.55rem;
+  border:1px solid rgba(173,68,41,.5);color:var(--terra);
+  border-radius:999px;padding:.5rem .95rem;font-size:1rem;font-weight:600;letter-spacing:.01em;
+  margin-bottom:1.6rem;
+}
+.foot__note::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.foot__grid{display:grid;gap:1.5rem}
+.foot__brand .brand__name{font-size:1.3rem}
+.foot__brand p{margin:.55rem 0 0;font-size:1rem;color:var(--muted);max-width:34ch}
+.foot__links{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;font-size:1rem}
+.foot__links a{text-decoration:none;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
+.foot__links a:hover{color:var(--ink)}
+.foot__fine{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:1rem;color:var(--muted);line-height:1.6;max-width:60ch}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .gal figure:hover img,.product:hover .product__media img,.moment:hover{transform:none}
+  .hero__glow{animation:none}
+  .product,.product.is-dim{transition:none}
+}
+
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:4px}
+
+@media (max-width:359px){
+  .wrap{width:calc(100% - 1.75rem)}
+  h1{font-size:2.15rem}
+  .moment{min-height:124px;padding:.85rem .85rem .95rem}
+  .moment__name{font-size:1.25rem}
+}
+
+@media (min-width:480px){
+  .hero__actions{grid-template-columns:auto auto;justify-content:start}
+}
+
+@media (min-width:640px){
+  .btn__full{display:inline}
+  .hero__actions .btn{flex:0 0 auto}
+  .moment-grid{grid-template-columns:repeat(3,1fr);gap:.8rem}
+  .steps__grid{grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:repeat(3,1fr);gap:.8rem}
+  .visit__grid{grid-template-columns:repeat(2,1fr)}
+  .cta-band__inner{grid-template-columns:1fr auto;align-items:center;gap:2rem}
+  .cta-band .btn{justify-self:end}
+  .foot__grid{grid-template-columns:1.2fr 1fr;align-items:start}
+  .foot__links{justify-content:flex-end}
+}
+
+@media (min-width:900px){
+  .nav{display:flex}
+  .brand__tag{display:block}
+  .hero{padding-top:clamp(2.25rem,4.5vw,3.5rem)}
+  .hero__grid{grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,3.5rem);align-items:center}
+  .hero__lede{font-size:1.1875rem}
+  .moment-grid{grid-template-columns:repeat(2,1fr);gap:.85rem}
+  .moment{min-height:150px;padding:1.1rem 1.15rem 1.15rem}
+  .moment__name{font-size:1.6rem}
+  .sec-head{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:end}
+  .sec-head__note{margin:0 0 .35rem;justify-self:end;text-align:right}
+  .products{grid-template-columns:repeat(4,1fr);gap:1.15rem}
+  .gal{grid-template-columns:repeat(3,1fr);gap:1rem}
+  .gal img{aspect-ratio:3/4}
+  .story__grid{grid-template-columns:.92fr 1.08fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .faq__grid{grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .visit__grid{grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .card{padding:1.6rem 1.5rem}
+  .cta-band__inner{gap:3rem}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Langsung ke konten</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="topbar__dot" aria-hidden="true"></span>
+    <p>Order sebelum 15.00, sampai hari ini juga.</p>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#main" aria-label="Sekar Pagi — kembali ke atas">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="20" cy="20" r="19" fill="none" stroke="#2A4632" stroke-width="1.2"/>
+        <path d="M20 10c3.2 2.4 4.6 5.2 4.6 8.2 0 3.4-2.1 6-4.6 7.6-2.5-1.6-4.6-4.2-4.6-7.6 0-3 1.4-5.8 4.6-8.2Z" fill="#AD4429"/>
+        <path d="M20 25.8V31" stroke="#2A4632" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M20 27.6c-2.4 0-4-1.1-4.6-2.6 2.2-.4 3.8.6 4.6 2.6Zm0 0c2.4 0 4-1.1 4.6-2.6-2.2-.4-3.8.6-4.6 2.6Z" fill="#2A4632"/>
+      </svg>
+      <span>
+        <span class="brand__name">Sekar Pagi</span>
+        <span class="brand__tag">Florist Darmo Permai, Surabaya</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#katalog">Katalog</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#cerita">Cerita</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kunjungi">Kunjungi</a>
+    </nav>
+
+    <a class="btn btn--wa btn--sm head-cta" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20pesan%20bunga%20untuk%20hari%20ini.">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35.99 2.51c.12.17 1.72 2.62 4.16 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+      <span>Pesan<span class="btn__full"> via WhatsApp</span></span>
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ HERO — signature moment selector ============ -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy reveal">
+        <p class="eyebrow">Sekar Pagi · Surabaya · 2021</p>
+        <h1 id="hero-h">Hari ini, <em>momennya apa?</em></h1>
+        <p class="hero__lede">Bunga segar dirangkai pagi ini, sampai hari ini juga. Pilih momennya — kami bantu sisanya.</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--wa" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20pesan%20bunga%20untuk%20hari%20ini.%20Alamat%20saya%3A%20">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35.99 2.51c.12.17 1.72 2.62 4.16 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+            Pesan via WhatsApp
+          </a>
+          <a class="btn btn--ghost" href="#katalog">Semua rangkaian</a>
+        </div>
+      </div>
+
+      <div class="moment-grid reveal" role="group" aria-label="Pilih momen untuk rekomendasi rangkaian">
+        <button type="button" class="moment" data-moment="wisuda" data-label="Wisuda" aria-pressed="false" aria-label="Tampilkan rekomendasi untuk momen wisuda">
+          <span class="moment__num" aria-hidden="true">01</span>
+          <span class="moment__name">Wisuda</span>
+          <span class="moment__mood">Toga turun, bunga naik.</span>
+        </button>
+
+        <button type="button" class="moment" data-moment="ulangtahun" data-label="Ulang tahun" aria-pressed="false" aria-label="Tampilkan rekomendasi untuk momen ulang tahun">
+          <span class="moment__num" aria-hidden="true">02</span>
+          <span class="moment__name">Ulang tahun</span>
+          <span class="moment__mood">Satu tahun lagi, satu buket lagi.</span>
+        </button>
+
+        <button type="button" class="moment" data-moment="minta-maaf" data-label="Minta maaf" aria-pressed="false" aria-label="Tampilkan rekomendasi untuk momen minta maaf">
+          <span class="moment__num" aria-hidden="true">03</span>
+          <span class="moment__name">Minta maaf</span>
+          <span class="moment__mood">Kata berat, dibawa bunga.</span>
+        </button>
+
+        <button type="button" class="moment" data-moment="duka" data-label="Duka cita" aria-pressed="false" aria-label="Tampilkan rekomendasi untuk momen duka cita">
+          <span class="moment__num" aria-hidden="true">04</span>
+          <span class="moment__name">Duka cita</span>
+          <span class="moment__mood">Hadir tanpa banyak kata.</span>
+        </button>
+
+        <button type="button" class="moment" data-moment="pembukaan" data-label="Pembukaan" aria-pressed="false" aria-label="Tampilkan rekomendasi untuk momen pembukaan toko atau kantor">
+          <span class="moment__num" aria-hidden="true">05</span>
+          <span class="moment__name">Pembukaan</span>
+          <span class="moment__mood">Hari pertama, standing flower.</span>
+        </button>
+
+        <button type="button" class="moment" data-moment="sayang" data-label="Sayang" aria-pressed="false" aria-label="Tampilkan rekomendasi untuk momen sayang">
+          <span class="moment__num" aria-hidden="true">06</span>
+          <span class="moment__name">Sayang</span>
+          <span class="moment__mood">Bukan karena tanggal.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA ORDER ============ -->
+  <section class="steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="steps__head reveal">
+        <div>
+          <p class="eyebrow eyebrow--light">Cara order</p>
+          <h2 id="steps-h">Tiga langkah, satu hari.</h2>
+        </div>
+        <a class="steps__link" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20pesan%20bunga.">
+          Mulai chat
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <ol class="steps__grid">
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">01</span>
+          <h3>Chat</h3>
+          <p>Sebut rangkaian dan alamat.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">02</span>
+          <h3>Foto</h3>
+          <p>Kirim ke WhatsApp sebelum berangkat.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">03</span>
+          <h3>Antar</h3>
+          <p>Sebelum 15.00, hari ini.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ KATALOG ============ -->
+  <section class="sec" id="katalog">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Katalog</p>
+          <h2 id="cat-title">Delapan rangkaian, harga terbuka.</h2>
+        </div>
+        <p class="sec-head__note">
+          <span id="cat-note-text">Ketuk momen di atas untuk rekomendasi.</span>
+          <button type="button" class="note-btn" id="cat-reset" hidden>Tampilkan semua</button>
+        </p>
+      </div>
+
+      <ul class="products reveal" id="products">
+        <li class="product" data-moments="sayang ulangtahun minta-maaf">
+          <div class="product__media">
+            <!-- Foto: Unsplash — https://images.unsplash.com/photo-1519378058457-4c29a0a2efac -->
+            <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=640&q=75"
+                 alt="Kelopak mawar merah muda yang segar — ilustrasi buket mawar"
+                 width="640" height="480" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          </div>
+          <div class="product__body">
+            <h3 class="product__name">Buket Mawar Merah 12 Tangkai</h3>
+            <p class="product__desc">Mawar merah segar, baby's breath, wrap premium.</p>
+            <div class="product__foot">
+              <span class="product__price">Rp185.000</span>
+              <a class="product__cta" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20pesan%20Buket%20Mawar%20Merah%2012%20Tangkai%20(Rp185.000).%20Alamat%20saya%3A%20">Pesan <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </li>
+
+        <li class="product" data-moments="wisuda">
+          <div class="product__media">
+            <!-- Foto: Unsplash — https://images.unsplash.com/photo-1490750967868-88aa4486c946 -->
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=640&q=75"
+                 alt="Rangkaian bunga pastel di meja kayu — ilustrasi buket wisuda"
+                 width="640" height="480" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          </div>
+          <div class="product__body">
+            <h3 class="product__name">Buket Wisuda Pastel</h3>
+            <p class="product__desc">Mawar pastel dan aster, ringan dibawa.</p>
+            <div class="product__foot">
+              <span class="product__price">Rp165.000</span>
+              <a class="product__cta" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20pesan%20Buket%20Wisuda%20Pastel%20(Rp165.000).%20Alamat%20saya%3A%20">Pesan <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </li>
+
+        <li class="product" data-moments="ulangtahun sayang">
+          <div class="product__media">
+            <!-- Foto: Unsplash — https://images.unsplash.com/photo-1502977249166-824b3a8a4d6d -->
+            <img src="https://images.unsplash.com/photo-1502977249166-824b3a8a4d6d?auto=format&fit=crop&w=640&q=75"
+                 alt="Bunga matahari kuning besar — ilustrasi buket matahari"
+                 width="640" height="480" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          </div>
+          <div class="product__body">
+            <h3 class="product__name">Buket Bunga Matahari</h3>
+            <p class="product__desc">Lima tangkai matahari besar, cerah.</p>
+            <div class="product__foot">
+              <span class="product__price">Rp150.000</span>
+              <a class="product__cta" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20pesan%20Buket%20Bunga%20Matahari%20(Rp150.000).%20Alamat%20saya%3A%20">Pesan <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </li>
+
+        <li class="product" data-moments="pembukaan minta-maaf">
+          <div class="product__media">
+            <!-- Foto: Unsplash — https://images.unsplash.com/photo-1487070183336-b863922373d4 -->
+            <img src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=640&q=75"
+                 alt="Bunga putih dalam vas — ilustrasi rangkaian lily"
+                 width="640" height="480" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          </div>
+          <div class="product__body">
+            <h3 class="product__name">Buket Lily Putih</h3>
+            <p class="product__desc">Lily putih wangi lembut, elegan.</p>
+            <div class="product__foot">
+              <span class="product__price">Rp225.000</span>
+              <a class="product__cta" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20pesan%20Buket%20Lily%20Putih%20(Rp225.000).%20Alamat%20saya%3A%20">Pesan <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </li>
+
+        <li class="product" data-moments="wisuda ulangtahun sayang">
+          <div class="product__media">
+            <!-- Foto: Unsplash — https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07 -->
+            <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=640&q=75"
+                 alt="Bunga liar warna hangat — ilustrasi komposisi musiman"
+                 width="640" height="480" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          </div>
+          <div class="product__body">
+            <h3 class="product__name">Buket Campur Musiman</h3>
+            <p class="product__desc">Bunga terbaik musim ini, komposisi berganti.</p>
+            <div class="product__foot">
+              <span class="product__price">Rp135.000</span>
+              <a class="product__cta" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20pesan%20Buket%20Campur%20Musiman%20(Rp135.000).%20Alamat%20saya%3A%20">Pesan <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </li>
+
+        <li class="product" data-moments="duka">
+          <div class="product__media">
+            <!-- Foto: Unsplash — https://images.unsplash.com/photo-1518895949257-7621c3c786d7 -->
+            <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=640&q=75"
+                 alt="Buket putih-hijau — ilustrasi ucapan duka"
+                 width="640" height="480" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          </div>
+          <div class="product__body">
+            <h3 class="product__name">Buket Duka Cita Putih</h3>
+            <p class="product__desc">Putih-hijau tenang, kartu duka disertakan.</p>
+            <div class="product__foot">
+              <span class="product__price">Rp200.000</span>
+              <a class="product__cta" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20pesan%20Buket%20Duka%20Cita%20Putih%20(Rp200.000).%20Alamat%20saya%3A%20">Pesan <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </li>
+
+        <li class="product" data-moments="pembukaan">
+          <div class="product__media">
+            <!-- Foto: Unsplash — https://images.unsplash.com/photo-1459411552884-841db9b3cc2a -->
+            <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=640&q=75"
+                 alt="Bunga dalam pot — ilustrasi rangkaian meja"
+                 width="640" height="480" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          </div>
+          <div class="product__body">
+            <h3 class="product__name">Rangkaian Meja Anggrek</h3>
+            <p class="product__desc">Anggrek dalam vas keramik, tahan lama.</p>
+            <div class="product__foot">
+              <span class="product__price">Rp275.000</span>
+              <a class="product__cta" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20pesan%20Rangkaian%20Meja%20Anggrek%20(Rp275.000).%20Alamat%20saya%3A%20">Pesan <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </li>
+
+        <li class="product" data-moments="pembukaan">
+          <div class="product__media">
+            <!-- Foto: Unsplash — https://images.unsplash.com/photo-1526047932273-341f2a7631f9 -->
+            <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=640&q=75"
+                 alt="Rangkaian bunga besar dipegang tangan — ilustrasi standing flower"
+                 width="640" height="480" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          </div>
+          <div class="product__body">
+            <h3 class="product__name">Standing Flower Pembukaan</h3>
+            <p class="product__desc">Papan bunga berdiri untuk pembukaan toko.</p>
+            <div class="product__foot">
+              <span class="product__price">Rp450.000</span>
+              <a class="product__cta" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20pesan%20Standing%20Flower%20Pembukaan%20(Rp450.000).%20Alamat%20saya%3A%20">Pesan <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="menu-foot">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span>Gratis ongkir radius 5 km. Selebihnya Rp15.000.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERI ============ -->
+  <section class="sec sec--tint" id="galeri">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Galeri</p>
+          <h2>Dari pasar ke meja.</h2>
+        </div>
+        <p class="sec-head__note">Ilustrasi — rangkaian berganti tiap pagi.</p>
+      </div>
+
+      <ul class="gal reveal">
+        <li><figure>
+          <!-- Foto: Unsplash — https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07 -->
+          <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?auto=format&fit=crop&w=900&q=75"
+               alt="Bunga liar di padang — ilustrasi suasana pasar pagi"
+               width="900" height="1200" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <figcaption>Pasar pagi</figcaption>
+        </figure></li>
+
+        <li><figure>
+          <!-- Foto: Unsplash — https://images.unsplash.com/photo-1454923634634-bd1614719a7b -->
+          <img src="https://images.unsplash.com/photo-1454923634634-bd1614719a7b?auto=format&fit=crop&w=900&q=75"
+               alt="Bunga potong di atas meja kerja — ilustrasi proses rangkai"
+               width="900" height="1200" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <figcaption>Meja rangkai</figcaption>
+        </figure></li>
+
+        <li><figure>
+          <!-- Foto: Unsplash — https://images.unsplash.com/photo-1490750967868-88aa4486c946 -->
+          <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=75"
+               alt="Rangkaian bunga siap dibawa — ilustrasi"
+               width="900" height="1200" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <figcaption>Siap dibawa</figcaption>
+        </figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CERITA ============ -->
+  <section class="sec" id="cerita">
+    <div class="wrap story__grid">
+      <div class="story__media reveal">
+        <!-- Foto: Unsplash — https://images.unsplash.com/photo-1454923634634-bd1614719a7b -->
+        <img src="https://images.unsplash.com/photo-1454923634634-bd1614719a7b?auto=format&fit=crop&w=900&q=75"
+             alt="Bunga potong dan dedaunan di meja kerja — ilustrasi"
+             width="900" height="760" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <div class="story__badge" aria-hidden="true">
+          <span>Sejak</span>
+          <strong>2021</strong>
+        </div>
+      </div>
+
+      <div class="story__body reveal">
+        <p class="eyebrow">Cerita</p>
+        <h2>Pagi dimulai di pasar.</h2>
+        <p>Sejak 2021 kami merangkai bunga di hari pengiriman: dipilih pagi, dirangkai di Darmo Permai, berangkat hari itu juga.</p>
+        <p>Untuk momen sensitif, kami bantu pilih dengan tenang.</p>
+
+        <ul class="story__stats">
+          <li><b>Pagi</b><span>Dirangkai hari pengiriman.</span></li>
+          <li><b>Foto</b><span>Dikirim sebelum berangkat.</span></li>
+          <li><b>Kartu</b><span>Gratis, sesuai pesanmu.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sec sec--tint" id="faq">
+    <div class="wrap faq__grid">
+      <div class="reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 style="font-size:clamp(1.75rem,5.2vw,2.6rem);max-width:16ch;">Sebelum chat.</h2>
+      </div>
+
+      <div class="faq reveal">
+        <details open>
+          <summary>Bisa kirim hari ini?</summary>
+          <p>Bisa — order sebelum 15.00, se-Surabaya.</p>
+        </details>
+
+        <details>
+          <summary>Ongkir berapa?</summary>
+          <p>Gratis radius 5 km; selebihnya Rp15.000.</p>
+        </details>
+
+        <details>
+          <summary>Bisa request warna?</summary>
+          <p>Bisa. Kalau kosong di pasar, kami tawarkan pengganti.</p>
+        </details>
+
+        <details>
+          <summary>Tahan berapa lama?</summary>
+          <p>3–5 hari, air diganti tiap hari. Anggrek lebih lama.</p>
+        </details>
+
+        <details>
+          <summary>Dapat kartu ucapan?</summary>
+          <p>Gratis, tulis pesanmu saat order.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KUNJUNGI ============ -->
+  <section class="sec" id="kunjungi">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Jam &amp; lokasi</p>
+          <h2>Mampir, atau biar kami antar.</h2>
+        </div>
+      </div>
+
+      <div class="visit__grid">
+        <div class="card reveal">
+          <h3>Toko</h3>
+          <p>Jl. Raya Darmo Permai No. 18, Surabaya</p>
+          <ul class="hours">
+            <li><span>Senin–Sabtu</span><b>08.00–20.00</b></li>
+            <li><span>Minggu</span><b>09.00–17.00</b></li>
+          </ul>
+          <a class="link-arrow" href="https://maps.google.com/?q=Jl.+Raya+Darmo+Permai+No.+18,+Surabaya" target="_blank" rel="noopener">Google Maps
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="card reveal">
+          <h3>Pengiriman</h3>
+          <p>Order sebelum 15.00, sampai hari ini juga.</p>
+          <p>Gratis 5 km; selebihnya Rp15.000.</p>
+        </div>
+
+        <div class="card reveal">
+          <h3>Kontak</h3>
+          <p>WhatsApp: +62 812-3456-7890</p>
+          <p>Instagram: <a href="https://instagram.com/sekarpagi.sby" target="_blank" rel="noopener">@sekarpagi.sby</a></p>
+          <a class="link-arrow" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20mau%20tanya%20soal%20rangkaian%20bunga.">Chat sekarang
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-band">
+    <div class="wrap cta-band__inner">
+      <div class="reveal">
+        <p class="eyebrow eyebrow--light">Order hari ini</p>
+        <h2>Momennya hari ini.</h2>
+        <p>Bunga dirangkai pagi, sampai sore ini.</p>
+      </div>
+      <a class="btn btn--light reveal" href="https://wa.me/6281234567890?text=Halo%20Sekar%20Pagi%2C%20saya%20butuh%20bunga%20untuk%20hari%20ini.%20Alamat%20saya%3A%20">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.03s.87 2.35.99 2.51c.12.17 1.72 2.62 4.16 3.67.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        Pesan via WhatsApp
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot__note">Contoh — ilustrasi, bukan klien nyata</p>
+
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <span class="brand__name">Sekar Pagi</span>
+        <p>Florist Darmo Permai, Surabaya. Bunga dirangkai pagi ini.</p>
+      </div>
+      <nav class="foot__links" aria-label="Navigasi footer">
+        <a href="#katalog">Katalog</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#cerita">Cerita</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kunjungi">Kunjungi</a>
+        <a href="https://wa.me/6281234567890">WhatsApp</a>
+      </nav>
+    </div>
+
+    <p class="foot__fine">
+      Halaman contoh; alamat, nomor, dan harga hanya ilustrasi. Foto: Unsplash.
+    </p>
+  </div>
+</footer>
+
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<script>
+(function () {
+  /* reveal on scroll */
+  var reveals = document.querySelectorAll('.reveal');
+  var i;
+  function showAll() {
+    for (var k = 0; k < reveals.length; k++) reveals[k].classList.add('is-in');
+  }
+  if (!('IntersectionObserver' in window) || !reveals.length) {
+    showAll();
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    for (i = 0; i < reveals.length; i++) io.observe(reveals[i]);
+    window.setTimeout(showAll, 3000);
+  }
+
+  /* moment filter — signature move */
+  var momentBtns = document.querySelectorAll('.moment');
+  var products = document.querySelectorAll('.product');
+  var catTitle = document.getElementById('cat-title');
+  var noteText = document.getElementById('cat-note-text');
+  var catReset = document.getElementById('cat-reset');
+  var live = document.getElementById('live');
+  var activeMoment = null;
+
+  function labelFor(m) {
+    var btn = document.querySelector('.moment[data-moment="' + m + '"]');
+    return btn ? btn.getAttribute('data-label') : m;
+  }
+
+  function applyFilter(moment) {
+    activeMoment = moment;
+
+    for (var a = 0; a < momentBtns.length; a++) {
+      var btn = momentBtns[a];
+      var isActive = btn.getAttribute('data-moment') === moment;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    }
+
+    var matchCount = 0;
+    for (var b = 0; b < products.length; b++) {
+      var p = products[b];
+      var list = (p.getAttribute('data-moments') || '').split(' ');
+      var match = moment ? list.indexOf(moment) !== -1 : true;
+      p.classList.toggle('is-dim', !!moment && !match);
+      p.classList.toggle('is-match', !!moment && match);
+      if (match) matchCount++;
+    }
+
+    if (moment) {
+      var label = labelFor(moment);
+      catTitle.textContent = 'Untuk ' + label.toLowerCase() + '.';
+      noteText.textContent = matchCount + ' rangkaian cocok.';
+      catReset.hidden = false;
+      live.textContent = 'Menampilkan ' + matchCount + ' rangkaian untuk momen ' + label + '.';
+    } else {
+      catTitle.textContent = 'Delapan rangkaian, harga terbuka.';
+      noteText.textContent = 'Ketuk momen di atas untuk rekomendasi.';
+      catReset.hidden = true;
+      live.textContent = 'Menampilkan semua rangkaian.';
+    }
+  }
+
+  for (var c = 0; c < momentBtns.length; c++) {
+    momentBtns[c].addEventListener('click', function () {
+      var m = this.getAttribute('data-moment');
+      if (activeMoment === m) {
+        applyFilter(null);
+      } else {
+        applyFilter(m);
+        var target = document.getElementById('katalog');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  if (catReset) {
+    catReset.addEventListener('click', function () {
+      applyFilter(null);
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
