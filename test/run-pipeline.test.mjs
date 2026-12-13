@@ -17,7 +17,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -227,19 +227,119 @@ test('intake: jawaban format "Q<n>:" terpetakan ke pertanyaan baku (REGRESI Fase
   assert.equal(answers.Q23, 'tidak');
 });
 
-test('direction: re-run situs yang sudah di-deal memakai lagi file direction-nya (REGRESI Fase 21)', { timeout: 60000 }, (t) => {
+test('direction: kontrak v15 + direction-v13 basi TIDAK dipakai ulang (REGRESI Fase 22 leg B)', { timeout: 60000 }, (t) => {
+  // Jebakan nyata: di direktori kontrak live ada direction-v13.json
+  // (Fraunces/Inter, paper #F6F4EE) sementara kontrak v15 membawa
+  // directionApplied system-ui + paper #F5F5F5. Kode lama memakai
+  // candidates[0] (direction-v* dulu) bila pin cocok — tanpa pin, file
+  // apa pun cocok — sehingga arah basi menimpa kontrak v15 dan judge
+  // gagal (cream-palette + overused-font). Aturan baru (Fase 22
+  // Pekerja C): reuse HANYA bila file cocok dengan kontrak; bila tidak
+  // cocok, fresh-deal dan penolakan dicatat di notes step-4.
+  // Test ini memakai file live (kontrak + direction-v13) agar regresi
+  // mengikat jebakan yang sebenarnya, bukan fixture.
   const { runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
   const r = runPipeline([
     '--confirm', PILOT_BRIEF, '--contract', PILOT_CONTRACT,
-    '--pin-hero', 'editorial-asymmetric', '--pin-type', 'fraunces-inter', '--pin-moment', 'scroll-progress',
-    '--out', runsRoot, '--run-id', 't-reuse', '--stop-after', 'direction',
+    '--out', runsRoot, '--run-id', 't-reuse-stale', '--stop-after', 'direction',
   ]);
   assert.equal(r.status, 12, `harus exit 12 STOPPED_AT: ${r.stdout}\n${r.stderr}`);
-  const runDir = join(runsRoot, 't-reuse');
+  const runDir = join(runsRoot, 't-reuse-stale');
+  const s4 = readStep(runDir, 4, 'direction');
+  assert.equal(s4.status, 'PASS');
+  assert.doesNotMatch(JSON.stringify(s4.process.decisions), /Reuse deal/, 'arah basi v13 tidak boleh dipakai ulang');
+  assert.match(JSON.stringify(s4.process.notes), /Reuse DITOLAK/);
+  assert.match(JSON.stringify(s4.process.notes), /paper kontrak #F5F5F5 vs direction #F6F4EE/);
+  assert.match(JSON.stringify(s4.process.notes), /type tidak cocok/);
+  // Fresh-deal, bukan salinan v13: paper dari brief (#F5F5F5, dipatok
+  // brief — stabil apa pun seed/slug deal) dan tuple file direction
+  // yang ditulis BUKAN tuple v13. Type/hero/momen fresh-deal TIDAK
+  // di-assert: slug deal diturunkan dari nama direktori run (perilaku
+  // lama direction.mjs — brief disalin ke runs/<id>/brief.json), jadi
+  // deal segar bisa berbeda antar run-id.
+  assert.equal(s4.output.deal?.palette?.tokens?.find((tok) => tok.name === 'paper')?.hex, '#F5F5F5');
+  const dirFiles = readdirSync(join(runDir, 'direction')).filter((f) => f.endsWith('-direction.json'));
+  assert.equal(dirFiles.length, 1, `harus ada tepat satu file direction hasil fresh-deal, dapat ${dirFiles}`);
+  const fresh = JSON.parse(readFileSync(join(runDir, 'direction', dirFiles[0]), 'utf8'));
+  assert.notEqual(fresh.historyTuple, 'registry-proof|editorial-asymmetric|scroll-progress');
+  assert.notEqual(fresh.deal?.palette?.tokens?.find((tok) => tok.name === 'paper')?.hex, '#F6F4EE');
+});
+
+// Fixture reuse yang COCOK: salinan kontrak live + file direction yang
+// deal-nya sama dengan directionApplied kontrak (token palet identik,
+// families dari contract.type.families, hero + momen dari
+// directionApplied.deal). SEMUA sumbu diturunkan dari kontrak live —
+// JANGAN hardcode hero/momen: kontrak v15 (editorial-asymmetric +
+// scroll-progress) berubah jadi v16 (evidence-strip +
+// horizontal-gallery), dan fixture yang meng-hardcode v15 DITOLAK gate
+// dengan benar. Dibangun dari kontrak live agar tetap cocok bila kontrak
+// berubah.
+function makeMatchingContractDir(t, base) {
+  const siteDir = join(base, 'site');
+  mkdirSync(siteDir, { recursive: true });
+  const contract = JSON.parse(readFileSync(PILOT_CONTRACT, 'utf8'));
+  copyFileSync(PILOT_CONTRACT, join(siteDir, 'visual-contract.json'));
+  const applied = contract.directionApplied?.deal ?? {};
+  const families = contract.type?.families ?? ['system-ui'];
+  const face = families[0] ?? 'system-ui';
+  const matching = {
+    version: 1,
+    slug: 'ades-landing-page',
+    kind: 'service',
+    deal: {
+      palette: { id: 'pinned:ades-landing-page', tokens: contract.palette.tokens },
+      typePairing: { id: face, display: face, text: face },
+      hero: { id: applied.hero ?? contract.hero?.framing },
+      moment: { id: applied.moment ?? (contract.moments ?? [])[0]?.id },
+    },
+    historyTuple: `pinned:ades-landing-page|${applied.hero}|${applied.moment}`,
+    paletteIdForHistory: 'pinned:ades-landing-page',
+  };
+  writeFileSync(join(siteDir, 'direction-matching.json'), `${JSON.stringify(matching, null, 2)}\n`);
+  return join(siteDir, 'visual-contract.json');
+}
+
+test('direction: file direction yang COCOK dengan kontrak dipakai ulang (REGRESI Fase 22)', { timeout: 60000 }, (t) => {
+  const { base, runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
+  const contractPath = makeMatchingContractDir(t, base);
+  const r = runPipeline([
+    '--confirm', PILOT_BRIEF, '--contract', contractPath,
+    '--out', runsRoot, '--run-id', 't-reuse-ok', '--stop-after', 'direction',
+  ]);
+  assert.equal(r.status, 12, `harus exit 12 STOPPED_AT: ${r.stdout}\n${r.stderr}`);
+  const runDir = join(runsRoot, 't-reuse-ok');
   const s4 = readStep(runDir, 4, 'direction');
   assert.equal(s4.status, 'PASS');
   assert.match(JSON.stringify(s4.process.decisions), /Reuse deal/);
-  assert.equal(s4.output.deal?.hero?.id, 'editorial-asymmetric');
-  assert.equal(s4.output.deal?.typePairing?.id, 'fraunces-inter');
-  assert.equal(s4.output.deal?.moment?.id, 'scroll-progress');
+  // Nilai yang diharapkan diturunkan dari kontrak live (bukan hardcode):
+  // reuse menyalin file fixture apa adanya, jadi output deal harus sama
+  // dengan directionApplied kontrak live.
+  const live = JSON.parse(readFileSync(PILOT_CONTRACT, 'utf8'));
+  const applied = live.directionApplied?.deal ?? {};
+  assert.equal(s4.output.deal?.typePairing?.id, (live.type?.families ?? ['system-ui'])[0]);
+  assert.equal(s4.output.deal?.palette?.tokens?.find((tok) => tok.name === 'paper')?.hex, (live.palette?.tokens ?? []).find((tok) => tok.name === 'paper')?.hex);
+  assert.equal(s4.output.deal?.hero?.id, applied.hero);
+  assert.equal(s4.output.deal?.moment?.id, applied.moment);
+  assert.ok(existsSync(join(runDir, 'direction', 'ades-landing-page-direction.json')), 'file direction reuse harus disalin ke run dir');
+});
+
+test('direction: pin operator yang tidak cocok dengan file reuse MENOLAK reuse (REGRESI Fase 22)', { timeout: 60000 }, (t) => {
+  // Fixture yang sama dengan test reuse-ok, tapi operator mem-pin type
+  // fraunces-inter — pin tidak cocok dengan file reuse (system-ui) —
+  // maka reuse DITOLAK dan fresh-deal menerapkan pin tersebut.
+  const { base, runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
+  const contractPath = makeMatchingContractDir(t, base);
+  const r = runPipeline([
+    '--confirm', PILOT_BRIEF, '--contract', contractPath,
+    '--pin-type', 'fraunces-inter',
+    '--out', runsRoot, '--run-id', 't-reuse-pin', '--stop-after', 'direction',
+  ]);
+  assert.equal(r.status, 12, `harus exit 12 STOPPED_AT: ${r.stdout}\n${r.stderr}`);
+  const runDir = join(runsRoot, 't-reuse-pin');
+  const s4 = readStep(runDir, 4, 'direction');
+  assert.equal(s4.status, 'PASS');
+  assert.doesNotMatch(JSON.stringify(s4.process.decisions), /Reuse deal/, 'pin yang tidak cocok harus menolak reuse');
+  assert.match(JSON.stringify(s4.process.notes), /pin operator menolak reuse/);
+  assert.match(JSON.stringify(s4.process.notes), /--pin-type fraunces-inter != deal typePairing system-ui/);
+  assert.equal(s4.output.deal?.typePairing?.id, 'fraunces-inter', 'fresh-deal harus menerapkan pin operator');
 });
