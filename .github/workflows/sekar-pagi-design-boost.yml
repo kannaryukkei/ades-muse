@@ -62,6 +62,7 @@ jobs:
           path: |
             experiments/sekar-pagi-full-gpt/screenshots/
             experiments/sekar-pagi-full-gpt/qa/
+            experiments/sekar-pagi-full-gpt/variant-*/qa/
             experiments/sekar-pagi-full-gpt/REPORT.md
           if-no-files-found: warn
           retention-days: 14
