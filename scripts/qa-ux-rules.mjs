@@ -49,6 +49,7 @@ import {
   check, countByStatus, containsEmoji, msValues,
 } from './qa-direction-shared.mjs';
 import { contrastRatio } from '../src/compiler/contrast.mjs';
+import { X16_PROSE_MIN_PX, X16_META_MIN_PX, X16_META_CLASSES } from '../src/compiler/site-kind.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..');
@@ -534,11 +535,13 @@ async function runRenderedChecks(siteDir) {
   let browser;
   try {
     const { chromium } = await import('playwright');
-    browser = await chromium.launch();
+    // --allow-file-access-from-files: render over file:// like same-origin
+    // deployment, so a self-hosted font actually loads (see qa-site.mjs).
+    browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto(pathToFileURL(resolve(siteDir, 'index.html')).href, { waitUntil: 'load', timeout: 30000 });
     await page.waitForTimeout(300);
-    const measured = await page.evaluate(() => {
+    const measured = await page.evaluate((metaClasses) => {
       const visible = (el) => {
         const r = el.getBoundingClientRect();
         const cs = getComputedStyle(el);
@@ -551,17 +554,36 @@ async function runRenderedChecks(siteDir) {
           const r = el.getBoundingClientRect();
           return { tag: el.tagName.toLowerCase(), cls: (el.className.baseVal ?? el.className ?? '').toString().slice(0, 40), w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 };
         });
-      const bodySizes = [...document.querySelectorAll('p, li')]
+      // X16 — kalibrasi per jenis situs (docs/qa/site-kind-calibration.md):
+      // lantai prosa tetap 16px, tapi teks META (hint form, label meter,
+      // catatan, kredit — kelas allowlist tertutup) diukur terpisah dengan
+      // lantai absolut 12px (Material: helper text 12sp; M3 lantai 12sp).
+      // Dan karena alasan X16 sendiri adalah auto-zoom iOS — yang hanya
+      // dipicu input/select/textarea <16px — kontrol form itu diukur juga,
+      // tanpa kecuali.
+      const metaSel = metaClasses.map((c) => `.${c}`).join(', ');
+      const isMeta = (el) => metaSel !== '' && !!el.closest(metaSel);
+      const proseSizes = [];
+      const metaSizes = [];
+      for (const el of document.querySelectorAll('p, li')) {
+        if (!visible(el)) continue;
+        (isMeta(el) ? metaSizes : proseSizes).push(parseFloat(getComputedStyle(el).fontSize));
+      }
+      const inputSizes = [...document.querySelectorAll('input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="image"]), select, textarea')]
         .filter((el) => visible(el))
         .map((el) => parseFloat(getComputedStyle(el).fontSize));
       return {
         targets,
-        minBodyFont: bodySizes.length ? Math.min(...bodySizes) : null,
-        bodyFontCount: bodySizes.length,
+        minBodyFont: proseSizes.length ? Math.min(...proseSizes) : null,
+        bodyFontCount: proseSizes.length,
+        minMetaFont: metaSizes.length ? Math.min(...metaSizes) : null,
+        metaFontCount: metaSizes.length,
+        minInputFont: inputSizes.length ? Math.min(...inputSizes) : null,
+        inputFontCount: inputSizes.length,
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
       };
-    });
+    }, X16_META_CLASSES);
     await browser.close();
     const checks = [];
     const tooSmall = measured.targets.filter((t) => t.w < 24 || t.h < 24);
@@ -578,10 +600,18 @@ async function runRenderedChecks(siteDir) {
         ? `scrollWidth ${measured.scrollWidth}px ≤ viewport ${measured.innerWidth}px di 390px`
         : `horizontal scroll di 390px: scrollWidth ${measured.scrollWidth}px > viewport ${measured.innerWidth}px`,
       { rules: ruleMeta('X14') }));
+    const x16Fails = [];
+    if (measured.minBodyFont === null) x16Fails.push('not_verified');
+    else if (measured.minBodyFont < X16_PROSE_MIN_PX) x16Fails.push(`font prosa terkecil ${measured.minBodyFont}px dari ${measured.bodyFontCount} elemen (batas ${X16_PROSE_MIN_PX}px)`);
+    if (measured.minMetaFont !== null && measured.minMetaFont < X16_META_MIN_PX) x16Fails.push(`font meta terkecil ${measured.minMetaFont}px dari ${measured.metaFontCount} elemen (lantai absolut ${X16_META_MIN_PX}px)`);
+    if (measured.minInputFont !== null && measured.minInputFont < X16_PROSE_MIN_PX) x16Fails.push(`font kontrol form terkecil ${measured.minInputFont}px dari ${measured.inputFontCount} elemen (batas ${X16_PROSE_MIN_PX}px — iOS zoom)`);
     checks.push(check('X16', 'readable-font-size',
-      measured.minBodyFont === null ? 'not_verified' : measured.minBodyFont >= 16 ? 'pass' : 'fail',
+      x16Fails[0] === 'not_verified' ? 'not_verified' : x16Fails.length ? 'fail' : 'pass',
       measured.minBodyFont === null ? 'tidak ada <p>/<li> terlihat untuk diukur'
-        : `font body terkecil di 390px: ${measured.minBodyFont}px dari ${measured.bodyFontCount} elemen (batas 16px)`,
+        : x16Fails.length ? `font body terkecil di 390px: ${x16Fails.join('; ')}`
+          : `font prosa terkecil di 390px: ${measured.minBodyFont}px dari ${measured.bodyFontCount} elemen (batas ${X16_PROSE_MIN_PX}px)`
+            + (measured.minMetaFont !== null ? `; meta terkecil ${measured.minMetaFont}px dari ${measured.metaFontCount} elemen (lantai ${X16_META_MIN_PX}px)` : '')
+            + (measured.minInputFont !== null ? `; kontrol form terkecil ${measured.minInputFont}px dari ${measured.inputFontCount} elemen` : ''),
       { rules: ruleMeta('X16') }));
     return checks;
   } catch (err) {

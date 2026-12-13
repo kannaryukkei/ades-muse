@@ -1,0 +1,138 @@
+{
+  "$schema": "ades-finish-intake",
+  "items": [
+    {
+      "id": "F1",
+      "note": "0 straight quotes di prose terlihat (text node: 0 double, 0 single, 0 curly) — tidak ada kutipan di copy.",
+      "status": "pass"
+    },
+    {
+      "id": "F2",
+      "note": "0 elipsis '...' di HTML.",
+      "status": "pass"
+    },
+    {
+      "id": "F3",
+      "note": "h1,h2{text-wrap:balance} ada di CSS built (1 aturan) — gate melarang balance pada display heads. Sama seperti v15/v16 (compiler-level).",
+      "status": "fail"
+    },
+    {
+      "id": "F4",
+      "note": "Satu resep filled-primary: signal .cta (header CTA, hero CTA, submit — ketiganya ter-render rgb(150,44,63) di probe). .btn gelap rgb(33,24,18) adalah resep sekunder (navigasi 'Lihat daftar harga', CTA FAQ) — bukan primary kedua. Tidak ada dua tombol filled berdampingan (hero: .cta signal + .ghost outlined).",
+      "status": "pass"
+    },
+    {
+      "id": "F5",
+      "note": "border-radius:50% cocok 2× di teks CSS: 1 di dalam komentar (pola annotated-hero, bukan aturan) + 1 aturan mati .anno-dot (tidak ada elemennya — hero bukan annotated). Tidak ada ikon di dalam koin berwarna yang dirender.",
+      "status": "pass"
+    },
+    {
+      "id": "F6",
+      "note": "tabular-nums dipakai (5 aturan) untuk angka display (harga, jam).",
+      "status": "pass"
+    },
+    {
+      "id": "F7",
+      "note": "1× border-radius:999px, hanya .status (pill badge) — kategori yang dikecualikan (kontrol/tag/badge).",
+      "status": "pass"
+    },
+    {
+      "id": "F8",
+      "note": "Tidak ada koreografi scroll: Lenis mati, reveal 0. Satu-satunya gerak ber-JS adalah hero load-in GSAP 550ms (3 gsap.from) + galeri lightbox (lazy init, bukan koreografi scroll) + scroll-snap native — satu pola gerak.",
+      "status": "pass"
+    },
+    {
+      "id": "F9",
+      "note": "Tidak ada avatar / URL stok berkata-kunci orang (grep avatar/unsplash/pexels/randomuser: 0). Semua foto lokal assets/ (lisensi bebas, kredit di PHOTOS.md).",
+      "status": "pass"
+    },
+    {
+      "id": "F10",
+      "note": "Tidak ada Lottie.",
+      "status": "pass"
+    },
+    {
+      "id": "F11",
+      "note": "Underline hanya default/none (text-decoration:none di link/button) — tanpa thickness >2px atau offset >0,25em (0 aturan text-decoration-thickness/offset).",
+      "status": "pass"
+    },
+    {
+      "id": "F12",
+      "note": "Probe 1440: 9 flex row tinggi tak sama, semuanya dengan alignment eksplisit — center ×2 (header .wrap 44/55/57, hero-cta 57/61) dan baseline ×7 (5× ledger-row [26/25/2/25] — anak 2px adalah dotted leader dekoratif; timetable .row [25/43], sum-total [25/53] — label+nilai baseline-aligned by design). Tidak ada baris tanpa alignment.",
+      "status": "pass"
+    },
+    {
+      "id": "F13",
+      "note": "Manrope memegang semua peran: display H1 (500) / H2 (400) + body (400) + nav. Satu wajah, banyak peran — konsekuensi deal turunan referensi (Inter konsensus diganti Manrope karena binary overused-font; Manrope substitute starbucks).",
+      "status": "fail"
+    },
+    {
+      "id": "F14",
+      "note": "Form booking punya 1 slot helper-text (hint tanggal 'Pilih tanggal; slot sore…') tanpa min-height:1lh yang dicadangkan (0 aturan min-height:1lh di CSS).",
+      "status": "fail"
+    },
+    {
+      "id": "F15",
+      "note": "Section-head: 0 centred vs 6 left-aligned; satu resep container (1120px); satu gaya tombol primer (signal .cta untuk aksi booking — header/hero/submit ter-render sama).",
+      "status": "pass"
+    },
+    {
+      "id": "F16",
+      "note": "Tidak ada ::selection, caret-color, atau scrollbar-color di CSS built (grep: 0). Sama seperti v15/v16 (compiler-level).",
+      "status": "fail"
+    },
+    {
+      "id": "F17",
+      "note": "Tidak ada text sliver di 1440, 390, maupun 375 (probe: 0 elemen teks terlihat berlebar <120px dengan 4+ baris).",
+      "status": "pass"
+    },
+    {
+      "id": "F18",
+      "note": "Tidak ada data-slot di halaman.",
+      "status": "na"
+    },
+    {
+      "id": "F19",
+      "note": "6 bobot dipakai berjalan (400/500/600/700/800/900, diukur dari computed style elemen teks terlihat) — lebih dari 3.",
+      "status": "fail"
+    },
+    {
+      "id": "F20",
+      "note": "Tidak ada baris terakhir grid yang yatim (probe 1440/390/375: 0 — barber 3 kartu 1 baris, galeri 4 foto 1 baris desktop / 2+2 di 390).",
+      "status": "pass"
+    },
+    {
+      "id": "F21",
+      "note": "1× h1, 7× h2 (layanan, barber, galeri, cara-booking, faq, jam-lokasi, booking), 13× h3, 0× h4 — tanpa loncat level.",
+      "status": "pass"
+    },
+    {
+      "id": "F22",
+      "note": "Tidak ada text-align:justify.",
+      "status": "pass"
+    },
+    {
+      "id": "F23",
+      "note": "lang='id', <title> 'Pangkas Kalimas — Barbershop, Surabaya', dan meta description ada.",
+      "status": "pass"
+    },
+    {
+      "id": "F24",
+      "note": "Shadow terlebar 0 12px 32px (blur 32, spread 0 — bukan spread negatif); ring 0 0 0 Npx bukan shadow.",
+      "status": "pass"
+    },
+    {
+      "id": "F25",
+      "note": "7 kata hilang di 375 vs 1440 adalah kata navigasi ('Barber Galeri FAQ Lokasi Jam Harga &') — navigation dikecualikan aturan. Tidak ada konten ≥40 kata yang hilang di 375 (747 kata di 1440 vs 740 di 375; selisih hanya nav).",
+      "status": "pass"
+    },
+    {
+      "id": "F26",
+      "note": "Probe (build baru, Manrope 500/400, H1 tanpa titik): 1440: Jl. Kalimas Barat No. 27, Surabaya (dekat Jembatan Merah) | 390: Potongan konsisten tiap datang. Harga di depan, mulai Rp25.0; Jl. Kalimas Barat No. 27, Surabaya (dekat Jembatan Merah); Contoh: ilustrasi, bukan klien nyata. Pangkas Kalimas adalah | 375: Potongan konsisten tiap datang. Harga di depan, mulai Rp25.0; Jl. Kalimas Barat No. 27, Surabaya (dekat Jembatan Merah).",
+      "status": "fail"
+    }
+  ],
+  "note": "Diverifikasi operator terhadap build lokal /tmp/proof-site2 (kontrak + konten + compiler yang sama dengan input run; deal turunan referensi). Probe render memakai Playwright (chromium.launch) pada server lokal, 1440x900 / 390x844 / 375x667; bobot terpakai diukur dari computed style; warna tombol ter-render diukur dari getComputedStyle. Fail di sini adalah atestasi, bukan gate-fail — judge D3 tidak gagal karena Finish fail (preseden v15/v16: 6 fail, tetap deploy). Diukur ulang 13 Des 2026 pada build pasca-judge run-3 (Manrope 500/400, paper #E9E9E7, H1 tanpa titik): F13 diperbarui (Manrope, bukan Inter); F26 diperbarui (stubs baru); F3/F7/F14/F16/F18/F19 tidak berubah.",
+  "site": "runs/proof-input (Pangkas Kalimas, proof experiment)",
+  "version": "proof-1 (barbershop fiktif, 13 Des 2026)"
+}

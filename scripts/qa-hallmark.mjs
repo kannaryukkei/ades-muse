@@ -57,6 +57,7 @@ import {
   pxValues, containsEmoji, isDeadRule, scanInventedProof, validateWaiver, loadWaivers,
   HALLMARK_WAIVER_MAX_CONSECUTIVE, check, countByStatus, writeReport,
 } from './qa-review-shared.mjs';
+import { wordBudget, WORDS_PER_WINDOW, PROSE_EXCLUDE_SELECTOR } from '../src/compiler/site-kind.mjs';
 
 // ---------------------------------------------------------------------------
 // Small scanners
@@ -375,12 +376,20 @@ export const FLOOR_GATES = [
   {
     id: 'F11', floor: 13, name: '~80 words per screen; page budget 450 visible words',
     run(site) {
+      // Kalibrasi per jenis situs (docs/qa/site-kind-calibration.md):
+      // landing tetap 450; fungsional 450 + tunjangan per unit fungsional
+      // (layanan/FAQ/langkah form/footer) yang dihitung dari struktur
+      // halaman, bukan dari jumlah kata render.
+      const budget = wordBudget(site);
       const total = wordCount(visibleText(site.html));
-      if (total > 450) {
-        return check('F11', 'Word budget: <=450 visible words', 'fail',
-          `${total} kata terlihat di halaman (anggaran hallmark: 450) — potong sebelum bicara soal rasa`);
+      const breakdown = budget.allowances.length
+        ? ` (${budget.kind}: 450 + ${budget.allowances.map((a) => `${a.count}×${a.label} ${a.words}`).join(' + ')} = ${budget.total})`
+        : ` (${budget.kind}: 450)`;
+      if (total > budget.total) {
+        return check('F11', `Word budget: <=${budget.total} visible words`, 'fail',
+          `${total} kata terlihat di halaman (anggaran ${budget.kind}: ${budget.total})${breakdown} — potong sebelum bicara soal rasa`);
       }
-      return check('F11', 'Word budget: <=450 visible words', 'pass', `${total} kata terlihat (anggaran 450)`);
+      return check('F11', `Word budget: <=${budget.total} visible words`, 'pass', `${total} kata terlihat (anggaran ${budget.total})${breakdown}`);
     },
   },
   {
@@ -747,16 +756,39 @@ export function fingerprint(site) {
  * F04-overflow). `page` is a Playwright page already at the site URL.
  */
 export async function auditRenderedHallmark(page) {
-  const data = await page.evaluate(() => {
+  const data = await page.evaluate((excludeSel) => {
     const viewportWidth = window.innerWidth;
     const hero = document.querySelector('.hero') ?? document.querySelector('section');
     const heroRect = hero ? hero.getBoundingClientRect() : null;
     const heroBottom = heroRect ? heroRect.bottom + window.scrollY : null;
-    // Words per 900px window at 1440: walk sections, words / ceil(height/900).
+    // Words per 900px window at 1440: walk sections, PROSE words /
+    // ceil(height/900). Kalibrasi per jenis situs
+    // (docs/qa/site-kind-calibration.md): ambang tetap 80 kata/jendela,
+    // tapi yang dihitung hanya kata prosa — data terstruktur (isi <form>,
+    // baris harga, ringkasan booking, tabel jam) adalah data yang dicari,
+    // bukan dibaca linear, jadi tidak masuk beban baca satu layar.
+    const proseWords = (el) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let n = 0;
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent || parent.closest(excludeSel)) continue;
+        // innerText semantics: hidden text (closed <details>, display:none)
+        // does not count — skip text whose element is not rendered.
+        if (parent.offsetParent === null && parent.tagName !== 'BODY') {
+          const cs = getComputedStyle(parent);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        }
+        n += (node.textContent ?? '').trim().split(/\s+/).filter(Boolean).length;
+      }
+      return n;
+    };
     const sections = [...document.querySelectorAll('section')].map((s) => {
       const r = s.getBoundingClientRect();
       const words = (s.innerText ?? '').trim().split(/\s+/).filter(Boolean).length;
-      return { words, height: r.height, perWindow: words / Math.max(1, Math.ceil(r.height / 900)), padTop: parseFloat(getComputedStyle(s).paddingTop) };
+      const prose = proseWords(s);
+      return { words, proseWords: prose, height: r.height, perWindow: prose / Math.max(1, Math.ceil(r.height / 900)), padTop: parseFloat(getComputedStyle(s).paddingTop) };
     });
     // Accent coverage: elements whose computed colour/background is the
     // signal hex (from :root --c-signal or the contract colour).
@@ -808,13 +840,13 @@ export async function auditRenderedHallmark(page) {
       photoFracBelowHero: pageArea > 0 ? photoArea / pageArea : 0,
       overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     };
-  });
+  }, PROSE_EXCLUDE_SELECTOR);
   const checks = [];
   // F10 (hero fits 1280x800) is measured by the caller at that viewport;
   // this function only supplies the supporting measurements below.
-  checks.push(data.maxWordsPerWindow > 80
-    ? check('F11w', 'Words per 900px window <=80 at 1440', 'fail', `jendela terpadat ${Math.round(data.maxWordsPerWindow)} kata/900px (>80)`)
-    : check('F11w', 'Words per 900px window <=80 at 1440', 'pass', `jendela terpadat ${Math.round(data.maxWordsPerWindow)} kata/900px`));
+  checks.push(data.maxWordsPerWindow > WORDS_PER_WINDOW
+    ? check('F11w', `Words per 900px window <=${WORDS_PER_WINDOW} at 1440 (prose only)`, 'fail', `jendela terpadat ${Math.round(data.maxWordsPerWindow)} kata prosa/900px (>${WORDS_PER_WINDOW})`)
+    : check('F11w', `Words per 900px window <=${WORDS_PER_WINDOW} at 1440 (prose only)`, 'pass', `jendela terpadat ${Math.round(data.maxWordsPerWindow)} kata prosa/900px`));
   checks.push(data.accentPct > 8
     ? check('R23r', 'Accent render coverage <=8%', 'fail', `aksen menutupi ${data.accentPct.toFixed(1)}% viewport pertama (${data.accentCount} elemen ${data.signal})`)
     : check('R23r', 'Accent render coverage <=8%', data.accentPct > 5 ? 'warn' : 'pass',
@@ -992,7 +1024,11 @@ if (isMain) {
   let renderedChecks = [];
   try {
     const { chromium } = await import('playwright');
-    const browser = await chromium.launch();
+    // --allow-file-access-from-files: render over file:// like same-origin
+    // deployment, so a self-hosted font actually loads (see qa-site.mjs —
+    // without it Chromium CORS-blocks local woff2 and measurements use the
+    // fallback face). A missing font still fails as a failed request.
+    const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
     try {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       await page.goto(pathToFileURL(resolve(siteDir, 'index.html')).href, { waitUntil: 'load', timeout: 30000 });

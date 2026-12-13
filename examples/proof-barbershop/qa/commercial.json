@@ -1,0 +1,164 @@
+{
+  "tool": "qa-commercial.mjs",
+  "schemaVersion": "2.7",
+  "ctaSource": "hero.primaryCTA.label",
+  "rendered": true,
+  "renderError": null,
+  "checks": [
+    {
+      "name": "hero evidence text appears in the rendered hero",
+      "ok": true,
+      "detail": "\"Buka setiap hari 10.00–22.00 di Jl. Kalimas Barat No. 27, Surabaya\""
+    },
+    {
+      "name": "primary CTA text appears in the rendered hero",
+      "ok": true,
+      "detail": "\"Booking via WhatsApp\" (from hero.primaryCTA.label)"
+    },
+    {
+      "name": "hero contains a visual (img / svg / picture / figure / video)",
+      "ok": true,
+      "detail": "visual present in hero"
+    },
+    {
+      "name": "hero renders the declared hero asset (hero.jpg)",
+      "ok": true,
+      "detail": "hero img src ends with \"hero.jpg\""
+    }
+  ],
+  "passed": 4,
+  "total": 4,
+  "v23": {
+    "active": true,
+    "reason": "v2.4 gates active (v2.5 gates active (v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE) — v2.4 gates run as part of v2.5) — v2.3 gates run as part of v2.4",
+    "checks": []
+  },
+  "v24": {
+    "active": true,
+    "reason": "v2.5 gates active (v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE) — v2.4 gates run as part of v2.5",
+    "checks": [
+      {
+        "id": 16,
+        "name": "photo-type/dominance (diagnostic)",
+        "status": "info",
+        "detail": "photoType other; photo area 1 of the hero (photo-dominant at the old 0.5 line — informational only)"
+      }
+    ],
+    "measurements": {
+      "loudElements": [],
+      "perceivedHeroElements1440": 11,
+      "perceivedHeroElements390": 11,
+      "signalElements": [
+        {
+          "tag": "a",
+          "cls": "cta",
+          "text": "Booking via WhatsApp",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "span",
+          "cls": "status",
+          "text": "Buka 10.00 hari ini",
+          "via": "bg",
+          "inHero": true,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "a",
+          "cls": "cta",
+          "text": "Booking via WhatsApp",
+          "via": "bg",
+          "inHero": true,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "span",
+          "cls": "card-flag",
+          "text": "Barber utama",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        },
+        {
+          "tag": "button",
+          "cls": "submit",
+          "text": "Kirim Booking via WhatsApp",
+          "via": "bg",
+          "inHero": false,
+          "signal": true,
+          "ancestorSignal": false
+        }
+      ],
+      "signalHex": "#962C3F",
+      "signalCap": 6,
+      "photoAreaFrac": 1,
+      "photoType": "other"
+    }
+  },
+  "v25": {
+    "active": true,
+    "reason": "v2.7 measures selected scrub/pin behavior and the declared motion budget; unselected patterns are NOT_APPLICABLE",
+    "checks": [
+      {
+        "id": 17,
+        "name": "scrub actually scrubs: a scrubbed element moves between two scroll positions",
+        "status": "not_applicable",
+        "detail": "no scrub pattern selected in Visual Contract v2.7"
+      },
+      {
+        "id": 18,
+        "name": "pin actually pins: a pinned element holds its viewport position across its pin range",
+        "status": "not_applicable",
+        "detail": "no pin pattern selected in Visual Contract v2.7"
+      }
+    ],
+    "measurements": {
+      "scrub": {
+        "patternDeclared": false,
+        "present": false,
+        "before": null,
+        "after": null,
+        "changed": false
+      },
+      "pin": {
+        "patternDeclared": false,
+        "present": false,
+        "samples": [],
+        "held": false
+      },
+      "budget": {
+        "pinned": 0,
+        "webgl": 0,
+        "horizontal": 0,
+        "caps": {
+          "maxPinnedSections": 0,
+          "maxWebGL": 0,
+          "maxHorizontalSections": 0
+        }
+      },
+      "maxScroll": 6876,
+      "scrollError": null
+    }
+  },
+  "v26": {
+    "active": true,
+    "reason": "v2.7 continuity gate applies only when a pin is selected",
+    "checks": [
+      {
+        "id": 20,
+        "name": "pin entry/exit continuity: a pinned section's follower holds its document position across pin entry and exit",
+        "status": "not_applicable",
+        "detail": "no pin selected in Visual Contract v2.7; there is no pin continuity behavior to measure"
+      }
+    ],
+    "measurements": {
+      "pins": []
+    }
+  }
+}

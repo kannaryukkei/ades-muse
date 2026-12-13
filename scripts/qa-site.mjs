@@ -200,6 +200,7 @@ import {
 } from './v23-measure.mjs';
 import { columnBalance } from './v24-measure.mjs';
 import { auditV27NoneMode } from './v27-motion-policy.mjs';
+import { isAbortedRequestFailure } from './qa-site-requests.mjs';
 import {
   lenisOffUnderReducedMotion,
   webglFallbackVisible,
@@ -1257,9 +1258,19 @@ async function main() {
     return;
   }
 
+  // --allow-file-access-from-files: the rendered QA loads the site over
+  // file://, but font loading is CORS-gated — Chromium blocks a file://
+  // page from loading its own local woff2 (origin 'null'), so a correctly
+  // self-hosted font (M14) fails as 3 MAJORs per width in the sweep. On the
+  // real deployment (GitHub Pages, same-origin https) the font loads. The
+  // flag makes the local render behave like same-origin deployment for the
+  // site's own files; a genuinely missing/corrupt font still fails as a
+  // failed request (proven by the self-hosted-font fixture in
+  // test/qa-site.test.mjs). This is a harness correction, not a loosening —
+  // same precedent as the Q06 aborted-request classification.
   let browser;
   try {
-    browser = await chromium.launch();
+    browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   } catch (err) {
     // Degrade gracefully: no render is claimed, static checks only.
     console.error(`\nCHROMIUM UNAVAILABLE — no live render was performed: ${err.message.split('\n')[0]}`);
@@ -1285,12 +1296,19 @@ async function main() {
     for (const width of WIDTHS) {
       const consoleErrors = [];
       const failedRequests = [];
+      const abortedRequests = [];
       const externalRequests = [];
       page.on('console', (msg) => {
         if (msg.type() === 'error') consoleErrors.push(msg.text());
       });
       page.on('pageerror', (err) => consoleErrors.push(`pageerror: ${err.message}`));
-      page.on('requestfailed', (req) => failedRequests.push(`${req.url()} — ${req.failure()?.errorText ?? 'failed'}`));
+      page.on('requestfailed', (req) => {
+        const entry = `${req.url()} — ${req.failure()?.errorText ?? 'failed'}`;
+        // Aborted loads are recorded for diagnosis but are NOT failures:
+        // the sweep's next goto cancels them (see isAbortedRequestFailure).
+        if (isAbortedRequestFailure(req.failure()?.errorText)) abortedRequests.push(entry);
+        else failedRequests.push(entry);
+      });
       page.on('response', (res) => {
         if (res.status() >= 400) failedRequests.push(`${res.url()} — HTTP ${res.status()}`);
       });
@@ -1327,7 +1345,7 @@ async function main() {
       report.widths[width] = {
         innerWidth: dims.innerWidth, scrollWidth: dims.scrollWidth, overflow,
         offenders: dims.offenders,
-        consoleErrors, failedRequests, externalRequests,
+        consoleErrors, failedRequests, abortedRequests, externalRequests,
       };
       if (overflow) addFinding('CRITICAL', 'responsive', `horizontal overflow at ${width}px`, `inner ${dims.innerWidth} vs scroll ${dims.scrollWidth} — widest offenders: ${dims.offenders.slice(0, 3).map((o) => `${o.element} (right ${o.right}px)`).join(', ') || '(none identified)'}`);
 

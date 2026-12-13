@@ -194,6 +194,25 @@ export function applyDirection(contract, direction, { sectionsOrder = null } = {
     out.type.families = [...overrides.type.families];
     changes.push(`type.families: ${old || '(kosong)'} -> ${overrides.type.families.join(' + ')}`);
   }
+  // Sistem tipe turunan referensi (hanya bila direction membawanya):
+  // scale + bobot H1/H2. Deal katalog tidak membawa field ini, jadi
+  // perilaku lama tidak berubah. Nilai-nilai ini diputuskan direction
+  // (reference-deal.mjs), bukan dikarang di sini.
+  if (overrides.type?.scale && typeof overrides.type.scale === 'object') {
+    out.type = out.type ?? {};
+    out.type.scale = overrides.type.scale;
+    changes.push(`type.scale: H1 ${overrides.type.scale.h1 ?? '?'} / H2 ${overrides.type.scale.h2 ?? '?'} (sistem tipe turunan referensi)`);
+  }
+  if (Number.isInteger(overrides.type?.displayWeight)) {
+    out.type = out.type ?? {};
+    out.type.displayWeight = overrides.type.displayWeight;
+    changes.push(`type.displayWeight: ${overrides.type.displayWeight} (sistem tipe turunan referensi)`);
+  }
+  if (Number.isInteger(overrides.type?.h2Weight)) {
+    out.type = out.type ?? {};
+    out.type.h2Weight = overrides.type.h2Weight;
+    changes.push(`type.h2Weight: ${overrides.type.h2Weight} (sistem tipe turunan referensi — H2 lebih ringan dari H1 pada ukuran yang sama)`);
+  }
 
   // Hero framing.
   if (overrides.hero?.framing) {
@@ -239,6 +258,9 @@ export function applyDirection(contract, direction, { sectionsOrder = null } = {
     // Fase 22: pembelajaran referensi diteruskan apa adanya — traceability
     // arah (brand + file DESIGN.md sumber) ikut ke kontrak.
     referenceLearnings: direction.referenceLearnings ?? null,
+    // Proof experiment: derivasi deal turunan referensi ikut ke kontrak
+    // (tiap sumbu mengutip prinsip + brand + sumbernya).
+    referenceDerivedDeal: direction.referenceDerivedDeal ?? null,
   };
   return { contract: out, changes };
 }

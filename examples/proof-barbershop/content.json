@@ -1,0 +1,337 @@
+{
+  "_meta": "Content pack v1 — copy for the compiler, generated from brief.json by `ades brief`. Facts only from the brief; nothing invented. If a field is missing here, the compiler renders a visible TODO placeholder.",
+  "business": {
+    "name": "Pangkas Kalimas",
+    "shortName": "Pangkas Kalimas",
+    "kind": "Barbershop",
+    "city": "Surabaya",
+    "address": "Jl. Kalimas Barat No. 27, Surabaya (dekat Jembatan Merah)"
+  },
+  "title": "Pangkas Kalimas — Barbershop, Surabaya",
+  "metaDescription": "Pangkas Kalimas — barbershop di Surabaya. 1 barber langgananmu, potongan konsisten tiap datang, harga di depan mulai Rp25.000. Buka setiap hari 10.00–22.00.",
+  "nav": [
+    {
+      "href": "#layanan-harga",
+      "label": "Harga"
+    },
+    {
+      "href": "#barber",
+      "label": "Barber"
+    },
+    {
+      "href": "#galeri",
+      "label": "Galeri"
+    },
+    {
+      "href": "#faq",
+      "label": "FAQ"
+    },
+    {
+      "href": "#jam-lokasi",
+      "label": "Jam & Lokasi"
+    }
+  ],
+  "heroSub": "Potongan konsisten tiap datang. Harga di depan, mulai Rp25.000. Buka setiap hari 10.00–22.00 di Jl. Kalimas Barat No. 27, Surabaya.",
+  "heroFacts": [
+    "<b>5 layanan</b>, harga mulai Rp25.000",
+    "<b>3 barber</b>, pilih di form booking",
+    "Buka <b>setiap hari 10.00–22.00</b>"
+  ],
+  "heroAlt": "Barber memotong rambut pelanggan di kursi barber — foto ilustrasi",
+  "heroPhotoCaption": "Foto ilustrasi berlisensi (Nenad Stojkovic, CC BY 2.0) — bukan foto Pangkas Kalimas.",
+  "statusPillInitial": "Memeriksa jam buka…",
+  "headlines": {
+    "Hero": "Pangkas Kalimas — Barbershop Surabaya",
+    "Layanan & Harga": "Harga di depan, tanpa kejutan.",
+    "Barber": "Pilih barbermu, potonganmu konsisten.",
+    "Galeri": "Di dalam Pangkas Kalimas.",
+    "Cara Booking": "3 langkah, kursi beres.",
+    "FAQ": "Yang sering ditanyakan.",
+    "Jam & Lokasi": "Mampir kapan saja.",
+    "Booking": "Booking kursi kamu.",
+    "Footer": "Pangkas Kalimas"
+  },
+  "services": {
+    "groups": [
+      {
+        "title": "Layanan",
+        "items": [
+          {
+            "name": "Regular Cut",
+            "desc": "Potong rambut pria, cuci kering, dan styling akhir. 45 menit.",
+            "price": "Rp45.000",
+            "note": "",
+            "priceSuffix": "",
+            "durationMin": 45
+          },
+          {
+            "name": "Premium Cut + Cuci",
+            "desc": "Potong rambut, cuci rambut, pijat kepala ringan, dan styling. 60 menit.",
+            "price": "Rp65.000",
+            "note": "",
+            "priceSuffix": "",
+            "durationMin": 60
+          },
+          {
+            "name": "Cukur Jenggot",
+            "desc": "Cukur jenggot dan kumis dengan pisau, plus perawatan minyak. 20 menit.",
+            "price": "Rp25.000",
+            "note": "",
+            "priceSuffix": "",
+            "durationMin": 20
+          },
+          {
+            "name": "Hair Tattoo",
+            "desc": "Desain cukuran di sisi kepala, dikerjakan setelah potong. 60 menit.",
+            "price": "Rp75.000",
+            "note": "",
+            "priceSuffix": "",
+            "durationMin": 60
+          },
+          {
+            "name": "Paket Ayah & Anak",
+            "desc": "Potong ayah dan anak dalam 1 kunjungan. 90 menit.",
+            "price": "Rp80.000",
+            "note": "",
+            "priceSuffix": "",
+            "durationMin": 90
+          }
+        ]
+      }
+    ],
+    "flat": [
+      {
+        "name": "Regular Cut",
+        "price": "Rp45.000",
+        "priceSuffix": "",
+        "durationMin": 45
+      },
+      {
+        "name": "Premium Cut + Cuci",
+        "price": "Rp65.000",
+        "priceSuffix": "",
+        "durationMin": 60
+      },
+      {
+        "name": "Cukur Jenggot",
+        "price": "Rp25.000",
+        "priceSuffix": "",
+        "durationMin": 20
+      },
+      {
+        "name": "Hair Tattoo",
+        "price": "Rp75.000",
+        "priceSuffix": "",
+        "durationMin": 60
+      },
+      {
+        "name": "Paket Ayah & Anak",
+        "price": "Rp80.000",
+        "priceSuffix": "",
+        "durationMin": 90
+      }
+    ]
+  },
+  "steps": {
+    "photoAlt": "3 langkah booking: pilih, isi, kirim",
+    "photoCaption": "3 langkah yang selalu sama — tanpa foto, nomornya dekorasi.",
+    "items": [
+      {
+        "body": "Tentukan layanan dan barber langgananmu (Raka, Gilang, atau Eko) di form booking.",
+        "title": "Pilih layanan & barber"
+      },
+      {
+        "body": "Pilih hari dan jam kedatanganmu.",
+        "title": "Isi tanggal & jam"
+      },
+      {
+        "body": "Ringkasan bookingmu terkirim sebagai chat WhatsApp ke +62 812-8888-5678. Tunggu konfirmasi balasan.",
+        "title": "Kirim ke WhatsApp"
+      }
+    ]
+  },
+  "gallery": {
+    "intro": "Interior, detail potongan, peralatan, dan proses cuci — foto ilustrasi berlisensi bebas, bukan dokumentasi kerja Pangkas Kalimas.",
+    "title": "Di dalam Pangkas Kalimas.",
+    "lede": "Empat sudut yang sama di setiap kursi kami.",
+    "figures": [
+      "assets/gallery-1.jpg",
+      "assets/gallery-2.jpg",
+      "assets/gallery-3.jpg",
+      "assets/gallery-4.jpg"
+    ],
+    "captions": {
+      "assets/gallery-1.jpg": {
+        "alt": "Interior barbershop: cermin besar, kursi, wastafel cuci rambut, tiang barber",
+        "caption": "Interior: foto ilustrasi (Tessa Bury, CC BY 4.0)."
+      },
+      "assets/gallery-2.jpg": {
+        "alt": "Barber memotong rambut pelanggan pria berjenggot dengan sisir dan pisau cukur",
+        "caption": "Detail potongan: foto ilustrasi (Hair Spies, CC BY 2.0)."
+      },
+      "assets/gallery-3.jpg": {
+        "alt": "Peralatan cukur klasik: pisau cukur, gunting penipis, clipper manual",
+        "caption": "Peralatan: foto ilustrasi (Orce Wiki, CC BY-SA 4.0)."
+      },
+      "assets/gallery-4.jpg": {
+        "alt": "Proses cuci rambut: pelanggan pria berbaring di wastafel, rambut berbusa",
+        "caption": "Cuci rambut: foto ilustrasi (Hair Spies, CC BY 2.0)."
+      }
+    }
+  },
+  "faq": [
+    {
+      "q": "Apakah bisa walk-in?",
+      "a": "Ya, walk-in dilayani bila ada kursi kosong, tapi booking diutamakan."
+    },
+    {
+      "q": "Apakah harga sudah termasuk cuci?",
+      "a": "Regular Cut belum termasuk cuci; Premium Cut sudah termasuk cuci dan styling."
+    },
+    {
+      "q": "Apakah bisa pilih barber?",
+      "a": "Ya, pilih barber di form booking: Raka (fade), Gilang (classic), atau Eko (beard & hair tattoo)."
+    },
+    {
+      "q": "Apakah buka hari libur?",
+      "a": "Ya, buka setiap hari, termasuk hari libur."
+    }
+  ],
+  "hours": {
+    "openHour": 10,
+    "closeHour": 22,
+    "closedDayIndex": -1,
+    "rows": [
+      {
+        "day": "Setiap hari",
+        "time": "10.00 – 22.00 WIB"
+      }
+    ],
+    "address": {
+      "label": "Alamat",
+      "big": "Jl. Kalimas Barat No. 27, Surabaya (dekat Jembatan Merah)",
+      "note": "Dekat Jembatan Merah. Booking terakhir 21.00 WIB."
+    },
+    "mapsUrl": "https://maps.google.com/?q=Jl.+Kalimas+Barat+No.+27+Surabaya",
+    "mapsLabel": "Buka di Google Maps",
+    "contact": {
+      "label": "WhatsApp",
+      "value": "0812-8888-5678 (nomor contoh)",
+      "href": "https://wa.me/6281288885678",
+      "note": "Admin membalas pukul 10.00–22.00 WIB. Di luar jam itu, pesan dibalas saat buka."
+    }
+  },
+  "form": {
+    "rules": [
+      "<b>Semua foto ilustrasi</b> berlisensi bebas: bukan foto Pangkas Kalimas.",
+      "<b>Tidak ada testimoni</b>: belum ada yang bisa ditampilkan.",
+      "<b>Harga di depan</b>: yang tertera adalah harga yang dibayar.",
+      "<b>Pangkas Kalimas adalah bisnis contoh</b>: ilustrasi, bukan klien nyata."
+    ],
+    "miniHours": [
+      {
+        "label": "Setiap hari",
+        "value": "10.00 – 22.00 WIB"
+      }
+    ],
+    "submitLabel": "Kirim Booking via WhatsApp",
+    "dateLabel": "Tanggal kunjungan",
+    "dateHint": "Pilih tanggal dan jam; slot sore dan akhir pekan paling cepat penuh."
+  },
+  "footer": {
+    "cols": [
+      {
+        "title": "Pangkas Kalimas",
+        "html": "<p>Barbershop di Jl. Kalimas Barat No. 27, Surabaya..</p>"
+      },
+      {
+        "title": "Kontak",
+        "items": [
+          "WhatsApp (contoh): 0812-8888-5678",
+          "Instagram: @pangkaskalimas"
+        ]
+      },
+      {
+        "title": "Layanan",
+        "items": [
+          "Regular Cut: Rp45.000",
+          "Premium Cut + Cuci: Rp65.000",
+          "Cukur Jenggot: Rp25.000",
+          "Hair Tattoo: Rp75.000",
+          "Paket Ayah & Anak: Rp80.000"
+        ]
+      }
+    ],
+    "credits": "<p>Contoh: ilustrasi, bukan klien nyata. Pangkas Kalimas adalah bisnis fiktif yang dibuat sebagai contoh untuk membuktikan pipeline ADES.</p><p>Semua foto di halaman ini berlisensi bebas (CC BY / CC BY-SA) dan dipakai sebagai ilustrasi — bukan foto Pangkas Kalimas dan bukan foto barber yang disebutkan. Sumber tiap foto tercatat di PHOTOS.md.</p>"
+  },
+  "timezone": "Asia/Jakarta",
+  "barbers": [
+    {
+      "name": "Raka",
+      "specialty": "Fade & taper",
+      "blurb": "Fade, taper, dan textured crop. Buat yang mau kelihatan beda tapi tetap rapi.",
+      "handles": [
+        "Regular Cut",
+        "Premium Cut + Cuci"
+      ],
+      "photo": "assets/barber-raka.jpg",
+      "photoAlt": "Foto ilustrasi barber memotong rambut pelanggan — foto oleh Mostafameraji, CC BY-SA 4.0 (bukan Raka asli)",
+      "badge": "Barber utama"
+    },
+    {
+      "name": "Gilang",
+      "specialty": "Classic & pompadour",
+      "blurb": "Potong klasik dan pompadour, rapi tanpa ribet. Kalau bingung mau potong apa, tanya Gilang dulu sebelum clipper jalan.",
+      "handles": [
+        "Regular Cut",
+        "Paket Ayah & Anak"
+      ],
+      "photo": "assets/barber-gilang.jpg",
+      "photoAlt": "Foto ilustrasi barber memotong rambut pelanggan di barbershop — foto oleh Pierre F. Lombard, CC BY-SA 4.0 (bukan Gilang asli). Foto hitam-putih."
+    },
+    {
+      "name": "Eko",
+      "specialty": "Beard & hair tattoo",
+      "blurb": "Cukur jenggot, straight razor, dan desain hair tattoo. Eko yang pegang Cukur Jenggot dan Hair Tattoo.",
+      "handles": [
+        "Cukur Jenggot",
+        "Hair Tattoo"
+      ],
+      "photo": "assets/barber-eko.jpg",
+      "photoAlt": "Foto ilustrasi barber memotong rambut dengan clipper — foto oleh Naval Surface Warriors, CC BY-SA 2.0 (bukan Eko asli)"
+    }
+  ],
+  "booking": {
+    "waNumber": "6281288885678",
+    "waDisplay": "0812-8888-5678",
+    "demoNumber": "0812-8888-5678 (nomor contoh)",
+    "demoNote": "Nomor contoh — ilustrasi, bukan nomor nyata Pangkas Kalimas. Tidak ada data yang dikirim atau disimpan di mana pun.",
+    "slots": [
+      "10.00",
+      "11.00",
+      "12.00",
+      "13.00",
+      "14.00",
+      "15.00",
+      "16.00",
+      "17.00",
+      "18.00",
+      "19.00",
+      "20.00",
+      "21.00"
+    ],
+    "defaultSlot": "14.00",
+    "lastBooking": "21.00 WIB"
+  },
+  "faqCta": {
+    "url": "https://wa.me/6281288885678",
+    "label": "Tanya lewat WhatsApp"
+  },
+  "riskReversal": "Bayar di tempat — tunai atau QRIS, setelah layanan selesai. Booking bisa dibatalkan tanpa biaya karena tidak ada pembayaran di muka.",
+  "limits": [
+    "Tidak ada testimoni pelanggan — belum ada yang bisa ditampilkan.",
+    "Semua foto ilustrasi berlisensi bebas (CC BY / CC BY-SA), bukan foto Pangkas Kalimas dan bukan foto barber yang disebutkan.",
+    "Nomor WhatsApp +62 812-8888-5678 adalah nomor contoh.",
+    "Pangkas Kalimas adalah bisnis fiktif — contoh, bukan klien nyata."
+  ]
+}

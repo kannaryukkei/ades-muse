@@ -1,0 +1,4627 @@
+{
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site",
+  "date": "2026-12-13T02:51:13.153Z",
+  "rendered": true,
+  "widths": {
+    "320": {
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "li",
+          "text": "03 Kirim ke WhatsApp Ringkasan bookingmu terkirim sebagai chat W",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "div",
+          "text": "03",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "h3",
+          "text": "Kirim ke WhatsApp",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "p",
+          "text": "Ringkasan bookingmu terkirim sebagai chat WhatsApp ke +62 812-88",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "li",
+          "text": "02 Isi tanggal & jam Pilih hari dan jam kedatanganmu.",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "div",
+          "text": "02",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "h3",
+          "text": "Isi tanggal & jam",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "p",
+          "text": "Pilih hari dan jam kedatanganmu.",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "ol",
+          "text": "01 Pilih layanan & barber Tentukan layanan dan barber langgananm",
+          "right": 300,
+          "scrollWidth": 888,
+          "clientWidth": 280
+        },
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Mampir kapan saja.",
+          "right": 20,
+          "scrollWidth": 225,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "externalRequests": []
+    },
+    "360": {
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "li",
+          "text": "03 Kirim ke WhatsApp Ringkasan bookingmu terkirim sebagai chat W",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "div",
+          "text": "03",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "h3",
+          "text": "Kirim ke WhatsApp",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "p",
+          "text": "Ringkasan bookingmu terkirim sebagai chat WhatsApp ke +62 812-88",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "li",
+          "text": "02 Isi tanggal & jam Pilih hari dan jam kedatanganmu.",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "div",
+          "text": "02",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "h3",
+          "text": "Isi tanggal & jam",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "p",
+          "text": "Pilih hari dan jam kedatanganmu.",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "ol",
+          "text": "01 Pilih layanan & barber Tentukan layanan dan barber langgananm",
+          "right": 340,
+          "scrollWidth": 888,
+          "clientWidth": 320
+        },
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Mampir kapan saja.",
+          "right": 20,
+          "scrollWidth": 225,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "externalRequests": []
+    },
+    "390": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "li",
+          "text": "03 Kirim ke WhatsApp Ringkasan bookingmu terkirim sebagai chat W",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "div",
+          "text": "03",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "h3",
+          "text": "Kirim ke WhatsApp",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "p",
+          "text": "Ringkasan bookingmu terkirim sebagai chat WhatsApp ke +62 812-88",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "li",
+          "text": "02 Isi tanggal & jam Pilih hari dan jam kedatanganmu.",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "div",
+          "text": "02",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "h3",
+          "text": "Isi tanggal & jam",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "p",
+          "text": "Pilih hari dan jam kedatanganmu.",
+          "right": 604,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "ol",
+          "text": "01 Pilih layanan & barber Tentukan layanan dan barber langgananm",
+          "right": 370,
+          "scrollWidth": 888,
+          "clientWidth": 350
+        },
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Mampir kapan saja.",
+          "right": 20,
+          "scrollWidth": 225,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "externalRequests": []
+    },
+    "640": {
+      "innerWidth": 640,
+      "scrollWidth": 640,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "li",
+          "text": "03 Kirim ke WhatsApp Ringkasan bookingmu terkirim sebagai chat W",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "div",
+          "text": "03",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "h3",
+          "text": "Kirim ke WhatsApp",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "p",
+          "text": "Ringkasan bookingmu terkirim sebagai chat WhatsApp ke +62 812-88",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "ol",
+          "text": "01 Pilih layanan & barber Tentukan layanan dan barber langgananm",
+          "right": 620,
+          "scrollWidth": 888,
+          "clientWidth": 600
+        },
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Mampir kapan saja.",
+          "right": 20,
+          "scrollWidth": 225,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "externalRequests": []
+    },
+    "768": {
+      "innerWidth": 768,
+      "scrollWidth": 768,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "li",
+          "text": "03 Kirim ke WhatsApp Ringkasan bookingmu terkirim sebagai chat W",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "div",
+          "text": "03",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "h3",
+          "text": "Kirim ke WhatsApp",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "p",
+          "text": "Ringkasan bookingmu terkirim sebagai chat WhatsApp ke +62 812-88",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "ol",
+          "text": "01 Pilih layanan & barber Tentukan layanan dan barber langgananm",
+          "right": 748,
+          "scrollWidth": 888,
+          "clientWidth": 728
+        },
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Mampir kapan saja.",
+          "right": 20,
+          "scrollWidth": 225,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "externalRequests": []
+    },
+    "900": {
+      "innerWidth": 900,
+      "scrollWidth": 900,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "li",
+          "text": "03 Kirim ke WhatsApp Ringkasan bookingmu terkirim sebagai chat W",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "div",
+          "text": "03",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "h3",
+          "text": "Kirim ke WhatsApp",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "p",
+          "text": "Ringkasan bookingmu terkirim sebagai chat WhatsApp ke +62 812-88",
+          "right": 908,
+          "scrollWidth": 280,
+          "clientWidth": 280
+        },
+        {
+          "element": "ol",
+          "text": "01 Pilih layanan & barber Tentukan layanan dan barber langgananm",
+          "right": 880,
+          "scrollWidth": 888,
+          "clientWidth": 860
+        },
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Mampir kapan saja.",
+          "right": 20,
+          "scrollWidth": 225,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "externalRequests": []
+    },
+    "1024": {
+      "innerWidth": 1024,
+      "scrollWidth": 1024,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Mampir kapan saja.",
+          "right": 20,
+          "scrollWidth": 225,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "externalRequests": []
+    },
+    "1280": {
+      "innerWidth": 1280,
+      "scrollWidth": 1280,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Mampir kapan saja.",
+          "right": 40,
+          "scrollWidth": 225,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "externalRequests": []
+    },
+    "1440": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Mampir kapan saja.",
+          "right": 120,
+          "scrollWidth": 225,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "externalRequests": []
+    },
+    "1920": {
+      "innerWidth": 1920,
+      "scrollWidth": 1920,
+      "overflow": false,
+      "offenders": [
+        {
+          "element": "h2#jam-lokasi-title",
+          "text": "Mampir kapan saja.",
+          "right": 360,
+          "scrollWidth": 225,
+          "clientWidth": 1
+        }
+      ],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "externalRequests": []
+    }
+  },
+  "images": [
+    {
+      "tag": "img",
+      "src": "assets/hero.jpg",
+      "naturalWidth": 1600,
+      "loaded": true,
+      "loading": "eager"
+    },
+    {
+      "tag": "img",
+      "src": "assets/barber-raka.jpg",
+      "naturalWidth": 1200,
+      "loaded": true,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/barber-gilang.jpg",
+      "naturalWidth": 1200,
+      "loaded": true,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/barber-eko.jpg",
+      "naturalWidth": 1200,
+      "loaded": true,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/gallery-1.jpg",
+      "naturalWidth": 1000,
+      "loaded": true,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/gallery-2.jpg",
+      "naturalWidth": 1000,
+      "loaded": true,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/gallery-3.jpg",
+      "naturalWidth": 1000,
+      "loaded": true,
+      "loading": "lazy"
+    },
+    {
+      "tag": "img",
+      "src": "assets/gallery-4.jpg",
+      "naturalWidth": 1000,
+      "loaded": true,
+      "loading": "lazy"
+    }
+  ],
+  "contrast": {
+    "pairs": [
+      {
+        "text": "Lewati ke konten utama",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pangkas Kalimas",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 20,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kalimas",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 20,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Barber",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Galeri",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "FAQ",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jam & Lokasi",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 600,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking via WhatsApp",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            150,
+            44,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Foto ilustrasi berlisensi (Nenad Stojkovic, CC BY 2.0) — buk",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "1 barber",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 56,
+        "fontWeight": 500,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "langgananmu di Surabaya",
+        "color": "rgb(196, 136, 147)",
+        "fontSizePx": 56,
+        "fontWeight": 500,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.05,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potongan konsisten tiap datang. Harga di depan, mulai Rp25.0",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 17,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "5 layanan, harga mulai Rp25.000",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "5 layanan",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "3 barber, pilih di form booking",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "3 barber",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Buka setiap hari 10.00–22.00",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "setiap hari 10.00–22.00",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Buka 10.00 hari ini",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            150,
+            44,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking via WhatsApp",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            150,
+            44,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Lihat harga",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga di depan, tanpa kejutan.",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 40,
+        "fontWeight": 400,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Bayar di tempat — tunai atau QRIS, setelah layanan selesai.",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.94,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Layanan",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.94,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Regular Cut",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong rambut pria, cuci kering, dan styling akhir. 45 menit",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.94,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp45.000",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Premium Cut + Cuci",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong rambut, cuci rambut, pijat kepala ringan, dan styling",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.94,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp65.000",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cukur Jenggot",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cukur jenggot dan kumis dengan pisau, plus perawatan minyak.",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.94,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp25.000",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Hair Tattoo",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Desain cukuran di sisi kepala, dikerjakan setelah potong. 60",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.94,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp75.000",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Paket Ayah & Anak",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong ayah dan anak dalam 1 kunjungan. 90 menit.",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.94,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp80.000",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking via WhatsApp",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih barbermu, potonganmu konsisten.",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 40,
+        "fontWeight": 400,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Raka",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Barber utama",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 12,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            150,
+            44,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Fade & taper",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Fade, taper, dan textured crop. Buat yang mau kelihatan beda",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pegang: Regular Cut, Premium Cut + Cuci",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih Raka",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Gilang",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Classic & pompadour",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Potong klasik dan pompadour, rapi tanpa ribet. Kalau bingung",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pegang: Regular Cut, Paket Ayah & Anak",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih Gilang",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Eko",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Beard & hair tattoo",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cukur jenggot, straight razor, dan desain hair tattoo. Eko y",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pegang: Cukur Jenggot, Hair Tattoo",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 14,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih Eko",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Di dalam Pangkas Kalimas.",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 40,
+        "fontWeight": 400,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Interior, detail potongan, peralatan, dan proses cuci — foto",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Interior: foto ilustrasi (Tessa Bury, CC BY 4.0).",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.94,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Detail potongan: foto ilustrasi (Hair Spies, CC BY 2.0).",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.94,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Peralatan: foto ilustrasi (Orce Wiki, CC BY-SA 4.0).",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.94,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cuci rambut: foto ilustrasi (Hair Spies, CC BY 2.0).",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 4.94,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "3 langkah, kursi beres.",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 40,
+        "fontWeight": 400,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "01",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih layanan & barber",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tentukan layanan dan barber langgananmu (Raka, Gilang, atau ",
+        "color": "rgb(146, 137, 126)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "02",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Isi tanggal & jam",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih hari dan jam kedatanganmu.",
+        "color": "rgb(146, 137, 126)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "03",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 48,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kirim ke WhatsApp",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 20,
+        "fontWeight": 800,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ringkasan bookingmu terkirim sebagai chat WhatsApp ke +62 81",
+        "color": "rgb(146, 137, 126)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Yang sering ditanyakan.",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 40,
+        "fontWeight": 400,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apakah bisa walk-in?",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apakah harga sudah termasuk cuci?",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apakah bisa pilih barber?",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Apakah buka hari libur?",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tanya lewat WhatsApp",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Mampir kapan saja.",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 24,
+        "fontWeight": 700,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Setiap hari",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "10.00 – 22.00 WIB",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 28,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Buka di Google Maps",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "WhatsApp0812-8888-5678 (nomor contoh)Admin membalas pukul 10",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "WhatsApp",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 14,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "0812-8888-5678 (nomor contoh)",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Alamat",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 18,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jl. Kalimas Barat No. 27, Surabaya (dekat Jembatan Merah)",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Dekat Jembatan Merah. Booking terakhir 21.00 WIB.",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 18,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking via WhatsApp",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Booking kursi kamu.",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 40,
+        "fontWeight": 400,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "1 | Pilih layanan",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Regular Cut",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp45.000 | 45 menit",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Premium Cut + Cuci",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp65.000 | 60 menit",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cukur Jenggot",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp25.000 | 20 menit",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Hair Tattoo",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp75.000 | 60 menit",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Paket Ayah & Anak",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp80.000 | 90 menit",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "2 | Pilih barber",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Siapa saja yang kosong",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Yang sedang kosong",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "R. Raka",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Fade & taper",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "G. Gilang",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Classic & pompadour",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "E. Eko",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Beard & hair tattoo",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "3 | Tanggal kunjungan",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih tanggal; slot sore dan akhir pekan paling cepat penuh.",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "4 | Jam kunjungan",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "10.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "11.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "12.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "13.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "14.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "15.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "16.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "17.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "18.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "19.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "20.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "21.00",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "5 | Nama kamu",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kirim Booking via WhatsApp",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 900,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            150,
+            44,
+            63
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 7.7,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tombol di atas membuka WhatsApp ke nomor 0812-8888-5678 deng",
+        "color": "rgb(110, 97, 83)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            255,
+            255,
+            255
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Ringkasan booking",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 17,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih layanan",
+        "color": "rgb(146, 137, 126)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Regular Cut",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pilih barber",
+        "color": "rgb(146, 137, 126)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Siapa saja yang kosong",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tanggal kunjungan",
+        "color": "rgb(146, 137, 126)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "—",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Jam kunjungan",
+        "color": "rgb(146, 137, 126)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "14.00",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Nama kamu",
+        "color": "rgb(146, 137, 126)",
+        "fontSizePx": 14,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "—",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Total bayar di tempat",
+        "color": "rgb(146, 137, 126)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Rp45.000",
+        "color": "rgb(196, 136, 147)",
+        "fontSizePx": 34,
+        "fontWeight": 900,
+        "size": "large",
+        "threshold": 3,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 6.05,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "3 dari 5 data terisi.",
+        "color": "rgb(146, 137, 126)",
+        "fontSizePx": 13,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 5.07,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Setiap hari",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "10.00 – 22.00 WIB",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 15,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Semua foto ilustrasi berlisensi bebas: bukan foto Pangkas Ka",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Semua foto ilustrasi",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tidak ada testimoni: belum ada yang bisa ditampilkan.",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Tidak ada testimoni",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga di depan: yang tertera adalah harga yang dibayar.",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Harga di depan",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pangkas Kalimas adalah bisnis contoh: ilustrasi, bukan klien",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pangkas Kalimas adalah bisnis contoh",
+        "color": "rgb(33, 24, 18)",
+        "fontSizePx": 16,
+        "fontWeight": 700,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            233,
+            233,
+            231
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 14.35,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Pangkas Kalimas",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Barbershop di Jl. Kalimas Barat No. 27, Surabaya..",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Kontak",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "WhatsApp (contoh): 0812-8888-5678",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Instagram: @pangkaskalimas",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Layanan",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 800,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Regular Cut: Rp45.000",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Premium Cut + Cuci: Rp65.000",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Cukur Jenggot: Rp25.000",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Hair Tattoo: Rp75.000",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Paket Ayah & Anak: Rp80.000",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Contoh: ilustrasi, bukan klien nyata. Pangkas Kalimas adalah",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      },
+      {
+        "text": "Semua foto di halaman ini berlisensi bebas (CC BY / CC BY-SA",
+        "color": "rgb(255, 255, 255)",
+        "fontSizePx": 16,
+        "fontWeight": 400,
+        "size": "normal",
+        "threshold": 4.5,
+        "background": {
+          "rgb": [
+            33,
+            24,
+            18
+          ],
+          "source": "opaque background-color",
+          "image": false
+        },
+        "ratio": 17.44,
+        "pass": true,
+        "verified": true
+      }
+    ],
+    "fails": 0,
+    "unverifiedImageBackground": 0
+  },
+  "layout": {
+    "gutter": {
+      "brand": {
+        "text": "Pangkas Kalimas",
+        "leftPx": 20
+      },
+      "kicker": {
+        "text": "(not found)",
+        "leftPx": null
+      },
+      "h1": {
+        "text": "1 barber\n        langgananmu di Surabaya",
+        "leftPx": 20
+      }
+    },
+    "overlaps": [],
+    "touchTargets": [
+      {
+        "tag": "a",
+        "label": "Pangkas Kalimas",
+        "widthPx": 193,
+        "heightPx": 44,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Booking via WhatsApp",
+        "widthPx": 223,
+        "heightPx": 52,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Booking via WhatsApp",
+        "widthPx": 266,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Booking via WhatsApp",
+        "widthPx": 282,
+        "heightPx": 57,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Pilih Raka",
+        "widthPx": 298,
+        "heightPx": 54,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Pilih Gilang",
+        "widthPx": 298,
+        "heightPx": 54,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Pilih Eko",
+        "widthPx": 298,
+        "heightPx": 54,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Tanya lewat WhatsApp",
+        "widthPx": 288,
+        "heightPx": 54,
+        "pass": true
+      },
+      {
+        "tag": "a",
+        "label": "Booking via WhatsApp",
+        "widthPx": 282,
+        "heightPx": 57,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Regular Cut",
+        "widthPx": 145,
+        "heightPx": 123,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Premium Cut + Cuci",
+        "widthPx": 145,
+        "heightPx": 123,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Cukur Jenggot",
+        "widthPx": 145,
+        "heightPx": 100,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Hair Tattoo",
+        "widthPx": 145,
+        "heightPx": 100,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Paket Ayah & Anak",
+        "widthPx": 145,
+        "heightPx": 123,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Siapa saja yang kosong",
+        "widthPx": 145,
+        "heightPx": 123,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Raka",
+        "widthPx": 145,
+        "heightPx": 123,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Gilang",
+        "widthPx": 145,
+        "heightPx": 100,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Eko",
+        "widthPx": 145,
+        "heightPx": 100,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "",
+        "widthPx": 298,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "10.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "11.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "12.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "13.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "14.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "15.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "16.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "17.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "18.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "19.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "20.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "21.00",
+        "widthPx": 94,
+        "heightPx": 59,
+        "pass": true
+      },
+      {
+        "tag": "input",
+        "label": "Nama untuk booking…",
+        "widthPx": 298,
+        "heightPx": 48,
+        "pass": true
+      },
+      {
+        "tag": "button",
+        "label": "Kirim Booking via WhatsApp",
+        "widthPx": 298,
+        "heightPx": 52,
+        "pass": true
+      }
+    ],
+    "lineLength": []
+  },
+  "axe": {
+    "violations": [],
+    "error": null
+  },
+  "form": {
+    "present": true,
+    "steps": [
+      {
+        "step": "empty submit",
+        "input": "(nothing filled)",
+        "output": "Belum lengkap\n            Tanggal kunjungan belum diisi.Nama kamu belum diisi.",
+        "result": "pass",
+        "detail": ""
+      },
+      {
+        "step": "invalid input (name only, no items)",
+        "input": "name=Ratna, no items",
+        "output": "form pre-selects its options by default — \"no items\" does not apply",
+        "result": "not_applicable",
+        "detail": "defaults pre-checked (radio/select); the empty-submit step above already covers the no-input case"
+      },
+      {
+        "step": "closed-day (Senin)",
+        "input": "date=(not submitted)",
+        "output": "page does not say the shop is closed on Senin — closed-day test not applicable",
+        "result": "not_applicable",
+        "detail": "hero mentions Senin-closed: false"
+      },
+      {
+        "step": "open-day control",
+        "input": "date=2026-12-15 (working day)",
+        "output": "Booking siap — buka WhatsApp\n            Pilih layanan: Regular Cut | Pilih barber: Siapa saja yang kosong | Tanggal kunjungan: Selasa, 15 Desember 2026 | Jam kunjungan: 14.00 | Nama kamu: Ratna — total Rp45.000 Dijadwalkan pada tanggal tersebut.\n            Nomor contoh — ilustrasi, bukan nomor nya",
+        "result": "pass",
+        "detail": "no select in form"
+      },
+      {
+        "step": "multi-item totals",
+        "input": "form structure not recognised for a totals check (no qty inputs + select)",
+        "output": "form structure not recognised for a totals check (no qty inputs + select)",
+        "result": "not_verified"
+      }
+    ]
+  },
+  "blockedExternal": {
+    "widths": {
+      "390": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "overflow": false,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "heroVisible": true,
+        "heroDefinition": "h1",
+        "formPresent": true,
+        "fallbackLocalRequests": [
+          "index.html",
+          "manrope-latin.woff2",
+          "photoswipe.css",
+          "hero.jpg",
+          "gsap.min.js",
+          "ScrollTrigger.min.js",
+          "barber-raka.jpg",
+          "barber-gilang.jpg",
+          "barber-eko.jpg"
+        ]
+      },
+      "1440": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "overflow": false,
+        "consoleErrors": [],
+        "pageErrors": [],
+        "heroVisible": true,
+        "heroDefinition": "h1",
+        "formPresent": true,
+        "fallbackLocalRequests": [
+          "index.html",
+          "manrope-latin.woff2",
+          "photoswipe.css",
+          "hero.jpg",
+          "gsap.min.js",
+          "ScrollTrigger.min.js",
+          "barber-raka.jpg",
+          "barber-gilang.jpg",
+          "barber-eko.jpg",
+          "gallery-1.jpg",
+          "gallery-2.jpg",
+          "gallery-3.jpg",
+          "gallery-4.jpg"
+        ]
+      }
+    },
+    "fallbackRequests": [
+      "index.html",
+      "manrope-latin.woff2",
+      "photoswipe.css",
+      "hero.jpg",
+      "gsap.min.js",
+      "ScrollTrigger.min.js",
+      "barber-raka.jpg",
+      "barber-gilang.jpg",
+      "barber-eko.jpg",
+      "gallery-1.jpg",
+      "gallery-2.jpg",
+      "gallery-3.jpg",
+      "gallery-4.jpg"
+    ]
+  },
+  "v23": {
+    "active": true,
+    "reason": "v2.4 gates active (v2.5 gates active (contract schemaVersion 2.7 and no --v25 flag) — v2.4 gates run as part of v2.5) — v2.3 gates run as part of v2.4",
+    "thresholds": {
+      "minHoverRules": 0,
+      "minTransitionRules": 0,
+      "displayWeight": 500,
+      "labelLetterSpacingEm": 0.12,
+      "maxEmptyFieldRatio": 0.5,
+      "minComponents": 3
+    },
+    "missingContractFields": [
+      "sections[].maxEmptyFieldRatio",
+      "sections[].minComponents"
+    ],
+    "cssCounts": {
+      "hover": 10,
+      "transition": 15
+    },
+    "springEasing": false,
+    "persistentMotion": false,
+    "statefulWidget": "option-grid",
+    "h1Weight": 500,
+    "sections": [
+      {
+        "name": "hero hero-framing-full-bleed-photo",
+        "kicker": null,
+        "signature": "children:2|grid:0|img:1|list:0|form:0|first:block",
+        "emptyFieldRatio": 0,
+        "maxEmptyFieldRatio": 0.5,
+        "componentKinds": [
+          "image",
+          "gallery-figure",
+          "stat",
+          "button"
+        ],
+        "componentCount": 4,
+        "minComponents": 3
+      },
+      {
+        "name": "Harga di depan, tanpa kejutan.",
+        "kicker": null,
+        "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.36,
+        "maxEmptyFieldRatio": 0.5,
+        "componentKinds": [
+          "heading",
+          "price-row",
+          "button"
+        ],
+        "componentCount": 3,
+        "minComponents": 3
+      },
+      {
+        "name": "Pilih barbermu, potonganmu konsisten.",
+        "kicker": null,
+        "signature": "children:3|grid:1|img:1|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.32,
+        "maxEmptyFieldRatio": 0.5,
+        "componentKinds": [
+          "heading",
+          "divider",
+          "image",
+          "button"
+        ],
+        "componentCount": 4,
+        "minComponents": 3
+      },
+      {
+        "name": "Di dalam Pangkas Kalimas.",
+        "kicker": null,
+        "signature": "children:4|grid:1|img:1|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.27,
+        "maxEmptyFieldRatio": 0.5,
+        "componentKinds": [
+          "heading",
+          "divider",
+          "image",
+          "gallery-figure"
+        ],
+        "componentCount": 4,
+        "minComponents": 3
+      },
+      {
+        "name": "3 langkah, kursi beres.",
+        "kicker": null,
+        "signature": "children:2|grid:0|img:0|list:1|form:0|first:block",
+        "emptyFieldRatio": 0.53,
+        "maxEmptyFieldRatio": 0.5,
+        "componentKinds": [
+          "heading"
+        ],
+        "componentCount": 1,
+        "minComponents": 3
+      },
+      {
+        "name": "Yang sering ditanyakan.",
+        "kicker": null,
+        "signature": "children:3|grid:0|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.34,
+        "maxEmptyFieldRatio": 0.5,
+        "componentKinds": [
+          "heading",
+          "accordion",
+          "button"
+        ],
+        "componentCount": 3,
+        "minComponents": 3
+      },
+      {
+        "name": "Mampir kapan saja.",
+        "kicker": null,
+        "signature": "children:4|grid:1|img:0|list:0|form:0|first:block",
+        "emptyFieldRatio": 0.46,
+        "maxEmptyFieldRatio": 0.5,
+        "componentKinds": [
+          "heading",
+          "price-row",
+          "divider",
+          "button"
+        ],
+        "componentCount": 4,
+        "minComponents": 3
+      },
+      {
+        "name": "Booking kursi kamu.",
+        "kicker": null,
+        "signature": "children:2|grid:1|img:0|list:1|form:1|first:block",
+        "emptyFieldRatio": 0.24,
+        "maxEmptyFieldRatio": 0.5,
+        "componentKinds": [
+          "heading",
+          "option-grid",
+          "form-field",
+          "button",
+          "price-row"
+        ],
+        "componentCount": 5,
+        "minComponents": 3
+      }
+    ]
+  },
+  "v24": {
+    "active": true,
+    "reason": "v2.5 gates active (contract schemaVersion 2.7 and no --v25 flag) — v2.4 gates run as part of v2.5",
+    "thresholds": {
+      "minColumnBalance": 0.45
+    },
+    "missingContractFields": [
+      "sections[].minColumnBalance"
+    ],
+    "sections": [
+      {
+        "name": "hero hero-framing-full-bleed-photo",
+        "rows": [
+          {
+            "balance": 0.93,
+            "heights": [
+              57,
+              61
+            ]
+          }
+        ],
+        "worstBalance": 0.93,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Harga di depan, tanpa kejutan.",
+        "rows": [],
+        "worstBalance": null,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Pilih barbermu, potonganmu konsisten.",
+        "rows": [
+          {
+            "balance": 1,
+            "heights": [
+              482,
+              482,
+              482
+            ]
+          }
+        ],
+        "worstBalance": 1,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Di dalam Pangkas Kalimas.",
+        "rows": [
+          {
+            "balance": 1,
+            "heights": [
+              308,
+              308
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              308,
+              308
+            ]
+          }
+        ],
+        "worstBalance": 1,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "3 langkah, kursi beres.",
+        "rows": [
+          {
+            "balance": 0.59,
+            "heights": [
+              160,
+              110,
+              185
+            ]
+          }
+        ],
+        "worstBalance": 0.59,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Yang sering ditanyakan.",
+        "rows": [],
+        "worstBalance": null,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Mampir kapan saja.",
+        "rows": [
+          {
+            "balance": 0.89,
+            "heights": [
+              189,
+              212
+            ]
+          }
+        ],
+        "worstBalance": 0.89,
+        "minColumnBalance": 0.45
+      },
+      {
+        "name": "Booking kursi kamu.",
+        "rows": [
+          {
+            "balance": 0.72,
+            "heights": [
+              1012,
+              724
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              123,
+              123,
+              123,
+              123
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              123,
+              123,
+              123,
+              123
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              59,
+              59,
+              59,
+              59,
+              59,
+              59,
+              59
+            ]
+          },
+          {
+            "balance": 1,
+            "heights": [
+              59,
+              59,
+              59,
+              59,
+              59
+            ]
+          }
+        ],
+        "worstBalance": 0.72,
+        "minColumnBalance": 0.45
+      }
+    ],
+    "summaryOrder": {
+      "applicable": true,
+      "section": "#booking",
+      "summaryTop": 7366,
+      "actionTop": 9508,
+      "pass": true,
+      "detail": "summary top 7366px is above the booking action top 9508px"
+    }
+  },
+  "v25": {
+    "active": true,
+    "reason": "contract schemaVersion 2.7 and no --v25 flag",
+    "thresholds": {
+      "lenisEnabled": false,
+      "webglLibrary": "none"
+    },
+    "missingContractFields": [],
+    "lenisReducedMotion": {
+      "applicable": false,
+      "hasLenisClass": null,
+      "lenisLoaded": null,
+      "scrollImmediate": null,
+      "target": null,
+      "scrollY": null,
+      "jsErrors": [],
+      "pass": null,
+      "detail": "motion.lenis.enabled is false — no Lenis to switch off"
+    },
+    "webglFallback": {
+      "applicable": false,
+      "fallbackPresent": null,
+      "fallbackVisible": null,
+      "canvasPresent": null,
+      "canvasVisible": null,
+      "webglAvailable": null,
+      "jsErrors": [],
+      "pass": null,
+      "detail": "motion.webgl.library is \"none\" — no WebGL to fall back from"
+    },
+    "scrollPass": {
+      "cls": 0,
+      "clsMeasured": true,
+      "maxOverflowPx": 0,
+      "overflowSteps": [],
+      "steps": 19,
+      "pass": true,
+      "detail": "CLS 0 over 19 scroll steps (must be < 0.1); max horizontal overflow 0px"
+    }
+  },
+  "renderedAudit": {
+    "active": false,
+    "reason": "rendered-audit gates need --rendered-audit (opt-in until fixtures meet the floors — see docs/qa/rendered-audit.md)",
+    "widths": {},
+    "contrastMinSamples": 20,
+    "mobileNav": null,
+    "focusedContrast": []
+  },
+  "findings": [
+    {
+      "severity": "MINOR",
+      "area": "form",
+      "message": "totals check could not be performed",
+      "evidence": "form structure not recognised for a totals check (no qty inputs + select)"
+    }
+  ],
+  "summary": {
+    "rendered": true,
+    "critical": 0,
+    "major": 0,
+    "minor": 1,
+    "contrastFails": 0,
+    "contrastUnverifiedImageBackground": 0,
+    "renderedAudit": "NOT_APPLICABLE",
+    "overflowWidths": [],
+    "axeViolations": 0,
+    "verdict": "PASS"
+  },
+  "static": {
+    "indexExists": true,
+    "externalReferences": [
+      "https://wa.me/6281288885678",
+      "https://maps.google.com/?q=Jl.+Kalimas+Barat+No.+27+Surabaya"
+    ],
+    "formPresent": true
+  }
+}

@@ -363,6 +363,12 @@ function checkM14(site) {
     const cssText = site.cssBlocks.map((b) => b.css).join('\n');
     if (!/size-adjust/.test(cssText)) fails.push('fallback font tanpa size-adjust');
     if (!/<link\b[^>]*rel\s*=\s*"preload"[^>]*font/i.test(site.html)) fails.push('font tidak di-preload');
+    // Kalibrasi M14 (13 Des 2026, docs/qa/site-kind-calibration.md): akar
+    // kegagalan Pangkas Kalimas — webfont dideklarasikan tapi tidak ada
+    // @font-face dengan src url(), jadi file font tidak pernah dimuat
+    // (preload tanpa @font-face tidak memuat apa-apa). Preload + size-adjust
+    // saja tidak cukup; harus ada @font-face yang benar-benar me-load file.
+    if (!/@font-face\s*\{[^}]*src\s*:\s*url\(/i.test(cssText)) fails.push('webfont dideklarasikan tapi tidak ada @font-face dengan src url() (font tidak pernah dimuat)');
   }
   return fails.length
     ? check('M14', 'Layout shift: img dims, font size-adjust + preload, skeleton', 'fail', fails.join('; '))

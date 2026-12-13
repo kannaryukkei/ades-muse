@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture font tanpa @font-face — M14 harus FAIL</title>
+<link rel="preload" as="font" href="font.woff2" crossorigin>
+<style>
+/* ADES · fixture — stamp baris pertama */
+:root{--c-dark:#1a1712;--c-bg:#ffffff;--font-body:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-body);color:var(--c-dark);background:var(--c-bg)}
+.hero{min-height:100svh;padding:32px 16px}
+.hero h1{font-size:64px}
+@media (prefers-reduced-motion: reduce){.reveal{transition:opacity 200ms}}
+@font-face{font-family:"Manrope Fallback";src:local("Arial");size-adjust:103.27%}
+</style>
+</head>
+<body>
+<section class="hero">
+  <h1>Judul dengan Manrope</h1>
+  <p>Paragraf bodi enam belas piksel.</p>
+</section>
+</body>
+</html>

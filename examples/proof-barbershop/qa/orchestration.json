@@ -1,0 +1,214 @@
+{
+  "tool": "orchestrate.mjs",
+  "site": "/home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site",
+  "round": 1,
+  "verdict": "PASS",
+  "review": {
+    "verdict": "PASS",
+    "results": [
+      {
+        "stage": "taste-pregate",
+        "script": "qa-taste-pregate.mjs",
+        "status": "pass",
+        "exitCode": 0,
+        "counts": {
+          "pass": 25,
+          "manual": 1,
+          "warn": 1
+        },
+        "detail": "",
+        "stdout": "GATE: PASS 0 (round 1 of max 3)\n  WARN T02: 5 section di 708–1320px (\"no height fits\": potong ke 708 atau pecah jadi dua)\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/taste-pregate.json"
+      },
+      {
+        "stage": "hallmark",
+        "script": "qa-hallmark.mjs",
+        "status": "pass",
+        "exitCode": 0,
+        "counts": {
+          "pass": 26,
+          "manual": 1,
+          "not_verified": 1
+        },
+        "detail": "",
+        "stdout": "HALLMARK SHIP — Floor 0 FAIL / 17 · Reflex terbuka 0 · waivers dipakai 0 · ditolak 0 · Finish 26/26 dijawab\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/hallmark.json"
+      },
+      {
+        "stage": "impeccable",
+        "script": "qa-impeccable.mjs",
+        "status": "pass",
+        "exitCode": 0,
+        "counts": {
+          "pass": 9,
+          "warn": 1
+        },
+        "detail": "",
+        "stdout": "IMPECCABLE PASS — 0 fail, 1 warn, 0 manual\n  WARN IMP-10: 12× em-dash di copy terlihat (batas ADES-ADAPT 40; repo Inggris memakai ambang lebih rendah)\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/impeccable.json"
+      },
+      {
+        "stage": "impeccable-binary",
+        "script": "qa-impeccable-binary.mjs",
+        "status": "pass",
+        "exitCode": 0,
+        "counts": {
+          "findings": 1,
+          "rules": 62
+        },
+        "detail": "",
+        "stdout": "IMPECCABLE-BINARY PASS — impeccable detect: clean (0 findings over /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site)\n  advisory  em-dash-overuse — /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/index.html — 12 em-dashes in body text\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/impeccable-binary.json"
+      },
+      {
+        "stage": "unslop",
+        "script": "qa-unslop.mjs",
+        "status": "pass",
+        "exitCode": 0,
+        "counts": {
+          "pass": 17,
+          "warn": 2,
+          "manual": 8
+        },
+        "detail": "",
+        "stdout": "  U5 motion: PASS 3 · FAIL 0 · MANUAL 2\n  U6 layout: PASS 2 · FAIL 0 · MANUAL 1 · WARN 1\n  U7 depth: PASS 1 · FAIL 0 · MANUAL 0\n  U8 direction: PASS 2 · FAIL 0 · MANUAL 0\n  U9 process: PASS 0 · FAIL 0 · MANUAL 1\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/unslop.json"
+      },
+      {
+        "stage": "ux-rules",
+        "script": "qa-ux-rules.mjs",
+        "status": "pass",
+        "exitCode": 0,
+        "counts": {
+          "pass": 26,
+          "warn": 4,
+          "not_verified": 1
+        },
+        "detail": "",
+        "stdout": "UX-RULES PASS — {\"pass\":26,\"warn\":4,\"not_verified\":1} -> /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/ux-rules.json\n  WARN X02 color-accessible-pairs: .eye-toggle[aria-pressed=\"true\"]: #962C3F on #211812 = 2.27:1 < 4.5:1\n  WARN X17 image-optimization: 8 gambar, tidak ada WebP/AVIF/srcset — lazy OK, format belum optimal\n  WARN X28 breakpoint-consistency: breakpoint: 360, 640, 641, 860, 861px — tidak mencakup 375 dan/atau 1440; verifikasi manual apakah base styles cukup untuk 375 dan 1440 tidak pecah\n  WARN X30 duration-timing: 4 durasi berbeda: 150ms, 250ms, 300ms, 500ms — aturan pro-max: satu durasi untuk semua (D6 M09 yang berwenang atas motion)"
+      },
+      {
+        "stage": "anti-default",
+        "script": "qa-anti-default.mjs",
+        "status": "pass",
+        "exitCode": 0,
+        "counts": {
+          "pass": 7,
+          "warn": 1
+        },
+        "detail": "",
+        "stdout": "  PASS  V3 broadsheet: 7 aturan hairline (border 1px solid) — hanya 1 sinyal: kemiripan, bukan vonis (butuh ≥2 untuk warn)\n  PASS  V4 saas-card-kit: gradient wash dekoratif di 4 aturan — hanya 1 sinyal: kemiripan, bukan vonis\n  WARN  V5 template-chrome: eyebrow all-caps tracked-out: 11 selector (.brand, .btn, .cta, .ghost, …)\n  PASS  V6 numbered-non-sequence: tidak ada numeral kepala section\n  PASS  V7 boldness-everywhere: elemen berani: 2 CTA terisi signal; demo hidup di hero\n  PASS  V8 scattered-motion: 0 reveal — dalam batas satu momen orkestrasi"
+      },
+      {
+        "stage": "wdg",
+        "script": "qa-wdg.mjs",
+        "status": "pass",
+        "exitCode": 0,
+        "counts": {
+          "pass": 68,
+          "na": 21,
+          "manual": 14,
+          "warn": 1,
+          "automated": 69,
+          "hardFail": 0,
+          "minorFail": 0
+        },
+        "detail": "",
+        "stdout": "index.html - [AP-11] format tanggal/angka hardcoded terdeteksi — periksa manual apakah harus Intl.* (MANUAL)\n\nWDG 68/104 pass · 0 hard fail · 0 minor fail · 14 manual · 21 n/a (69 automated of 104)\nVerdict: PASS\n\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/wdg.json"
+      },
+      {
+        "stage": "motion",
+        "script": "qa-motion.mjs",
+        "status": "pass",
+        "exitCode": 0,
+        "counts": {
+          "manual": 5,
+          "pass": 10,
+          "deviation": 1,
+          "na": 2
+        },
+        "detail": "",
+        "stdout": "MOTION PASS — 0 fail, 0 warn, 5 manual, 1 deviation, 2 na\n  DEVIATION M13: DEVIATION (bukan FAIL): reduced-motion mematikan animasi total (CSS transition:none + guard JS early-return) — emilkowalski minta varian lebih lembut (opacity-only), tapi mematikan\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/motion.json"
+      },
+      {
+        "stage": "skill-rules",
+        "script": "qa-skill-rules.mjs",
+        "status": "pass",
+        "exitCode": 0,
+        "counts": {
+          "manual": 102,
+          "pass": 17,
+          "delegated": 126,
+          "na": 2,
+          "warn": 3
+        },
+        "detail": "",
+        "stdout": "skill-rules: 17 pass, 0 fail, 3 warn, 102 manual, 126 delegated, 2 na — PASS"
+      },
+      {
+        "stage": "slop-id",
+        "script": "qa-slop-id.mjs",
+        "status": "pass",
+        "exitCode": 0,
+        "counts": {
+          "pass": 6,
+          "warn": 1
+        },
+        "detail": "",
+        "stdout": "SLOP-ID PASS — skor 8 (ambang warn 20 / fail 30) atas 791 kata\n  warn  ID-meta — 8 poin dari \"di halaman ini\" ×1 — informatif, vonis di ID-score"
+      },
+      {
+        "stage": "trade-dress",
+        "script": "qa-trade-dress.mjs",
+        "status": "not_applicable",
+        "exitCode": 0,
+        "counts": null,
+        "detail": "tidak ada referensi yang dideklarasikan untuk run ini (tidak ada qa/reference-sources.json dan tidak ada referenceSource di qa/fidelity-config.json) — guard tidak berlaku, bukan lolos diam-diam",
+        "stdout": "TRADE-DRESS NOT_APPLICABLE — tidak ada referensi yang dideklarasikan untuk run ini (tidak ada qa/reference-sources.json dan tidak ada referenceSource di qa/fidelity-config.json) — guard tidak berlaku, bukan lolos diam-diam\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/trade-dress.json"
+      },
+      {
+        "stage": "fidelity",
+        "script": "qa-fidelity.mjs",
+        "status": "not_applicable",
+        "exitCode": 0,
+        "counts": null,
+        "detail": "tidak ada qa/fidelity-config.json — run ini tidak memakai cek fidelity-vs-reference (ambang maupun pembanding tidak dikonfigurasi); tercatat eksplisit, bukan lolos diam-diam",
+        "stdout": "FIDELITY NOT_APPLICABLE — tidak ada qa/fidelity-config.json — run ini tidak memakai cek fidelity-vs-reference (ambang maupun pembanding tidak dikonfigurasi); tercatat eksplisit, bukan lolos diam-diam\nReport: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/fidelity.json"
+      }
+    ]
+  },
+  "siteQa": {
+    "ran": true,
+    "exitCode": 0,
+    "summary": {
+      "rendered": true,
+      "critical": 0,
+      "major": 0,
+      "minor": 1,
+      "contrastFails": 0,
+      "contrastUnverifiedImageBackground": 0,
+      "renderedAudit": "NOT_APPLICABLE",
+      "overflowWidths": [],
+      "axeViolations": 0,
+      "verdict": "PASS"
+    },
+    "stdout": "\nQA PASS — 0 CRITICAL, 0 MAJOR, 1 MINOR\nEvidence: /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa/qa.json + screenshots in /home/hatch/workspace/proof-barbershop/repo/runs/run-2026-12-13-02-51-05-yo9v/site/qa\nNOT tested: screen reader, real-device rendering. (Reduced-motion is tested only for the Lenis gate.)",
+    "stderr": ""
+  },
+  "commercial": {
+    "ran": true,
+    "exitCode": 0,
+    "passed": 4,
+    "total": 4,
+    "fails": []
+  },
+  "traceability": {
+    "directionApplied": true,
+    "directionDeal": {
+      "palette": "ref-derived:pangkas-kalimas",
+      "typePairing": "ref-derived:pangkas-kalimas",
+      "hero": "full-bleed-photo",
+      "moment": "lightbox-gallery",
+      "attempts": 1
+    },
+    "designDecisions": 19,
+    "finishIntakeProvided": true,
+    "unslopSignoffPresent": true
+  },
+  "escalations": []
+}

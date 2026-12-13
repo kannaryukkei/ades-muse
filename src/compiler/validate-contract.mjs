@@ -43,7 +43,7 @@ import { isHex, sectionId } from './util.mjs';
 // without it still validate exactly as before. Fase 14 (QA_MAP §2f): the
 // scaffold value itself is declared freely now — the three names above are
 // the shapes the compiler knows, not a closed enum.
-export const OPTIONAL_TOP_LEVEL = ['resources', 'scaffold', 'form']; // 'form': C-20 form steps (compiler reads contract.form.steps); 'scaffold': C-01 (declared freely, not an enum gate)
+export const OPTIONAL_TOP_LEVEL = ['resources', 'scaffold', 'form', 'siteKind']; // 'form': C-20 form steps (compiler reads contract.form.steps); 'scaffold': C-01 (declared freely, not an enum gate); 'siteKind': kalibrasi gate per jenis situs (docs/qa/site-kind-calibration.md) — 'landing' | 'functional', tanpa deklarasi = landing
 
 export const SCAFFOLDS = ['monument', 'proof-first', 'narrative', 'editorial-ledger']; // informational only (Fase 14 §2f: scaffold is declared freely, not an enum gate)
 
@@ -95,6 +95,11 @@ export function validateContract(c, opts = {}) {
   const extra = keys.filter((k) => !REQUIRED_TOP_LEVEL.includes(k) && !OPTIONAL_TOP_LEVEL.includes(k));
   for (const k of extra) warn(`unknown top-level field (extension, not a failure): ${k}`, 'field baru, belum dikenali validator');
   check('schemaVersion is exactly 2.7', c.schemaVersion === 2.7, `schemaVersion=${c.schemaVersion}`);
+  // Kalibrasi per jenis situs (docs/qa/site-kind-calibration.md): siteKind
+  // yang dideklarasikan harus salah satu dari dua nilai — nilai lain bukan
+  // diam-diam jadi landing, melainkan gagal validasi (deklarasi yang salah
+  // tidak boleh lolos sebagai default).
+  check('siteKind, if present, is landing|functional', c.siteKind === undefined || c.siteKind === 'landing' || c.siteKind === 'functional', `siteKind=${c.siteKind}`);
   // Fase 14 (QA_MAP §2f): DELETE the scaffold closed enum — the scaffold
   // is declared freely (monument/proof-first/narrative/editorial/...).
 
@@ -261,6 +266,26 @@ export function validateContract(c, opts = {}) {
   if (!(Array.isArray(type.families) && type.families.length >= 1 && type.families.length <= 2)) warn('type.families has 1..2 entries', `${Array.isArray(type.families) ? type.families.length : 0} families declared`);
   check('type.scale.basePx > 0 and ratio > 1', type.scale?.basePx > 0 && type.scale?.ratio > 1, '');
   check('type.bodyMinPx >= 15 and labelMinPx >= 11', type.bodyMinPx >= 15 && type.labelMinPx >= 11, '');
+  // Self-host font (M14, kalibrasi 13 Des 2026): type.fonts yang
+  // dideklarasikan harus merujuk keluarga di type.families, file woff2
+  // lokal (bukan URL), dan file-nya harus ada di samping kontrak bila
+  // contractDir diberikan — font yang dideklarasikan tapi tidak ada
+  // file-nya adalah M14 yang menunggu terjadi.
+  if (Array.isArray(type.fonts)) {
+    type.fonts.forEach((f, i) => {
+      check(`type.fonts[${i}] family is declared in type.families`,
+        typeof f?.family === 'string' && (type.families ?? []).includes(f.family), `family=${f?.family}`);
+      check(`type.fonts[${i}] file is a local .woff2 path, not a URL`,
+        typeof f?.file === 'string' && /\.woff2$/i.test(f.file) && !/^https?:\/\//.test(f.file) && !f.file.startsWith('//'), `file=${f?.file}`);
+      if (opts.contractDir && typeof f?.file === 'string' && !/^https?:\/\//.test(f.file)) {
+        check(`type.fonts[${i}] file exists (${f.file})`, existsSync(join(opts.contractDir, f.file)), '');
+      }
+      check(`type.fonts[${i}] weightRange is [min, max] within 100..900`,
+        Array.isArray(f?.weightRange) && f.weightRange.length === 2
+        && f.weightRange.every((w) => typeof w === 'number' && w >= 100 && w <= 900)
+        && f.weightRange[0] <= f.weightRange[1], `weightRange=${JSON.stringify(f?.weightRange)}`);
+    });
+  }
   // Fase 14 (QA_MAP §2b): DELETE displayWeight ≥800 — elegant 700 display type is legitimate.
   // Fase 14 (QA_MAP §2b): DELETE the label gear (uppercase + tracking
   // ≥0.12em) — Arunika typography, not universal hierarchy.

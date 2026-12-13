@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Self-hosted font fixture</title>
+<meta name="description" content="Fixture for qa-site: a correctly self-hosted woff2 must load over file:// QA and produce no font MAJOR.">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin.woff2" crossorigin>
+<style>
+@font-face{font-family:"Manrope";src:url("assets/fonts/manrope-latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;color:#1a1a1a;background:#fff}
+header{position:fixed;top:0;left:0;right:0;height:56px;background:#222;color:#fff;padding:0 20px;display:flex;align-items:center}
+main{padding:76px 20px 40px}
+h1{font-size:40px;font-weight:800}
+p{max-width:60ch;font-size:16px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>Fixture</header>
+<main>
+<h1>Self-hosted font fixture</h1>
+<p>Manrope is declared with a real @font-face and a preload link, and the woff2 file exists next to the page.</p>
+<p>Rendered QA must load it and report no font console error or failed request.</p>
+</main>
+</body>
+</html>

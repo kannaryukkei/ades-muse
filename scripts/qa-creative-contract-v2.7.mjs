@@ -656,7 +656,7 @@ function validateV2_2(c) {
   // check. Absent = monument, the historic shape.
   const V23_TOP_LEVEL = ['proof', 'rhythm'];
   const V24_TOP_LEVEL = ['patterns', 'colorRoles'];
-  const V27_TOP_LEVEL = ['resources', 'scaffold'];
+  const V27_TOP_LEVEL = ['resources', 'scaffold', 'siteKind'];
   // Fase 14 (QA_MAP §2a): DELETE the "no unexpected top-level field" hard
   // gate — an unknown field is an extension, not a defect. Unknown fields
   // are now a warning ("field baru, belum dikenali validator").
@@ -1881,6 +1881,31 @@ function validateV2_7(c) {
   // Fase 14 (QA_MAP §2f): DELETE the scaffold closed enum (2149) — the
   // scaffold is declared freely; the compiler must support an open
   // registry of shapes (compiler spec §6, other worker).
+
+  // --- siteKind + type.fonts (kalibrasi per jenis situs, 13 Des 2026) ---
+  // siteKind: 'landing' | 'functional'; tanpa deklarasi = landing (gate
+  // lama) — jadi nilai lain adalah kesalahan deklarasi, bukan default.
+  // type.fonts: self-hosted woff2 (M14) — family harus di type.families,
+  // file path lokal .woff2, weightRange [min, max] dalam 100..900.
+  // Keberadaan file di disk dicek validator struktural (validate-contract),
+  // yang punya contractDir — di sini bentuknya saja.
+  check('v2.7 siteKind, if present, is landing|functional',
+    c.siteKind === undefined || c.siteKind === 'landing' || c.siteKind === 'functional',
+    `siteKind=${c.siteKind ?? 'tidak dideklarasikan (= landing)'}`);
+  if (Array.isArray(c.type?.fonts)) {
+    const fams = Array.isArray(c.type?.families) ? c.type.families : [];
+    check('v2.7 type.fonts families are declared in type.families',
+      c.type.fonts.every((f) => typeof f?.family === 'string' && fams.includes(f.family)),
+      c.type.fonts.map((f) => f?.family).join(', '));
+    check('v2.7 type.fonts files are local .woff2 paths',
+      c.type.fonts.every((f) => typeof f?.file === 'string' && /\.woff2$/i.test(f.file) && !/^https?:\/\//.test(f.file) && !f.file.startsWith('//')),
+      c.type.fonts.map((f) => f?.file).join(', '));
+    check('v2.7 type.fonts weightRanges are [min, max] within 100..900',
+      c.type.fonts.every((f) => Array.isArray(f?.weightRange) && f.weightRange.length === 2
+        && f.weightRange.every((w) => typeof w === 'number' && w >= 100 && w <= 900)
+        && f.weightRange[0] <= f.weightRange[1]),
+      c.type.fonts.map((f) => JSON.stringify(f?.weightRange)).join(', '));
+  }
 }
 
 // Version dispatch: ONE branch runs, then the process exits after the

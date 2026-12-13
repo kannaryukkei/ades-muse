@@ -47,6 +47,15 @@ export const CONTEXT_SYNONYMS = {
   'pembuatan situs': ['website-builder', 'web-builder'],
   'toko online': ['e-commerce', 'ecommerce-platform'],
   'jasa keuangan': ['fintech', 'financial-services'],
+  // Layanan lokal walk-in (barbershop/salon): pola layanannya sama dengan
+  // coffee-retail (walk-in, daftar menu/harga, pelanggan berulang, material
+  // hangat — starbucks), hospitality (booking + kepercayaan + foto-memimpin
+  // — airbnb), dan retail (kejelasan harga/produk premium — apple).
+  // Dicatat eksplisit di sini (bukan penilaian agen saat run): barbershop
+  // tidak punya konteks sendiri di indeks (tidak ada grooming/salon),
+  // jadi dipetakan ke konteks layanan-lokal terdekat yang terukur.
+  'barbershop': ['coffee-retail', 'hospitality', 'retail'],
+  'salon': ['coffee-retail', 'hospitality', 'retail'],
 };
 
 /**
@@ -85,8 +94,14 @@ export function selectReferences({ kind, kindText = '', index, limit = 3 }) {
     // sementara kind adalah keranjang kasar (31 brand berbagi kind
     // "service"). Tanpa ini, framer/webflow (website-builder) selalu kalah
     // dari brand service apa pun yang urut abjad lebih dulu.
+    // Pencocokan memakai WORD BOUNDARY (bukan substring): konteks "ai"
+    // tidak boleh cocok di dalam kata "retail" (temuan proof experiment
+    // 13 Des 2026: anthropic lolos seleksi barbershop hanya karena "ai"
+    // adalah substring "retail"). Aturan yang sama sudah dipakai mapKind
+    // di direction.mjs; di sini disamakan.
     const ctx = (info.businessContext ?? []).map((c) => String(c).toLowerCase());
-    const hits = ctx.filter((c) => c && text.includes(c));
+    const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const hits = ctx.filter((c) => c && new RegExp(`\\b${escapeRe(c)}\\b`).test(text));
     if (hits.length > 0) {
       score += 4 * hits.length;
       reasons.push(`konteks bisnis cocok: ${hits.join(', ')}`);

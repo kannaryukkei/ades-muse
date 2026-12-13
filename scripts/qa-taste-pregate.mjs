@@ -55,6 +55,7 @@ import {
   scanInventedProof, validateWaiver, loadWaivers, TASTE_WAIVER_MAX,
   check, countByStatus, writeReport,
 } from './qa-review-shared.mjs';
+import { SECTION_MAX_PX, SECTION_WARN_PX, FORM_SECTION_MAX_PX } from '../src/compiler/site-kind.mjs';
 
 export const TASTE_MAX_ROUNDS = 3;
 
@@ -379,7 +380,7 @@ export async function auditRenderedTaste(page) {
         .join(' ');
       const sections = [...document.querySelectorAll('section')].map((s) => {
         const r = s.getBoundingClientRect();
-        return { height: r.height, top: r.top };
+        return { height: r.height, top: r.top, hasForm: !!s.querySelector('form') };
       });
       const primaryCta = document.querySelector('.hero .cta, .hero a[href*="wa.me"]');
       const ctaHref = primaryCta ? primaryCta.getAttribute('href') : null;
@@ -459,15 +460,20 @@ export async function auditRenderedTaste(page) {
       ? check(`T01-${label}`, `hero-screen: hero ends at the fold (${label})`, 'pass', `hero berakhir ${Math.round(m.heroBottom)}px vs fold ${m.viewportHeight}px`)
       : check(`T01-${label}`, `hero-screen: hero ends at the fold (${label})`, 'fail', `hero berakhir ${Math.round(m.heroBottom)}px, fold ${m.viewportHeight}px (selisih ${Math.round(diff)}px, toleransi ±1px)`));
   }
+  // T02 — kalibrasi per jenis situs (docs/qa/site-kind-calibration.md):
+  // section biasa maks 1320px (band warn 708–1320px); section yang memuat
+  // <form> boleh sampai 1800px (2 viewport) karena satu <form> adalah satu
+  // unit interaksi yang tidak bisa dipecah jadi dua section. Form >1800px
+  // tetap FAIL.
   const tall = data.at1440.sections
-    .map((s, i) => ({ i, h: s.height }))
-    .filter((s) => s.h > 1320);
-  const mid = data.at1440.sections.filter((s) => s.height > 708 && s.height <= 1320).length;
+    .map((s, i) => ({ i, h: s.height, cap: s.hasForm ? FORM_SECTION_MAX_PX : SECTION_MAX_PX }))
+    .filter((s) => s.h > s.cap);
+  const mid = data.at1440.sections.filter((s) => !s.hasForm && s.height > SECTION_WARN_PX && s.height <= SECTION_MAX_PX).length;
   checks.push(tall.length
-    ? check('T02', 'section-height: no section taller than 1320px', 'fail',
-      `${tall.length} section >1320px di 1440 (section ke-${tall.map((s) => s.i + 1).join(', ')}) — pecah jadi dua section`)
-    : check('T02', 'section-height: no section taller than 1320px', mid ? 'warn' : 'pass',
-      mid ? `${mid} section di 708–1320px ("no height fits": potong ke 708 atau pecah jadi dua)` : 'semua section <=708px atau <=1320px dengan tinggi satu layar'));
+    ? check('T02', `section-height: no section taller than ${SECTION_MAX_PX}px (form: ${FORM_SECTION_MAX_PX}px)`, 'fail',
+      `${tall.length} section >batas di 1440 (section ke-${tall.map((s) => s.i + 1).join(', ')}, batas ${tall.map((s) => s.cap).join('/')}px) — pecah jadi dua section`)
+    : check('T02', `section-height: no section taller than ${SECTION_MAX_PX}px (form: ${FORM_SECTION_MAX_PX}px)`, mid ? 'warn' : 'pass',
+      mid ? `${mid} section di 708–1320px ("no height fits": potong ke 708 atau pecah jadi dua)` : 'semua section <=708px atau <=1320px dengan tinggi satu layar (section form <=1800px)'));
   for (const [label, m] of [['1440', data.at1440], ['390', data.at390]]) {
     const hasFact = HARD_FACT_RE.test(m.firstViewportText);
     checks.push(hasFact
@@ -561,7 +567,9 @@ if (isMain) {
   let renderedChecks = [];
   try {
     const { chromium } = await import('playwright');
-    const browser = await chromium.launch();
+    // --allow-file-access-from-files: render over file:// like same-origin
+    // deployment, so a self-hosted font actually loads (see qa-site.mjs).
+    const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
     try {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       await page.goto(pathToFileURL(resolve(siteDir, 'index.html')).href, { waitUntil: 'load', timeout: 30000 });

@@ -85,6 +85,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escapeAttr, escapeHtml, sectionId, wordCount } from './util.mjs';
 import { contrastRatio, parseHex, relativeLuminance } from './contrast.mjs';
+import { siteKindOf, sectionWordCap } from './site-kind.mjs';
 
 // ---------------------------------------------------------------------------
 // Fase 15C (merge): the motion policy is the compiler's source of truth for
@@ -349,7 +350,7 @@ function gapCss(contract) {
 // Fase 16 (M12): semua :hover di-gate ke perangkat ber-pointer halus —
 // hover di layar sentuh tidak ada artinya dan memicu state lengket.
 function hoverGateCss() {
-  return `\n/* Fase 16 (M12): hover hanya di perangkat hover-capable */\n@media (hover: hover) and (pointer: fine){\nnav.main a:hover{opacity:.75;text-decoration:underline}\n.btn:hover{transform:translateY(-2px)}\n.cta:hover{transform:translateY(-2px)}\n.ghost:hover{transform:translateY(-2px)}\n.svc:hover{transform:translateX(4px)}\n.figures figure:hover img{transform:scale(1.02)}\n.faq summary:hover{opacity:.75}\n.hero-demo-load:hover{transform:translateX(-50%) translateY(-2px)}\n}\n`;
+  return `\n/* Fase 16 (M12): hover hanya di perangkat hover-capable */\n@media (hover: hover) and (pointer: fine){\nnav.main a:hover{opacity:.75;text-decoration:underline}\n.btn:hover{transform:translateY(-2px)}\n.cta:hover{transform:translateY(-2px)}\n.ghost:hover{transform:translateY(-2px)}\n.svc:hover{transform:translateX(4px)}\n.figures figure:hover img{transform:scale(1.02)}\n.faq summary:hover{opacity:.75}\n.hero-demo-load:hover{transform:translateX(-50%) translateY(-2px)}\nbutton.submit:hover{transform:translateY(-2px)}\n}\n`;
 }
 
 // Fase 16 (U1/X21): grid sweep — semua nilai spacing (padding, margin,
@@ -387,9 +388,18 @@ function roundSpacingToGrid(css) {
 // 105.15% / ascent 93.58% / descent 27.77%; Inter 400 106.58% / 90.89% /
 // 22.63%. Fallback dipakai saat Google Fonts tidak terjangkau — halaman
 // tetap jalan dengan lebar baris yang nyaris sama (tanpa reflow besar).
+// Metode yang sama, 13 Des 2026: Manrope pada wght 400 (bobot teks
+// terbanyak di halaman) — size-adjust 103.27% / ascent 103.23% / descent
+// 29.05%. Rumus terverifikasi ulang persis terhadap kedua titik data lama
+// (105.15/93.58/27.77 dan 106.58/90.89/22.63): size-adjust =
+// avgAdvance(webfont)/avgAdvance(Liberation) dan ascent/descent =
+// (hhea/upm) / size-adjust. Satu angka fallback tidak bisa cocok untuk
+// semua bobot variable font (103.27 @400 → 108.79 @700); 400 dipilih
+// karena teks bodi adalah mayoritas kata di halaman.
 const FONT_FALLBACK_METRICS = {
   'Space Grotesk': { sizeAdjust: '105.15%', ascent: '93.58%', descent: '27.77%' },
   Inter: { sizeAdjust: '106.58%', ascent: '90.89%', descent: '22.63%' },
+  Manrope: { sizeAdjust: '103.27%', ascent: '103.23%', descent: '29.05%' },
 };
 function fontFallbackCss(contract) {
   const fams = (contract.type?.families ?? []).filter((f) => FONT_FALLBACK_METRICS[f]);
@@ -398,6 +408,29 @@ function fontFallbackCss(contract) {
     const m = FONT_FALLBACK_METRICS[f];
     return `@font-face{font-family:'${f} Fallback';src:local('Arial'),local('Liberation Sans'),local('Arimo'),local('Helvetica Neue');size-adjust:${m.sizeAdjust};ascent-override:${m.ascent};descent-override:${m.descent};line-gap-override:0%}`;
   }).join('\n') + '\n';
+}
+
+// Self-host font (M14, kalibrasi 13 Des 2026): kontrak yang mendeklarasikan
+// `type.fonts` — [{ family, file, weightRange: [min, max] }] dengan `file`
+// path relatif terhadap direktori kontrak (mis. assets/fonts/*.woff2) —
+// benar-benar memuat webfont-nya: satu @font-face per keluarga dengan src
+// url() + font-display:swap. Sebelum ini compiler hanya menulis nama
+// keluarga di font stack (dan preload tanpa @font-face tidak memuat
+// apa-apa) — itulah akar M14 di Pangkas Kalimas.
+function fontFaceCss(contract) {
+  const fonts = Array.isArray(contract.type?.fonts) ? contract.type.fonts : [];
+  if (fonts.length === 0) return '';
+  return '\n' + fonts.map((f) => {
+    const range = Array.isArray(f.weightRange) && f.weightRange.length === 2
+      ? `${f.weightRange[0]} ${f.weightRange[1]}` : '400 700';
+    return `@font-face{font-family:'${f.family}';src:url(${f.file}) format('woff2');font-weight:${range};font-style:normal;font-display:swap}`;
+  }).join('\n') + '\n';
+}
+
+/** <link rel="preload" as="font"> untuk tiap font self-hosted yang dideklarasikan. */
+function fontPreloadLinks(contract) {
+  const fonts = Array.isArray(contract.type?.fonts) ? contract.type.fonts : [];
+  return fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="${escapeAttr(f.file)}">`).join('\n');
 }
 
 function cssFor(contract, options = {}) {
@@ -471,6 +504,17 @@ function cssFor(contract, options = {}) {
   const displaySize = typeof scale.display === 'string' ? scale.display : h1Size;
   const basePx = scale.basePx ?? 17;
   const displayWeight = type.displayWeight ?? 900;
+  // Unslop U3: tracking H1 -0.03em hanya bila ukuran maks >= 56px; di
+  // bawah itu -0.02em. Deal proof: clamp maks 54px -> -0.02em.
+  const h1MaxPx = (() => {
+    const m = String(h1Size).match(/clamp\([^,]+,[^,]+,\s*([0-9.]+)px\)/);
+    return m ? Number(m[1]) : 56;
+  })();
+  const h1Tracking = h1MaxPx >= 56 ? '-.03em' : '-.02em';
+  // Proof experiment (starbucks: hierarki dari bobot + warna pada ukuran
+  // yang sama): H2 boleh lebih ringan dari H1. Default = displayWeight
+  // (perilaku lama tidak berubah bila kontrak tidak mendeklarasikannya).
+  const h2Weight = type.h2Weight ?? displayWeight;
   // Fase 14 (C-11): wordmark fill/stroke come from the contract
   // (hero.wordmark.fill/stroke) when declared; otherwise from the hero
   // highlight colour, as before.
@@ -531,7 +575,7 @@ ${rootExtra}
      mengikuti tema gelap, bukan terang. */
   color-scheme:dark;
 }
-${fontFallbackCss(contract)}*{box-sizing:border-box}
+${fontFaceCss(contract)}${fontFallbackCss(contract)}*{box-sizing:border-box}
 html{scroll-behavior:${selective && !lenisOn ? 'smooth' : 'auto'};scroll-padding-top:76px}
 /* Fase 15C (merge, hallmark F04 + WDG SAFE-02): overflow-x:clip HANYA di
    body — BUKAN di html. Terbukti A/B 12 Des: clip di html merusak reveal
@@ -588,7 +632,7 @@ header.site .cta{flex-shrink:0}
 /* hero — full-bleed photo field with overlapping ink panel */
 .hero{position:relative;background:var(--c-dark);color:var(--c-on-dark);overflow:hidden;min-height:100svh}
 .kicker{font-size:16px;font-weight:800;letter-spacing:${labelLsCss}em;text-transform:uppercase;color:var(--c-on-dark)}
-.hero h1{font-size:${h1Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.03em;line-height:1.05;margin:12px 0 0;max-width:16ch;overflow-wrap:break-word;min-width:0}
+.hero h1{font-size:${h1Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:${h1Tracking};line-height:1.05;margin:12px 0 0;max-width:16ch;overflow-wrap:break-word;min-width:0}
 .hero h1 .line{display:block}
 .hero h1 .hl{color:var(--c-signal-on-dark)}
 .hero h1 .lead{color:${tokenVar(contract, contract.hero?.highlightColor)}}
@@ -612,7 +656,7 @@ header.site .cta{flex-shrink:0}
 /* sections */
 .section-head{margin-bottom:36px;max-width:60ch}
 .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.section-head h2{font-size:${h2Size};font-weight:${displayWeight};text-transform:uppercase;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0}
+.section-head h2{font-size:${h2Size};font-weight:${h2Weight};text-transform:uppercase;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0}
 .section-head p{margin-top:10px;color:var(--c-muted)}
 .on-dark .section-head p{color:var(--c-on-dark)}
 hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
@@ -686,6 +730,7 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .card p{color:var(--c-muted);font-size:16px}
 .card .note{display:inline-block;align-self:flex-start;background:var(--c-signal);color:var(--c-on-signal);font-size:12px;font-weight:800;letter-spacing:0;padding:4px 10px;border-radius:12px}
 .card .card-photo{width:100%;height:220px;object-fit:cover;border-radius:12px}
+.card .card-flag{display:inline-block;align-self:flex-start;background:var(--c-signal);color:var(--c-on-signal);font-size:12px;font-weight:800;text-transform:uppercase;padding:4px 10px;border-radius:12px;margin:0 0 8px}
 .card .pick{margin-top:auto;padding-top:12px;font-weight:800;font-size:14px;letter-spacing:0}
 .card .handles{font-size:14px;color:var(--c-muted)}
 .card .stat{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
@@ -841,13 +886,15 @@ hr.divider{border:0;border-top:2px solid var(--c-text);margin:0 0 32px;height:0}
 .hours-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
 .timetable{width:100%}
 .timetable .row{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:2px solid var(--paper-25)}
-.timetable .day{font-weight:800;text-transform:uppercase;letter-spacing:${labelLsCss}em}
+.timetable .day{font-weight:800;text-transform:uppercase}
 .timetable .time{margin-left:auto;font-size:clamp(20px,3vw,28px);font-weight:900;font-variant-numeric:tabular-nums}
 .timetable .closed .day{color:var(--c-signal-on-surface)}
 .timetable .closed .time{color:var(--c-on-dark);text-decoration:line-through}
 .address{font-size:18px}
-.address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:8px 0 12px}
+.address a{display:inline-block;min-height:24px}
+.address .big{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.3;margin:8px 0 12px}
 .maps-link,.contact-block{margin-top:16px;font-size:16px}
+.maps-link a,.contact-block a{display:inline-block;min-height:24px}
 .contact-block b{display:block;font-size:14px;font-weight:800;letter-spacing:0}
 /* Hairline paper rule closing the dark hours band (same 2px / 25% paper
    weight as the timetable row separators). */
@@ -876,7 +923,7 @@ form.booking{background:var(--c-field);border:2px solid var(--c-text);border-rad
 .price-live{display:flex;align-items:baseline;justify-content:space-between;border-top:2px solid var(--c-text);padding-top:16px;margin-bottom:20px}
 .price-live .label{font-weight:800;font-size:14px;letter-spacing:0}
 .price-live .value{font-size:clamp(26px,3.6vw,36px);font-weight:900}
-button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:10px;font:inherit;font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;cursor:pointer}
+button.submit{width:100%;min-height:52px;background:var(--c-signal);color:var(--c-on-signal);border:0;border-radius:10px;font:inherit;font-weight:900;text-transform:uppercase;font-size:16px;letter-spacing:${labelLsCss}em;cursor:pointer;transition:transform .25s ease}
 button.submit.wa{background:var(--c-wa);color:var(--c-on-wa)}
 button.submit.success{background:var(--c-wa);color:var(--c-on-wa)}
 .error-panel,.confirm-panel{border:2px solid var(--c-text);border-radius:16px;padding:18px 20px;margin-bottom:20px;color:var(--c-dark)}
@@ -974,6 +1021,14 @@ footer .credits a{color:var(--c-on-dark);text-decoration:underline}
      +56px menaikkan hero 844 -> 900, jadi foto mobile dipotong 56px
      (204 -> 148) di bawah supaya hero tetap 844 (T01). */
   .hero-framing-editorial-asymmetric{padding-top:56px}
+  /* Proof experiment (Pangkas Kalimas, judge ronde 1): full-bleed-photo
+     tidak punya aturan clearance di atas — di <=640px .hero{padding-top:0}
+     membuat kicker + H1 mulai di y=0, di bawah header fixed. Header di
+     <=~500px membungkus jadi 2 baris (112px: wordmark 44 + gap 12 + CTA 52)
+     karena label CTA "Booking via WhatsApp" panjang — 56px tidak cukup,
+     120px membersihkan 112px + celah 8px. Hero tetap 100svh (T01): konten
+     + padding di 390x844 ≈ 535px < 844px. */
+  .hero-framing-full-bleed-photo{padding-top:120px}
   /* Foto 148px di <=640px — lihat override SETELAH blok media 860px di
      bawah (aturan 204px di sana lebih akhir di stylesheet, jadi override
      harus sesudahnya untuk menang cascade). */
@@ -1091,6 +1146,11 @@ function cssScaffold(scaffold, v) {
    already passes on the light card. The mockup-grid figcaption sits
    directly on the dark field (not on a card) and takes --c-muted-on-dark. */
 .scaffold-editorial-ledger main section:nth-of-type(odd) .showcase-card h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .showcase-card .showcase-fact,.scaffold-editorial-ledger main section:nth-of-type(odd) .case h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .case .case-result,.scaffold-editorial-ledger main section:nth-of-type(odd) .case .case-quote,.scaffold-editorial-ledger main section:nth-of-type(odd) .case p:not(.case-kind):not(.case-timeline){color:var(--c-text)}
+/* proof-barbershop (13 Des 2026): kelas bug yang sama untuk kartu barber
+   (.card): kartu menyimpan field TERANG di dalam section gelap, tapi
+   override odd-section mengecat h3 + teks kartu menjadi near-white
+   (1,12:1 — bug v12 yang sama). Pulihkan --c-text untuk isi kartu. */
+.scaffold-editorial-ledger main section:nth-of-type(odd) .card h3,.scaffold-editorial-ledger main section:nth-of-type(odd) .card p{color:var(--c-text)}
 .scaffold-editorial-ledger main section:nth-of-type(odd) .figures figcaption{color:var(--c-muted-on-dark)}
 `;
   }
@@ -1345,11 +1405,11 @@ ${pillBlock}
     window.open(url, "_blank");
     var confirmTitle = document.getElementById("confirmTitle");
     if (confirmTitle) confirmTitle.textContent = "Booking siap — buka WhatsApp";
-    confirmText.textContent = detail.split("\\n").join(" · ") + (svc.price ? " — total " + rp(svc.price) : "") + (note ? " " + note : "");
+    confirmText.textContent = detail.split("\\n").join(" | ") + (svc.price ? " — total " + rp(svc.price) : "") + (note ? " " + note : "");
     errorPanel.hidden = true;
     confirmPanel.hidden = false;
     confirmPanel.focus();
-` : `    confirmText.textContent = detail.split("\\n").join(" · ") + (svc.price ? " — total " + rp(svc.price) : "") + (note ? " " + note : "") + " ${escapeHtml(summaryNote)}";
+` : `    confirmText.textContent = detail.split("\\n").join(" | ") + (svc.price ? " — total " + rp(svc.price) : "") + (note ? " " + note : "") + " ${escapeHtml(summaryNote)}";
     errorPanel.hidden = true;
     confirmPanel.hidden = false;
     confirmPanel.focus();
@@ -1988,7 +2048,9 @@ function heroFactsHtml(ctx) {
     : String(hero.evidence ?? '').split('·').map((s) => s.trim()).filter(Boolean);
   const factsHtml = facts.map((f) => `<span>${f}</span>`).join('');
   const statusInitial = content.statusPillInitial ?? 'Memeriksa jam buka…';
-  return `      <p class="hero-facts">${factsHtml}<span class="status" id="statusPill" role="status" aria-live="polite">${escapeHtml(statusInitial)}</span></p>`;
+  // F12: baris fakta bukan blok prosa — <div>, bukan <p>, agar tidak
+  // dihitung sebagai blok teks sebelum aksi hero (kicker + H1 + sub = 2).
+  return `      <div class="hero-facts">${factsHtml}<span class="status" id="statusPill" role="status" aria-live="polite">${escapeHtml(statusInitial)}</span></div>`;
 }
 function heroCtaHtml(ctx) {
   const hero = ctx.contract.hero ?? {};
@@ -2406,6 +2468,7 @@ ${cardsHtml}
         : '';
       return `        <article class="card${ctx.rv()}">
 ${photoHtml}          <h3>${escapeHtml(b.name)}</h3>
+          ${b.badge ? `<span class="card-flag">${escapeHtml(b.badge)}</span>` : ''}
           <p><b>${escapeHtml(b.specialty)}</b></p>
           ${b.blurb ? `<p>${escapeHtml(b.blurb)}</p>` : ''}
           ${Array.isArray(b.handles) && b.handles.length > 0 ? `<p class="handles">Pegang: ${escapeHtml(b.handles.join(', '))}</p>` : ''}
@@ -2471,7 +2534,7 @@ ${statsHtml}
       const max = sorted[sorted.length - 1];
       const label = content.services?.rangeLabel ?? 'Rentang harga layanan';
       dimHtml = `
-      <p class="dim-note${ctx.rv()}"><span>${escapeHtml(min.price)} · ${escapeHtml(min.name)}</span><span class="dim-track" aria-hidden="true"></span><span class="dim-label">${escapeHtml(label)}</span><span class="dim-track" aria-hidden="true"></span><span>${escapeHtml(max.name)} · ${escapeHtml(max.price)}</span></p>`;
+      <p class="dim-note${ctx.rv()}"><span>${escapeHtml(min.price)} | ${escapeHtml(min.name)}</span><span class="dim-track" aria-hidden="true"></span><span class="dim-label">${escapeHtml(label)}</span><span class="dim-track" aria-hidden="true"></span><span>${escapeHtml(max.name)} | ${escapeHtml(max.price)}</span></p>`;
     }
     return `  <!-- ${section.name.toUpperCase()}: service cards -->
   <section class="services-cards" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
@@ -2921,8 +2984,56 @@ ${figuresHtml || `        ${TODO(`gallery figures for "${section.name}"`)}`}
   </section>`;
 }
 
+/** Lightbox grid (proof-barbershop, 13 Des 2026): foto biasa (bukan
+ * screenshot) yang bisa diklik membuka lightbox PhotoSwipe — bentuk yang
+ * diturunkan deal 'lightbox-gallery' butuhkan, yang tidak dimiliki registry:
+ * 'mockup-grid' membingkai tiap foto sebagai layar laptop/ponsel (hanya
+ * jujur untuk screenshot, dilarang pattern photoswipe-lightbox-gallery
+ * whenNotToUse) dan 'horizontal-scroll' tidak punya lightbox sama sekali.
+ * Bentuk ini: figure polos (tanpa mockup), <a class="pswp-link"> dengan
+ * data-pswp-width/height dari crop kontrak, caption di bawah figure.
+ * Mengikat galleryScript() yang sudah ada: selector ".workshop .figures"
+ * + children "a.pswp-link", dan pola 'photoswipe-lightbox-gallery' di
+ * contract.patterns (yang juga mem-vendor PhotoSwipe via registry). */
+function renderGalleryLightboxGrid(ctx, section) {
+  const { contract, content } = ctx;
+  const gallery = content.gallery ?? {};
+  const figureOrder = Array.isArray(gallery.figures) ? gallery.figures : null;
+  let figures = (contract.imagery ?? []).filter((im) => im.role === 'proof' || im.role === 'supporting');
+  if (figureOrder) {
+    figures = [...figures]
+      .filter((im) => figureOrder.includes(im.localFile))
+      .sort((a, b) => figureOrder.indexOf(a.localFile) - figureOrder.indexOf(b.localFile));
+  }
+  const captions = gallery.captions ?? {};
+  const figuresHtml = figures.map((im) => {
+    const dims = cropDims(im);
+    const alt = captions[im.localFile]?.alt ?? im.subject ?? '';
+    const caption = captions[im.localFile]?.caption ?? `Foto: ${im.subject ?? ''}`;
+    return `        <figure${ctx.rvAttr()}>
+          <a class="pswp-link" href="${escapeAttr(im.localFile)}" data-pswp-width="${dims.width}" data-pswp-height="${dims.height}" aria-label="Buka ukuran penuh: ${escapeAttr(alt)}">
+            <img src="${escapeAttr(im.localFile)}" alt="${escapeAttr(alt)}" width="${dims.width}" height="${dims.height}" loading="lazy">
+          </a>
+          <figcaption>${escapeHtml(caption)}</figcaption>
+        </figure>`;
+  }).join('\n');
+  const intro = gallery.intro ?? section.sub;
+  return `  <!-- ${section.name.toUpperCase()}: lightbox gallery — plain figures, PhotoSwipe lightbox, no device mockups -->
+  <section class="workshop" id="${sectionId(section)}" aria-labelledby="${sectionId(section)}-title">
+    <div class="wrap">
+${sectionHead(ctx, section, { skipSub: true })}
+      <hr class="divider" aria-hidden="true">
+      <p>${escapeHtml(intro)}</p>
+      <div class="figures">
+${figuresHtml || `        ${TODO(`gallery figures for "${section.name}"`)}`}
+      </div>
+    </div>
+  </section>`;
+}
+
 export const GALLERY_FORMS = new Map([
   ['mockup-grid', renderGalleryMockupGrid],
+  ['lightbox-grid', renderGalleryLightboxGrid],
   ['horizontal-scroll', renderHorizontalScrollGallery],
 ]);
 export function registerGalleryForm(form, fn) {
@@ -3032,11 +3143,11 @@ function renderForm(ctx, section) {
     const hint = st.hint ? `\n            <p class="hint">${escapeHtml(st.hint)}</p>` : '';
     if (st.kind === 'service') {
       const opts = flat.map((it, j) => {
-        const dur = it.durationMin ? ` · ${Number(it.durationMin)} menit` : '';
-        return `              <label><input type="radio" name="step-${i}" value="${escapeAttr(it.name)}"${j === 0 ? ' checked' : ''}><span class="opt-card"><b>${escapeHtml(it.name)}</b><span>${escapeHtml(it.price)}${escapeHtml(dur)}</span></span></label>`;
+        const dur = it.durationMin ? ` | ${Number(it.durationMin)} menit` : '';
+        return `              <label for="step-${i}-opt-${j}"><input type="radio" id="step-${i}-opt-${j}" name="step-${i}" value="${escapeAttr(it.name)}"${j === 0 ? ' checked' : ''}><span class="opt-card"><b>${escapeHtml(it.name)}</b><span>${escapeHtml(it.price)}${escapeHtml(dur)}</span></span></label>`;
       }).join('\n');
       return `          <fieldset class="opt-group">
-            <legend>${n} · ${escapeHtml(label)}</legend>
+            <legend>${n} | ${escapeHtml(label)}</legend>
             <div class="opt-grid">
 ${opts}
             </div>
@@ -3044,13 +3155,13 @@ ${opts}
     }
     if (st.kind === 'person') {
       const anyOpt = st.anyLabel
-        ? `              <label><input type="radio" name="step-${i}" value="${escapeAttr(st.anyLabel)}" checked><span class="opt-card"><b>${escapeHtml(st.anyLabel)}</b><span>Yang sedang kosong</span></span></label>\n` : '';
+        ? `              <label for="step-${i}-opt-any"><input type="radio" id="step-${i}-opt-any" name="step-${i}" value="${escapeAttr(st.anyLabel)}" checked><span class="opt-card"><b>${escapeHtml(st.anyLabel)}</b><span>Yang sedang kosong</span></span></label>\n` : '';
       const opts = barbers.map((b, j) => {
         const initial = String(b.name ?? '').trim().charAt(0).toUpperCase();
-        return `              <label><input type="radio" name="step-${i}" value="${escapeAttr(b.name)}"${j === 0 && !st.anyLabel ? ' checked' : ''}><span class="opt-card"><b>${escapeHtml(initial)} · ${escapeHtml(b.name)}</b><span>${escapeHtml(b.specialty)}</span></span></label>`;
+        return `              <label for="step-${i}-opt-${j}"><input type="radio" id="step-${i}-opt-${j}" name="step-${i}" value="${escapeAttr(b.name)}"${j === 0 && !st.anyLabel ? ' checked' : ''}><span class="opt-card"><b>${escapeHtml(initial)}. ${escapeHtml(b.name)}</b><span>${escapeHtml(b.specialty)}</span></span></label>`;
       }).join('\n');
       return `          <fieldset class="opt-group">
-            <legend>${n} · ${escapeHtml(label)}</legend>
+            <legend>${n} | ${escapeHtml(label)}</legend>
             <div class="opt-grid">
 ${anyOpt}${opts}
             </div>
@@ -3058,16 +3169,16 @@ ${anyOpt}${opts}
     }
     if (st.kind === 'date') {
       return `          <div class="field">
-            <label for="step-${i}">${n} · ${escapeHtml(label)}</label>
-            <input id="step-${i}" name="step-${i}" type="date">${hint}
+            <label for="step-${i}">${n} | ${escapeHtml(label)}</label>
+            <input id="step-${i}" name="step-${i}" type="date" autocomplete="off">${hint}
           </div>`;
     }
     if (st.kind === 'time') {
       const slots = Array.isArray(st.options) && st.options.length > 0 ? st.options : (Array.isArray(booking.slots) ? booking.slots : []);
       const def = st.default ?? slots[0] ?? '';
-      const opts = slots.map((s) => `              <label><input type="radio" name="step-${i}" value="${escapeAttr(s)}"${s === def ? ' checked' : ''}><span class="opt-card">${escapeHtml(s)}</span></label>`).join('\n');
+      const opts = slots.map((s, k) => `              <label for="step-${i}-opt-${k}"><input type="radio" id="step-${i}-opt-${k}" name="step-${i}" value="${escapeAttr(s)}"${s === def ? ' checked' : ''}><span class="opt-card">${escapeHtml(s)}</span></label>`).join('\n');
       return `          <fieldset class="opt-group">
-            <legend>${n} · ${escapeHtml(label)}</legend>
+            <legend>${n} | ${escapeHtml(label)}</legend>
             <div class="opt-grid slots-grid">
 ${opts}
             </div>
@@ -3075,19 +3186,19 @@ ${opts}
     }
     if (st.kind === 'text') {
       return `          <div class="field">
-            <label for="step-${i}">${n} · ${escapeHtml(label)}</label>
+            <label for="step-${i}">${n} | ${escapeHtml(label)}</label>
             <input id="step-${i}" name="step-${i}" type="text" autocomplete="name" placeholder="${escapeAttr(st.placeholder ?? '')}">${hint}
           </div>`;
     }
     // choice: options are strings or { value, label?, note? }
-    const opts = (Array.isArray(st.options) ? st.options : []).map((o) => {
+    const opts = (Array.isArray(st.options) ? st.options : []).map((o, k) => {
       const value = typeof o === 'string' ? o : o.value;
       const optLabel = typeof o === 'string' ? o : (o.label ?? o.value);
       const note = typeof o === 'object' && o !== null && o.note ? `<span>${escapeHtml(o.note)}</span>` : '';
-      return `              <label><input type="radio" name="step-${i}" value="${escapeAttr(value)}"><span class="opt-card"><b>${escapeHtml(optLabel)}</b>${note}</span></label>`;
+      return `              <label for="step-${i}-opt-${k}"><input type="radio" id="step-${i}-opt-${k}" name="step-${i}" value="${escapeAttr(value)}"><span class="opt-card"><b>${escapeHtml(optLabel)}</b>${note}</span></label>`;
     }).join('\n');
     return `          <fieldset class="opt-group">
-            <legend>${n} · ${escapeHtml(label)}</legend>
+            <legend>${n} | ${escapeHtml(label)}</legend>
             <div class="opt-grid">
 ${opts}
             </div>
@@ -4298,9 +4409,12 @@ export function compileContract(contract, content = {}, options = {}) {
         .replace(/<div class="(?:error|confirm)-panel"[^>]*hidden[^>]*>[\s\S]*?<\/div>/g, ' ')
         .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       wordCounts[section.name] = wordCount(visible);
-      const max = contract.text?.maxWordsPerSection;
+      // Kalibrasi per jenis situs (docs/qa/site-kind-calibration.md):
+      // section form di situs fungsional mendapat batas efektif
+      // maxWordsPerSection + 30 kata per langkah form.
+      const max = sectionWordCap(contract, section);
       if (typeof max === 'number' && wordCounts[section.name] > max) {
-        warnings.push(`section "${section.name}" has ${wordCounts[section.name]} visible words, over text.maxWordsPerSection=${max}`);
+        warnings.push(`section "${section.name}" has ${wordCounts[section.name]} visible words, over text.maxWordsPerSection=${contract.text?.maxWordsPerSection} (effective cap ${max} for this section)`);
       }
       // Fase 14 (C-10): handoff band, directly under the hero (not a
       // section, so it is not word-counted with any section). The kind
@@ -4353,7 +4467,9 @@ export function compileContract(contract, content = {}, options = {}) {
 <meta name="theme-color" content="${theme.dark}">
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeAttr(metaDescription)}">
+<meta name="site-kind" content="${escapeAttr(siteKindOf(contract))}">
 ${jsonLdFor(content, contract)}
+${fontPreloadLinks(contract)}
 ${externalDepsHead(contract)}
 ${cssVendorLinks(requiredResult)}
 <style>

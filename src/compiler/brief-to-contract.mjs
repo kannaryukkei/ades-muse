@@ -257,6 +257,14 @@ export function briefToContract(brief) {
   // Sections are built first: proof/rhythm below derive from them
   // (B-02), never from hardcoded Roda names.
   const sections = buildSections(brief, warnings);
+  // Kalibrasi per jenis situs (13 Des 2026, docs/qa/site-kind-calibration.md):
+  // draft contract mendeklarasikan siteKind dari brief — ada section form
+  // (layoutPattern 'form') atau fitur booking/form → 'functional',
+  // selebihnya 'landing' (gate lama). Tanpa deklarasi ini checker
+  // memperlakukan situs sebagai landing.
+  const siteKind = sections.some((s) => s.layoutPattern === 'form')
+    || brief.features?.hasForm === true || brief.features?.booking === true
+    ? 'functional' : 'landing';
   const processSection = sections.find((s) => s.role === 'process');
   const joltSection = sections.find((s) => s.role === 'jolt');
   // B-03: hero framing comes from the brief only (brief.heroFraming
@@ -268,6 +276,7 @@ export function briefToContract(brief) {
 
   const contract = {
     schemaVersion: 2.7,
+    siteKind,
     project: `${b.name ?? 'Untitled'} — ADES v2.7 draft (brief → contract, NOT operator-approved)`,
     brief: `${b.kind ?? 'Business'}, ${b.city ?? ''}. ${b.address ?? ''} ${h.openDays ?? ''} ${h.openTime ?? ''}–${h.closeTime ?? ''}, ${h.closedDay ?? ''} tutup. Services: ${services.map((s) => `${s.name} ${idr(s.priceIdr ?? 0)}`).join('; ') || 'TODO: services'}.`,
     thesis: direction.thesis ?? todo('thesis — satu kalimat arah'),

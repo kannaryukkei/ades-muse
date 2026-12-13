@@ -1,0 +1,161 @@
+{
+  "$schema": "ades-design-decisions",
+  "decisions": [
+    {
+      "decision": "Hero full-bleed-photo: foto barber (hero.jpg, Nenad Stojkovic CC BY 2.0) memenuhi layar 100svh, H1 + fakta + CTA di atas scrim gelap",
+      "detail": "Deal turunan referensi: airbnb 'photography carries visual weight, typography modest' + apple 'UI recedes so the product speaks'. Foto adalah satu-satunya elemen visual hero — tanpa band bukti, tanpa ilustrasi, tanpa mockup. Probe 1440: hero tepat 900px (fold); 390: 844px; 375: 667px.",
+      "source": {
+        "repo": "airbnb",
+        "rule": "DESIGN.md: photography carries visual weight; typography modest; one shadow tier max, depth from photography"
+      }
+    },
+    {
+      "decision": "H1 '1 barber / langgananmu di Surabaya' (2 baris, tanpa titik akhir) — baris 1 plain putih, baris 2 oxblood #C48893 (compiler-derived --c-signal-on-dark, ≥4.5:1 di atas foto gelap)",
+      "detail": "Deal turunan referensi: starbucks 'hierarchy by weight + colour at identical size' — H1 dan H2 sama besar clamp(34px, 5.5vw, 54px), beda bobot (500 vs 400, di-cap unslop U3 dari 700/500 airbnb) + warna. Sinyal dipakai hemat (airbnb 'one accent used scarcely'): satu kata aksi di H1, bukan seluruh baris. Sinyal mentah #962C3F sebagai teks di atas foto gelap tidak terbaca — diturunkan ke #C48893 oleh compiler (aturan kontras, bukan pilihan bebas). '1' angka (COPY-03: hitungan ditulis angka, bukan kata). 'Surabaya' di H1 menyebut kategori (T03: categoryWords dari brief 'Barbershop di Surabaya'); titik akhir dihapus karena containsWord butuh ' surabaya ' diikuti spasi.",
+      "source": {
+        "repo": "starbucks",
+        "rule": "DESIGN.md: hierarchy by weight + colour at identical size (H1/H2 share size); substitutes Inter, Manrope, or Nunito Sans"
+      }
+    },
+    {
+      "decision": "Palet turunan referensi: ink #211812 + slate #33271F + paper #E9E9E7 + sinyal oxblood #962C3F (tepat 1 token sinyal); trade-dress guard 0 warning",
+      "detail": "Deal turunan referensi (scripts/reference-deal.mjs v1, seed 0): starbucks 'tiered brand colour by surface role' + 'warm cream canvas referencing café materials' — krem starbucks #F2E9D9 digeser ke #E9E9E7 oleh batas binary cream-palette (tint R-B<=4, probed) + jarak benchmark (delta >=20 dari semua paper benchmark; #EFEEEB gagal delta 14 dari roda-pagi #F7F3EC). #E9E9E7 adalah paper paling terang yang lolos kedua batas (delta 24/29/36/31; steel/paper 4,94, ink/paper 14,35). Kehangatan tinggal jejak (R-B=2), bukan pernyataan. apple 'never pure black' (ink #211812) + 'color change IS the divider' (band gelap slate selang-seling); airbnb 'one accent used scarcely'. Kontras dihitung ulang apply-direction. Tidak ada hex khas brand referensi yang ditiru.",
+      "source": {
+        "repo": "starbucks",
+        "rule": "DESIGN.md: tiered brand colour by surface role; warm cream canvas #f2f0eb; substitutes Inter"
+      }
+    },
+    {
+      "decision": "Tipografi satu keluarga Manrope (display 500, h2 400, body 400) — tanpa webfont lain",
+      "detail": "Deal turunan referensi: ketiga brand referensi menamai Inter sebagai substitute (konsensus >= 2 brand menegakkan satu keluarga dari pool substitute), TAPI Inter ditandai binary impeccable 'overused-font' (probed 13 Des 2026: 'Primary font: inter' FAIL; Manrope PASS). Manrope adalah substitute yang JUGA disebut starbucks dan binary-clean. Situs tidak memuat file webfont, jadi render tidak berubah (fallback sistem) — yang berubah hanya nama keluarga yang dideklarasikan. displayWeight 700 (airbnb 'Display 28px/700') di-cap 500 oleh gate unslop U3 (heading 400-500); h2Weight = displayWeight - 100 = 400 (langkah bobot dipertahankan). Konsekuensi: satu wajah memegang semua peran (F13 finish-intake: fail, tercatat). Manrope tanpa fallback metrics -> tanpa @font-face fallback -> PERF-06 na; M14 (preload + size-adjust) tetap gagal — perbaikan yang benar adalah self-host font (butuh file biner, di luar siklus ini).",
+      "source": {
+        "repo": "apple",
+        "rule": "DESIGN.md: substitutes Inter, Manrope, or Nunito Sans; UI recedes so the product speaks"
+      }
+    },
+    {
+      "decision": "Baris fakta hero: 'Buka setiap hari 10.00–22.00 · Mulai Rp25.000 · Surabaya' — harga dan jam di layar pertama, tanpa sub terpisah",
+      "detail": "Fase 9 learning S3/L3 (prices upfront, dari Pangkas Senja) + airbnb 'typography modest': fakta ditulis sebagai satu baris fakta, bukan blok sub. Kicker dihapus 13 Des 2026 (hallmark F08 + IMP-02 + binary kicker-above-heading + V5) dan baris fakta diubah dari <p> ke <div> (bukan blok prosa) — hero hanya punya 2 blok teks sebelum CTA (H1 + sub), lolos hallmark F12 (maks 2).",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "Fase 9 learnings L3/S3: prices upfront; hallmark F12: max 2 text blocks before the hero CTA"
+      }
+    },
+    {
+      "decision": "Momen gerak: hero load-in GSAP 550ms (mode selective) + galeri lightbox (PhotoSwipe, lazy) — tanpa Lenis, tanpa reveal, tanpa marquee",
+      "detail": "Deal turunan referensi: momen lightbox-gallery (dari deal reference-derived). Hero load-in 550ms adalah kanon ADES (data/motion-policy.json) yang diwajibkan M15 — kontrak mendeklarasikan heroIntro kanonis + heroLoadInMs 550 + motion.moment 'lightbox-gallery' (T08: dealt moment harus ada di kontrak/render). Lenis tetap mati (v3: scroll tidak ditahan). Galeri memakai form compiler baru lightbox-grid (bukan mockup-grid — foto bukan screenshot).",
+      "source": {
+        "repo": "airbnb",
+        "rule": "derived deal moment lightbox-gallery; data/motion-policy.json gsapTokens heroLoadInMs 550; T08 hero-enter + one dealt moment"
+      }
+    },
+    {
+      "decision": "Barber card-grid dengan foto + tombol 'Pilih' per barber (Raka/Gilang/Eko) — orang bernama menunjukkan orangnya",
+      "detail": "Fase 9 learning L4 (named people must show the person, dari Pangkas Senja S2) + apple 'one shadow for product imagery'. Foto barber adalah ilustrasi berlisensi bebas (bukan foto orang yang dinamai) — caption galeri dan PHOTOS.md menyatakan itu. Kontras kartu di section gelap diperbaiki compiler (dark-field .card h3/p -> --c-text).",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "Fase 9 learnings L4: named people must show the person; L7 wordmark-contrast (compiler)"
+      }
+    },
+    {
+      "decision": "Hero full-bleed-photo: clearance 120px di ≤640px (header fixed 2 baris)",
+      "detail": "Judge ronde 1 run-2026-12-13-01-02-35-kekw: qa-site 5 MAJOR overlapping text di 390px — header fixed membungkus 2 baris (112px: wordmark 44 + gap 12 + CTA 52, label CTA \"Booking via WhatsApp\" panjang) sementara .hero{padding-top:0} menaruh kicker + H1 di y=0. Framing lain sudah punya aturan clearance 56px sendiri (demo-led, evidence-strip, editorial-asymmetric); full-bleed-photo tidak punya. 120px membersihkan 112px + celah 8px; hero tetap 100svh (T01) karena konten + padding ≈ 535px < 844px di 390x844. Perbaikan compiler (src/compiler/compile.mjs) + test, bukan pelonggaran gate.",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "qa-site overlap (MAJOR): no overlapping visible text elements"
+      }
+    },
+    {
+      "decision": "qa-site Q06: net::ERR_ABORTED dicatat, bukan MAJOR (koreksi checker, bukan pelonggaran gate)",
+      "detail": "Judge ronde 2 run-2026-12-13-01-28-52-m5bi: qa-site 3 MAJOR di semua 3 ronde — gallery-2/3/4.jpg net::ERR_ABORTED di 900px. Probe terukur: gambar mulai load 4ms setelah setViewport(900) (reflow membawa mereka ke dalam lazy threshold), navigasi goto(900) meng-abort mereka 21ms kemudian; file YANG SAMA load OK di halaman baru 67ms kemudian (REQ-OK keempatnya). Bukan dead asset — harness sendiri yang membatalkan load. Q06 bermaksud \"dead asset\"; ERR_ABORTED yang dibatalkan navigasi bukan itu. Perbaikan: scripts/qa-site.mjs memisah abortedRequests (tercatat di report.widths[w], tidak jadi finding); file hilang tetap gagal ERR_FILE_NOT_FOUND/HTTP 4xx. Modul baru scripts/qa-site-requests.mjs (isAbortedRequestFailure) + test/qa-site.test.mjs (unit klasifikasi + fixture dead-asset: missing.jpg tetap MAJOR). Preseden: perbaikan parse clamp() di qa-unslop v16.",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "qa-site Q06 (Fase 14, QA_MAP §4): a failed LOCAL request is MAJOR — a dead asset"
+      }
+    },
+    {
+      "decision": "Kicker hero dihapus (F08 + IMP-02 + binary kicker-above-heading + V5)",
+      "detail": "Judge run-3: kicker \"Pangkas Kalimas · Surabaya\" di atas H1 ditandai hallmark F08 (joined meta string), impeccable IMP-02 (kicker di atas heading), binary kicker-above-heading, dan anti-default V5 (meta string \"A · B · C\"). Kicker adalah label template, bukan informasi — dihapus dari kontrak (heroSection.kicker kosong -> compiler tidak merender elemen, tanpa <p> hantu, preseden Fase 14 v9). H1 + sub + facts tetap memberi identitas + fakta di layar pertama.",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "hallmark F08 (joined meta string); impeccable IMP-02; binary kicker-above-heading"
+      }
+    },
+    {
+      "decision": "Form: semua radio/checkbox diberi id unik + <label for> eksplisit (A11Y-02, FORM-04, FORM-06, AP-09, X23, SK-TASTE-21)",
+      "detail": "Judge run-3: 21 radio/checkbox form booking tanpa label menurut 5 checker. Akar: input radio tidak punya id dan <label> pembungkusnya tanpa for — FORM-04 menghitung pembungkus (lolos setelah id ditambah), tapi A11Y-02/AP-09/X23/SK-TASTE-21 hanya menghitung <label for=id> atau aria-label. Perbaikan compiler: tiap radio diberi id step-{i}-opt-{j} dan <label> pembungkusnya diberi for yang sama (asosiasi eksplisit + implisit ke kontrol yang sama — valid HTML, bukan duplikasi). Date input diberi autocomplete=\"off\" (FORM-01: 1 input tanpa name/autocomplete). Placeholder nama diberi \"…\" (FORM-09).",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "wdg A11Y-02 / FORM-04 / AP-09; ux-rules X23; skill-rules SK-TASTE-21"
+      }
+    },
+    {
+      "decision": "Tombol submit: :hover + transition di selector dasar (HOVER-01 + M08)",
+      "detail": "Judge run-3: tombol \"Kirim Booking via WhatsApp\" tanpa :hover (HOVER-01). Perbaikan pertama (filter:brightness) memicu M08 (hover tanpa transition di selector dasar — transition harus di base, bukan di :hover). Perbaikan akhir: button.submit diberi transition:transform .25s ease di aturan dasar dan :hover memakai transform:translateY(-2px) (konsisten dengan .btn/.cta).",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "wdg HOVER-01; motion M08 (transition lives on the BASE selector)"
+      }
+    },
+    {
+      "decision": "Timetable .day tanpa tracking + .address .big line-height 1.3 + .address a min-height 24px (F07, tight-leading, X08)",
+      "detail": "Judge run-3: F07 — .timetable .day uppercase + letter-spacing .12em (label tracked-caps, <=15px, tracking >0.03em). Perbaikan: letter-spacing dihapus dari .timetable .day (uppercase + weight 800 dipertahankan). Binary tight-leading — .address .big line-height 1.2 (baris 970, alamat Jam & Lokasi): diubah ke 1.3 (probed: tight-leading clear). X08 — link WA \"0812-8888-5678\" 241.5x22 di blok alamat (<24px): .address a diberi display:inline-block + min-height:24px. X16 (font body terkecil 13px, batas 16px) dan M14 (font preload) tetap gagal — tercatat sebagai blocker sisa.",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "hallmark F07; binary tight-leading; ux-rules X08"
+      }
+    },
+    {
+      "decision": "H1 tracking size-aware -0.02em (unslop U3) + H2 400 (h2Weight)",
+      "detail": "Judge run-3: unslop U3 — .hero h1 tracking -.03em pada clamp maks 54px (aturan: -0.03em hanya bila >=56px, -0.02em di bawahnya) dan weight 700 (heading 400-500). Perbaikan compiler: tracking H1 dihitung dari maks clamp (h1MaxPx >= 56 -> -.03em, selebihnya -.02em); deal di-cap displayWeight 500 / h2Weight 400 di engine (lihat keputusan tipografi).",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "unslop U3 (headings 400-500; tracking -0.02em below 56px)"
+      }
+    },
+    {
+      "decision": "Jam \"10.00\" hanya di 3 section (R69: satu rumah per fakta)",
+      "detail": "Judge run-3: R69 — fakta \"10.00\" di 5 section. Jam buka dihapus dari Cara Booking (langkah tanggal), FAQ (jawaban hari libur), footer, dan limits booking; dipertahankan di 3 tempat yang tak terhindarkan: hero (bukti), timetable Jam & Lokasi (rumahnya), dan slot waktu form booking (opsi \"10.00\" sebagai pilihan jam). Hasil: 3 section < 4.",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "hallmark R69 (the same fact in >=4 sections)"
+      }
+    },
+    {
+      "decision": "Em-dash dipotong 35 -> 16 di content (binary em-dash-overuse)",
+      "detail": "Judge run-3: binary em-dash-overuse advisory — 31 em-dash di body text. Probed threshold: binary menyala di 18 body em-dash, padam di 15 (d15/d12/d10/d8 clear; baseline 31 fire). Content dipotong dari 35 -> 16 kemunculan (body ~12): heroSub, heroFacts, langkah proses, caption galeri, aturan form, dan credits footer diganti \",\" / \":\" / \"()\"; daftar harga footer dan beberapa pemisah kuat dipertahankan. IMP-10 (31, limit 40) juga turun.",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "binary em-dash-overuse (threshold probed: menyala 18, padam 15)"
+      }
+    },
+    {
+      "decision": "Pemisah \"·\" diganti \"|\" / \".\" di form + dim-note + confirmText (V5 meta-string)",
+      "detail": "Judge run-3: anti-default V5 — meta string \"A · B · C\" 3x (visible text form yang ter-collapse satu baris: \"Regular Cut Rp45.000 · 45 menit Premium Cut + Cuci…\") + eyebrow all-caps tracked-out 12 selector. Perbaikan compiler: \"·\" diganti \"|\" di legenda langkah form, durasi layanan, dim-note harga, dan join confirmText JS (preseden v16: pattern wireframe memakai \"|\"); inisial barber \"R · Raka\" diganti \"R. Raka\" (format inisial alami). V5 turun ke 1 sinyal (eyebrow) = WARN, bukan FAIL.",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "anti-default V5 (template chrome: meta string A · B · C)"
+      }
+    },
+    {
+      "decision": "Badge barber \"Barber utama\" di Raka (V4) — <span class=\"card-flag\">, radius 12px (U4)",
+      "detail": "Judge run-3: anti-default V4 — 3x <article.card> identik (child signature sama img.card-photo|p.handles|a.pick btn). Perbaikan: Raka diberi badge \"Barber utama\" (konten — barber pertama/utama) yang dirender sebagai elemen ber-class tambahan, sehingga hanya 2 kartu identik tersisa (< 3, ambang identicalSiblingGroups). Badge pertama sebagai <p> memicu 2 masalah baru: override odd-section .card p (spesifisitas 0,3,3) mengecat teksnya ink di atas sinyal (kontras 2.27:1, qa-site MAJOR + binary low-contrast) dan radius 999px ditandai U4 (kartu/panel 12-20). Perbaikan akhir: badge jadi <span> (bukan <p>, lolos dari aturan .card p). Nama kelasnya \"card-flag\" (bukan \"card-badge\"): U4 mengklasifikasi lewat teks selector — \".card .card-badge\" cocok \"card\" (12-20) DAN \"badge\" (kontrol 8-10) sekaligus sehingga tidak ada radius yang lolos; \"flag\" hanya cocok \"card\", radius 12px masuk rentang 12-20. X08 juga diperbaiki di siklus ini: link WA + Google Maps di blok kontak (22px) diberi min-height 24px (.maps-link a, .contact-block a).",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "anti-default V4 (identical cards); unslop U4-radius; qa-site contrast"
+      }
+    },
+    {
+      "decision": "motion.moment dideklarasikan di kontrak (T08: dealt moment)",
+      "detail": "Judge run-3 (putaran perbaikan): T08 — tidak ada dealt moment (motion.moment / contract.moments / data-moment). Akar: deal direction membawa moment lightbox-gallery, tapi kontrak operator (ditulis tangan) tidak mengikatnya — hutang binding yang sudah diketahui. Perbaikan: kontrak.motion.moment = \"lightbox-gallery\" ditambahkan; heroIntro sudah ada (motion.heroIntro kanonis), jadi T08 lolos.",
+      "source": {
+        "repo": "ades-muse",
+        "rule": "taste-pregate T08 (hero-enter + one dealt moment)"
+      }
+    }
+  ],
+  "direction": "runs/proof-input (Pangkas Kalimas, proof experiment) — deal di-derive ulang 13 Des 2026 pasca-judge run-3: reference-deal v1 + gate reconciliations (Manrope, paper #E9E9E7, displayWeight 500/h2Weight 400, palette-gate); direction record lengkap di run pipeline ke-4 (run-2026-12-13-…)",
+  "note": "Satu record per keputusan desain layar pertama Pangkas Kalimas (proof experiment). Setiap record mencantumkan sumber aturannya (repo + aturan spesifik) — keputusan tanpa sumber adalah eskalasi, bukan pass (orchestration.md §3). Deal diturunkan dari pembelajaran referensi (scripts/reference-deal.mjs v1), bukan dari katalog ADES; bila suatu nilai kebetulan sama dengan katalog, pembenarannya adalah prinsip referensi di atas. Perbaikan pasca-judge run-3 (13 Des 2026): kicker dihapus, Manrope + cap bobot, paper #E9E9E7, label form eksplisit, submit :hover + transition, .day tanpa tracking, .address .big 1.3, .address a 24px, H1 tanpa titik (T03), \"Tiga langkah\" -> \"3 langkah\", motion.moment, em-dash 35->16, \"·\" -> \"|\", badge barber. Sisa blocker (tidak diperbaiki siklus ini): F11/F11w/F16 anggaran kata 450 (791 kata), T02 section booking >1320px, X16 font terkecil 13px, M14 font preload (butuh self-host font biner).",
+  "site": "runs/proof-input (Pangkas Kalimas, proof experiment)",
+  "version": "proof-1 (barbershop fiktif, 13 Des 2026)"
+}

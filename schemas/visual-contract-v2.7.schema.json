@@ -1474,7 +1474,7 @@
       "type": "object"
     },
     "resources": {
-      "description": "OPTIONAL (v2.7, Fase 6A): external resources this build declares from the resource registry (data/resources/) \u2014 GitHub repos, fonts, and tools whose licenses were verified and whose use on this site is stated honestly. The validator FAILS a contract that references a slug that does not exist in data/resources/ or whose record status is not \"verified\". The compiler renders declared resources as a plain-text \"Dibangun Dengan\" credit in the footer (no hyperlinks \u2014 credits are not loaded dependencies). Absent means the build declares no resources; existing contracts validate exactly as before.",
+      "description": "OPTIONAL (v2.7, Fase 6A): external resources this build declares from the resource registry (data/resources/) — GitHub repos, fonts, and tools whose licenses were verified and whose use on this site is stated honestly. The validator FAILS a contract that references a slug that does not exist in data/resources/ or whose record status is not \"verified\". The compiler renders declared resources as a plain-text \"Dibangun Dengan\" credit in the footer (no hyperlinks — credits are not loaded dependencies). Absent means the build declares no resources; existing contracts validate exactly as before.",
       "items": {
         "additionalProperties": false,
         "properties": {
@@ -1774,6 +1774,39 @@
             "ratio"
           ],
           "type": "object"
+        },
+        "fonts": {
+          "description": "Self-hosted webfonts (M14, 13 Des 2026): tiap entri satu keluarga font dengan file woff2 lokal (path relatif terhadap direktori kontrak, mis. assets/fonts/manrope-latin.woff2) dan rentang bobot variable font [min, max]. Compiler meng-emit @font-face src url() + font-display:swap + <link rel=\"preload\">. Family harus ada di type.families.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "family": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "file": {
+                "pattern": "\\.woff2$",
+                "type": "string"
+              },
+              "weightRange": {
+                "items": {
+                  "maximum": 900,
+                  "minimum": 100,
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              }
+            },
+            "required": [
+              "family",
+              "file",
+              "weightRange"
+            ],
+            "type": "object"
+          },
+          "type": "array"
         }
       },
       "required": [
@@ -1851,6 +1884,14 @@
         "signalMaxElements"
       ],
       "type": "object"
+    },
+    "siteKind": {
+      "description": "Kalibrasi gate per jenis situs (13 Des 2026, docs/qa/site-kind-calibration.md): 'landing' = halaman presentasi tanpa form/booking/transaksi (gate lama penuh); 'functional' = situs dengan form/booking/transaksi (kalibrasi F11/T02/X16 + dukungan font self-host). Tanpa deklarasi = landing.",
+      "enum": [
+        "landing",
+        "functional"
+      ],
+      "type": "string"
     }
   },
   "required": [

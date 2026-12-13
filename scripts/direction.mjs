@@ -61,6 +61,7 @@ import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { selectReferences, principlesFor, conflictsFor, postureFor } from './reference-learnings.mjs';
+import { deriveDeal, REFERENCE_DEAL_VERSION } from './reference-deal.mjs';
 
 // Fase 22: pembelajaran referensi (VoltAgent/awesome-design-md, 134 brand)
 // menentukan ARAH (guardrail + postur) dari brief — BUKAN verdict user
@@ -497,32 +498,70 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
     (p) => (p.trades ?? []).includes(kind),
   );
   const palettePool = palettesForKind.length > 0 ? palettesForKind : (catalogs.palettes ?? []);
-  const palettePoolNote = palettesForKind.length > 0
+  let palettePoolNote = palettesForKind.length > 0
     ? `palet difilter trade "${kind}" (${palettesForKind.length} entri)`
     : `tidak ada palet ber-trade "${kind}" — deal dari seluruh katalog (${(catalogs.palettes ?? []).length} entri)`;
 
-  let attempt = 0;
+  // Proof experiment (13 Des 2026): deal DITURUNKAN dari referensi bila
+  // brief memintanya (brief.direction.deriveFromReferences === true).
+  // Opt-in eksplisit per brief — perilaku default (deal katalog dengan
+  // PRNG ber-seed) TIDAK berubah untuk run lain. deriveDeal THROW bila
+  // bukti kurang (fail closed) — tidak pernah jatuh ke katalog diam-diam.
+  // Deal turunan deterministik: bila tuple-nya berbenturan dengan histori,
+  // FAIL dengan pesan yang jelas (operator memutuskan) — tidak di-re-deal
+  // ke katalog, karena itu akan mengembalikan otoritas ke katalog.
+  let referenceDerivedDeal = null;
   let dealt = null;
   let clash = null;
-  for (attempt = 0; attempt < MAX_DEAL_ATTEMPTS; attempt++) {
-    const seed = hashSeed(`${slug}|${kind}|${attempt}${opts.seed ?? ''}`);
-    const rand = mulberry32(seed);
-    const pick = (arr) => arr[Math.floor(rand() * arr.length)];
-    const palette = pinned.palette ?? pick(palettePool);
-    const typePairing = pinned.type ?? pick(catalogs.typePairings ?? []);
-    const hero = pinned.hero ?? pick(catalogs.heroes ?? []);
-    const moment = pinned.moment ?? pick(catalogs.moments ?? []);
-    if (!palette || !typePairing || !hero || !moment) {
-      throw new Error('katalog tidak lengkap: palet/pairing/hero/momen ada yang kosong');
+  let attempt = 0;
+  if (opts.deriveFromReferences) {
+    if (!referenceLearnings) {
+      throw new Error('deriveFromReferences diminta tapi pembelajaran referensi tidak tersedia (data/reference-learnings/index.json tidak ditemukan)');
     }
-    const candidate = { palette, typePairing, hero, moment };
+    const derived = deriveDeal({
+      selected: referenceLearnings.selected,
+      principles: referenceLearnings.principles,
+      brief: input,
+      brandsData: opts.referenceBrands ?? null,
+      benchmarks: opts.benchmarkPalettes ?? [],
+      catalogPalettes: catalogs.palettes ?? [],
+    });
+    referenceDerivedDeal = { version: REFERENCE_DEAL_VERSION, derivation: derived.derivation };
+    palettePoolNote = 'deal turunan referensi (scripts/reference-deal.mjs) — palet disintesis dari prinsip, bukan dari katalog';
+    const candidate = {
+      palette: derived.deal.palette,
+      typePairing: derived.deal.typePairing,
+      hero: derived.deal.hero,
+      moment: derived.deal.moment,
+      typeSystem: derived.deal.typeSystem,
+    };
     if (usedTuples.has(tupleOf(candidate))) {
-      clash = tupleOf(candidate);
-      continue; // re-deal with the next seed — first deal stands unless it clashes with history
+      throw new Error(
+        `deal turunan referensi berbenturan dengan histori kind "${kind}" (tuple ${tupleOf(candidate)}) — deal deterministik tidak bisa di-re-deal; operator harus memutuskan (slug baru / bersihkan histori yang sudah tidak berlaku). Jangan matikan pengecekan histori.`,
+      );
     }
-    dealt = { ...candidate, seed, attempts: attempt + 1 };
-    clash = null;
-    break;
+    dealt = { ...candidate, seed: 0, attempts: 1 };
+  } else {
+    for (attempt = 0; attempt < MAX_DEAL_ATTEMPTS; attempt++) {
+      const seed = hashSeed(`${slug}|${kind}|${attempt}${opts.seed ?? ''}`);
+      const rand = mulberry32(seed);
+      const pick = (arr) => arr[Math.floor(rand() * arr.length)];
+      const palette = pinned.palette ?? pick(palettePool);
+      const typePairing = pinned.type ?? pick(catalogs.typePairings ?? []);
+      const hero = pinned.hero ?? pick(catalogs.heroes ?? []);
+      const moment = pinned.moment ?? pick(catalogs.moments ?? []);
+      if (!palette || !typePairing || !hero || !moment) {
+        throw new Error('katalog tidak lengkap: palet/pairing/hero/momen ada yang kosong');
+      }
+      const candidate = { palette, typePairing, hero, moment };
+      if (usedTuples.has(tupleOf(candidate))) {
+        clash = tupleOf(candidate);
+        continue; // re-deal with the next seed — first deal stands unless it clashes with history
+      }
+      dealt = { ...candidate, seed, attempts: attempt + 1 };
+      clash = null;
+      break;
+    }
   }
   if (!dealt) {
     throw new Error(
@@ -570,7 +609,11 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
     // Fase 22: arah dari pembelajaran referensi — bisa dilacak ke brand +
     // file DESIGN.md sumbernya (selected[].source). Deal TIDAK berubah
     // karena record ini; guardrail-nya hidup di plan.avoid + plan.referencePosture.
+    // Proof experiment (13 Des 2026): bila brief meminta deal turunan
+    // referensi, record ini BERISI deal-nya (referenceDerivedDeal) dan
+    // deal di bawah ADALAH deal turunan itu — bukan deal katalog.
     referenceLearnings,
+    referenceDerivedDeal,
     deal: {
       seed: dealt.seed,
       attempts: dealt.attempts,
@@ -585,7 +628,17 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
     plan,
     contractOverrides: {
       palette: { tokens: (dealt.palette.tokens ?? []).map((t) => ({ name: t.name, hex: t.hex, role: t.role ?? 'text', roleText: t.roleText ?? '' })) },
-      type: { families: [dealt.typePairing.display, dealt.typePairing.text].filter((v, i, a) => a.indexOf(v) === i) },
+      type: {
+        families: [dealt.typePairing.display, dealt.typePairing.text].filter((v, i, a) => a.indexOf(v) === i),
+        // Sistem tipe turunan referensi (hanya bila deal-nya turunan):
+        // scale + bobot dibawa ke kontrak oleh apply-direction. Deal
+        // katalog tidak membawa typeSystem — perilaku lama tidak berubah.
+        ...(dealt.typeSystem ? {
+          scale: dealt.typeSystem.scale,
+          displayWeight: dealt.typeSystem.displayWeight,
+          h2Weight: dealt.typeSystem.h2Weight,
+        } : {}),
+      },
       hero: { framing: dealt.hero.id },
       moments: [{ id: dealt.moment.id, name: dealt.moment.name, source: dealt.moment.source }],
     },
@@ -721,6 +774,33 @@ function loadJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
 
+/**
+ * Muat palet benchmark dari kontrak contoh (Senja/Arunika/Roda Pagi/v16).
+ * Dipakai deriveDeal untuk membuktikan palet sintesis BUKAN benchmark
+ * (jarak aksen/paper diukur terhadap token-token ini).
+ * File yang hilang dilewati dengan peringatan — bukan karangan.
+ */
+export function loadBenchmarkPalettes(repoRoot = REPO) {
+  const out = [];
+  for (const [name, rel] of [
+    ['pangkas-senja', 'examples/pangkas-senja/visual-contract.json'],
+    ['arunika', 'examples/arunika/visual-contract.json'],
+    ['roda-pagi', 'examples/roda-pagi/visual-contract.json'],
+    ['ades-landing-page-v16', 'examples/ades-landing-page/visual-contract.json'],
+  ]) {
+    const p = join(repoRoot, rel);
+    try {
+      const c = loadJson(p);
+      if (Array.isArray(c?.palette?.tokens) && c.palette.tokens.length > 0) {
+        out.push({ name, tokens: c.palette.tokens });
+      }
+    } catch {
+      console.error(`PERINGATAN: palet benchmark ${name} tidak bisa dimuat dari ${rel} — dilewati (bukan karangan)`);
+    }
+  }
+  return out;
+}
+
 function main(argv) {
   const args = argv.slice(2);
   const positional = [];
@@ -782,6 +862,20 @@ function main(argv) {
       : [];
   } else {
     console.error('PERINGATAN: data/reference-learnings/index.json tidak ditemukan — direction tanpa pembelajaran referensi (Fase 22)');
+  }
+  // Proof experiment (13 Des 2026): brands.json (palet + tipografi
+  // referensi) + palet benchmark (Senja/Arunika/Roda Pagi/v16 — dari
+  // kontrak contoh, bukan karangan) untuk deriveDeal.
+  const refBrandsPath = join(REPO, 'data', 'reference-learnings', 'brands.json');
+  if (existsSync(refBrandsPath)) opts.referenceBrands = loadJson(refBrandsPath);
+  opts.benchmarkPalettes = loadBenchmarkPalettes();
+  // Opt-in deal turunan referensi: HANYA bila brief memintanya
+  // (brief.direction.deriveFromReferences === true). Kontrak tidak
+  // membawa flag ini — deal kontrak tetap dari katalog/pin.
+  opts.deriveFromReferences = input?.direction?.deriveFromReferences === true;
+  if (opts.deriveFromReferences && opts.benchmarkPalettes.length === 0) {
+    console.error('DIRECTION FAIL: deriveFromReferences diminta tapi tidak satu pun palet benchmark bisa dimuat — verifikasi "bukan benchmark" akan vakum.');
+    process.exit(1);
   }
   opts.inputPath = inputPath;
   let direction;

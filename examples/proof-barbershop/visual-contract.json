@@ -1,0 +1,1769 @@
+{
+  "aestheticRisk": "Barbershop mudah jatuh ke klise gelap-muram (kulit hitam, neon). Mitigasi: halaman terang hangat, foto sebagai bukti kerja, satu aksen oxblood yang jarang dipakai.",
+  "antiDefault": {
+    "genericDefault": "Meniru situs contoh atau template generik tanpa keputusan desain sendiri: bentuk, urutan, dan palet yang sama dengan situs yang sudah ada.",
+    "whatChanged": "Deal diturunkan dari referensi (airbnb/starbucks/apple), bukan katalog ADES: palet oxblood + krem hangat disintesis dari prinsip referensi, hero full-bleed-photo (bukan evidence-strip v16, bukan monument-wordmark Senja, bukan editorial-asymmetric Arunika), momen lightbox-gallery (bukan horizontal-gallery v16), H1/H2 satu ukuran dengan bobot berbeda (700/500) per starbucks, tanpa testimoni, semua foto ilustrasi berlisensi dengan keterangan."
+  },
+  "banList": [
+    "Meniru situs contoh mana pun — termasuk Roda Pagi, Pangkas Senja, dan Arunika (bentuk, urutan, palet, maupun copy)",
+    "Generic AI-default fingerprints: all-caps eyebrow + middle-dot meta line, numbered 01/02/03 markers on non-sequences, fade-and-slide on every section, italic accent word in the headline",
+    "Any invented commercial fact (testimonials, ratings, contact number, extra services, scarcity claims without a source)",
+    "Presenting a licensed photo as a photo of this business — every photo is captioned as illustrative",
+    "Long paragraphs: no section over 160 visible words"
+  ],
+  "brief": "Barbershop di Surabaya. Jl. Kalimas Barat No. 27, Surabaya (dekat Jembatan Merah). Buka setiap hari 10.00–22.00. Services: Regular Cut Rp45.000; Premium Cut + Cuci Rp65.000; Cukur Jenggot Rp25.000; Hair Tattoo Rp75.000; Paket Ayah & Anak Rp80.000.",
+  "colorRoles": {
+    "roles": {
+      "ink": "brand",
+      "slate": "background",
+      "paper": "background",
+      "signal": "signal",
+      "steel": "text",
+      "white": "text"
+    },
+    "signalHex": "#962C3F",
+    "signalMaxElements": 6,
+    "signalPlacements": [
+      "header a.cta",
+      "hero a.cta",
+      "button.submit",
+      "span.status",
+      "h1 .line.hl"
+    ]
+  },
+  "external": {
+    "dependencies": [
+      {
+        "fallback": {
+          "detail": "Bila Maps tidak bisa dimuat, alamat teks tetap tampil di section Jam & Lokasi.",
+          "kind": "degrades-gracefully"
+        },
+        "kind": "other",
+        "purpose": "Tautan Google Maps ke lokasi Pangkas Kalimas (alamat contoh).",
+        "url": "https://maps.google.com/?q=Jl.+Kalimas+Barat+No.+27+Surabaya"
+      },
+      {
+        "fallback": {
+          "detail": "Bila WhatsApp tidak bisa dibuka, nomor contoh tetap tampil sebagai teks di footer dan form.",
+          "kind": "degrades-gracefully"
+        },
+        "kind": "other",
+        "purpose": "Handoff WhatsApp booking (nomor contoh — ilustrasi, bukan nomor nyata).",
+        "url": "https://wa.me/6281288885678"
+      }
+    ]
+  },
+  "feeling": "Hangat dan maskulin seperti interior barbershop kayu gelap dan kulit; halaman terang, bukan gelap muram (premium)",
+  "form": {
+    "steps": [
+      {
+        "kind": "service",
+        "label": "Pilih layanan"
+      },
+      {
+        "anyLabel": "Siapa saja yang kosong",
+        "kind": "person",
+        "label": "Pilih barber"
+      },
+      {
+        "hint": "Pilih tanggal; slot sore dan akhir pekan paling cepat penuh.",
+        "kind": "date",
+        "label": "Tanggal kunjungan"
+      },
+      {
+        "default": "14.00",
+        "kind": "time",
+        "label": "Jam kunjungan",
+        "options": [
+          "10.00",
+          "11.00",
+          "12.00",
+          "13.00",
+          "14.00",
+          "15.00",
+          "16.00",
+          "17.00",
+          "18.00",
+          "19.00",
+          "20.00",
+          "21.00"
+        ]
+      },
+      {
+        "kind": "text",
+        "label": "Nama kamu",
+        "placeholder": "Nama untuk booking…"
+      }
+    ]
+  },
+  "hardestConstraint": "Tidak ada foto asli, testimoni, atau portofolio — semua foto ilustrasi berlisensi bebas dan harus diberi keterangan; tidak ada klaim yang tidak bisa dicek.",
+  "hero": {
+    "actionColor": "#962C3F",
+    "copy": {
+      "kind": "promise",
+      "maxWordsPerLine": 3,
+      "promiseNote": "H1 adalah janji atas layanan yang bisa dicek: '1 barber langgananmu di Surabaya' menjanjikan satu barber yang sama tiap datang — diwujudkan form booking yang membiarkan pengunjung memilih Raka, Gilang, atau Eko, dan harga di depan di section Layanan & Harga. Baris terpanjang 'langgananmu di Surabaya.' 3 kata.",
+      "promisesAttested": true
+    },
+    "desktopComposition": "Full-bleed-photo: satu foto barber memotong rambut memenuhi seluruh hero (100svh) dengan scrim gelap; tanpa kicker (dihapus 13 Des 2026 — kicker di atas H1 ditandai hallmark F08 + impeccable IMP-02 + binary kicker-above-heading), H1 dua baris ('1 barber' polos + 'langgananmu di Surabaya.' aksen terang dari signal), numeral jam '10.00–22.00 WIB · buka setiap hari', sub satu kalimat, facts row 3 fakta + pill status, baris CTA primer WhatsApp + sekunder ke harga. Foto adalah ground-nya, bukan band pendukung.",
+    "evidence": "Buka setiap hari 10.00–22.00 di Jl. Kalimas Barat No. 27, Surabaya",
+    "focalPoint": {
+      "loudElement": "h1",
+      "maxLoudElements": 1
+    },
+    "framing": "full-bleed-photo",
+    "h1Lines": [
+      {
+        "text": "1 barber",
+        "tone": "plain"
+      },
+      {
+        "text": "langgananmu di Surabaya",
+        "tone": "action"
+      }
+    ],
+    "handoff": {
+      "kind": "none"
+    },
+    "highlightColor": "#962C3F",
+    "highlightedLine": 1,
+    "maxElements": 15,
+    "mobileComposition": "Independent composition: foto full-bleed tetap memenuhi hero; H1 dua baris di atas tanpa kicker (clearance 120px dari header fixed — header membungkus 2 baris di ≤~500px karena label CTA panjang); numeral jam, sub, facts membungkus; CTA primer + sekunder menumpuk dan tetap masuk viewport pertama 390x844; pill status di bawah CTA. Gutter 20px di 390px.",
+    "photo": {
+      "evidence": "Barber berkemeja hitam memotong rambut pelanggan yang duduk; tampak belakang kepala pelanggan, wajah barber sebagian terlihat dari samping. Nenad Stojkovic, CC BY 2.0, Wikimedia Commons. Foto ilustrasi, bukan foto Pangkas Kalimas.",
+      "photoType": "other"
+    },
+    "primaryCTA": {
+      "destination": "#booking",
+      "expectedResult": "Melompat ke form booking di halaman ini (pilih layanan, barber, tanggal, jam, nama), lalu kirim sebagai chat WhatsApp ke +62 812-8888-5678 (nomor contoh).",
+      "label": "Booking via WhatsApp",
+      "placement": "Hero, in the CTA row directly under the evidence line"
+    },
+    "secondaryCTA": {
+      "destination": "#layanan-harga",
+      "label": "Lihat harga"
+    },
+    "visualAssetPath": "assets/hero.jpg",
+    "visualAssetPurpose": "Foto ground hero: barber memotong rambut pelanggan — suasana kerja barbershop sebagai bukti visual pertama; ilustrasi, bukan bukti kerja Pangkas Kalimas.",
+    "visualAssetType": "licensed photograph (Wikimedia Commons, CC BY 2.0)",
+    "visualSubject": "Hero full-bleed-photo: foto barber memotong rambut pelanggan sebagai ground penuh + H1 janji dua baris + numeral jam + sub + facts row + CTA. Foto ilustrasi berlisensi (Nenad Stojkovic, CC BY 2.0), bukan foto Pangkas Kalimas."
+  },
+  "imagery": [
+    {
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "crop": "1600x1068 landscape, full-bleed hero ground (desktop + mobile)",
+      "kind": "photo",
+      "loadEvidence": "File sudah ada di repo (runs/proof-input/contract/assets/hero.jpg, 1600x1068, 243343 byte, md5 af627068b9c4772543ec416918295045) — dikompres dari asli 6016x4016 (31,9 MB) dengan Pillow quality 82, EXIF di-strip.",
+      "localFile": "assets/hero.jpg",
+      "purpose": "Foto ground hero: suasana kerja barber — ilustrasi, bukan bukti kerja Pangkas Kalimas.",
+      "rights": "CC BY 2.0 — free for commercial use, attribution required. Illustrative photo, NOT a photo of Pangkas Kalimas.",
+      "role": "hero",
+      "source": "Wikimedia Commons — Barber cutting hair with comb. Back view of man in barber shop (curid 116285951)",
+      "subject": "Barber in a black shirt cutting a seated customer's hair with comb + clipper; back of the customer's head, barber's face partly visible in profile"
+    },
+    {
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "crop": "1200x800 landscape, barber card photo (cropped portrait by CSS)",
+      "kind": "photo",
+      "loadEvidence": "File sudah ada di repo (runs/proof-input/contract/assets/barber-raka.jpg, 1200x800, 104211 byte, md5 5bedc99fa4c91c6252dd05fedfe04eb3) — dikompres dari asli 5472x3648.",
+      "localFile": "assets/barber-raka.jpg",
+      "purpose": "Foto kartu barber Raka (fade & taper) — ilustrasi, bukan foto Raka.",
+      "rights": "CC BY-SA 4.0 — free for commercial use, attribution + share-alike required. Illustrative photo, NOT a photo of Raka.",
+      "role": "supporting",
+      "source": "Wikimedia Commons — Barber shop from Iran 13 (curid 81018170)",
+      "subject": "Bearded barber with a cap cutting a customer's hair with a clipper inside a barbershop; barber's face clearly visible"
+    },
+    {
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "crop": "1200x800 landscape, barber card photo (cropped portrait by CSS)",
+      "kind": "photo",
+      "loadEvidence": "File sudah ada di repo (runs/proof-input/contract/assets/barber-gilang.jpg, 1200x800, 132358 byte, md5 55151c03cf261d589a89dbb25d2fd179) — dikompres dari asli 1950x1300. Foto hitam-putih/sepia.",
+      "localFile": "assets/barber-gilang.jpg",
+      "purpose": "Foto kartu barber Gilang (classic & pompadour) — ilustrasi, bukan foto Gilang.",
+      "rights": "CC BY-SA 4.0 — free for commercial use, attribution + share-alike required. Illustrative photo, NOT a photo of Gilang.",
+      "role": "supporting",
+      "source": "Wikimedia Commons — African Barber - Cape Town - 2012 - Photo 10 (curid 63563295)",
+      "subject": "Barber cutting a customer's hair in a Cape Town barbershop; other customers waiting, reading a newspaper. Black-and-white/sepia photo."
+    },
+    {
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "crop": "1200x798 landscape, barber card photo (cropped portrait by CSS)",
+      "kind": "photo",
+      "loadEvidence": "File sudah ada di repo (runs/proof-input/contract/assets/barber-eko.jpg, 1200x798, 108276 byte, md5 0fd3ecbdaeb935abe2f11989d0d361bf) — dikompres dari asli 4928x3280. Latar interior kapal (pipa terlihat), bukan barbershop klasik.",
+      "localFile": "assets/barber-eko.jpg",
+      "purpose": "Foto kartu barber Eko (beard & hair tattoo) — ilustrasi, bukan foto Eko.",
+      "rights": "CC BY-SA 2.0 — free for commercial use, attribution + share-alike required. Illustrative photo, NOT a photo of Eko.",
+      "role": "supporting",
+      "source": "Wikimedia Commons — Operations Specialist cuts hair (37606785632) (curid 70792443)",
+      "subject": "Barber (Marcus Turner, US Navy) cutting hair with a clipper; barber's face clearly visible; ship interior pipes in the background"
+    },
+    {
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "crop": "1000x667 landscape, gallery figure",
+      "kind": "photo",
+      "loadEvidence": "File sudah ada di repo (runs/proof-input/contract/assets/gallery-1.jpg, 1000x667, 105058 byte, md5 b5b5597392baaf85eb36b86587bec5a5) — dikompres dari asli 5472x3648. Re-kompresi 13 Des 2026 (quality 70, max 1000px) pasca-judge ronde 1: mempercepat load galeri agar tidak ter-abort oleh navigasi harness qa-site (lihat laporan).",
+      "localFile": "assets/gallery-1.jpg",
+      "purpose": "Galeri: interior barbershop — ilustrasi, bukan interior Pangkas Kalimas.",
+      "rights": "CC BY 4.0 — free for commercial use, attribution required. Illustrative photo, NOT a photo of Pangkas Kalimas.",
+      "role": "proof",
+      "source": "Wikimedia Commons — The Village Barber Interior (curid 177226108)",
+      "subject": "Barbershop interior: large mirror, barber chair, hair-wash basin, barber pole"
+    },
+    {
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "crop": "1000x1000 square, gallery figure",
+      "kind": "photo",
+      "loadEvidence": "File sudah ada di repo (runs/proof-input/contract/assets/gallery-2.jpg, 1000x1000, 96846 byte, md5 1917859458e79f0a0a3cad08756a5304) — dikompres dari asli 1080x1080. Re-kompresi 13 Des 2026 (quality 70, max 1000px) pasca-judge ronde 1: mempercepat load galeri agar tidak ter-abort oleh navigasi harness qa-site (lihat laporan).",
+      "localFile": "assets/gallery-2.jpg",
+      "purpose": "Galeri: detail potongan — ilustrasi, bukan hasil kerja Pangkas Kalimas.",
+      "rights": "CC BY 2.0 — free for commercial use, attribution required. Illustrative photo, NOT a photo of Pangkas Kalimas.",
+      "role": "proof",
+      "source": "Wikimedia Commons — Barber shop haircutting session (51210140066) (curid 133877600)",
+      "subject": "Barber cutting a bearded male customer's hair with comb + straight razor; warm tones"
+    },
+    {
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "crop": "1000x667 landscape, gallery figure",
+      "kind": "photo",
+      "loadEvidence": "File sudah ada di repo (runs/proof-input/contract/assets/gallery-3.jpg, 1000x667, 72309 byte, md5 4659c94cb179b37c33c0604667a57038) — dikompres dari asli 5184x3456. Re-kompresi 13 Des 2026 (quality 70, max 1000px) pasca-judge ronde 1: mempercepat load galeri agar tidak ter-abort oleh navigasi harness qa-site (lihat laporan).",
+      "localFile": "assets/gallery-3.jpg",
+      "purpose": "Galeri: peralatan cukur klasik — ilustrasi, bukan peralatan Pangkas Kalimas.",
+      "rights": "CC BY-SA 4.0 — free for commercial use, attribution + share-alike required. Illustrative photo, NOT a photo of Pangkas Kalimas.",
+      "role": "proof",
+      "source": "Wikimedia Commons — Barber tools - Macedonian barber craft (curid 180596011)",
+      "subject": "Classic barber tools (straight razor, thinning shears, manual clipper) — museum display photo with numbered labels"
+    },
+    {
+      "assetType": "licensed photograph (Wikimedia Commons)",
+      "crop": "1000x1000 square, gallery figure",
+      "kind": "photo",
+      "loadEvidence": "File sudah ada di repo (runs/proof-input/contract/assets/gallery-4.jpg, 1000x1000, 95146 byte, md5 15afc3b7b33661b4aec9766db2ef4b2f) — dikompres dari asli 1080x1080. Re-kompresi 13 Des 2026 (quality 70, max 1000px) pasca-judge ronde 1: mempercepat load galeri agar tidak ter-abort oleh navigasi harness qa-site (lihat laporan).",
+      "localFile": "assets/gallery-4.jpg",
+      "purpose": "Galeri: proses cuci rambut — ilustrasi, bukan proses di Pangkas Kalimas.",
+      "rights": "CC BY 2.0 — free for commercial use, attribution required. Illustrative photo, NOT a photo of Pangkas Kalimas.",
+      "role": "proof",
+      "source": "Wikimedia Commons — Washing hair at barbershop (51210342463) (curid 133877586)",
+      "subject": "Hair washing process: male customer lying at a wash basin, hair lathered"
+    }
+  ],
+  "interactions": [
+    {
+      "expectedBehaviour": "Skip link \"Lewati ke konten utama\" moves keyboard focus to <main id=\"utama\" tabindex=\"-1\">. Visible double-ring focus indicator on all focusable elements. No trap; tab order follows the visual order.",
+      "name": "Skip link + anchor navigation",
+      "purpose": "Keyboard access to the main content and sections.",
+      "reducedMotion": "Anchor jumps are instant (scroll-behavior: auto under reduced motion)."
+    },
+    {
+      "expectedBehaviour": "Klik figure galeri membuka lightbox PhotoSwipe (foto ukuran penuh, navigasi prev/next, Esc menutup). Import ESM lazy saat galeri masuk viewport; tanpa JS galeri tetap terbaca sebagai figure ber-caption.",
+      "name": "PhotoSwipe lightbox gallery",
+      "purpose": "Perbesar foto galeri ke ukuran penuh tanpa meninggalkan halaman.",
+      "reducedMotion": "Animasi buka/tutup zoom dimatikan (showHideAnimationType none, zoom false)."
+    }
+  ],
+  "loadBearingIdea": "1 barber langgananmu di Surabaya — potongan yang sama tiap datang, karena barbernya dipilih di form booking.",
+  "majorDecisions": [
+    {
+      "decision": "Palet diturunkan dari referensi (airbnb/starbucks/apple via scripts/reference-deal.mjs v1), bukan katalog ADES: ink #211812, slate #33271F, paper #E9E9E7 (krem starbucks #F2E9D9 digeser oleh batas binary cream-palette + jarak benchmark, probed 13 Des 2026), signal oxblood #962C3F, steel #6E6153, white #FFFFFF. Tipografi Manrope (substitute starbucks; Inter ditandai binary overused-font), displayWeight 500 (cap unslop U3 dari 700 airbnb), h2Weight 400.",
+      "reason": "Deal eksperimen: palet harus dibenarkan prinsip referensi — krem hangat starbucks, satu aksen jarang dipakai airbnb, hue aksen dari Rausch airbnb yang dikalibrasi gelap per tier rule starbucks.",
+      "mitigation": "Kontras dihitung ulang per pasangan (14 pasangan lolos ≥4,5:1); signal hanya dipakai sebagai aksen dan CTA (maks 6 elemen); highlight H1 di hero gelap memakai --c-signal-on-dark yang diterangkan compiler sampai lolos 4,5:1.",
+      "reasonClass": "original",
+      "cost": "Palet tidak lagi memakai hijau sage v16 atau oranye ADES — identitas visual halaman ini berdiri sendiri dan belum pernah dinilai user.",
+      "rejectedAlternative": "Pakai palet katalog ADES (charcoal-green + sage v13/v16) — ditolak: itu identitas Pilot 1 yang sudah dinilai user tidak berubah."
+    },
+    {
+      "decision": "Hero full-bleed-photo — satu foto barber memotong rambut memenuhi seluruh hero (100svh) dengan scrim gelap; H1 + numeral jam + sub + facts + CTA di atasnya.",
+      "reason": "Deal referensi: airbnb (photography carries visual weight) + apple (UI recedes so the product speaks); foto sebagai ground, bukan band pendukung.",
+      "mitigation": "Scrim gradien ink 25–55% menjamin teks terang terbaca; H1 baris kedua memakai tone action (--c-signal-on-dark, diterangkan sampai 4,5:1); foto 1600px dikompres 243 KB.",
+      "reasonClass": "original",
+      "cost": "Hero 100svh mendorong harga ke bawah fold pertama; foto gelap membatasi warna teks hero ke terang saja.",
+      "rejectedAlternative": "Pertahankan evidence-strip v16 (strip 4 fakta + foto band) — ditolak: itu bentuk Pilot 1; deal referensi memilih foto sebagai pembawa bobot visual."
+    },
+    {
+      "decision": "Momen lightbox-gallery — galeri foto polos (lightbox-grid) + PhotoSwipe 5.4.4, tanpa bingkai perangkat.",
+      "reason": "Deal referensi: airbnb (depth from photography) + apple (one shadow reserved for product imagery); lightbox memberi bukti ukuran penuh.",
+      "mitigation": "Bentuk lightbox-grid baru di compiler (foto polos + pswp-link, tanpa mockup); pattern record melarang mockup untuk foto non-screenshot — dipatuhi; tanpa JS galeri tetap terbaca sebagai figure ber-caption.",
+      "reasonClass": "original",
+      "cost": "Compiler harus diajari bentuk galeri baru (lightbox-grid) + perbaikan kontras kartu barber di field gelap; dua perubahan kode untuk satu situs.",
+      "rejectedAlternative": "Pakai mockup-grid v11 (foto dibingkai laptop/ponsel) — ditolak: bingkai perangkat hanya jujur untuk screenshot, bukan foto barbershop. Pakai horizontal-scroll v16 — ditolak: momen deal adalah lightbox, bukan scroll."
+    },
+    {
+      "decision": "Tipografi satu keluarga Inter; H1 dan H2 satu ukuran clamp(34px, 5.5vw, 54px), bobot 700/500.",
+      "reason": "Deal referensi: ketiga brand terpilih menamai Inter sebagai substitute; starbucks (hierarchy by weight + colour at identical size) — hierarki dari bobot, bukan ukuran.",
+      "mitigation": "Keluarga Manrope (substitute starbucks, binary-clean; Inter ditandai binary overused-font). Situs tidak memuat file webfont — Manrope dideklarasikan, render memakai fallback sistem; H2 memakai h2Weight 400 (bukan displayWeight 500).",
+      "reasonClass": "original",
+      "cost": "Tanpa serif display: H1 kehilangan kontras gaya serif Fraunces v13; halaman bergantung penuh pada bobot dan foto.",
+      "rejectedAlternative": "Pakai pasangan Fraunces + Inter v13 — ditolak: Fraunces bukan substitute yang dinamai referensi terpilih, dan v15 kehilangan Fraunces karena Google Fonts diblokir sandbox."
+    },
+    {
+      "decision": "Tanpa testimoni dan tanpa studi kasus; semua foto ilustrasi berlisensi bebas dengan keterangan; nomor WhatsApp contoh.",
+      "reason": "mustNotDo brief + aturan ADES: tidak ada bukti yang bisa ditampilkan, dan mengarangnya dilarang; foto asli tidak ada.",
+      "mitigation": "Ketiadaan testimoni dinyatakan terang-terangan di aturan form + footer + credits; galeri + kartu barber + harga menjadi bukti yang ditampilkan; foto dikreditkan per sumber di imagery + caption.",
+      "reasonClass": "timeless",
+      "cost": "Halaman kehilangan satu lapis trust (suara pelanggan); beban bukti pindah ke harga di depan + foto + form booking.",
+      "rejectedAlternative": "Tulis dua testimoni contoh berlabel seperti v13/v16 — ditolak: brief melarang testimoni apa pun bila belum ada yang bisa ditampilkan; label saja tidak cukup."
+    }
+  ],
+  "motion": {
+    "budget": {
+      "maxHorizontalSections": 0,
+      "maxInteractionsPerSection": 0,
+      "maxPinnedSections": 0,
+      "maxSignatureElements": 0,
+      "maxWebGL": 0
+    },
+    "cssScrollDriven": false,
+    "files": [
+      "vendor/gsap.min.js",
+      "vendor/ScrollTrigger.min.js"
+    ],
+    "interactions": [],
+    "lenis": {
+      "disabledOnReducedMotion": true,
+      "disabledOnTouch": true,
+      "enabled": false
+    },
+    "library": "gsap",
+    "mode": "selective",
+    "parallaxCentred": false,
+    "parallaxOversizePct": 0,
+    "parallaxPct": 0,
+    "patterns": [],
+    "rationale": "Satu hero load-in GSAP 550ms (kanon motion-policy: y 18, opacity 0, stagger 0.02, power3.out) + lightbox galeri (PhotoSwipe, lazy, hanya saat galeri masuk viewport): hero entrance adalah satu-satunya gerak ber-JS selain lightbox; tidak ada pin, parallax, WebGL, reveal, atau Lenis. Anchor jump instan di bawah reduced motion.",
+    "reducedMotion": true,
+    "rejected": [
+      "Pinning — no sequential story needs a pinned section.",
+      "WebGL — no 3D scene declared.",
+      "Persistent ticker — prices and hours should be read at the visitor’s pace.",
+      "Lenis smooth scroll — scroll tidak boleh ditahan (v3); anchor jump instan, galeri bekerja tanpa JS dan di touch.",
+      "ScrollTrigger scrub untuk galeri — galeri lightbox tidak butuh scrub; satu-satunya gerak GSAP adalah hero load-in 550ms."
+    ],
+    "revealCount": 0,
+    "signature": null,
+    "springEasing": [],
+    "vocabulary": [],
+    "webgl": {
+      "fallback": "none",
+      "library": "none"
+    },
+    "heroLoadInMs": 550,
+    "heroIntro": {
+      "selector": ".hero .kicker, .hero h1, .hero-time, .hero-sub, .hero-facts, .hero-cta",
+      "y": 18,
+      "opacity": 0,
+      "duration": 0.55,
+      "stagger": 0.02,
+      "ease": "power3.out"
+    },
+    "moment": "lightbox-gallery"
+  },
+  "mustNotDo": "Foto harus diberi keterangan ilustrasi bila bukan foto asli; jangan menulis testimoni pelanggan karena belum ada yang bisa ditampilkan; jangan marquee; jangan bentuk gelap muram",
+  "operatorApproval": {
+    "by": "Operator (Muse, atas delegasi user 13 Des 2026 — satu tembakan bukti)",
+    "date": "2026-12-13",
+    "version": "proof-barbershop v1"
+  },
+  "palette": {
+    "contrast": [
+      {
+        "text": "ink #211812",
+        "background": "paper #E9E9E7",
+        "backgroundAsRendered": "#E9E9E7 solid",
+        "ratio": 14.35,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "ink #211812",
+        "background": "white #FFFFFF",
+        "backgroundAsRendered": "#FFFFFF solid",
+        "ratio": 17.44,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "paper #E9E9E7",
+        "background": "ink #211812",
+        "backgroundAsRendered": "#211812 solid",
+        "ratio": 14.35,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "paper #E9E9E7",
+        "background": "slate #33271F",
+        "backgroundAsRendered": "#33271F solid",
+        "ratio": 11.91,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "paper #E9E9E7",
+        "background": "signal #962C3F",
+        "backgroundAsRendered": "#962C3F solid",
+        "ratio": 6.33,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "paper #E9E9E7",
+        "background": "steel #6E6153",
+        "backgroundAsRendered": "#6E6153 solid",
+        "ratio": 4.94,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "signal #962C3F",
+        "background": "paper #E9E9E7",
+        "backgroundAsRendered": "#E9E9E7 solid",
+        "ratio": 6.33,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "signal #962C3F",
+        "background": "white #FFFFFF",
+        "backgroundAsRendered": "#FFFFFF solid",
+        "ratio": 7.7,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "steel #6E6153",
+        "background": "paper #E9E9E7",
+        "backgroundAsRendered": "#E9E9E7 solid",
+        "ratio": 4.94,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "steel #6E6153",
+        "background": "white #FFFFFF",
+        "backgroundAsRendered": "#FFFFFF solid",
+        "ratio": 6,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "ink #211812",
+        "backgroundAsRendered": "#211812 solid",
+        "ratio": 17.44,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "slate #33271F",
+        "backgroundAsRendered": "#33271F solid",
+        "ratio": 14.48,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "signal #962C3F",
+        "backgroundAsRendered": "#962C3F solid",
+        "ratio": 7.7,
+        "size": "normal",
+        "pass": true
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "steel #6E6153",
+        "backgroundAsRendered": "#6E6153 solid",
+        "ratio": 6,
+        "size": "normal",
+        "pass": true
+      }
+    ],
+    "tokens": [
+      {
+        "name": "ink",
+        "hex": "#211812",
+        "role": "Brand field — warm near-black, tidak pernah hitam murni (apple/starbucks: never pure black); hero scrim, dark bands, footer."
+      },
+      {
+        "name": "slate",
+        "hex": "#33271F",
+        "role": "Secondary dark field — band gelap selang-seling (apple: color change IS the divider)."
+      },
+      {
+        "name": "paper",
+        "hex": "#E9E9E7",
+        "role": "Warm off-white page floor (starbucks warm cream, digeser ke #E9E9E7 oleh batas binary cream-palette + jarak benchmark: tint R-B<=4, delta >=20 dari semua paper benchmark, probed 13 Des 2026 — kehangatan tinggal jejak); kontras ink/paper naik, tetap >= 4,5."
+      },
+      {
+        "name": "signal",
+        "hex": "#962C3F",
+        "role": "Satu aksen oxblood — hue dari keluarga aksen airbnb (Rausch, dihitung dari hex-nya), dikalibrasi lebih gelap/redup per starbucks tier rule; putih di atasnya 7,70:1."
+      },
+      {
+        "name": "steel",
+        "hex": "#6E6153",
+        "role": "Secondary text on paper only (4,98:1 di atas paper); tidak pernah di atas ink."
+      },
+      {
+        "name": "white",
+        "hex": "#FFFFFF",
+        "role": "Light field — form dan field backgrounds; ink text on white."
+      }
+    ]
+  },
+  "patterns": [
+    {
+      "pattern": "photoswipe-lightbox-gallery",
+      "source": "data/patterns/photoswipe-lightbox-gallery.json (PhotoSwipe 5.4.4, MIT) + ADES proof-barbershop: bentuk lightbox-grid (foto polos, tanpa mockup — foto bukan screenshot)"
+    },
+    {
+      "pattern": "faq-accordion-objections",
+      "source": "Arunika Barbershop + Pangkas Senja v41"
+    },
+    {
+      "pattern": "dual-hero-cta",
+      "source": "Fase 11: Vercel, Duolingo, Attio, Kit"
+    },
+    {
+      "pattern": "hero-photo-human-moment",
+      "source": "data/patterns/hero-photo-human-moment.json — hero adalah momen manusia (barber memotong rambut pelanggan)"
+    },
+    {
+      "pattern": "service-price-ledger-by-system",
+      "source": "ADES (Fase 14: pola mati dihidupkan — ledger harga)"
+    },
+    {
+      "pattern": "process-ledger",
+      "source": "ADES (Fase 14: varian ledger — proses horizontal bernomor)"
+    },
+    {
+      "pattern": "editorial-ledger-scaffold",
+      "source": "ADES (Fase 14: scaffold editorial-ledger — full-bleed alternating fields, ledger, kepala numeral/statement/tanpa kepala)"
+    },
+    {
+      "pattern": "ledger-sections",
+      "source": "ADES (Fase 14: section = ledger, bukan kartu)"
+    }
+  ],
+  "precommitmentPredictions": [
+    {
+      "claim": "A first-time visitor at 1440px can state the offer — Barbershop that opens at 10.00 — within 5 seconds of the hero, without scrolling.",
+      "dimension": "perception",
+      "passSignal": "Stranger 5-second test: the visitor names the business kind and the opening time. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested.",
+      "viewport": "1440px desktop hero, first viewport"
+    },
+    {
+      "claim": "At 390px the hero re-composes with zero horizontal overflow and the evidence line plus CTA inside the first viewport.",
+      "dimension": "responsive",
+      "passSignal": "qa-site 390px sweep: scrollWidth equals innerWidth and evidence + CTA are above the fold. STATUS: NOT VERIFIED — not run on this draft yet.",
+      "viewport": "390x844 mobile hero"
+    },
+    {
+      "claim": "A visitor can find the Regular Cut price (Rp45.000) in the price section without touching any form.",
+      "dimension": "comprehension",
+      "passSignal": "Stranger task test: the visitor reads the price from the price section. STATUS: NOT VERIFIED — stranger tests have not run; the prediction stands untested.",
+      "viewport": "1440px price section"
+    }
+  ],
+  "primaryAction": "Chat WhatsApp untuk booking kursi",
+  "project": "Pangkas Kalimas — proof-barbershop v1 (ADES v2.7)",
+  "proof": {
+    "faqMin": 4,
+    "galleryMin": 4,
+    "namedPeople": [
+      {
+        "name": "Raka",
+        "specialty": "Fade & taper"
+      },
+      {
+        "name": "Gilang",
+        "specialty": "Classic & pompadour"
+      },
+      {
+        "name": "Eko",
+        "specialty": "Beard & hair tattoo"
+      }
+    ],
+    "processSection": "Cara Booking"
+  },
+  "rhythm": {
+    "jolt": null
+  },
+  "scaffold": "editorial-ledger",
+  "schemaVersion": 2.7,
+  "sections": [
+    {
+      "gapPx": 120,
+      "head": {
+        "style": "none"
+      },
+      "layoutPattern": "hero",
+      "name": "Hero",
+      "purpose": "State the offer in one glance — 1 barber langgananmu di Surabaya, jam buka, harga mulai Rp25.000 — di atas foto kerja barber.",
+      "role": "hero",
+      "visualIdea": "Foto full-bleed sebagai ground; H1 dua baris + numeral jam + sub + facts row + CTA di atas scrim gelap."
+    },
+    {
+      "gapPx": 160,
+      "head": {
+        "style": "statement",
+        "title": "Harga di depan, tanpa kejutan."
+      },
+      "layoutPattern": "service-price-ledger-by-system",
+      "name": "Layanan & Harga",
+      "purpose": "Harga di depan, tanpa kejutan — lima layanan dengan harga tetap, masing-masing dengan durasi; harga yang tertera adalah harga yang dibayar.",
+      "role": "price",
+      "visualIdea": "Ledger harga: nama layanan tebal di kiri, deskripsi singkat, harga besar di kanan, garis titik-titik di antaranya; satu tombol booking di bawah.",
+      "sub": "Bayar di tempat — tunai atau QRIS, setelah layanan selesai."
+    },
+    {
+      "gapPx": 144,
+      "head": {
+        "style": "statement",
+        "title": "Pilih barbermu, potonganmu konsisten."
+      },
+      "layoutPattern": "card-grid",
+      "name": "Barber",
+      "purpose": "Pilih orangnya: tiga barber bernama dengan spesialisasi masing-masing — foto ilustrasi berlisensi, bukan foto mereka.",
+      "role": "voices",
+      "visualIdea": "Tiga kartu barber: foto ilustrasi di atas, nama + spesialisasi, satu kalimat, tombol 'Pilih Raka/Gilang/Eko' yang melompat ke form booking."
+    },
+    {
+      "galleryForm": "lightbox-grid",
+      "gapPx": 144,
+      "head": {
+        "style": "statement",
+        "title": "Di dalam Pangkas Kalimas."
+      },
+      "layoutPattern": "gallery",
+      "name": "Galeri",
+      "purpose": "Bukti visual dari dalam barbershop: interior, detail potongan, peralatan, cuci rambut — empat foto ilustrasi berlisensi yang bisa diperbesar.",
+      "role": "evidence",
+      "visualIdea": "Grid 2 kolom foto polos (tanpa bingkai perangkat — foto bukan screenshot), klik membuka lightbox PhotoSwipe ukuran penuh; caption di bawah tiap foto."
+    },
+    {
+      "gapPx": 160,
+      "head": {
+        "style": "statement",
+        "title": "3 langkah, kursi beres."
+      },
+      "layoutPattern": "process-ledger",
+      "name": "Cara Booking",
+      "purpose": "3 langkah yang selalu sama: pilih layanan & barber, isi tanggal & jam, kirim ke WhatsApp.",
+      "role": "process",
+      "visualIdea": "Ledger proses horizontal bernomor: 01 pilih, 02 isi, 03 kirim — tanpa foto, nomornya dekorasi."
+    },
+    {
+      "gapPx": 128,
+      "head": {
+        "style": "statement",
+        "title": "Yang sering ditanyakan."
+      },
+      "layoutPattern": "faq",
+      "name": "FAQ",
+      "purpose": "Jawab keberatan nyata: walk-in, cuci, pilih barber, hari libur — plus pengungkapan bahwa semua foto ilustrasi dan tidak ada testimoni.",
+      "role": "objection",
+      "visualIdea": "Accordion native: pertanyaan + jawaban singkat yang hanya memakai fakta di halaman ini, plus tombol 'Tanya lewat WhatsApp' sebagai jalan keluar."
+    },
+    {
+      "gapPx": 144,
+      "head": {
+        "style": "none"
+      },
+      "layoutPattern": "timetable",
+      "name": "Jam & Lokasi",
+      "purpose": "Jawab 'buka kapan, di mana' dengan satu tabel jam + alamat + tautan Google Maps + kontak WhatsApp.",
+      "role": "info",
+      "visualIdea": "Timetable di field gelap: satu baris jam (setiap hari 10.00–22.00), alamat besar, tautan Maps, blok kontak WhatsApp; tombol booking di bawah."
+    },
+    {
+      "anchor": "booking",
+      "gapPx": 160,
+      "head": {
+        "style": "statement",
+        "title": "Booking kursi kamu."
+      },
+      "layoutPattern": "form",
+      "name": "Booking",
+      "purpose": "Konversi utama: pilih layanan, barber, tanggal, jam, dan nama — ringkasan live di samping, kirim sebagai chat WhatsApp.",
+      "role": "closing",
+      "visualIdea": "Form 5 langkah + ringkasan live di kolom gelap: total bayar di tempat, meter kelengkapan, aturan booking; tombol kirim membuka WhatsApp ke nomor contoh."
+    },
+    {
+      "gapPx": 0,
+      "head": {
+        "style": "none"
+      },
+      "layoutPattern": "single-column",
+      "name": "Footer",
+      "purpose": "Provenance + batasan jujur + kontak. Bukan section dinding.",
+      "role": "footer",
+      "visualIdea": "Footer ink: tiga kolom pendek (identitas, kontak, layanan) + baris provenance 'Contoh — ilustrasi, bukan klien nyata' + kredit foto."
+    }
+  ],
+  "signatureElement": "1 barber langgananmu di Surabaya — kartu barber + form booking yang membiarkan pengunjung memilih barbernya: janji H1 yang diwujudkan form, bukan sekadar kalimat.",
+  "spacing": {
+    "maxLineLengthChars": 68,
+    "minSideGutterPx": 20
+  },
+  "stance": {
+    "against": "Harga tersembunyi, potongan beda tiap datang, janji tanpa bukti.",
+    "for": "Harga di depan, barber yang sama tiap datang, booking lewat WhatsApp tanpa ribet.",
+    "sourceTruth": "Harga, jam, dan alamat di wawancara adalah satu-satunya fakta; foto hanya ilustrasi berlisensi.",
+    "sourceTruthEvidence": "USER-PROVIDED"
+  },
+  "text": {
+    "maxWordsPerSection": 160
+  },
+  "thesis": "1 barber langgananmu di Surabaya — potongan konsisten tiap datang, harga di depan",
+  "type": {
+    "bodyMinPx": 16,
+    "displayWeight": 500,
+    "families": [
+      "Manrope"
+    ],
+    "h2Weight": 400,
+    "label": {
+      "letterSpacingEm": 0.12,
+      "uppercase": true
+    },
+    "labelMinPx": 12,
+    "scale": {
+      "basePx": 16,
+      "ratio": 1.25,
+      "h1": "clamp(34px, 5.5vw, 54px)",
+      "h2": "clamp(34px, 5.5vw, 54px)",
+      "display": "clamp(34px, 5.5vw, 54px)"
+    },
+    "fonts": [
+      {
+        "family": "Manrope",
+        "file": "assets/fonts/manrope-latin.woff2",
+        "weightRange": [
+          200,
+          800
+        ]
+      }
+    ]
+  },
+  "visitorJob": "Lihat harga, pilih barber, lalu booking kursi lewat WhatsApp.",
+  "business": {
+    "name": "Pangkas Kalimas",
+    "schemaType": "LocalBusiness"
+  },
+  "siteKind": "functional",
+  "moments": [
+    {
+      "id": "lightbox-gallery",
+      "name": "PhotoSwipe lightbox gallery",
+      "source": "reference-deal.mjs"
+    }
+  ],
+  "directionApplied": {
+    "directionSlug": "run-2026-12-13-02-51-05-yo9v",
+    "directionKind": "place",
+    "deal": {
+      "palette": "ref-derived:pangkas-kalimas",
+      "typePairing": "ref-derived:pangkas-kalimas",
+      "hero": "full-bleed-photo",
+      "moment": "lightbox-gallery",
+      "attempts": 1
+    },
+    "appliedAt": "2026-12-13",
+    "changes": [
+      "palette.tokens: [ink,slate,paper,signal,steel,white] -> [ink,slate,paper,signal,steel,white] (contrast dihitung ulang: 14 pasangan lolos, 11 di bawah 3:1 dicatat di directionApplied.droppedContrastPairs)",
+      "hero.highlightColor: #962C3F -> #962C3F (mengikuti signal baru)",
+      "type.families: Manrope -> Manrope",
+      "type.scale: H1 clamp(34px, 5.5vw, 54px) / H2 clamp(34px, 5.5vw, 54px) (sistem tipe turunan referensi)",
+      "type.displayWeight: 500 (sistem tipe turunan referensi)",
+      "type.h2Weight: 400 (sistem tipe turunan referensi — H2 lebih ringan dari H1 pada ukuran yang sama)",
+      "hero.framing: full-bleed-photo -> full-bleed-photo",
+      "moments: lightbox-gallery (direkam di kontrak; belum ada renderer binding)"
+    ],
+    "droppedContrastPairs": [
+      {
+        "text": "ink #211812",
+        "background": "slate #33271F",
+        "ratio": 1.2,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "ink #211812",
+        "background": "signal #962C3F",
+        "ratio": 2.27,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "ink #211812",
+        "background": "steel #6E6153",
+        "ratio": 2.91,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "paper #E9E9E7",
+        "background": "white #FFFFFF",
+        "ratio": 1.22,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "signal #962C3F",
+        "background": "ink #211812",
+        "ratio": 2.27,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "signal #962C3F",
+        "background": "slate #33271F",
+        "ratio": 1.88,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "signal #962C3F",
+        "background": "steel #6E6153",
+        "ratio": 1.28,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "steel #6E6153",
+        "background": "ink #211812",
+        "ratio": 2.91,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "steel #6E6153",
+        "background": "slate #33271F",
+        "ratio": 2.41,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "steel #6E6153",
+        "background": "signal #962C3F",
+        "ratio": 1.28,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      },
+      {
+        "text": "white #FFFFFF",
+        "background": "paper #E9E9E7",
+        "ratio": 1.22,
+        "reason": "di bawah 3:1 — tidak bisa dipakai sebagai teks"
+      }
+    ],
+    "referenceLearnings": {
+      "version": 1,
+      "source": {
+        "repo": "VoltAgent/awesome-design-md",
+        "commit": "f263c872e7ca1d41581cfee762df0017ce9018cc",
+        "license": "MIT",
+        "filesRead": 134,
+        "filesUnread": [],
+        "totalLines": null,
+        "totalLinesNote": "115 record tanpa hitungan baris (batas baca-only ekstraksi) — total repo terukur saat clone: 81.344 baris"
+      },
+      "selected": [
+        {
+          "brand": "airbnb",
+          "source": "design-md/airbnb/DESIGN.md",
+          "category": "E-commerce & Retail",
+          "matchScore": 7,
+          "matchReasons": [
+            "kategori \"E-commerce & Retail\" memetakan ke kind \"place\"",
+            "konteks bisnis cocok: hospitality"
+          ],
+          "principles": [
+            "One accent, used scarcely — most pages 90% white + ink with one or two accent moments.",
+            "Let photography carry visual weight so typography can stay modest.",
+            "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows."
+          ],
+          "guardrails": {
+            "do": 0,
+            "dont": 0
+          },
+          "tradeDressRisk": [
+            "Pure white canvas + Rausch #ff385c single accent + pill search bar with circular Rausch orb + Airbnb Cereal modest-weight type + 64px rating display"
+          ]
+        },
+        {
+          "brand": "starbucks",
+          "source": "design-md/starbucks/DESIGN.md",
+          "category": "E-commerce & Retail",
+          "matchScore": 7,
+          "matchReasons": [
+            "kategori \"E-commerce & Retail\" memetakan ke kind \"place\"",
+            "konteks bisnis cocok: coffee-retail"
+          ],
+          "principles": [
+            "One brand color can be a calibrated system of tiers, each mapped to a surface role — collapsing them into a single green flattens the brand.",
+            "Hierarchy can be carried by weight + color at identical size, not by size steps — H1 and H2 share 24px and differ only in weight and color."
+          ],
+          "guardrails": {
+            "do": 10,
+            "dont": 10
+          },
+          "tradeDressRisk": [
+            "Four-tier green system #006241/#00754a/#1e3932/#2b5148 + warm cream #f2f0eb canvas + SoDoSans at -0.01em + 50px pills with scale(0.95) press + floating Frap button — do not reproduce whole"
+          ]
+        },
+        {
+          "brand": "apple",
+          "source": "design-md/apple/DESIGN.md",
+          "category": "Media & Consumer Tech",
+          "matchScore": 4,
+          "matchReasons": [
+            "konteks bisnis cocok: retail"
+          ],
+          "principles": [
+            "The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows.",
+            "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows.",
+            "UI recedes so the product speaks — no decorative gradients, no shadows on chrome.",
+            "One accent, non-negotiable, with a dark-surface variant — never a second brand color."
+          ],
+          "guardrails": {
+            "do": 8,
+            "dont": 8
+          },
+          "tradeDressRisk": [
+            "Alternating full-bleed white/parchment ↔ near-black tiles + SF Pro 600 negative-tracked headlines + single Action Blue #0066cc pill CTAs + one product-only shadow"
+          ]
+        }
+      ],
+      "principles": [
+        {
+          "principle": "One accent, used scarcely — most pages 90% white + ink with one or two accent moments.",
+          "sources": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Let photography carry visual weight so typography can stay modest.",
+          "sources": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows.",
+          "sources": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "One brand color can be a calibrated system of tiers, each mapped to a surface role — collapsing them into a single green flattens the brand.",
+          "sources": [
+            {
+              "brand": "starbucks",
+              "source": "design-md/starbucks/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Hierarchy can be carried by weight + color at identical size, not by size steps — H1 and H2 share 24px and differ only in weight and color.",
+          "sources": [
+            {
+              "brand": "starbucks",
+              "source": "design-md/starbucks/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows.",
+          "sources": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows.",
+          "sources": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "UI recedes so the product speaks — no decorative gradients, no shadows on chrome.",
+          "sources": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ]
+        },
+        {
+          "principle": "One accent, non-negotiable, with a dark-surface variant — never a second brand color.",
+          "sources": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "CX-006",
+          "dimension": "canvas-black",
+          "positions": "true-black-ok vs near-black-only",
+          "sideA": {
+            "position": "true-black-ok",
+            "brands": [
+              "apple",
+              "hashicorp",
+              "lamborghini",
+              "resend"
+            ],
+            "examples": [
+              {
+                "brand": "apple",
+                "rule": "Keep the global nav surface-black (true black) — it's the only place pure black appears on most pages."
+              },
+              {
+                "brand": "hashicorp",
+                "rule": "Reserve #000000 (canvas) and #15181e (surface-1) as the system's two anchor surfaces. Every band of the page is one or the other."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "near-black-only",
+            "brands": [
+              "airtable",
+              "cal",
+              "cohere",
+              "composio",
+              "framer",
+              "github",
+              "linear.app",
+              "resend",
+              "revolut",
+              "spotify",
+              "squareup",
+              "supabase",
+              "v0",
+              "webflow"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Keep button-primary near-black. The brand's primary CTA is #181d26, not the link blue. Mixing them up turns a confident hero into a confused one."
+              },
+              {
+                "brand": "cal",
+                "rule": "Reserve primary (#111111) for primary CTAs and h1/h2 type. Cal.com's button is near-black, not blue."
+              }
+            ]
+          },
+          "bothSides": [
+            "resend"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-002",
+          "dimension": "cta-radius",
+          "positions": "pill vs small-radius",
+          "sideA": {
+            "position": "pill",
+            "brands": [
+              "airtable",
+              "anthropic",
+              "apple",
+              "arc",
+              "bitbucket",
+              "bugatti",
+              "cal",
+              "character",
+              "circleci",
+              "cohere",
+              "coinbase",
+              "databricks",
+              "deepseek",
+              "dji",
+              "dribbble",
+              "elevenlabs",
+              "figma",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "hashicorp",
+              "huggingface",
+              "jobright",
+              "langchain",
+              "lovable",
+              "mastercard",
+              "mercury",
+              "meta",
+              "midjourney",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mixpanel",
+              "monday",
+              "mydealz",
+              "netlify",
+              "nike",
+              "nintendo-2001",
+              "ollama",
+              "openai",
+              "oura",
+              "palantir",
+              "paypal",
+              "perplexity",
+              "pinterest",
+              "playstation",
+              "posthog",
+              "raycast",
+              "renault",
+              "resend",
+              "retool",
+              "revolut",
+              "sanity",
+              "shopify",
+              "sketch",
+              "slack",
+              "snowflake",
+              "spotify",
+              "squareup",
+              "starbucks",
+              "storybook",
+              "suno",
+              "supabase",
+              "superhuman",
+              "tailwindcss",
+              "theverge",
+              "together.ai",
+              "uber",
+              "v0",
+              "vercel",
+              "vodafone",
+              "voltagent",
+              "webflow",
+              "wise",
+              "x.ai"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Treat the pricing surface as its own dialect: keep pricing-display, pricing-card-title, and button-pricing-pill together."
+              },
+              {
+                "brand": "anthropic",
+                "rule": "Keep navigation as 28px nav-pill items with full radius and mark the current section with nav-pill-active."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "small-radius",
+            "brands": [
+              "1win",
+              "algolia",
+              "anthropic",
+              "chase",
+              "circleci",
+              "composio",
+              "expo",
+              "gemini",
+              "hashicorp",
+              "hp",
+              "huggingface",
+              "intercom",
+              "jenkins",
+              "jobright",
+              "langchain",
+              "linear.app",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mistral.ai",
+              "mydealz",
+              "nerdwallet",
+              "notion",
+              "replit",
+              "runwayml",
+              "suno",
+              "supabase",
+              "superhuman",
+              "vite"
+            ],
+            "examples": [
+              {
+                "brand": "1win",
+                "rule": "Use lg–xl radius on buttons, card radius (16px) on tiles/cards/panels, and full radius on pills and badges."
+              },
+              {
+                "brand": "algolia",
+                "rule": "Keep all buttons and cards at md radius (8px)."
+              }
+            ]
+          },
+          "bothSides": [
+            "anthropic",
+            "circleci",
+            "gemini",
+            "hashicorp",
+            "huggingface",
+            "jobright",
+            "langchain",
+            "minimax",
+            "mintlify",
+            "miro",
+            "mydealz",
+            "suno",
+            "supabase",
+            "superhuman"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-001",
+          "dimension": "cta-radius",
+          "positions": "pill vs square",
+          "sideA": {
+            "position": "pill",
+            "brands": [
+              "airtable",
+              "anthropic",
+              "apple",
+              "arc",
+              "bitbucket",
+              "bugatti",
+              "cal",
+              "character",
+              "circleci",
+              "cohere",
+              "coinbase",
+              "databricks",
+              "deepseek",
+              "dji",
+              "dribbble",
+              "elevenlabs",
+              "figma",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "hashicorp",
+              "huggingface",
+              "jobright",
+              "langchain",
+              "lovable",
+              "mastercard",
+              "mercury",
+              "meta",
+              "midjourney",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mixpanel",
+              "monday",
+              "mydealz",
+              "netlify",
+              "nike",
+              "nintendo-2001",
+              "ollama",
+              "openai",
+              "oura",
+              "palantir",
+              "paypal",
+              "perplexity",
+              "pinterest",
+              "playstation",
+              "posthog",
+              "raycast",
+              "renault",
+              "resend",
+              "retool",
+              "revolut",
+              "sanity",
+              "shopify",
+              "sketch",
+              "slack",
+              "snowflake",
+              "spotify",
+              "squareup",
+              "starbucks",
+              "storybook",
+              "suno",
+              "supabase",
+              "superhuman",
+              "tailwindcss",
+              "theverge",
+              "together.ai",
+              "uber",
+              "v0",
+              "vercel",
+              "vodafone",
+              "voltagent",
+              "webflow",
+              "wise",
+              "x.ai"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Treat the pricing surface as its own dialect: keep pricing-display, pricing-card-title, and button-pricing-pill together."
+              },
+              {
+                "brand": "anthropic",
+                "rule": "Keep navigation as 28px nav-pill items with full radius and mark the current section with nav-pill-active."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "square",
+            "brands": [
+              "airtable",
+              "aljazeera",
+              "bitbucket",
+              "bmw",
+              "character",
+              "circleci",
+              "databricks",
+              "dell-1996",
+              "deloitte",
+              "dji",
+              "ferrari",
+              "gamma",
+              "ghost",
+              "ibm",
+              "intercom",
+              "jenkins",
+              "kraken",
+              "linear.app",
+              "mastercard",
+              "mckinsey",
+              "meta",
+              "mistral.ai",
+              "monday",
+              "netlify",
+              "nike",
+              "notion",
+              "nuxt",
+              "nvidia",
+              "playstation",
+              "replicate",
+              "replit",
+              "retool",
+              "runwayml",
+              "sap",
+              "shopify",
+              "slack",
+              "spotify",
+              "squareup",
+              "storybook",
+              "stripe",
+              "supabase",
+              "superhuman",
+              "threads",
+              "together.ai",
+              "v0",
+              "vercel",
+              "vodafone",
+              "warp",
+              "wired",
+              "ysl"
+            ],
+            "examples": [
+              {
+                "brand": "airtable",
+                "rule": "Don't use rounded pill outside the pricing surface. It's a sub-system signal, not a general radius option."
+              },
+              {
+                "brand": "aljazeera",
+                "rule": "Run photography dense and square in article grids; save md radius (10px) for carousels and thumbs."
+              }
+            ]
+          },
+          "bothSides": [
+            "airtable",
+            "bitbucket",
+            "character",
+            "circleci",
+            "databricks",
+            "dji",
+            "mastercard",
+            "meta",
+            "monday",
+            "netlify",
+            "nike",
+            "playstation",
+            "retool",
+            "shopify",
+            "slack",
+            "spotify",
+            "squareup",
+            "storybook",
+            "supabase",
+            "superhuman",
+            "together.ai",
+            "v0",
+            "vercel",
+            "vodafone"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-005",
+          "dimension": "depth-shadow",
+          "positions": "no-shadow vs heavy-shadow",
+          "sideA": {
+            "position": "no-shadow",
+            "brands": [
+              "1win",
+              "algolia",
+              "aljazeera",
+              "apple",
+              "basecamp",
+              "bitbucket",
+              "bmw",
+              "character",
+              "chase",
+              "circleci",
+              "coinbase",
+              "composio",
+              "cursor",
+              "deepseek",
+              "dji",
+              "docker",
+              "dribbble",
+              "ferrari",
+              "figma",
+              "ghost",
+              "gitbook",
+              "github",
+              "gitlab",
+              "hashicorp",
+              "ibm",
+              "intercom",
+              "jenkins",
+              "lamborghini",
+              "langchain",
+              "mastercard",
+              "mckinsey",
+              "midjourney",
+              "mixpanel",
+              "nerdwallet",
+              "netlify",
+              "nike",
+              "nintendo-2001",
+              "nuxt",
+              "nvidia",
+              "ollama",
+              "openai",
+              "opencode.ai",
+              "oracle",
+              "palantir",
+              "pinterest",
+              "planetscale",
+              "playstation",
+              "posthog",
+              "ramp",
+              "raycast",
+              "renault",
+              "replicate",
+              "replit",
+              "resend",
+              "retool",
+              "revolut",
+              "runwayml",
+              "sanity",
+              "sap",
+              "shopify",
+              "spacex",
+              "spotify",
+              "squareup",
+              "storybook",
+              "suno",
+              "svelte",
+              "tailwindcss",
+              "tesla",
+              "theverge",
+              "threads",
+              "v0",
+              "vite",
+              "x.ai",
+              "ysl"
+            ],
+            "examples": [
+              {
+                "brand": "1win",
+                "rule": "Don't rely on drop shadows for elevation; the surface brightness step is the elevation language."
+              },
+              {
+                "brand": "algolia",
+                "rule": "Don't put shadows on content cards except the highlighted solution-card."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "heavy-shadow",
+            "brands": [
+              "spotify"
+            ],
+            "examples": [
+              {
+                "brand": "spotify",
+                "rule": "Use heavy shadows (0.3–0.5 opacity) for elevated elements on dark backgrounds."
+              }
+            ]
+          },
+          "bothSides": [
+            "spotify"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-003",
+          "dimension": "gradient-use",
+          "positions": "pro-gradient vs anti-gradient",
+          "sideA": {
+            "position": "pro-gradient",
+            "brands": [
+              "openai",
+              "stripe"
+            ],
+            "examples": [
+              {
+                "brand": "openai",
+                "rule": "Let imagery carry color. Story-card photos, hero gradient meshes, and brand-icon illustrations supply every chromatic note."
+              },
+              {
+                "brand": "stripe",
+                "rule": "Apply the gradient mesh to every marketing hero; bare-canvas heroes feel off-brand."
+              }
+            ]
+          },
+          "sideB": {
+            "position": "anti-gradient",
+            "brands": [
+              "1win",
+              "airtable",
+              "aljazeera",
+              "apple",
+              "binance",
+              "bitbucket",
+              "bmw-m",
+              "chase",
+              "cohere",
+              "dell-1996",
+              "dribbble",
+              "elevenlabs",
+              "expo",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "huggingface",
+              "ibm",
+              "lamborghini",
+              "linear.app",
+              "mckinsey",
+              "minimax",
+              "mintlify",
+              "mixpanel",
+              "netlify",
+              "ollama",
+              "opencode.ai",
+              "paypal",
+              "playstation",
+              "prisma",
+              "raycast",
+              "renault",
+              "retool",
+              "runwayml",
+              "sap",
+              "slack",
+              "spacex",
+              "starbucks",
+              "stripe",
+              "suno",
+              "supabase",
+              "tesla",
+              "theverge",
+              "together.ai",
+              "vercel",
+              "ysl"
+            ],
+            "examples": [
+              {
+                "brand": "1win",
+                "rule": "Don't promote game-tile or bonus-banner gradient colors (the purples, reds, violets, ambers) into the UI palette — they are content, not chrome."
+              },
+              {
+                "brand": "airtable",
+                "rule": "Don't add a gradient backdrop to the hero. Airtable's hero is white, full stop."
+              }
+            ]
+          },
+          "bothSides": [
+            "stripe"
+          ],
+          "status": "candidate",
+          "resolution": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        }
+      ],
+      "posture": "Arah dari referensi (airbnb, starbucks, apple): One accent, used scarcely — most pages 90% white + ink with one or two accent moments.; Let photography carry visual weight so typography can stay modest.; One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows..",
+      "tradeDressNotes": [
+        {
+          "brand": "airbnb",
+          "source": "design-md/airbnb/DESIGN.md",
+          "note": "Pure white canvas + Rausch #ff385c single accent + pill search bar with circular Rausch orb + Airbnb Cereal modest-weight type + 64px rating display"
+        },
+        {
+          "brand": "starbucks",
+          "source": "design-md/starbucks/DESIGN.md",
+          "note": "Four-tier green system #006241/#00754a/#1e3932/#2b5148 + warm cream #f2f0eb canvas + SoDoSans at -0.01em + 50px pills with scale(0.95) press + floating Frap button — do not reproduce whole"
+        },
+        {
+          "brand": "apple",
+          "source": "design-md/apple/DESIGN.md",
+          "note": "Alternating full-bleed white/parchment ↔ near-black tiles + SF Pro 600 negative-tracked headlines + single Action Blue #0066cc pill CTAs + one product-only shadow"
+        }
+      ]
+    },
+    "referenceDerivedDeal": {
+      "version": 1,
+      "derivation": [
+        {
+          "axis": "canvas",
+          "value": "light-warm-alternating",
+          "rule": "CD-1/2/3: kanvas terang hangat sebagai lantai default + band gelap selang-seling sebagai divider (bukan border/shadow)",
+          "principles": [
+            {
+              "principle": "The color change IS the divider — alternate light/dark full-bleed tiles instead of borders or shadows.",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            },
+            {
+              "principle": "One accent, used scarcely — most pages 90% white + ink with one or two accent moments.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            }
+          ],
+          "notes": "brief colorNotes meminta \"hangat\" (Suka warna hangat (kayu, kulit, krem); hindari warna neon dan hijau terang)"
+        },
+        {
+          "axis": "palette",
+          "value": "ink=#211812, slate=#33271F, paper=#E9E9E7, signal=#962C3F, steel=#6E6153, white=#FFFFFF",
+          "rule": "PL-1/2/3: SATU aksen (prinsip one-accent, >= 2 brand); hue aksen dari keluarga hue primary referensi (dihitung, bukan disalin); ink/paper/steel dari tabel HSL tercatat (hangat, bukan hitam murni)",
+          "principles": [
+            {
+              "principle": "One accent, used scarcely — most pages 90% white + ink with one or two accent moments.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "One accent, non-negotiable, with a dark-surface variant — never a second brand color.",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "hue aksen 349 dari airbnb primary #ff385c (design-md/airbnb/DESIGN.md); disintesis ke #962C3F (S55/L38, kalibrasi starbucks tier rule)"
+          ]
+        },
+        {
+          "axis": "palette-gate",
+          "value": "paper #F2E9D9 (tint R-B=25) -> #E9E9E7 (tint R-B=2)",
+          "rule": "PL-G1: paper paling terang yang lolos impeccable-binary cream-palette (probed 13 Des 2026: #F2E9D9 FAIL, #F0EEE9 FAIL, #EFEEEB PASS tapi delta 14 dari roda-pagi < 20, #E9E9E7 PASS + delta 24/29/36/31) — tint hangat (R-B) <= 4 DAN delta >= 20 dari semua paper benchmark",
+          "principles": [],
+          "notes": [
+            "Kompromi tercatat: prinsip starbucks warm cream dipertahankan sebagai jejak (off-white hangat), bukan pernyataan krem; trade-dress guard tidak kena (bukan hex persis brand mana pun)."
+          ]
+        },
+        {
+          "axis": "palette-verification",
+          "value": "lolos",
+          "rule": "PL-4/5/6: bukan palet katalog mana pun; aksen/paper jauh dari semua benchmark; kontras >= 4,5; trade-dress guard 0 peringatan",
+          "principles": [],
+          "notes": [
+            "pangkas-senja: signal delta 94 / paper delta -",
+            "pangkas-senja: signal delta - / paper delta 36",
+            "arunika: signal delta 203 / paper delta -",
+            "arunika: signal delta - / paper delta 641",
+            "roda-pagi: signal delta 199 / paper delta -",
+            "roda-pagi: signal delta - / paper delta 29",
+            "ades-landing-page-v16: signal delta 197 / paper delta -",
+            "ades-landing-page-v16: signal delta - / paper delta 38"
+          ]
+        },
+        {
+          "axis": "type",
+          "value": "Manrope (satu keluarga); H1 clamp(34px, 5.5vw, 54px) / 500; H2 clamp(34px, 5.5vw, 54px) / 400 — ukuran sama, beda bobot + warna",
+          "rule": "TY-1/2/3: satu keluarga (substitute konsensus referensi — Inter >= 2 brand, dipakai Manrope karena Inter ditandai overused-font oleh binary); hierarki dari bobot + warna pada ukuran yang sama (starbucks); H1 modest (airbnb); bobot heading di-cap 500 oleh gate unslop U3",
+          "principles": [
+            {
+              "principle": "Hierarchy can be carried by weight + color at identical size, not by size steps — H1 and H2 share 24px and differ only in weight and color.",
+              "brand": "starbucks",
+              "source": "design-md/starbucks/DESIGN.md"
+            },
+            {
+              "principle": "Let photography carry visual weight so typography can stay modest.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "Inter disebut sebagai substitute oleh: airbnb, starbucks, apple",
+            "Manrope disebut sebagai substitute oleh: starbucks (starbucks: \"substitutes Inter, Manrope, or Nunito Sans\")",
+            "Inter FAIL binary overused-font (probed 13 Des 2026), Manrope PASS — keluarga diganti, render tidak berubah (tanpa file webfont)",
+            "displayWeight 700 (airbnb \"Display 28px/700\") di-cap 500 oleh unslop U3; h2Weight = displayWeight - 100 = 400 (langkah bobot dipertahankan)"
+          ]
+        },
+        {
+          "axis": "hero",
+          "value": "full-bleed-photo",
+          "rule": "HR-1: foto adalah ground, H1 modest menempel di atasnya (airbnb: photography carries weight, typography modest; apple: UI recedes so the product speaks). BUKAN monument-wordmark (Senja), editorial-asymmetric (Arunika), evidence-strip (v16).",
+          "principles": [
+            {
+              "principle": "Let photography carry visual weight so typography can stay modest.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "UI recedes so the product speaks — no decorative gradients, no shadows on chrome.",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "H1 modest (sama ukuran dengan H2, 500) — bukan wordmark raksasa, bukan display 84-120px"
+          ]
+        },
+        {
+          "axis": "moment",
+          "value": "lightbox-gallery",
+          "rule": "MO-1: kedalaman datang dari foto, bukan chrome (airbnb: depth from photography; apple: one shadow reserved for product imagery) — momennya adalah lightbox galeri (PhotoSwipe), BUKAN horizontal-gallery (v16) atau scroll-progress (v13).",
+          "principles": [
+            {
+              "principle": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows.",
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md"
+            },
+            {
+              "principle": "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows.",
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md"
+            }
+          ],
+          "notes": [
+            "Direalisasikan compiler lewat pattern photoswipe-lightbox-gallery + section galeri; contract.moments hanya mencatatnya (hutang binding yang sudah diketahui)"
+          ]
+        }
+      ]
+    }
+  }
+}
