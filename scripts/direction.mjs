@@ -595,6 +595,128 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
   return direction;
 }
 
+/**
+ * Fase 22 (Pekerja C) — reuse gate: bolehkah file direction yang sudah
+ * ada dipakai ulang untuk kontrak yang sedang dibangun?
+ *
+ * Aturan (temuan Fase 22 leg B: pipeline --contract menunjuk kontrak
+ * live v15 memakai lagi direction-v13.json — Fraunces/Inter, paper
+ * #F6F4EE — menimpa kontrak v15 yang system-ui + paper #F5F5F5, lalu
+ * judge gagal dengan benar):
+ * - COCOK = keempat sumbu deal sama dengan kontrak: palet, type
+ *   pairing, hero, momen — dicek terhadap contract.directionApplied.deal
+ *   DAN isi kontrak saat ini (token palet, type.families, hero.framing,
+ *   moments). Satu sumbu tidak cocok = TIDAK BOLEH reuse.
+ * - Palet + type TIDAK BOLEH dibandingkan dari id saja: id palet hasil
+ *   pin adalah "pinned:<slug>" (berbeda slug = berbeda id walau token
+ *   sama — v13 dan fresh-deal v15 sama-sama "pinned:ades-landing-page"
+ *   tapi paper-nya #F6F4EE vs #F5F5F5), dan id typePairing hasil pin
+ *   juga "pinned:<slug>". Yang dibandingkan adalah ISI: signature
+ *   token palet (nama=hex) dan daftar families type. Id hanya fallback
+ *   bila isi tidak tersedia di salah satu sisi.
+ * - Versi record direction harus sama dengan DIRECTION_VERSION — file
+ *   tanpa version tidak bisa dibuktikan sama, jadi ditolak (fail closed).
+ * - Fungsi ini murni + total (tidak pernah throw): input yang tidak
+ *   lengkap menghasilkan match:false dengan alasan, bukan crash —
+ *   pemanggil (run-pipeline §4) jatuh ke fresh-deal dan mencatat
+ *   alasannya di laporan tahap direction.
+ *
+ * Perilaku bila tidak cocok (diputuskan Fase 22 Pekerja C): FRESH-DEAL,
+ * bukan eskalasi. Alasan: kontrak adalah sumber kebenaran yang sudah
+ * disetujui operator; file direction basi adalah keadaan rutin setelah
+ * kontrak direvisi — eskalasi akan memblokir tiap re-run. Fresh-deal
+ * tidak bisa diam-diam mengembalikan arah basi karena deal baru
+ * diturunkan dari input saat ini, dan penolakan reuse dicatat eksplisit
+ * di step-4 (alasan per file) agar operator melihatnya. Pin operator
+ * dicek TERPISAH di run-pipeline (pin menang atas reuse).
+ *
+ * @returns {{ match: boolean, mismatches: string[] }}
+ */
+export function directionMatchesContract(direction, contract) {
+  const mismatches = [];
+  const applied = contract?.directionApplied?.deal;
+  if (!applied || typeof applied !== 'object') {
+    return { match: false, mismatches: ['kontrak tidak membawa directionApplied.deal — tidak ada arah yang bisa dicocokkan'] };
+  }
+  const deal = direction?.deal ?? {};
+
+  // Versi record harus sama — file tanpa version tidak bisa dibuktikan.
+  if (direction?.version === undefined) {
+    mismatches.push(`direction tanpa version (tidak bisa dipastikan sama dengan DIRECTION_VERSION ${DIRECTION_VERSION})`);
+  } else if (direction.version !== DIRECTION_VERSION) {
+    mismatches.push(`version direction ${direction.version} != DIRECTION_VERSION ${DIRECTION_VERSION}`);
+  }
+
+  // Palet: bandingkan ISI token (nama=hex), bukan id "pinned:<slug>".
+  const tokenSig = (tokens) => (tokens ?? [])
+    .map((t) => `${String(t?.name ?? '').toLowerCase()}=${String(t?.hex ?? '').toUpperCase()}`)
+    .sort().join(';');
+  const candTokens = deal.palette?.tokens ?? [];
+  const contractTokens = contract?.palette?.tokens ?? [];
+  const paperHex = (tokens) => (tokens ?? []).find((t) => String(t?.name ?? '').toLowerCase() === 'paper')?.hex ?? null;
+  if (candTokens.length > 0 && contractTokens.length > 0) {
+    if (tokenSig(candTokens) !== tokenSig(contractTokens)) {
+      const cp = paperHex(contractTokens); const dp = paperHex(candTokens);
+      mismatches.push(cp && dp && cp.toUpperCase() !== dp.toUpperCase()
+        ? `palet tidak cocok: paper kontrak ${cp} vs direction ${dp}`
+        : 'palet tidak cocok: token direction berbeda dari token kontrak');
+    }
+  } else {
+    // Fallback id bila salah satu sisi tidak membawa token.
+    const candId = direction?.paletteIdForHistory ?? deal.palette?.id ?? null;
+    if (applied.palette && candId && applied.palette !== candId) {
+      mismatches.push(`palet tidak cocok: directionApplied.palette ${applied.palette} vs direction ${candId} (token tidak tersedia untuk dibandingkan)`);
+    } else if (!applied.palette || !candId) {
+      mismatches.push('palet tidak bisa diverifikasi: directionApplied.palette / token direction tidak tersedia');
+    }
+  }
+
+  // Type pairing: bandingkan families (display+text) dengan
+  // contract.type.families; id hanya fallback.
+  const candFamilies = [deal.typePairing?.display, deal.typePairing?.text].filter(Boolean);
+  const contractFamilies = contract?.type?.families ?? [];
+  const normFamilies = (arr) => [...new Set(arr.map((f) => String(f).toLowerCase()))];
+  const sameFamilies = (a, b) => {
+    const na = normFamilies(a); const nb = normFamilies(b);
+    return na.length > 0 && na.length === nb.length
+      && [...na].sort().join('|') === [...nb].sort().join('|');
+  };
+  if (candFamilies.length > 0 && contractFamilies.length > 0) {
+    if (!sameFamilies(candFamilies, contractFamilies)) {
+      mismatches.push(`type tidak cocok: kontrak ${contractFamilies.join(' + ')} vs direction ${candFamilies.join(' + ')}`);
+    }
+  } else if (applied.typePairing && deal.typePairing?.id && applied.typePairing !== deal.typePairing.id) {
+    mismatches.push(`type tidak cocok: directionApplied.typePairing ${applied.typePairing} vs direction ${deal.typePairing.id} (families tidak tersedia untuk dibandingkan)`);
+  } else if (!applied.typePairing || !deal.typePairing?.id) {
+    mismatches.push('type tidak bisa diverifikasi: directionApplied.typePairing / typePairing direction tidak tersedia');
+  }
+
+  // Hero: harus sama dengan directionApplied DAN hero.framing kontrak
+  // saat ini (kontrak bisa diedit operator setelah directionApplied).
+  if (applied.hero && deal.hero?.id && applied.hero !== deal.hero.id) {
+    mismatches.push(`hero tidak cocok: directionApplied.hero ${applied.hero} vs direction ${deal.hero.id}`);
+  } else if (!applied.hero || !deal.hero?.id) {
+    mismatches.push('hero tidak bisa diverifikasi: directionApplied.hero / hero direction tidak tersedia');
+  }
+  if (contract?.hero?.framing && deal.hero?.id && contract.hero.framing !== deal.hero.id) {
+    mismatches.push(`hero tidak cocok: hero.framing kontrak saat ini ${contract.hero.framing} vs direction ${deal.hero.id}`);
+  }
+
+  // Momen: harus sama dengan directionApplied DAN terdaftar di
+  // contract.moments (bila kontrak mendaftarkannya).
+  if (applied.moment && deal.moment?.id && applied.moment !== deal.moment.id) {
+    mismatches.push(`moment tidak cocok: directionApplied.moment ${applied.moment} vs direction ${deal.moment.id}`);
+  } else if (!applied.moment || !deal.moment?.id) {
+    mismatches.push('moment tidak bisa diverifikasi: directionApplied.moment / moment direction tidak tersedia');
+  }
+  const contractMoments = (contract?.moments ?? []).map((m) => m?.id).filter(Boolean);
+  if (contractMoments.length > 0 && deal.moment?.id && !contractMoments.includes(deal.moment.id)) {
+    mismatches.push(`moment tidak cocok: ${deal.moment.id} tidak terdaftar di contract.moments (${contractMoments.join(', ')})`);
+  }
+
+  return { match: mismatches.length === 0, mismatches };
+}
+
 function loadJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
