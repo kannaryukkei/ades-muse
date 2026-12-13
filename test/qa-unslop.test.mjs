@@ -31,6 +31,19 @@ test('unslop: sloppy fixture fails the exact-value passes and mode is heavy', (t
   assert.equal(mode, 'heavy');
 });
 
+test('unslop: clamp() tracking size is the max px value, not the digit soup', (t) => {
+  // Fase 22 (run pilot-e2e-5): "clamp(28px, 4vw, 40px)" used to parse as
+  // 28440px and demand -0.03em; the real rendered size tops out at 40px,
+  // whose rule is -0.02em. -0.02em must pass, -0.01em must still fail.
+  const passDir = stageFixture(t, 'clamp-tracking-pass', CLEAN_CONTRACT);
+  const { passes: passPasses } = runUnslop(passDir);
+  assert.equal(passById(passPasses, 'U3', 'U3-tracking')?.status, 'pass');
+  const failDir = stageFixture(t, 'clamp-tracking-fail', CLEAN_CONTRACT);
+  const { passes: failPasses } = runUnslop(failDir);
+  assert.equal(passById(failPasses, 'U3', 'U3-tracking')?.status, 'fail');
+  assert.match(passById(failPasses, 'U3', 'U3-tracking').detail, /-0\.01em/);
+});
+
 test('unslop: the report format is explicit per pass', (t) => {
   const dir = stageFixture(t, 'clean', CLEAN_CONTRACT);
   const { passes } = runUnslop(dir);
