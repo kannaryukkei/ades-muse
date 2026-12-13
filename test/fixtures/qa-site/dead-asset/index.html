@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dead asset fixture</title>
+<meta name="description" content="Fixture for qa-site: a genuinely missing local image must still fail MAJOR.">
+<style>body{margin:0;font-family:system-ui} header{position:fixed;top:0;left:0;right:0;height:56px;background:#222;color:#fff} .hero{min-height:100svh;background:#333;color:#fff} .hero h1{font-size:48px} section{padding:56px 20px} img{max-width:100%;height:auto}</style>
+</head>
+<body>
+<header>Fixture</header>
+<main>
+<section class="hero">
+<h1>Dead asset fixture</h1>
+<p>One eager above-fold image points at a file that does not exist.</p>
+<img src="missing.jpg" alt="This file does not exist" width="800" height="600">
+</section>
+<section><h2>Below</h2><p>Enough content to make the page scrollable.</p></section>
+</main>
+</body>
+</html>

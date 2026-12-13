@@ -58,6 +58,7 @@ import {
   HALLMARK_WAIVER_MAX_CONSECUTIVE, check, countByStatus, writeReport,
 } from './qa-review-shared.mjs';
 import { wordBudget, WORDS_PER_WINDOW, PROSE_EXCLUDE_SELECTOR } from '../src/compiler/site-kind.mjs';
+import { acquireBrowser } from './browser-pool.mjs';
 
 // ---------------------------------------------------------------------------
 // Small scanners
@@ -1024,13 +1025,12 @@ if (isMain) {
   let renderedChecks = [];
   try {
     const { chromium } = await import('playwright');
-    // --allow-file-access-from-files: render over file:// like same-origin
-    // deployment, so a self-hosted font actually loads (see qa-site.mjs —
-    // without it Chromium CORS-blocks local woff2 and measurements use the
-    // fallback face). A missing font still fails as a failed request.
-    const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+    // Fase 23: pakai browser pool bila ADES_BROWSER_POOL_ENDPOINT diset
+    // (orchestrate), kalau tidak launch sendiri seperti dulu.
+    const { browser, owned } = await acquireBrowser(chromium);
+    let page = null;
     try {
-      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       await page.goto(pathToFileURL(resolve(siteDir, 'index.html')).href, { waitUntil: 'load', timeout: 30000 });
       const r1440 = await auditRenderedHallmark(page);
       renderedChecks = r1440.checks;
@@ -1081,7 +1081,8 @@ if (isMain) {
         }
       }
     } finally {
-      await browser.close();
+      if (page) { try { await page.context().close(); } catch { /* sudah tertutup */ } }
+      if (owned) { try { await browser.close(); } catch { /* sudah tertutup */ } }
     }
   } catch (err) {
     console.error(`rendered audit tidak jalan (${err.message.split('\n')[0]}) — cek render jadi NOT_VERIFIED`);

@@ -206,6 +206,7 @@ import {
   webglFallbackVisible,
   layoutShiftOk,
 } from './v25-measure.mjs';
+import { acquireBrowser } from './browser-pool.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -1269,8 +1270,14 @@ async function main() {
   // test/qa-site.test.mjs). This is a harness correction, not a loosening —
   // same precedent as the Q06 aborted-request classification.
   let browser;
+  let browserOwned = true;
   try {
-    browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+    // Fase 23: pakai browser pool bila ADES_BROWSER_POOL_ENDPOINT diset
+    // (orchestrate), kalau tidak launch sendiri seperti dulu. Launch
+    // kedua --disable-webgl (probe GL) TIDAK disentuh — tetap sendiri.
+    const acquired = await acquireBrowser(chromium);
+    browser = acquired.browser;
+    browserOwned = acquired.owned;
   } catch (err) {
     // Degrade gracefully: no render is claimed, static checks only.
     console.error(`\nCHROMIUM UNAVAILABLE — no live render was performed: ${err.message.split('\n')[0]}`);
@@ -2236,7 +2243,10 @@ async function main() {
 
     report.rendered = true;
   } finally {
-    await browser.close();
+    // Tutup context utama sendiri; browser pool (bila dipakai) tetap
+    // hidup — hanya browser milik sendiri yang ditutup di sini.
+    try { await context.close(); } catch { /* sudah tertutup */ }
+    if (browserOwned) { try { await browser.close(); } catch { /* sudah tertutup */ } }
   }
 
   // NOTE: `findings` (module-level) is the live list; report.findings is only

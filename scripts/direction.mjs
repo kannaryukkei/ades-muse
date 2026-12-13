@@ -534,6 +534,10 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       hero: derived.deal.hero,
       moment: derived.deal.moment,
       typeSystem: derived.deal.typeSystem,
+      // Fase 23 (Tugas B): deal turunan referensi membawa layout
+      // (komposisi section + grid + ritme spacing, diturunkan
+      // reference-deal.mjs dari prinsip/layoutPatterns referensi).
+      layout: derived.deal.layout,
     };
     if (usedTuples.has(tupleOf(candidate))) {
       throw new Error(
@@ -586,6 +590,14 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
     boldElement: dealt.moment.name,
     // Fase 22: postur dari pembelajaran referensi (bukan verdict user).
     referencePosture: referenceLearnings?.posture ?? null,
+    // Fase 23 (Tugas B): layout yang di-deal, bila ada — komposisi,
+    // grid, dan ritme spacing yang dibaca design-preview.mjs. Deal
+    // katalog tidak membawa layout (null eksplisit, bukan karangan).
+    layout: dealt.layout ? {
+      composition: dealt.layout.composition,
+      grid: dealt.layout.grid,
+      spacing: dealt.layout.spacing,
+    } : null,
     avoid: [
       'klaster anti-default V1–V5 (lihat data/anti-default-veto.json)',
       'numeral 01/02/03 pada kepala section yang bukan urutan (V6)',
@@ -622,6 +634,10 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
       typePairing: dealt.typePairing,
       hero: dealt.hero,
       moment: dealt.moment,
+      // Fase 23 (Tugas B): layout hanya ada bila deal-nya turunan
+      // referensi — deal katalog tidak membawa layout (perilaku lama
+      // tidak berubah; preview mencatat ketiadaan ini, bukan mengarang).
+      ...(dealt.layout ? { layout: dealt.layout } : {}),
       historyComparedAgainst: sameKind.length,
       historyClashOnFirstDeal: dealt.attempts > 1,
     },
@@ -765,6 +781,18 @@ export function directionMatchesContract(direction, contract) {
   const contractMoments = (contract?.moments ?? []).map((m) => m?.id).filter(Boolean);
   if (contractMoments.length > 0 && deal.moment?.id && !contractMoments.includes(deal.moment.id)) {
     mismatches.push(`moment tidak cocok: ${deal.moment.id} tidak terdaftar di contract.moments (${contractMoments.join(', ')})`);
+  }
+
+  // Layout (Fase 23 Tugas B): dibandingkan HANYA bila kandidat membawa
+  // layout (deal turunan referensi). Kontrak yang directionApplied-nya
+  // ditulis sebelum layout ada (atau direction katalog tanpa layout)
+  // tidak dibandingkan pada sumbu ini — bukan alasan menolak reuse.
+  if (deal.layout) {
+    if (!applied.layout) {
+      mismatches.push('layout tidak bisa diverifikasi: direction membawa layout turunan referensi tapi directionApplied kontrak tidak mencatat layout (kontrak diterapkan sebelum Fase 23 / apply-direction lama)');
+    } else if (JSON.stringify(deal.layout) !== JSON.stringify(applied.layout)) {
+      mismatches.push('layout tidak cocok: grid/komposisi/spacing direction berbeda dari yang tercatat di directionApplied kontrak');
+    }
   }
 
   return { match: mismatches.length === 0, mismatches };

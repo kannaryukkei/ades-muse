@@ -139,11 +139,11 @@ test('lanjut dengan --confirm: stack/direction/contract + laporan 3 hal lengkap 
   const { toolDir, runsRoot } = makeWork(t);
   const r = runPipeline([
     '--confirm', PILOT_BRIEF, '--contract', PILOT_CONTRACT,
-    '--out', runsRoot, '--run-id', 't3', '--stop-after', 'contract',
+    '--out', runsRoot, '--run-id', 't3', '--stop-after', 'contract', '--design-approved',
   ], { ADES_TOOL_DIR: toolDir });
   assert.equal(r.status, 12, `harus exit 12 STOPPED_AT: ${r.stdout}\n${r.stderr}`);
   const runDir = join(runsRoot, 't3');
-  for (const [n, name] of [[1, 'intake'], [2, 'parse'], [3, 'stack'], [4, 'direction'], [5, 'contract']]) {
+  for (const [n, name] of [[1, 'intake'], [2, 'parse'], [3, 'stack'], [4, 'direction'], [5, 'design-preview'], [6, 'gate'], [7, 'contract']]) {
     const s = readStep(runDir, n, name);
     assert.ok(s.input !== undefined && s.input !== null, `step ${n} harus punya input`);
     assert.ok(s.output !== undefined && s.output !== null, `step ${n} harus punya output`);
@@ -156,9 +156,9 @@ test('lanjut dengan --confirm: stack/direction/contract + laporan 3 hal lengkap 
   assert.equal(s2.status, 'SKIPPED', 'parse dilewati bila --confirm diberikan');
   const s3 = readStep(runDir, 3, 'stack');
   assert.deepEqual(s3.output.core, ['static-site']);
-  const s5 = readStep(runDir, 5, 'contract');
+  const s5 = readStep(runDir, 7, 'contract');
   assert.ok(s5.output.directionApplied, 'kontrak harus punya directionApplied dari apply-direction');
-  assert.ok(!existsSync(join(runDir, 'step-6-build.json')), 'harus berhenti di --stop-after contract');
+  assert.ok(!existsSync(join(runDir, 'step-8-build.json')), 'harus berhenti di --stop-after contract');
 });
 
 test('tool Pekerja A hilang tanpa override → BLOCKED, bukan lolos diam-diam', { timeout: 60000 }, (t) => {
@@ -193,10 +193,10 @@ test('ades run: CLI meneruskan ke runner dan berhenti setelah parse', { timeout:
 test('draft tanpa --contract gagal di tahap contract (gate tidak dilonggarkan)', { timeout: 120000 }, (t) => {
   const { toolDir, runsRoot } = makeWork(t);
   const r = runPipeline([
-    '--confirm', PILOT_BRIEF, '--out', runsRoot, '--run-id', 't6', '--stop-after', 'contract',
+    '--confirm', PILOT_BRIEF, '--out', runsRoot, '--run-id', 't6', '--stop-after', 'contract', '--design-approved',
   ], { ADES_TOOL_DIR: toolDir });
   assert.equal(r.status, 1, `draft mentah harus gagal di contract: ${r.stdout}\n${r.stderr}`);
-  const s5 = readStep(join(runsRoot, 't6'), 5, 'contract');
+  const s5 = readStep(join(runsRoot, 't6'), 7, 'contract');
   assert.equal(s5.status, 'FAIL');
   assert.match(JSON.stringify(s5.process.notes), /apply-direction/);
 });
@@ -206,16 +206,16 @@ test('judge gagal 3 ronde lalu eskalasi (bukan lolos diam-diam)', { timeout: 120
   const r = runPipeline([
     '--confirm', PILOT_BRIEF, '--contract', PILOT_CONTRACT,
     '--pin-hero', 'editorial-asymmetric', '--pin-type', 'fraunces-inter',
-    '--out', runsRoot, '--run-id', 't7',
+    '--out', runsRoot, '--run-id', 't7', '--design-approved',
   ], { ADES_TOOL_DIR: toolDir, ADES_ORCHESTRATE: join(toolDir, 'orchestrate-fail.mjs') });
   assert.equal(r.status, 1, `harus exit 1 ESCALATED: ${r.stdout}\n${r.stderr}`);
   const runDir = join(runsRoot, 't7');
-  const s7 = readStep(runDir, 7, 'judge');
+  const s7 = readStep(runDir, 9, 'judge');
   assert.equal(s7.status, 'FAIL');
   assert.equal(s7.rounds.length, 3, 'maksimal 3 ronde judge');
   assert.ok(s7.rounds.every((x) => x.judge?.verdict === 'FAIL'));
   assert.match(readFileSync(join(runDir, 'OPERATOR_SUMMARY.md'), 'utf8'), /ESCALATED/);
-  assert.ok(!existsSync(join(runDir, 'step-8-deploy.json')), 'tidak boleh lanjut ke deploy setelah eskalasi');
+  assert.ok(!existsSync(join(runDir, 'step-10-deploy.json')), 'tidak boleh lanjut ke deploy setelah eskalasi');
   assert.ok(!existsSync(join(runDir, 'HANDOVER.md')), 'tidak boleh ada handover setelah eskalasi');
 });
 
@@ -342,4 +342,117 @@ test('direction: pin operator yang tidak cocok dengan file reuse MENOLAK reuse (
   assert.match(JSON.stringify(s4.process.notes), /pin operator menolak reuse/);
   assert.match(JSON.stringify(s4.process.notes), /--pin-type fraunces-inter != deal typePairing system-ui/);
   assert.equal(s4.output.deal?.typePairing?.id, 'fraunces-inter', 'fresh-deal harus menerapkan pin operator');
+});
+
+// ---------------------------------------------------------------------------
+// Fase 23 (Tugas A.3): --local-first.
+// STUB orkestrator perekam: menulis qa/orchestration.json + mencatat
+// tiap pemanggilan ke ADES_ORCH_CALLS_FILE. Mode via ADES_ORCH_STUB_MODE:
+//   default: full#1 FAIL (wdg), partial PASS, full#2+ PASS.
+//   escalate-first: full#1 FAIL tanpa stage gagal (eskalasi non-review),
+//     full#2 FAIL (wdg), partial PASS, full#3+ PASS.
+// Bukan scripts/orchestrate.mjs asli.
+const ORCHESTRATE_RECORD_STUB = `#!/usr/bin/env node
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+const site = process.argv[2];
+const args = process.argv.slice(3);
+const roundIdx = args.indexOf('--round');
+const round = roundIdx >= 0 ? Number(args[roundIdx + 1]) : 1;
+const onlyIdx = args.indexOf('--only');
+const only = onlyIdx >= 0 ? args[onlyIdx + 1].split(',') : null;
+const callsFile = process.env.ADES_ORCH_CALLS_FILE;
+const mode = process.env.ADES_ORCH_STUB_MODE || 'default';
+const prev = existsSync(callsFile) ? readFileSync(callsFile, 'utf8').split('\\n').filter(Boolean) : [];
+const fullCalls = prev.filter((l) => JSON.parse(l).only === null).length;
+appendFileSync(callsFile, JSON.stringify({ round, only }) + '\\n');
+mkdirSync(join(site, 'qa'), { recursive: true });
+const pass = (results) => ({ tool: 'STUB orchestrate-record', verdict: 'PASS', escalations: [], review: { verdict: 'PASS', results } });
+const fail = (results, escalations) => ({ tool: 'STUB orchestrate-record', verdict: 'FAIL', escalations, review: { verdict: 'FAIL', results } });
+let report;
+if (only) {
+  report = pass(only.map((s) => ({ stage: s, status: 'pass' })));
+} else if (mode === 'escalate-first' && fullCalls === 0) {
+  report = fail([{ stage: 'wdg', status: 'pass' }, { stage: 'slop-id', status: 'pass' }], ['STUB: eskalasi non-review (bukan dari stage)']);
+} else if (fullCalls === 0) {
+  report = fail([{ stage: 'wdg', status: 'fail' }, { stage: 'slop-id', status: 'pass' }], []);
+} else if (mode === 'escalate-first' && fullCalls === 1) {
+  report = fail([{ stage: 'wdg', status: 'fail' }, { stage: 'slop-id', status: 'pass' }], []);
+} else {
+  report = pass([{ stage: 'wdg', status: 'pass' }, { stage: 'slop-id', status: 'pass' }]);
+}
+writeFileSync(join(site, 'qa', 'orchestration.json'), JSON.stringify(report, null, 2) + '\\n');
+console.log('STUB ORCHESTRATE ' + report.verdict + (only ? ' only=' + only.join(',') : ' full'));
+process.exit(report.verdict === 'PASS' ? 0 : 1);
+`;
+
+function makeRecordStub(t, toolDir) {
+  writeFileSync(join(toolDir, 'orchestrate-record.mjs'), ORCHESTRATE_RECORD_STUB);
+  return join(toolDir, 'orchestrate-record.mjs');
+}
+
+test('--local-first: ronde 2 hanya stage gagal; judge penuh akhir tetap jalan dan lolos', { timeout: 180000 }, (t) => {
+  const { toolDir, runsRoot, base } = makeWork(t);
+  const stub = makeRecordStub(t, toolDir);
+  const callsFile = join(base, 'orch-calls.jsonl');
+  writeFileSync(callsFile, '');
+  const r = runPipeline([
+    '--confirm', PILOT_BRIEF, '--contract', PILOT_CONTRACT,
+    '--pin-hero', 'editorial-asymmetric', '--pin-type', 'fraunces-inter',
+    '--out', runsRoot, '--run-id', 't-local-first', '--local-first', '--design-approved',
+  ], { ADES_TOOL_DIR: toolDir, ADES_ORCHESTRATE: stub, ADES_ORCH_CALLS_FILE: callsFile });
+  assert.equal(r.status, 0, `harus exit 0 PASS: ${r.stdout}\n${r.stderr}`);
+  const s7 = readStep(join(runsRoot, 't-local-first'), 9, 'judge');
+  assert.equal(s7.status, 'PASS');
+  assert.equal(s7.input.localFirst, true);
+  assert.equal(s7.rounds.length, 3, 'ronde 1 penuh gagal, ronde 2 parsial lolos, ronde 3 penuh bukti akhir');
+  assert.equal(s7.rounds[0].kind, 'full');
+  assert.equal(s7.rounds[0].judge.verdict, 'FAIL');
+  assert.equal(s7.rounds[1].kind, 'partial');
+  assert.deepEqual(s7.rounds[1].only, ['wdg'], 'ronde 2 hanya menjalankan stage yang gagal');
+  assert.equal(s7.rounds[1].judge.verdict, 'PASS');
+  assert.equal(s7.rounds[2].kind, 'full', 'judge penuh akhir TIDAK boleh dilewati');
+  assert.equal(s7.rounds[2].judge.verdict, 'PASS');
+  const calls = readFileSync(callsFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  assert.deepEqual(calls.map((c) => c.only), [null, ['wdg'], null]);
+  assert.ok(existsSync(join(runsRoot, 't-local-first', 'HANDOVER.md')), 'handover harus ditulis setelah judge penuh lolos');
+});
+
+test('--local-first: ronde parsial lolos di ronde terakhir tanpa judge penuh -> eskalasi', { timeout: 180000 }, (t) => {
+  const { toolDir, runsRoot, base } = makeWork(t);
+  const stub = makeRecordStub(t, toolDir);
+  const callsFile = join(base, 'orch-calls.jsonl');
+  writeFileSync(callsFile, '');
+  const r = runPipeline([
+    '--confirm', PILOT_BRIEF, '--contract', PILOT_CONTRACT,
+    '--pin-hero', 'editorial-asymmetric', '--pin-type', 'fraunces-inter',
+    '--out', runsRoot, '--run-id', 't-local-first-noproof', '--local-first', '--design-approved',
+  ], { ADES_TOOL_DIR: toolDir, ADES_ORCHESTRATE: stub, ADES_ORCH_CALLS_FILE: callsFile, ADES_ORCH_STUB_MODE: 'escalate-first' });
+  assert.equal(r.status, 1, `harus exit 1 ESCALATED (tanpa bukti akhir): ${r.stdout}\n${r.stderr}`);
+  const s7 = readStep(join(runsRoot, 't-local-first-noproof'), 9, 'judge');
+  assert.equal(s7.status, 'FAIL');
+  assert.equal(s7.rounds.length, 3);
+  assert.equal(s7.rounds[1].kind, 'full', 'gagal non-review di ronde 1 -> ronde 2 tetap penuh');
+  assert.equal(s7.rounds[2].kind, 'partial');
+  assert.equal(s7.rounds[2].judge.verdict, 'PASS');
+  assert.match(JSON.stringify(s7.process.notes), /tanpa bukti akhir/);
+  assert.ok(!existsSync(join(runsRoot, 't-local-first-noproof', 'HANDOVER.md')), 'tidak boleh ada handover tanpa judge penuh');
+});
+
+test('tanpa --local-first perilaku lama tidak berubah (ronde 2 tetap penuh)', { timeout: 180000 }, (t) => {
+  const { toolDir, runsRoot, base } = makeWork(t);
+  const stub = makeRecordStub(t, toolDir);
+  const callsFile = join(base, 'orch-calls.jsonl');
+  writeFileSync(callsFile, '');
+  const r = runPipeline([
+    '--confirm', PILOT_BRIEF, '--contract', PILOT_CONTRACT,
+    '--pin-hero', 'editorial-asymmetric', '--pin-type', 'fraunces-inter',
+    '--out', runsRoot, '--run-id', 't-no-local-first', '--design-approved',
+  ], { ADES_TOOL_DIR: toolDir, ADES_ORCHESTRATE: stub, ADES_ORCH_CALLS_FILE: callsFile });
+  assert.equal(r.status, 0, `harus exit 0 PASS: ${r.stdout}\n${r.stderr}`);
+  const s7 = readStep(join(runsRoot, 't-no-local-first'), 9, 'judge');
+  assert.equal(s7.rounds.length, 2, 'tanpa flag: ronde 1 penuh gagal, ronde 2 penuh lolos');
+  assert.ok(s7.rounds.every((x) => x.kind === 'full'));
+  const calls = readFileSync(callsFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  assert.deepEqual(calls.map((c) => c.only), [null, null]);
 });

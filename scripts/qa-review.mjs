@@ -52,14 +52,34 @@
  * run (missing script, crash) is recorded as NOT_VERIFIED and fails
  * the run — a missing check is never silently treated as a pass.
  *
- * Usage: node scripts/qa-review.mjs <site-dir> [--round k]
+ * Fase 23 (Tugas A): pemangkas waktu, tanpa melonggarkan gate apa pun.
+ * - Judge inkremental + cache (scripts/judge-cache.mjs): stage statis
+ *   yang input-nya byte-identik dengan run sebelumnya dipulihkan dari
+ *   cache dan dicatat status `cached` (bukan silent pass); cache basi
+ *   tidak pernah dipakai sebagai PASS. Render stage + binary stage
+ *   tidak di-cache (lihat judge-cache.mjs).
+ * - Stage paralel: taste-pregate tetap pertama (pre-gate), lalu
+ *   hallmark sendiri (unslop membaca qa/hallmark.json — dependensi
+ *   nyata), lalu sisanya bersamaan dengan konkurensi maks 3 (VM kecil,
+ *   1.5 CPU). Tiap stage menulis qa/<stage>.json sendiri (file
+ *   berbeda — aman paralel). Urutan laporan, exit code, dan verdict
+ *   identik dengan sekuensial; ADES_REVIEW_SEQUENTIAL=1 memaksa
+ *   perilaku lama untuk perbandingan/debug.
+ * - `--only <a,b,c>`: jalankan hanya stage yang disebut (dipakai
+ *   --local-first di run-pipeline.mjs: ronde perbaikan hanya
+ *   menjalankan stage yang gagal). Verdict dihitung atas stage yang
+ *   dijalankan saja; judge penuh tetap wajib sebagai bukti akhir
+ *   (lihat run-pipeline.mjs).
+ *
+ * Usage: node scripts/qa-review.mjs <site-dir> [--round k] [--only a,b,c]
  *   Writes <site>/qa/review.json. Exit 0 when every stage passes,
  *   1 otherwise.
  */
-import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { computeInputHash, readCache, writeCache, CACHEABLE_STAGES } from './judge-cache.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const STAGES = [
@@ -85,6 +105,11 @@ const STAGES = [
   { id: 'fidelity', script: 'qa-fidelity.mjs', args: () => [] },
 ];
 
+export { STAGES as REVIEW_STAGES };
+
+/** Konkurensi maks stage paralel (VM kecil, 1.5 CPU). */
+export const MAX_PARALLEL = 3;
+
 function readJsonIfExists(path) {
   if (!existsSync(path)) return null;
   try {
@@ -94,73 +119,159 @@ function readJsonIfExists(path) {
   }
 }
 
-export function runReview(siteDir, round = 1) {
-  const results = [];
-  for (const stage of STAGES) {
-    const scriptPath = join(HERE, stage.script);
-    if (!existsSync(scriptPath)) {
-      results.push({ stage: stage.id, status: 'not_verified', detail: `script ${stage.script} tidak ditemukan` });
-      continue;
-    }
-    const res = spawnSync(process.execPath, [scriptPath, siteDir, ...stage.args(round)], {
-      encoding: 'utf8',
-      timeout: 300000,
-    });
-    const report = readJsonIfExists(join(siteDir, 'qa', `${stage.id === 'taste-pregate' ? 'taste-pregate' : stage.id}.json`));
-    const counts = report?.counts ?? null;
-    let status = 'pass';
-    let detail = '';
-    // Fase 23 K15: a stage that exits 0 AND writes a report with
-    // status NOT_APPLICABLE has nothing to check on this run (e.g.
-    // no reference declared, no fidelity configured) — recorded
-    // explicitly as not_applicable, never as a pass, and it does not
-    // fail the verdict (absence of a check object, not a silent pass).
-    if (res.status === 0 && report?.status === 'NOT_APPLICABLE') {
-      results.push({
-        stage: stage.id, script: stage.script, status: 'not_applicable',
-        exitCode: 0, counts, detail: report?.reason ?? 'tidak berlaku untuk run ini',
-        stdout: (res.stdout ?? '').trim().split('\n').slice(-6).join('\n'),
-      });
-      continue;
-    }
-    // Fase 19: a stage that exits 2 AND writes a report with status
-    // NOT_VERIFIED is a stage that could not run (tool missing) —
-    // recorded as not_verified, never as a pass or a silent fail.
-    // Any other non-zero exit stays 'fail'. (Only the binary-judge
-    // stage uses this contract today; the gate on report.status keeps
-    // other stages' exit-2 usage errors from being misread.)
-    if (res.status === 2 && report?.status === 'NOT_VERIFIED') {
-      results.push({
-        stage: stage.id, script: stage.script, status: 'not_verified',
-        exitCode: 2, counts, detail: report?.reason ?? 'tool tidak tersedia',
-        stdout: (res.stdout ?? '').trim().split('\n').slice(-6).join('\n'),
-      });
-      continue;
-    }
-    if (res.error) {
-      status = 'not_verified';
-      detail = `gagal dijalankan: ${res.error.message}`;
-    } else if (res.status !== 0) {
-      status = 'fail';
-      detail = `exit ${res.status}`;
-    } else if (report && report.gatePass === false) {
-      status = 'fail';
-      detail = report.gate ?? 'gate FAIL';
-    } else if (report && report.verdict && !['PASS', 'SHIP', 'VETO PASS'].includes(report.verdict)) {
-      status = 'fail';
-      detail = report.verdict;
-    }
-    results.push({
-      stage: stage.id,
-      script: stage.script,
-      status,
-      exitCode: res.status,
-      counts,
-      detail,
-      stdout: (res.stdout ?? '').trim().split('\n').slice(-6).join('\n'),
-    });
+function reportPath(siteDir, stageId) {
+  return join(siteDir, 'qa', `${stageId}.json`);
+}
+
+/** Jalankan satu stage sebagai subprocess; kembalikan { status, stdout, stderr, error }. */
+function spawnStage(scriptPath, args) {
+  return new Promise((resolvePromise) => {
+    const child = spawn(process.execPath, [scriptPath, ...args], { encoding: 'utf8', timeout: 300000 });
+    let stdout = '';
+    let stderr = '';
+    child.stdout?.on('data', (d) => { stdout += d; });
+    child.stderr?.on('data', (d) => { stderr += d; });
+    child.on('error', (err) => resolvePromise({ status: null, stdout, stderr, error: err }));
+    child.on('close', (status) => resolvePromise({ status, stdout, stderr, error: null }));
+  });
+}
+
+function tail(text) {
+  return (text ?? '').trim().split('\n').slice(-6).join('\n');
+}
+
+/**
+ * Terjemahkan hasil subprocess + laporan stage menjadi satu record
+ * hasil — logika verdict yang SAMA dengan runner sekuensial lama
+ * (tidak ada ambang yang diubah di sini).
+ */
+function interpretResult(stage, res, siteDir) {
+  const report = readJsonIfExists(reportPath(siteDir, stage.id));
+  const counts = report?.counts ?? null;
+  if (res.status === 0 && report?.status === 'NOT_APPLICABLE') {
+    return {
+      stage: stage.id, script: stage.script, status: 'not_applicable',
+      exitCode: 0, counts, detail: report?.reason ?? 'tidak berlaku untuk run ini',
+      stdout: tail(res.stdout),
+    };
   }
-  const failed = results.filter((r) => r.status !== 'pass' && r.status !== 'not_applicable');
+  if (res.status === 2 && report?.status === 'NOT_VERIFIED') {
+    return {
+      stage: stage.id, script: stage.script, status: 'not_verified',
+      exitCode: 2, counts, detail: report?.reason ?? 'tool tidak tersedia',
+      stdout: tail(res.stdout),
+    };
+  }
+  let status = 'pass';
+  let detail = '';
+  if (res.error) {
+    status = 'not_verified';
+    detail = `gagal dijalankan: ${res.error.message}`;
+  } else if (res.status !== 0) {
+    status = 'fail';
+    detail = `exit ${res.status}`;
+  } else if (report && report.gatePass === false) {
+    status = 'fail';
+    detail = report.gate ?? 'gate FAIL';
+  } else if (report && report.verdict && !['PASS', 'SHIP', 'VETO PASS'].includes(report.verdict)) {
+    status = 'fail';
+    detail = report.verdict;
+  }
+  return {
+    stage: stage.id, script: stage.script, status, exitCode: res.status,
+    counts, detail, stdout: tail(res.stdout),
+  };
+}
+
+/**
+ * Jalankan satu stage: cek cache dulu (stage statis saja), bila miss
+ * jalankan subprocess-nya lalu simpan hasilnya ke cache bila lolos.
+ */
+async function runOneStage(stage, siteDir, round) {
+  const scriptPath = join(HERE, stage.script);
+  if (!existsSync(scriptPath)) {
+    return { stage: stage.id, status: 'not_verified', detail: `script ${stage.script} tidak ditemukan` };
+  }
+  const args = [siteDir, ...stage.args(round)];
+  let inputHash = null;
+  if (CACHEABLE_STAGES.has(stage.id)) {
+    try {
+      inputHash = computeInputHash(siteDir, stage.id);
+      const hit = readCache(siteDir, stage.id, inputHash);
+      if (hit) {
+        // Pulihkan laporan stage agar direktori situs tetap konsisten
+        // (tahap lain/orchestrate membaca qa/<stage>.json).
+        if (hit.report) {
+          mkdirSync(join(resolve(siteDir), 'qa'), { recursive: true });
+          writeFileSync(reportPath(siteDir, stage.id), `${JSON.stringify(hit.report, null, 2)}\n`);
+        }
+        return {
+          stage: stage.id, script: stage.script, status: 'cached',
+          cachedFrom: hit.result.status, cachedAt: hit.cachedAt,
+          exitCode: hit.result.exitCode, counts: hit.result.counts,
+          detail: hit.result.detail, stdout: hit.result.stdout,
+        };
+      }
+    } catch {
+      inputHash = null; // hash/cache gagal -> jalan biasa, bukan gagal
+    }
+  }
+  const res = await spawnStage(scriptPath, args);
+  const result = interpretResult(stage, res, siteDir);
+  if (inputHash && (result.status === 'pass' || result.status === 'not_applicable')) {
+    try {
+      writeCache(siteDir, stage.id, inputHash, result, readJsonIfExists(reportPath(siteDir, stage.id)));
+    } catch { /* cache gagal ditulis -> hasil tetap berlaku */ }
+  }
+  return result;
+}
+
+/**
+ * Jalankan daftar stage dengan batas konkurensi; hasil dikembalikan
+ * dalam urutan daftar (bukan urutan selesai) agar laporan stabil.
+ */
+async function runWithLimit(stages, siteDir, round, limit) {
+  const out = new Array(stages.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.min(limit, stages.length) }, async () => {
+    while (next < stages.length) {
+      const i = next++;
+      out[i] = await runOneStage(stages[i], siteDir, round);
+    }
+  });
+  await Promise.all(workers);
+  return out;
+}
+
+export async function runReview(siteDir, round = 1, { only = null, concurrency = MAX_PARALLEL } = {}) {
+  const wanted = only ? new Set(only) : null;
+  const selected = STAGES.filter((s) => !wanted || wanted.has(s.id));
+  if (wanted) {
+    const unknown = [...wanted].filter((id) => !STAGES.some((s) => s.id === id));
+    if (unknown.length) throw new Error(`qa-review: stage tidak dikenal di --only: ${unknown.join(', ')}`);
+  }
+  const byId = new Map(selected.map((s) => [s.id, s]));
+  const sequential = process.env.ADES_REVIEW_SEQUENTIAL === '1';
+  const results = [];
+  const runWave = async (ids) => {
+    const wave = ids.map((id) => byId.get(id)).filter(Boolean);
+    if (!wave.length) return;
+    if (sequential || wave.length === 1) {
+      for (const stage of wave) results.push(await runOneStage(stage, siteDir, round));
+    } else {
+      results.push(...await runWithLimit(wave, siteDir, round, concurrency));
+    }
+  };
+  // Gelombang 1: taste-pregate sendiri (pre-gate deterministik).
+  // Gelombang 2: hallmark sendiri (unslop membaca qa/hallmark.json).
+  // Gelombang 3: sisanya paralel (konkurensi maks 3).
+  await runWave(['taste-pregate']);
+  await runWave(['hallmark']);
+  await runWave(selected.filter((s) => s.id !== 'taste-pregate' && s.id !== 'hallmark').map((s) => s.id));
+  // Susun ulang mengikuti urutan kanonik STAGES (bukan urutan gelombang).
+  const order = new Map(STAGES.map((s, i) => [s.id, i]));
+  results.sort((a, b) => order.get(a.stage) - order.get(b.stage));
+  const failed = results.filter((r) => r.status !== 'pass' && r.status !== 'not_applicable' && r.status !== 'cached');
   return { siteDir, round, verdict: failed.length ? 'FAIL' : 'PASS', results };
 }
 
@@ -170,19 +281,24 @@ if (isMain) {
   const siteDir = argv.find((a) => !a.startsWith('--'));
   const roundIdx = argv.indexOf('--round');
   const round = roundIdx >= 0 ? Number(argv[roundIdx + 1] ?? 1) : 1;
+  const onlyIdx = argv.indexOf('--only');
+  const only = onlyIdx >= 0 ? (argv[onlyIdx + 1] ?? '').split(',').map((s) => s.trim()).filter(Boolean) : null;
   if (!siteDir) {
-    console.error('Usage: node scripts/qa-review.mjs <site-dir> [--round k]');
+    console.error('Usage: node scripts/qa-review.mjs <site-dir> [--round k] [--only a,b,c]');
     process.exit(2);
   }
-  const { verdict, results } = runReview(siteDir, round);
+  const { verdict, results } = await runReview(siteDir, round, { only }).catch((err) => {
+    console.error(err.message);
+    process.exit(2);
+  });
   const outPath = join(resolve(siteDir), 'qa', 'review.json');
-  const { mkdirSync, writeFileSync } = await import('node:fs');
   mkdirSync(join(resolve(siteDir), 'qa'), { recursive: true });
-  writeFileSync(outPath, `${JSON.stringify({ tool: 'qa-review.mjs', stages: ['taste-pregate', 'hallmark', 'impeccable', 'impeccable-binary', 'unslop', 'ux-rules', 'anti-default', 'wdg', 'motion', 'skill-rules', 'slop-id', 'trade-dress', 'fidelity'], site: siteDir, round, verdict, results }, null, 2)}\n`);
+  writeFileSync(outPath, `${JSON.stringify({ tool: 'qa-review.mjs', stages: ['taste-pregate', 'hallmark', 'impeccable', 'impeccable-binary', 'unslop', 'ux-rules', 'anti-default', 'wdg', 'motion', 'skill-rules', 'slop-id', 'trade-dress', 'fidelity'], site: siteDir, round, verdict, results, only: only ?? undefined }, null, 2)}\n`);
   console.log(`\nREVIEW ${verdict} (round ${round})`);
   for (const r of results) {
     const c = r.counts ? ` — ${JSON.stringify(r.counts)}` : '';
-    console.log(`  ${r.status === 'pass' ? 'PASS' : r.status.toUpperCase()} ${r.stage}${c}${r.detail ? ` (${r.detail})` : ''}`);
+    const cached = r.status === 'cached' ? ` (cached, dari ${r.cachedFrom})` : '';
+    console.log(`  ${r.status === 'pass' || r.status === 'cached' ? 'PASS' : r.status.toUpperCase()} ${r.stage}${c}${r.detail ? ` (${r.detail})` : ''}${cached}`);
   }
   console.log(`Report: ${outPath}`);
   process.exit(verdict === 'PASS' ? 0 : 1);

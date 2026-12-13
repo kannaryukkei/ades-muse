@@ -30,7 +30,10 @@ const benchmarks = loadBenchmarkPalettes(REPO);
 const BRIEF = {
   business: { shortName: 'pangkas-kalimas', name: 'Pangkas Kalimas', kind: 'Barbershop', city: 'Surabaya' },
   direction: { colorNotes: 'Suka warna hangat (kayu, kulit, krem); hindari warna neon dan hijau terang.' },
-  features: { galleryNeeded: true },
+  // sections = kebutuhan brief (Fase 23 Tugas B): komposisi layout
+  // diturunkan dari daftar ini — sama dengan runs/proof-input/brief-confirmed.json.
+  features: { galleryNeeded: true, sections: ['hero', 'harga', 'barber', 'galeri', 'cara-booking', 'faq', 'lokasi', 'booking', 'footer'] },
+  content: { headlines: { 'Layanan & Harga': 'Harga di depan, tanpa kejutan.', Barber: 'Pilih barbermu, potonganmu konsisten.', Galeri: 'Di dalam Pangkas Kalimas.', 'Cara Booking': 'Tiga langkah, kursi beres.', 'Pertanyaan Umum': 'Yang sering ditanyakan.', 'Jam & Lokasi': 'Mampir kapan saja.', Booking: 'Booking kursi kamu.' } },
 };
 
 function selectedBarbershop() {
@@ -69,7 +72,7 @@ test('deriveDeal: palet disintesis (bukan katalog, bukan benchmark), satu aksen'
   assert.equal(byName.steel, '#6E6153');
   assert.equal(byName.white, '#FFFFFF');
   assert.equal(deal.palette.tokens.filter((t) => t.role === 'signal').length, 1);
-  assert.deepEqual(derivation.map((d) => d.axis), ['canvas', 'palette', 'palette-gate', 'palette-verification', 'type', 'hero', 'moment']);
+  assert.deepEqual(derivation.map((d) => d.axis), ['canvas', 'palette', 'palette-gate', 'palette-verification', 'type', 'hero', 'moment', 'layout-composition', 'layout-grid', 'layout-spacing']);
   for (const d of derivation) assert.ok(d.principles.length > 0 || d.axis === 'palette-verification' || d.axis === 'palette-gate', `${d.axis} harus mengutip prinsip (kecuali entri gate/verifikasi)`);
   const gateDeriv = derivation.find((d) => d.axis === 'palette-gate');
   assert.ok(gateDeriv && gateDeriv.value.includes('#F2E9D9') && gateDeriv.value.includes('#E9E9E7'), 'palette-gate harus mencatat pergeseran paper mentah -> binary-clean');
@@ -184,4 +187,84 @@ test('compiler: h2Weight dipakai di CSS, default = displayWeight', () => {
   delete noH2.type.h2Weight;
   const { html: html2 } = compileContract(noH2, goldenContent);
   assert.match(html2, /\.section-head h2\{[^}]*font-weight:700/);
+});
+
+test('deriveDeal: layout diturunkan dari referensi (komposisi + grid + spacing)', () => {
+  const sel = selectedBarbershop();
+  const { deal, derivation } = deriveDeal({
+    selected: sel, principles: principlesFor(sel), brief: BRIEF,
+    brandsData: brands, benchmarks, catalogPalettes: catalogs.palettes,
+  });
+  // Komposisi: urutan = brief.features.sections, band selang-seling mulai terang.
+  assert.deepEqual(deal.layout.composition.sections.map((s) => s.id), BRIEF.features.sections);
+  assert.deepEqual(deal.layout.composition.sections.map((s) => s.band),
+    ['light', 'dark', 'light', 'dark', 'light', 'dark', 'light', 'dark', 'light']);
+  assert.equal(deal.layout.composition.sections[1].title, 'Harga di depan, tanpa kejutan.');
+  assert.equal(deal.layout.composition.sections[0].title, null, 'hero tidak punya headline di brief — title null, bukan karangan');
+  // Grid: angka homepage airbnb (1280px, 6 kolom) + gutter yang disepakati 2 brand.
+  assert.equal(deal.layout.grid.contentMaxWidthPx, 1280);
+  assert.equal(deal.layout.grid.columns, 6);
+  assert.equal(deal.layout.grid.gutterPx, 24);
+  // Spacing: padding section apple (80px) + tangga 8pt.
+  assert.equal(deal.layout.spacing.sectionPaddingPx, 80);
+  assert.deepEqual(deal.layout.spacing.scalePx, [8, 16, 24, 48, 80]);
+  // Tiap nilai layout mencatat rule + prinsip + brand + sumber DESIGN.md.
+  for (const axis of ['layout-composition', 'layout-grid', 'layout-spacing']) {
+    const d = derivation.find((x) => x.axis === axis);
+    assert.ok(d, `${axis} harus ada di derivation`);
+    assert.ok(d.rule.length > 0, `${axis} harus mencatat rule`);
+    assert.ok(d.principles.length > 0, `${axis} harus mengutip prinsip`);
+    for (const p of d.principles) {
+      assert.ok(p.brand, `${axis}: tiap prinsip harus mencatat brand`);
+      assert.ok(/DESIGN\.md$/.test(p.source ?? ''), `${axis}: tiap prinsip harus mencatat sumber DESIGN.md, dapat ${p.source}`);
+    }
+  }
+  const gridDeriv = derivation.find((d) => d.axis === 'layout-grid');
+  assert.ok(gridDeriv.principles.some((p) => p.brand === 'airbnb' && p.principle.includes('1280px')), 'grid harus mengutip pola max-content airbnb');
+  assert.ok(gridDeriv.principles.some((p) => p.brand === 'airbnb' && p.principle.includes('6-column')), 'grid harus mengutip pola 6-column airbnb (homepage, bukan 2-column detail)');
+  assert.ok(gridDeriv.principles.some((p) => p.brand === 'apple' && p.principle.includes('padding 24px')), 'gutter harus mengutip padding kartu apple (kesepakatan 2 brand)');
+});
+
+test('deriveDeal: layout fail closed bila brief tanpa sections', () => {
+  const sel = selectedBarbershop();
+  const noSections = { ...BRIEF, features: { galleryNeeded: true } };
+  assert.throws(
+    () => deriveDeal({ selected: sel, principles: principlesFor(sel), brief: noSections, brandsData: brands, benchmarks, catalogPalettes: catalogs.palettes }),
+    /sections/i,
+    'tanpa daftar section di brief, layout tidak boleh dikarang',
+  );
+});
+
+test('deriveDeal: layout fail closed bila referensi tanpa pola layout', () => {
+  const sel = selectedBarbershop();
+  const noLayoutBrands = { brands: brands.brands.map((b) => ({ ...b, layoutPatterns: [], components: [] })) };
+  assert.throws(
+    () => deriveDeal({ selected: sel, principles: principlesFor(sel), brief: BRIEF, brandsData: noLayoutBrands, benchmarks, catalogPalettes: catalogs.palettes }),
+    /layout|lebar konten|grid/i,
+    'tanpa layoutPatterns/components referensi, layout harus THROW — bukan jatuh ke angka katalog',
+  );
+});
+
+test('dealDirection opt-in: deal.layout + plan.layout tercatat; tanpa opt-in tidak ada', () => {
+  const out = dealDirection({
+    input: BRIEF, catalogs, history,
+    opts: {
+      deriveFromReferences: true,
+      referenceIndex: index,
+      referenceContradictions: [],
+      referenceBrands: brands,
+      benchmarkPalettes: benchmarks,
+    },
+  });
+  assert.equal(out.deal.layout.grid.contentMaxWidthPx, 1280);
+  assert.equal(out.deal.layout.grid.columns, 6);
+  assert.equal(out.plan.layout.grid.gutterPx, 24);
+  assert.equal(out.plan.layout.spacing.sectionPaddingPx, 80);
+  assert.equal(out.plan.layout.composition.sections.length, 9);
+  const plain = dealDirection({
+    input: BRIEF, catalogs, history,
+    opts: { referenceIndex: index, referenceContradictions: [], referenceBrands: brands, benchmarkPalettes: benchmarks },
+  });
+  assert.equal(plain.deal.layout, undefined, 'deal katalog tidak membawa layout');
+  assert.equal(plain.plan.layout, null, 'plan katalog mencatat layout null, bukan karangan');
 });

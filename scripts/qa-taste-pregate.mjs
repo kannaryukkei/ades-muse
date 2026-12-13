@@ -56,6 +56,7 @@ import {
   check, countByStatus, writeReport,
 } from './qa-review-shared.mjs';
 import { SECTION_MAX_PX, SECTION_WARN_PX, FORM_SECTION_MAX_PX } from '../src/compiler/site-kind.mjs';
+import { acquireBrowser } from './browser-pool.mjs';
 
 export const TASTE_MAX_ROUNDS = 3;
 
@@ -567,11 +568,13 @@ if (isMain) {
   let renderedChecks = [];
   try {
     const { chromium } = await import('playwright');
-    // --allow-file-access-from-files: render over file:// like same-origin
-    // deployment, so a self-hosted font actually loads (see qa-site.mjs).
-    const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+    // Fase 23: pakai browser pool bila ADES_BROWSER_POOL_ENDPOINT diset
+    // (orchestrate), kalau tidak launch sendiri seperti dulu. Pool tidak
+    // ditutup pemakai (owned=false) — hanya page/context-nya yang ditutup.
+    const { browser, owned } = await acquireBrowser(chromium);
+    let page = null;
     try {
-      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       await page.goto(pathToFileURL(resolve(siteDir, 'index.html')).href, { waitUntil: 'load', timeout: 30000 });
       const r1440 = await auditRenderedTaste(page);
       renderedChecks = r1440.checks;
@@ -586,7 +589,11 @@ if (isMain) {
         ...r390.checks.filter((c) => c.id.startsWith('T01-390') || c.id.startsWith('T04-390') || c.id.startsWith('T23-390') || c.id.startsWith('T24-390')),
       ];
     } finally {
-      await browser.close();
+      // Tutup page/context sendiri; browser pool (bila dipakai) tetap
+      // hidup untuk stage berikutnya — hanya browser milik sendiri yang
+      // ditutup di sini.
+      if (page) { try { await page.context().close(); } catch { /* sudah tertutup */ } }
+      if (owned) { try { await browser.close(); } catch { /* sudah tertutup */ } }
     }
   } catch (err) {
     console.error(`rendered audit tidak jalan (${err.message.split('\n')[0]}) — cek render jadi NOT_VERIFIED`);

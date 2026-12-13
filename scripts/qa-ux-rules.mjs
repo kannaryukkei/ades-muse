@@ -50,6 +50,7 @@ import {
 } from './qa-direction-shared.mjs';
 import { contrastRatio } from '../src/compiler/contrast.mjs';
 import { X16_PROSE_MIN_PX, X16_META_MIN_PX, X16_META_CLASSES } from '../src/compiler/site-kind.mjs';
+import { acquireBrowser } from './browser-pool.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..');
@@ -533,12 +534,16 @@ async function runRenderedChecks(siteDir) {
     check('X16', 'readable-font-size', 'not_verified', reason, { rules: ruleMeta('X16') }),
   ];
   let browser;
+  let browserOwned = false;
+  let page = null;
   try {
     const { chromium } = await import('playwright');
-    // --allow-file-access-from-files: render over file:// like same-origin
-    // deployment, so a self-hosted font actually loads (see qa-site.mjs).
-    browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    // Fase 23: pakai browser pool bila ADES_BROWSER_POOL_ENDPOINT diset
+    // (orchestrate), kalau tidak launch sendiri seperti dulu.
+    const acquired = await acquireBrowser(chromium);
+    browser = acquired.browser;
+    browserOwned = acquired.owned;
+    page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto(pathToFileURL(resolve(siteDir, 'index.html')).href, { waitUntil: 'load', timeout: 30000 });
     await page.waitForTimeout(300);
     const measured = await page.evaluate((metaClasses) => {
@@ -584,7 +589,8 @@ async function runRenderedChecks(siteDir) {
         innerWidth: window.innerWidth,
       };
     }, X16_META_CLASSES);
-    await browser.close();
+    await page.context().close();
+    if (browserOwned) await browser.close();
     const checks = [];
     const tooSmall = measured.targets.filter((t) => t.w < 24 || t.h < 24);
     const smallish = measured.targets.filter((t) => (t.w >= 24 && t.w < 44) || (t.h >= 24 && t.h < 44));
@@ -615,7 +621,8 @@ async function runRenderedChecks(siteDir) {
       { rules: ruleMeta('X16') }));
     return checks;
   } catch (err) {
-    if (browser) { try { await browser.close(); } catch { /* already closed */ } }
+    if (page) { try { await page.context().close(); } catch { /* sudah tertutup */ } }
+    if (browser && browserOwned) { try { await browser.close(); } catch { /* already closed */ } }
     return notVerified(`browser tidak jalan (${String(err.message ?? err).split('\n')[0]}) — cek render belum diukur`);
   }
 }

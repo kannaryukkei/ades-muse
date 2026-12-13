@@ -130,8 +130,12 @@ function brandNamesSubstitute(brandsData, brand, family) {
  *   (Senja/Arunika/Roda Pagi/v16 — dari kontrak contoh, bukan karangan).
  * @param {Array} args.catalogPalettes — [{ id, tokens }] palet katalog (harus TIDAK sama).
  * @returns {{ deal, derivation }}
- *   deal: { palette, typePairing, hero, moment, typeSystem }
+ *   deal: { palette, typePairing, hero, moment, typeSystem, layout }
+ *   layout: { composition: { rhythm, sections: [{ order, id, kind, band, title }] },
+ *     grid: { contentMaxWidthPx, columns, gutterPx },
+ *     spacing: { sectionPaddingPx, basePx, scalePx } }
  *   derivation: [{ axis, value, rule, principles: [{ principle, brand, source }] , notes }]
+ *   Sumbu layout: layout-composition, layout-grid, layout-spacing.
  * @throws bila bukti yang dibutuhkan tidak ada (fail closed — jangan pakai katalog).
  */
 export function deriveDeal({ selected, principles, brief, brandsData, benchmarks = [], catalogPalettes = [] }) {
@@ -357,6 +361,177 @@ export function deriveDeal({ selected, principles, brief, brandsData, benchmarks
     notes: ['Direalisasikan compiler lewat pattern photoswipe-lightbox-gallery + section galeri; contract.moments hanya mencatatnya (hutang binding yang sudah diketahui)'],
   });
 
+  // ---- Layout: komposisi + grid + ritme spacing ---------------------------
+  // Bukti yang dipakai (semuanya dari referensi terpilih, bukan katalog):
+  // - Komposisi: urutan section = brief.features.sections (kebutuhan
+  //   brief, bukan karangan); band selang-seling terang/gelap dari
+  //   prinsip apple "alternate light/dark full-bleed tiles" + ritme
+  //   color-block starbucks (layoutPatterns).
+  // - Grid: lebar konten + kolom dari layoutPatterns airbnb (homepage);
+  //   gutter dari padding kartu yang DISEPAKATI >= 2 brand (24px di
+  //   airbnb reservation-card DAN apple store-utility-card).
+  // - Spacing: padding section dari komponen tile apple (80px vertical);
+  //   tangga [8,16,24,48,80] di atas basis 8pt — 24 dan 80 bereviden,
+  //   8/16/48 adalah kelipatan 8pt yang mengisi tangga (sintesis ADES,
+  //   dicatat sebagai sintesis, bukan angka brand — pola yang sama
+  //   dengan clamp tipografi di atas).
+  // Yang TIDAK disalin: identitas layout satu brand utuh (mis. detail
+  // listing airbnb 64/32 + sticky reservation rail, atau split hero
+  // starbucks 40/60) — hanya SATU angka per sumbu yang diambil dari
+  // tiap brand, dan tiap angka mencatat rule + prinsip + brand +
+  // sumber DESIGN.md-nya di derivation.
+  const sectionIds = brief?.features?.sections;
+  if (!Array.isArray(sectionIds) || sectionIds.length === 0) {
+    throw new Error('reference-deal: brief.features.sections kosong — tidak bisa menurunkan komposisi section (urutan section adalah kebutuhan brief, bukan karangan)');
+  }
+  const brandRec = (brand) => (brandsData?.brands ?? []).find((b) => b.brand === brand) ?? null;
+  const brandSource = (brand) => brandRec(brand)?.source ?? null;
+  const layoutPatternsOf = (brand) => brandRec(brand)?.layoutPatterns ?? [];
+  const componentsOf = (brand) => brandRec(brand)?.components ?? [];
+  const rhythmCites = [];
+  for (const ref of selected) {
+    for (const pat of layoutPatternsOf(ref.brand)) {
+      if (/rhythm|alternate|full-bleed|band/i.test(pat)) {
+        rhythmCites.push({ principle: pat, brand: ref.brand, source: brandSource(ref.brand) });
+      }
+    }
+  }
+  const alternatingLayout = matchingPrinciples(principles, /alternate light\/dark full-bleed tiles/i);
+  if (alternatingLayout.length === 0 && rhythmCites.length === 0) {
+    throw new Error('reference-deal: tidak ada prinsip/pattern ritme band selang-seling dari referensi terpilih — tidak bisa menurunkan komposisi');
+  }
+  // Judul tampil section: HANYA dari brief.content.headlines bila ada —
+  // pemetaan id -> kunci headline eksplisit di bawah; id yang tidak
+  // dikenal atau headline yang tidak ada = title null (bukan karangan).
+  const HEADLINE_KEY = {
+    harga: 'Layanan & Harga', barber: 'Barber', galeri: 'Galeri',
+    'cara-booking': 'Cara Booking', faq: 'Pertanyaan Umum',
+    lokasi: 'Jam & Lokasi', booking: 'Booking',
+  };
+  const headlines = brief?.content?.headlines ?? {};
+  const sections = sectionIds.map((id, i) => ({
+    order: i + 1,
+    id: String(id),
+    kind: String(id),
+    band: i === 0 ? 'light' : (i % 2 === 1 ? 'dark' : 'light'),
+    title: typeof headlines[HEADLINE_KEY[String(id)] ?? ''] === 'string'
+      ? headlines[HEADLINE_KEY[String(id)]] : null,
+  }));
+  derivation.push({
+    axis: 'layout-composition',
+    value: sections.map((s) => `${s.order}.${s.id}(${s.band})`).join(' > '),
+    rule: 'LY-C1: urutan section = brief.features.sections (kebutuhan brief); band selang-seling terang/gelap mulai terang (hero), hero full-bleed pertama (foto memimpin, HR-1)',
+    principles: [...cite(alternatingLayout), ...rhythmCites],
+    notes: ['Hero band light + full-bleed-photo (airbnb: photography carries weight; apple: full-bleed tiles ~one viewport each)', 'Footer band light (parchment) mengikuti ritme apple "light hero → dark tile → … → parchment footer"'],
+  });
+
+  // Grid: lebar konten (angka homepage) + kolom (angka grid homepage).
+  let contentMaxWidthPx = null;
+  let contentMaxWidthCite = null;
+  for (const ref of selected) {
+    for (const pat of layoutPatternsOf(ref.brand)) {
+      const m = /max content ~?(\d+)px[^,;]*homepage/i.exec(pat) ?? /max content ~?(\d+)px/i.exec(pat);
+      if (m && /homepage/i.test(pat)) {
+        contentMaxWidthPx = Number(m[1]);
+        contentMaxWidthCite = { principle: pat, brand: ref.brand, source: brandSource(ref.brand) };
+        break;
+      }
+    }
+    if (contentMaxWidthPx !== null) break;
+  }
+  if (contentMaxWidthPx === null) {
+    throw new Error('reference-deal: tidak ada layoutPattern "max content …px homepage" di referensi terpilih — tidak bisa menurunkan lebar konten grid');
+  }
+  let columns = null;
+  let columnsCite = null;
+  const columnRanges = [];
+  // Angka kolom HARUS dari grid homepage — pola detail-page (mis.
+  // airbnb "Listing detail: 2-column …") bukan pola homepage dan
+  // tidak boleh menang atas "Homepage: … 6-column city-link grid".
+  // Tanpa pola homepage, pola grid mana pun boleh dipakai (dicatat).
+  const columnCandidates = [];
+  for (const ref of selected) {
+    for (const pat of layoutPatternsOf(ref.brand)) {
+      const single = /(\d+)-column/i.exec(pat);
+      if (single) {
+        columnCandidates.push({
+          cols: Number(single[1]),
+          homepage: /homepage/i.test(pat),
+          cite: { principle: pat, brand: ref.brand, source: brandSource(ref.brand) },
+        });
+      }
+      const range = /(\d+)\s*[–-]\s*(\d+)(?:-up| column)/i.exec(pat);
+      if (range) columnRanges.push({ brand: ref.brand, lo: Number(range[1]), hi: Number(range[2]), pattern: pat });
+    }
+  }
+  const picked = columnCandidates.find((c) => c.homepage) ?? columnCandidates[0] ?? null;
+  if (picked) { columns = picked.cols; columnsCite = picked.cite; }
+  if (columns === null) {
+    throw new Error('reference-deal: tidak ada layoutPattern grid "<n>-column" di referensi terpilih — tidak bisa menurunkan jumlah kolom grid');
+  }
+  // Gutter: padding komponen bernama *card* yang disepakati >= 2 brand.
+  const cardPaddingByBrand = new Map();
+  for (const ref of selected) {
+    for (const c of componentsOf(ref.brand)) {
+      if (!/card/i.test(c.name ?? '')) continue;
+      const m = /padding (\d+)px/i.exec(c.spec ?? '');
+      if (m) cardPaddingByBrand.set(ref.brand, { px: Number(m[1]), spec: c.spec, component: c.name });
+    }
+  }
+  const gutterVotes = new Map();
+  for (const [brand, v] of cardPaddingByBrand) {
+    gutterVotes.set(v.px, [...(gutterVotes.get(v.px) ?? []), brand]);
+  }
+  let gutterPx = null;
+  let gutterBrands = [];
+  for (const [px, brands] of gutterVotes) {
+    if (brands.length >= 2) { gutterPx = px; gutterBrands = brands; break; }
+  }
+  if (gutterPx === null) {
+    throw new Error('reference-deal: padding kartu tidak disepakati >= 2 referensi terpilih — tidak bisa menurunkan gutter grid');
+  }
+  derivation.push({
+    axis: 'layout-grid',
+    value: `contentMaxWidth ${contentMaxWidthPx}px; columns ${columns}; gutter ${gutterPx}px`,
+    rule: 'LY-G1/2/3: lebar konten dari angka homepage satu brand (airbnb); kolom dari angka grid homepage satu brand (airbnb 6-column); gutter dari padding kartu yang disepakati >= 2 brand (bukan satu brand saja)',
+    principles: [
+      contentMaxWidthCite,
+      columnsCite,
+      ...gutterBrands.map((b) => ({ principle: `${cardPaddingByBrand.get(b).component}: ${cardPaddingByBrand.get(b).spec}`, brand: b, source: brandSource(b) })),
+    ],
+    notes: [
+      `kolom ${columns} didukung pola grid multi-kolom referensi lain: ${columnRanges.map((r) => `${r.brand} ${r.lo}–${r.hi}-up`).join('; ') || '(tidak ada pola range)'}`,
+      `gutter ${gutterPx}px disepakati ${gutterBrands.join(' + ')} (padding komponen *card* masing-masing)`,
+    ],
+  });
+
+  // Spacing: padding section dari komponen tile; tangga 8pt.
+  let sectionPaddingPx = null;
+  let sectionPaddingCite = null;
+  for (const ref of selected) {
+    for (const c of componentsOf(ref.brand)) {
+      if (!/tile/i.test(c.name ?? '')) continue;
+      const m = /padding (\d+)px/i.exec(c.spec ?? '');
+      if (m) {
+        sectionPaddingPx = Number(m[1]);
+        sectionPaddingCite = { principle: `${c.name}: ${c.spec}`, brand: ref.brand, source: brandSource(ref.brand) };
+        break;
+      }
+    }
+    if (sectionPaddingPx !== null) break;
+  }
+  if (sectionPaddingPx === null) {
+    throw new Error('reference-deal: tidak ada komponen tile dengan padding section di referensi terpilih — tidak bisa menurunkan ritme spacing');
+  }
+  const spacingScalePx = [8, 16, gutterPx, 48, sectionPaddingPx].sort((a, b) => a - b);
+  derivation.push({
+    axis: 'layout-spacing',
+    value: `sectionPadding ${sectionPaddingPx}px; scale ${spacingScalePx.join(' / ')}px (basis 8pt)`,
+    rule: 'LY-S1/2: padding section dari komponen tile satu brand (apple product-tile, 80px vertical); tangga spacing di atas basis 8pt — 24px (gutter, 2 brand) dan 80px (section, apple) bereviden, 8/16/48px kelipatan 8pt pengisi tangga (sintesis ADES, bukan angka brand)',
+    principles: [sectionPaddingCite],
+    notes: [`tangga ${spacingScalePx.join('/')}px: 8 dan 16 dan 48 adalah kelipatan basis 8pt (sintesis ADES — pola yang sama dengan clamp tipografi); ${gutterPx}px gutter + ${sectionPaddingPx}px section padding adalah angka bereviden`],
+  });
+
   const slug = String(brief?.business?.shortName ?? brief?.business?.name ?? 'site')
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64) || 'site';
   const deal = {
@@ -365,6 +540,13 @@ export function deriveDeal({ selected, principles, brief, brandsData, benchmarks
     hero: { id: 'full-bleed-photo', name: 'full-bleed-photo', source: 'reference-deal.mjs' },
     moment: { id: 'lightbox-gallery', name: 'PhotoSwipe lightbox gallery', source: 'reference-deal.mjs' },
     typeSystem,
+    layout: {
+      id: `ref-derived:${slug}`,
+      composition: { rhythm: 'alternating-bands', sections },
+      grid: { contentMaxWidthPx, columns, gutterPx },
+      spacing: { sectionPaddingPx, basePx: 8, scalePx: spacingScalePx },
+      source: 'reference-deal.mjs (diturunkan dari prinsip + layoutPatterns referensi, bukan katalog)',
+    },
   };
   return { deal, derivation };
 }

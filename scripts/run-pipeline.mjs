@@ -17,7 +17,18 @@
  *                   dikonfirmasi operator>.
  *   3. stack      — scripts/stack-resolve.mjs (Pekerja A) -> stack.json
  *   4. direction  — scripts/direction.mjs (deal D1, seeded dari brief)
- *   5. contract   — draft dari brief (ades brief) ATAU kontrak yang
+ *   5. design-preview — scripts/design-preview.mjs (Fase 23 Tugas B):
+ *                   design-board.html statis dari direction — tulang
+ *                   (komposisi/grid/ritme/hero/tipe/palet), bukan situs.
+ *   6. gate        — gate operator (Fase 23 Tugas B): BERHENTI dengan
+ *                   exit 13 AWAITING_DESIGN_APPROVAL. Lanjut HANYA
+ *                   dengan --design-approved (eksplisit). Tolak ->
+ *                   iterasi direction -> preview baru; maks 3 ronde
+ *                   gate lalu eskalasi (desain tidak disetujui).
+ *                   Gate ini veto go/no-go ("layak dibangun atau
+ *                   tidak"), BUKAN penyetir arah — arah tetap dari
+ *                   referensi.
+ *   7. contract   — draft dari brief (ades brief) ATAU kontrak yang
  *                   sudah dilengkapi operator (--contract), lalu
  *                   scripts/apply-direction.mjs (directionApplied).
  *                   Draft mentah TIDAK PERNAH lolos validasi
@@ -25,11 +36,18 @@
  *                   destinasi CTA, aset foto) harus dilengkapi operator
  *                   dulu — itu bagian dari titik konfirmasi, bukan
  *                   sesuatu yang runner karang sendiri.
- *   6. build      — ades build --validate (compiler yang sudah ada)
- *   7. judge      — scripts/orchestrate.mjs (orkestrator wajib Fase 18);
- *                   FAIL -> kembali ke build, maks 3 ronde, lalu eskalasi
- *   8. deploy     — artefak siap deploy + ringkasan (tanpa URL karangan)
- *   9. handover   — paket handover; 7 gap menjual dicatat sebagai
+ *   8. build      — ades build --validate (compiler yang sudah ada)
+ *   9. judge      — scripts/orchestrate.mjs (orkestrator wajib Fase 18);
+ *                   FAIL -> kembali ke build, maks 3 ronde, lalu eskalasi.
+ *                   --local-first (Fase 23): ronde perbaikan (>1) hanya
+ *                   menjalankan stage yang gagal di ronde sebelumnya
+ *                   (--only); SETELAH semua yang gagal lolos, judge
+ *                   penuh (13 stage) TETAP dijalankan sekali sebagai
+ *                   bukti akhir — judge akhir tidak bisa dilewati. Bila
+ *                   ronde habis sebelum judge penuh itu jalan, run
+ *                   dieskalasi (bukan lolos).
+ *   10. deploy     — artefak siap deploy + ringkasan (tanpa URL karangan)
+ *   11. handover   — paket handover; 7 gap menjual dicatat sebagai
  *                   langkah MANUAL operator, bukan modul palsu.
  *
  * Antarmuka yang diasumsikan dari Pekerja A (belum ada saat runner ini
@@ -56,7 +74,9 @@
  * Exit codes: 0 PASS (handover tertulis) · 1 FAIL/ESCALATED ·
  *   2 usage error · 10 AWAITING_CONFIRMATION (berhenti setelah parse) ·
  *   11 BLOCKED (tool wajib tidak ada / input tidak valid) ·
- *   12 STOPPED_AT (--stop-after, untuk inspeksi/test).
+ *   12 STOPPED_AT (--stop-after, untuk inspeksi/test) ·
+ *   13 AWAITING_DESIGN_APPROVAL (berhenti di gate desain — lanjut
+ *   hanya dengan --design-approved; >3 ronde gate = eskalasi, exit 1).
  *
  * Laporan: runs/<id>/step-N-<nama>.json (INPUT/OUTPUT/PROSES per tahap)
  *   + runs/<id>/OPERATOR_SUMMARY.md (ringkasan manusiawi per run).
@@ -64,8 +84,16 @@
  *
  * Usage:
  *   node scripts/run-pipeline.mjs --interview <file.txt> [--out <runs-dir>] [--run-id <id>] [--stop-after <tahap>]
- *   node scripts/run-pipeline.mjs --confirm <brief.json> [--contract <visual-contract.json>] [--interview <file.txt>] [--pin-hero <id>] [--out <runs-dir>] [--run-id <id>] [--stop-after <tahap>]
+ *   node scripts/run-pipeline.mjs --confirm <brief.json> [--contract <visual-contract.json>] [--interview <file.txt>] [--pin-hero <id>] [--out <runs-dir>] [--run-id <id>] [--stop-after <tahap>] [--local-first] [--design-approved] [--gate-round <n>] [--live-preview]
  *   (atau: ades run --interview <file> [--confirm <brief>] [--contract <kontrak>] [--out <dir>])
+ *   --local-first: ronde perbaikan judge (>1) hanya menjalankan stage yang gagal
+ *   di ronde sebelumnya; setelah semua yang gagal lolos, judge penuh tetap
+ *   dijalankan sekali sebagai bukti akhir (Fase 23).
+ *   --design-approved: loloskan gate desain (tahap 6) — persetujuan operator
+ *   atas design-board.html. Tanpa flag ini pipeline BERHENTI di gate (exit 13).
+ *   --gate-round <n>: ronde gate ke-n (default 1); n > 3 tanpa approval = eskalasi.
+ *   --live-preview: salin design-board.html ke examples/design-previews/<slug>/
+ *   agar bisa di-push ke Pages dan dinilai operator di HP.
  */
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -77,10 +105,11 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '..');
 const ADES_CLI = join(REPO_ROOT, 'bin', 'ades.mjs');
 const MAX_JUDGE_ROUNDS = 3;
+const MAX_GATE_ROUNDS = 3;
 
 export const STAGES = [
-  'intake', 'parse', 'stack', 'direction', 'contract',
-  'build', 'judge', 'deploy', 'handover',
+  'intake', 'parse', 'stack', 'direction', 'design-preview', 'gate',
+  'contract', 'build', 'judge', 'deploy', 'handover',
 ];
 
 /** 7 gap menjual (Fase 20/21): tidak ada modulnya — langkah MANUAL operator. */
@@ -103,8 +132,9 @@ Usage:
 
 Tahap: ${STAGES.join(' → ')}
 Berhenti setelah parse bila belum ada --confirm (exit 10, AWAITING_CONFIRMATION).
+Berhenti di gate desain bila belum ada --design-approved (exit 13, AWAITING_DESIGN_APPROVAL).
 Laporan per tahap: <out>/<id>/step-N-<nama>.json + OPERATOR_SUMMARY.md.
-Exit: 0 PASS · 1 FAIL/ESCALATED · 2 usage · 10 menunggu konfirmasi · 11 BLOCKED · 12 STOPPED_AT.`;
+Exit: 0 PASS · 1 FAIL/ESCALATED · 2 usage · 10 menunggu konfirmasi · 11 BLOCKED · 12 STOPPED_AT · 13 menunggu persetujuan desain.`;
 }
 
 function parseArgs(argv) {
@@ -121,6 +151,10 @@ function parseArgs(argv) {
     else if (a === '--pin-hero') opts.pinHero = argv[++i];
     else if (a === '--pin-type') opts.pinType = argv[++i];
     else if (a === '--pin-moment') opts.pinMoment = argv[++i];
+    else if (a === '--local-first') opts.localFirst = true;
+    else if (a === '--design-approved') opts.designApproved = true;
+    else if (a === '--gate-round') opts.gateRound = Number(argv[++i]);
+    else if (a === '--live-preview') opts.livePreview = true;
     else if (a === '--help' || a === '-h') opts.help = true;
     else { console.error(`run-pipeline: argumen tidak dikenal: ${a}\n${usage()}`); process.exit(2); }
   }
@@ -561,7 +595,70 @@ export function runPipeline(opts) {
   }
   if (checkStop('direction')) return finish('STOPPED_AT', 12, 'berhenti di --stop-after direction');
 
-  // ---------- 5. contract ----------
+  // ---------- 5. design-preview (Fase 23 Tugas B) ----------
+  // Board statis dari direction.json — tulang (komposisi/grid/ritme/
+  // hero/tipe/palet), bukan situs. Preview HARUS merefleksikan
+  // direction (scripts/design-preview.mjs membaca direction.json;
+  // tidak ada nilai hardcode contoh di sana). Waktu build preview
+  // diukur — bukti "preview dalam hitungan detik".
+  const t5p = new Date().toISOString();
+  const previewStarted = Date.now();
+  const previewDir = join(runDir, 'design-preview');
+  const previewScript = join(REPO_ROOT, 'scripts', 'design-preview.mjs');
+  const previewSlug = direction?.slug ?? 'site';
+  const livePreviewRel = `examples/design-previews/${previewSlug}/design-board.html`;
+  const livePreviewPath = join(REPO_ROOT, livePreviewRel);
+  const livePreviewUrl = `https://kannaryukkei.github.io/ades-muse/${livePreviewRel}`;
+  const previewArgs = [previewScript, directionPath, '--out', previewDir];
+  if (opts.livePreview) previewArgs.push('--live-out', livePreviewPath);
+  const rPreview = runCmd(process.execPath, previewArgs);
+  const previewMs = Date.now() - previewStarted;
+  const previewHtml = join(previewDir, 'design-board.html');
+  const previewOk = rPreview.exitCode === 0 && existsSync(previewHtml);
+  stepReport(5, 'design-preview', previewOk ? 'PASS' : 'FAIL',
+    { direction: directionPath, livePreviewRequested: Boolean(opts.livePreview) },
+    { previewDir, previewHtml, previewJson: join(previewDir, 'design-preview.json'), durationMs: previewMs, livePreviewPath: opts.livePreview ? livePreviewPath : null, livePreviewUrlOncePushed: livePreviewUrl, hasLayout: Boolean(direction?.plan?.layout ?? direction?.deal?.layout) },
+    { commands: [rPreview.command], rules: ['scripts/design-preview.mjs: board membaca direction.json — ubah direction, board berubah (bukan hardcode)', 'run-pipeline §5: preview adalah artefak gate, bukan situs — tidak ada klaim lolos QA dari board ini', 'run-pipeline §5: path live dicatat sebagai "sekali di-push" — URL belum live sampai operator/koordinator push (runner TIDAK push)'], decisions: [{ decision: `Preview dibangun dari direction ${previewSlug} (${previewMs} ms)`, source: { repo: 'ades-muse', rule: 'scripts/design-preview.mjs + run-pipeline.mjs §5' } }], notes: previewOk ? [`Preview tertulis dalam ${previewMs} ms.`, opts.livePreview ? `Salinan live ditulis ke ${livePreviewRel} — push ke Pages agar bisa dinilai di HP (${livePreviewUrl} setelah push).` : `Salinan live BELUM ditulis (tanpa --live-preview). Jalur live yang direncanakan: ${livePreviewRel} (${livePreviewUrl} setelah push).`, ...(direction?.plan?.layout ?? direction?.deal?.layout ? [] : ['Direction ini TIDAK membawa layout (deal katalog) — board mencatat ketiadaan layout, bukan mengarang.'])] : [`design-preview gagal (exit ${rPreview.exitCode}). stdout: ${rPreview.stdout.slice(-300)} stderr: ${rPreview.stderr.slice(-300)}`] },
+    { startedAt: t5p, ...(previewOk ? {} : { error: `design-preview exit ${rPreview.exitCode}` }) });
+  if (!previewOk) return finish('FAIL', 1, 'design-preview gagal');
+  if (checkStop('design-preview')) return finish('STOPPED_AT', 12, 'berhenti di --stop-after design-preview');
+
+  // ---------- 6. gate (Fase 23 Tugas B) — veto go/no-go operator ----------
+  // Gate ini BUKAN penyetir arah: arah tetap dari referensi (tahap 4);
+  // gate hanya memutuskan desain layak dibangun atau tidak, dari board
+  // tahap 5. Lanjut HANYA dengan --design-approved (eksplisit).
+  // Ronde gate dihitung dari --gate-round yang diteruskan operator
+  // (default 1); pipeline TIDAK menyimpan hitungan antar run — yang
+  // dicatat di sini adalah ronde yang dinyatakan operator. Tolak ->
+  // revisi direction/brief -> run lagi dengan --gate-round <n+1>;
+  // maks 3 ronde, lalu eskalasi (exit 1, bukan 13).
+  const t6g = new Date().toISOString();
+  const gateRound = Number.isInteger(opts.gateRound) && opts.gateRound >= 1 ? opts.gateRound : 1;
+  const gateInput = { previewHtml, livePreviewPath: opts.livePreview ? livePreviewPath : null, livePreviewUrlOncePushed: livePreviewUrl, gateRound, maxGateRounds: MAX_GATE_ROUNDS, designApproved: Boolean(opts.designApproved) };
+  if (opts.designApproved) {
+    stepReport(6, 'gate', 'PASS',
+      gateInput,
+      { decision: 'APPROVED', gateRound },
+      { commands: [], rules: ['run-pipeline §6: gate diloloskan HANYA oleh --design-approved eksplisit dari operator — tidak ada persetujuan diam-diam', 'run-pipeline §6: gate = veto go/no-go atas board tahap 5; arah tetap dari referensi (tahap 4)'], decisions: [{ decision: `Operator menyetujui desain ronde gate ${gateRound} (board ${previewHtml}) — lanjut ke contract`, source: { repo: 'ades-muse', rule: 'run-pipeline.mjs §6: --design-approved' } }], notes: [`Persetujuan eksplisit via --design-approved (ronde gate ${gateRound}).`, `Board yang disetujui: ${previewHtml}${opts.livePreview ? ` (salinan live: ${livePreviewRel})` : ''}.`] },
+      { startedAt: t6g });
+  } else if (gateRound > MAX_GATE_ROUNDS) {
+    stepReport(6, 'gate', 'FAIL',
+      gateInput,
+      { decision: 'ESCALATED', gateRound },
+      { commands: [], rules: ['run-pipeline §6: maks 3 ronde gate — desain yang tidak disetujui setelah 3 ronde dieskalasi, bukan diloloskan diam-diam'], decisions: [{ decision: `Desain tidak disetujui setelah ${MAX_GATE_ROUNDS} ronde gate — eskalasi ke operator`, source: { repo: 'ades-muse', rule: 'run-pipeline.mjs §6: MAX_GATE_ROUNDS' } }], notes: [`Ronde gate ${gateRound} > maks ${MAX_GATE_ROUNDS} tanpa --design-approved. Operator memutuskan: ubah arah/brief secara fundamental, atau hentikan.`] },
+      { startedAt: t6g, error: `desain tidak disetujui setelah ${MAX_GATE_ROUNDS} ronde gate` });
+    return finish('ESCALATED', 1, `desain tidak disetujui setelah ${MAX_GATE_ROUNDS} ronde gate — dieskalasi ke operator`);
+  } else {
+    stepReport(6, 'gate', 'WAITING',
+      gateInput,
+      { decision: 'AWAITING_DESIGN_APPROVAL', gateRound, previewHtml, livePreviewUrlOncePushed: livePreviewUrl },
+      { commands: [], rules: ['run-pipeline §6: tanpa --design-approved, pipeline BERHENTI di gate (exit 13) — tidak pernah lanjut diam-diam ke contract', 'run-pipeline §6: gate = veto go/no-go atas board tahap 5; tolak = iterasi direction (layout deal baru dari referensi) -> preview baru, maks 3 ronde'], decisions: [{ decision: `Berhenti di gate ronde ${gateRound}; menunggu persetujuan operator atas board`, source: { repo: 'ades-muse', rule: 'run-pipeline.mjs §6 + docs/loop-iteration.md (ACC eksplisit)' } }], notes: [`Buka board: ${previewHtml}${opts.livePreview ? ` (atau setelah push: ${livePreviewUrl})` : ` (jalur live setelah push: ${livePreviewUrl})`}.`, 'Setuju: jalankan lagi dengan --design-approved (ronde gate yang sama).', `Tolak: revisi direction/brief, jalankan lagi dengan --gate-round ${gateRound + 1} (maks ${MAX_GATE_ROUNDS} ronde).`] },
+      { startedAt: t6g });
+    return finish('AWAITING_DESIGN_APPROVAL', 13, `menunggu persetujuan operator atas design board (ronde gate ${gateRound}/${MAX_GATE_ROUNDS}) — board: ${previewHtml}`);
+  }
+  if (checkStop('gate')) return finish('STOPPED_AT', 12, 'berhenti di --stop-after gate');
+
+  // ---------- 7. contract ----------
   const t5 = new Date().toISOString();
   const contractDir = join(runDir, 'contract');
   mkdirSync(contractDir, { recursive: true });
@@ -578,7 +675,7 @@ export function runPipeline(opts) {
     // mengarang isinya.
     const src = resolve(opts.contract);
     if (!existsSync(src)) {
-      stepReport(5, 'contract', 'NOT_VERIFIED', { contractFile: src }, { contract: null },
+      stepReport(7, 'contract', 'NOT_VERIFIED', { contractFile: src }, { contract: null },
         { commands: [], rules: ['run-pipeline: --contract harus menunjuk file kontrak yang ada'], decisions: [], notes: ['File kontrak tidak ditemukan — run BLOCKED.'] },
         { startedAt: t5, error: `file kontrak --contract tidak ditemukan: ${src}` });
       return finish('BLOCKED', 11, 'file kontrak --contract tidak ditemukan');
@@ -597,7 +694,7 @@ export function runPipeline(opts) {
     commands5.push(rBrief.command);
     contractOk = rBrief.exitCode === 0 && existsSync(draftContract);
     if (!contractOk) {
-      stepReport(5, 'contract', 'FAIL',
+      stepReport(7, 'contract', 'FAIL',
         { brief: briefPath, direction: directionPath },
         { contract: null },
         { commands: commands5, rules: ['src/compiler/brief-to-contract.mjs: draft dari brief'], decisions: [], notes: [`ades brief gagal (exit ${rBrief.exitCode}). stderr: ${rBrief.stderr.slice(-500)}`] },
@@ -609,7 +706,7 @@ export function runPipeline(opts) {
   commands5.push(rApply.command);
   applyNote = rApply.stdout.slice(-300) || rApply.stderr.slice(-300);
   contractOk = rApply.exitCode === 0 && existsSync(draftContract);
-  stepReport(5, 'contract', contractOk ? 'PASS' : 'FAIL',
+  stepReport(7, 'contract', contractOk ? 'PASS' : 'FAIL',
     { brief: briefPath, direction: directionPath, contractSource },
     { contract: draftContract, content: contentPath, directionApplied: contractOk ? (readJson(draftContract).directionApplied ?? null) : null },
     { commands: commands5, rules: ['src/compiler/brief-to-contract.mjs: draft TIDAK pernah mengarang copy — yang tidak ada di brief jadi TODO', 'scripts/apply-direction.mjs: direction mengubah kontrak SEBELUM build; gagal validasi = gagal, tidak ada yang ditulis', 'run-pipeline: draft mentah tidak lolos apply-direction bila TODO belum dilengkapi operator — lengkapi via --contract, jangan longgarkan validator'], decisions: [{ decision: contractSource ? 'Kontrak operator + direction yang di-deal' : 'Kontrak = draft dari brief + direction yang di-deal; belum ada klaim lolos QA', source: { repo: 'ades-muse', rule: 'brief-to-contract.mjs + apply-direction.mjs' } }], notes: contractOk ? [] : [`apply-direction gagal (exit ${rApply.exitCode}): ${applyNote}`] },
@@ -617,7 +714,7 @@ export function runPipeline(opts) {
   if (!contractOk) return finish('FAIL', 1, 'contract gagal');
   if (checkStop('contract')) return finish('STOPPED_AT', 12, 'berhenti di --stop-after contract');
 
-  // ---------- 6. build ----------
+  // ---------- 8. build ----------
   const t6 = new Date().toISOString();
   const siteDir = join(runDir, 'site');
   mkdirSync(siteDir, { recursive: true });
@@ -644,7 +741,7 @@ export function runPipeline(opts) {
       }
     }
   }
-  stepReport(6, 'build', buildOk ? 'PASS' : 'FAIL',
+  stepReport(8, 'build', buildOk ? 'PASS' : 'FAIL',
     { contract: draftContract, content: contentPath },
     { site: siteDir, indexHtml: buildOk ? join(siteDir, 'index.html') : null },
     { commands: [rBuild.command], rules: ['bin/ades.mjs build --validate: kontrak harus lolos structural check + repo validator v2.7, kalau tidak TIDAK ADA yang di-generate', 'run-pipeline: build gagal = eskalasi langsung (mengulang input yang sama tidak akan mengubah hasil)'], decisions: [], notes: buildOk ? [`Build lolos --validate. ${rBuild.stdout.split('\n').slice(-3).join(' ')}`, ...(operatorQa.length ? [`Atestasi operator disalin ke site/qa/: ${operatorQa.join(', ')} (ditulis operator, bukan pipeline).`] : ['Tidak ada atestasi operator di direktori sumber kontrak — judge akan mengeskalasi.'])] : [`Build gagal (exit ${rBuild.exitCode}). stdout: ${rBuild.stdout.slice(-800)} stderr: ${rBuild.stderr.slice(-500)}`] },
@@ -652,11 +749,11 @@ export function runPipeline(opts) {
   if (!buildOk) return finish('FAIL', 1, 'build --validate gagal — kontrak tidak lolos; perbaiki brief/kontrak, jangan longgarkan gate');
   if (checkStop('build')) return finish('STOPPED_AT', 12, 'berhenti di --stop-after build');
 
-  // ---------- 7. judge (loop maks 3 ronde, lalu eskalasi) ----------
+  // ---------- 9. judge (loop maks 3 ronde, lalu eskalasi) ----------
   const t7 = new Date().toISOString();
   const orch = resolveOrchestrate();
   if (orch.missing) {
-    stepReport(7, 'judge', 'NOT_VERIFIED',
+    stepReport(9, 'judge', 'NOT_VERIFIED',
       { site: siteDir, tool: orch.path },
       { orchestration: null },
       { commands: [], rules: ['scripts/orchestrate.mjs adalah orkestrator WAJIB Fase 18 — tahap yang tidak jalan = NOT_VERIFIED = FAIL'], decisions: [], notes: ['scripts/orchestrate.mjs tidak ditemukan — run BLOCKED, bukan lolos.'] },
@@ -667,6 +764,12 @@ export function runPipeline(opts) {
   const rounds = [];
   let judgePassed = false;
   let judgeRounds = 0;
+  // --local-first (Fase 23): stage yang gagal di ronde sebelumnya.
+  // null = ronde berikut penuh (ronde 1, atau gagalnya bukan dari
+  // stage review — mis. qa-site/eskalasi — sehingga tidak ada daftar
+  // stage yang bisa diulang parsial).
+  let pendingFailed = null;
+  let partialPassedWithoutFullProof = false;
   for (let round = 1; round <= MAX_JUDGE_ROUNDS; round++) {
     const entry = { round };
     if (round > 1) {
@@ -675,22 +778,47 @@ export function runPipeline(opts) {
       entry.build = { command: rb.command, exitCode: rb.exitCode, stdoutTail: rb.stdout.slice(-300) };
       if (rb.exitCode !== 0) { rounds.push(entry); break; }
     }
-    const ro = runCmd(process.execPath, [orch.path, siteDir, '--round', String(round)]);
+    const localFirstRound = Boolean(opts.localFirst) && round > 1 && Array.isArray(pendingFailed) && pendingFailed.length > 0;
+    const only = localFirstRound ? pendingFailed : null;
+    entry.kind = localFirstRound ? 'partial' : 'full';
+    if (only) entry.only = [...only];
+    const orchArgs = [orch.path, siteDir, '--round', String(round)];
+    if (only) orchArgs.push('--only', only.join(','));
+    const ro = runCmd(process.execPath, orchArgs);
     const orchReport = existsSync(join(siteDir, 'qa', 'orchestration.json')) ? readJson(join(siteDir, 'qa', 'orchestration.json')) : null;
     entry.judge = { command: ro.command, exitCode: ro.exitCode, verdict: orchReport?.verdict ?? null, escalations: orchReport?.escalations ?? [], stdoutTail: ro.stdout.slice(-400) };
     rounds.push(entry);
     judgeRounds = round;
-    if (ro.exitCode === 0 && orchReport?.verdict === 'PASS') { judgePassed = true; break; }
+    if (ro.exitCode === 0 && orchReport?.verdict === 'PASS') {
+      if (localFirstRound) {
+        // Ronde parsial lolos — BUKAN bukti akhir. Lanjut ke judge
+        // penuh sekali (ronde berikut); bila ronde sudah habis,
+        // run dieskalasi, bukan lolos.
+        pendingFailed = null;
+        if (round === MAX_JUDGE_ROUNDS) { partialPassedWithoutFullProof = true; break; }
+        continue;
+      }
+      judgePassed = true;
+      break;
+    }
+    // Gagal: daftar stage review yang gagal jadi bahan ronde parsial
+    // berikut (bila --local-first). Gagal di luar review (eskalasi /
+    // qa-site / commercial) tidak punya daftar stage — ronde berikut
+    // penuh.
+    const failed = (orchReport?.review?.results ?? [])
+      .filter((r) => r.status === 'fail' || r.status === 'not_verified')
+      .map((r) => r.stage);
+    pendingFailed = failed.length ? failed : null;
   }
-  stepReport(7, 'judge', judgePassed ? 'PASS' : 'FAIL',
-    { site: siteDir, tool: orch.path, stub: orch.stub, maxRounds: MAX_JUDGE_ROUNDS },
+  stepReport(9, 'judge', judgePassed ? 'PASS' : 'FAIL',
+    { site: siteDir, tool: orch.path, stub: orch.stub, maxRounds: MAX_JUDGE_ROUNDS, localFirst: Boolean(opts.localFirst) },
     { orchestration: join(siteDir, 'qa', 'orchestration.json'), verdict: judgePassed ? 'PASS' : 'FAIL' },
-    { commands: rounds.flatMap((r) => [r.build?.command, r.judge?.command].filter(Boolean)), rules: ['scripts/orchestrate.mjs (Fase 18): 11 stage, stage tak jalan = NOT_VERIFIED = FAIL; judge FAIL mengembalikan build ke builder, orkestrator tidak pernah meng-override verdict', 'run-pipeline: FAIL -> loop ke build maks 3 ronde, lalu eskalasi ke operator'], decisions: [{ decision: judgePassed ? `Lolos judge di ronde ${judgeRounds}` : `Gagal judge ${judgeRounds} ronde — dieskalasi, TIDAK diloloskan diam-diam`, source: { repo: 'ades-muse', rule: 'scripts/orchestrate.mjs + run-pipeline.mjs §7' } }], notes: judgePassed ? [] : ['Eskalasi: orkestrator menolak build ini. Operator memutuskan langkah berikut (perbaiki brief/kontrak/direction, atau hentikan) — runner tidak memilih sendiri.'] },
+    { commands: rounds.flatMap((r) => [r.build?.command, r.judge?.command].filter(Boolean)), rules: ['scripts/orchestrate.mjs (Fase 18): 11 stage, stage tak jalan = NOT_VERIFIED = FAIL; judge FAIL mengembalikan build ke builder, orkestrator tidak pernah meng-override verdict', 'run-pipeline: FAIL -> loop ke build maks 3 ronde, lalu eskalasi ke operator', 'run-pipeline §9 (Fase 23 --local-first): ronde perbaikan hanya menjalankan stage yang gagal (--only); SETELAH semua yang gagal lolos, judge penuh (13 stage) TETAP dijalankan sekali sebagai bukti akhir — judge akhir tidak bisa dilewati'], decisions: [{ decision: judgePassed ? `Lolos judge di ronde ${judgeRounds}${opts.localFirst ? ' (termasuk satu judge penuh akhir sebagai bukti)' : ''}` : `Gagal judge ${judgeRounds} ronde — dieskalasi, TIDAK diloloskan diam-diam`, source: { repo: 'ades-muse', rule: 'scripts/orchestrate.mjs + run-pipeline.mjs §7' } }], notes: judgePassed ? (opts.localFirst ? [`Ronde: ${rounds.map((r) => `ronde ${r.round} ${r.kind}${r.only ? ` (hanya ${r.only.join(', ')})` : ''}`).join(' → ')} — judge penuh akhir lolos di ronde ${judgeRounds}.`] : []) : ['Eskalasi: orkestrator menolak build ini. Operator memutuskan langkah berikut (perbaiki brief/kontrak/direction, atau hentikan) — runner tidak memilih sendiri.', ...(partialPassedWithoutFullProof ? ['Ronde parsial terakhir lolos TAPI ronde habis sebelum judge penuh akhir dijalankan — tanpa bukti akhir, run TIDAK diloloskan.'] : [])] },
     { startedAt: t7, rounds, ...(judgePassed ? {} : { error: `judge gagal ${judgeRounds} ronde — dieskalasi` }) });
   if (!judgePassed) return finish('ESCALATED', 1, `judge gagal ${judgeRounds} ronde — dieskalasi ke operator`);
   if (checkStop('judge')) return finish('STOPPED_AT', 12, 'berhenti di --stop-after judge');
 
-  // ---------- 8. deploy ----------
+  // ---------- 10. deploy ----------
   const t8 = new Date().toISOString();
   const deployDir = join(runDir, 'deploy');
   mkdirSync(deployDir, { recursive: true });
@@ -702,14 +830,14 @@ export function runPipeline(opts) {
     note: 'Belum ada URL live: deploy ke GitHub Pages dilakukan operator/koordinator dengan push (runner ini TIDAK push). Jangan klaim URL sebelum deploy benar-benar terjadi.',
   };
   writeFileSync(join(runDir, 'deploy-summary.json'), `${JSON.stringify(deploySummary, null, 2)}\n`);
-  stepReport(8, 'deploy', 'PASS',
+  stepReport(10, 'deploy', 'PASS',
     { site: siteDir },
     { deployDir, summary: join(runDir, 'deploy-summary.json'), liveUrl: null },
     { commands: [`salin site/ -> ${deployDir}`], rules: ['run-pipeline: deploy = artefak siap deploy; URL live HANYA dicatat bila deploy benar-benar terjadi'], decisions: [{ decision: 'liveUrl dicatat null — tidak ada URL karangan', source: { repo: 'ades-muse', rule: 'run-pipeline.mjs §8: jangan mengarang live URL' } }], notes: ['Langkah deploy (push ke Pages) ada di paket handover sebagai langkah manual operator.'] },
     { startedAt: t8 });
   if (checkStop('deploy')) return finish('STOPPED_AT', 12, 'berhenti di --stop-after deploy');
 
-  // ---------- 9. handover ----------
+  // ---------- 11. handover ----------
   const t9 = new Date().toISOString();
   const handover = {
     runId, generatedAt: new Date().toISOString(), site: siteDir, deployDir,
@@ -721,7 +849,7 @@ export function runPipeline(opts) {
   writeFileSync(join(runDir, 'handover.json'), `${JSON.stringify(handover, null, 2)}\n`);
   const handoverMd = [`# Handover — ${runId}`, '', `Site (lokal): \`${siteDir}\``, `Artefak deploy: \`${deployDir}\``, 'Live URL: _belum ada — deploy manual oleh operator (push ke GitHub Pages)._', '', '## Dokumen', ...handover.documents.map((d) => `- ${d}`), '', '## Langkah MANUAL operator (7 gap menjual — bukan modul)', ...handover.manualSteps.map((s, i) => `${i + 1}. **${s.gap}** — ${s.step}`), ''].join('\n');
   writeFileSync(join(runDir, 'HANDOVER.md'), handoverMd);
-  stepReport(9, 'handover', 'PASS',
+  stepReport(11, 'handover', 'PASS',
     { site: siteDir, deployDir, gaps: SELLING_GAPS.map((g) => g.id) },
     { handover: join(runDir, 'handover.json'), handoverMd: join(runDir, 'HANDOVER.md') },
     { commands: [], rules: ['run-pipeline: 7 gap menjual = langkah manual; testimoni/klien tidak pernah dikarang'], decisions: [{ decision: 'Handover diserahkan dengan 7 langkah manual eksplisit', source: { repo: 'ades-muse', rule: 'run-pipeline.mjs §9 + SELLING_GAPS' } }], notes: [] },
@@ -754,10 +882,12 @@ export function runPipeline(opts) {
       '## Yang harus dilakukan operator',
       ...(status === 'AWAITING_CONFIRMATION'
         ? ['1. Baca `brief.json` + `clarifying-questions.json` di run dir.', '2. Perbaiki/jawab pertanyaan klarifikasi pada brief.', '3. Jalankan lagi: `ades run --confirm <brief-yang-sudah-dikonfirmasi> --out <runs-dir>` (boleh tambah `--interview <file>` untuk jejak).']
+        : status === 'AWAITING_DESIGN_APPROVAL'
+          ? ['1. Buka design board: `design-preview/design-board.html` di run dir (atau URL live di step-6-gate.json bila sudah di-push).', '2. Nilai TULANG-nya (komposisi/grid/ritme/hero/tipe/palet) — bukan konten lengkap.', '3. Setuju: jalankan lagi dengan `--design-approved` (tambah flag lain yang sama).', '4. Tolak: revisi direction/brief, jalankan lagi dengan `--gate-round <n+1>` (maks 3 ronde gate).']
         : status === 'BLOCKED'
           ? [`1. Atasi blocker: ${failure}.`, '2. Jalankan lagi dari awal.']
           : status === 'ESCALATED' || status === 'FAIL'
-            ? [`1. Baca laporan judge: \`site/qa/orchestration.json\` dan \`step-7-judge.json\`.`, '2. Putuskan: perbaiki brief/kontrak/direction, atau hentikan. Runner tidak memilih sendiri.']
+            ? [`1. Baca laporan judge: \`site/qa/orchestration.json\` dan \`step-9-judge.json\`.`, '2. Putuskan: perbaiki brief/kontrak/direction, atau hentikan. Runner tidak memilih sendiri.']
             : status === 'STOPPED_AT'
               ? [`1. Run berhenti di --stop-after ${opts.stopAfter} (inspeksi/test).`, '2. Jalankan lagi tanpa --stop-after untuk melanjutkan.']
               : ['1. Deploy artefak di `deploy/` (push ke GitHub Pages — manual, bukan oleh runner).', '2. Kerjakan 7 langkah manual di `HANDOVER.md`.', '3. Catat live URL yang sebenarnya setelah deploy.']),

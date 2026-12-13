@@ -63,11 +63,12 @@ Usage:
   ades tools status [--json]
   ades tools install <slug>
   ades tools run <slug> [args...]
-  ades run --interview <file> [--confirm <brief>] [--contract <kontrak>] [--out <dir>]
+  ades run --interview <file> [--confirm <brief>] [--contract <kontrak>] [--out <dir>] [--design-approved] [--gate-round <n>] [--live-preview]
     (Fase 21: runner pipeline ujung-ke-ujung — wawancara -> brief ->
-    konfirmasi operator -> stack -> direction -> contract -> build ->
-    judge -> deploy -> handover. Berhenti setelah parse bila belum ada
-    --confirm. --contract = kontrak yang sudah dilengkapi operator
+    konfirmasi operator -> stack -> direction -> design-preview -> gate ->
+    contract -> build -> judge -> deploy -> handover. Berhenti setelah parse bila belum ada
+    --confirm, dan berhenti di gate desain (exit 13) bila belum ada
+    --design-approved. --contract = kontrak yang sudah dilengkapi operator
     (TODO draft sudah diisi). Laporan INPUT/OUTPUT/PROSES per tahap di runs/<id>/.)
 
 --validate  refuse to generate unless the contract passes the structural check
@@ -144,6 +145,7 @@ function parseArgs(argv) {
     else if (a === '--pin-moment') flags['pin-moment'] = argv[++i];
     else if (a === '--run-id') flags['run-id'] = argv[++i];
     else if (a === '--stop-after') flags['stop-after'] = argv[++i];
+    else if (a === '--gate-round') flags['gate-round'] = argv[++i];
     else if (a === '--json') flags.json = true;
     else if (a === '--install') flags.install = true;
     else if (a === '--validate') flags.validate = true;
@@ -492,6 +494,10 @@ function cmdRun(positional, flags) {
   if (flags.output) args.push('--out', flags.output);
   if (flags['run-id']) args.push('--run-id', flags['run-id']);
   if (flags['stop-after']) args.push('--stop-after', flags['stop-after']);
+  if (flags['local-first']) args.push('--local-first');
+  if (flags['design-approved']) args.push('--design-approved');
+  if (flags['gate-round']) args.push('--gate-round', flags['gate-round']);
+  if (flags['live-preview']) args.push('--live-preview');
   const res = spawnSync(process.execPath, args, { encoding: 'utf8', stdio: 'inherit' });
   process.exit(res.status ?? 1);
 }

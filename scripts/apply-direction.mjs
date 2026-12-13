@@ -250,6 +250,13 @@ export function applyDirection(contract, direction, { sectionsOrder = null } = {
       typePairing: direction.deal.typePairing?.id ?? null,
       hero: direction.deal.hero?.id ?? null,
       moment: direction.deal.moment?.id ?? null,
+      // Fase 23 (Tugas B): layout yang di-deal, bila ada — audit only.
+      // Compiler belum memakai layout ini (hutang yang sama dengan
+      // moments: direkam di kontrak, belum ada renderer binding).
+      // directionMatchesContract membandingkan sumbu ini bila kedua
+      // sisi membawanya; direction tanpa layout (deal katalog) tidak
+      // dibandingkan.
+      layout: direction.deal.layout ?? null,
       attempts: direction.deal.attempts ?? null,
     } : null,
     appliedAt: new Date().toISOString().slice(0, 10),
