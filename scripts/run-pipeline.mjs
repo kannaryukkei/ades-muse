@@ -16,7 +16,16 @@
  *                   Lanjut HANYA dengan --confirm <brief yang sudah
  *                   dikonfirmasi operator>.
  *   3. stack      — scripts/stack-resolve.mjs (Pekerja A) -> stack.json
- *   4. direction  — scripts/direction.mjs (deal D1, seeded dari brief)
+ *   4. direction  — scripts/direction.mjs (deal D1, seeded dari brief),
+ *                   lalu gate kelengkapan direction (Fase 25, Pekerja C):
+ *                   scripts/qa-direction-completeness.mjs /
+ *                   evaluateDirectionCompleteness — sumbu inti wajib
+ *                   sourced/fallback-corpus; FAIL → ESCALATED (exit 1)
+ *                   SEBELUM design-preview. Direction tipis tidak boleh
+ *                   sampai ke tangan operator di design gate (operator
+ *                   menilai DESAIN, bukan mengaudit kekayaan data) dan
+ *                   build tidak boleh mulai dari direction yang tidak
+ *                   bisa men-drive bentuk distinct.
  *   5. design-preview — scripts/design-preview.mjs (Fase 23 Tugas B):
  *                   design-board.html statis dari direction — tulang
  *                   (komposisi/grid/ritme/hero/tipe/palet), bukan situs.
@@ -99,7 +108,7 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { directionMatchesContract } from './direction.mjs';
+import { directionMatchesContract, evaluateDirectionCompleteness } from './direction.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '..');
@@ -133,6 +142,8 @@ Usage:
 Tahap: ${STAGES.join(' → ')}
 Berhenti setelah parse bila belum ada --confirm (exit 10, AWAITING_CONFIRMATION).
 Berhenti di gate desain bila belum ada --design-approved (exit 13, AWAITING_DESIGN_APPROVAL).
+Akhir tahap 4 (direction) ada gate kelengkapan direction (Fase 25): sumbu inti
+wajib sourced/fallback-corpus; gagal → ESCALATED (exit 1) sebelum design-preview.
 Laporan per tahap: <out>/<id>/step-N-<nama>.json + OPERATOR_SUMMARY.md.
 Exit: 0 PASS · 1 FAIL/ESCALATED · 2 usage · 10 menunggu konfirmasi · 11 BLOCKED · 12 STOPPED_AT · 13 menunggu persetujuan desain.`;
 }
@@ -559,10 +570,14 @@ export function runPipeline(opts) {
       reuseNotes.push('Kontrak tidak membawa directionApplied.deal — tidak ada arah yang bisa dipakai ulang; fresh-deal.');
     }
   }
+  // Laporan tahap 4 ditulis di dua cabang di bawah (reuse / fresh-deal),
+  // lalu gate kelengkapan Fase 25 (di bawah) menambahkan hasilnya ke
+  // laporan yang sama sebelum run lanjut ke design-preview.
+  let step4Report = null;
   if (directionPath) {
-    stepReport(4, 'direction', 'PASS',
+    step4Report = stepReport(4, 'direction', 'PASS',
       { brief: briefPath, catalogs: 'data/direction-catalogs.json', seed, pins: { palette: opts.pinPalette ?? null, hero: opts.pinHero ?? null, type: opts.pinType ?? null, moment: opts.pinMoment ?? null }, reuseFrom: directionPath, historyTuple: direction.historyTuple ?? null },
-      { direction: directionPath, deal: direction.deal ?? null, kind: direction.kind ?? null, referenceLearnings: direction.referenceLearnings ? { brands: direction.referenceLearnings.selected.map((s) => s.brand), posture: direction.referenceLearnings.posture, conflicts: direction.referenceLearnings.conflicts.map((c) => c.id) } : null },
+      { direction: directionPath, deal: direction.deal ?? null, kind: direction.kind ?? null, referenceLearnings: direction.referenceLearnings ? { brands: (direction.referenceLearnings.selected ?? []).map((s) => s.brand), posture: direction.referenceLearnings.posture ?? null, conflicts: (direction.referenceLearnings.conflicts ?? []).map((c) => c.id) } : null },
       { commands: [`salin file direction yang sudah ada -> ${directionPath}`], rules: ['scripts/direction.mjs: deal pertama berlaku; re-deal tuple yang sudah ada di histori DITOLAK', 'run-pipeline §4: re-run situs yang sudah di-deal memakai lagi file direction-nya — bukan re-deal, bukan karangan', 'run-pipeline §4 (Fase 22 Pekerja C): reuse HANYA bila file direction cocok dengan contract.directionApplied + isi kontrak (palet/type/hero/momen + versi, dicek directionMatchesContract) dan pin operator cocok — file basi tidak pernah menimpa kontrak'], decisions: [{ decision: `Reuse deal ${direction.historyTuple ?? ''} (sudah di histori; re-deal dilarang; cocok dengan kontrak + pin)`, source: { repo: 'ades-muse', rule: 'run-pipeline.mjs §4 + data/direction-history.json' } }], notes: ['History TIDAK diubah (tanpa --record): satu run tidak boleh mengotori history deal bersama.'] },
       { startedAt: t4 });
   } else {
@@ -587,11 +602,66 @@ export function runPipeline(opts) {
       return finish('FAIL', 1, 'direction gagal');
     }
     direction = readJson(directionPath);
-    stepReport(4, 'direction', 'PASS',
+    step4Report = stepReport(4, 'direction', 'PASS',
       { brief: briefPath, catalogs: 'data/direction-catalogs.json', referenceLearningsIndex: 'data/reference-learnings/index.json', seed, pins: { palette: opts.pinPalette ?? null, hero: opts.pinHero ?? null, type: opts.pinType ?? null, moment: opts.pinMoment ?? null } },
-      { direction: directionPath, deal: direction.deal ?? null, kind: direction.kind ?? null, referenceLearnings: direction.referenceLearnings ? { brands: direction.referenceLearnings.selected.map((s) => s.brand), posture: direction.referenceLearnings.posture, conflicts: direction.referenceLearnings.conflicts.map((c) => c.id) } : null },
+      { direction: directionPath, deal: direction.deal ?? null, kind: direction.kind ?? null, referenceLearnings: direction.referenceLearnings ? { brands: (direction.referenceLearnings.selected ?? []).map((s) => s.brand), posture: direction.referenceLearnings.posture ?? null, conflicts: (direction.referenceLearnings.conflicts ?? []).map((c) => c.id) } : null },
       { commands: [rDir.command], rules: ['scripts/direction.mjs (taste-skill: deal, never choose by taste; frontend-design: two-pass plan)', 'Brief menang atas deal pada axis yang di-pin brief (D1)', 'Fase 22 (gelas kosong): guardrail + postur arah dari pembelajaran referensi (data/reference-learnings/), BUKAN dari verdict user dan BUKAN dari default Roda Pagi — deal (palet/hero/momen) tidak berubah karena record ini'], decisions: [{ decision: `Deal dipakai: palet ${direction.deal?.palette?.id ?? '?'}, hero ${direction.deal?.hero?.id ?? '?'}, moment ${direction.deal?.moment?.id ?? '?'}`, source: { repo: 'ades-muse', rule: 'scripts/direction.mjs + data/direction-catalogs.json' } }, ...(direction.referenceLearnings?.selected ?? []).map((s) => ({ decision: `Referensi arah: ${s.brand} (${s.source}) — ${s.matchReasons.join('; ')}`, source: { repo: 'VoltAgent/awesome-design-md', rule: s.source } }))], notes: ['History TIDAK diubah (tanpa --record): satu run tidak boleh mengotori history deal bersama.', ...reuseNotes, ...(direction.referenceLearnings ? [`Postur referensi: ${direction.referenceLearnings.posture}`] : ['Pembelajaran referensi TIDAK tersedia (index.json tidak ditemukan) — direction jalan tanpa record referensi.'])] },
       { startedAt: t4 });
+  }
+  // ---------- 4b. gate kelengkapan direction (Fase 25, Pekerja C) ----------
+  // Dijalankan di AKHIR tahap 4 — SETELAH direction didapat (fresh-deal
+  // ATAU reuse via directionMatchesContract — gate jalan pada direction
+  // yang benar-benar dipakai), SEBELUM tahap 5 (design-preview). TIDAK
+  // ada tahap baru / penomoran ulang.
+  // Alasan titik ini: direction tipis tidak boleh sampai ke tangan
+  // operator di design gate — operator menilai DESAIN, bukan mengaudit
+  // kekayaan data; dan build tidak boleh mulai dari direction yang tidak
+  // bisa men-drive bentuk distinct. Gate ini menilai BUKTI (axisCoverage
+  // vs derivation), bukan rasa — rasa tetap di tangan operator di tahap 6.
+  // FAIL → run BERHENTI exit 1 (ESCALATED) sebelum design-preview.
+  // Aturan ambang (docs/qa/direction-schema.md): sumbu inti (komposisi,
+  // grid, ritme, tipografi, imagery) wajib sourced atau fallback-corpus;
+  // gap/default-flagged pada sumbu inti = FAIL, kecuali default-flagged
+  // bersumber catalog:<id> pada katalog opt-in eksplisit (dilaporkan,
+  // tidak menggagalkan). Sumbu non-inti boleh berstatus apa pun asal
+  // dideklarasikan dengan alasan. Sumbu yang tidak dideklarasikan = FAIL.
+  const completenessGate = evaluateDirectionCompleteness(direction, { requireRecorded: false });
+  let completenessComputed = false;
+  if (completenessGate.computedFrom === 'computed' && completenessGate.pass && directionPath) {
+    // Direction reuse lawas tanpa axisCoverage: coverage dihitung dari
+    // derivation yang ada di file itu (deterministik, bukan karangan)
+    // dan ditulis ke salinan direction di run dir, agar downstream +
+    // operator melihat record yang sama dengan yang dinilai gate.
+    direction = { ...direction, axisCoverage: completenessGate.axes };
+    writeFileSync(directionPath, `${JSON.stringify(direction, null, 2)}\n`);
+    completenessComputed = true;
+  }
+  // Hasil gate dicatat di step-4-direction.json (bukan file baru).
+  step4Report.output.completenessGate = {
+    pass: completenessGate.pass,
+    score: completenessGate.score,
+    gaps: completenessGate.gaps,
+    defaults: completenessGate.defaults,
+    catalogOptIn: completenessGate.catalogOptIn,
+    catalogExemptions: completenessGate.catalogExemptions,
+    failures: completenessGate.failures,
+    axisCoverageComputedFromDerivation: completenessComputed,
+  };
+  step4Report.process.rules.push('run-pipeline §4 (Fase 25): gate kelengkapan direction — sumbu inti (komposisi, grid, ritme, tipografi, imagery) wajib sourced atau fallback-corpus; gap/default-flagged pada sumbu inti = FAIL, kecuali default-flagged bersumber catalog:<id> pada katalog opt-in eksplisit (dilaporkan, tidak menggagalkan); sumbu non-inti boleh berstatus apa pun asal dideklarasikan dengan alasan');
+  step4Report.process.notes.push(
+    completenessGate.pass
+      ? `Gate kelengkapan PASS (skor ${completenessGate.score}/8 sumbu sourced/fallback-corpus; gap: ${completenessGate.gaps.join(', ') || 'tidak ada'}; default-flagged: ${completenessGate.defaults.join(', ') || 'tidak ada'}).`
+      : `Gate kelengkapan FAIL: ${completenessGate.failures.join('; ')}`,
+    ...(completenessComputed ? ['axisCoverage tidak ada di file direction reuse — dihitung dari derivation file itu dan ditulis ke salinan direction di run dir.'] : []),
+  );
+  if (!completenessGate.pass) {
+    step4Report.status = 'FAIL';
+    const s4 = steps.find((x) => x.n === 4);
+    if (s4) s4.status = 'FAIL';
+  }
+  writeFileSync(join(runDir, 'step-4-direction.json'), `${JSON.stringify(step4Report, null, 2)}\n`);
+  if (!completenessGate.pass) {
+    return finish('ESCALATED', 1, `gate kelengkapan direction gagal — ${completenessGate.failures.join('; ')} (lihat step-4-direction.json; perbaiki brief/referensi agar derivation mengisi sumbu itu, atau lengkapi direction; jangan longgarkan gate)`);
   }
   if (checkStop('direction')) return finish('STOPPED_AT', 12, 'berhenti di --stop-after direction');
 
@@ -887,7 +957,9 @@ export function runPipeline(opts) {
         : status === 'BLOCKED'
           ? [`1. Atasi blocker: ${failure}.`, '2. Jalankan lagi dari awal.']
           : status === 'ESCALATED' || status === 'FAIL'
-            ? [`1. Baca laporan judge: \`site/qa/orchestration.json\` dan \`step-9-judge.json\`.`, '2. Putuskan: perbaiki brief/kontrak/direction, atau hentikan. Runner tidak memilih sendiri.']
+            ? ((failure ?? '').includes('kelengkapan direction')
+              ? ['1. Baca `step-4-direction.json` (field completenessGate) — sumbu inti mana yang kosong dan kenapa.', '2. Perbaiki brief/referensi agar derivation mengisi sumbu itu, atau lengkapi direction; jangan longgarkan gate.', '3. Jalankan lagi dari awal.']
+              : [`1. Baca laporan judge: \`site/qa/orchestration.json\` dan \`step-9-judge.json\`.`, '2. Putuskan: perbaiki brief/kontrak/direction, atau hentikan. Runner tidak memilih sendiri.'])
             : status === 'STOPPED_AT'
               ? [`1. Run berhenti di --stop-after ${opts.stopAfter} (inspeksi/test).`, '2. Jalankan lagi tanpa --stop-after untuk melanjutkan.']
               : ['1. Deploy artefak di `deploy/` (push ke GitHub Pages — manual, bukan oleh runner).', '2. Kerjakan 7 langkah manual di `HANDOVER.md`.', '3. Catat live URL yang sebenarnya setelah deploy.']),

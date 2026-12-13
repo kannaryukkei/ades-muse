@@ -1,0 +1,2426 @@
+{
+  "version": 1,
+  "source": "awesome-design-md 134 DESIGN.md + indeks Fase 22 + peta sumbu Fase 24",
+  "generatedFrom": "Sensus script atas data/reference-learnings/brands.json (134 brand, 954 komponen, 944 doRules, 892 dontRules), principles.json (14 tema), contradictions.json (6 kandidat CX-001–006), index.json; LY-S3 diverifikasi ulang via sectionSpacingByValue (scripts/reference-deal.mjs); spot-check 12 nilai terhadap DESIGN.md sumber (lihat docs/qa/direction-mining.md). Deal Kalimas beku sebagai pembanding (test/fixtures/kalimas-deal-baseline.json, NOL ly-fallback). Aset data untuk kerja direction berikutnya (keluarga kedua); TIDAK di-wiring ke deriveDeal/direction.mjs di run ini.",
+  "axes": {
+    "komposisi": {
+      "values": [
+        {
+          "id": "kom-alternating-bands",
+          "value": "Alternating light/dark full-bleed bands (LY-C1, standing rule)",
+          "rule": "Ritme halaman = band selang-seling terang/gelap, full-bleed, tanpa border/shadow sebagai pemisah — pergantian warna ITU pemisahnya. Aturan berdiri LY-C1 dari referensi terpilih (apple/starbucks); didukung 6+ brand lain dengan pola yang sama.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "Full-bleed product tiles alternating light/dark, ~one viewport each"
+            },
+            {
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md",
+              "statement": "Pacing alternates white → light-gray → white → product-mockup-card → white → dark-footer"
+            },
+            {
+              "brand": "claude",
+              "source": "design-md/claude/DESIGN.md",
+              "statement": "Pacing alternates: cream → cream-card → dark-mockup → cream → coral-callout → dark-footer"
+            },
+            {
+              "brand": "clickhouse",
+              "source": "design-md/clickhouse/DESIGN.md",
+              "statement": "Alternate surface modes band to band: black canvas → dark card → yellow CTA card → black canvas → code-window card."
+            }
+          ],
+          "spotCheck": [
+            {
+              "brand": "apple",
+              "statement": "creates rhythm without borders or shadows — the color change itself is the divider."
+            }
+          ]
+        },
+        {
+          "id": "kom-color-block-rhythm",
+          "value": "Color-block page rhythm (named band sequence)",
+          "rule": "Urutan band halaman dinyatakan sebagai rangkaian blok warna bernama (cream hero → white content → dark feature band → cream utility → dark footer). 5 brand menamai ritmenya dengan cara yang sama.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "starbucks",
+              "source": "design-md/starbucks/DESIGN.md",
+              "statement": "Color-block page rhythm: cream hero → white content → dark-green #1e3932 feature band → cream utility zone → dark-green footer with gold/white text"
+            },
+            {
+              "brand": "arc",
+              "source": "design-md/arc/DESIGN.md",
+              "statement": "Color-block rhythm: black hero, white timeline, white feature grid under frosted tab track, white question list on hairline rules, bare footer"
+            },
+            {
+              "brand": "figma",
+              "source": "design-md/figma/DESIGN.md",
+              "statement": "Color-block sections break the column grid — full content width with 24px rounded corners, single editorial column of headline + body inside."
+            },
+            {
+              "brand": "palantir",
+              "source": "design-md/palantir/DESIGN.md",
+              "statement": "Color-block page rhythm: white hero → light-gray feed band → light-gray testimonial deck → ink-vs-canvas split CTA → white footer"
+            }
+          ]
+        },
+        {
+          "id": "kom-full-bleed-bands",
+          "value": "Full-bleed photo bands (no max-width)",
+          "rule": "Band foto melebar penuh melewati max-width konten; foto — bukan chrome — yang membawa bobot visual band itu.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "bmw-m",
+              "source": "design-md/bmw-m/DESIGN.md",
+              "statement": "Max content ~1440px; photo bands bleed full-bleed (no max-width)"
+            },
+            {
+              "brand": "bugatti",
+              "source": "design-md/bugatti/DESIGN.md",
+              "statement": "Max content ~1280px; hero photo bands bleed full-width"
+            },
+            {
+              "brand": "coinbase",
+              "source": "design-md/coinbase/DESIGN.md",
+              "statement": "Max content width ~1200px centered; hero photography full-bleed."
+            }
+          ]
+        },
+        {
+          "id": "kom-hero-split",
+          "value": "Hero split 7/5 atau 6/6 (H1 kiri, visual kanan)",
+          "rule": "Hero dua kolom: headline kiri, visual (mockup/ilustrasi/kode) kanan; rasio 7/5 atau 6/6. Pola hero paling umum di korpus (102 layoutPatterns menyebut hero).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md",
+              "statement": "Hero 7/5 split (h1 left, app mockup card right); feature grids 3-up; pricing 4-up"
+            },
+            {
+              "brand": "clay",
+              "source": "design-md/clay/DESIGN.md",
+              "statement": "Max content width ~1280px centered; hero often 7/5 split (h1 left, illustration right)."
+            },
+            {
+              "brand": "clickhouse",
+              "source": "design-md/clickhouse/DESIGN.md",
+              "statement": "Max content width ~1280px; hero 7/5 split (h1 left, code mockup right)."
+            },
+            {
+              "brand": "claude",
+              "source": "design-md/claude/DESIGN.md",
+              "statement": "Max content ~1200px; hero often 6/6 split (h1 left, illustration right)"
+            }
+          ]
+        },
+        {
+          "id": "kom-sticky-rail-split",
+          "value": "Sticky purchase/booking rail, split ~60/40",
+          "rule": "Halaman detail 2 kolom: konten/galeri kiri ~58–64%, kolom pembelian/reservasi sticky kanan ~32–42%. Pola fungsional (bukan landing) yang berulang.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "Listing detail: 2-column, photo/amenity left ~64%, sticky reservation card right ~32%"
+            },
+            {
+              "brand": "dji",
+              "source": "design-md/dji/DESIGN.md",
+              "statement": "Store product page: large photo gallery left, 500px purchase column right; sticky purchase bar."
+            },
+            {
+              "brand": "meta",
+              "source": "design-md/meta/DESIGN.md",
+              "statement": "PDP 2-column split: hero gallery ~58% + sticky purchase rail ~42% (max-width 380px)"
+            }
+          ]
+        },
+        {
+          "id": "kom-hero-asymmetric-40-60",
+          "value": "Hero asymmetric split 40% image / 60% content",
+          "rule": "Satu brand (starbucks) memakai split asimetris 40/60. Dicatat sebagai fallback-corpus: bukti ada tapi satu brand — jangan jadikan pola umum.",
+          "status": "fallback-corpus",
+          "brands": [
+            {
+              "brand": "starbucks",
+              "source": "design-md/starbucks/DESIGN.md",
+              "statement": "Hero asymmetric split 40% image / 60% content; gift-card grid 3–5-up of ~343px tiles; Rewards status 3-up dark-green panels"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "CX-006",
+          "dimension": "canvas-black",
+          "sideA": {
+            "position": "true-black-ok",
+            "brands": [
+              "apple",
+              "hashicorp",
+              "lamborghini",
+              "resend"
+            ]
+          },
+          "sideB": {
+            "position": "near-black-only",
+            "brands": [
+              "airtable",
+              "cal",
+              "cohere",
+              "composio",
+              "framer",
+              "github",
+              "linear.app",
+              "resend",
+              "revolut",
+              "spotify",
+              "squareup",
+              "supabase",
+              "v0",
+              "webflow"
+            ]
+          },
+          "bothSides": [
+            "resend"
+          ],
+          "notes": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-003",
+          "dimension": "gradient-use",
+          "sideA": {
+            "position": "pro-gradient",
+            "brands": [
+              "openai",
+              "stripe"
+            ]
+          },
+          "sideB": {
+            "position": "anti-gradient",
+            "brands": [
+              "1win",
+              "airtable",
+              "aljazeera",
+              "apple",
+              "binance",
+              "bitbucket",
+              "bmw-m",
+              "chase",
+              "cohere",
+              "dell-1996",
+              "dribbble",
+              "elevenlabs",
+              "expo",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "huggingface",
+              "ibm",
+              "lamborghini",
+              "linear.app",
+              "mckinsey",
+              "minimax",
+              "mintlify",
+              "mixpanel",
+              "netlify",
+              "ollama",
+              "opencode.ai",
+              "paypal",
+              "playstation",
+              "prisma",
+              "raycast",
+              "renault",
+              "retool",
+              "runwayml",
+              "sap",
+              "slack",
+              "spacex",
+              "starbucks",
+              "stripe",
+              "suno",
+              "supabase",
+              "tesla",
+              "theverge",
+              "together.ai",
+              "vercel",
+              "ysl"
+            ]
+          },
+          "bothSides": [
+            "stripe"
+          ],
+          "notes": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "kom-footer-tone",
+          "dimension": "footer-tone",
+          "sideA": {
+            "position": "light-footer",
+            "brands": [
+              "airbnb"
+            ]
+          },
+          "sideB": {
+            "position": "dark-footer",
+            "brands": [
+              "starbucks",
+              "anthropic"
+            ]
+          },
+          "bothSides": [],
+          "notes": "airbnb memakai footer putih tanpa kontras; starbucks footer hijau-gelap dengan teks emas/putih; anthropic menutup dengan footer near-black. Per-brand + per konteks; bukan aturan universal. Jangan jadikan chrome gelap default (lihat axis-map C-12)."
+        }
+      ],
+      "gaps": [
+        {
+          "what": "Nama bentuk-halaman (monument / proof-first / narrative)",
+          "reason": "Tidak ada prinsip di korpus yang menamai bentuk halaman; composition.rhythm (apple) adalah ritme, bukan nama bentuk. (axis-map D10)",
+          "refs": [
+            "D10"
+          ]
+        },
+        {
+          "what": "Kosakata token lengkap: nama untuk field gelap sekunder + field form",
+          "reason": "Korpus hanya memberi canvas/primary/muted/ink-sebagai-teks (airbnb/apple); nama ground/band/field adalah sintesis ADES dari peran, bukan dari referensi. (axis-map A1/C4)",
+          "refs": [
+            "A1",
+            "C4"
+          ]
+        },
+        {
+          "what": "Angka minimum galeri/FAQ (galleryMin/faqMin)",
+          "reason": "Tidak ada prinsip referensi yang memberi angka minimum galeri/FAQ; proof dinilai dari render/commercial QA, bukan hitungan. (axis-map D2)",
+          "refs": [
+            "D2"
+          ]
+        },
+        {
+          "what": "Marquee sebagai pita harga/janji",
+          "reason": "Marquee brand hanya sebagai pita kepercayaan/logo/slogan (lihat MOT); tidak ada brand yang memakai marquee sebagai pita harga. (axis-map F-04/B-09)",
+          "refs": [
+            "F-04",
+            "B-09"
+          ]
+        }
+      ]
+    },
+    "grid": {
+      "values": [
+        {
+          "id": "grd-max-1280",
+          "value": "Max content ~1280px (homepage/marketing)",
+          "rule": "Lebar konten maksimum paling umum untuk homepage/marketing: 13 brand dalam konteks \"max content/max width\". Nilai LY-G yang dipakai deal Kalimas (wrap 1280).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "Max content ~1280px homepage, ~1080px listing detail"
+            },
+            {
+              "brand": "airtable",
+              "source": "design-md/airtable/DESIGN.md",
+              "statement": "Max content ~1280px, 48px horizontal breathing room"
+            },
+            {
+              "brand": "binance",
+              "source": "design-md/binance/DESIGN.md",
+              "statement": "Max content ~1280px marketing, ~1440px product surfaces"
+            },
+            {
+              "brand": "bugatti",
+              "source": "design-md/bugatti/DESIGN.md",
+              "statement": "Max content ~1280px; hero photo bands bleed full-width"
+            },
+            {
+              "brand": "clay",
+              "source": "design-md/clay/DESIGN.md",
+              "statement": "Max content width ~1280px centered; hero often 7/5 split (h1 left, illustration right)."
+            }
+          ],
+          "spotCheck": [
+            {
+              "brand": "airbnb",
+              "statement": "Max content width:** ~1280px centered on the homepage"
+            }
+          ]
+        },
+        {
+          "id": "grd-max-1200",
+          "value": "Max content ~1200px",
+          "rule": "Varian lebar maksimum kedua paling umum: 9 brand. Per-brand, bukan hierarki — 1200 vs 1280 adalah pilihan brand, bukan tingkatan kualitas.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "claude",
+              "source": "design-md/claude/DESIGN.md",
+              "statement": "Max content ~1200px; hero often 6/6 split (h1 left, illustration right)"
+            },
+            {
+              "brand": "coinbase",
+              "source": "design-md/coinbase/DESIGN.md",
+              "statement": "Max content width ~1200px centered; hero photography full-bleed."
+            }
+          ]
+        },
+        {
+          "id": "grd-max-1440",
+          "value": "Max content ~1440px (product grids / wide)",
+          "rule": "Lebar maksimum untuk product grid / permukaan produk yang lebar: 6 brand. Apple memakai 1440 hanya untuk product grid, sementara teksnya 980px — lebar tergantung jenis konten.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "Max content ~980px text-heavy, ~1440px product grids, full-bleed tiles"
+            },
+            {
+              "brand": "bmw",
+              "source": "design-md/bmw/DESIGN.md",
+              "statement": "Max content ~1440px; single 12-column grid"
+            },
+            {
+              "brand": "bmw-m",
+              "source": "design-md/bmw-m/DESIGN.md",
+              "statement": "Max content ~1440px; photo bands bleed full-bleed (no max-width)"
+            }
+          ]
+        },
+        {
+          "id": "grd-12-col",
+          "value": "12-column grid",
+          "rule": "Grid 12 kolom sebagai kerangka editorial/produk: 7 brand (bmw, composio, cursor, elevenlabs, expo, jenkins, theverge).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "bmw",
+              "source": "design-md/bmw/DESIGN.md",
+              "statement": "Max content ~1440px; single 12-column grid"
+            },
+            {
+              "brand": "theverge",
+              "source": "design-md/theverge/DESIGN.md",
+              "statement": "Color-block tiles spanning 2-3 columns on a whim in a 12-column grid"
+            },
+            {
+              "brand": "cursor",
+              "source": "design-md/cursor/DESIGN.md",
+              "statement": "Max content width ~1200px; 12-column editorial grid."
+            }
+          ]
+        },
+        {
+          "id": "grd-3-up",
+          "value": "Card grid 3-up",
+          "rule": "Grid kartu 3 kolom adalah konfigurasi kartu paling umum: 13 brand menyebut 3-column dalam layoutPatterns.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "bitbucket",
+              "source": "design-md/bitbucket/DESIGN.md",
+              "statement": "Hero two-column split; features three 368px columns; resource/featured-integration cards four across; pricing three 376px tiers; integrations directory 240px sidebar + three-column grid of 280px cards"
+            },
+            {
+              "brand": "resend",
+              "source": "design-md/resend/DESIGN.md",
+              "statement": "Max content width ~1200px; feature grid 3-up desktop → 1 mobile; pricing 3-tier; code-story 2-up split collapsing below 1024px"
+            },
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "Store: 3-5 column utility card grid; 2-column side-by-side tiles occasionally"
+            }
+          ]
+        },
+        {
+          "id": "grd-6-col",
+          "value": "6-column link grid (LY-G, standing rule)",
+          "rule": "Grid tautan 6 kolom (city-link grid airbnb) — bagian LY-G yang dipakai deal Kalimas bersama gutter 24px.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "Homepage: pill search bar, property-card grid, 6-column city-link grid"
+            },
+            {
+              "brand": "coinbase",
+              "source": "design-md/coinbase/DESIGN.md",
+              "statement": "Footer: 6-column link list."
+            }
+          ]
+        },
+        {
+          "id": "grd-gutter-24",
+          "value": "Gutter antar-kartu 24px (LY-G, standing rule)",
+          "rule": "Jarak antar-kartu 24px, disepakati ≥2 brand; dipakai deal Kalimas sebagai gutter grid. Beda dengan gutter luar (outer gutter) yang mengikuti stair-step viewport.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md",
+              "statement": "Gutters 24px between cards in 3-up grids, 16px inside footer columns"
+            },
+            {
+              "brand": "vercel",
+              "source": "design-md/vercel/DESIGN.md",
+              "statement": "Max width ~1400px (legacy 1200px); gutters 24px desktop, 16px mobile; large gaps + tight interior, never the other way"
+            },
+            {
+              "brand": "hp",
+              "source": "design-md/hp/DESIGN.md",
+              "statement": "8px base with 4px half-step; card padding 16px or 24px; section gap 80px; gutter 24px desktop, 16px tablet/mobile"
+            }
+          ]
+        },
+        {
+          "id": "grd-max-narrow-text",
+          "value": "Narrow cap untuk teks/detail (~980–1080px)",
+          "rule": "Konteks teks/detail memakai cap LEBIH SEMPIT dari homepage: apple 980px untuk teks, airbnb 1080px untuk listing detail. Polanya (cap menyempit per konteks) didukung 2 brand; angkanya berbeda per brand — dicatat sebagai fallback-corpus, bukan satu angka.",
+          "status": "fallback-corpus",
+          "brands": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "Max content ~980px text-heavy, ~1440px product grids, full-bleed tiles"
+            },
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "Max content ~1280px homepage, ~1080px listing detail"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "grd-wrap-universal",
+          "dimension": "max-content-width",
+          "sideA": {
+            "position": "1280px",
+            "brands": [
+              "airbnb",
+              "airtable",
+              "binance",
+              "bugatti",
+              "clay",
+              "clickhouse",
+              "ferrari",
+              "figma",
+              "hashicorp",
+              "intercom",
+              "linear.app",
+              "mastercard",
+              "nvidia"
+            ]
+          },
+          "sideB": {
+            "position": "1200px / 1440px",
+            "brands": [
+              "cal",
+              "claude",
+              "coinbase",
+              "composio",
+              "cursor",
+              "elevenlabs",
+              "expo",
+              "lamborghini",
+              "lovable",
+              "apple",
+              "bmw",
+              "bmw-m",
+              "nike"
+            ]
+          },
+          "bothSides": [
+            "binance",
+            "lamborghini"
+          ],
+          "notes": "Tidak ada satu angka wrap universal: 1280 (13 brand) vs 1200 (9) vs 1440 (6), plus cap per-konteks (980 teks / 1080 detail). Wrap yang benar diturunkan per-deal dari referensi terpilih (LY-G), bukan default compiler. (axis-map C-01)"
+        }
+      ],
+      "gaps": [
+        {
+          "what": "Pemetaan grid per jenis section (showcase / refs / cases)",
+          "reason": "LY-G hanya memberi kolom + gutter dari deal; tiap grid mungkin butuh kolom berbeda; belum ada pemetaan deal per grid. Konvensi Fase 2 (satu grid deal + anak span 2 untuk semua grid) adalah keluarga tetap baru dan butuh rework strangler. (axis-map C-15)",
+          "refs": [
+            "C-15"
+          ]
+        },
+        {
+          "what": "Provenance gutter default 20px (minSideGutterPx) + maxLineLengthChars 68",
+          "reason": "Bukti tidak ditemukan: pencarian di brands.json menghasilkan 0 hit untuk \"68ch\"/\"max-line\"/\"maxLine\"; baris masuk di komit Fase 15C tanpa komentar provenance. Jangan tetapkan 20/68 tanpa bukti. (axis-map A7/U-02)",
+          "refs": [
+            "A7",
+            "U-02"
+          ]
+        }
+      ]
+    },
+    "ritme": {
+      "values": [
+        {
+          "id": "rit-s3-120",
+          "value": "Section spacing 120px (LY-S3)",
+          "rule": "Tangga LY-S3, anak pertama: 120px antar-section level-section, disepakati 5 brand (bugatti, gitbook, replit, retool, suno). Diverifikasi ulang dengan sectionSpacingByValue atas 134 record.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "bugatti",
+              "source": "design-md/bugatti/DESIGN.md",
+              "statement": "4px base; section 120px between major bands — longer than most marketing sites; empty space frames the cars"
+            },
+            {
+              "brand": "gitbook",
+              "source": "design-md/gitbook/DESIGN.md",
+              "statement": "8px-based scale; 120px gap between page sections and top padding under fixed nav; closing CTA band 200px vertical padding; card padding steady 24px"
+            },
+            {
+              "brand": "replit",
+              "source": "design-md/replit/DESIGN.md",
+              "statement": "Section rhythm 120px; bento tiles pad 40px, platform/plan cards 24px, quote card 48px; templates band pads 120px above and 112px below"
+            },
+            {
+              "brand": "retool",
+              "source": "design-md/retool/DESIGN.md",
+              "statement": "4/8/12/16/20/24/40px scale, section foot 120px"
+            },
+            {
+              "brand": "suno",
+              "source": "design-md/suno/DESIGN.md",
+              "statement": "Tokens 4/8/12/16/20/24/32/120px; 8px rhythm: plan cards pad 20px, stat/app cards 24px, pills 8px 16px; sections end with 120px bottom padding"
+            }
+          ],
+          "spotCheck": [
+            {
+              "brand": "bugatti",
+              "statement": "(120px) between major bands, longer than most marketing sites because Bugatti's pages are mostly photography with minimal text density"
+            }
+          ]
+        },
+        {
+          "id": "rit-s3-128",
+          "value": "Section spacing 128px (LY-S3)",
+          "rule": "Tangga LY-S3, anak kedua: 128px, disepakati 3 brand (perplexity, prisma, ramp).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "perplexity",
+              "source": "design-md/perplexity/DESIGN.md",
+              "statement": "8px rhythm with 2px/4px steps for tight controls; section 128px inside Pro plan band"
+            },
+            {
+              "brand": "prisma",
+              "source": "design-md/prisma/DESIGN.md",
+              "statement": "4px-based scale; sections 128px top/bottom with 32px sides; logo strip and company sections 96px"
+            },
+            {
+              "brand": "ramp",
+              "source": "design-md/ramp/DESIGN.md",
+              "statement": "8px base with 4px/12px half-steps; sections separated by 128px; pricing tiers pad 40px x 32px; CTA banner pads 64px"
+            }
+          ]
+        },
+        {
+          "id": "rit-s3-160",
+          "value": "Section spacing 160px (LY-S3)",
+          "rule": "Tangga LY-S3, anak ketiga/puncak: 160px, disepakati 3 brand (deepseek, palantir, tailwindcss).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "deepseek",
+              "source": "design-md/deepseek/DESIGN.md",
+              "statement": "8px base with 4px and 12px steps; tokens 4/8/12/16/24/32/48px; home footer opens with 80px; Harness sections use 160px."
+            },
+            {
+              "brand": "palantir",
+              "source": "design-md/palantir/DESIGN.md",
+              "statement": "8px base (parallel 5px/10px sub-scales); section-sm 72px, section-md 105px (universal rhythm constant), section-lg 160px"
+            },
+            {
+              "brand": "tailwindcss",
+              "source": "design-md/tailwindcss/DESIGN.md",
+              "statement": "4px step; section spacing 96px up to 128px; sections separated by 160px+ of ruled emptiness"
+            }
+          ]
+        },
+        {
+          "id": "rit-section-96",
+          "value": "Section spacing 96px (nilai section paling umum di korpus)",
+          "rule": "Nilai section PALING SERING muncul di korpus (30+ brand dalam hitungan sectionSpacingByValue). Ketegangan jujur: LY-S3 mengambil tier ≥120px untuk deal Kalimas; 96px adalah alternatif sah dari korpus — bila satu deal memakai 96px, itu pilihan per-deal yang berprovenance, bukan pelanggaran. Jangan rata-rata 96 dengan 120/128/160 menjadi satu angka.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "snowflake",
+              "source": "design-md/snowflake/DESIGN.md",
+              "statement": "8px base; section 96px between major bands; card interiors 24/28/40px"
+            },
+            {
+              "brand": "opencode.ai",
+              "source": "design-md/opencode.ai/DESIGN.md",
+              "statement": "8px base; section rhythm 96px between every section (64px tablet, 48px mobile)"
+            },
+            {
+              "brand": "playstation",
+              "source": "design-md/playstation/DESIGN.md",
+              "statement": "8px base; section rhythm 96px between chapters (64px tablet, 48px mobile); hero band padding 96px vertical / 48px horizontal"
+            }
+          ]
+        },
+        {
+          "id": "rit-section-80",
+          "value": "Section spacing 80px",
+          "rule": "Tier section 80px dari 15 brand. CATATAN category error: 80px apple adalah padding DI DALAM tile produk (DESIGN.md L378), BUKAN antar-section — apple DIKECUALIKAN dari nilai ini; buktinya dari binance/bmw/posthog.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "binance",
+              "source": "design-md/binance/DESIGN.md",
+              "statement": "4px base unit; section 80px — slightly tighter than airy marketing sites because pages mix marketing bands with dense product surfaces"
+            },
+            {
+              "brand": "bmw",
+              "source": "design-md/bmw/DESIGN.md",
+              "statement": "8px base; section 80px every major band (tighter than M's 96px)"
+            },
+            {
+              "brand": "posthog",
+              "source": "design-md/posthog/DESIGN.md",
+              "statement": "8px base; section rhythm 80px between major blocks (64px tablet, 48px mobile); card grids 16px gutters"
+            }
+          ]
+        },
+        {
+          "id": "rit-mobile-collapse",
+          "value": "Mobile section padding 32–64px (sekitar setengah desktop)",
+          "rule": "TEMUAN BARU vs axis-map C-04 (yang mencatat kekosongan parsial): 9 brand memberi nilai section mobile eksplisit sebagai runtuh dari desktop — sentry 96→32–48, mastercard ~96–128→~48–64, ollama 88→64→48, opencode.ai/playstation/posthog/raycast 96→64→48, pinterest 64→48→32, renault 80→40. Yang terbukti: RENTANG 32–64px + rasio ~setengah desktop. Satu angka mobile universal tetap gap.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "sentry",
+              "source": "design-md/sentry/DESIGN.md",
+              "statement": "Base unit 8px; section padding 96px desktop collapsing to 32–48px mobile; card padding 32px"
+            },
+            {
+              "brand": "mastercard",
+              "source": "design-md/mastercard/DESIGN.md",
+              "statement": "8px base; scale 8/16/24/32/48/64/96/128; section vertical padding ~96-128px desktop, ~48-64px mobile; card internal padding 32-40px desktop, ~24px mobile; nav top margin ~24px"
+            },
+            {
+              "brand": "ollama",
+              "source": "design-md/ollama/DESIGN.md",
+              "statement": "8px base unit; section rhythm 88px between major blocks (64px tablet, 48px mobile)"
+            },
+            {
+              "brand": "renault",
+              "source": "design-md/renault/DESIGN.md",
+              "statement": "4px base; section padding 80px desktop collapsing to 40px mobile; promo-tile padding 32px; configurator rows 24px vertical with hairline dividers"
+            }
+          ],
+          "spotCheck": [
+            {
+              "brand": "sentry",
+              "statement": "96px between major page bands on desktop, collapsing to `{spacing.xxl}` 32px–48px on mobile"
+            }
+          ]
+        },
+        {
+          "id": "rit-base-8",
+          "value": "Base unit 8px (skala spacing kelipatan 8)",
+          "rule": "Unit dasar 8px adalah konvensi skala paling umum; tangga LY-S3 (kelipatan 8) konsisten dengan ini. Varian 4px ada (airbnb, renault) untuk langkah mikro.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "8px base; section 80px inside product tiles; tiles stack edge-to-edge with 0 gap (color change is the break)"
+            },
+            {
+              "brand": "snowflake",
+              "source": "design-md/snowflake/DESIGN.md",
+              "statement": "8px base; section 96px between major bands; card interiors 24/28/40px"
+            },
+            {
+              "brand": "sentry",
+              "source": "design-md/sentry/DESIGN.md",
+              "statement": "Base unit 8px; section padding 96px desktop collapsing to 32–48px mobile; card padding 32px"
+            }
+          ]
+        },
+        {
+          "id": "rit-s3-144",
+          "value": "Section spacing 144px (satu brand)",
+          "rule": "Nilai section 144px hanya dari v0 (1 brand) — tidak lolos filter LY-S3 (butuh ≥2 brand). Dicatat sebagai fallback-corpus, bukan anggota tangga.",
+          "status": "fallback-corpus",
+          "brands": [
+            {
+              "brand": "v0",
+              "source": "design-md/v0/DESIGN.md",
+              "statement": "8px base with half steps; card/tier padding 32px; CTA block 64px; 80px between home sections, 144px above marketing page titles"
+            }
+          ]
+        },
+        {
+          "id": "rit-gutter-stair-step",
+          "value": "Outer gutter stair-step 16px → 24px → 40px",
+          "rule": "Gutter luar naik mengikuti viewport (starbucks); prinsip responsive-stair-step (basecamp, support 1) searah. Satu brand untuk angkanya — fallback-corpus.",
+          "status": "fallback-corpus",
+          "brands": [
+            {
+              "brand": "starbucks",
+              "source": "design-md/starbucks/DESIGN.md",
+              "statement": "Outer gutter 16px → 24px → 40px as viewport grows; column widths 343/500/720/1440px"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "rit-section-magnitude",
+          "dimension": "section-spacing",
+          "sideA": {
+            "position": "tight-section (64–80px)",
+            "brands": [
+              "airbnb",
+              "chase",
+              "binance",
+              "bmw",
+              "posthog"
+            ]
+          },
+          "sideB": {
+            "position": "generous-section (120–160px)",
+            "brands": [
+              "bugatti",
+              "gitbook",
+              "replit",
+              "retool",
+              "suno",
+              "deepseek",
+              "palantir",
+              "tailwindcss"
+            ]
+          },
+          "bothSides": [],
+          "notes": "Besaran section adalah pilihan densitas per-brand (situs padat/produk vs editorial/lapang), bukan satu angka benar. LY-S3 menyelesaikannya per-deal dengan tangga [120,128,160]; 96px dan 80px tetap alternatif berprovenance. Jangan dirata-rata."
+        }
+      ],
+      "gaps": [
+        {
+          "what": "Satu angka padding section mobile universal",
+          "reason": "Rentang 32–64px + rasio ~setengah desktop terbukti (rit-mobile-collapse), tetapi tidak ada satu angka mobile yang disepakati brand. Nilai mobile harus diturunkan per-deal dari skala spacing deal atau dinyatakan sebagai celah. (axis-map C-04, diperbarui: kekosongan parsial → rentang terbukti, angka tunggal tetap gap)",
+          "refs": [
+            "C-04"
+          ]
+        },
+        {
+          "what": "Provenance minSideGutterPx 20 + maxLineLengthChars 68",
+          "reason": "Bukti tidak ditemukan (lihat GRD). Butuh satu kali pelacakan git log -S ke komit Phase 1–2 bila terbukti Roda; penggantinya nilai dari deal grid (gutter LY-G 24px). (axis-map U-02)",
+          "refs": [
+            "U-02"
+          ]
+        }
+      ]
+    },
+    "tipografi": {
+      "values": [
+        {
+          "id": "tip-single-family",
+          "value": "Satu keluarga font untuk display + body",
+          "rule": "73 dari 134 brand memakai nama keluarga yang sama persis untuk display dan body (setelah membuang parenthetical). Sistem satu-keluarga adalah norma korpus, bukan pengecualian.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "One variable font family for everything (Airbnb Cereal VF)"
+            },
+            {
+              "brand": "starbucks",
+              "source": "design-md/starbucks/DESIGN.md",
+              "statement": "SoDoSans (proprietary, House Industries); substitutes Inter, Manrope, or Nunito Sans"
+            },
+            {
+              "brand": "opencode.ai",
+              "source": "design-md/opencode.ai/DESIGN.md",
+              "statement": "Render every text role in Berkeley Mono. The single-font decision is the entire identity."
+            }
+          ]
+        },
+        {
+          "id": "tip-substitute-inter",
+          "value": "Substitute konsensus: Inter",
+          "rule": "Inter disebut di tipografi 98 dari 134 brand (sebagai keluarga utama maupun substitute). CATATAN ADES: Inter FAIL binary overused-font di repo — konsensus korpus ≠ pilihan deal; Kalimas memakai Manrope (lihat tip-substitute-manrope).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "Substitute: Inter if Cereal/Circular unavailable; adjust display line-height down ~2%"
+            },
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "Substitute: system-ui/-apple-system first (resolves to real SF Pro on Apple devices); else Inter 600 with ss03 and -0.01em tracking"
+            }
+          ]
+        },
+        {
+          "id": "tip-substitute-manrope",
+          "value": "Substitute Manrope (dipakai deal Kalimas)",
+          "rule": "Manrope disebut sebagai substitute/keluarga di 8 brand (1win, cal, gitbook, hp, pinterest, renault, starbucks, wise) — termasuk referensi terpilih starbucks. Inilah dasar Manrope di deal Kalimas.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "starbucks",
+              "source": "design-md/starbucks/DESIGN.md",
+              "statement": "SoDoSans (proprietary, House Industries); substitutes Inter, Manrope, or Nunito Sans"
+            },
+            {
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md",
+              "statement": "Cal Sans for display/wordmark only; Inter for everything else. Boundary strict: never body copy in Cal Sans, never display headline in Inter. Substitutes: Inter 600 with -0.04em tracking; Manrope 700 alternative."
+            }
+          ]
+        },
+        {
+          "id": "tip-h1-modest",
+          "value": "H1 modest + hierarki dari bobot/warna, bukan ukuran (TY, standing rule)",
+          "rule": "H1 kecil yang disengaja: airbnb H1 homepage hanya 28px/700 (\"small by SaaS standards\"); starbucks H1 dan H2 berbagi ukuran yang sama dan hanya dibedakan bobot + warna. Ini aturan berdiri TY-1/2/3 di deal Kalimas.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "Homepage h1 only 28px/700 — small by SaaS standards; photography carries visual weight"
+            },
+            {
+              "brand": "starbucks",
+              "source": "design-md/starbucks/DESIGN.md",
+              "statement": "Hierarchy can be carried by weight + color at identical size, not by size steps — H1 and H2 share 24px and differ only in weight and color."
+            }
+          ],
+          "spotCheck": [
+            {
+              "brand": "airbnb",
+              "statement": "The hero h1 (\"Inspiration for future getaways\") on the homepage is just 28px / 700"
+            },
+            {
+              "brand": "starbucks",
+              "statement": "H1 and H2 share the same 24px/36px size; only weight (600 vs 400) and color (Starbucks-Green vs Text Black) separate them."
+            }
+          ]
+        },
+        {
+          "id": "tip-body-16",
+          "value": "Body 16px/400",
+          "rule": "Ukuran body paling umum: 30 brand memakai body 16px/400. Selaras dengan kalibrasi X16 (prose ≥16px).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "Display 28px/700 (h1), 22px/500 (listing h1), body 16px/400, body-sm 14px/400"
+            },
+            {
+              "brand": "github",
+              "source": "design-md/github/DESIGN.md",
+              "statement": "Display hero 56px/440, heading-xl 40px/460, body 16px/400, button-lg 16px/500, eyebrow mono 14px/400 uppercase"
+            }
+          ]
+        },
+        {
+          "id": "tip-body-17-variation",
+          "value": "Body 17px (variasi Apple/Anthropic)",
+          "rule": "Dua brand memakai body 17px; apple memberi alasan eksplisit (\"extra pixel gives reading, not scanning pace\" — scaleNotes). Variasi per-brand, bukan konflik yang harus dimenangkan salah satu.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "Hero-display 56px/600/1.07/-0.28px; display-lg 40px/600; body 17px/400/1.47/-0.374px"
+            },
+            {
+              "brand": "anthropic",
+              "source": "design-md/anthropic/DESIGN.md",
+              "statement": "button-primary — bg #141413, text #faf9f5, body 17px/400, radius 10px, padding 12px 24px, height 36px"
+            }
+          ]
+        },
+        {
+          "id": "tip-negative-tracking",
+          "value": "Negative tracking di ukuran display",
+          "rule": "Tracking negatif di display adalah norma: 99 penyebutan tracking di tipografi korpus. Apple: -0.28px (\"Apple tight\"); arc -4.33px; claude -1.5px. Tracking positif hanya untuk huruf kapital/display khusus (bugatti +4px, bmw-m +1.5px).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "Hero 56px/600, -0.28px tracking — 'Apple tight'; weight 700 used sparingly, 500 deliberately absent"
+            },
+            {
+              "brand": "arc",
+              "source": "design-md/arc/DESIGN.md",
+              "statement": "76px/600, tracking -4.33px (~-0.05em) at every heading size — soft high-contrast serif"
+            },
+            {
+              "brand": "claude",
+              "source": "design-md/claude/DESIGN.md",
+              "statement": "Display-xl 64px/400/-1.5px, display-lg 48px/400/-1px, display-md 36px/400/-0.5px, display-sm 28px/400/-0.3px"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "CX-004",
+          "dimension": "display-weight",
+          "sideA": {
+            "position": "light",
+            "brands": [
+              "elevenlabs",
+              "ibm",
+              "mckinsey",
+              "nerdwallet",
+              "playstation",
+              "stripe"
+            ]
+          },
+          "sideB": {
+            "position": "heavy",
+            "brands": [
+              "clickhouse",
+              "dell-1996",
+              "renault",
+              "storybook",
+              "uber",
+              "vodafone",
+              "wise"
+            ]
+          },
+          "bothSides": [],
+          "notes": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "tip-body-16-17",
+          "dimension": "body-size",
+          "sideA": {
+            "position": "body-16px",
+            "brands": [
+              "airbnb",
+              "bitbucket",
+              "chase",
+              "clay",
+              "cohere",
+              "databricks",
+              "dji",
+              "dribbble",
+              "gitbook",
+              "github",
+              "gitlab",
+              "hashicorp",
+              "huggingface",
+              "ibm",
+              "intercom",
+              "jenkins",
+              "kraken",
+              "lamborghini",
+              "linear.app",
+              "loom",
+              "lovable",
+              "mastercard",
+              "mercury",
+              "mixpanel",
+              "mydealz",
+              "netlify",
+              "nuxt",
+              "opencode.ai",
+              "svelte",
+              "tailwindcss"
+            ]
+          },
+          "sideB": {
+            "position": "body-17px",
+            "brands": [
+              "apple",
+              "anthropic"
+            ]
+          },
+          "bothSides": [],
+          "notes": "30 brand memakai body 16px; apple + anthropic memakai 17px dengan alasan keterbacaan. Per-brand; deal memilih satu dan mencatatnya. 17px apple TIDAK membatalkan konsensus 16px."
+        },
+        {
+          "id": "tip-display-size-spread",
+          "dimension": "display-size",
+          "sideA": {
+            "position": "modest-display (28–40px)",
+            "brands": [
+              "airbnb",
+              "tesla",
+              "character",
+              "ollama",
+              "posthog"
+            ]
+          },
+          "sideB": {
+            "position": "monumental-display (56–180px)",
+            "brands": [
+              "apple",
+              "starbucks",
+              "anthropic",
+              "bmw-m",
+              "netlify",
+              "palantir",
+              "replicate",
+              "oura"
+            ]
+          },
+          "bothSides": [],
+          "notes": "Rentang display 28px (airbnb) sampai 180px (palantir display-marquee) adalah pilihan identitas per-brand/konteks, bukan satu skala benar. Lihat juga CX-004 (display-weight light vs heavy)."
+        }
+      ],
+      "gaps": [
+        {
+          "what": "Angka bodyMinPx / labelMinPx / basePx / letterSpacingEm (17/12/0.12) + lantai validator bodyMin 15 / labelMin 11",
+          "reason": "Pencarian di brands.json: \"bodyMin\" 0 hit, \"labelMin\" 0 hit, \"minimum body\" 0 hit. Satu-satunya angka tipe bereviden soal H1 (airbnb 28px/700; starbucks H1=H2 24px). Tracking/letter-spacing SEBAGAI fenomena terbukti (tip-negative-tracking), tetapi angka validator spesifik tidak. Lantai body 15 bahkan di bawah kalibrasi X16 (prose ≥16px). Jangan ganti angka diam-diam. (axis-map A4/A6/D7b)",
+          "refs": [
+            "A4",
+            "A6",
+            "D7b"
+          ]
+        }
+      ]
+    },
+    "anatomi": {
+      "values": [
+        {
+          "id": "ana-btn-primary-pill",
+          "value": "Button-primary radius pill / 9999px",
+          "rule": "Tombol utama berbentuk pil penuh: 26 brand memakai radius 9999px pada button-primary. Sinyal aksi utama berbentuk kapsul (apple: \"The full-pill radius IS the brand action signal\"). Berkonflik dengan small-radius/square — lihat CX-001/CX-002.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "button-primary — bg #0066cc, text #ffffff, SF Pro Text 17px/400, radius 9999px pill, padding 11px 22px; active scale(0.95); focus 2px #0071e3 outline"
+            },
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "button-pill-rausch — bg #ff385c, text white, 14px/500, radius 9999px, padding 10px 20px"
+            },
+            {
+              "brand": "binance",
+              "source": "design-md/binance/DESIGN.md",
+              "statement": "button-primary-pill — bg #fcd535, text black, radius 9999px, padding 14px 32px — top-of-page sign-up moments only, sparingly"
+            },
+            {
+              "brand": "loom",
+              "source": "design-md/loom/DESIGN.md",
+              "statement": "button-primary — bg #1868db, white label 16px/600, radius 9999px, padding 12px 24px"
+            }
+          ],
+          "spotCheck": [
+            {
+              "brand": "apple",
+              "statement": "rounded `{rounded.pill}` (full pill — capsule-shaped), padding 11px × 22px. The full-pill radius IS the brand action signal."
+            }
+          ]
+        },
+        {
+          "id": "ana-btn-primary-r8",
+          "value": "Button-primary radius 8px",
+          "rule": "Varian tombol utama radius kecil: 20 brand memakai radius 8px (airbnb button-primary 8px; cal, claude, clickhouse, composio, cursor, expo, hashicorp, intercom, ...).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "button-primary — bg #ff385c, text #ffffff, 16px/500, radius 8px, padding 14px 24px, height 48px"
+            },
+            {
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md",
+              "statement": "button-primary — bg #111111, text #ffffff, Inter button 14px/600, radius 8px, padding 12px 20px, height 40px; active #242424"
+            },
+            {
+              "brand": "claude",
+              "source": "design-md/claude/DESIGN.md",
+              "statement": "button-primary — bg #cc785c, text #ffffff, button 14px/500, radius 8px, padding 12px 20px, height 40px; active #a9583e"
+            }
+          ]
+        },
+        {
+          "id": "ana-btn-primary-pad",
+          "value": "Button-primary padding 12px 24px atau 8px 16px",
+          "rule": "Dua padding tombol utama yang dominan: 12px 24px (12 brand) dan 8px 16px (11 brand). Keduanya berprovenance; deal memilih satu.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "anthropic",
+              "source": "design-md/anthropic/DESIGN.md",
+              "statement": "button-primary — bg #141413, text #faf9f5, body 17px/400, radius 10px, padding 12px 24px, height 36px"
+            },
+            {
+              "brand": "binance",
+              "source": "design-md/binance/DESIGN.md",
+              "statement": "button-primary — bg #fcd535, text #181a20 black, button 14px/600, radius 6px, padding 12px 24px, height 40px; active #f0b90b; disabled #3a3a1f"
+            },
+            {
+              "brand": "ghost",
+              "source": "design-md/ghost/DESIGN.md",
+              "statement": "button-primary — bg #15171a, white SemiBold 14px, radius 6px, padding 8px 16px, height 39px, level-1 shadow"
+            },
+            {
+              "brand": "sanity",
+              "source": "design-md/sanity/DESIGN.md",
+              "statement": "button-primary-pill — bg #f36458, text #ffffff, 16px waldenburgNormal 400, radius 99999px, padding 8px 16px; hover bg #0052ef"
+            }
+          ]
+        },
+        {
+          "id": "ana-card-r12",
+          "value": "Card radius 12px",
+          "rule": "Radius kartu paling umum: 30 brand memakai radius 12px pada kartu.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airtable",
+              "source": "design-md/airtable/DESIGN.md",
+              "statement": "signature-coral-card — bg #aa2d00, text white, radius 12px, padding 48px, h2 display-md + supporting copy + secondary-on-dark CTA"
+            },
+            {
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md",
+              "statement": "feature-card — bg #f5f5f5, radius 12px, padding 32px; small icon, title-md headline, body-md description"
+            },
+            {
+              "brand": "claude",
+              "source": "design-md/claude/DESIGN.md",
+              "statement": "code-window-card — bg #181715 with #1f1e1b inner code block, JetBrains Mono 14px, radius 12px, padding 24px — signature visual of Claude Code pages"
+            }
+          ]
+        },
+        {
+          "id": "ana-card-r16",
+          "value": "Card radius 16px",
+          "rule": "Varian radius kartu kedua: 19 brand memakai radius 16px.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "anthropic",
+              "source": "design-md/anthropic/DESIGN.md",
+              "statement": "announcement-card — bg #f5f4ed, radius 16px, padding 32px, 416px wide: dots row, title, description, two spec-rows, button-wide"
+            },
+            {
+              "brand": "circleci",
+              "source": "design-md/circleci/DESIGN.md",
+              "statement": "hero-gradient-card — bg #1c273a with #0055ff radial glow top-right, H1 display 71px/500 white, radius 16px, padding 40px 0 0 40px, 1312x542px"
+            },
+            {
+              "brand": "composio",
+              "source": "design-md/composio/DESIGN.md",
+              "statement": "spotlight-glow-card — bg #181818, display-md headline, radial blue glow behind, radius 16px, padding 48px"
+            }
+          ]
+        },
+        {
+          "id": "ana-card-r0",
+          "value": "Card radius 0 (square)",
+          "rule": "Kartu bersudut tajam: 11 brand memakai radius 0 (bmw, bmw-m, bugatti, character, dell-1996, ferrari, ibm, lamborghini, mckinsey, nike, ...). Berkonflik dengan kartu membulat — per-brand.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "bmw",
+              "source": "design-md/bmw/DESIGN.md",
+              "statement": "model-card — bg #ffffff, radius 0, padding 24px; model render on #fafafa plate, name title-md 18px/700, tagline body-sm 14px/300, button-text-link LEARN MORE ›"
+            },
+            {
+              "brand": "bugatti",
+              "source": "design-md/bugatti/DESIGN.md",
+              "statement": "model-photo-card — bg #000000 (no card surface), radius 0; 16:9 or 21:9 hero shot, name display-md 32px/2px, specs caption-uppercase, text-link DISCOVER"
+            },
+            {
+              "brand": "ibm",
+              "source": "design-md/ibm/DESIGN.md",
+              "statement": "feature-card — bg #ffffff, ink text 16px/400, radius 0px, padding 24px, 1px #e0e0e0 border"
+            }
+          ]
+        },
+        {
+          "id": "ana-badge-pill",
+          "value": "Badge/pill radius 9999px",
+          "rule": "Lencana/pil selalu kapsul: 25 brand memakai radius 9999px pada badge/pill — konsensus paling kuat di sumbu ini.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "button-pill-rausch — bg #ff385c, text white, 14px/500, radius 9999px, padding 10px 20px"
+            },
+            {
+              "brand": "anthropic",
+              "source": "design-md/anthropic/DESIGN.md",
+              "statement": "nav-pill — bg #f5f4ed, text #3d3d3a, caption 13px/400, radius 9999px, padding 8px 12px 8px 16px, height 28px"
+            },
+            {
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md",
+              "statement": "nav-pill-group — bg #f8f9fa, radius 9999px, padding 6px; active segment white-canvas pill with subtle drop shadow inside wrapper"
+            }
+          ]
+        },
+        {
+          "id": "ana-input-r8",
+          "value": "Input/field radius 8px",
+          "rule": "Input teks radius 8px: 7 brand (1win, anthropic, binance, cal, circleci, linear.app, shopify).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "1win",
+              "source": "design-md/1win/DESIGN.md",
+              "statement": "text-input — bg #2e3035, text ink, placeholder #53575f, hairline border, radius 8px, padding 8px 12px"
+            },
+            {
+              "brand": "anthropic",
+              "source": "design-md/anthropic/DESIGN.md",
+              "statement": "search-input — bg #f5f4ed, radius 8px, padding 0 16px 0 36px, height 30px, width 240px"
+            },
+            {
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md",
+              "statement": "text-input — bg #ffffff, 1px hairline border, radius 8px, padding 10px 14px, height 40px; focus border thickens/shifts to ink"
+            }
+          ]
+        },
+        {
+          "id": "ana-input-r0",
+          "value": "Input/field radius 0 (square)",
+          "rule": "Input bersudut tajam: 6 brand (bmw, bmw-m, chase, ibm, mckinsey, renault). Berkonflik dengan input membulat — per-brand.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "bmw",
+              "source": "design-md/bmw/DESIGN.md",
+              "statement": "button-primary — bg #1c69d4, text #ffffff, button 14px/700/0.5px, radius 0, padding 14px 32px, height 48px; active #0653b6"
+            },
+            {
+              "brand": "ibm",
+              "source": "design-md/ibm/DESIGN.md",
+              "statement": "text-input — bg #f4f4f4, ink text 16px/400, radius 0px, padding 11px 16px; focus replaces bottom hairline with 2px #0f62fe underline"
+            },
+            {
+              "brand": "mckinsey",
+              "source": "design-md/mckinsey/DESIGN.md",
+              "statement": "search-input — bg white, 1px #d0d0d0 border, 18px/300, padding 16px, radius 0px"
+            }
+          ]
+        },
+        {
+          "id": "ana-shadow-one-tier",
+          "value": "Satu tier shadow maksimum / shadow hanya untuk imagery produk",
+          "rule": "Prinsip shadow-discipline (support 55): maksimal satu tier shadow; apple membatasi satu shadow itu hanya untuk render produk. Airbnb: satu definisi shadow, 95% permukaan datar.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows."
+            },
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows."
+            }
+          ]
+        },
+        {
+          "id": "ana-hairline-not-shadow",
+          "value": "Hairline border sebagai pemisah (bukan shadow)",
+          "rule": "Kedalaman dari hairline 1px + langkah permukaan, bukan shadow: 82 penyebutan \"hairline\" di spesifikasi komponen; 224 penyebutan \"border\".",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "1win",
+              "source": "design-md/1win/DESIGN.md",
+              "statement": "text-input — bg #2e3035, text ink, placeholder #53575f, hairline border, radius 8px, padding 8px 12px"
+            },
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "reservation-card — white, radius 14px, 1px hairline border, single shadow tier, padding 24px, sticky right rail"
+            },
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "store-utility-card — bg #ffffff, 1px hairline border, radius 18px, padding 24px; 1:1 product image, body-strong name, body price, text-link"
+            }
+          ]
+        },
+        {
+          "id": "ana-tile-r0",
+          "value": "Tile radius 0 (full-bleed tiles)",
+          "rule": "Tile full-bleed tanpa rounding: apple, dji, renault memakai radius 0 pada tile (konsisten dengan kom-full-bleed-bands).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "product-tile-light — bg #ffffff, radius 0, padding 80px vertical; centered stack: display-lg headline → lead tagline → two pill CTAs → product render with system shadow"
+            },
+            {
+              "brand": "dji",
+              "source": "design-md/dji/DESIGN.md",
+              "statement": "product-tile — fog-toned studio render, radius 0, separated by 16px white gutters; eyebrow + logotype name + tagline + links above render"
+            },
+            {
+              "brand": "renault",
+              "source": "design-md/renault/DESIGN.md",
+              "statement": "promo-tile-yellow — bg #ffed00, text black, heading-lg 24px/700, padding 32px, radius 0; single Sunlight Yellow attention tile anchoring a campaign band, usually one per page max"
+            }
+          ]
+        },
+        {
+          "id": "ana-bimodal-radius",
+          "value": "Bimodal radius (aljazeera): imagery near-square, kontrol kapsul",
+          "rule": "Satu brand dengan sistem radius eksplisit dua kutub: gambar editorial nyaris kotak, semua kontrol kapsul. Dicatat sebagai fallback-corpus — sistemnya menarik tapi satu brand.",
+          "status": "fallback-corpus",
+          "brands": [
+            {
+              "brand": "aljazeera",
+              "source": "design-md/aljazeera/DESIGN.md",
+              "statement": "Bimodal radius: editorial imagery near-square, every control a capsule — buttons announce themselves by shape alone."
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "CX-002",
+          "dimension": "cta-radius",
+          "sideA": {
+            "position": "pill",
+            "brands": [
+              "airtable",
+              "anthropic",
+              "apple",
+              "arc",
+              "bitbucket",
+              "bugatti",
+              "cal",
+              "character",
+              "circleci",
+              "cohere",
+              "coinbase",
+              "databricks",
+              "deepseek",
+              "dji",
+              "dribbble",
+              "elevenlabs",
+              "figma",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "hashicorp",
+              "huggingface",
+              "jobright",
+              "langchain",
+              "lovable",
+              "mastercard",
+              "mercury",
+              "meta",
+              "midjourney",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mixpanel",
+              "monday",
+              "mydealz",
+              "netlify",
+              "nike",
+              "nintendo-2001",
+              "ollama",
+              "openai",
+              "oura",
+              "palantir",
+              "paypal",
+              "perplexity",
+              "pinterest",
+              "playstation",
+              "posthog",
+              "raycast",
+              "renault",
+              "resend",
+              "retool",
+              "revolut",
+              "sanity",
+              "shopify",
+              "sketch",
+              "slack",
+              "snowflake",
+              "spotify",
+              "squareup",
+              "starbucks",
+              "storybook",
+              "suno",
+              "supabase",
+              "superhuman",
+              "tailwindcss",
+              "theverge",
+              "together.ai",
+              "uber",
+              "v0",
+              "vercel",
+              "vodafone",
+              "voltagent",
+              "webflow",
+              "wise",
+              "x.ai"
+            ]
+          },
+          "sideB": {
+            "position": "small-radius",
+            "brands": [
+              "1win",
+              "algolia",
+              "anthropic",
+              "chase",
+              "circleci",
+              "composio",
+              "expo",
+              "gemini",
+              "hashicorp",
+              "hp",
+              "huggingface",
+              "intercom",
+              "jenkins",
+              "jobright",
+              "langchain",
+              "linear.app",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mistral.ai",
+              "mydealz",
+              "nerdwallet",
+              "notion",
+              "replit",
+              "runwayml",
+              "suno",
+              "supabase",
+              "superhuman",
+              "vite"
+            ]
+          },
+          "bothSides": [
+            "anthropic",
+            "circleci",
+            "gemini",
+            "hashicorp",
+            "huggingface",
+            "jobright",
+            "langchain",
+            "minimax",
+            "mintlify",
+            "miro",
+            "mydealz",
+            "suno",
+            "supabase",
+            "superhuman"
+          ],
+          "notes": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-001",
+          "dimension": "cta-radius",
+          "sideA": {
+            "position": "pill",
+            "brands": [
+              "airtable",
+              "anthropic",
+              "apple",
+              "arc",
+              "bitbucket",
+              "bugatti",
+              "cal",
+              "character",
+              "circleci",
+              "cohere",
+              "coinbase",
+              "databricks",
+              "deepseek",
+              "dji",
+              "dribbble",
+              "elevenlabs",
+              "figma",
+              "framer",
+              "gemini",
+              "gitbook",
+              "gitlab",
+              "hashicorp",
+              "huggingface",
+              "jobright",
+              "langchain",
+              "lovable",
+              "mastercard",
+              "mercury",
+              "meta",
+              "midjourney",
+              "minimax",
+              "mintlify",
+              "miro",
+              "mixpanel",
+              "monday",
+              "mydealz",
+              "netlify",
+              "nike",
+              "nintendo-2001",
+              "ollama",
+              "openai",
+              "oura",
+              "palantir",
+              "paypal",
+              "perplexity",
+              "pinterest",
+              "playstation",
+              "posthog",
+              "raycast",
+              "renault",
+              "resend",
+              "retool",
+              "revolut",
+              "sanity",
+              "shopify",
+              "sketch",
+              "slack",
+              "snowflake",
+              "spotify",
+              "squareup",
+              "starbucks",
+              "storybook",
+              "suno",
+              "supabase",
+              "superhuman",
+              "tailwindcss",
+              "theverge",
+              "together.ai",
+              "uber",
+              "v0",
+              "vercel",
+              "vodafone",
+              "voltagent",
+              "webflow",
+              "wise",
+              "x.ai"
+            ]
+          },
+          "sideB": {
+            "position": "square",
+            "brands": [
+              "airtable",
+              "aljazeera",
+              "bitbucket",
+              "bmw",
+              "character",
+              "circleci",
+              "databricks",
+              "dell-1996",
+              "deloitte",
+              "dji",
+              "ferrari",
+              "gamma",
+              "ghost",
+              "ibm",
+              "intercom",
+              "jenkins",
+              "kraken",
+              "linear.app",
+              "mastercard",
+              "mckinsey",
+              "meta",
+              "mistral.ai",
+              "monday",
+              "netlify",
+              "nike",
+              "notion",
+              "nuxt",
+              "nvidia",
+              "playstation",
+              "replicate",
+              "replit",
+              "retool",
+              "runwayml",
+              "sap",
+              "shopify",
+              "slack",
+              "spotify",
+              "squareup",
+              "storybook",
+              "stripe",
+              "supabase",
+              "superhuman",
+              "threads",
+              "together.ai",
+              "v0",
+              "vercel",
+              "vodafone",
+              "warp",
+              "wired",
+              "ysl"
+            ]
+          },
+          "bothSides": [
+            "airtable",
+            "bitbucket",
+            "character",
+            "circleci",
+            "databricks",
+            "dji",
+            "mastercard",
+            "meta",
+            "monday",
+            "netlify",
+            "nike",
+            "playstation",
+            "retool",
+            "shopify",
+            "slack",
+            "spotify",
+            "squareup",
+            "storybook",
+            "supabase",
+            "superhuman",
+            "together.ai",
+            "v0",
+            "vercel",
+            "vodafone"
+          ],
+          "notes": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        },
+        {
+          "id": "CX-005",
+          "dimension": "depth-shadow",
+          "sideA": {
+            "position": "no-shadow",
+            "brands": [
+              "1win",
+              "algolia",
+              "aljazeera",
+              "apple",
+              "basecamp",
+              "bitbucket",
+              "bmw",
+              "character",
+              "chase",
+              "circleci",
+              "coinbase",
+              "composio",
+              "cursor",
+              "deepseek",
+              "dji",
+              "docker",
+              "dribbble",
+              "ferrari",
+              "figma",
+              "ghost",
+              "gitbook",
+              "github",
+              "gitlab",
+              "hashicorp",
+              "ibm",
+              "intercom",
+              "jenkins",
+              "lamborghini",
+              "langchain",
+              "mastercard",
+              "mckinsey",
+              "midjourney",
+              "mixpanel",
+              "nerdwallet",
+              "netlify",
+              "nike",
+              "nintendo-2001",
+              "nuxt",
+              "nvidia",
+              "ollama",
+              "openai",
+              "opencode.ai",
+              "oracle",
+              "palantir",
+              "pinterest",
+              "planetscale",
+              "playstation",
+              "posthog",
+              "ramp",
+              "raycast",
+              "renault",
+              "replicate",
+              "replit",
+              "resend",
+              "retool",
+              "revolut",
+              "runwayml",
+              "sanity",
+              "sap",
+              "shopify",
+              "spacex",
+              "spotify",
+              "squareup",
+              "storybook",
+              "suno",
+              "svelte",
+              "tailwindcss",
+              "tesla",
+              "theverge",
+              "threads",
+              "v0",
+              "vite",
+              "x.ai",
+              "ysl"
+            ]
+          },
+          "sideB": {
+            "position": "heavy-shadow",
+            "brands": [
+              "spotify"
+            ]
+          },
+          "bothSides": [
+            "spotify"
+          ],
+          "notes": "Per-brand + per konteks (jenis bisnis/audiens): aturan berlaku di dalam brand itu saja, BUKAN aturan universal. Arah ADES mencatat sisi mana yang dipakai dan dari brand apa — jangan digabung jadi satu aturan."
+        }
+      ],
+      "gaps": [
+        {
+          "what": "Bentuk harga: price-board vs ledger (C-08)",
+          "reason": "Tidak ada prinsip yang membedakan bentuk price-board vs ledger. 3 hit \"ledger\" di korpus semuanya metafora suara brand (ramp \"ledger identity\"), bukan bentuk komponen. renderPriceLedger provenance-nya internal Fase 14.",
+          "refs": [
+            "C-08"
+          ]
+        },
+        {
+          "what": "Sistem radius per-deal (derivasi di reference-deal.mjs)",
+          "reason": "Prinsip radius-consistency ada (support 32) dan DATA-nya kini ada di file ini (ana-*), tetapi reference-deal.mjs belum menurunkan sistem radius per-deal. Gap ini tertutup di tingkat data oleh pass tambang ini; derivasi adalah langkah berikut, bukan run ini.",
+          "refs": [
+            "U-03"
+          ]
+        },
+        {
+          "what": "Preselect form + opsi \"any\" / label \"Yang sedang kosong\" (U-04)",
+          "reason": "Pencarian \"preselect\" di korpus: 0 hit. Tidak ada prinsip referensi tentang preselect form; perilaku lahir di form generik Fase 6B. Putusan berbasis brief, bukan referensi.",
+          "refs": [
+            "U-04"
+          ]
+        },
+        {
+          "what": "Taksonomi jenis kartu / cardKind (U-05)",
+          "reason": "Korpus punya 954 spesifikasi komponen dengan nama per-brand (tidak ada taksonomi bersama); jenis kartu adalah taksonomi konten, bukan keputusan desain referensi. Pengganti yang benar: deklarasi eksplisit section.cardKind (fail-closed bila tidak ada).",
+          "refs": [
+            "U-05"
+          ]
+        },
+        {
+          "what": "Peta id section → judul tampil / HEADLINE_KEY (C5)",
+          "reason": "Tidak ada prinsip referensi yang memberi peta id→judul; judul tampil harus datang dari brief.content.headlines tanpa peta id, atau peta dipindah ke data brief per proyek.",
+          "refs": [
+            "C5"
+          ]
+        },
+        {
+          "what": "Kosakata bentuk section (card-grid dkk.) (D4)",
+          "reason": "Tidak ada prinsip yang mendaftar bentuk section atau menggantikannya; komposisi diturunkan dari brief.features.sections + ritme band (LY-C1). Jangan mengarang daftar pola pengganti.",
+          "refs": [
+            "D4"
+          ]
+        },
+        {
+          "what": "Pengganti \"signature element\" (B2/D1)",
+          "reason": "Dukungan prinsip tipis: single-decorative-system support 1 (posthog) + one-primary-cta support 1 (airtable). Yang kuat adalah METODE (satu momen dari deal), bukan nama prinsipnya.",
+          "refs": [
+            "B2",
+            "D1"
+          ]
+        },
+        {
+          "what": "three.js / magic-ui / lenis sebagai modul stack wajib (F-09)",
+          "reason": "Tidak ada prinsip referensi yang menopang modul 3D atau marquee sebagai kebutuhan stack. Test harus mengunci pemetaan kondisi→modul, bukan bundel.",
+          "refs": [
+            "F-09"
+          ]
+        },
+        {
+          "what": "Jam buka + copy pembayaran (C-06/C-16) — by design, bukan kekosongan desain",
+          "reason": "Jam buka dan metode pembayaran adalah FAKTA BISNIS dari brief; tidak ada prinsip referensi yang bisa memberinya — dan memang tidak seharusnya. Fail-closed: wajib dideklarasikan di content pack.",
+          "refs": [
+            "C-06",
+            "C-16"
+          ]
+        }
+      ]
+    },
+    "imagery": {
+      "values": [
+        {
+          "id": "img-photo-carries-weight",
+          "value": "Photography carries visual weight (HR-1, standing rule)",
+          "rule": "Foto memimpin, tipografi merendah: 108 aturan di korpus menyebut foto/imagery sebagai pembawa bobot visual. Aturan berdiri HR-1 dari referensi terpilih (airbnb/apple).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "Let photography carry visual weight so typography can stay modest."
+            },
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "UI recedes so the product speaks — no decorative gradients, no shadows on chrome."
+            },
+            {
+              "brand": "bmw-m",
+              "source": "design-md/bmw-m/DESIGN.md",
+              "statement": "Photography IS the brand voltage — chrome backs off entirely; no decorative color of its own."
+            }
+          ],
+          "spotCheck": [
+            {
+              "brand": "airbnb",
+              "statement": "the layout leans on photography (city collage, property cards) for visual weight"
+            }
+          ]
+        },
+        {
+          "id": "img-full-bleed-hero-photo",
+          "value": "Hero foto full-bleed",
+          "rule": "Hero ADALAH fotografi (bukan foto sebagai latar dekoratif): bmw-m/bugatti menambatkan tiap halaman pada foto otomotif full-bleed; coinbase hero fotografi full-bleed. Momen lightbox-gallery (MO-1) diturunkan dari sini.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "bmw-m",
+              "source": "design-md/bmw-m/DESIGN.md",
+              "statement": "Anchor every page with full-bleed automotive photography. The cars are the brand voltage; chrome backs off."
+            },
+            {
+              "brand": "bugatti",
+              "source": "design-md/bugatti/DESIGN.md",
+              "statement": "Anchor every page with full-bleed automotive photography. The cars are the brand voltage; chrome backs off entirely."
+            },
+            {
+              "brand": "coinbase",
+              "source": "design-md/coinbase/DESIGN.md",
+              "statement": "Max content width ~1200px centered; hero photography full-bleed."
+            }
+          ]
+        },
+        {
+          "id": "img-gallery-grid",
+          "value": "Gallery grid (galeri foto sebagai grid, bukan lightbox)",
+          "rule": "Pola galeri yang terbukti adalah GRID foto: dji galeri besar kiri, meta hero gallery ~58%, framer home gallery 2-up. Runtime lightbox-nya sendiri tidak punya bukti (lihat gap).",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "dji",
+              "source": "design-md/dji/DESIGN.md",
+              "statement": "Store product page: large photo gallery left, 500px purchase column right; sticky purchase bar."
+            },
+            {
+              "brand": "meta",
+              "source": "design-md/meta/DESIGN.md",
+              "statement": "PDP 2-column split: hero gallery ~58% + sticky purchase rail ~42% (max-width 380px)"
+            },
+            {
+              "brand": "framer",
+              "source": "design-md/framer/DESIGN.md",
+              "statement": "Card grids on home gallery 2-up desktop, 1-up below 810px; pricing tier grid 4-up."
+            }
+          ]
+        },
+        {
+          "id": "img-depth-from-photo",
+          "value": "Depth dari fotografi, bukan shadow",
+          "rule": "Kedalaman datang dari foto + kontras color-block, bukan dari shadow chrome. Sejalan dengan ana-shadow-one-tier.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "One shadow tier maximum — depth from photography, white-on-white separation and rounded clipping, not layered shadows."
+            },
+            {
+              "brand": "apple",
+              "source": "design-md/apple/DESIGN.md",
+              "statement": "Exactly one shadow, reserved for product imagery — elevation from surface-color change and backdrop blur, never chrome shadows."
+            },
+            {
+              "brand": "bmw",
+              "source": "design-md/bmw/DESIGN.md",
+              "statement": "Depth from color-block contrast and photography — system never uses a drop shadow."
+            }
+          ]
+        },
+        {
+          "id": "img-scrim-as-identity",
+          "value": "Scrim sebagai identitas hero (deloitte)",
+          "rule": "KOREKSI vs axis-map C-09 (yang mencatat scrim sebagai kekosongan): deloitte memakai hero-photographic full-bleed + charcoal scrim untuk SETIAP entri halaman — \"Photography plus a scrim can be the entire hero identity\". Satu brand untuk peran ini → fallback-corpus. Besaran scrim per-brand ADA: deloitte 30–50% charcoal overlay; pinterest modal 50%-opacity scrim. Besaran scrim universal tetap gap.",
+          "status": "fallback-corpus",
+          "brands": [
+            {
+              "brand": "deloitte",
+              "source": "design-md/deloitte/DESIGN.md",
+              "statement": "Photography plus a scrim can be the entire hero identity; a flat-color hero would lose the brand."
+            }
+          ],
+          "spotCheck": [
+            {
+              "brand": "deloitte",
+              "statement": "Use `{components.hero-photographic}` (full-bleed photo + charcoal scrim) for every page entry; the dark scrim is what keeps `{colors.scrim-text}` legible."
+            }
+          ]
+        },
+        {
+          "id": "img-no-scrim-grade-photo",
+          "value": "Tanpa scrim: grade foto-nya, bukan overlay (spacex)",
+          "rule": "Kebalikan deloitte: spacex melarang scrim/gradien/overlay dan memerintahkan menggelapkan grading foto. Satu brand → fallback-corpus. Berkonflik dengan img-scrim-as-identity (lihat conflicts).",
+          "status": "fallback-corpus",
+          "brands": [
+            {
+              "brand": "spacex",
+              "source": "design-md/spacex/DESIGN.md",
+              "statement": "Pair every photograph with type that respects the imagery — no scrims, no gradients, no overlays. Grade the photo, not the canvas."
+            }
+          ]
+        },
+        {
+          "id": "img-hero-padding-per-brand",
+          "value": "Hero padding per-brand (~96–120px vertikal)",
+          "rule": "Angka padding hero ADA di korpus tapi per-brand dan berbeda: playstation 96px vertikal / 48px horizontal; mongodb 120px untuk band teal dalam. Tidak ada angka universal — dicatat sebagai fallback-corpus, bukan satu nilai.",
+          "status": "fallback-corpus",
+          "brands": [
+            {
+              "brand": "playstation",
+              "source": "design-md/playstation/DESIGN.md",
+              "statement": "8px base; section rhythm 96px between chapters (64px tablet, 48px mobile); hero band padding 96px vertical / 48px horizontal"
+            },
+            {
+              "brand": "mongodb",
+              "source": "design-md/mongodb/DESIGN.md",
+              "statement": "Hero padding 120px for deep teal bands; pricing/learn surfaces tighten dramatically"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "img-scrim-vs-grade",
+          "dimension": "hero-scrim",
+          "sideA": {
+            "position": "scrim-is-identity",
+            "brands": [
+              "deloitte"
+            ]
+          },
+          "sideB": {
+            "position": "no-scrim-grade-photo",
+            "brands": [
+              "spacex"
+            ]
+          },
+          "bothSides": [],
+          "notes": "Deloitte: scrim charcoal adalah identitas hero. Spacex: tanpa scrim sama sekali, grade fotonya. Per-brand + per konteks (deloitte enterprise gelap vs spacex fotografi luar angkasa). Deal memilih satu dan mencatatnya."
+        }
+      ],
+      "gaps": [
+        {
+          "what": "Angka padding hero + besaran scrim UNIVERSAL (C-09, diperbarui)",
+          "reason": "Angka per-brand ada (img-hero-padding-per-brand; scrim deloitte 30–50% charcoal overlay, pinterest modal 50%-opacity scrim), tetapi tidak ada angka universal. Nilai harus diturunkan per-deal dari ritme spacing (LY-S3) atau dinyatakan sebagai celah; scrim ::after compiler sudah benar dihapus tanpa pengganti.",
+          "refs": [
+            "C-09"
+          ]
+        },
+        {
+          "what": "Runtime lightbox sebagai pola referensi (B-03/F-22/F-27/F-28)",
+          "reason": "Pencarian \"lightbox\" di brands.json: 0 hit. Yang ada hanya pola galeri grid (img-gallery-grid). Mempertahankan PhotoSwipe Kalimas yang sudah bekerja adalah pilihan fail-closed yang benar; memilih lib lightbox baru tanpa bukti dilarang.",
+          "refs": [
+            "B-03",
+            "F-22",
+            "F-27",
+            "F-28"
+          ]
+        }
+      ]
+    },
+    "motion": {
+      "values": [
+        {
+          "id": "mot-transition-033",
+          "value": "Transition 0.33s universal (tesla)",
+          "rule": "Satu-satunya angka durasi transisi di korpus: tesla memakai 0.33s cubic-bezier sebagai timing universal semua perubahan state interaktif. Satu brand → fallback-corpus. \"duration\" 0 hit, \"easing\" 1 hit (soal shadow, bukan motion) di seluruh korpus.",
+          "status": "fallback-corpus",
+          "brands": [
+            {
+              "brand": "tesla",
+              "source": "design-md/tesla/DESIGN.md",
+              "statement": "Keep all transitions at 0.33s — consistency in motion is as important as consistency in color"
+            }
+          ],
+          "spotCheck": [
+            {
+              "brand": "tesla",
+              "statement": "0.33s cubic-bezier transitions as the universal timing for all interactive state changes"
+            }
+          ]
+        },
+        {
+          "id": "mot-hover-color-only",
+          "value": "Hover color-only, tanpa scale/translate",
+          "rule": "Interaksi hover hanya perubahan warna (background/opacity), bukan animasi scale/translate: lamborghini melarang hover scale/translate; cal/claude/clay/clickhouse melarang styling hover di luar yang sudah dikodekan; tesla (dontRule motion) searah — interaksinya color-only.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "lamborghini",
+              "source": "design-md/lamborghini/DESIGN.md",
+              "statement": "Don't add hover animations with scale or translate — interactions should be color-only (background/opacity shifts)."
+            },
+            {
+              "brand": "cal",
+              "source": "design-md/cal/DESIGN.md",
+              "statement": "Don't add hover state styling beyond what the system already encodes — primary darkens on press; nothing else changes."
+            },
+            {
+              "brand": "tesla",
+              "source": "design-md/tesla/DESIGN.md",
+              "statement": "Add hover animations with scale/translate transforms — Tesla's interactions are color-only"
+            }
+          ]
+        },
+        {
+          "id": "mot-marquee-trust-only",
+          "value": "Marquee hanya sebagai pita kepercayaan/logo/slogan",
+          "rule": "Marquee ADA di korpus (12 hit) tetapi HANYA sebagai pita kepercayaan/logo/slogan: docker trust-marquee (RUN ON TRUST, 204px), figma marquee-strip (logo pelanggan, 36px), nerdwallet marquee-ribbon (slogan uppercase), jobright job-ticker (judul pekerjaan). Bukan pita harga — lihat gap.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "docker",
+              "source": "design-md/docker/DESIGN.md",
+              "statement": "trust-marquee — bg primary strip, square corners, 204px tall, RUN ON TRUST in GT Planar 172.8px/900, repeating"
+            },
+            {
+              "brand": "figma",
+              "source": "design-md/figma/DESIGN.md",
+              "statement": "marquee-strip — thin black ribbon under nav scrolling customer logos in white, height 36px"
+            },
+            {
+              "brand": "nerdwallet",
+              "source": "design-md/nerdwallet/DESIGN.md",
+              "statement": "marquee-ribbon — bg #a8ea4c gradient into #008254, text #008254, 14px/700 uppercase slogans, tilted a few degrees, bleeding past both viewport edges"
+            },
+            {
+              "brand": "jobright",
+              "source": "design-md/jobright/DESIGN.md",
+              "statement": "job-ticker — full-width black band, white text 14px/500, padding 16px, continuously scrolling job titles with mint marks"
+            }
+          ]
+        },
+        {
+          "id": "mot-pin-scroll-media",
+          "value": "Pinned copy + scroll-media (retool)",
+          "rule": "Satu pola pin eksplisit di korpus: retool menahan copy di kiri sementara scroll-media lewat di kanan. Satu brand → fallback-corpus. Pin sebagai pola UMUM ADES tetap gap (provenance Senja, bukan referensi).",
+          "status": "fallback-corpus",
+          "brands": [
+            {
+              "brand": "retool",
+              "source": "design-md/retool/DESIGN.md",
+              "statement": "Pin copy at the left while scroll-media passes at the right, dimmed until it is reached."
+            }
+          ],
+          "spotCheck": [
+            {
+              "brand": "retool",
+              "statement": "Pin copy at the left while `scroll-media` passes at the right, dimmed until it is reached."
+            }
+          ]
+        },
+        {
+          "id": "mot-scroll-pacing-bands",
+          "value": "Scroll pacing via band (stacked sheets / chapters)",
+          "rule": "Scroll diberi pace oleh band, bukan oleh durasi: docker membuat scroll terasa seperti lembar bertumpuk; oura memakai \"long vertical silences\" sebagai bab. Dua brand → sourced sebagai ARAH, bukan angka.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "docker",
+              "source": "design-md/docker/DESIGN.md",
+              "statement": "Page bands with rounded top corners that overlap the previous band make scrolling feel like stacked sheets instead of hard breaks."
+            },
+            {
+              "brand": "oura",
+              "source": "design-md/oura/DESIGN.md",
+              "statement": "Empty space as structure: long vertical silences of blank cream pace the scroll like chapters."
+            }
+          ]
+        },
+        {
+          "id": "mot-kanon-550",
+          "value": "Kanon motion ADES 550ms (DEFAULT ADES — bukan dari referensi)",
+          "rule": "DEFAULT-FLAGGED: kanon motion ADES (heroMarketingEntrance 500–600ms, uiMax 300ms) dari data/motion-policy.json (emilkowalski-skills), menggantikan 900ms Roda. BUKAN turunan referensi — tidak ada angka durasi setara di korpus selain tesla 0.33s. Dicatat eksplisit sebagai default ADES agar tidak disangka bukti referensi.",
+          "status": "default-flagged",
+          "brands": [
+            {
+              "brand": "ades-internal",
+              "source": "data/motion-policy.json",
+              "statement": "durationsMs.heroMarketingEntrance [500, 600], uiMax 300 (kanon 550ms)"
+            }
+          ]
+        },
+        {
+          "id": "mot-css-scroll-driven",
+          "value": "CSS scroll-driven progress (DEFAULT ADES — bukan dari referensi)",
+          "rule": "DEFAULT-FLAGGED: arah pengganti motion berbasis CSS native (data/patterns/css-scroll-driven-progress.json), bukan lib smooth-scroll/WebGL. Bukan bukti referensi — korpus 0 hit untuk \"smooth\"/\"webgl\"/\"shader\"/\"lerp\".",
+          "status": "default-flagged",
+          "brands": [
+            {
+              "brand": "ades-internal",
+              "source": "data/patterns/css-scroll-driven-progress.json",
+              "statement": "CSS-native scroll-driven progress pattern (pengganti lenis/OGL tanpa lib)"
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "gaps": [
+        {
+          "what": "Angka durasi/easing motion secara umum (D6b)",
+          "reason": "Korpus hampir bisu soal motion: \"duration\" 0 hit, \"easing\" 1 hit (soal shadow, bukan timing), \"smooth\"/\"webgl\"/\"shader\"/\"lerp\"/\"three.js\" masing-masing 0 hit. Satu-satunya angka durasi adalah tesla 0.33s (mot-transition-033). Cap parallaxPct 10 / heroLoadInMs 1200 tidak punya provenance maupun prinsip.",
+          "refs": [
+            "D6b"
+          ]
+        },
+        {
+          "what": "Parallax sebagai pola (2 hit, keduanya \"out of scope\")",
+          "reason": "Dua-duanya muncul di knownGaps sebagai \"Animation timings (hero/device-mockup parallax...) out of scope\" — bukti KETIADAAN, bukan dukungan. Jangan membangun pola parallax dari korpus ini.",
+          "refs": [
+            "F-06"
+          ]
+        },
+        {
+          "what": "Pengganti Lenis / OGL / three.js / shader signature (F-06/F-07/F-08/F-23)",
+          "reason": "Tidak ada prinsip brand untuk smooth-scroll lib, WebGL, atau shader signature. Satu-satunya arah berprovenance adalah CSS native (mot-css-scroll-driven) dan penghapusan.",
+          "refs": [
+            "F-06",
+            "F-07",
+            "F-08",
+            "F-23"
+          ]
+        },
+        {
+          "what": "Marquee sebagai pita harga/janji (B-09/F-04)",
+          "reason": "Marquee brand hanya trust/logo/slogan (mot-marquee-trust-only). Sebagai catatan Arunika sah; sebagai pola umum reference-derived: kekosongan.",
+          "refs": [
+            "B-09",
+            "F-04"
+          ]
+        },
+        {
+          "what": "Pin sebagai pola umum ADES (U-02 fixtures)",
+          "reason": "Provenance pin adalah Senja R2, bukan Roda dan bukan referensi; korpus hanya memberi 1 brand (retool, mot-pin-scroll-media). Perlu putusan pekerja validator + user (pin vs mustNotDo Pilot 1).",
+          "refs": [
+            "U-02"
+          ]
+        },
+        {
+          "what": "Lenis aktif di Senja — putusan user (U-03 fixtures)",
+          "reason": "Tidak ada prinsip referensi untuk lenis; satu-satunya pemakaian lenis yang hidup ada di situs benchmark 9/10. Menghapus mengubah perilaku benchmark; membiarkan mempertahankan satu-satunya lenis hidup.",
+          "refs": [
+            "U-03"
+          ]
+        },
+        {
+          "what": "Cap angka motion heroLoadInMs 1200 / parallaxPct 10 (D6b)",
+          "reason": "Tidak ada provenance tercatat untuk angka 10 maupun 1200; tidak ada prinsip referensi yang memberi cap parallax/load-in. Bila cap dipertahankan, catat provenance-nya (QA-settle vs persepsi) — jangan klaim dari referensi.",
+          "refs": [
+            "D6b"
+          ]
+        }
+      ]
+    },
+    "densitas": {
+      "values": [
+        {
+          "id": "den-one-accent-scarce",
+          "value": "One accent, used scarcely (accent-discipline)",
+          "rule": "Prinsip accent-discipline (support 36; 137 doRules berdimensi accent-discipline): satu aksen, dipakai hemat — sebagian besar halaman 90% putih + ink dengan satu-dua momen aksen. Arah ini yang menopang ADANYA anggaran signal, bukan angkanya.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "Single accent color: `{colors.primary}` (#ff385c — \"Rausch\") carries every primary CTA, the search orb, the heart save state, and the brand wordmark. Used scarcely — most pages are 90% white + ink with one or two Rausch moments."
+            },
+            {
+              "brand": "apple",
+              "source": "data/reference-learnings/principles.json",
+              "statement": "One accent, non-negotiable, with a dark-surface variant — never a second brand color."
+            },
+            {
+              "brand": "binance",
+              "source": "data/reference-learnings/principles.json",
+              "statement": "One accent, used scarcely on dark for emphasis — scarcity is what makes it powerful."
+            }
+          ],
+          "spotCheck": [
+            {
+              "brand": "airbnb",
+              "statement": "Used scarcely — most pages are 90% white + ink with one or two Rausch moments"
+            }
+          ]
+        },
+        {
+          "id": "den-tight-inside-generous-between",
+          "value": "Tight inside, generous between sections",
+          "rule": "Kepadatan BOLEH di dalam section, TIDAK BOLEH antar-section: openai (breathing room ≥80px antar-section), gitlab (longgar antar-section, rapat di dalam), nerdwallet + vercel (large gaps + tight interior). Ini aturan densitas paling kuat di korpus.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "openai",
+              "source": "design-md/openai/DESIGN.md",
+              "statement": "Keep section breathing room generous (80px or larger). Density inside a section is fine — density between sections is not."
+            },
+            {
+              "brand": "gitlab",
+              "source": "design-md/gitlab/DESIGN.md",
+              "statement": "8px base; sections pad 96-120px vertically and 48px at sides; space generous between sections, tight inside them"
+            },
+            {
+              "brand": "nerdwallet",
+              "source": "design-md/nerdwallet/DESIGN.md",
+              "statement": "Whitespace tight inside components, generous between them; mint panels act as breathing room that still carries content"
+            },
+            {
+              "brand": "vercel",
+              "source": "design-md/vercel/DESIGN.md",
+              "statement": "Max width ~1400px (legacy 1200px); gutters 24px desktop, 16px mobile; large gaps + tight interior, never the other way"
+            }
+          ]
+        },
+        {
+          "id": "den-card-gap-8-16",
+          "value": "Card gap padat 8–16px di area marketplace/dense",
+          "rule": "Area padat memakai gap kartu 8–16px: aljazeera 8–16px, pinterest 8px (gutters paling rapat), mydealz 8–12px (\"whitespace is rationed\"), airbnb 16px (\"open hero, dense marketplace below\"). Lawan dari ritme section yang lapang.",
+          "status": "sourced",
+          "brands": [
+            {
+              "brand": "aljazeera",
+              "source": "design-md/aljazeera/DESIGN.md",
+              "statement": "News density keeps gaps small — 8-16px between cards; newsletter card pads 20px; network sections breathe at 24px+"
+            },
+            {
+              "brand": "pinterest",
+              "source": "design-md/pinterest/DESIGN.md",
+              "statement": "Pin grids use 8px gutters — tightest in the system, so imagery effectively touches across columns"
+            },
+            {
+              "brand": "mydealz",
+              "source": "design-md/mydealz/DESIGN.md",
+              "statement": "Cards pad 16px; card rows stack with 8-12px gaps for maximum density; whitespace is rationed"
+            },
+            {
+              "brand": "airbnb",
+              "source": "design-md/airbnb/DESIGN.md",
+              "statement": "Property/city cards only 16px apart — open hero, dense marketplace below"
+            }
+          ]
+        },
+        {
+          "id": "den-whitespace-is-brand",
+          "value": "Whitespace sebagai identitas brand (bugatti)",
+          "rule": "Satu brand yang menjadikan whitespace itu sendiri sebagai identitas: bugatti memakai section 120px karena \"The whitespace is part of the brand\". Satu brand → fallback-corpus.",
+          "status": "fallback-corpus",
+          "brands": [
+            {
+              "brand": "bugatti",
+              "source": "design-md/bugatti/DESIGN.md",
+              "statement": "Use section spacing (120px) between major editorial bands. The whitespace is part of the brand."
+            }
+          ]
+        }
+      ],
+      "conflicts": [],
+      "gaps": [
+        {
+          "what": "Angka anggaran elemen signal — 6 atau angka apa pun (C-11/D3)",
+          "reason": "accent-discipline menopang ADANYA anggaran, bukan angkanya. Angka 6 berasal dari kalibrasi tiga situs (Arunika/rematch/R2), bukan persepsi dan bukan referensi. Angka harus diputuskan per-deal dan dicatat, atau ditegakkan sebagai deklarasi wajib (fail-closed).",
+          "refs": [
+            "C-11",
+            "D3"
+          ]
+        },
+        {
+          "what": "Anggaran kata per section / words-per-window (F11w)",
+          "reason": "Pencarian di korpus: \"words per\" 0 hit, \"word count\" 0 hit. Cap F11w 80 kata adalah kalibrasi in-repo (site-kind), bukan turunan referensi. Tidak ada bukti referensi untuk anggaran kata.",
+          "refs": [
+            "F11w"
+          ]
+        }
+      ]
+    }
+  },
+  "counts": {
+    "komposisi": {
+      "sourced": 5,
+      "fallback": 1,
+      "default": 0,
+      "gap": 4
+    },
+    "grid": {
+      "sourced": 7,
+      "fallback": 1,
+      "default": 0,
+      "gap": 2
+    },
+    "ritme": {
+      "sourced": 7,
+      "fallback": 2,
+      "default": 0,
+      "gap": 2
+    },
+    "tipografi": {
+      "sourced": 7,
+      "fallback": 0,
+      "default": 0,
+      "gap": 1
+    },
+    "anatomi": {
+      "sourced": 12,
+      "fallback": 1,
+      "default": 0,
+      "gap": 9
+    },
+    "imagery": {
+      "sourced": 4,
+      "fallback": 3,
+      "default": 0,
+      "gap": 2
+    },
+    "motion": {
+      "sourced": 3,
+      "fallback": 2,
+      "default": 2,
+      "gap": 7
+    },
+    "densitas": {
+      "sourced": 3,
+      "fallback": 1,
+      "default": 0,
+      "gap": 2
+    }
+  }
+}

@@ -21,6 +21,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdir
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { computeAxisCoverage } from '../scripts/direction.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const RUNNER = join(ROOT, 'scripts', 'run-pipeline.mjs');
@@ -28,6 +29,10 @@ const CLI = join(ROOT, 'bin', 'ades.mjs');
 const PILOT_BRIEF = join(ROOT, 'examples', 'ades-landing-page', 'brief.json');
 const PILOT_CONTRACT = join(ROOT, 'examples', 'ades-landing-page', 'visual-contract.json');
 const CANONICAL_QUESTIONS = join(ROOT, 'data', 'interview-questions.json');
+// Baseline deal Kalimas (bukti nyata) — derivation-nya dipinjam fixture
+// reuse di bawah agar gate kelengkapan Fase 25 bisa berjalan; yang diuji
+// di sana adalah reuse, bukan bukti fixture.
+const KALIMAS_BASELINE = JSON.parse(readFileSync(join(ROOT, 'test', 'fixtures', 'kalimas-deal-baseline.json'), 'utf8'));
 
 const QUESTIONS_STUB = {
   version: 'stub-1',
@@ -274,7 +279,7 @@ test('direction: kontrak v15 + direction-v13 basi TIDAK dipakai ulang (REGRESI F
 // horizontal-gallery), dan fixture yang meng-hardcode v15 DITOLAK gate
 // dengan benar. Dibangun dari kontrak live agar tetap cocok bila kontrak
 // berubah.
-function makeMatchingContractDir(t, base) {
+function makeMatchingContractDir(t, base, { derivation = KALIMAS_BASELINE.derivation } = {}) {
   const siteDir = join(base, 'site');
   mkdirSync(siteDir, { recursive: true });
   const contract = JSON.parse(readFileSync(PILOT_CONTRACT, 'utf8'));
@@ -295,6 +300,15 @@ function makeMatchingContractDir(t, base) {
     historyTuple: `pinned:ades-landing-page|${applied.hero}|${applied.moment}`,
     paletteIdForHistory: 'pinned:ades-landing-page',
   };
+  // Fase 25: fixture reuse membawa derivation + axisCoverage agar gate
+  // kelengkapan tahap 4 bisa berjalan. Derivation dipinjam dari baseline
+  // Kalimas (bukti nyata dari repo, bukan karangan); yang diuji di sini
+  // adalah reuse, bukan bukti fixture — coverage dihitung dengan fungsi
+  // asli (computeAxisCoverage) dari derivation itu. Uji direction tipis
+  // di bawah meneruskan derivation yang dipangkas lewat opsi ini.
+  matching.referenceLearnings = { selected: [{ brand: 'airbnb' }, { brand: 'apple' }, { brand: 'starbucks' }] };
+  matching.referenceDerivedDeal = { version: 1, derivation };
+  matching.axisCoverage = computeAxisCoverage(matching);
   writeFileSync(join(siteDir, 'direction-matching.json'), `${JSON.stringify(matching, null, 2)}\n`);
   return join(siteDir, 'visual-contract.json');
 }
@@ -342,6 +356,61 @@ test('direction: pin operator yang tidak cocok dengan file reuse MENOLAK reuse (
   assert.match(JSON.stringify(s4.process.notes), /pin operator menolak reuse/);
   assert.match(JSON.stringify(s4.process.notes), /--pin-type fraunces-inter != deal typePairing system-ui/);
   assert.equal(s4.output.deal?.typePairing?.id, 'fraunces-inter', 'fresh-deal harus menerapkan pin operator');
+});
+
+// ---------------------------------------------------------------------------
+// Fase 25 (Pekerja C): gate kelengkapan direction di akhir tahap 4.
+
+test('direction: direction tipis yang COCOK dengan kontrak DIHENTIKAN gate kelengkapan sebelum design-preview (Fase 25)', { timeout: 60000 }, (t) => {
+  // Fixture reuse yang deal-nya cocok (jadi reuse lolos), tapi
+  // derivation-nya tipis: tanpa layout-grid + layout-spacing → grid dan
+  // ritme gap. Gate tahap 4 harus menghentikan run (ESCALATED, exit 1)
+  // SEBELUM design-preview — direction tipis tidak boleh sampai ke
+  // tangan operator di design gate.
+  const { base, runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
+  const thinDerivation = KALIMAS_BASELINE.derivation.filter((e) =>
+    ['canvas', 'palette', 'type', 'hero', 'moment', 'layout-composition'].includes(e.axis));
+  const contractPath = makeMatchingContractDir(t, base, { derivation: thinDerivation });
+  const r = runPipeline([
+    '--confirm', PILOT_BRIEF, '--contract', contractPath,
+    '--out', runsRoot, '--run-id', 't-thin-direction',
+  ]);
+  assert.equal(r.status, 1, `harus exit 1 ESCALATED: ${r.stdout}\n${r.stderr}`);
+  const runDir = join(runsRoot, 't-thin-direction');
+  const s4 = readStep(runDir, 4, 'direction');
+  assert.equal(s4.status, 'FAIL');
+  assert.equal(s4.output.completenessGate.pass, false);
+  assert.match(s4.output.completenessGate.failures.join('; '), /sumbu inti grid/);
+  assert.match(s4.output.completenessGate.failures.join('; '), /sumbu inti ritme/);
+  assert.ok(!existsSync(join(runDir, 'step-5-design-preview.json')), 'tidak boleh lanjut ke design-preview');
+  assert.ok(!existsSync(join(runDir, 'design-preview', 'design-board.html')), 'tidak boleh ada design board');
+  const summary = readFileSync(join(runDir, 'OPERATOR_SUMMARY.md'), 'utf8');
+  assert.match(summary, /ESCALATED/);
+  assert.match(summary, /kelengkapan direction/);
+});
+
+test('direction: Kalimas lolos gate kelengkapan tahap 4 (Fase 25)', { timeout: 60000 }, (t) => {
+  // Proof input Kalimas (brief + kontrak yang sudah dilengkapi operator):
+  // fresh-deal dari brief harus lolos gate tahap 4 (skor 5/8 — komposisi,
+  // grid, ritme, tipografi, imagery sourced; anatomi, motion, densitas
+  // gap) dan berhenti di --stop-after direction (exit 12).
+  const { runsRoot } = makeWork(t, { questions: false, parse: false, stack: false });
+  const brief = join(ROOT, 'runs', 'proof-input', 'brief-confirmed.json');
+  const contract = join(ROOT, 'runs', 'proof-input', 'contract', 'visual-contract.json');
+  assert.ok(existsSync(brief) && existsSync(contract), 'proof input Kalimas harus ada di runs/proof-input/');
+  const r = runPipeline([
+    '--confirm', brief, '--contract', contract,
+    '--out', runsRoot, '--run-id', 't-kalimas-gate', '--stop-after', 'direction',
+  ]);
+  assert.equal(r.status, 12, `harus exit 12 STOPPED_AT: ${r.stdout}\n${r.stderr}`);
+  const runDir = join(runsRoot, 't-kalimas-gate');
+  const s4 = readStep(runDir, 4, 'direction');
+  assert.equal(s4.status, 'PASS');
+  assert.equal(s4.output.completenessGate.pass, true);
+  assert.equal(s4.output.completenessGate.score, 5);
+  assert.deepEqual(s4.output.completenessGate.gaps, ['anatomi', 'motion', 'densitas']);
+  assert.deepEqual(s4.output.completenessGate.defaults, []);
+  assert.equal(s4.output.completenessGate.catalogOptIn, false);
 });
 
 // ---------------------------------------------------------------------------

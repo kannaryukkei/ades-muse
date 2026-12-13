@@ -738,6 +738,14 @@ export function dealDirection({ input, catalogs, history, opts = {} }) {
     historyTuple: tupleOf(dealt),
     paletteIdForHistory: paletteIdForTuple(dealt.palette),
   };
+  // Fase 25 (Pekerja C): emisi axisCoverage — kedudukan kedelapan sumbu
+  // dihitung dari derivation yang dipakai direction ini (turunan referensi
+  // maupun layout katalog opt-in). Dihitung DI SINI (bukan di CLI) agar
+  // dealDirection() murni + testable dan file direction.json selalu
+  // membawa coverage yang konsisten dengan derivation-nya. Deal TIDAK
+  // berubah karena penambahan ini (axisCoverage field baru di record,
+  // bukan di deal) — baseline deal Kalimas tetap byte-identik.
+  direction.axisCoverage = computeAxisCoverage(direction);
   return direction;
 }
 
@@ -876,6 +884,532 @@ export function directionMatchesContract(direction, contract) {
   }
 
   return { match: mismatches.length === 0, mismatches };
+}
+
+// ---------------------------------------------------------------------------
+// Fase 25 (Pekerja C) — axisCoverage: kedudukan kedelapan sumbu arah desain.
+//
+// Bentuk + aturan ambang mengikat docs/qa/direction-schema.md (Pekerja A)
+// dan schemas/direction-v1.schema.json:
+// - Kedelapan sumbu SELALU ditulis (komposisi, grid, ritme, tipografi,
+//   anatomi, imagery, motion, densitas); sumbu yang tidak dideklarasikan
+//   = FAIL gate. Tiap entri persis {status, value, rule, sources, notes}.
+// - gap: value null, rule null, sources [], notes WAJIB memuat satu entri
+//   berawalan "reason: ".
+// - sourced/fallback-corpus: value + rule string non-kosong, sources
+//   non-empty {brand, source, principle}.
+// - default-flagged: sources[].source harus "default:ades:<nama>" atau
+//   "catalog:<id>".
+// - Pemetaan derivasi → sumbu: canvas/palette/palette-gate/
+//   palette-verification/layout-composition → komposisi; type → tipografi;
+//   hero/moment → imagery (moment dicatat di imagery SAJA — motion tetap
+//   gap kecuali ada bukti koreografi); layout-grid → grid;
+//   layout-spacing → ritme.
+// - Klasifikasi per sumbu:
+//   * sourced — ada entri derivasi pemetaan yang mengutip prinsip dari
+//     referensi TERPILIH (referenceLearnings.selected), ATAU aturan
+//     berdiri tercatat dengan kesepakatan >= 2 brand. Satu-satunya aturan
+//     berdiri yang dikenal saat ini adalah tangga LY-S3 spacing
+//     (rule berawalan "LY-S3", tiap anak tangga disepakati >= 2 brand);
+//     lintas-korpus by design dicatat di notes ritme, bukan fallback.
+//     Aturan berdiri lain TIDAK boleh ditambahkan diam-diam — tambah
+//     eksplisit di sini (fail-closed).
+//   * fallback-corpus — tidak ada bukti terpilih, tapi bukti ada dari
+//     korpus (entri derivasi pemetaan yang prinsipnya semua dari
+//     non-terpilih, ATAU entri ly-fallback menyebut sumbu itu di notes).
+//     Entri ly-fallback sendiri membawa principles: [] — sources
+//     dipulihkan dari prinsip entri pemetaan itu (korpus) atau, bila
+//     tidak ada, dari brand yang disebut di notes LY-FALLBACK
+//     (lookup design-md/<brand>/DESIGN.md); sources kosong pada
+//     fallback-corpus = FAIL skema, jadi tidak pernah dibiarkan kosong.
+//   * default-flagged — nilai dari katalog opt-in
+//     (referenceDerivedDeal.catalogOptIn === true): palet/tipe/hero/momen
+//     dari katalog, sources "catalog:<id>".
+//   * gap — tidak ada entri derivasi yang memetakan ke sumbu itu (atau
+//     entrinya ada tapi tanpa prinsip yang dikutip) — value null, notes
+//     wajib reason.
+// - Pin operator (pinnedBy) TIDAK mengubah status: pin adalah pilihan
+//   eksplisit operator atas nilai deal (seperti pengecualian katalog —
+//   pilihan eksplisit operator bukan klaim mesin); derivasi tetap
+//   mendokumentasikan bukti yang dimiliki mesin untuk sumbu itu. Yang
+//   dijaga: `value` selalu dibangun dari DEAL (nilai yang benar-benar
+//   dipakai), dan pin dicatat di notes.
+// - Daftar referensi terpilih tidak tercatat (referenceLearnings kosong)
+//   → prinsip yang dikutip dianggap bukti korpus (fallback-corpus),
+//   bukan sourced — "terpilih" tidak bisa dibuktikan tanpa daftarnya.
+export const DIRECTION_AXES = ['komposisi', 'grid', 'ritme', 'tipografi', 'anatomi', 'imagery', 'motion', 'densitas'];
+export const CORE_DIRECTION_AXES = ['komposisi', 'grid', 'ritme', 'tipografi', 'imagery'];
+export const NON_CORE_DIRECTION_AXES = ['anatomi', 'motion', 'densitas'];
+
+const DERIVATION_TO_AXIS = {
+  canvas: 'komposisi',
+  palette: 'komposisi',
+  'palette-gate': 'komposisi',
+  'palette-verification': 'komposisi',
+  type: 'tipografi',
+  hero: 'imagery',
+  moment: 'imagery',
+  'layout-composition': 'komposisi',
+  'layout-grid': 'grid',
+  'layout-spacing': 'ritme',
+};
+
+// Kata kunci di notes entri ly-fallback → sumbu yang diisinya (skema:
+// "ly-fallback → sumbu yang disebut di notes-nya"). "ritme" di sini
+// adalah ritme BAND selang-seling (layout-composition → komposisi),
+// bukan spacing antar-section (ritme) — spacing LY-S3 bukan fallback.
+const LY_FALLBACK_KEYWORDS = [
+  { re: /\bcanvas\b/i, axis: 'komposisi' },
+  { re: /one-accent|hue aksen/i, axis: 'komposisi' },
+  { re: /\btipografi\b/i, axis: 'tipografi' },
+  { re: /\bhero\b/i, axis: 'imagery' },
+  { re: /\bmomen\b/i, axis: 'imagery' },
+  { re: /\britme\b/i, axis: 'komposisi' },
+  { re: /\bgrid\b/i, axis: 'grid' },
+];
+
+// Alasan gap (teks dari axis-map §2 / golden fixture Fase 25 — generik,
+// bukan spesifik Kalimas; dipakai apa adanya untuk sumbu yang kosong).
+const GAP_REASONS = {
+  komposisi: 'tidak ada entri derivasi yang memetakan ke komposisi — sumbu inti kosong (direction tidak bisa men-drive bentuk distinct pada sumbu ini)',
+  grid: 'tidak ada entri derivasi yang memetakan ke grid — sumbu inti kosong (direction tidak bisa men-drive bentuk distinct pada sumbu ini)',
+  ritme: 'tidak ada entri derivasi yang memetakan ke ritme — sumbu inti kosong (direction tidak bisa men-drive bentuk distinct pada sumbu ini)',
+  tipografi: 'tidak ada entri derivasi yang memetakan ke tipografi — sumbu inti kosong (direction tidak bisa men-drive bentuk distinct pada sumbu ini)',
+  anatomi: 'tidak ada prinsip referensi yang membedakan bentuk komponen (price-board vs ledger, sistem radius per-deal, preselect form) — bentuk komponen belum diturunkan; lihat axis-map §2 ANA (11 kekosongan, terbanyak kedua)',
+  imagery: 'tidak ada entri derivasi yang memetakan ke imagery — sumbu inti kosong (direction tidak bisa men-drive bentuk distinct pada sumbu ini)',
+  motion: 'tidak ada bukti koreografi motion dari referensi terpilih — moment (lightbox-gallery) dicatat di imagery saja, bukan motion (keputusan Fase 25); motion tetap gap kecuali ada bukti koreografi',
+  densitas: 'tidak ada angka densitas dari referensi — accent-discipline (airbnb \'One accent, used scarcely\') adalah arah, bukan angka; anggaran aksen (signalPlacements/signalMaxElements) wajib dideklarasikan di kontrak, bukan diturunkan dari referensi (axis-map §2 DEN)',
+};
+const GAP_EXTRA_NOTES = {
+  anatomi: ['Bentuk harga mengikuti ledger internal Fase 14 (provenance internal, bukan turunan referensi) — dinyatakan apa adanya, bukan diklaim dari referensi'],
+  motion: ['Tidak ada prinsip brand untuk smooth-scroll/WebGL/scrub-parallax sebagai pengganti (axis-map §2 MOT, 8 kekosongan) — lenis/ogl di build adalah runtime generik, bukan arah desain'],
+};
+
+function normNotes(n) {
+  if (Array.isArray(n)) return n.filter((x) => typeof x === 'string');
+  if (typeof n === 'string') return [n];
+  return [];
+}
+
+function dedupSources(principles) {
+  const seen = new Set();
+  const out = [];
+  for (const p of principles ?? []) {
+    const brand = String(p?.brand ?? '');
+    const source = String(p?.source ?? '');
+    const principle = String(p?.principle ?? '');
+    if (!brand || !source || !principle) continue;
+    const key = `${brand}|${source}|${principle}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ brand, source, principle });
+  }
+  return out;
+}
+
+// "LY-S3: ..." → { prefix: "LY-S3", body: "..." }; tanpa kode → prefix null.
+function splitRule(rule) {
+  const m = /^([A-Z]{2}-[A-Z0-9/+]+):\s*(.*)$/s.exec(String(rule ?? ''));
+  if (m) return { prefix: m[1], body: m[2] };
+  return { prefix: null, body: String(rule ?? '') };
+}
+
+// Gabungan rule dari beberapa entri derivasi: "CD-1/2/3 + PL-1/2/3 + LY-C1:
+// <bodi pertama>; <bodi kedua>; ...". Satu entri → rule-nya apa adanya.
+function combinedRule(entries) {
+  const withRule = entries.filter((e) => String(e?.rule ?? '').length > 0);
+  if (withRule.length === 0) return '';
+  if (withRule.length === 1) return String(withRule[0].rule);
+  const parts = withRule.map((e) => splitRule(e.rule));
+  if (parts.every((p) => p.prefix)) {
+    return `${parts.map((p) => p.prefix).join(' + ')}: ${parts.map((p) => p.body).filter(Boolean).join('; ')}`;
+  }
+  return withRule.map((e) => String(e.rule)).join(' | ');
+}
+
+// Ringkasan nilai sumbu dari DEAL (nilai yang benar-benar dipakai —
+// bukan dari derivasi pra-pin). Dipakai untuk komposisi/grid/ritme dan
+// sebagai fallback bila entri derivasi tidak membawa value.
+function dealValueForAxis(axis, direction) {
+  const deal = direction?.deal ?? {};
+  if (axis === 'komposisi') {
+    const toks = deal.palette?.tokens ?? [];
+    const hexOf = (names) => {
+      for (const n of names) {
+        const t = toks.find((x) => x.name === n);
+        if (t?.hex) return t.hex;
+      }
+      return null;
+    };
+    const canvas = hexOf(['canvas', 'paper']);
+    const ground = hexOf(['ground', 'ink']);
+    const band = hexOf(['band']);
+    const primary = hexOf(['primary', 'orange', 'signal']);
+    const n = deal.layout?.composition?.sections?.length ?? null;
+    const rhythm = deal.layout?.composition?.rhythm ?? null;
+    const hero = deal.hero?.id ?? null;
+    const parts = [];
+    if (canvas) parts.push(`kanvas ${canvas}`);
+    if (ground || band) parts.push(`band selang-seling (ground ${ground ?? '?'} / band ${band ?? '?'})`);
+    if (primary) parts.push(`aksen ${primary}`);
+    if (n !== null) parts.push(`komposisi ${n} section${rhythm ? ` (ritme ${rhythm})` : ''}`);
+    if (hero) parts.push(`hero ${hero}`);
+    return parts.length ? parts.join('; ') : null;
+  }
+  if (axis === 'grid') {
+    const g = deal.layout?.grid;
+    return g ? `contentMaxWidthPx ${g.contentMaxWidthPx}; columns ${g.columns}; gutterPx ${g.gutterPx}` : null;
+  }
+  if (axis === 'ritme') {
+    const s = deal.layout?.spacing;
+    if (!s) return null;
+    const ladder = [...new Set(s.sectionGapsPx ?? [])].sort((a, b) => a - b);
+    return `sectionGapsPx [${(s.sectionGapsPx ?? []).join(', ')}] (siklus tangga LY-S3 [${ladder.join(', ')}]px); sectionPaddingPx ${s.sectionPaddingPx}; scalePx [${(s.scalePx ?? []).join(', ')}] (basis ${s.basePx ?? 8}pt)`;
+  }
+  if (axis === 'tipografi') {
+    const tp = deal.typePairing;
+    return tp ? `${tp.display} (display) + ${tp.text} (text)` : null;
+  }
+  if (axis === 'imagery') {
+    const h = deal.hero?.id;
+    const m = deal.moment?.id;
+    return (h || m) ? `hero ${h ?? '?'}; moment ${m ?? '?'}` : null;
+  }
+  return null;
+}
+
+/**
+ * Hitung axisCoverage dari direction record. Murni (tidak membaca file):
+ * derivation yang dipakai direction (referenceDerivedDeal.derivation),
+ * daftar referensi terpilih (referenceLearnings.selected), flag katalog
+ * opt-in (referenceDerivedDeal.catalogOptIn), deal + pinnedBy.
+ * Selalu mengembalikan kedelapan sumbu (tidak ada yang dihilangkan
+ * diam-diam). Bentuk tiap entri persis {status, value, rule, sources,
+ * notes} sesuai schemas/direction-v1.schema.json.
+ */
+export function computeAxisCoverage(direction) {
+  const derivation = direction?.referenceDerivedDeal?.derivation ?? [];
+  const catalogOptIn = direction?.referenceDerivedDeal?.catalogOptIn === true;
+  const deal = direction?.deal ?? {};
+  const selectedBrands = new Set(
+    (direction?.referenceLearnings?.selected ?? []).map((s) => s?.brand).filter(Boolean),
+  );
+  const selectedKnown = selectedBrands.size > 0;
+  const pinnedBy = direction?.pinnedBy ?? {};
+  const entriesByAxis = {};
+  for (const axis of DIRECTION_AXES) entriesByAxis[axis] = [];
+  for (const e of derivation) {
+    const axis = DERIVATION_TO_AXIS[e?.axis];
+    if (axis) entriesByAxis[axis].push(e);
+  }
+  const lyEntry = derivation.find((e) => e?.axis === 'ly-fallback') ?? null;
+  const lyNotes = normNotes(lyEntry?.notes);
+  const lyAxes = new Set();
+  for (const note of lyNotes) {
+    for (const kw of LY_FALLBACK_KEYWORDS) {
+      if (kw.re.test(note)) lyAxes.add(kw.axis);
+    }
+  }
+  // Kosakata brand untuk pemulihan sources fallback-corpus dari notes
+  // LY-FALLBACK: semua brand yang dikutip di derivation + terpilih.
+  const brandVocabulary = new Set(selectedBrands);
+  for (const e of derivation) {
+    for (const p of e?.principles ?? []) {
+      if (p?.brand) brandVocabulary.add(p.brand);
+    }
+  }
+
+  const out = {};
+  for (const axis of DIRECTION_AXES) {
+    const entries = entriesByAxis[axis];
+    const withPrinciples = entries.filter((e) => Array.isArray(e.principles) && e.principles.length > 0);
+    // Bukti terpilih: entri yang mengutip >= 1 prinsip dari referensi
+    // TERPILIH. Aturan berdiri: hanya LY-S3 (rule berawalan "LY-S3",
+    // prinsip dari >= 2 brand) — aturan berdiri lain harus ditambah
+    // eksplisit di sini, tidak boleh lolos diam-diam.
+    const selectedEntries = withPrinciples.filter((e) =>
+      e.principles.some((p) => selectedBrands.has(p.brand)));
+    const standingEntries = withPrinciples.filter((e) => {
+      if (splitRule(e.rule).prefix !== 'LY-S3') return false;
+      return new Set(e.principles.map((p) => p.brand)).size >= 2;
+    });
+    const determining = [...new Set([...selectedEntries, ...standingEntries])];
+    const pinnedNote = (() => {
+      if (axis === 'komposisi' && pinnedBy.palette) return `Palet dipatok ${pinnedBy.palette} — nilai palet deal bukan hasil derivasi; status di sini bertumpu pada bukti derivasi yang dimiliki mesin (komposisi layout + kanvas/palet pra-pin).`;
+      if (axis === 'tipografi' && pinnedBy.type) return `Tipe dipatok ${pinnedBy.type} — nilai tipe deal bukan hasil derivasi; rule di atas adalah aturan derivasi kandidat pra-pin.`;
+      if (axis === 'imagery' && pinnedBy.hero) return `Hero dipatok ${pinnedBy.hero} — nilai hero deal bukan hasil derivasi; rule di atas adalah aturan derivasi kandidat pra-pin.`;
+      if (axis === 'imagery' && pinnedBy.moment) return `Momen dipatok ${pinnedBy.moment} — nilai momen deal bukan hasil derivasi; rule di atas adalah aturan derivasi kandidat pra-pin.`;
+      return null;
+    })();
+    const catalogNote = (axis === 'komposisi' && catalogOptIn)
+      ? `Palet deal dari katalog (catalog:${deal.palette?.id ?? '?'}) — pilihan eksplisit operator; status sourced di sini bertumpu pada komposisi layout turunan referensi, bukan pada palet katalog.`
+      : null;
+
+    // Nilai sumbu: dari deal bila ada (nilai yang benar-benar dipakai),
+    // kecuali tipografi/imagery yang ringkasannya dari entri derivasi.
+    const valueFor = () => {
+      if (axis === 'tipografi') {
+        const typeEntry = entries.find((e) => e.axis === 'type');
+        if (pinnedBy.type) return dealValueForAxis(axis, direction);
+        if (typeEntry?.value) return String(typeEntry.value);
+        return dealValueForAxis(axis, direction);
+      }
+      if (axis === 'imagery') {
+        const heroEntry = entries.find((e) => e.axis === 'hero');
+        const momentEntry = entries.find((e) => e.axis === 'moment');
+        if (pinnedBy.hero || pinnedBy.moment) return dealValueForAxis(axis, direction);
+        if (heroEntry?.value || momentEntry?.value) {
+          return `hero ${heroEntry?.value ?? deal.hero?.id ?? '?'}; moment ${momentEntry?.value ?? deal.moment?.id ?? '?'}`;
+        }
+        return dealValueForAxis(axis, direction);
+      }
+      return dealValueForAxis(axis, direction)
+        || entries.map((e) => String(e?.value ?? '')).filter(Boolean).join(' | ')
+        || null;
+    };
+    const notesFor = (extra = []) => {
+      const notes = [`derivasi: ${entries.map((e) => e.axis).join(', ') || '(tidak ada)'}`];
+      // Notes entri derivasi (verbatim, kecuali daftar cek benchmark
+      // palette-verification yang diringkas jadi satu baris).
+      for (const e of entries) {
+        if (e.axis === 'palette-verification') {
+          notes.push('verifikasi palet lolos: bukan palet katalog mana pun (banding hex); aksen/kanvas jauh dari semua benchmark; kontras ≥4,5; trade-dress guard 0 peringatan');
+          continue;
+        }
+        notes.push(...normNotes(e.notes));
+      }
+      if (pinnedNote) notes.push(pinnedNote);
+      if (catalogNote) notes.push(catalogNote);
+      notes.push(...extra);
+      return notes;
+    };
+
+    if (determining.length > 0) {
+      const isStanding = standingEntries.length > 0 && selectedEntries.length === 0;
+      const extra = [];
+      // Catatan lintas-korpus by design (aturan berdiri LY-S3) ditaruh
+      // PALING DEPAN notes — seperti golden fixture — agar pembaca
+      // langsung melihat statusnya bukan fallback.
+      const lead = [];
+      if (standingEntries.length > 0) {
+        lead.push('LINTAS-KORPUS BY DESIGN: bukti referensi terpilih tidak cukup — nilai diturunkan dari korpus penuh dengan aturan + ambang yang sama, tetap berstatus sourced karena tiap nilai disepakati ≥2 brand, bukan fallback');
+      }
+      if (isStanding && !selectedKnown) extra.push('daftar referensi terpilih tidak tercatat di direction.json — klasifikasi sourced di sini bertumpu pada aturan berdiri LY-S3 (≥2 brand), bukan pada bukti terpilih');
+      out[axis] = {
+        status: 'sourced',
+        value: valueFor() || entries.map((e) => String(e?.value ?? '')).filter(Boolean).join(' | ') || `nilai ${axis} (lihat derivation)`,
+        rule: combinedRule(entries) || `aturan derivasi ${axis} (lihat derivation)`,
+        sources: dedupSources(determining.flatMap((e) => e.principles)),
+        notes: [...lead, ...notesFor(extra)],
+      };
+      continue;
+    }
+    if (withPrinciples.length > 0) {
+      // Bukti ada, tapi semuanya dari korpus (bukan referensi terpilih).
+      const extra = ['bukti hanya dari korpus (referensi terpilih tidak membawa bukti sumbu ini) — LY-FALLBACK, aturan + ambang sama, fallback dicatat bukan disembunyikan'];
+      if (!selectedKnown) extra.push('daftar referensi terpilih tidak tercatat di direction.json — prinsip yang dikutip dianggap bukti korpus (tidak bisa dibuktikan terpilih)');
+      out[axis] = {
+        status: 'fallback-corpus',
+        value: valueFor() || entries.map((e) => String(e?.value ?? '')).filter(Boolean).join(' | ') || `nilai ${axis} (lihat derivation)`,
+        rule: combinedRule(entries) || `aturan derivasi ${axis} (lihat derivation)`,
+        sources: dedupSources(withPrinciples.flatMap((e) => e.principles)),
+        notes: notesFor(extra),
+      };
+      continue;
+    }
+    if (lyAxes.has(axis)) {
+      // Hanya entri ly-fallback yang menyebut sumbu ini (tanpa entri
+      // pemetaan berprinsip). Sources dipulihkan dari brand yang disebut
+      // di notes LY-FALLBACK; bila tidak ada brand yang disebut, sumber
+      // menunjuk file korpus (bukan dikosongkan — sources kosong = FAIL).
+      const axisNotes = lyNotes.filter((n) => LY_FALLBACK_KEYWORDS.some((kw) => kw.axis === axis && kw.re.test(n)));
+      const namedBrands = [...brandVocabulary].filter((b) => axisNotes.some((n) => new RegExp(`\\b${b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(n)));
+      const sources = namedBrands.length > 0
+        ? namedBrands.map((b) => ({ brand: b, source: `design-md/${b}/DESIGN.md`, principle: axisNotes.find((n) => new RegExp(`\\b${b}\\b`, 'i').test(n)) ?? `LY-FALLBACK lintas-korpus untuk ${axis}` }))
+        : [{ brand: 'korpus-referensi', source: 'data/reference-learnings/brands.json', principle: axisNotes[0] ?? `LY-FALLBACK lintas-korpus untuk ${axis} (referensi terpilih kosong)` }];
+      out[axis] = {
+        status: 'fallback-corpus',
+        value: valueFor() ?? `LY-FALLBACK lintas-korpus untuk ${axis}`,
+        rule: String(lyEntry?.rule ?? 'LY-FALLBACK: tiap sumbu dicari di referensi terpilih dulu; bila kosong, di seluruh korpus dengan aturan + ambang yang sama; fallback dicatat, bukan disembunyikan'),
+        sources,
+        notes: [`derivasi: ly-fallback (${axisNotes.join(' | ') || 'sumbu disebut di notes LY-FALLBACK'})`, 'bukti hanya dari korpus (referensi terpilih tidak membawa bukti sumbu ini) — LY-FALLBACK, aturan + ambang sama, fallback dicatat bukan disembunyikan'],
+      };
+      continue;
+    }
+    if (catalogOptIn && ['komposisi', 'tipografi', 'imagery'].includes(axis)) {
+      // Nilai dari katalog (opt-in eksplisit operator). Layout tetap
+      // turunan referensi — bila entri layout ada, cabang sourced di atas
+      // sudah menang; cabang ini hanya bila sumbu itu tanpa bukti referensi.
+      const catalogEntry = (() => {
+        if (axis === 'tipografi') {
+          const id = deal.typePairing?.id ?? '?';
+          return {
+            value: `${deal.typePairing?.display ?? '?'} + ${deal.typePairing?.text ?? '?'} (katalog ${id})`,
+            rule: 'Katalog opt-in eksplisit (brief.direction.useCatalogDeal / CLI --use-catalog-deal): type pairing dari katalog; layout tetap turunan referensi (deriveLayout)',
+            sources: [{ brand: id, source: `catalog:${id}`, principle: `Type pairing katalog ${id}: ${deal.typePairing?.display ?? '?'} + ${deal.typePairing?.text ?? '?'} — pilihan eksplisit operator, bukan derivasi referensi` }],
+          };
+        }
+        if (axis === 'imagery') {
+          const heroId = deal.hero?.id ?? '?';
+          const momentId = deal.moment?.id ?? '?';
+          return {
+            value: `hero ${heroId} + moment ${momentId} (katalog)`,
+            rule: 'Katalog opt-in eksplisit (brief.direction.useCatalogDeal / CLI --use-catalog-deal): hero + momen dari katalog; layout tetap turunan referensi (deriveLayout)',
+            sources: [
+              { brand: heroId, source: `catalog:${heroId}`, principle: `Hero katalog ${heroId} — pilihan eksplisit operator, bukan derivasi referensi` },
+              { brand: momentId, source: `catalog:${momentId}`, principle: `Momen katalog ${momentId} — pilihan eksplisit operator, bukan derivasi referensi` },
+            ],
+          };
+        }
+        const id = deal.palette?.id ?? '?';
+        return {
+          value: `${dealValueForAxis(axis, direction) ?? 'palet katalog'} (katalog ${id})`,
+          rule: 'Katalog opt-in eksplisit (brief.direction.useCatalogDeal / CLI --use-catalog-deal): palet dari katalog; layout tetap turunan referensi (deriveLayout)',
+          sources: [{ brand: id, source: `catalog:${id}`, principle: `Palet katalog ${id} — pilihan eksplisit operator, bukan derivasi referensi` }],
+        };
+      })();
+      out[axis] = {
+        status: 'default-flagged',
+        value: catalogEntry.value,
+        rule: catalogEntry.rule,
+        sources: catalogEntry.sources,
+        notes: ['nilai dari katalog (opt-in eksplisit operator) — gate melaporkan, tidak menggagalkan; design gate tahap 6 tetap menilai hasilnya'],
+      };
+      continue;
+    }
+    // Gap: value null, rule null, sources [], notes wajib "reason: ...".
+    const reason = entries.length > 0
+      ? `entri derivasi ada (${entries.map((e) => e.axis).join(', ')}) tapi tanpa prinsip yang dikutip — tidak ada bukti yang bisa diverifikasi untuk sumbu ${axis}`
+      : GAP_REASONS[axis];
+    out[axis] = {
+      status: 'gap',
+      value: null,
+      rule: null,
+      sources: [],
+      notes: [`reason: ${reason}`, ...(GAP_EXTRA_NOTES[axis] ?? [])],
+    };
+  }
+  return out;
+}
+
+/**
+ * Gate kelengkapan direction (Fase 25, Pekerja C). Aturan ambang
+ * (docs/qa/direction-schema.md — definisi formal):
+ * - Sumbu inti (komposisi, grid, ritme, tipografi, imagery) masing-masing
+ *   WAJIB sourced atau fallback-corpus; gap/default-flagged pada sumbu
+ *   inti = FAIL (disebutkan sumbunya).
+ * - Sumbu non-inti (anatomi, motion, densitas) boleh berstatus apa pun
+ *   ASAL dideklarasikan dengan alasan (gap wajib "reason: ..." di notes).
+ * - Sumbu tidak ada di axisCoverage = FAIL.
+ * - Katalog opt-in (referenceDerivedDeal.catalogOptIn === true): gate
+ *   MELAPORKAN status tapi TIDAK menggagalkan sumbu inti default-flagged
+ *   yang bersumber catalog:<id> (pilihan eksplisit operator; design gate
+ *   tahap 6 tetap menilai). Rasional: gate menjaga MESIN tidak mengklaim
+ *   kekayaan yang tidak dimilikinya; pilihan eksplisit operator bukan
+ *   klaim mesin.
+ * - axisCoverage yang tercatat HARUS cocok statusnya dengan yang
+ *   dihitung ulang dari derivation (coverage basi/tidak cocok = FAIL).
+ *   Bila axisCoverage tidak ada di record: dengan requireRecorded=true
+ *   (default, dipakai checker) itu FAIL; dengan requireRecorded=false
+ *   (dipakai run-pipeline untuk direction reuse lawas) coverage dihitung
+ *   dari derivation dan dilaporkan lewat computedFrom:"computed".
+ *
+ * @returns {{ pass, score, axes, gaps, defaults, catalogOptIn, failures,
+ *   catalogExemptions, computedFrom }} — score = jumlah dari 8 sumbu yang
+ *   sourced atau fallback-corpus (Kalimas: 5).
+ */
+export function evaluateDirectionCompleteness(direction, { requireRecorded = true } = {}) {
+  const failures = [];
+  const catalogOptIn = direction?.referenceDerivedDeal?.catalogOptIn === true;
+  const derivation = direction?.referenceDerivedDeal?.derivation;
+  const hasDerivation = Array.isArray(derivation) && derivation.length > 0;
+  if (!hasDerivation) {
+    failures.push('tidak ada derivation di referenceDerivedDeal — axisCoverage tidak bisa diverifikasi (fail-closed)');
+  }
+  const expected = hasDerivation ? computeAxisCoverage(direction) : null;
+  let axes = null;
+  let computedFrom = 'recorded';
+  const recorded = direction?.axisCoverage;
+  if (recorded && typeof recorded === 'object' && !Array.isArray(recorded)) {
+    const missing = DIRECTION_AXES.filter((a) => !(a in recorded));
+    if (missing.length > 0) {
+      failures.push(`axisCoverage tidak mendeklarasikan sumbu: ${missing.join(', ')} — sumbu yang tidak dideklarasikan = FAIL`);
+    }
+    for (const a of DIRECTION_AXES) {
+      const e = recorded[a];
+      if (!e || typeof e !== 'object') continue;
+      if (!('status' in e) || !('value' in e) || !('rule' in e) || !('sources' in e) || !('notes' in e)) {
+        failures.push(`axisCoverage.${a} tidak lengkap — wajib {status, value, rule, sources, notes}`);
+        continue;
+      }
+      if (e.status === 'gap') {
+        if (e.value !== null || e.rule !== null || (Array.isArray(e.sources) && e.sources.length > 0)) {
+          failures.push(`axisCoverage.${a} berstatus gap tapi value/rule/sources tidak kosong — gap wajib value null, rule null, sources []`);
+        }
+        if (!Array.isArray(e.notes) || !e.notes.some((n) => typeof n === 'string' && n.startsWith('reason: '))) {
+          failures.push(`sumbu ${a} berstatus gap tanpa reason di notes — gap wajib dideklarasikan dengan alasan ("reason: ...")`);
+        }
+      }
+      if ((e.status === 'sourced' || e.status === 'fallback-corpus') && (!Array.isArray(e.sources) || e.sources.length === 0)) {
+        failures.push(`axisCoverage.${a} berstatus ${e.status} tapi sources kosong — provenance wajib non-empty`);
+      }
+      if (expected && e.status !== expected[a]?.status) {
+        failures.push(`axisCoverage.${a} tercatat "${e.status}" tapi derivasi menghitung "${expected[a]?.status}" — coverage basi/tidak cocok dengan derivation`);
+      }
+    }
+    axes = recorded;
+  } else if (requireRecorded) {
+    failures.push('axisCoverage tidak ada di direction.json — direction belum membawa emisi kelengkapan (direction.mjs Fase 25)');
+    axes = expected;
+    computedFrom = 'computed';
+  } else {
+    // Dipakai run-pipeline untuk direction reuse lawas: coverage dihitung
+    // dari derivation yang ada di file itu (deterministik, bukan karangan)
+    // — bukan FAIL, tapi dilaporkan lewat computedFrom:"computed" agar
+    // pemanggil menuliskannya ke salinan direction dan mencatatnya.
+    axes = expected;
+    computedFrom = 'computed';
+  }
+  const gaps = [];
+  const defaults = [];
+  const catalogExemptions = [];
+  if (axes) {
+    for (const a of DIRECTION_AXES) {
+      const e = axes[a];
+      if (!e || typeof e !== 'object') continue;
+      if (e.status === 'gap') gaps.push(a);
+      if (e.status === 'default-flagged') defaults.push(a);
+    }
+    for (const a of CORE_DIRECTION_AXES) {
+      const e = axes[a];
+      if (!e || typeof e !== 'object') {
+        if (axes && !(a in axes)) failures.push(`sumbu inti ${a} tidak ada di axisCoverage — sumbu yang tidak dideklarasikan = FAIL`);
+        continue;
+      }
+      if (e.status === 'sourced' || e.status === 'fallback-corpus') continue;
+      if (e.status === 'default-flagged' && catalogOptIn
+        && Array.isArray(e.sources) && e.sources.length > 0
+        && e.sources.every((s) => /^catalog:/.test(String(s?.source ?? '')))) {
+        catalogExemptions.push(a);
+        continue;
+      }
+      failures.push(`sumbu inti ${a} berstatus ${e.status} — wajib sourced atau fallback-corpus`);
+    }
+  }
+  const score = axes
+    ? DIRECTION_AXES.filter((a) => ['sourced', 'fallback-corpus'].includes(axes[a]?.status)).length
+    : 0;
+  return {
+    pass: failures.length === 0,
+    score,
+    axes: axes ?? {},
+    gaps,
+    defaults,
+    catalogOptIn,
+    failures,
+    catalogExemptions,
+    computedFrom,
+  };
 }
 
 function loadJson(path) {
