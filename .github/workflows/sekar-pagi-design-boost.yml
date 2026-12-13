@@ -1,0 +1,79 @@
+name: Sekar Pagi full-GPT design boost
+
+on:
+  push:
+    branches:
+      - gpt/sekar-pagi-design-boost
+    paths:
+      - "experiments/sekar-pagi-full-gpt/**"
+      - ".github/workflows/sekar-pagi-design-boost.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sekar-pagi-design-boost
+  cancel-in-progress: false
+
+jobs:
+  render-and-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout experiment branch
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install repository dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Render and run fact/accessibility checks
+        id: render
+        continue-on-error: true
+        run: node experiments/sekar-pagi-full-gpt/qa/render-check.mjs
+      - name: Run existing ADES checks without modifying gates
+        id: ades
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          mkdir -p experiments/sekar-pagi-full-gpt/qa/ades
+          overall=0
+          for variant in variant-a variant-b variant-c; do
+            site="experiments/sekar-pagi-full-gpt/$variant"
+            for checker in qa-site qa-hallmark qa-impeccable qa-unslop qa-wdg; do
+              log="experiments/sekar-pagi-full-gpt/qa/ades/$variant-$checker.log"
+              node "scripts/$checker.mjs" "$site" > "$log" 2>&1
+              code=$?
+              printf '%s %s exit=%s\n' "$variant" "$checker" "$code" | tee -a experiments/sekar-pagi-full-gpt/qa/ades/status.txt
+              if [ "$code" -ne 0 ]; then overall=1; fi
+            done
+          done
+          exit "$overall"
+      - name: Upload screenshots and QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sekar-pagi-design-boost-evidence
+          path: |
+            experiments/sekar-pagi-full-gpt/screenshots/
+            experiments/sekar-pagi-full-gpt/qa/
+            experiments/sekar-pagi-full-gpt/REPORT.md
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Preserve overall result
+        if: always()
+        env:
+          RENDER_OUTCOME: ${{ steps.render.outcome }}
+          ADES_OUTCOME: ${{ steps.ades.outcome }}
+        shell: bash
+        run: |
+          echo "Render outcome: $RENDER_OUTCOME"
+          echo "ADES checker outcome: $ADES_OUTCOME"
+          if [[ "$RENDER_OUTCOME" != "success" || "$ADES_OUTCOME" != "success" ]]; then
+            exit 1
+          fi
