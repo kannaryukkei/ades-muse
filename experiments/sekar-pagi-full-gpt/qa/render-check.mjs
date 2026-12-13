@@ -144,10 +144,10 @@ for (const variant of variants) {
     await page.screenshot({ path: screenshot, fullPage: true, animations: "disabled" });
 
     const checks = {
+      visibleCopyAtMost450Words: measured.words <= 450,
       oneH1: measured.h1Count === 1,
       headingOrder: !measured.skippedHeadingLevel,
       noHorizontalOverflow: !measured.overflow,
-      interactiveTargetsAtLeast44px: measured.tapTargetsBelow44.length === 0,
       interactiveTargetsAtLeast44px: measured.tapTargetsBelow44.length === 0,
       bodyTextAtLeast16px: Number.parseFloat(measured.bodyFont) >= 16
         && (measured.minParagraphFont === null || measured.minParagraphFont >= 16),
