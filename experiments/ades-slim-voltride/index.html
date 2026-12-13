@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b27">
+  <meta name="description" content="Pilih sepeda listrik berdasarkan jarak dan ongkos jalan. Lihat katalog VoltRide, hitung biaya listrik, dan booking test ride gratis di Ngagel, Surabaya.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VoltRide — Hitung ongkos jalanmu">
+  <meta property="og:description" content="Sepeda listrik, simulasi biaya per kilometer, dan bengkel resmi di Ngagel, Surabaya.">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>VoltRide — Hitung ongkos jalanmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #102b27;
+      --ink-2: #183b35;
+      --paper: #f1f4ed;
+      --paper-2: #e6ece3;
+      --muted: #58685f;
+      --line: #cbd5ca;
+      --lime: #c9f06a;
+      --white: #fff;
+      --radius: 18px;
+      --display: "Space Grotesk", "Arial", sans-serif;
+      --body: "DM Sans", Arial, sans-serif;
+      --max: 1240px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #82a92a; outline-offset: 4px; }
+    .skip-link { position: absolute; z-index: 1000; top: 8px; left: 8px; padding: 12px 16px; color: var(--ink); background: var(--lime); border-radius: 8px; transform: translateY(-160%); }
+    .skip-link:focus { transform: translateY(0); }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--muted); font: 700 11px/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { width: 23px; height: 2px; content: ""; background: var(--lime); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 34px; }
+    .section-head h2 { max-width: 730px; margin: 0; font: 600 clamp(34px, 4.3vw, 58px)/1.02 var(--display); letter-spacing: -.055em; }
+    .section-head p { max-width: 310px; margin: 0 0 5px; color: var(--muted); }
+    .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 12px; padding: 12px 18px; border: 1px solid transparent; border-radius: 999px; font-weight: 700; font-size: 14px; transition: transform .2s ease, background .2s ease, color .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark { color: var(--white); background: var(--ink); }
+    .btn-dark:hover { background: var(--ink-2); }
+    .btn-lime { color: var(--ink); background: var(--lime); }
+    .btn-lime:hover { background: #d8fb85; }
+    .btn-outline { color: var(--ink); border-color: var(--line); background: transparent; }
+    .btn-outline:hover { border-color: var(--ink); background: var(--white); }
+    .arrow { font-size: 18px; line-height: 1; }
+
+    /* Header */
+    .site-header { position: sticky; z-index: 100; top: 0; border-bottom: 1px solid rgba(203,213,202,.8); background: rgba(241,244,237,.94); backdrop-filter: blur(14px); }
+    .nav-wrap { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 21px/1 var(--display); letter-spacing: -.06em; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; color: var(--ink); background: var(--lime); font-size: 20px; }
+    .brand small { display: block; margin-top: 4px; color: var(--muted); font: 600 9px/1 var(--body); letter-spacing: .12em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
+    .nav-links a { color: #42574f; font-size: 13px; font-weight: 700; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: transparent; cursor: pointer; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 44px 0 34px; }
+    .hero::before { position: absolute; top: 0; right: -16vw; width: 52vw; height: 100%; content: ""; background: radial-gradient(ellipse at center, rgba(201,240,106,.16), transparent 68%); pointer-events: none; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); align-items: center; gap: 48px; }
+    .hero-copy { padding: 30px 0 42px; }
+    .hero .eyebrow { color: #60746a; }
+    .hero h1 { max-width: 660px; margin: 0; font: 700 clamp(48px, 6.2vw, 82px)/.98 var(--display); letter-spacing: -.075em; }
+    .hero h1 em { color: #6c8d30; font-style: normal; }
+    .hero-lede { max-width: 515px; margin: 23px 0 24px; color: #52655c; font-size: 17px; line-height: 1.65; }
+    .hero-price { display: flex; align-items: baseline; gap: 10px; margin: 0 0 20px; }
+    .hero-price strong { font: 700 26px/1 var(--display); letter-spacing: -.04em; }
+    .hero-price span { color: var(--muted); font-size: 12px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 11px 20px; margin-top: 30px; color: #50645a; font-size: 12px; font-weight: 600; }
+    .hero-proof span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-proof span::before { width: 6px; height: 6px; content: ""; border-radius: 50%; background: #86a83f; }
+    .hero-art { position: relative; min-height: 510px; overflow: hidden; border-radius: 28px; color: var(--white); background: var(--ink); isolation: isolate; }
+    .hero-art::before { position: absolute; z-index: -1; inset: 0; content: ""; opacity: .28; background-image: linear-gradient(rgba(201,240,106,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(201,240,106,.13) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(145deg, #000, transparent 86%); }
+    .hero-art::after { position: absolute; z-index: -1; right: -110px; bottom: -170px; width: 450px; height: 450px; content: ""; border: 1px solid rgba(201,240,106,.25); border-radius: 50%; box-shadow: 0 0 0 40px rgba(201,240,106,.04), 0 0 0 80px rgba(201,240,106,.035); }
+    .art-topline { position: absolute; top: 25px; left: 28px; right: 28px; display: flex; justify-content: space-between; gap: 12px; color: #b6c6b9; font: 700 10px/1.2 var(--display); letter-spacing: .16em; text-transform: uppercase; }
+    .art-topline b { color: var(--lime); font-weight: 700; }
+    .bike-art { position: absolute; top: 80px; left: 1%; width: 98%; height: auto; }
+    .art-stamp { position: absolute; top: 116px; right: 28px; display: grid; width: 94px; height: 94px; place-content: center; border: 1px solid rgba(201,240,106,.55); border-radius: 50%; color: var(--lime); text-align: center; transform: rotate(9deg); }
+    .art-stamp strong { font: 700 25px/1 var(--display); letter-spacing: -.06em; }
+    .art-stamp span { margin-top: 5px; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+    .art-bottom { position: absolute; right: 28px; bottom: 26px; left: 28px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .art-bottom strong { display: block; font: 600 26px/1 var(--display); letter-spacing: -.05em; }
+    .art-bottom small { display: block; margin-top: 7px; color: #aabeb0; font-size: 11px; }
+    .art-index { color: var(--lime); font: 600 11px/1 var(--display); letter-spacing: .1em; }
+    .hero-note { margin: 10px 0 0; color: #58685f; font-size: 10px; text-align: right; }
+    .spec-line { margin: 28px 0 0; padding: 15px 0; border-top: 1px solid var(--line); color: #50645a; font-size: 12px; font-weight: 700; }
+    .spec-line span { margin: 0 9px; color: #89a64a; }
+
+    /* Cost lab */
+    .cost-section { padding: 104px 0 110px; color: var(--white); background: var(--ink); }
+    .cost-section .eyebrow { color: #afc1b3; }
+    .cost-section .section-head p { color: #adbbb1; }
+    .cost-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(340px, 1.05fr); gap: 22px; align-items: stretch; }
+    .cost-form { padding: 30px; border: 1px solid rgba(220,239,218,.18); border-radius: var(--radius); background: rgba(255,255,255,.045); }
+    .field { margin-bottom: 24px; }
+    .field label { display: block; margin-bottom: 10px; color: #dce6dd; font-size: 13px; font-weight: 700; }
+    .field select { width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #49635a; border-radius: 10px; color: var(--white); background: #173a33; }
+    .field select option { color: var(--white); background: #173a33; }
+    .range-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .range-head output { color: var(--lime); font: 700 24px/1 var(--display); }
+    input[type="range"] { width: 100%; height: 28px; margin: 8px 0 0; accent-color: var(--lime); cursor: pointer; }
+    .range-scale { display: flex; justify-content: space-between; color: #9eb0a4; font-size: 11px; }
+    .form-note { margin: 20px 0 0; color: #9fb0a4; font-size: 11px; line-height: 1.6; }
+    .cost-result { display: flex; flex-direction: column; justify-content: space-between; padding: 32px; border-radius: var(--radius); color: var(--ink); background: var(--lime); }
+    .result-label { margin: 0; color: #536b34; font: 700 10px/1.2 var(--display); letter-spacing: .15em; text-transform: uppercase; }
+    .result-cost { margin: 9px 0 2px; font: 700 clamp(34px, 4.3vw, 56px)/1 var(--display); letter-spacing: -.07em; }
+    .result-unit { color: #4b6036; font-size: 12px; }
+    .result-rule { height: 1px; margin: 24px 0; border: 0; background: rgba(16,43,39,.22); }
+    .result-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .result-stats span { display: block; color: #536b34; font-size: 11px; }
+    .result-stats strong { display: block; margin-top: 5px; font: 700 23px/1.05 var(--display); letter-spacing: -.05em; }
+    .result-foot { margin: 24px 0 0; padding-top: 17px; border-top: 1px solid rgba(16,43,39,.22); color: #536b34; font-size: 11px; }
+    .result-foot b { color: var(--ink); }
+
+    /* Product lineup */
+    .catalog-section { padding: 108px 0 116px; }
+    .catalog-intro { max-width: 300px; color: var(--muted); font-size: 14px; }
+    .catalog-list { border-top: 1px solid var(--line); }
+    .product-row { display: grid; grid-template-columns: 64px minmax(180px, 1.3fr) minmax(125px, .8fr) minmax(150px, 1fr) auto; align-items: center; gap: 20px; min-height: 122px; padding: 20px 10px; border-bottom: 1px solid var(--line); transition: background .2s ease, padding .2s ease; }
+    .product-row:hover { padding-inline: 18px; background: #e7ede3; }
+    .product-number { color: #58685f; font: 600 13px/1 var(--display); }
+    .product-name h3 { margin: 0; font: 700 22px/1.12 var(--display); letter-spacing: -.045em; }
+    .product-name p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .product-range strong { display: block; font: 700 25px/1 var(--display); letter-spacing: -.05em; }
+    .product-range span { color: var(--muted); font-size: 11px; }
+    .product-price { font: 700 16px/1.25 var(--display); letter-spacing: -.02em; }
+    .product-cta { white-space: nowrap; }
+    .catalog-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 24px; }
+    .catalog-foot p { max-width: 690px; margin: 0; color: var(--muted); font-size: 12px; }
+
+    /* Support strip */
+    .assurance { padding: 0 0 88px; }
+    .assurance-line { padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #50645a; font-size: 13px; font-weight: 700; text-align: center; }
+    .assurance-line span { margin: 0 10px; color: #89a64a; }
+
+    /* Workshop */
+    .service-section { padding: 100px 0; background: var(--paper-2); }
+    .service-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: start; }
+    .service-copy h2 { margin: 0; font: 600 clamp(36px, 4.5vw, 60px)/1 var(--display); letter-spacing: -.065em; }
+    .service-copy > p:last-child { max-width: 430px; margin-top: 20px; color: var(--muted); }
+    .service-list { border-top: 1px solid #bcc8bb; }
+    .service-row { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; padding: 21px 0; border-bottom: 1px solid #bcc8bb; }
+    .service-row h3 { margin: 0; font: 700 17px/1.2 var(--display); }
+    .service-row p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .service-row strong { white-space: nowrap; font: 700 16px/1.1 var(--display); }
+    .service-contact { margin-top: 25px; }
+
+    /* FAQ */
+    .faq-section { padding: 108px 0; }
+    .faq-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 72px; }
+    .faq-title h2 { margin: 0; font: 600 clamp(36px, 4.5vw, 58px)/1 var(--display); letter-spacing: -.065em; }
+    .faq-title p { max-width: 260px; margin: 18px 0 0; color: var(--muted); }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary { position: relative; padding: 20px 42px 20px 0; font: 700 17px/1.35 var(--display); list-style: none; cursor: pointer; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { position: absolute; top: 18px; right: 4px; content: "+"; color: #718b42; font: 400 25px/1 var(--display); }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { max-width: 650px; margin: -3px 40px 20px 0; color: var(--muted); font-size: 14px; }
+
+    /* Location and footer */
+    .visit-section { padding: 0 0 108px; }
+    .visit-panel { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; padding: 42px; border-radius: 24px; color: var(--white); background: var(--ink); }
+    .visit-panel .eyebrow { color: #afc1b3; }
+    .visit-panel h2 { max-width: 600px; margin: 0; font: 600 clamp(36px, 4.6vw, 60px)/.98 var(--display); letter-spacing: -.065em; }
+    .visit-panel p { color: #b4c3b8; }
+    .visit-address { align-self: end; padding: 25px; border: 1px solid rgba(255,255,255,.17); border-radius: 15px; background: rgba(255,255,255,.045); }
+    .visit-address strong { display: block; margin-bottom: 6px; font: 700 20px/1.2 var(--display); }
+    .visit-address p { margin: 0; font-size: 13px; }
+    .hours { display: grid; grid-template-columns: 1fr auto; gap: 7px 18px; margin: 20px 0; color: #c1cdc4; font-size: 12px; }
+    .hours b { color: var(--white); font-weight: 600; }
+    .visit-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .visit-actions .btn-outline { color: var(--white); border-color: #567067; }
+    .visit-actions .btn-outline:hover { color: var(--ink); }
+    .site-footer { padding: 28px 0 94px; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-note { margin: 0; color: var(--muted); font-size: 11px; }
+    .footer-links { display: flex; gap: 20px; color: #4c6256; font-size: 12px; font-weight: 700; }
+    .mobile-cta { display: none; }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (max-width: 980px) {
+      .wrap { width: min(var(--max), calc(100% - 44px)); }
+      .nav-links { gap: 18px; }
+      .nav-actions .btn { min-height: 42px; padding: 10px 14px; }
+      .hero-grid { gap: 28px; }
+      .hero-art { min-height: 430px; }
+      .bike-art { top: 95px; }
+      .art-stamp { top: 100px; right: 20px; width: 80px; height: 80px; }
+      .product-row { grid-template-columns: 40px minmax(160px,1.2fr) minmax(95px,.7fr) minmax(135px,1fr) auto; gap: 12px; }
+      .product-name h3 { font-size: 19px; }
+      .product-price { font-size: 14px; }
+      .product-cta .btn { padding-inline: 13px; }
+      .service-grid { gap: 36px; }
+      .faq-layout { gap: 42px; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 72px; }
+      .wrap { width: min(100% - 36px, 540px); }
+      .nav-wrap { min-height: 68px; }
+      .brand { font-size: 19px; }
+      .nav-actions > .btn { display: none; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: fixed; inset: 68px 0 auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px 18px; border-bottom: 1px solid var(--line); background: var(--paper); box-shadow: 0 18px 24px rgba(16,43,39,.08); }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { padding: 15px 4px; border-bottom: 1px solid var(--line); font-size: 15px; }
+      .hero { padding: 26px 0 26px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero-copy { padding: 14px 0 0; }
+      .hero .eyebrow { margin-bottom: 15px; font-size: 10px; }
+      .hero h1 { max-width: 520px; font-size: clamp(46px, 12vw, 62px); }
+      .hero-lede { margin: 17px 0 18px; font-size: 16px; }
+      .hero-price { margin-bottom: 16px; }
+      .hero-price strong { font-size: 24px; }
+      .hero-ctas { display: grid; grid-template-columns: 1fr; }
+      .hero-ctas .btn { width: 100%; }
+      .hero-proof { gap: 8px 15px; margin-top: 19px; font-size: 11px; }
+      .hero-art { min-height: 310px; border-radius: 20px; }
+      .art-topline { top: 18px; left: 18px; right: 18px; font-size: 9px; }
+      .bike-art { top: 52px; left: -6%; width: 112%; }
+      .art-stamp { top: 64px; right: 15px; width: 66px; height: 66px; }
+      .art-stamp strong { font-size: 19px; }
+      .art-stamp span { font-size: 7px; }
+      .art-bottom { right: 18px; bottom: 17px; left: 18px; }
+      .art-bottom strong { font-size: 21px; }
+      .art-bottom small { font-size: 10px; }
+      .hero-note { margin-top: 6px; font-size: 9px; }
+      .spec-line { margin-top: 22px; font-size: 11px; line-height: 1.8; }
+      .spec-line span { margin-inline: 4px; }
+      .cost-section, .catalog-section, .faq-section { padding: 76px 0; }
+      .section-head { display: block; margin-bottom: 26px; }
+      .section-head h2 { font-size: 40px; }
+      .section-head p { margin-top: 15px; font-size: 14px; }
+      .cost-layout { grid-template-columns: 1fr; gap: 12px; }
+      .cost-form, .cost-result { padding: 23px; }
+      .result-cost { font-size: 43px; }
+      .result-stats strong { font-size: 21px; }
+      .product-row { grid-template-columns: 30px 1fr auto; gap: 10px; padding: 19px 0; }
+      .product-number { align-self: start; padding-top: 4px; }
+      .product-name { grid-column: 2; }
+      .product-name h3 { font-size: 19px; }
+      .product-name p { font-size: 12px; }
+      .product-range { grid-column: 2; display: flex; align-items: baseline; gap: 7px; margin-top: -4px; }
+      .product-range strong { font-size: 19px; }
+      .product-range span { font-size: 10px; }
+      .product-price { grid-column: 3; grid-row: 1; align-self: start; text-align: right; font-size: 14px; }
+      .product-cta { grid-column: 3; grid-row: 2; align-self: end; }
+      .product-cta .btn { min-height: 44px; padding: 9px 12px; font-size: 11px; }
+      .catalog-foot { display: block; }
+      .catalog-foot .btn { margin-top: 16px; width: 100%; }
+      .assurance { padding-bottom: 66px; }
+      .assurance-line { font-size: 12px; line-height: 1.9; text-align: left; }
+      .assurance-line span { margin-inline: 5px; }
+      .service-section { padding: 76px 0; }
+      .service-grid { grid-template-columns: 1fr; gap: 28px; }
+      .service-copy h2 { font-size: 42px; }
+      .service-row { grid-template-columns: minmax(0,1fr) auto; gap: 12px; }
+      .service-row h3 { font-size: 16px; }
+      .service-row p { font-size: 11px; }
+      .service-row strong { font-size: 14px; }
+      .faq-layout { grid-template-columns: 1fr; gap: 27px; }
+      .faq-title h2 { font-size: 42px; }
+      .faq-title p { margin-top: 12px; }
+      .faq-list summary { font-size: 16px; }
+      .faq-list details p { font-size: 13px; }
+      .visit-section { padding-bottom: 76px; }
+      .visit-panel { grid-template-columns: 1fr; gap: 24px; padding: 25px; border-radius: 19px; }
+      .visit-panel h2 { font-size: 42px; }
+      .visit-address { padding: 20px; }
+      .footer-inner { align-items: start; flex-direction: column; }
+      .footer-links { flex-wrap: wrap; gap: 16px; }
+      .site-footer { padding-bottom: 100px; }
+      .mobile-cta { position: fixed; z-index: 90; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(203,213,202,.9); background: rgba(241,244,237,.96); backdrop-filter: blur(12px); }
+      .mobile-cta .btn { min-height: 46px; padding: 10px 12px; font-size: 12px; }
+    }
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 28px); }
+      .hero h1 { font-size: 44px; }
+      .hero-art { min-height: 280px; }
+      .art-stamp { width: 58px; height: 58px; }
+      .art-stamp strong { font-size: 17px; }
+      .product-row { grid-template-columns: 24px minmax(0,1fr) auto; gap: 7px; }
+      .product-name h3 { font-size: 17px; }
+      .product-price { font-size: 12px; }
+      .product-cta .btn { padding-inline: 9px; }
+      .visit-panel h2 { font-size: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="VoltRide, kembali ke atas">
+        <span class="brand-mark" aria-hidden="true">ϟ</span>
+        <span>VoltRide<small></small></span>
+      </a>
+      <nav class="nav-links" id="primary-navigation" aria-label="Navigasi utama">
+        <a href="#simulasi">Simulasi</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#bengkel">Bengkel</a>
+        <a href="#lokasi">Lokasi</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-dark" href="https://wa.me/6281277882026?text=Halo%20VoltRide%2C%20saya%20ingin%20tanya%20sepeda%20listrik." target="_blank" rel="noopener">Chat WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-controls="primary-navigation" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Toko sepeda listrik · Ngagel, Surabaya</p>
+            <h1 id="hero-title">Ongkos jalan, <em>sekarang</em> bisa dihitung.</h1>
+            <p class="hero-lede">Hitung listrik per km. Pilih unit sesuai jarakmu.</p>
+            <p class="hero-price"><strong>Mulai Rp6.499.000</strong><span>VoltRide City S</span></p>
+            <div class="hero-ctas">
+              <a class="btn btn-dark" href="#simulasi">Hitung kebutuhan jarak <span class="arrow" aria-hidden="true">↓</span></a>
+              <a class="btn btn-outline" href="https://wa.me/6281277882026?text=Halo%20VoltRide%2C%20saya%20ingin%20booking%20test%20ride%20gratis." target="_blank" rel="noopener">Booking test ride <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div>
+            <div class="hero-art">
+              <div class="art-topline"><span>VoltRide / Mobility system</span><b>EST. 2022</b></div>
+              <svg class="bike-art" viewBox="0 0 820 500" role="img" aria-labelledby="bike-title bike-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="bike-title">Ilustrasi teknis sepeda listrik perkotaan</title>
+                <desc id="bike-desc">Gambar garis sepeda listrik dengan baterai di rangka, dua roda, setang, pedal, dan rak belakang.</desc>
+                <defs>
+                  <linearGradient id="frame" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f1f4ed"/><stop offset="1" stop-color="#9fb8a7"/></linearGradient>
+                  <filter id="glow"><feGaussianBlur stdDeviation="10" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="196" cy="337" r="119" stroke="#526d61" stroke-width="8"/>
+                  <circle cx="196" cy="337" r="108" stroke="#d7e1d7" stroke-width="2" stroke-dasharray="2 8"/>
+                  <circle cx="622" cy="337" r="119" stroke="#526d61" stroke-width="8"/>
+                  <circle cx="622" cy="337" r="108" stroke="#d7e1d7" stroke-width="2" stroke-dasharray="2 8"/>
+                  <g stroke="#769083" stroke-width="1.4" opacity=".8"><path d="M196 218V456M77 337H315M112 253L280 421M112 421L280 253"/><path d="M622 218V456M503 337H741M538 253L706 421M538 421L706 253"/></g>
+                  <g stroke="url(#frame)" stroke-width="13"><path d="M196 337L315 190L410 337L196 337L360 337L315 190"/><path d="M410 337L548 203L622 337"/><path d="M410 337L360 337"/></g>
+                  <path d="M315 190L548 203" stroke="#c9f06a" stroke-width="8"/>
+                  <path d="M301 190L291 160L360 160" stroke="#dce6dd" stroke-width="10"/>
+                  <path d="M538 203L568 164L610 164" stroke="#dce6dd" stroke-width="10"/>
+                  <path d="M540 204L562 135L589 135" stroke="#c9f06a" stroke-width="8"/>
+                  <path d="M570 135L593 135" stroke="#dce6dd" stroke-width="11"/>
+                  <path d="M195 337L175 299L149 299" stroke="#dce6dd" stroke-width="8"/>
+                  <path d="M410 337L410 368" stroke="#dce6dd" stroke-width="9"/>
+                  <circle cx="410" cy="337" r="32" stroke="#c9f06a" stroke-width="8"/>
+                  <path d="M410 368L438 392M410 368L382 392" stroke="#dce6dd" stroke-width="8"/>
+                  <path d="M360 337L360 316" stroke="#dce6dd" stroke-width="8"/>
+                  <path d="M349 316H371" stroke="#dce6dd" stroke-width="12"/>
+                  <path d="M548 203L622 337" stroke="#c9f06a" stroke-width="5" opacity=".9"/>
+                  <rect x="334" y="235" width="76" height="52" rx="12" fill="#c9f06a" stroke="#c9f06a" stroke-width="2" transform="rotate(-17 372 261)"/>
+                  <path d="M365 243L365 275" stroke="#102b27" stroke-width="4" transform="rotate(-17 365 259)"/>
+                  <path d="M174 194H292L305 205" stroke="#dce6dd" stroke-width="6"/>
+                  <path d="M551 183L563 148" stroke="#dce6dd" stroke-width="5"/>
+                </g>
+                <g fill="#c9f06a" filter="url(#glow)"><circle cx="622" cy="337" r="5"/><circle cx="196" cy="337" r="5"/><circle cx="410" cy="337" r="5"/></g>
+              </svg>
+              <div class="art-stamp"><strong>EV</strong><span>URBAN<br>MOBILITY</span></div>
+              <div class="art-bottom"><div><strong>Rute lebih ringan.</strong><small>Biaya jalan tetap terukur.</small></div><span class="art-index">VR / 001</span></div>
+            </div>
+            <p class="hero-note">Ilustrasi konseptual, bukan foto unit aktual.</p>
+          </div>
+        </div>
+        <p class="spec-line">45–80 km katalog <span>·</span> cas penuh 4–6 jam <span>·</span> antar 10 km gratis</p>
+      </div>
+    </section>
+
+    <section class="cost-section" id="simulasi" aria-labelledby="cost-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">01 / Simulasi</p><h2 id="cost-title">Rute kamu. Biayanya kelihatan.</h2></div>
+        </div>
+        <div class="cost-layout">
+          <form class="cost-form" id="cost-calculator" aria-label="Simulasi biaya perjalanan">
+            <div class="field">
+              <label for="model-select">Model VoltRide</label>
+              <select id="model-select" name="model">
+                <option value="city-s">VoltRide City S · 45 km</option>
+                <option value="city-pro" selected>VoltRide City Pro · 70 km</option>
+                <option value="cargo">VoltRide Cargo · 60 km</option>
+                <option value="trail-x">VoltRide Trail X · 80 km</option>
+                <option value="fold">VoltRide Fold · 40 km</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="range-head"><label for="distance-range">Jarak harian</label><output id="distance-output" for="distance-range">24 km</output></div>
+              <input id="distance-range" name="distance" type="range" min="3" max="100" step="1" value="24">
+              <div class="range-scale"><span>3 km</span><span>100 km</span></div>
+            </div>
+            <p class="form-note">Uji katalog: datar, 25 km/jam, 65 kg. Jarak nyata 80–90%.</p>
+          </form>
+          <div class="cost-result" aria-live="polite" aria-atomic="true">
+            <div>
+              <p class="result-label">Estimasi listrik / hari</p>
+              <p class="result-cost" id="trip-cost">Rp1.143–2.143</p>
+              <span class="result-unit">per hari</span>
+              <hr class="result-rule">
+              <div class="result-stats">
+                <div><span>Jarak pakai nyata</span><strong id="real-range">56–63 km</strong></div>
+                <div><span>Biaya per kilometer</span><strong id="per-km">Rp48–89</strong></div>
+              </div>
+            </div>
+            <p class="result-foot" id="range-status">24 km memakai sekitar <b>38–43%</b> jarak pakai model ini.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="katalog" aria-labelledby="catalog-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">02 / Katalog</p><h2 id="catalog-title">Lima model. Beda kebutuhan.</h2></div>
+          <p class="catalog-intro">Detail stok via WhatsApp.</p>
+        </div>
+        <div class="catalog-list">
+          <article class="product-row">
+            <span class="product-number">01</span>
+            <div class="product-name"><h3>VoltRide City S</h3><p>Baterai lepas-pasang · jarak dekat</p></div>
+            <div class="product-range"><strong>45 km</strong></div>
+            <div class="product-price">Rp6.499.000</div>
+            <div class="product-cta"><a class="btn btn-outline" href="https://wa.me/6281277882026?text=Halo%20VoltRide%2C%20saya%20tertarik%20VoltRide%20City%20S." target="_blank" rel="noopener" aria-label="Tanya VoltRide City S melalui WhatsApp">Chat <span class="arrow" aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="product-row">
+            <span class="product-number">02</span>
+            <div class="product-name"><h3>VoltRide City Pro</h3><p>Rem cakram · suspensi depan-belakang</p></div>
+            <div class="product-range"><strong>70 km</strong></div>
+            <div class="product-price">Rp8.999.000</div>
+            <div class="product-cta"><a class="btn btn-outline" href="https://wa.me/6281277882026?text=Halo%20VoltRide%2C%20saya%20tertarik%20VoltRide%20City%20Pro." target="_blank" rel="noopener" aria-label="Tanya VoltRide City Pro melalui WhatsApp">Chat <span class="arrow" aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="product-row">
+            <span class="product-number">03</span>
+            <div class="product-name"><h3>VoltRide Cargo</h3><p>Rak 40 kg · untuk pengantar</p></div>
+            <div class="product-range"><strong>60 km</strong></div>
+            <div class="product-price">Rp11.499.000</div>
+            <div class="product-cta"><a class="btn btn-outline" href="https://wa.me/6281277882026?text=Halo%20VoltRide%2C%20saya%20tertarik%20VoltRide%20Cargo." target="_blank" rel="noopener" aria-label="Tanya VoltRide Cargo melalui WhatsApp">Chat <span class="arrow" aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="product-row">
+            <span class="product-number">04</span>
+            <div class="product-name"><h3>VoltRide Trail X</h3><p>Ban off-road ringan · 1000W</p></div>
+            <div class="product-range"><strong>80 km</strong></div>
+            <div class="product-price">Rp13.999.000</div>
+            <div class="product-cta"><a class="btn btn-outline" href="https://wa.me/6281277882026?text=Halo%20VoltRide%2C%20saya%20tertarik%20VoltRide%20Trail%20X." target="_blank" rel="noopener" aria-label="Tanya VoltRide Trail X melalui WhatsApp">Chat <span class="arrow" aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="product-row">
+            <span class="product-number">05</span>
+            <div class="product-name"><h3>VoltRide Fold</h3><p>Lipat 3 langkah · bagasi mobil</p></div>
+            <div class="product-range"><strong>40 km</strong></div>
+            <div class="product-price">Rp7.499.000</div>
+            <div class="product-cta"><a class="btn btn-outline" href="https://wa.me/6281277882026?text=Halo%20VoltRide%2C%20saya%20tertarik%20VoltRide%20Fold." target="_blank" rel="noopener" aria-label="Tanya VoltRide Fold melalui WhatsApp">Chat <span class="arrow" aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
+        <div class="catalog-foot">
+          <p>Jarak nyata biasanya 80–90% angka katalog.</p>
+          <a class="btn btn-dark" href="https://wa.me/6281277882026?text=Halo%20VoltRide%2C%20saya%20ingin%20konsultasi%20pilih%20model." target="_blank" rel="noopener">Bantu pilih model <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="assurance" aria-label="Garansi dan layanan VoltRide">
+      <div class="wrap assurance-line">Garansi baterai 2 tahun <span>·</span> rangka 5 tahun <span>·</span> servis pertama gratis <span>·</span> antar 10 km gratis</div>
+    </section>
+
+    <section class="service-section" id="bengkel" aria-labelledby="service-title">
+      <div class="wrap service-grid">
+        <div class="service-copy">
+          <p class="eyebrow">03 / Bengkel</p>
+          <h2 id="service-title">Ada bengkel di toko.</h2>
+          <p>Bengkel resmi; sparepart dan baterai pengganti tersedia di toko.</p>
+          <div class="service-contact"><a class="btn btn-dark" href="https://wa.me/6281277882026?text=Halo%20VoltRide%2C%20saya%20ingin%20booking%20servis." target="_blank" rel="noopener">Booking servis <span class="arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+        <div>
+          <div class="service-list">
+            <article class="service-row"><div><h3>Paket Servis Berkala</h3><p>Cek baterai, rem, rantai, dan update controller.</p></div><strong>Rp149.000</strong></article>
+            <article class="service-row"><div><h3>Ganti Baterai 48V</h3><p>Baterai baru garansi 2 tahun · tukar tambah diterima.</p></div><strong>Rp1.899.000</strong></article>
+            <article class="service-row"><div><h3>Paket Anti Maling</h3><p>Alarm, kunci cakram, dan GPS tracker dasar.</p></div><strong>Rp499.000</strong></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div class="faq-title"><p class="eyebrow">04 / FAQ</p><h2 id="faq-title">Yang sering ditanyakan.</h2></div>
+        <div class="faq-list">
+          <details><summary>Jaraknya sesuai katalog?</summary><p>Uji katalog: datar, 25 km/jam, beban 65 kg. Jarak nyata biasanya 80–90%.</p></details>
+          <details><summary>Berapa lama dan biaya cas?</summary><p>Cas 4–6 jam. Penuh: Rp3.000–5.000 listrik rumah.</p></details>
+          <details><summary>Boleh test ride dulu?</summary><p>Boleh. Test ride gratis. Bawa KTP.</p></details>
+          <details><summary>Baterai rusak?</summary><p>Garansi 2 tahun. Baterai pengganti dan tukar tambah tersedia di bengkel.</p></details>
+          <details><summary>Tersedia cicilan?</summary><p>0% selama 12 bulan dengan kartu kredit. Tenor lain: tanya via WhatsApp.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit-section" id="lokasi" aria-labelledby="visit-title">
+      <div class="wrap visit-panel">
+        <div>
+          <p class="eyebrow">05 / Lokasi</p>
+          <h2 id="visit-title">Datang. Test ride.</h2>
+          <p>Test ride gratis. Bawa KTP.</p>
+          <div class="visit-actions">
+            <a class="btn btn-lime" href="https://wa.me/6281277882026?text=Halo%20VoltRide%2C%20saya%20ingin%20booking%20test%20ride." target="_blank" rel="noopener">Chat untuk test ride <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="https://www.instagram.com/voltride.sby/" target="_blank" rel="noopener">Instagram <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="visit-address">
+          <strong>VoltRide Surabaya</strong>
+          <p>Jl. Ngagel Jaya Selatan No. 41, Surabaya</p>
+          <div class="hours"><span>Senin–Sabtu</span><b>09.00–20.00</b><span>Minggu</span><b>10.00–17.00</b></div>
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Jl.+Ngagel+Jaya+Selatan+No.+41%2C+Surabaya" target="_blank" rel="noopener">Buka petunjuk arah <span class="arrow" aria-hidden="true">↗</span></a>
+          <p style="margin:15px 0 0;font-size:11px">WhatsApp: +62 812-7788-2026</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">ϟ</span><span>VoltRide<small></small></span></a>
+      <p class="footer-note">Toko sepeda listrik & bengkel servis · Surabaya.</p>
+      <div class="footer-links"><a href="#katalog">Katalog</a><a href="#bengkel">Servis</a><a href="#faq">FAQ</a><a href="https://www.instagram.com/voltride.sby/" target="_blank" rel="noopener">@voltride.sby</a></div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta" aria-label="Aksi cepat">
+    <a class="btn btn-outline" href="#katalog">Lihat model</a>
+    <a class="btn btn-dark" href="https://wa.me/6281277882026?text=Halo%20VoltRide%2C%20saya%20ingin%20tanya%20dan%20booking%20test%20ride." target="_blank" rel="noopener">Chat / test ride <span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+
+  <script>
+    (() => {
+      const models = {
+        'city-s': { name: 'VoltRide City S', range: 45 },
+        'city-pro': { name: 'VoltRide City Pro', range: 70 },
+        cargo: { name: 'VoltRide Cargo', range: 60 },
+        'trail-x': { name: 'VoltRide Trail X', range: 80 },
+        fold: { name: 'VoltRide Fold', range: 40 }
+      };
+      const modelSelect = document.getElementById('model-select');
+      const distanceInput = document.getElementById('distance-range');
+      const distanceOutput = document.getElementById('distance-output');
+      const costOutput = document.getElementById('trip-cost');
+      const rangeOutput = document.getElementById('real-range');
+      const perKmOutput = document.getElementById('per-km');
+      const statusOutput = document.getElementById('range-status');
+      const money = (n) => 'Rp' + Math.round(n).toLocaleString('id-ID');
+      const updateEstimate = () => {
+        const model = models[modelSelect.value] || models['city-pro'];
+        const distance = Number(distanceInput.value);
+        const lowRange = model.range * .8;
+        const highRange = model.range * .9;
+        const lowPerKm = 3000 / highRange;
+        const highPerKm = 5000 / lowRange;
+        const tripLow = distance * lowPerKm;
+        const tripHigh = distance * highPerKm;
+        const shareLow = distance / highRange * 100;
+        const shareHigh = distance / lowRange * 100;
+        distanceOutput.value = distance + ' km';
+        distanceOutput.textContent = distance + ' km';
+        costOutput.textContent = money(tripLow) + '–' + money(tripHigh).replace('Rp', '');
+        rangeOutput.textContent = Math.round(lowRange) + '–' + Math.round(highRange) + ' km';
+        perKmOutput.textContent = money(lowPerKm) + '–' + money(highPerKm).replace('Rp', '');
+        if (distance > highRange) {
+          statusOutput.innerHTML = 'Rute ini melampaui estimasi satu kali cas. Siapkan pengisian ulang sebelum perjalanan selesai.';
+        } else {
+          statusOutput.innerHTML = distance + ' km memakai sekitar <b>' + Math.round(shareLow) + '–' + Math.round(shareHigh) + '%</b> jarak pakai model ini.';
+        }
+      };
+      modelSelect.addEventListener('change', updateEstimate);
+      distanceInput.addEventListener('input', updateEstimate);
+      updateEstimate();
+
+      const menuButton = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('primary-navigation');
+      const closeMenu = () => {
+        nav.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Buka navigasi');
+        document.body.classList.remove('menu-open');
+      };
+      menuButton.addEventListener('click', () => {
+        const open = menuButton.getAttribute('aria-expanded') !== 'true';
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
+        nav.classList.toggle('is-open', open);
+        document.body.classList.toggle('menu-open', open);
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+
+      const revealItems = document.querySelectorAll('.section-head, .product-row, .assurance-item, .service-row, .faq-list details, .visit-panel');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .08 });
+        revealItems.forEach(item => { item.classList.add('reveal'); observer.observe(item); });
+      }
+    })();
+  </script>
+</body>
+</html>
