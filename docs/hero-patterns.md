@@ -573,3 +573,36 @@ after-run, not a claim about any existing build. An exception is allowed
 only as a recorded exception with a reason (for example: the device needs
 the full first viewport at 390px and the trade-off was approved by the
 operator) — never as silence.
+
+---
+
+## 7. Hero yang gong — prinsip teruji lapangan (2026-12-14)
+
+Diekstrak dari tiga referensi hero yang diberikan operator dan diuji pada
+brief nyata (toko e-bike fiktif): hero lemah menahan skor halaman di ±7,
+hero diperbaiki mengangkatnya ke 7,5 sendirian. Prinsip ini berlaku
+lintas bisnis; yang berubah per proyek adalah jangkar dan motifnya.
+
+1. **Satu jangkar visual.** Satu objek/adegan dominan yang diingat —
+   produk melayang, subjek raksasa terpotong tepi, lengkung bercahaya.
+   Banyak elemen sama besar = tidak ada yang diingat.
+2. **Benturan skala.** Tipografi raksasa × metadata mungil; produk
+   oversize × teks didemosi ke sudut. Kontras skala adalah keberanian.
+3. **Ruang negatif percaya diri.** Kekosongan sebagai pernyataan, bukan
+   karena janji/harga disembunyikan di balik scroll.
+4. **Tipografi sebagai gambar.** Kata membentang selebar layar, subjek
+   menimpa/ditimpa huruf, pengungkapan kata sebagai koreografi.
+5. **Produk sebagai objek seni.** Diagonal, terpotong tepi frame,
+   lapisan depan-belakang memberi kedalaman parallax.
+6. **Koreografi masuk ±1 detik.** Jangkar masuk → kata terungkap →
+   angka/proof → harga + CTA menyusul. Janji terbaca sejak frame
+   pertama; scroll tidak boleh menjadi syarat memahami website.
+7. **Grid dipecah terkendali.** Satu pelanggaran (mask diagonal, kolase
+   asimetris, strip melengkung), sisanya disiplin.
+8. **Interaksi yang terlihat.** Gerak pengunjung mengubah adegan secara
+   nyata; animasi dekoratif yang berjalan sendiri bukan interaksi.
+
+Kegagalan yang sudah terbukti: foto bagus ditaruh di kotak di samping
+headline; subjek kecil kalah oleh latar; headline disembunyikan di balik
+scroll-scrub; panel kontrol menempel di foto. Teknik (parallax/3D/video)
+tanpa komposisi tidak menaikkan skor.
